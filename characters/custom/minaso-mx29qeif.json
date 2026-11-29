@@ -3,7 +3,7 @@
   "id": "minaso-mx29qeif",
   "name": "Minaso",
   "base": "thieu_nu_anime.character.json",
-  "updatedAt": "2026-11-29T20:10:52.811Z",
+  "updatedAt": "2026-11-29T20:23:58.652Z",
   "items": [
     {
       "id": "g67xr2fz",
@@ -31,7 +31,7 @@
             0,
             3
           ],
-          "scale": 1.92,
+          "scale": 1.83,
           "visible": true,
           "file": {
             "name": "toc4.glb",
@@ -81,7 +81,7 @@
             0
           ],
           "scale": 1.02,
-          "visible": true,
+          "visible": false,
           "file": {
             "name": "aobalo1.fbx",
             "ext": "fbx",
@@ -90,7 +90,17 @@
           }
         }
       ],
-      "followBody": true
+      "followBody": true,
+      "phys": {
+        "on": false,
+        "stiff": 0.4,
+        "weight": 1,
+        "drag": 0.12,
+        "reach": 0.3,
+        "collide": true,
+        "body": 1,
+        "sway": 0
+      }
     },
     {
       "id": "ge3djgyh",
@@ -110,15 +120,15 @@
           "bone": "hips",
           "pos": [
             0,
-            -0.095,
-            0.005
+            -0.075,
+            0.015
           ],
           "rot": [
-            0,
+            2.5,
             0,
             0
           ],
-          "scale": 1.56,
+          "scale": 1.38,
           "visible": true,
           "file": {
             "name": "vay ngan xoe chu A.glb",
@@ -127,18 +137,93 @@
             "lib": "vay1-mx1dor2aw9l"
           }
         }
-      ]
+      ],
+      "phys": {
+        "on": true,
+        "stiff": 0.4,
+        "weight": 1,
+        "drag": 0.12,
+        "reach": 0.3,
+        "collide": true,
+        "body": 1,
+        "sway": 0.14
+      }
+    },
+    {
+      "id": "gb93zgmx",
+      "slot": "outer",
+      "preset": "import",
+      "name": "aobalo1",
+      "color": "#ffffff",
+      "color2": "#ffffff",
+      "blend": 0,
+      "blendMode": "mix",
+      "visible": true,
+      "pieces": [
+        {
+          "uid": "p2etfujq",
+          "part": "file",
+          "label": "aobalo1",
+          "bone": "spine2",
+          "pos": [
+            0,
+            -0.115,
+            0.325
+          ],
+          "rot": [
+            -1,
+            0,
+            -1
+          ],
+          "scale": 1.03,
+          "visible": true,
+          "file": {
+            "name": "aobalo1.fbx",
+            "ext": "fbx",
+            "path": "library/assets/outer/aobalo1-mx27utm2mfd.fbx",
+            "lib": "aobalo1-mx27utm2mfd"
+          }
+        }
+      ],
+      "followBody": true
     }
   ],
   "body": {
     "hips": {
-      "k": 1.24
+      "k": 1.13
     },
     "butt": {
       "k": 0.67
     },
     "waist": {
-      "k": 1.05
+      "k": 1.04
+    },
+    "calves": {
+      "k": 0.87
+    },
+    "thighs": {
+      "k": 0.89
+    },
+    "bust": {
+      "k": 0.84
+    },
+    "chest": {
+      "k": 0.96
+    },
+    "shoulders": {
+      "k": 0.94
+    },
+    "neck": {
+      "k": 0.61
+    },
+    "head": {
+      "k": 0.96
+    },
+    "feet": {
+      "k": 0.86
+    },
+    "hands": {
+      "k": 0.86
     }
   },
   "skin": {
