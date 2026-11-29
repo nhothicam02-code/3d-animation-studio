@@ -118,6 +118,7 @@ details.pc[open]>summary{border-bottom:1px solid var(--line)}
   <div class="row" style="margin-top:10px"><div><label>Tỉ lệ</label><input type="number" id="sc" step="0.01" min="0.01" value="1"></div><div><label>Màu chính</label><input type="color" id="col1"></div><div><label>Màu phụ</label><input type="color" id="col2"></div></div>
   <div class="row" style="margin-top:10px"><div style="flex:2"><label>Blend màu (đồ thư viện / nhập) <span id="blendVal">0%</span></label><input type="range" id="blend" min="0" max="100" step="1" value="0"></div><div><label>Kiểu</label><select id="blendMode"><option value="mix">Pha trộn</option><option value="multiply">Nhân màu</option></select></div></div>
   <div class="row" style="margin-top:10px"><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="vP" checked> Hiện mảnh</label><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="vG" checked> Hiện cả bộ</label></div>
+  <div class="field" style="margin-top:10px"><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="followBody"> 📐 Co giãn theo cơ thể (áp dụng cả bộ)</label><div id="followNote" style="font-size:11px;color:var(--muted,#9aa0b4);margin-top:4px"></div></div>
   <div class="row" style="margin-top:10px"><button id="resetP" style="flex:1">↺ Đặt lại</button><button id="delP" class="danger" style="flex:1">Xóa mảnh</button><button id="delG" class="danger" style="flex:1">Xóa cả bộ</button></div>
   <div class="field" style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(128,128,128,.3)">
     <label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="phOn"> 🧵 Vật lý vải / tóc / đuôi (áp dụng cả bộ)</label>
@@ -201,6 +202,7 @@ function setupScene() {
     if (S.mixer && S.playing) S.mixer.update(dt);
     if ($('auto').checked) { S.spin = (S.spin + dt * 36) % 360; syncSpin(); }
     spinG.rotation.y = S.spin * D2R;
+    followCheck();       // đồ bật "co giãn theo cơ thể" vừa gắn / dời / xoay → áp lại tỉ lệ cơ thể
     K.stepPhysics(dt);   // vật lý vải (chạy cả khi tạm dừng để vải lắng xuống)
     controls.update();
     if (selBox.visible) selBox.update();
@@ -241,6 +243,13 @@ let bodyUi = null;
 function applyBody() {
   if (!S.model || !S.rig) return;
   try { BS.applyBodyShape(S.model, S.rig, S.body); } catch (e) { console.warn('Tỉ lệ cơ thể:', e); tag('Tỉ lệ cơ thể: ' + e.message, true); }
+}
+/** Đồ bật "co giãn theo cơ thể" phải được biến dạng lại mỗi khi vị trí / xoay / tỉ lệ của nó đổi hoặc vừa được gắn lại (đổi nhân vật gốc…). */
+let followSig = '';
+function followCheck() {
+  let s = '';
+  for (const g of S.groups) if (g.followBody) for (const p of g.pieces) { const rt = p._rt; if (rt && rt.skinned) s += rt.holder.uuid + ':' + p.pos + '|' + p.rot + '|' + p.scale + ';'; }
+  if (s !== followSig) { followSig = s; applyBody(); }
 }
 function bodyBadge() { const n = Object.keys(BS.cleanShape(S.body)).length; $('bodyCount').textContent = n ? '· đã chỉnh ' + n + ' vùng' : ''; }
 function mountBody() {
@@ -325,6 +334,9 @@ function fillEditor() {
   const imported = !!p.file; $('col2').disabled = imported; $('blend').disabled = $('blendMode').disabled = !imported;
   $('blend').value = Math.round((g.blend || 0) * 100); $('blendVal').textContent = $('blend').value + '%'; $('blendMode').value = g.blendMode || 'mix';
   $('vP').checked = p.visible !== false; $('vG').checked = g.visible !== false;
+  const canFollow = g.pieces.some(q => q._rt && q._rt.skinned);   // chỉ đồ skin bám xương nhân vật mới co giãn theo cơ thể được
+  $('followBody').checked = !!g.followBody && canFollow; $('followBody').disabled = !canFollow;
+  $('followNote').textContent = canFollow ? 'Đồ biến dạng theo các vùng ở mục “Tỉ lệ cơ thể”: tay to → tay áo to, ngực nhỏ → ngực áo nhỏ…' : 'Đồ này gắn cứng vào 1 xương (không có skin trùng xương với nhân vật) nên không co giãn theo cơ thể được.';
   fillPhys(g);
 }
 /* ---------------- Vật lý vải (theo cả bộ: group.phys) ---------------- */
@@ -373,6 +385,7 @@ bindNum('sc', (p, v) => p.scale = Math.max(v, 0.001));
 $('col1').oninput = e => { const {g} = curSel(); if (!g) return; g.color = e.target.value; if (g.preset === 'import' && !(g.blend > 0)) { g.blend = 0.6; $('blend').value = 60; $('blendVal').textContent = '60%'; } g.pieces.forEach(p => K.applyPiece(g, p)); dirty(); };
 $('col2').oninput = e => { const {g} = curSel(); if (!g) return; g.color2 = e.target.value; g.pieces.forEach(p => K.applyPiece(g, p)); dirty(); };
 $('blend').oninput = e => { const {g} = curSel(); if (!g) return; g.blend = (+e.target.value) / 100; $('blendVal').textContent = e.target.value + '%'; g.pieces.forEach(p => K.applyPiece(g, p)); dirty(); };
+$('followBody').onchange = e => { const {g} = curSel(); if (!g) return; g.followBody = e.target.checked; g.pieces.forEach(q => K.applyPiece(g, q)); applyBody(); dirty(); };
 $('blendMode').onchange = e => { const {g} = curSel(); if (!g) return; g.blendMode = e.target.value; g.pieces.forEach(p => K.applyPiece(g, p)); dirty(); };
 $('vP').onchange = e => { const {g, p} = curSel(); if (!p) return; p.visible = e.target.checked; K.applyPiece(g, p); dirty(); };
 $('vG').onchange = e => { const {g} = curSel(); if (!g) return; g.visible = e.target.checked; g.pieces.forEach(p => K.applyPiece(g, p)); dirty(); renderOutfit(); };
