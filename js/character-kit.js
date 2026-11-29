@@ -633,8 +633,11 @@ export function unmountPiece(piece) {
 export function applyPiece(group, piece) {
   const rt = piece._rt;
   if (!rt) return;
-  if (rt.skinned) applySkinOffset(rt, piece);   // đồ skin: chỉnh trên pose gốc trước khi skin
-  else {
+  if (rt.skinned) {
+    applySkinOffset(rt, piece);   // đồ skin: chỉnh trên pose gốc trước khi skin
+    // "Co giãn theo cơ thể": body-shape.js chỉ biến dạng mesh của đồ có cờ này (group.followBody)
+    const fb = !!group.followBody; rt.content.traverse(o => { if (o.isSkinnedMesh) o.userData.followBody = fb; });
+  } else {
     rt.offset.position.set(...piece.pos);
     rt.offset.rotation.set(piece.rot[0] * D2R, piece.rot[1] * D2R, piece.rot[2] * D2R);
     rt.offset.scale.setScalar(piece.scale);

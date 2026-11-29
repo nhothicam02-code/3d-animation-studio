@@ -2,10 +2,13 @@
    body-shape.js — chỉnh tỉ lệ cơ thể: đầu, cổ, vai, ngực, eo, hông, mông, tay, đùi, cẳng chân, bàn tay, bàn chân.
 
    Cách hoạt động
-   - Chỉ biến dạng ĐỈNH của thân (mesh gốc của nhân vật) theo trọng số skin của từng nhóm xương. Xương, animation và đồ mặc
-     KHÔNG bị đổi → muốn "ngực to bị lòi ra khỏi áo" thì thu nhỏ vùng ngực của thân, áo vẫn giữ nguyên.
-   - Chỉ chạm vào mesh chưa phải đồ mặc (bỏ qua mesh có userData.pieceUid hoặc nằm trong holder_*), nên gọi lại lúc nào cũng được:
-     mỗi lần gọi đều khôi phục đỉnh gốc rồi áp lại từ đầu (idempotent).
+   - Chỉ biến dạng ĐỈNH (mesh) theo trọng số skin của từng nhóm xương. Xương và animation KHÔNG bị đổi.
+   - Thân gốc của nhân vật luôn bị biến dạng. Đồ mặc (mesh có userData.pieceUid hoặc nằm trong holder_*) mặc định giữ nguyên →
+     muốn "ngực to bị lòi ra khỏi áo" thì thu nhỏ vùng ngực của thân, áo vẫn giữ nguyên.
+   - Đồ mặc là SkinnedMesh đã bind vào xương nhân vật (áo, quần, váy…) mà có userData.followBody = true (character-kit đặt theo
+     group.followBody, tick "Co giãn theo cơ thể" ở trang Custom) thì bị biến dạng GIỐNG HỆT thân: tay to → tay áo to, ngực nhỏ → ngực áo nhỏ.
+     Đồ gắn cứng vào 1 xương (không skin) không co giãn được.
+   - Gọi lại lúc nào cũng được: mỗi lần gọi đều khôi phục đỉnh gốc rồi áp lại từ đầu (idempotent). Đồ tắt followBody được trả về nguyên bản.
    - Không phụ thuộc three.js (chỉ đọc mảng số), dùng được ở Custom, Studio, hoặc bất kỳ trang nào.
 
    Dữ liệu lưu: shape = { chest: {k: 0.9, z: 0.85}, hips: {k: 1.1}, ... }   (1 = 100 %, trường nào bằng 1 thì có thể bỏ)
@@ -116,10 +119,20 @@ const STATE = new WeakMap();   // mesh -> {geo, pos0, nor0}
 const FRAME = new WeakMap();   // rig  -> ma trận thế giới của model lúc dựng rig
 const WX = [1, 0, 0], WY = [0, 1, 0], WZ = [0, 0, 1];
 
-function isBodyMesh(m) {
-  if (!m.isSkinnedMesh || !m.geometry || !m.skeleton) return false;
-  for (let o = m; o; o = o.parent) if (o.userData && o.userData.pieceUid || /^holder_/.test(o.name || '')) return false;
-  return !!m.geometry.attributes.skinIndex && !!m.geometry.attributes.skinWeight;
+/** 0 = không xử lý · 1 = mesh thân gốc · 2 = SkinnedMesh của đồ mặc (chỉ biến dạng khi userData.followBody) */
+function meshKind(m) {
+  if (!m.isSkinnedMesh || !m.geometry || !m.skeleton) return 0;
+  if (!m.geometry.attributes.skinIndex || !m.geometry.attributes.skinWeight) return 0;
+  for (let o = m; o; o = o.parent) if (o.userData && o.userData.pieceUid || /^holder_/.test(o.name || '')) return 2;
+  return 1;
+}
+/** Trả đỉnh về nguyên bản (đồ vừa tắt "co giãn theo cơ thể"). Mesh chưa từng bị sửa thì không làm gì. */
+function restoreMesh(m) {
+  const st = STATE.get(m); if (!st) return;
+  const P = st.geo.attributes.position, N = st.geo.attributes.normal;
+  P.array.set(st.pos0); if (N && st.nor0) N.array.set(st.nor0);
+  P.needsUpdate = true; if (N) N.needsUpdate = true;
+  st.geo.boundingBox = null; st.geo.boundingSphere = null;
 }
 function stateOf(m) {
   let st = STATE.get(m);
@@ -160,16 +173,19 @@ export function applyBodyShape(model, rig, shape, opts = {}) {
   const own = new Map(); for (const k of KEYS) { const b = rig.bone(k); if (b) own.set(b, KI[k]); }
   const keyOf = b => { for (let o = b; o; o = o.parent) if (own.has(o)) return own.get(o); return -1; };
   const acc = new Float32Array(KEYS.length);
-  let meshes = 0;
+  let meshes = 0, items = 0;
   model.traverse(m => {
-    if (!isBodyMesh(m)) return;
+    const kind = meshKind(m);
+    if (!kind) return;
+    if (kind === 2 && !m.userData.followBody) { restoreMesh(m); return; }
     const st = stateOf(m), geo = st.geo, P = geo.attributes.position, N = geo.attributes.normal, SI = geo.attributes.skinIndex, SW = geo.attributes.skinWeight;
     P.array.set(st.pos0); if (N && st.nor0) N.array.set(st.nor0);
-    meshes++;
+    if (kind === 2) items++; else meshes++;
     if (units.length) {
       const bk = m.skeleton.bones.map(keyOf);
       const local = m.bindMode === 'detached' ? m.bindMatrix.elements : m.matrixWorld.elements;
-      const M = mul(frame, mul(modelInv, Array.from(local))), Mi = inv4(M);   // toạ độ đỉnh → toạ độ thế giới lúc dựng rig
+      // Thân: matrixWorld (đổi theo model) · Đồ skin (attached): bindMatrix đã gồm cả dời/xoay/co giãn của người dùng; khung = ma trận model lúc dựng rig
+      const M = (kind === 2 && m.bindMode !== 'detached') ? mul(frame, Array.from(m.bindMatrix.elements)) : mul(frame, mul(modelInv, Array.from(local))), Mi = inv4(M);   // toạ độ đỉnh → toạ độ thế giới lúc dựng rig
       if (Mi) {
         const pa = P.array, na = N ? N.array : null;
         for (let i = 0, n = P.count; i < n; i++) {
@@ -212,7 +228,7 @@ export function applyBodyShape(model, rig, shape, opts = {}) {
     P.needsUpdate = true; if (N) N.needsUpdate = true;
     geo.boundingBox = null; geo.boundingSphere = null;
   });
-  return {meshes, regions: [...new Set(units.map(u => u.id))]};
+  return {meshes, items, regions: [...new Set(units.map(u => u.id))]};
 }
 
 /* ============================================================
@@ -236,14 +252,14 @@ export function mountBodyPanel(host, shape, opts = {}) {
   const avail = new Set(opts.avail || BODY_REGIONS.map(r => r.id)), min = opts.min || 60, max = opts.max || 140;
   const rows = BODY_REGIONS.filter(r => avail.has(r.id));
   const slider = (rid, f, val) => `<input type="range" data-bs-r="${rid}" data-bs-f="${f}" min="${min}" max="${max}" step="1" value="${Math.round(val * 100)}">`;
-  const html = () => `<div class="bs"><div class="bs-top"><span>Kéo thanh để thu / phóng từng vùng của thân. Đồ mặc giữ nguyên.</span><button type="button" data-bs-all>↺ Đặt lại hết</button></div>` +
+  const html = () => `<div class="bs"><div class="bs-top"><span>Kéo thanh để thu / phóng từng vùng của thân. Đồ mặc giữ nguyên, trừ đồ bật “Co giãn theo cơ thể”.</span><button type="button" data-bs-all>↺ Đặt lại hết</button></div>` +
     rows.map(r => {
       const v = shape[r.id] || {}, sub = r.ax.split('').filter(Boolean);
       return `<div class="bs-row${shape[r.id] && Object.keys(cleanShape({[r.id]: v})).length ? ' on' : ''}" data-bs-row="${r.id}"><div class="bs-h"><span>${r.icon}</span><b>${r.label}</b><span class="bs-v" data-bs-val="${r.id}">${pct(v.k)}</span><button type="button" class="bs-rs" data-bs-rs="${r.id}" title="Đặt lại vùng này">↺</button></div>` +
         `<div class="bs-hint"${r.hint ? '' : ' hidden'}>${r.hint || ''}</div>` + slider(r.id, 'k', getF(v, 'k')) +
         (sub.length ? `<details><summary>Chỉnh riêng ngang / dày${sub.includes('y') ? ' / cao' : ''}</summary>${sub.map(a => `<div class="bs-sub"><span>${AXL[a]}</span>${slider(r.id, a, getF(v, a))}<span data-bs-sv="${r.id}.${a}">${pct(v[a])}</span></div>`).join('')}</details>` : '') + '</div>';
     }).join('') + (rows.length ? '' : '<div class="bs-note">Nhân vật này thiếu xương chuẩn nên chưa chỉnh được tỉ lệ.</div>') +
-    `<div class="bs-note">Chỉ thân gốc bị biến dạng; xương và animation không đổi. Đổi độ dài tay/chân cần chỉnh xương nên chưa hỗ trợ.</div></div>`;
+    `<div class="bs-note">Thân gốc (và đồ bật “Co giãn theo cơ thể”) bị biến dạng; xương và animation không đổi. Đổi độ dài tay/chân cần chỉnh xương nên chưa hỗ trợ.</div></div>`;
   let raf = 0;
   const fire = (final) => { if (final) { cancelAnimationFrame(raf); raf = 0; if (opts.onInput) opts.onInput(shape); if (opts.onChange) opts.onChange(shape); return; } if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (opts.onInput) opts.onInput(shape); }); };
   const mark = rid => { const row = host.querySelector(`[data-bs-row="${rid}"]`); if (row) row.classList.toggle('on', !!Object.keys(cleanShape({[rid]: shape[rid]})).length); };
