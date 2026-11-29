@@ -70,13 +70,16 @@ function closest(cap, p, out) {
  *   - đồ ôm sát (váy sát hông): không bị đẩy phồng ra, nhưng cũng KHÔNG cho chui sâu hơn độ dày lúc đứng yên
  *     (bản cũ miễn va chạm hẳn → hông / đùi xuyên qua váy khi cử động mạnh).
  *  Phải nhớ giá trị lớn nhất chứ không xét từng khung: đùi vung lên làm đích "lọt" vào capsule trong chốc lát. */
-function pushOut(p, target, caps, margin, free, base = 0) {
+function pushOut(p, target, caps, margin, free, base = 0, fixed = false) {
   for (let ci = 0; ci < caps.length; ci++) {
     const c = caps[ci];
     let r = c.rw + margin;
-    const dT = closest(c, target, _c).distanceTo(target);
-    if (free) { if (dT > free[base + ci]) free[base + ci] = dT; r = Math.min(r, free[base + ci] * 0.97); }
-    else if (dT < r * 1.02) continue;
+    if (free && fixed) r = Math.min(r, free[base + ci] * 0.97);   // `free` = khoảng cách thật giữa váy và capsule ở tư thế gốc (đã đo sẵn)
+    else {
+      const dT = closest(c, target, _c).distanceTo(target);
+      if (free) { if (dT > free[base + ci]) free[base + ci] = dT; r = Math.min(r, free[base + ci] * 0.97); }
+      else if (dT < r * 1.02) continue;
+    }
     if (r < 1e-4) continue;
     closest(c, p, _c);
     _d.subVectors(p, _c);
@@ -85,6 +88,10 @@ function pushOut(p, target, caps, margin, free, base = 0) {
   }
 }
 const _m = V(), _m0 = V(), _tm = V();
+function segDist(p, a, b) {
+  _ab.subVectors(b, a); const l2 = _ab.lengthSq(), t = l2 > 1e-12 ? clamp(_d.subVectors(p, a).dot(_ab) / l2, 0, 1) : 0;
+  _c.copy(a).addScaledVector(_ab, t); return _c.distanceTo(p);
+}
 
 /* ---------------- 1) Lưới hạt cho đồ cứng ---------------- */
 const GLSL_DECL = `
@@ -125,6 +132,7 @@ class ClothGrid {
     this.rest = Array.from({length: n}, V); this.P = Array.from({length: n}, V); this.Q = Array.from({length: n}, V); this.T = Array.from({length: n}, V);
     this.k = new Array(CLOTH_M).fill(0); this.caps = makeColliders(rig); this.free = new Float32Array(n * this.caps.length);
     this.freeH = new Float32Array(n * this.caps.length); this.freeV = new Float32Array(n * this.caps.length);   // bộ nhớ riêng cho điểm giữa cạnh ngang / dọc
+    this.fixed = false; this.rc = this.rcH = this.rcV = null;   // khoảng cách gốc váy ↔ capsule (không gian center); fixed = true khi đo được từ rig.rest
     this.D = Array.from({length: n}, V);   // đệm cho bước làm mịn độ lệch
     this.acc = 0; this.fresh = true; this.anchor = V(); this.ready = false; this.dirtyAt = 0; this.ok = true;
     this.relUpdate(true);
@@ -185,7 +193,34 @@ class ClothGrid {
     }
     this.U.uGrid.value.set(cx, cz, yMin, yMax);
     if (this.free) { this.free.fill(0); this.freeH.fill(0); this.freeV.fill(0); }   // dáng gốc đổi → xét lại đồ nào ôm sát
+    this.calibrate();
     this.ready = true; this.fresh = true; this.setParams(this.p);
+  }
+  /** Đo khoảng cách THẬT giữa từng hạt (và điểm giữa mỗi cạnh) của váy tới từng capsule ở tư thế gốc (rig.rest), trong không gian center.
+   *  Nhờ đó va chạm biết váy vốn cách thân bao xa: váy ôm sát không bị đẩy phồng, váy xoè vẫn được giữ cách đùi. Bản cũ phải đoán bằng "khoảng xa nhất từng thấy"
+   *  nên tăng dần theo cử động và làm váy méo / phồng ở mông. Không có rig.rest → quay về cách đoán cũ. */
+  calibrate() {
+    this.fixed = false;
+    const rest = this.rig.rest, hb = this.rt.holder && this.rt.holder.parent, hp = hb && rest && rest.get(hb), nc = this.caps.length;
+    if (!hp || !nc) return;
+    const o = V().copy(hp.pos).add(this.rt.center.position), segs = [];   // gốc của center ở tư thế gốc (thế giới) = vị trí xương gắn + center.position
+    for (const c of this.caps) {
+      const a = rest.get(c.A), b = rest.get(c.B);
+      if (!a || !b) return;
+      segs.push({a: V().subVectors(a.pos, o), b: V().subVectors(b.pos, o)});
+    }
+    const N = CLOTH_N, M = CLOTH_M, n = N * M, R = this.rest, mid = V();
+    const rc = new Float32Array(n * nc), rcH = new Float32Array(n * nc), rcV = new Float32Array(n * nc);
+    for (let j = 1; j < M; j++) for (let i = 0; i < N; i++) {
+      const a = j * N + i, h = j * N + (i + 1) % N, v = a + N;
+      for (let ci = 0; ci < nc; ci++) {
+        const sg = segs[ci];
+        rc[a * nc + ci] = segDist(R[a], sg.a, sg.b);
+        rcH[a * nc + ci] = segDist(mid.addVectors(R[a], R[h]).multiplyScalar(0.5), sg.a, sg.b);
+        if (j < M - 1) rcV[a * nc + ci] = segDist(mid.addVectors(R[a], R[v]).multiplyScalar(0.5), sg.a, sg.b);
+      }
+    }
+    this.rc = rc; this.rcH = rcH; this.rcV = rcV; this.fixed = true;
   }
   install() {
     const U = this.U, seen = new Set();   // vật liệu có thể dùng chung giữa nhiều mesh: chỉ gắn shader một lần
@@ -233,7 +268,14 @@ class ClothGrid {
     else {
       this.acc += dt;
       const n = Math.min(MAX_STEPS, Math.floor(this.acc / H)); this.acc = n === MAX_STEPS ? 0 : this.acc - n * H;
-      if (n) { if (p.collide) updateColliders(this.caps, uPM); for (let s = 0; s < n; s++) this.sub(uPM); }
+      if (n) {
+        if (p.collide) updateColliders(this.caps, uPM);
+        if (this.fixed) {   // khoảng cách gốc: đơn vị center → thế giới
+          const e = cw.elements, sc = Math.hypot(e[0], e[1], e[2]);
+          for (let q = 0; q < this.rc.length; q++) { this.free[q] = this.rc[q] * sc; this.freeH[q] = this.rcH[q] * sc; this.freeV[q] = this.rcV[q] * sc; }
+        }
+        for (let s = 0; s < n; s++) this.sub(uPM);
+      }
     }
     // độ lệch (thế giới) → không gian center → uniform cho shader
     const inv = new THREE.Matrix3().setFromMatrix4(new THREE.Matrix4().copy(cw).invert());
@@ -265,7 +307,7 @@ class ClothGrid {
         _d.subVectors(a, T[idx]); const l = _d.length();   // biên độ tối đa: nhỏ ở hàng sát eo / hông, lớn dần tới gấu váy
         const lim = maxR * (0.2 + 0.8 * (j - 1) / (M - 2));
         if (l > lim) a.copy(T[idx]).addScaledVector(_d, lim / l);
-        if (p.collide && nc) pushOut(a, T[idx], caps, mj, this.free, idx * nc);
+        if (p.collide && nc) pushOut(a, T[idx], caps, mj, this.free, idx * nc, this.fixed);
         if (j <= 2) {   // hàng sát eo / hông: sau va chạm vẫn không cho rời eo quá xa, nếu không cạp váy hở ra một khe → lộ da bụng / hông
           _d.subVectors(a, T[idx]); const l2 = _d.length(), lim2 = lim * (j === 1 ? 0.5 : 0.8);
           if (l2 > lim2) a.copy(T[idx]).addScaledVector(_d, lim2 / l2);
@@ -301,7 +343,7 @@ class ClothGrid {
     _m.addVectors(P[a], P[b]).multiplyScalar(0.5); _m0.copy(_m);
     _tm.addVectors(T[a], T[b]).multiplyScalar(0.5);
     // PHẢI dùng bộ nhớ riêng của điểm giữa: bản cũ dùng chung với hạt `a` nên điểm giữa (nằm trong, gần trục capsule hơn hạt) luôn bị coi là "lọt" → váy bị đẩy lệch khỏi dáng gốc ngay cả khi đứng yên
-    pushOut(_m, _tm, caps, margin, free, a * caps.length);
+    pushOut(_m, _tm, caps, margin, free, a * caps.length, this.fixed);
     _m.sub(_m0);
     if (_m.lengthSq() > 1e-14) { _m.multiplyScalar(0.5); P[a].add(_m); P[b].add(_m); }   // chỉ đẩy một nửa: đẩy đủ sẽ làm phồng cả vùng quanh cạnh
   }
