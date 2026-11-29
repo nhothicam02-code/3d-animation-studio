@@ -124,4 +124,11 @@ const segErr = s => { let m = 0; for (let i = 0; i < K - 1; i++) m = Math.max(m,
   assert.ok(b.seg < 3e-3 && a.seg < 3e-3, 'độ dài đoạn không đổi');
   assert.ok(Math.abs(a.mx[9] - b.mx[9]) < 0.02, 'ngọn gần như không đổi khi tăng free');
 }
+// 1b) bán kính khối tóc quanh từng hạt (lớp đệm va chạm): ống bán kính 3 cm → rad ≈ 0,03 ở mọi hạt; ống 6 cm → gấp đôi
+{
+  const f3 = fitStrand(tube(0.5, 0.03), 61 * 12, {x: 0, y: 0.05, z: 0}), f6 = fitStrand(tube(0.5, 0.06), 61 * 12, {x: 0, y: 0.05, z: 0});
+  assert.equal(f3.rad.length, K);
+  for (let i = 0; i < K; i++) { near(f3.rad[i], 0.03, 2e-3, 'rad3[' + i + ']'); near(f6.rad[i], 0.06, 3e-3, 'rad6[' + i + ']'); }
+}
+
 console.log('strand-core: tất cả kiểm thử đạt');

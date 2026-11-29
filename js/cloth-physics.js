@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-console.info('[cloth-physics] build phys9 (tóc mái nhúc nhích được + thanh vẫy cho mọi loại đồ; va chạm bằng mesh thân nhân vật + giữ chặt chỏm tóc + giải va chạm cuối khung / tâm ô cho váy)');
-import {getBodyCollider} from './body-collider.js';
-import {STRAND_K, rootRange, makeStrand, setStiffness, resetStrand, refreshLen, substep, strandQuats, fitStrand} from './strand-core.js?v=phys9';
+console.info('[cloth-physics] build phys10 (tóc mái nhúc nhích được + thanh vẫy cho mọi loại đồ; va chạm bằng mesh thân nhân vật + giữ chặt chỏm tóc + giải va chạm cuối khung / tâm ô cho váy)');
+import {getBodyCollider} from './body-collider.js?v=col2';
+import {STRAND_K, rootRange, makeStrand, setStiffness, resetStrand, refreshLen, substep, strandQuats, fitStrand} from './strand-core.js?v=phys10';
 
 /**
  * Vật lý vải / tóc / đuôi cho đồ mặc (chạy trên CPU, rất nhẹ, hiển thị bằng vertex shader):
@@ -60,6 +60,9 @@ function restOrigin(rt, rig) { const hb = rt.holder && rt.holder.parent, hp = hb
 /** Độ sâu tối thiểu (thế giới) so với mặt thân cho một điểm có khoảng cách gốc `gap` (đơn vị center; Infinity = xa / không đo được → chỉ giữ lớp đệm). */
 const STRAND_SLACK_M = 0.015;   // tóc / đuôi: đường tâm của mesh nằm trong khối tóc nên cho lún sâu hơn dáng gốc tới 1,5 cm
 const needGap = (gap, sc, uPM, body, slack = SLACK_M) => Math.min(MARGIN_M * uPM * body, gap * sc - slack * uPM);
+/** Tóc / đuôi: lớp đệm = max(đệm chuẩn, ~60% bán kính khối tóc quanh hạt, tối đa 4 cm) — mặt tóc nhô ra khỏi đường tâm đúng bằng bán kính nên không còn ló vào áo / thân; vẫn bị chặn trên bởi khoảng cách ở dáng gốc (tóc ôm sát không bị đẩy phồng). */
+const STRAND_THICK = 0.6, STRAND_THICK_MAX_M = 0.04;
+const needGapStrand = (gap, sc, uPM, body, rad = 0) => Math.min(Math.max(MARGIN_M * uPM * body, Math.min(STRAND_THICK * rad * sc, STRAND_THICK_MAX_M * uPM)), gap * sc - STRAND_SLACK_M * uPM);
 const centerScale = cw => { const e = cw.elements; return Math.hypot(e[0], e[1], e[2]); };
 const _m = V(), _m0 = V(), _d = V();
 const EDGE_H = [0.25, 0.5, 0.75], EDGE_V = [0.5];
@@ -520,7 +523,7 @@ class StrandChain {
         if (col && col.version !== this.colV) { this.calibrate(); this.fresh = true; }
         if (col) {
           const sc = centerScale(cw), body = clamp(p.body === undefined ? 1 : p.body, 0.5, 2);
-          for (let i = 0; i < SK; i++) this.req[i] = i < 3 ? -1e9 : needGap(this.gap[i], sc, uPM, body, STRAND_SLACK_M);   // 3 hạt sát gốc ôm da đầu / thân: không va chạm
+          for (let i = 0; i < SK; i++) this.req[i] = i < 3 ? -1e9 : needGapStrand(this.gap[i], sc, uPM, body, this.fit.rad[i]);   // 3 hạt sát gốc ôm da đầu / thân: không va chạm
           this.maxPush = uPM * MAX_PUSH_M;
         }
         refreshLen(S);

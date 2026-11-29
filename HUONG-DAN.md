@@ -150,3 +150,14 @@ File thay đổi: studio.html.
 - Thêm bước làm mượt đường cong tóc (kéo độ lệch mỗi hạt về trung bình hai hạt kề) → hết gấp khúc / giật vùng gốc.
 - Bài kiểm tra quay đầu rất mạnh: ở 45% diện tích da đầu không được che tối đa ≈ 11%; thấy lộ da đầu thì kéo thanh xuống.
 File thay đổi: js/strand-core.js, js/cloth-physics.js, js/character-kit.js, custom.html, studio.html (đổi ?v=phys9), tests/scalp-exposure.mjs.
+
+## Tóc / đuôi không xuyên áo và thân
+Trước đây tóc chỉ va chạm với mesh thân; áo, váy, quần (đồ skin) bị bỏ qua nên tóc rủ lên áo là lọt vào trong vải. Giờ:
+- **Đồ skin đang mặc là collider của tóc / đuôi** (và spring-bone tóc / đuôi). Áo, váy, quần, khăn… đều tính; tóc, đuôi, mũ, mặt nạ, hoa tai thì không (`userData.pieceSlot`, gắn ở character-kit.js). Vải / váy vẫn chỉ va chạm với thân như cũ, không bị áo đẩy.
+- Điều kiện: đồ skin phải cùng armature và cùng pose gốc với thân (xương hông trùng trong không gian bind, lệch > 3% chiều cao thì món đó bị bỏ qua). Đồ không skin (gắn cứng vào 1 xương) chưa làm collider.
+- **Lớp đệm theo độ dày tóc**: mỗi hạt có bán kính khối tóc quanh nó (`fit.rad`), lớp đệm = max(1,5 cm × "Độ dày va chạm thân", 60% bán kính, tối đa 4 cm). Mặt tóc nhô ra khỏi đường tâm không còn ló vào áo / thân. Vẫn bị chặn trên bởi khoảng cách ở dáng gốc nên tóc ôm sát không bị đẩy phồng.
+- Mặc / cởi / ẩn đồ → collider tự dựng lại trong ≤ 0,25 s.
+- Ba hạt sát gốc vẫn không va chạm (để tóc ôm da đầu).
+- Nếu vẫn thấy xuyên chỗ nào đó: tăng "Độ dày va chạm thân" hoặc giảm "Biên độ tối đa" / "Vẫy".
+
+File thay đổi: js/body-collider.js, js/cloth-physics.js, js/strand-core.js, js/character-kit.js, studio.html (chỉ đổi ?v=phys10), tests/strand-core.test.mjs, tests/_stubs/loader.mjs.

@@ -19,6 +19,7 @@ const MAX_SAMPLES = 9000;
 const REACH = 0.06;         // bán kính tìm mặt thân gần nhất (mét): sâu hơn mức này coi như không xét
 const TS = 1 << 15;
 
+const OUTFIT_SKIP_SLOT = /^(hair|tail|hat|mask|ear)$/;   // tóc / đuôi là thứ đang va chạm; mũ, mặt nạ, hoa tai nằm ở đầu — không dùng làm collider
 const isPieceMesh = m => { for (let o = m; o; o = o.parent) if ((o.userData && o.userData.pieceUid) || /^holder_/.test(o.name || '')) return true; return false; };
 
 /** Lưới băm không gian: ô vuông cạnh = bán kính tìm kiếm nên chỉ cần xét 27 ô quanh điểm hỏi. */
@@ -73,9 +74,25 @@ export class BodyCollider {
     });
     return out;
   }
+  /** Đồ MẶC dạng skin (áo, váy, quần…) — chỉ tóc / đuôi dùng (xem hashNH): tóc rủ lên áo không còn lọt vào trong vải. Đồ không skin (gắn cứng vào 1 xương) chưa xét. */
+  collectOutfit() {
+    const out = [];
+    this.rig.model.traverse(o => {
+      if (!o.isSkinnedMesh || !o.skeleton || !o.geometry || !isPieceMesh(o) || !o.visible) return;
+      if (OUTFIT_SKIP_SLOT.test((o.userData && o.userData.pieceSlot) || '')) return;
+      const g = o.geometry.attributes;
+      if (!g.position || !g.skinIndex || !g.skinWeight) return;
+      const mats = Array.isArray(o.material) ? o.material : [o.material];
+      if (SKIP_NAME.test(o.name || '') || mats.some(m => m && SKIP_NAME.test(m.name || ''))) return;
+      out.push(o);
+    });
+    return out;
+  }
+  osigWant() { return this.osig; }
   signature(ms) { return ms.map(m => m.geometry.uuid + ':' + m.geometry.attributes.position.count + ':' + m.geometry.attributes.position.version).join('|'); }
   build() {
-    const ms = this.collect(); this.sig = this.signature(ms);
+    const ms = this.collect(), os = ms.length ? this.collectOutfit() : [];
+    this.sig = this.signature(ms); this.osig = this.signature(os);
     this.sets = []; this.ok = false; this.hasRest = false; this.n = 0; this.version++;
     if (!ms.length) return;
     const tmp = new THREE.Matrix4(), v = new THREE.Vector3(), nm = new THREE.Matrix3();
@@ -84,7 +101,8 @@ export class BodyCollider {
     // 1) đỉnh ở không gian bind + pháp tuyến của từng mesh; bpm = đơn vị bind / mét (đầu ↔ cổ chân ≈ 1,5 m)
     const data = [];
     let bpm = 0, ref = null;
-    for (const mesh of ms) {
+    for (const mesh of ms.concat(os)) {
+      const outfit = os.includes(mesh);
       const pos = mesh.geometry.attributes.position, nor = mesh.geometry.attributes.normal, sw = mesh.geometry.attributes.skinWeight, cnt = pos.count;
       const bp = new Float32Array(3 * cnt), bn = new Float32Array(3 * cnt);
       nm.getNormalMatrix(mesh.bindMatrix);
@@ -94,13 +112,22 @@ export class BodyCollider {
       }
       if (!nor) this.faceNormals(mesh.geometry, bp, bn);
       const h = bindPos(mesh, boneHead), f = bindPos(mesh, boneFoot);
-      if (!bpm && h && f && h.distanceTo(f) > 1e-4) { bpm = h.distanceTo(f) / 1.5; ref = mesh; }
-      data.push({mesh, bp, bn, sw, cnt});
+      if (!outfit && !bpm && h && f && h.distanceTo(f) > 1e-4) { bpm = h.distanceTo(f) / 1.5; ref = mesh; }
+      data.push({mesh, bp, bn, sw, cnt, outfit});
     }
     if (!bpm) {   // không có đầu / chân trong xương: ước theo chiều cao hộp bao
       let lo = Infinity, hi = -Infinity;
       for (const d of data) for (let k = 1; k < d.bp.length; k += 3) { if (d.bp[k] < lo) lo = d.bp[k]; if (d.bp[k] > hi) hi = d.bp[k]; }
       bpm = hi > lo ? (hi - lo) / 1.7 : 1;
+    }
+    // đồ mặc phải cùng hệ toạ độ bind với thân (cùng armature, cùng pose gốc): xương hông lệch xa → bỏ món đó (đo sai còn tệ hơn không đo)
+    if (ref && os.length) {
+      const aB = bindPos(ref, boneHips);
+      for (let i = data.length - 1; i >= 0; i--) {
+        const d = data[i]; if (!d.outfit) continue;
+        const a = aB && bindPos(d.mesh, boneHips);
+        if (!a || a.distanceTo(aB) > 0.03 * bpm) data.splice(i, 1);
+      }
     }
     // 2) chọn đỉnh rải đều: mỗi ô SPACING chỉ giữ 1 đỉnh, pháp tuyến = trung bình các đỉnh trong ô; quá nhiều thì tăng ô
     let sp = SPACING * bpm, picked = null;
@@ -112,7 +139,7 @@ export class BodyCollider {
     for (const d of data) {
       const pk = picked.per.get(d); if (!pk || !pk.idx.length) continue;
       const n = pk.idx.length, si = d.mesh.geometry.attributes.skinIndex, sw = d.sw;
-      const s = {mesh: d.mesh, n, off: this.n, bp: new Float32Array(3 * n), bn: new Float32Array(3 * n), bi: new Uint16Array(4 * n), bw: new Float32Array(4 * n), nb: d.mesh.skeleton.bones.length, outer: new THREE.Matrix4()};
+      const s = {mesh: d.mesh, outfit: !!d.outfit, n, off: this.n, bp: new Float32Array(3 * n), bn: new Float32Array(3 * n), bi: new Uint16Array(4 * n), bw: new Float32Array(4 * n), nb: d.mesh.skeleton.bones.length, outer: new THREE.Matrix4()};
       s.mats = new Float32Array(16 * s.nb);
       for (let q = 0; q < n; q++) {
         const k = pk.idx[q];
@@ -128,7 +155,8 @@ export class BodyCollider {
     if (!this.n) { this.sets = []; return; }
     this.wp = new Float32Array(3 * this.n); this.wn = new Float32Array(3 * this.n);
     // mẫu thuộc ĐẦU (xương đầu và mọi xương con của nó): tóc / đuôi bỏ qua vì tóc vốn ôm da đầu — chạm vào đầu là tóc bị đẩy lệch
-    this.isHead = new Uint8Array(this.n);
+    this.isHead = new Uint8Array(this.n); this.isOutfit = new Uint8Array(this.n);
+    for (const st of this.sets) if (st.outfit) this.isOutfit.fill(1, st.off, st.off + st.n);
     for (const st of this.sets) {
       const bones = st.mesh.skeleton.bones, hb = boneHead, flag = bones.map(b => { for (let o = b; o; o = o.parent) if (o === hb) return 1; return 0; });
       for (let q = 0; q < st.n; q++) { let bi = 0, bw = -1; for (let c = 0; c < 4; c++) if (st.bw[4 * q + c] > bw) { bw = st.bw[4 * q + c]; bi = st.bi[4 * q + c]; } this.isHead[st.off + q] = hb ? flag[bi] : 0; }
@@ -180,7 +208,7 @@ export class BodyCollider {
       rn[o] = s.bn[3 * q]; rn[o + 1] = s.bn[3 * q + 1]; rn[o + 2] = s.bn[3 * q + 2];
     }
     this.rp = rp; this.rn = rn; this.restUpm = dR / 1.5;
-    this.rhash.build(rp, this.n, REACH * this.restUpm);
+    this.rhash.build(rp, this.n, REACH * this.restUpm, this.isOutfit);   // lưới thường: chỉ thân (váy / vải không va chạm với áo)
     this.restNH = true;
     // kiểm tra phép đổi bind → rest: xương hông / thân / đầu phải nằm TRONG thân. Lệch hệ toạ độ thì bỏ bản rest (vải quay về cách đo ở khung đầu tiên)
     let good = 0;
@@ -201,6 +229,10 @@ export class BodyCollider {
       for (const s of this.sets) if (s.ver === undefined) s.ver = s.mesh.geometry.attributes.position.version;
       if (dirty) { if (!this.dirtyAt) this.dirtyAt = now || 1; }
       if (this.dirtyAt && now - this.dirtyAt > 250) { this.dirtyAt = 0; this.build(); for (const s of this.sets) s.ver = s.mesh.geometry.attributes.position.version; }
+      else if (!this.dirtyAt && now - (this.osigAt || 0) > 250) {   // mặc / cởi / ẩn đồ → dựng lại collider (4 lần/giây là đủ)
+        this.osigAt = now;
+        if (this.signature(this.collectOutfit()) !== this.osigWant()) { this.build(); for (const s of this.sets) s.ver = s.mesh.geometry.attributes.position.version; }
+      }
     }
     if (!this.ok) return false;
     const m = new THREE.Matrix4(), wp = this.wp, wn = this.wn;
@@ -228,8 +260,8 @@ export class BodyCollider {
         wn[i] = ax / l; wn[i + 1] = ay / l; wn[i + 2] = az / l;
       }
     }
-    this.hash.build(wp, this.n, REACH * uPM);
-    this.hashNH.build(wp, this.n, REACH * uPM, this.isHead);
+    this.hash.build(wp, this.n, REACH * uPM, this.isOutfit);   // vải: chỉ thân
+    this.hashNH.build(wp, this.n, REACH * uPM, this.isHead);   // tóc / đuôi: thân (không đầu) + đồ mặc
     return true;
   }
   /** Khoảng cách CÓ DẤU từ (x,y,z) tới mặt thân gần nhất (dương = bên ngoài, âm = đã lọt vào trong). Infinity nếu không có mặt thân nào trong ~6 cm.

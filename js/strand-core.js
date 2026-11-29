@@ -29,7 +29,7 @@ export const rootBlend = (lo, hi, u) => { const t = Math.min(Math.max((u - lo) /
  * @param n      số điểm
  * @param anchor {x,y,z} vị trí xương gắn trong không gian center — đầu gần xương hơn là GỐC (hạt 0, ghim cứng)
  * @param flip   true = đảo đầu gốc
- * @returns {O:[x,y,z], dir:[x,y,z], L, rest:Float64Array(3K), aspect} hoặc null nếu mesh rỗng / suy biến
+ * @returns {O:[x,y,z], dir:[x,y,z], L, rest:Float64Array(3K), rad:Float64Array(K), aspect} hoặc null nếu mesh rỗng / suy biến
  *   aspect = chiều dài / đường kính trung bình: nhỏ (< ~1.25) nghĩa là mảnh gần tròn (mũ tóc ôm đầu, pompom) → không đáng mô phỏng.
  */
 export function fitStrand(pts, n, anchor, K = STRAND_K, flip = false) {
@@ -85,7 +85,18 @@ export function fitStrand(pts, n, anchor, K = STRAND_K, flip = false) {
     }
     rest[3 * i] = cx; rest[3 * i + 1] = cy; rest[3 * i + 2] = cz;
   }
-  return {O, dir: [ax, ay, az], L, rest, aspect: L / (2 * Math.sqrt(rad2 / n) + 1e-9)};
+  // bán kính khối tóc quanh từng hạt: trung bình khoảng cách NGANG từ đỉnh tới đường tâm (đơn vị center) — dùng làm lớp đệm va chạm, vì va chạm chỉ xét hạt trên đường tâm còn mặt tóc nhô ra ngoài đúng bằng bán kính này
+  const rsum = new Float64Array(K), rw = new Float64Array(K);
+  for (let i = 0; i < n; i++) {
+    const px = pts[3 * i], py = pts[3 * i + 1], pz = pts[3 * i + 2];
+    const u = clamp(((px - O[0]) * ax + (py - O[1]) * ay + (pz - O[2]) * az) / L, 0, 1), f = u * (K - 1), i0 = Math.min(Math.floor(f), K - 2), t = f - i0;
+    const cx = rest[3 * i0] * (1 - t) + rest[3 * i0 + 3] * t, cy = rest[3 * i0 + 1] * (1 - t) + rest[3 * i0 + 4] * t, cz = rest[3 * i0 + 2] * (1 - t) + rest[3 * i0 + 5] * t;
+    const dx = px - cx, dy = py - cy, dz = pz - cz, al = dx * ax + dy * ay + dz * az, r = Math.sqrt(Math.max(dx * dx + dy * dy + dz * dz - al * al, 0));
+    rsum[i0] += r * (1 - t); rw[i0] += 1 - t; rsum[i0 + 1] += r * t; rw[i0 + 1] += t;
+  }
+  const rad = new Float64Array(K);
+  for (let i = 0; i < K; i++) rad[i] = rw[i] > 1e-9 ? rsum[i] / rw[i] : 0;
+  return {O, dir: [ax, ay, az], L, rest, rad, aspect: L / (2 * Math.sqrt(rad2 / n) + 1e-9)};
 }
 
 /* ---------------- 2) Mô phỏng ---------------- */

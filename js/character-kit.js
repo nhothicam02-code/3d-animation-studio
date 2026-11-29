@@ -3,8 +3,8 @@ import {norm} from './retarget.js';
 import {CHAR_EXTS, extRegex} from './model-loader.js';
 import {PACK_RE, bindSkinnedItem} from './character-pack.js';
 import {splitPair} from './pair-split.js';
-import {syncPhysics, disposePhysics} from './cloth-physics.js?v=phys9';
-export {stepPhysics, snapPhysics, physInfo, resetPhysics, PHYS_DEFAULT, PHYS_STRAND_DEFAULT, physDefaults, resolveMode} from './cloth-physics.js?v=phys9';
+import {syncPhysics, disposePhysics} from './cloth-physics.js?v=phys10';
+export {stepPhysics, snapPhysics, physInfo, resetPhysics, PHYS_DEFAULT, PHYS_STRAND_DEFAULT, physDefaults, resolveMode} from './cloth-physics.js?v=phys10';
 export {splitPair};
 export {CHAR_EXTS, CHAR_EXTS as CHARACTER_EXTS, extOf, stripExt, loadModelUrl, parseModel, acceptOf, listText} from './model-loader.js';
 export const CHAR_RE = extRegex(CHAR_EXTS);
@@ -502,7 +502,7 @@ function mountSkinned(group, piece, rig, content, extra) {
   const center = new THREE.Group(), offset = new THREE.Group();
   holder.add(center); center.add(offset); offset.add(content);
   (rig.model || (rig.bones[0] && rig.bones[0].parent) || new THREE.Group()).add(holder);
-  content.traverse(o => { if (o.isMesh) { o.userData.pieceUid = piece.uid; o.frustumCulled = false; } });
+  content.traverse(o => { if (o.isMesh) { o.userData.pieceUid = piece.uid; o.userData.pieceSlot = group.slot; o.frustumCulled = false; } });
   piece._rt = {holder, center, offset, content, mats: [], tint, group, skinned: true, extra: extra || [], rig};
   // Trước đây đồ skin không chỉnh được nên piece.scale lưu autoScale (0.01 với file tính bằng cm). Với đồ skin, scale là hệ số so với bản gốc: 1 = nguyên bản.
   const as = (piece._obj && piece._obj.userData && piece._obj.userData.autoScale) || 1;
@@ -615,7 +615,7 @@ export function mountPiece(group, piece, rig, parent) {
   const offset = new THREE.Group();
   holder.add(center); center.add(offset); offset.add(built.content);
   bone.add(holder);
-  built.content.traverse(o => { if (o.isMesh) { o.userData.pieceUid = piece.uid; o.frustumCulled = false; } });
+  built.content.traverse(o => { if (o.isMesh) { o.userData.pieceUid = piece.uid; o.userData.pieceSlot = group.slot; o.frustumCulled = false; } });
   piece._rt = {holder, center, offset, content: built.content, mats: built.mats, tint: built.tint || [], group, rig};
   applyPiece(group, piece);
   return piece._rt;
