@@ -2,7 +2,7 @@
  * Lõi mô phỏng TÓC / ĐUÔI / DẢI: một chuỗi K hạt (Verlet) chạy dọc theo trục dài của mesh.
  * File này thuần toán học (không import three.js) nên chạy được cả trong Node để kiểm thử.
  *
- * Quy ước: vector là Float64Array phẳng [x0,y0,z0, x1,y1,z1, …]; điểm / capsule dùng {x,y,z}.
+ * Quy ước: vector là Float64Array phẳng [x0,y0,z0, x1,y1,z1, …]; điểm dùng {x,y,z}.
  *
  * Luồng dùng (xem StrandChain trong cloth-physics.js):
  *   1) fitStrand(điểm đỉnh trong không gian `center`, vị trí xương gắn) → trục + K điểm tâm lúc nghỉ (rest)
@@ -101,31 +101,10 @@ function constrain(P, a, b, L, wa, wb) {
   P[ia] += dx * f * wa / w; P[ia + 1] += dy * f * wa / w; P[ia + 2] += dz * f * wa / w;
   P[ib] -= dx * f * wb / w; P[ib + 1] -= dy * f * wb / w; P[ib + 2] -= dz * f * wb / w;
 }
-const _c = [0, 0, 0];
-function closest(c, px, py, pz, out) {
-  const ax = c.a.x, ay = c.a.y, az = c.a.z, bx = c.b.x - ax, by = c.b.y - ay, bz = c.b.z - az, l2 = bx * bx + by * by + bz * bz;
-  const t = l2 > 1e-12 ? clamp(((px - ax) * bx + (py - ay) * by + (pz - az) * bz) / l2, 0, 1) : 0;
-  out[0] = ax + bx * t; out[1] = ay + by * t; out[2] = az + bz * t;
-}
-/** Đẩy hạt i ra khỏi các capsule {a,b,rw}. Nếu vị trí đích (rest) đã nằm trong capsule thì bỏ qua capsule đó (đồ ôm sát cơ thể). */
-function pushOut(s, i, caps, margin) {
-  const {P, T} = s, o = 3 * i;
-  for (const c of caps) {
-    const r = c.rw + margin;
-    closest(c, T[o], T[o + 1], T[o + 2], _c);
-    if (Math.hypot(T[o] - _c[0], T[o + 1] - _c[1], T[o + 2] - _c[2]) < r * 1.02) continue;
-    closest(c, P[o], P[o + 1], P[o + 2], _c);
-    let dx = P[o] - _c[0], dy = P[o + 1] - _c[1], dz = P[o + 2] - _c[2], len = Math.hypot(dx, dy, dz);
-    if (len < r) {
-      if (len < 1e-7) { dx = P[o] - T[o]; dy = P[o + 1] - T[o + 1]; dz = P[o + 2] - T[o + 2]; len = Math.hypot(dx, dy, dz); if (len < 1e-7) { dx = 0; dy = 0; dz = 1; len = 1; } }
-      P[o] = _c[0] + dx / len * r; P[o + 1] = _c[1] + dy / len * r; P[o + 2] = _c[2] + dz / len * r;
-    }
-  }
-}
 /**
  * Một bước con (1/60 s). o = {
  *   g: độ rơi mỗi bước (đơn vị thế giới), drag: 0..0.9, reach: biên độ tối đa ở ngọn (đơn vị thế giới),
- *   caps: [{a,b,rw}] | null, margin,
+ *   hit: null | (s, i) => void — va chạm do bên ngoài lo (mesh thân nhân vật): đẩy hạt i của s.P ra khỏi thân,
  *   sway: null | {amp, dir:[x,y,z], ph, lag}  — lực ngang theo sin (vẫy đuôi / tóc bay nhẹ)
  * }
  */
@@ -142,7 +121,7 @@ export function substep(s, o) {
   pin();
   const rods = n => { for (let it = 0; it < n; it++) for (let i = 0; i < K - 1; i++) constrain(P, i, i + 1, len[i], i === 0 ? 0 : 1, 1); };
   rods(6);
-  if (o.caps && o.caps.length) { for (let i = 1; i < K; i++) pushOut(s, i, o.caps, o.margin || 0); rods(3); }
+  if (o.hit) { for (let i = 1; i < K; i++) o.hit(s, i); rods(3); }
   for (let i = 1; i < K; i++) {   // biên độ tối đa: nhỏ ở gốc, lớn dần về ngọn
     const b = 3 * i, lim = o.reach * (0.3 + 0.7 * i / (K - 1)), dx = P[b] - T[b], dy = P[b + 1] - T[b + 1], dz = P[b + 2] - T[b + 2], l = Math.hypot(dx, dy, dz);
     if (l > lim) { const f = lim / l; P[b] = T[b] + dx * f; P[b + 1] = T[b + 1] + dy * f; P[b + 2] = T[b + 2] + dz * f; }

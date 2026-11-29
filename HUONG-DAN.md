@@ -39,9 +39,9 @@ File thay đổi: js/pair-split.js (MỚI), js/character-kit.js, custom.html, st
 
 ## Vật lý vải (váy, áo choàng, khăn, vạt áo…)
 Trang Custom → chọn một món → tick "🧵 Vật lý vải (áp dụng cả bộ)". Thông số lưu theo bộ (trường `phys` trong json nhân vật) và studio.html tự chạy khi dựng cảnh, kể cả lúc xuất video.
-- Đồ CỨNG (không skin, vd váy dạng mesh): lưới hạt 16×6 bám vào eo, mô phỏng lò xo + ràng buộc khoảng cách + va chạm đùi/cẳng chân/hông; độ lệch được nội suy lên toàn bộ đỉnh trong vertex shader nên mesh nặng vẫn mượt. Lưới hình trụ quanh tâm hộp bao, hợp váy / áo choàng / khăn; hàng trên cùng ghim cứng.
+- Đồ CỨNG (không skin, vd váy dạng mesh): lưới hạt 16×6 bám vào eo, mô phỏng lò xo + ràng buộc khoảng cách + va chạm với MESH THÂN nhân vật; độ lệch được nội suy lên toàn bộ đỉnh trong vertex shader nên mesh nặng vẫn mượt. Lưới hình trụ quanh tâm hộp bao, hợp váy / áo choàng / khăn; hàng trên cùng ghim cứng.
 - Đồ SKIN có xương riêng (vạt váy, dây, đuôi áo): các xương riêng đó đung đưa kiểu spring-bone. Đồ skin không có xương riêng chưa mô phỏng được: thêm xương vạt trong Blender rồi xuất lại.
-- Thông số: Độ cứng (kéo về dáng gốc), Độ nặng (trọng lực), Cản gió, Biên độ tối đa (cm), Va chạm chân/hông. "Thả lại vải" đặt về dáng gốc.
+- Thông số: Độ cứng (kéo về dáng gốc), Độ nặng (trọng lực), Cản gió, Biên độ tối đa (cm), Va chạm cơ thể / Độ dày va chạm thân. "Thả lại vải" đặt về dáng gốc.
 - Kéo thanh thời gian / đổi cảnh nhảy xa → vải tự đặt lại. Bóng đổ và chọn bằng chuột vẫn theo dáng gốc (chưa theo vải).
 - Gọi trong code: `K.stepPhysics(dt)` mỗi khung hình sau khi cập nhật animation (custom.html, studio.html đã gọi).
 
@@ -50,11 +50,11 @@ File thay đổi: js/cloth-physics.js (MỚI), js/character-kit.js, custom.html,
 ## Vật lý tóc và đuôi
 Dùng chung ô "🧵 Vật lý vải / tóc / đuôi" ở trang Custom. Bộ thuộc danh mục **Tóc** hoặc **Đuôi** tự dùng kiểu **Chuỗi**; muốn dùng cho dải / dây / khăn dài ở danh mục khác thì chọn "Kiểu mô phỏng → Chuỗi". Thông số lưu theo bộ (`phys` trong json nhân vật, thêm `mode`, `sway`, `flip`), studio.html tự chạy, kể cả lúc xuất video.
 - Đồ CỨNG (tóc đuôi ngựa, tóc dài, đuôi mèo / cáo / quỷ, hoặc file nhập không skin): tìm trục dài của mesh, đặt chuỗi 10 hạt dọc trục đó. Đầu gần xương gắn hơn là GỐC (ghim cứng), ngọn mềm dần; mỗi đỉnh được xoay + dời theo hạt gần nó trong vertex shader nên mesh nặng vẫn mượt. Độ dài chuỗi không giãn.
-- Va chạm với đầu, cổ, thân, tay, hông và chân (tóc không xuyên vai / lưng, đuôi không xuyên đùi).
+- Va chạm với mesh thân (tóc không xuyên vai / lưng, đuôi không xuyên đùi).
 - **Vẫy / bay nhẹ tự nhiên**: lực ngang theo sin (đuôi ~1,3 Hz, tóc ~0,7 Hz) để đuôi vẫy, tóc đung đưa kể cả khi nhân vật đứng yên. Mặc định 0%.
 - **Đảo đầu gốc**: đồ nhập từ file có thể bị ghim nhầm đầu (tóc buộc vào ngọn thay vì chân tóc) → bấm để đổi.
 - Mảnh quá tròn / ngắn (mũ tóc ôm đầu, đuôi thỏ pompom) tự đứng yên, giao diện có ghi chú.
-- Đồ SKIN có xương riêng (xương tóc, xương đuôi): spring-bone như cũ nhưng ngọn mềm hơn gốc, có va chạm đầu / thân / tay và vẫy tự nhiên. Đồ skin không có xương riêng chưa mô phỏng được: thêm chuỗi xương tóc / đuôi trong Blender rồi xuất lại.
+- Đồ SKIN có xương riêng (xương tóc, xương đuôi): spring-bone như cũ nhưng ngọn mềm hơn gốc, có va chạm mesh thân và vẫy tự nhiên. Đồ skin không có xương riêng chưa mô phỏng được: thêm chuỗi xương tóc / đuôi trong Blender rồi xuất lại.
 - Mặc định cho tóc / đuôi: Độ cứng 30%, Cản gió 6%, Biên độ 50 cm (kiểu Lưới vải giữ mặc định cũ). Đổi kiểu mô phỏng thì thông số về mặc định của kiểu mới.
 - Bóng đổ và chọn bằng chuột vẫn theo dáng gốc; pháp tuyến chưa uốn theo nên khi vẫy mạnh ánh sáng hơi phẳng.
 - Kéo thanh thời gian / đổi cảnh nhảy xa → tóc và đuôi tự đặt lại. Gọi trong code vẫn là `K.stepPhysics(dt)` mỗi khung hình.
@@ -116,3 +116,14 @@ Nhân vật tự nháy mắt lâu lâu suốt cảnh, biểu cảm và nhép mi�
 - Studio → chọn nhân vật → tab Thuộc tính: "Tự động nháy mắt cả cảnh" (mặc định bật) và "Nháy trung bình mỗi (giây)" (mặc định 4). Skin chưa khoanh vùng mắt thì không nháy.
 - Clip biểu cảm có ô "Tự nháy mắt trong clip này": tắt cho biểu cảm đã nhắm mắt / cười híp để khỏi nháy chồng lên.
 - Nhịp nháy tính theo thời gian và id nhân vật (thỉnh thoảng nháy đúp), nên tua và xuất video cho kết quả giống hệt xem trước.
+
+## Va chạm vải / tóc / đuôi bằng mesh thân (thay capsule)
+Bỏ hẳn cách tính cũ (các capsule đùi / cẳng chân / hông / tay xấp xỉ + bán kính đo lại + bộ nhớ "khoảng xa nhất từng thấy"). Giờ collider là CHÍNH mesh thân của nhân vật.
+- **js/body-collider.js (MỚI)**: lấy mọi SkinnedMesh của nhân vật (không phải đồ mặc, kể cả mesh đang bị ẩn vì bị áo che; bỏ mắt / lông mi / lông mày / răng / lưỡi / tóc gốc của model), chọn ~9.000 đỉnh rải đều (~1,5 cm/đỉnh) kèm pháp tuyến + trọng số xương. Mỗi khung skin các đỉnh mẫu theo xương hiện tại (~0,7 ms) rồi xếp vào lưới băm → hỏi "cách mặt thân bao xa, về phía nào" gần như tức thì. Một nhân vật dùng chung một collider cho mọi món đồ.
+- **Không xuyên thịt**: hạt vải / chuỗi tóc / đầu xương bị đẩy ra theo pháp tuyến mặt thân tới khi cách mặt ≥ lớp đệm (1,2 cm × "Độ dày va chạm thân"). Điểm giữa mỗi cạnh lưới váy cũng được kiểm tra, nên giữa hai hạt không còn thịt lòi ra.
+- **Giữ dáng gốc**: lúc dựng, đo khoảng cách thật từ vải tới mặt thân ở dáng gốc (rest). Đồ ôm sát không bị đẩy phồng; đồ rộng giữ lớp đệm; không hạt nào được lún sâu hơn dáng gốc. Xương riêng của đồ skin (spring-bone) đo một lần lúc khởi tạo / thả lại.
+- **Body Shape**: chỉnh tỉ lệ cơ thể sửa đỉnh trực tiếp nên collider tự dựng lại (sau 0,25 s ngừng kéo) và vải đo lại khoảng cách gốc theo thân mới.
+- Nhân vật không có mesh skin nào (hoặc mesh không có skin weight) → không có va chạm thân (vải vẫn chạy, chỉ không đẩy ra khỏi thân).
+- Kiểm thử lõi chuỗi: `node tests/strand-core.test.mjs` (hàm va chạm giờ là callback `hit`).
+
+File thay đổi: js/body-collider.js (MỚI), js/cloth-physics.js, js/strand-core.js, js/character-kit.js (đổi `?v=phys4`), tests/strand-core.test.mjs. custom.html / studio.html không cần sửa.

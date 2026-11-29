@@ -58,7 +58,7 @@ function tube(len = 0.5, r = 0.03, ox = 0, oy = 0, oz = 0, dir = [0, -1, 0]) {
 // 3) mô phỏng
 const T0 = i => [0, -0.05 * i, 0];
 function mk(stiff = 0.3) { const s = makeStrand(K); setStiffness(s, stiff); for (let i = 0; i < K; i++) { const t = T0(i); s.T.set(t, 3 * i); } refreshLen(s); resetStrand(s); return s; }
-const O = (extra = {}) => ({g: 9.8 * 0.6 / 3600, drag: 0.06, reach: 0.5, caps: null, margin: 0, sway: null, ...extra});
+const O = (extra = {}) => ({g: 9.8 * 0.6 / 3600, drag: 0.06, reach: 0.5, hit: null, sway: null, ...extra});
 const segErr = s => { let m = 0; for (let i = 0; i < K - 1; i++) m = Math.max(m, Math.abs(Math.hypot(s.P[3 * i + 3] - s.P[3 * i], s.P[3 * i + 4] - s.P[3 * i + 1], s.P[3 * i + 5] - s.P[3 * i + 2]) - s.len[i])); return m; };
 {
   // đứng yên: chỉ võng nhẹ vì trọng lực, đoạn giữ độ dài
@@ -81,9 +81,10 @@ const segErr = s => { let m = 0; for (let i = 0; i < K - 1; i++) m = Math.max(m,
   const s3 = mk(0.3); let lo = 1e9, hi = -1e9;
   for (let k = 0; k < 600; k++) { substep(s3, O({sway: {amp: 0.012, dir: [1, 0, 0], ph: 2 * Math.PI * 1.3 * k / 60, lag: 0.55}})); if (k > 120) { const x = s3.P[3 * (K - 1)]; lo = Math.min(lo, x); hi = Math.max(hi, x); } }
   assert.ok(hi > 0.03 && lo < -0.03 && Math.abs(hi + lo) < 0.5 * (hi - lo), 'vẫy hai phía lo=' + lo + ' hi=' + hi);
-  // va chạm: capsule thẳng đứng chắn đường quét ngang
-  const s4 = mk(0.1), cap = {a: {x: 0.2, y: -0.6, z: 0}, b: {x: 0.2, y: 0.2, z: 0}, rw: 0.06};
-  for (let k = 0; k < 200; k++) { for (let i = 0; i < K; i++) s4.T[3 * i] = Math.min(k, 100) * 0.006; refreshLen(s4); substep(s4, O({caps: [cap], reach: 1})); }
-  for (let i = 1; i < K; i++) { if (Math.abs(s4.T[3 * i] - 0.2) < 1) { const d = Math.hypot(s4.P[3 * i] - 0.2, s4.P[3 * i + 2]); assert.ok(d > 0.06 - 5e-3 || s4.T[3 * i] > 0.2, 'xuyên capsule hạt ' + i + ' d=' + d); } }
+  // va chạm: hàm hit đẩy hạt ra khỏi một trụ thẳng đứng (đại diện cho mesh thân) chắn đường quét ngang
+  const s4 = mk(0.1), R = 0.06;
+  const hit = (s, i) => { const o = 3 * i, dx = s.P[o] - 0.2, dz = s.P[o + 2], d = Math.hypot(dx, dz); if (d < R) { const k = d > 1e-9 ? R / d : 0, nx = d > 1e-9 ? dx * k : R; s.P[o] = 0.2 + nx; s.P[o + 2] = d > 1e-9 ? dz * k : 0; } };
+  for (let k = 0; k < 200; k++) { for (let i = 0; i < K; i++) s4.T[3 * i] = Math.min(k, 100) * 0.006; refreshLen(s4); substep(s4, O({hit, reach: 1})); }
+  for (let i = 1; i < K; i++) { if (Math.abs(s4.T[3 * i] - 0.2) < 1) { const d = Math.hypot(s4.P[3 * i] - 0.2, s4.P[3 * i + 2]); assert.ok(d > R - 5e-3 || s4.T[3 * i] > 0.2, 'xuyên thân hạt ' + i + ' d=' + d); } }
 }
 console.log('strand-core: tất cả kiểm thử đạt');
