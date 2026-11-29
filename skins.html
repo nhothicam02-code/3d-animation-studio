@@ -28,7 +28,7 @@ h1,h2{margin:0 0 10px}h1{font-size:20px}h2{font-size:15px}
 .status{margin-top:8px;font-size:12px;color:var(--muted);min-height:16px}.status.good{color:var(--green)}.status.bad{color:var(--red)}
 .empty{color:var(--muted);padding:30px;text-align:center}
 .hide{display:none!important}
-#meCv{max-width:100%;border:1px solid var(--line);border-radius:10px;touch-action:none;cursor:crosshair;background:repeating-conic-gradient(#1b1d27 0 25%,#232634 0 50%) 0 0/16px 16px;display:block}
+#meCv{max-width:100%;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border:1px solid var(--line);border-radius:10px;touch-action:none;cursor:crosshair;background:repeating-conic-gradient(#1b1d27 0 25%,#232634 0 50%) 0 0/16px 16px;display:block}
 .me3{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}input[type=range]{padding:0}
 @media(max-width:800px){main{grid-template-columns:1fr}#list{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);max-height:240px}}
 </style>
@@ -106,13 +106,22 @@ function meSync() {
   const m = ME.m; $('meA').disabled = $('meMin').disabled = $('meF').disabled = !m;
   if (m) { $('meA').value = Math.round(m.a * 100); $('meMin').value = Math.round(m.min * 100); $('meF').value = Math.round(m.f * 100); }
   $('meAv').textContent = m ? Math.round(m.a * 100) + '%' : '—'; $('meMinv').textContent = m ? Math.round(m.min * 100) + '%' : '—'; $('meFv').textContent = m ? Math.round(m.f * 100) + '%' : '—'; $('meKv').textContent = Math.round(ME.k * 100) + '%';
+  for (const k of ['X', 'Y', 'W', 'H']) { const key = k.toLowerCase(); $('me' + k).value = m ? Math.round(m[key] * 1000) : (k === 'W' || k === 'H' ? 10 : 0); $('me' + k + 'v').textContent = m ? (m[key] * 100).toFixed(1) + '%' : '—'; }
   $('meSave').disabled = !m;
+}
+const meBox = () => ME.m || (ME.m = {x: 0.4, y: 0.6, w: 0.2, h: 0.12, a: 0.4, min: 0.06, f: 0.18});
+function meSet(key, v) {   // đặt x / y / w / h, giữ vùng nằm trong ảnh
+  const m = meBox(); m[key] = Math.max(0, Math.min(1, v));
+  if (key === 'x') m.x = Math.min(m.x, 1 - m.w); if (key === 'y') m.y = Math.min(m.y, 1 - m.h);
+  if (key === 'w') m.w = Math.max(0.01, Math.min(m.w, 1 - m.x)); if (key === 'h') m.h = Math.max(0.01, Math.min(m.h, 1 - m.y));
+  meDraw(); meSync();
 }
 async function mountMouth() {
   const s = cur(), e = s && s.expressions.find(x => x.id === St.me);
   if (!e) { St.me = ''; return; }
   const my = ++ME.tok, card = document.createElement('div'); card.className = 'card'; card.id = 'mouthEd';
   card.innerHTML = '<h2>🗣 Miệng nhép · ' + esc(e.name) + '</h2><div class="muted" style="margin-bottom:10px">Miệng trong ảnh biểu cảm là miệng <b>mở</b>. Kéo chuột trên ảnh để khoanh vùng quanh miệng (<b>khoanh rộng hơn miệng một chút, chừa da xung quanh</b>). Khi nói, vùng này co theo chiều dọc về <span style="color:var(--green)">đường môi khép</span> (nét xanh lá), khép lại rồi mở ra theo giọng. Kéo thanh “Độ mở” để xem thử.</div><canvas id="meCv"></canvas>' +
+    '<div class="muted" style="margin:10px 0 0">📱 Trên điện thoại: dùng 4 thanh dưới đây để đặt vùng (tự tạo vùng khi bạn kéo thanh đầu tiên), hoặc kéo ngón tay trên ảnh.</div><div class="me3"><div><label>Vị trí ngang (X) <b id="meXv"></b></label><input type="range" id="meX" min="0" max="1000"></div><div><label>Vị trí dọc (Y) <b id="meYv"></b></label><input type="range" id="meY" min="0" max="1000"></div><div><label>Rộng <b id="meWv"></b></label><input type="range" id="meW" min="10" max="1000"></div><div><label>Cao <b id="meHv"></b></label><input type="range" id="meH" min="10" max="1000"></div></div>' +
     '<div class="me3"><div><label>Độ mở (xem thử) <b id="meKv"></b></label><input type="range" id="meK" min="0" max="100" value="' + Math.round(ME.k * 100) + '"></div>' +
     '<div><label>Đường môi khép <b id="meAv"></b></label><input type="range" id="meA" min="0" max="100"></div>' +
     '<div><label>Độ khép tối đa (còn lại) <b id="meMinv"></b></label><input type="range" id="meMin" min="0" max="40"></div>' +
@@ -128,13 +137,15 @@ async function mountMouth() {
     ME.base = b; ME.ex = x; const sc = Math.min(1, 1024 / Math.max(b.width, b.height)); ME.cv.width = Math.round(b.width * sc); ME.cv.height = Math.round(b.height * sc);
   } catch (err) { card.insertAdjacentHTML('beforeend', '<div class="status bad">Không tải được ảnh nền / biểu cảm: ' + esc(err.message) + '</div>'); return; }
   const pos = ev => { const r = ME.cv.getBoundingClientRect(); return {x: Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width)), y: Math.min(1, Math.max(0, (ev.clientY - r.top) / r.height))}; };
-  ME.cv.onpointerdown = ev => { ME.cv.setPointerCapture(ev.pointerId); ME.drag = pos(ev); };
+  ME.cv.onpointerdown = ev => { try { ME.cv.setPointerCapture(ev.pointerId); } catch (e) {} ME.drag = pos(ev); ev.preventDefault(); };
   ME.cv.onpointermove = ev => {
     if (!ME.drag) return; const p = pos(ev), x0 = Math.min(ME.drag.x, p.x), y0 = Math.min(ME.drag.y, p.y), w = Math.abs(p.x - ME.drag.x), h = Math.abs(p.y - ME.drag.y);
     if (w < 0.01 || h < 0.01) return;
     ME.m = {a: 0.4, min: 0.06, f: 0.18, ...(ME.m || {}), x: x0, y: y0, w, h}; meDraw(); meSync();
   };
   ME.cv.onpointerup = ME.cv.onpointercancel = () => { ME.drag = null; };
+  for (const k of ['X', 'Y', 'W', 'H']) $('me' + k).oninput = ev => meSet(k.toLowerCase(), ev.target.value / 1000);
+  ME.cv.addEventListener('touchmove', ev => ev.preventDefault(), {passive: false});   // chặn cuộn trang khi kéo trên ảnh
   $('meK').oninput = ev => { ME.k = ev.target.value / 100; meDraw(); meSync(); };
   $('meA').oninput = ev => { if (ME.m) { ME.m.a = ev.target.value / 100; meDraw(); meSync(); } };
   $('meMin').oninput = ev => { if (ME.m) { ME.m.min = Math.max(0.01, ev.target.value / 100); meDraw(); meSync(); } };
