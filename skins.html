@@ -94,7 +94,7 @@ function meDraw() {
   ctx.clearRect(0, 0, W, H); ctx.drawImage(ME.base, 0, 0, W, H); ctx.drawImage(ME.ex, 0, 0, W, H);
   if (m && ME.k < 0.995) {   // xem thử: ảnh ghép (miệng mở) làm nguồn, vẽ lại vùng miệng đã co
     const src = document.createElement('canvas'); src.width = W; src.height = H; const sx = src.getContext('2d'); sx.drawImage(ME.base, 0, 0, W, H); sx.drawImage(ME.ex, 0, 0, W, H);
-    SK.squashMouth(ctx, src, ME.base, m, ME.k, ME.tmp);
+    SK.squashMouth(ctx, src, ME.base, m, ME.k, ME.tmp, St.mk === 'eye');
   }
   if (m) {
     const x = m.x * W, y = m.y * H, w = m.w * W, h = m.h * H;
