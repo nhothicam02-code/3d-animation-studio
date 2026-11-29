@@ -3,7 +3,7 @@
   "id": "himalaya-mx1cs2yg",
   "name": "Himalaya",
   "base": "thieu_nu_anime.character.json",
-  "updatedAt": "2026-11-29T17:01:14.072Z",
+  "updatedAt": "2026-11-29T17:16:47.492Z",
   "items": [
     {
       "id": "gx6cb6nf",
@@ -47,7 +47,9 @@
         "weight": 0.75,
         "drag": 0.31,
         "reach": 0.42,
-        "collide": true
+        "collide": true,
+        "body": 1,
+        "sway": 0.28
       }
     },
     {
@@ -77,7 +79,7 @@
             0
           ],
           "scale": 0.9,
-          "visible": true,
+          "visible": false,
           "file": {
             "name": "áo tay dài màu hồng.glb",
             "ext": "glb",
@@ -123,7 +125,7 @@
             0
           ],
           "scale": 1.88,
-          "visible": true,
+          "visible": false,
           "file": {
             "name": "toc xanh 1.glb",
             "ext": "glb",
