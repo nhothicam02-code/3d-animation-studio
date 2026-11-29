@@ -3,7 +3,7 @@
   "id": "himalaya-mx1cs2yg",
   "name": "Himalaya",
   "base": "thieu_nu_anime.character.json",
-  "updatedAt": "2026-11-29T17:22:17.828Z",
+  "updatedAt": "2026-11-29T19:19:06.408Z",
   "items": [
     {
       "id": "gx6cb6nf",
@@ -23,15 +23,15 @@
           "bone": "hips",
           "pos": [
             0.005,
-            -0.07,
-            -0.025
+            -0.09,
+            -0.02
           ],
           "rot": [
             9,
             0,
             0
           ],
-          "scale": 1.57,
+          "scale": 1.59,
           "visible": true,
           "file": {
             "name": "vay ngan xoe chu A.glb",
@@ -53,10 +53,10 @@
       }
     },
     {
-      "id": "g0y31er3",
+      "id": "g4eeb25h",
       "slot": "outer",
       "preset": "import",
-      "name": "áo tay dài màu hồng",
+      "name": "aobalo8",
       "color": "#ffffff",
       "color2": "#ffffff",
       "blend": 0,
@@ -64,13 +64,13 @@
       "visible": true,
       "pieces": [
         {
-          "uid": "p63oi0ul",
+          "uid": "pb63jtme",
           "part": "file",
-          "label": "áo tay dài màu hồng",
+          "label": "aobalo8",
           "bone": "spine2",
           "pos": [
             0,
-            0.005,
+            0,
             0
           ],
           "rot": [
@@ -78,74 +78,16 @@
             0,
             0
           ],
-          "scale": 0.9,
+          "scale": 1,
           "visible": true,
           "file": {
-            "name": "áo tay dài màu hồng.glb",
-            "ext": "glb",
-            "path": "library/assets/outer/ao1-mx1fyjasmdb.glb",
-            "lib": "ao1-mx1fyjasmdb"
+            "name": "aobalo8.fbx",
+            "ext": "fbx",
+            "path": "library/assets/outer/aobalo8-mx27vnjqh5o.fbx",
+            "lib": "aobalo8-mx27vnjqh5o"
           }
         }
-      ],
-      "phys": {
-        "on": true,
-        "stiff": 0.4,
-        "weight": 1,
-        "drag": 0.12,
-        "reach": 0.3,
-        "collide": true,
-        "body": 1
-      }
-    },
-    {
-      "id": "giecodxf",
-      "slot": "hair",
-      "preset": "import",
-      "name": "toc xanh 1",
-      "color": "#ffffff",
-      "color2": "#ffffff",
-      "blend": 0,
-      "blendMode": "mix",
-      "visible": true,
-      "pieces": [
-        {
-          "uid": "pg342ocf",
-          "part": "file",
-          "label": "toc xanh 1",
-          "bone": "head",
-          "pos": [
-            0,
-            -0.055,
-            -0.12
-          ],
-          "rot": [
-            0.5,
-            7,
-            0
-          ],
-          "scale": 1.88,
-          "visible": true,
-          "file": {
-            "name": "toc xanh 1.glb",
-            "ext": "glb",
-            "path": "library/assets/hair/toc-mwxoeztj2o0.glb",
-            "lib": "toc-mwxoeztj2o0"
-          }
-        }
-      ],
-      "phys": {
-        "on": true,
-        "stiff": 0,
-        "weight": 0.2,
-        "drag": 0.21,
-        "reach": 0.26,
-        "collide": true,
-        "sway": 0.16,
-        "flip": false,
-        "rootFree": 0.7,
-        "body": 0.98
-      }
+      ]
     }
   ],
   "body": {},
