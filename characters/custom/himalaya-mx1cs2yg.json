@@ -3,7 +3,7 @@
   "id": "himalaya-mx1cs2yg",
   "name": "Himalaya",
   "base": "thieu_nu_anime.character.json",
-  "updatedAt": "2026-11-29T05:02:27.898Z",
+  "updatedAt": "2026-11-29T05:17:18.341Z",
   "items": [
     {
       "id": "gtewo6ly",
@@ -41,6 +41,51 @@
           }
         }
       ]
+    },
+    {
+      "id": "gx6cb6nf",
+      "slot": "skirt",
+      "preset": "import",
+      "name": "vay ngan xoe chu A",
+      "color": "#ffffff",
+      "color2": "#ffffff",
+      "blend": 0,
+      "blendMode": "mix",
+      "visible": true,
+      "pieces": [
+        {
+          "uid": "p4sbtfk2",
+          "part": "file",
+          "label": "vay ngan xoe chu A",
+          "bone": "hips",
+          "pos": [
+            0.005,
+            -0.07,
+            -0.005
+          ],
+          "rot": [
+            3.5,
+            0,
+            0
+          ],
+          "scale": 1.51,
+          "visible": true,
+          "file": {
+            "name": "vay ngan xoe chu A.glb",
+            "ext": "glb",
+            "path": "library/assets/skirt/vay1-mx1dor2aw9l.glb",
+            "lib": "vay1-mx1dor2aw9l"
+          }
+        }
+      ],
+      "phys": {
+        "on": true,
+        "stiff": 0,
+        "weight": 0.75,
+        "drag": 0.31,
+        "reach": 0.42,
+        "collide": true
+      }
     }
   ],
   "skin": {
