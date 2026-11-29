@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-console.info('[cloth-physics] build phys5 (va chạm bằng mesh thân nhân vật + giữ chặt chỏm tóc)');
+console.info('[cloth-physics] build phys6 (va chạm bằng mesh thân nhân vật + giữ chặt chỏm tóc + giải va chạm cuối khung / tâm ô cho váy)');
 import {getBodyCollider} from './body-collider.js';
 import {STRAND_K, STRAND_ROOT_LO, STRAND_ROOT_HI, makeStrand, setStiffness, resetStrand, refreshLen, substep, strandQuats, fitStrand} from './strand-core.js?v=phys5';
 
@@ -48,7 +48,9 @@ function unitsPerMeter(rig) {
 }
 /* ---------------- Va chạm: dùng CHÍNH MESH THÂN nhân vật (js/body-collider.js) ---------------- */
 const MARGIN_M = 0.015;   // lớp đệm giữa mặt thân và trang phục (mét), nhân với `body`
-const MAX_PUSH_M = 0.03;  // mỗi lần va chạm chỉ đẩy tối đa 3 cm
+const MAX_PUSH_M = 0.03;  // mỗi lần va chạm trong substep chỉ đẩy tối đa 3 cm (êm, không giật)
+const HARD_PUSH_M = 0.12; // lượt giải quyết CUỐI mỗi khung: được đẩy tới 12 cm → thân vung nhanh / khung hình thưa (24–30 fps) / khung bị bỏ qua không còn xuyên vải
+const HARD_ITERS = 3;
 const SLACK_M = 0.002;    // dung sai so với khoảng cách ở dáng gốc: đồ ôm sát không bị đẩy phồng, nhưng cũng không được lún sâu hơn dáng gốc
 let FRAME = 0;
 /** Collider của nhân vật, đã skin theo xương khung này; null nếu nhân vật không có mesh skin nào. */
@@ -61,6 +63,7 @@ const needGap = (gap, sc, uPM, body, slack = SLACK_M) => Math.min(MARGIN_M * uPM
 const centerScale = cw => { const e = cw.elements; return Math.hypot(e[0], e[1], e[2]); };
 const _m = V(), _m0 = V(), _d = V();
 const EDGE_H = [0.25, 0.5, 0.75], EDGE_V = [0.5];
+const CELL_PTS = [[0.5, 0.5], [0.25, 0.5], [0.75, 0.5], [0.5, 0.25], [0.5, 0.75]];   // điểm kiểm tra trong ô lưới (u: ngang, v: dọc)
 
 /* ---------------- 1) Lưới hạt cho đồ cứng ---------------- */
 const GLSL_DECL = `
@@ -224,13 +227,12 @@ class ClothGrid {
     else {
       this.acc += dt;
       const n = Math.min(MAX_STEPS, Math.floor(this.acc / H)); this.acc = n === MAX_STEPS ? 0 : this.acc - n * H;
-      if (n) {
-        if (col) {   // độ sâu tối thiểu của từng hạt so với mặt thân: đơn vị center → thế giới
-          const sc = centerScale(cw), body = clamp(p.body === undefined ? 1 : p.body, 0.5, 2);
-          for (let q = 0; q < N * M; q++) this.req[q] = needGap(this.gap[q], sc, uPM, body);
-        }
-        for (let s = 0; s < n; s++) this.sub(uPM);
+      if (col) {   // độ sâu tối thiểu của từng hạt so với mặt thân: đơn vị center → thế giới (tính MỖI khung, kể cả khung không có substep)
+        const sc = centerScale(cw), body = clamp(p.body === undefined ? 1 : p.body, 0.5, 2);
+        for (let q = 0; q < N * M; q++) this.req[q] = needGap(this.gap[q], sc, uPM, body);
       }
+      for (let s = 0; s < n; s++) this.sub(uPM);
+      if (col) this.resolve();   // khung nào cũng kết thúc bằng một lượt va chạm với thân Ở TƯ THẾ HIỆN TẠI
     }
     // độ lệch (thế giới) → không gian center → uniform cho shader
     const inv = new THREE.Matrix3().setFromMatrix4(new THREE.Matrix4().copy(cw).invert());
@@ -264,7 +266,7 @@ class ClothGrid {
   }
   /** Một lượt va chạm: giới hạn biên độ → đẩy hạt ra khỏi mặt mesh thân → (lượt 1) giữ hàng sát eo không hở cạp → đẩy điểm giữa cạnh lưới.
    *  Va chạm luôn là bước CUỐI của substep (lượt 2) nên hông / đùi / tay khi cử động mạnh không còn bị kéo ngược vào trong. */
-  collide(waistClamp) {
+  collide(waistClamp, pushM = MAX_PUSH_M) {
     const N = CLOTH_N, M = CLOTH_M, {P, T, p, col, req} = this;
     const maxR = Math.max(p.reach, 0.02) * (this.uPM || 1);
     for (let j = 1; j < M; j++) {
@@ -273,7 +275,7 @@ class ClothGrid {
         _d.subVectors(a, T[idx]); const l = _d.length();
         const lim = maxR * (0.2 + 0.8 * (j - 1) / (M - 2));
         if (l > lim && waistClamp) a.copy(T[idx]).addScaledVector(_d, lim / l);
-        if (col) col.pushVec(a, req[idx], this.uPM * MAX_PUSH_M);
+        if (col) col.pushVec(a, req[idx], this.uPM * pushM);
         if (waistClamp && j <= 2) {
           _d.subVectors(a, T[idx]); const l2 = _d.length(), lim2 = lim * (j === 1 ? 0.5 : 0.8);
           if (l2 > lim2) a.copy(T[idx]).addScaledVector(_d, lim2 / l2);
@@ -282,10 +284,14 @@ class ClothGrid {
     }
     if (col) for (let j = 1; j < M; j++) for (let i = 0; i < N; i++) {
       const a = j * N + i;
-      this.edge(a, j * N + (i + 1) % N, EDGE_H);
-      if (j < M - 1) this.edge(a, (j + 1) * N + i, EDGE_V);
+      this.edge(a, j * N + (i + 1) % N, EDGE_H, pushM);
+      if (j < M - 1) this.edge(a, (j + 1) * N + i, EDGE_V, pushM);
+      if (j < M - 1) this.cell(a, j * N + (i + 1) % N, (j + 1) * N + i, (j + 1) * N + (i + 1) % N, pushM);
     }
   }
+  /** Lượt giải quyết cuối khung: thân đã dịch / vung xa hơn 3 cm so với khung trước (khung thưa, xoay mạnh, đá chân) thì lượt va chạm êm trong substep không đẩy kịp → lộ da.
+   *  Ở đây cho đẩy xa hơn và lặp vài lần; hạt chỉ bị đẩy khi thực sự lún vào thân nên lúc bình thường không đổi gì. */
+  resolve() { for (let it = 0; it < HARD_ITERS; it++) this.collide(false, HARD_PUSH_M); }
   /** Làm mịn độ lệch (P − T) giữa các hạt kề nhau (ngang + dọc; hàng 0 ghim có độ lệch 0). Chạy TRƯỚC va chạm nên không làm vải lún vào người. */
   smooth() {
     const N = CLOTH_N, M = CLOTH_M, {P, T, D} = this, s = SMOOTH;
@@ -302,13 +308,30 @@ class ClothGrid {
   }
   /** Các điểm giữa cạnh lưới cũng không được lọt vào thân (mesh nằm giữa hai hạt được nội suy nên nếu chỉ xét hạt thì thịt vẫn lòi ra giữa hai hạt).
    *  Cạnh ngang (rộng nhất ở gấu váy) xét 3 điểm 1/4, 1/2, 3/4; cạnh dọc xét điểm giữa. */
-  edge(a, b, ts) {
-    const {P, col, req} = this, rq = Math.min(req[a], req[b]), mp = this.uPM * MAX_PUSH_M;
+  edge(a, b, ts, pushM = MAX_PUSH_M) {
+    const {P, col, req} = this, rq = Math.min(req[a], req[b]), mp = this.uPM * pushM;
     for (const t of ts) {
       _m.lerpVectors(P[a], P[b], t); _m0.copy(_m);
       if (!col.pushVec(_m, rq, mp)) continue;
       _m.sub(_m0).multiplyScalar(0.9);
       P[a].add(_m); P[b].add(_m);
+    }
+  }
+  /** Tâm ô lưới (nội suy song tuyến của 4 hạt): đùi vung xuyên qua giữa ô thì cả 4 hạt góc và điểm giữa cạnh đều nằm ngoài thân nhưng mặt vải ở giữa ô vẫn lọt vào thịt.
+   *  Kiểm tra tâm ô và 4 điểm 1/4 trong ô, đẩy 4 hạt góc theo cùng một vectơ. Hàng 0 (ghim vào eo) không bị đẩy. */
+  cell(a, b, c, d, pushM = MAX_PUSH_M) {
+    const {P, col, req} = this, rq = Math.min(req[a], req[b], req[c], req[d]), mp = this.uPM * pushM;
+    for (const [u, v] of CELL_PTS) {
+      const wa = (1 - u) * (1 - v), wb = u * (1 - v), wc = (1 - u) * v, wd = u * v;
+      _m.set(P[a].x * wa + P[b].x * wb + P[c].x * wc + P[d].x * wd, P[a].y * wa + P[b].y * wb + P[c].y * wc + P[d].y * wd, P[a].z * wa + P[b].z * wb + P[c].z * wc + P[d].z * wd);
+      _m0.copy(_m);
+      if (!col.pushVec(_m, rq, mp)) continue;
+      _m.sub(_m0);
+      const fa = a < CLOTH_N ? 0 : 1, fb = b < CLOTH_N ? 0 : 1, fc = c < CLOTH_N ? 0 : 1, fd = d < CLOTH_N ? 0 : 1;   // hàng 0 đứng yên → phần đẩy dồn cho các hạt còn lại
+      const s = wa * fa + wb * fb + wc * fc + wd * fd;
+      if (s < 1e-6) continue;
+      const k = 0.9 / s;   // chia theo trọng số: tâm ô dời đúng bằng vectơ đẩy
+      if (fa) P[a].addScaledVector(_m, k); if (fb) P[b].addScaledVector(_m, k); if (fc) P[c].addScaledVector(_m, k); if (fd) P[d].addScaledVector(_m, k);
     }
   }
   /** Ràng buộc không giãn quá 4% độ dài gốc (độ dài gốc lấy theo vị trí đích hiện tại). */
