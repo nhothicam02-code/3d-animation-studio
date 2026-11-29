@@ -42,7 +42,7 @@ function unitsPerMeter(rig) {
   return d > 1e-4 ? d / 1.5 : 1;   // đầu ↔ cổ chân ≈ 1,5 m
 }
 /** Hình trụ va chạm (capsule) bám theo xương: đùi, cẳng chân, hông. Bán kính tính bằng mét. */
-const COLLIDERS = [['lUp', 'lLeg', 0.095], ['lLeg', 'lFoot', 0.06], ['rUp', 'rLeg', 0.095], ['rLeg', 'rFoot', 0.06], ['hips', 'spine', 0.14]];
+const COLLIDERS = [['lUp', 'lLeg', 0.095], ['lLeg', 'lFoot', 0.06], ['rUp', 'rLeg', 0.095], ['rLeg', 'rFoot', 0.06], ['hips', 'spine', 0.14], ['hips', 'lUp', 0.11], ['hips', 'rUp', 0.11]];   // 2 capsule cuối phủ phần hông / mông bên hông
 /** Tóc / đuôi cần thêm đầu, cổ, thân và tay để không xuyên vào người. */
 const STRAND_COLLIDERS = [['hips', 'spine', 0.14], ['spine', 'spine1', 0.14], ['spine1', 'spine2', 0.145], ['spine2', 'neck', 0.15], ['neck', 'head', 0.06], ['head', 'headTop', 0.1],
   ['lArm', 'lFore', 0.05], ['rArm', 'rFore', 0.05], ['lUp', 'lLeg', 0.095], ['lLeg', 'lFoot', 0.06], ['rUp', 'rLeg', 0.095], ['rLeg', 'rFoot', 0.06]];
@@ -61,18 +61,20 @@ function closest(cap, p, out) {
   return out.copy(cap.a).addScaledVector(_ab, t);
 }
 /** Đẩy điểm p ra khỏi các capsule.
- *  Đồ ôm sát (vị trí đích nằm sẵn trong capsule) thì bỏ qua capsule đó — NHƯNG chỉ khi hạt đó chưa từng thấy đích nằm ngoài.
- *  Trước đây xét lại mỗi khung: khi đùi vung ra trước, đích của vạt váy "lọt vào" capsule → bị coi là ôm sát → bỏ qua → đùi xuyên váy.
- *  `free` (Uint8Array) lưu cờ "đã từng ở ngoài → luôn va chạm", `base` là vị trí đầu của hạt trong mảng đó. */
+ *  `free` (Float32Array, mỗi hạt × capsule một ô) nhớ khoảng cách XA NHẤT từ vị trí đích tới trục capsule từng thấy.
+ *  Bán kính va chạm = min(bán kính capsule, 97% khoảng cách đó):
+ *   - đồ rộng (váy xoè): luôn đẩy ra đúng bán kính capsule;
+ *   - đồ ôm sát (váy sát hông): không bị đẩy phồng ra, nhưng cũng KHÔNG cho chui sâu hơn độ dày lúc đứng yên
+ *     (bản cũ miễn va chạm hẳn → hông / đùi xuyên qua váy khi cử động mạnh).
+ *  Phải nhớ giá trị lớn nhất chứ không xét từng khung: đùi vung lên làm đích "lọt" vào capsule trong chốc lát. */
 function pushOut(p, target, caps, margin, free, base = 0) {
   for (let ci = 0; ci < caps.length; ci++) {
-    const c = caps[ci], r = c.rw + margin;
-    if (free) {
-      if (!free[base + ci]) {
-        if (closest(c, target, _c).distanceTo(target) < r * 1.02) continue;
-        free[base + ci] = 1;
-      }
-    } else if (closest(c, target, _c).distanceTo(target) < r * 1.02) continue;
+    const c = caps[ci];
+    let r = c.rw + margin;
+    const dT = closest(c, target, _c).distanceTo(target);
+    if (free) { if (dT > free[base + ci]) free[base + ci] = dT; r = Math.min(r, free[base + ci] * 0.97); }
+    else if (dT < r * 1.02) continue;
+    if (r < 1e-4) continue;
     closest(c, p, _c);
     _d.subVectors(p, _c);
     const len = _d.length();
@@ -118,7 +120,7 @@ class ClothGrid {
     this.off = Array.from({length: n}, V);
     this.U = {uCenterW: {value: new THREE.Matrix4()}, uCenterInv: {value: new THREE.Matrix4()}, uGrid: {value: new THREE.Vector4(0, 0, 0, 1)}, uOff: {value: this.off}};
     this.rest = Array.from({length: n}, V); this.P = Array.from({length: n}, V); this.Q = Array.from({length: n}, V); this.T = Array.from({length: n}, V);
-    this.k = new Array(CLOTH_M).fill(0); this.caps = makeColliders(rig); this.free = new Uint8Array(n * this.caps.length);
+    this.k = new Array(CLOTH_M).fill(0); this.caps = makeColliders(rig); this.free = new Float32Array(n * this.caps.length);
     this.acc = 0; this.fresh = true; this.anchor = V(); this.ready = false; this.dirtyAt = 0; this.ok = true;
     this.relUpdate(true);
     this.scan();
@@ -247,8 +249,9 @@ class ClothGrid {
     const margin = 0.02 * uPM, nc = caps.length;
     for (let j = 1; j < M; j++) for (let i = 0; i < N; i++) {
       const idx = j * N + i, a = P[idx];
-      _d.subVectors(a, T[idx]); const l = _d.length();   // biên độ tối đa
-      if (l > maxR) a.copy(T[idx]).addScaledVector(_d, maxR / l);
+      _d.subVectors(a, T[idx]); const l = _d.length();   // biên độ tối đa: nhỏ ở hàng sát eo / hông, lớn dần tới gấu váy
+      const lim = maxR * (0.2 + 0.8 * (j - 1) / (M - 2));
+      if (l > lim) a.copy(T[idx]).addScaledVector(_d, lim / l);
       if (p.collide && nc) pushOut(a, T[idx], caps, margin, this.free, idx * nc);
     }
     // đùi nằm lọt giữa hai hạt kề nhau vẫn xuyên được mặt vải → đẩy luôn điểm giữa của mỗi cạnh lưới
@@ -427,6 +430,9 @@ class StrandChain {
         if (!Number.isFinite(P[3 * SK - 1] + P[0])) { resetStrand(S); this.time = 0; }
       }
     }
+    // Luôn ghim gốc theo đầu, kể cả khung không chạy bước mô phỏng nào (màn không đúng 60Hz, rớt khung):
+    // nếu không, gốc tóc đứng yên trong khi đầu lắc → cả mảng tóc quanh đỉnh đầu lệch đi 1 khung → lòi da đầu thoáng qua.
+    for (let j = 0; j < 3; j++) { P[j] = T[j]; S.Q[j] = T[j]; }
     // vị trí hạt (thế giới) → không gian center → uniform cho shader
     _sInv.copy(cw).invert();
     for (let i = 0; i < SK; i++) {
