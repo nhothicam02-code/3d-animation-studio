@@ -22,7 +22,7 @@
    ============================================================ */
 
 const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-const clampS = v => Math.min(2.5, Math.max(0.3, v));
+const clampS = v => Math.min(4, Math.max(0.01, v));   // thanh kéo 1–200 %; k × ngang/dày/cao có thể nhân lên tới 4 lần
 
 /* ---------- ma trận 4x4 (cột trước, như three.js) ---------- */
 const mul = (a, b) => { const o = new Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = s; } return o; };
@@ -244,12 +244,12 @@ const pct = v => Math.round(getF({v}, 'v') * 100) + '%';
 
 /**
  * Dựng giao diện vào `host`. `shape` được sửa trực tiếp.
- * opts: avail (mảng id vùng dùng được; mặc định tất cả) · onInput(shape) khi đang kéo · onChange(shape) khi thả/lưu · min, max (%, mặc định 60–140)
+ * opts: avail (mảng id vùng dùng được; mặc định tất cả) · onInput(shape) khi đang kéo · onChange(shape) khi thả/lưu · min, max (%, mặc định 1–200)
  * Trả về {refresh(), destroy()}.
  */
 export function mountBodyPanel(host, shape, opts = {}) {
   if (!document.getElementById('bs-css')) { const st = document.createElement('style'); st.id = 'bs-css'; st.textContent = CSS; document.head.appendChild(st); }
-  const avail = new Set(opts.avail || BODY_REGIONS.map(r => r.id)), min = opts.min || 60, max = opts.max || 140;
+  const avail = new Set(opts.avail || BODY_REGIONS.map(r => r.id)), min = opts.min || 1, max = opts.max || 200;
   const rows = BODY_REGIONS.filter(r => avail.has(r.id));
   const slider = (rid, f, val) => `<input type="range" data-bs-r="${rid}" data-bs-f="${f}" min="${min}" max="${max}" step="1" value="${Math.round(val * 100)}">`;
   const html = () => `<div class="bs"><div class="bs-top"><span>Kéo thanh để thu / phóng từng vùng của thân. Đồ mặc giữ nguyên, trừ đồ bật “Co giãn theo cơ thể”.</span><button type="button" data-bs-all>↺ Đặt lại hết</button></div>` +
