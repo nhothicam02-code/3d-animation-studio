@@ -60,7 +60,7 @@ import * as M from './js/model-loader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {clone as skClone} from 'three/addons/utils/SkeletonUtils.js';
 import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
-import * as K from './js/character-kit.js';
+import * as K from './js/character-kit.js?v=phys3';
 import * as FX from './js/fx-kit.js';
 import * as SK from './js/skin-kit.js';
 import * as ENVK from './js/env-kit.js?v=pzoom3';
@@ -252,6 +252,12 @@ async function dressCustom(o,ch,mats,my){
   const rt=K.mountPiece(g,p,rig);
   if(!rt){warn.push((g.name||'đồ')+' › '+(p.label||p.part)+': không gắn được vào xương');continue}
   rt.content.traverse(n=>{if(n.isMesh&&n.material)mats.push(...[].concat(n.material))})}   // để chỉnh độ mờ cả đồ
+ {const on=groups.filter(g=>g.phys&&g.phys.on),rows=[];
+  for(const g of on){const i=K.physInfo(g),n=i.grid+i.strand+i.bones,nm=g.name||g.slot||'đồ';rows.push({bo:nm,slot:g.slot,luoi_vai:i.grid,chuoi_toc_duoi:i.strand,xuong_rieng:i.bones,khong_mo_phong:i.none,dung_yen:i.compact});
+   if(!n)warn.push(nm+': đã tick vật lý nhưng CHƯA mô phỏng được — đồ skin không có xương riêng (thêm xương vạt / tóc trong Blender rồi xuất lại)');
+   else if(i.none)warn.push(nm+': '+i.none+' mảnh là đồ skin không có xương riêng nên không mô phỏng');
+   else if(i.compact&&i.compact>=n)warn.push(nm+': mảnh quá tròn / ngắn nên đứng yên (mũ tóc ôm đầu, pompom…)')}
+  console.info('[studio] vật lý của '+ch.name+': '+(on.length?on.length+' bộ đã tick':'không có bộ nào tick vật lý trong file nhân vật'));if(rows.length)console.table(rows)}
  return res}
 /* Hộp bao CHÍNH XÁC của nhân vật có xương: cập nhật ma trận + skeleton rồi tính lại hộp bao của SkinnedMesh (three.js cache hộp này, nếu tính sớm/sai thì pivot lệch). */
 function bodyBox(o){o.updateMatrixWorld(true);o.traverse(n=>{if(n.isSkinnedMesh&&n.skeleton&&typeof n.computeBoundingBox==='function'){n.skeleton.update();n.boundingBox=null;n.computeBoundingBox()}});return new THREE.Box3().setFromObject(o)}

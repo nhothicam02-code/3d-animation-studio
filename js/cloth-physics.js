@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+console.info('[cloth-physics] build phys3 (fix: không huỷ vật lý khi chưa gắn scene)');
 import {STRAND_K, makeStrand, setStiffness, resetStrand, refreshLen, substep, strandQuats, fitStrand} from './strand-core.js';
 
 /**
