@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import * as K from './character-kit.js';
 import * as F from './face-kit.js';
+import * as PM from './face-meshes.js';
 
 /* ============================================================
    Chạy biểu cảm của nhân vật Custom bên ngoài trang Custom (dùng trong Studio / xuất video).
@@ -65,12 +66,7 @@ export function framesOf(partId, L, lib = LIB) {
    Bộ miệng nhép = thư mục faces/mouth/<tên>/ có các ảnh xếp từ KHÉP → MỞ TO theo số thứ tự (01 khép, 02 hé, 03 mở vừa, 04 mở to…).
    Số khung bất kỳ (≥2) đều được; mức mở 0..1 được chia đều cho các khung (dưới LIP_CLOSED coi là khép). */
 export const LIP_SET = 'nhep';
-const LIP_CLOSED = 0.1;
-export function lipFrame(n, open) {
-  if (n <= 1) return 0;
-  const o = Math.max(0, Math.min(1, +open || 0));
-  return o < LIP_CLOSED ? 0 : Math.min(n - 1, 1 + Math.floor((o - LIP_CLOSED) / ((1 - LIP_CLOSED) / (n - 1))));
-}
+export const lipFrame = PM.lipFrame;
 /** Tên keyshape “mở miệng” thường gặp (ARKit / VRM / Blender tự đặt) — dùng khi biểu cảm là keyshape. */
 export const LIP_MORPHS = ['jawOpen', 'mouthOpen', 'MouthOpen', 'viseme_aa', 'aa', 'A', 'Fcl_MTH_A', 'mouth_open'];
 
@@ -110,6 +106,8 @@ function mountPlanes(head, wrap, fit) {
     m.renderOrder = 20 + i; m.visible = false; m.rotation.order = 'YXZ'; anchor.add(m); return m;
   });
   const o = {
+    meshes: () => (pd ? pd.found() : {}),
+    setPacks(p) { if (pd) { pd.setPacks(p); if (PLIB) for (const n of PM.emotionsOf(PLIB, p)) { const v = virtual(n); if (!list.includes(v)) list.push(v); } } },
     setFit(f) { anchor.position.set(0, (+f.y || 0) * H, (+f.z || 0) * H); anchor.scale.setScalar(Math.max(0.01, (+f.s || 0.9) * H)); },
     update(e, t, alpha, lip) {
       const layers = e && e.v === 2 ? e.layers : null;
@@ -142,10 +140,12 @@ function mountPlanes(head, wrap, fit) {
 /* ---------------- Bộ chạy biểu cảm của một nhân vật ---------------- */
 export function createFaceRuntime({model, wrap, rig, doc}) {
   const list = (Array.isArray(doc && doc.expressions) ? doc.expressions : [])
-    .filter(Boolean).map(x => (x.v === 2 ? x : F.upgradeExpr(x))).filter(x => x && x.id);
-  if (!list.length) return null;
+    .filter(Boolean).map(x => (x.v === 2 || x.v === 3 ? x : F.upgradeExpr(x))).filter(x => x && x.id);
+  const packsDoc = (doc && doc.facePacks) || {}, hasPacks = PM.PACK_PARTS.some(p => packsDoc[p.id]);
+  if (!list.length && !hasPacks) return null;
   const fit = {...F.FACE_FIT, ...((doc && doc.face) || {})}, byId = new Map(list.map(e => [e.id, e]));
-  const isV2 = e => !!e && e.v === 2, isKs = e => !!e && !isV2(e) && F.exprMode(e) === 'keyshape';
+  const isV2 = e => !!e && e.v === 2, isV3 = e => !!e && e.v === 3, isLegacy = e => !isV2(e) && !isV3(e);
+  const isKs = e => !!e && isLegacy(e) && F.exprMode(e) === 'keyshape';
 
   let head = null;
   try { head = rig.bone('head'); } catch (err) { /* thử cách khác */ }
@@ -153,21 +153,33 @@ export function createFaceRuntime({model, wrap, rig, doc}) {
   if (!head) model.traverse(o => { if (!head && o.isBone && /head/i.test(o.name) && !/top|end|nub/i.test(o.name)) head = o; });
 
   // chỉ nạp thư viện faces/ khi có biểu cảm không lưu sẵn đường dẫn ảnh
-  const needLib = list.some(e => isV2(e)
+  const needLib = list.some(e => isV3(e) ? false : isV2(e)
     ? Object.values(e.layers || {}).some(L => L && !(L.frames && L.frames.length) && L.set)
     : !isKs(e) || !!(e.parts && e.parts.mask));
   if (needLib) faceLib();
 
   const planes = head && list.some(isV2) ? mountPlanes(head, wrap, fit) : null;
   let overlay = null;
-  if (list.some(e => !isV2(e))) { try { overlay = F.mountFaceOverlay(rig, fit); } catch (err) { overlay = null; } }
+  if (list.some(isLegacy)) { try { overlay = F.mountFaceOverlay(rig, fit); } catch (err) { overlay = null; } }
+  // mesh rời (mesh_brows / mesh_eyes / mesh_nose / mesh_mouth) — biểu cảm v3, kiểu chọn ở doc.facePacks
+  const pd = (hasPacks || list.some(isV3)) ? PM.createPackDriver(model, packsDoc) : null;
+  if (!list.length && (!pd || !Object.values(pd.found()).some(Boolean))) { if (pd) pd.dispose(); return null; }   // không có biểu cảm và model không có mesh mặt rời
+  let PLIB = null;
+  const IDLE = PM.idleExpr();
+  // biểu cảm ảo 'emo:<cảm xúc>' lấy theo kiểu mắt/mày/mũi/miệng nhân vật đã chọn ở Custom (không cần lưu biểu cảm riêng)
+  const virtual = name => { const id = 'emo:' + name; let v = byId.get(id); if (!v) { v = PM.virtualExpr(name); byId.set(id, v); } return v; };
+  const ready = pd ? PM.packLib().then(l => {
+    PLIB = l;
+    for (const name of PM.emotionsOf(l, pd.getPacks())) { const v = virtual(name); if (!list.includes(v)) list.push(v); }
+  }).catch(() => {}) : Promise.resolve();
   const SH = list.some(isKs) ? F.createShapeDriver() : null;
   if (SH) SH.setModel(model);
 
   return {
     list,
-    has: id => byId.has(id),
-    get: id => byId.get(id) || null,
+    has: id => byId.has(id) || (pd && String(id).startsWith('emo:')),
+    get: id => byId.get(id) || (pd && String(id).startsWith('emo:') ? virtual(String(id).slice(4)) : null),
+    ready,
     setFit(f) { Object.assign(fit, f); if (planes) planes.setFit(fit); if (overlay) overlay.setFit(fit); },
     /** e = biểu cảm (hoặc null để tắt) · t = giây kể từ lúc biểu cảm bắt đầu · alpha 0..1 (vào/ra mượt, độ đậm)
      *  lip = null | {open: 0..1, set?: tên bộ miệng nhép} — mức mở miệng khi nhân vật đang nói. */
@@ -175,9 +187,10 @@ export function createFaceRuntime({model, wrap, rig, doc}) {
       if (lip && !LIB) faceLib();      // cần danh sách bộ ảnh để tìm bộ nhép
       const v2 = isV2(e), ks = isKs(e), a = Math.max(0, Math.min(1, alpha));
       if (planes) planes.update(v2 ? e : null, t, a, lip);
+      if (pd) pd.update(isV3(e) ? e : IDLE, t, isV3(e) ? a : 1, PLIB || PM.emptyPackLib(), lip);   // không có biểu cảm → mặt mặc định (binh-thuong + chớp mắt)
       if (overlay) {
-        overlay.update(e && !v2 ? e : null, LIB || F.emptyLib(), t);
-        if (e && !v2) overlay.mesh.material.opacity = a;
+        overlay.update(e && isLegacy(e) ? e : null, LIB || F.emptyLib(), t);
+        if (e && isLegacy(e)) overlay.mesh.material.opacity = a;
       }
       if (SH) {
         if (ks) {
@@ -190,7 +203,8 @@ export function createFaceRuntime({model, wrap, rig, doc}) {
     },
     /** Tải trước toàn bộ ảnh của một biểu cảm (gọi trước khi xuất video để không thiếu khung). */
     async preload(id) {
-      const e = byId.get(id); if (!e) return;
+      const e = byId.get(id) || (pd && String(id).startsWith('emo:') ? virtual(String(id).slice(4)) : null); if (!e) return;
+      if (isV3(e)) { if (pd) { PLIB = await PM.packLib(); await pd.preload(e, PLIB); } return; }
       if (needLib) await faceLib();
       if (isV2(e)) {
         const ps = [];
@@ -211,6 +225,7 @@ export function createFaceRuntime({model, wrap, rig, doc}) {
     },
     dispose() {
       if (planes) planes.dispose();
+      if (pd) pd.dispose();
       if (overlay) overlay.dispose();
       if (SH) SH.release();
     }
