@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-console.info('[cloth-physics] build phys10 (tóc mái nhúc nhích được + thanh vẫy cho mọi loại đồ; va chạm bằng mesh thân nhân vật + giữ chặt chỏm tóc + giải va chạm cuối khung / tâm ô cho váy)');
+console.info('[cloth-physics] build phys11 (tóc mái nhúc nhích được + thanh vẫy cho mọi loại đồ; va chạm bằng mesh thân nhân vật + giữ chặt chỏm tóc + giải va chạm cuối khung / tâm ô cho váy)');
 import {getBodyCollider} from './body-collider.js?v=col2';
-import {STRAND_K, rootRange, makeStrand, setStiffness, resetStrand, refreshLen, substep, strandQuats, fitStrand} from './strand-core.js?v=phys10';
+import {STRAND_K, rootRange, makeStrand, setStiffness, resetStrand, refreshLen, substep, strandQuats, fitStrand} from './strand-core.js?v=phys11';
 
 /**
  * Vật lý vải / tóc / đuôi cho đồ mặc (chạy trên CPU, rất nhẹ, hiển thị bằng vertex shader):
@@ -58,7 +58,7 @@ function colliderOf(rig, uPM) { const c = getBodyCollider(rig); return c.update(
 /** Gốc của hệ toạ độ `center` ở dáng gốc, trong hệ toạ độ rig.rest (vị trí xương gắn + center.position). null nếu không rõ. */
 function restOrigin(rt, rig) { const hb = rt.holder && rt.holder.parent, hp = hb && rig.rest && rig.rest.get(hb); return hp ? V().copy(hp.pos).add(rt.center.position) : null; }
 /** Độ sâu tối thiểu (thế giới) so với mặt thân cho một điểm có khoảng cách gốc `gap` (đơn vị center; Infinity = xa / không đo được → chỉ giữ lớp đệm). */
-const STRAND_SLACK_M = 0.015;   // tóc / đuôi: đường tâm của mesh nằm trong khối tóc nên cho lún sâu hơn dáng gốc tới 1,5 cm
+const STRAND_SLACK_M = 0.005;   // tóc / đuôi: đường tâm của mesh nằm trong khối tóc nên cho lún sâu hơn dáng gốc tới 1,5 cm
 const needGap = (gap, sc, uPM, body, slack = SLACK_M) => Math.min(MARGIN_M * uPM * body, gap * sc - slack * uPM);
 /** Tóc / đuôi: lớp đệm = max(đệm chuẩn, ~60% bán kính khối tóc quanh hạt, tối đa 4 cm) — mặt tóc nhô ra khỏi đường tâm đúng bằng bán kính nên không còn ló vào áo / thân; vẫn bị chặn trên bởi khoảng cách ở dáng gốc (tóc ôm sát không bị đẩy phồng). */
 const STRAND_THICK = 0.6, STRAND_THICK_MAX_M = 0.04;
@@ -410,11 +410,20 @@ class StrandChain {
       uRest: {value: Array.from({length: SK}, V)}, uCur: {value: Array.from({length: SK}, V)}, uQ: {value: Array.from({length: SK}, () => new THREE.Vector4(0, 0, 0, 1))}
     };
     this.col = null; this.colV = -1; this.gap = new Float64Array(SK).fill(Infinity); this.req = new Float64Array(SK);   // gap: khoảng cách gốc hạt ↔ mặt thân (đơn vị center); req: độ sâu tối thiểu hiện tại (thế giới)
-    this._p = V(); this.maxPush = 0;
+    this._p = V(); this._m2 = V(); this.maxPush = 0;
     this.o = {g: 0, drag: 0, reach: 0, hit: null, sway: {amp: 0, dir: [1, 0, 0], ph: 0, lag: 0.55}};
     this.hit = (S, i) => {   // va chạm mesh thân cho hạt i (gọi từ strand-core.substep)
       const P = S.P, o = 3 * i, v = this._p; v.set(P[o], P[o + 1], P[o + 2]);
       if (this.col.pushVec(v, this.req[i], this.maxPush, true)) { P[o] = v.x; P[o + 1] = v.y; P[o + 2] = v.z; }
+      // điểm giữa đoạn (i-1 → i): tóc nằm vắt giữa hai hạt không còn xuyên áo / vai; đẩy cả hai hạt đầu đoạn
+      if (i >= 2) {
+        const q = 3 * (i - 1), m = this._m2.set((P[q] + P[o]) * 0.5, (P[q + 1] + P[o + 1]) * 0.5, (P[q + 2] + P[o + 2]) * 0.5), r = Math.min(this.req[i], this.req[i - 1]), x0 = m.x, y0 = m.y, z0 = m.z;
+        if (this.col.pushVec(m, r, this.maxPush, true)) {
+          const dx = m.x - x0, dy = m.y - y0, dz = m.z - z0;
+          P[o] += dx; P[o + 1] += dy; P[o + 2] += dz;
+          if (i - 1 >= 3) { P[q] += dx; P[q + 1] += dy; P[q + 2] += dz; }   // 3 hạt sát gốc vẫn ghim theo đầu
+        }
+      }
     };
     this.acc = 0; this.lastH = H; this.time = 0; this.fresh = true; this.anchor = V(); this.ready = false; this.compact = false; this.dirtyAt = 0; this.flip = false; this.ok = true;
     this.relUpdate(true);
@@ -530,7 +539,7 @@ class StrandChain {
         const o = this.o, sw = o.sway;
         o.g = 9.8 * uPM * clamp(p.weight, 0, 4) * 0.6 * H * H; o.drag = clamp(p.drag, 0, 0.9); o.reach = Math.max(p.reach, 0.02) * uPM;
         o.hit = col ? this.hit : null; o.free = clamp(p.rootFree, 0, 1);
-        sw.amp = Math.max(clamp(p.sway, 0, 1), 0.3 * clamp(p.rootFree, 0, 1)) * 0.012 * uPM;   // độ thoáng gốc > 0 → luôn có chút gió nhẹ để tóc mái bay nhẹ kể cả khi thanh Vẫy = 0
+        sw.amp = clamp(p.sway, 0, 1) * 0.012 * uPM;   // CHỈ thanh "Vẫy" quyết định tự vẫy (Vẫy = 0 → tóc không tự động đung đưa, dù Độ thoáng gốc cao). Độ thoáng gốc chỉ nới vùng gốc được phép phản ứng với chuyển động của đầu / trọng lực / lực vẫy.
         if (sw.amp) { _sSide.setFromMatrixColumn(cw, 0).normalize(); sw.dir[0] = _sSide.x; sw.dir[1] = _sSide.y; sw.dir[2] = _sSide.z; }
         for (let k = 0; k < n; k++) {
           this.time += hStep; sw.ph = 2 * Math.PI * this.hz * this.time;

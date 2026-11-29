@@ -146,7 +146,7 @@ Khi một clip biểu cảm bắt đầu và biểu cảm hiển thị thay đ�
 File thay đổi: studio.html.
 
 ## Tóc mái bay rõ hơn + mượt hơn (phys9)
-- Lò xo các hạt sát gốc mềm hơn nữa, lực vẫy lan sâu về phía gốc; "Độ thoáng gốc / tóc mái" mặc định 45%. Khi độ thoáng > 0, luôn có chút gió nhẹ nền (≈ 30% độ thoáng) nên tóc mái bay nhẹ kể cả khi thanh "Vẫy" = 0.
+- Lò xo các hạt sát gốc mềm hơn nữa, lực vẫy lan sâu về phía gốc; "Độ thoáng gốc / tóc mái" mặc định 45%. 
 - Thêm bước làm mượt đường cong tóc (kéo độ lệch mỗi hạt về trung bình hai hạt kề) → hết gấp khúc / giật vùng gốc.
 - Bài kiểm tra quay đầu rất mạnh: ở 45% diện tích da đầu không được che tối đa ≈ 11%; thấy lộ da đầu thì kéo thanh xuống.
 File thay đổi: js/strand-core.js, js/cloth-physics.js, js/character-kit.js, custom.html, studio.html (đổi ?v=phys9), tests/scalp-exposure.mjs.
@@ -161,3 +161,10 @@ Trước đây tóc chỉ va chạm với mesh thân; áo, váy, quần (đồ s
 - Nếu vẫn thấy xuyên chỗ nào đó: tăng "Độ dày va chạm thân" hoặc giảm "Biên độ tối đa" / "Vẫy".
 
 File thay đổi: js/body-collider.js, js/cloth-physics.js, js/strand-core.js, js/character-kit.js, studio.html (chỉ đổi ?v=phys10), tests/strand-core.test.mjs, tests/_stubs/loader.mjs.
+
+## Sửa: Độ thoáng gốc không còn tự làm tóc vẫy + tóc bớt xuyên áo (phys11)
+- **Độ thoáng gốc** chỉ nới vùng gốc được phản ứng (theo chuyển động đầu / trọng lực / thanh Vẫy). Bỏ gió nền: **Vẫy = 0 thì tóc không tự đung đưa**, kéo độ thoáng lên cao cũng vậy.
+- Va chạm tóc / đuôi kiểm tra thêm **điểm giữa mỗi đoạn** giữa hai hạt (trước chỉ kiểm tra 10 hạt nên tóc vắt giữa hai hạt lọt vào áo).
+- Giảm độ cho phép lún sâu hơn dáng gốc từ 1,5 cm xuống 0,5 cm.
+- Tóc vẫn xuyên: tăng "Độ dày va chạm thân", giảm "Biên độ tối đa". Lưu ý: nếu ở dáng gốc tóc đã nằm trong áo thì collider coi đó là dáng chuẩn.
+File thay đổi: js/cloth-physics.js (+ đổi ?v=phys11 ở character-kit.js, studio.html).
