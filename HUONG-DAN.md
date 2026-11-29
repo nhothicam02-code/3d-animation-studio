@@ -138,3 +138,15 @@ File thay đổi: js/body-collider.js (MỚI), js/cloth-physics.js, js/strand-co
   - Đồ cũ chưa lưu `rootFree` tự lấy mặc định 35%.
 - Kiểm thử: `node tests/strand-core.test.mjs`, `FREE=0.35 node tests/scalp-exposure.mjs`.
 File thay đổi: js/strand-core.js, js/cloth-physics.js, js/character-kit.js (đổi `?v=phys8`), custom.html, studio.html (đổi `?v=phys8`), tests/strand-core.test.mjs, tests/scalp-exposure.mjs.
+
+## Nháy mắt khi chuyển biểu cảm (studio)
+Khi một clip biểu cảm bắt đầu và biểu cảm hiển thị thay đổi, nhân vật nháy mắt MỘT cái, mắt nhắm hẳn đúng lúc đổi ảnh (≈ 0,065 s sau khi bắt đầu nháy) nên cú đổi không bị lộ. Tính theo thời gian nên tua và xuất video giống hệt xem trước.
+- Mỗi clip biểu cảm có ô "Nháy mắt một cái khi chuyển sang biểu cảm này" (mặc định bật; trường `tblink`). Clip tắt "Tự nháy mắt trong clip này" thì cũng không nháy khi chuyển vào.
+- Cần skin đã khoanh vùng mắt (như nháy tự động). Clip ở đúng 0 s không nháy.
+File thay đổi: studio.html.
+
+## Tóc mái bay rõ hơn + mượt hơn (phys9)
+- Lò xo các hạt sát gốc mềm hơn nữa, lực vẫy lan sâu về phía gốc; "Độ thoáng gốc / tóc mái" mặc định 45%. Khi độ thoáng > 0, luôn có chút gió nhẹ nền (≈ 30% độ thoáng) nên tóc mái bay nhẹ kể cả khi thanh "Vẫy" = 0.
+- Thêm bước làm mượt đường cong tóc (kéo độ lệch mỗi hạt về trung bình hai hạt kề) → hết gấp khúc / giật vùng gốc.
+- Bài kiểm tra quay đầu rất mạnh: ở 45% diện tích da đầu không được che tối đa ≈ 11%; thấy lộ da đầu thì kéo thanh xuống.
+File thay đổi: js/strand-core.js, js/cloth-physics.js, js/character-kit.js, custom.html, studio.html (đổi ?v=phys9), tests/scalp-exposure.mjs.

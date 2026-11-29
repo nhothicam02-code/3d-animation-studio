@@ -94,7 +94,7 @@ export function makeStrand(K = STRAND_K) {
 }
 /** Lò xo kéo về dáng gốc: sát gốc cứng, ngọn mềm. stiff ∈ [0,1]. free ∈ [0,1] (độ thoáng gốc): nới lò xo của vài hạt sát gốc để tóc mái / mảnh sát trán lắc nhẹ được. */
 export function setStiffness(s, stiff, free = 0) {
-  const K = s.K, st = clamp(stiff, 0, 1), fr = clamp(free, 0, 1), kRoot = (0.12 + 0.5 * st) * (1 - 0.5 * fr), kTip = 0.01 + 0.18 * st;   // free = 1: lò xo gốc còn ~50% → hạt 2-4 (vùng tóc mái) theo đầu có độ trễ, đung đưa được
+  const K = s.K, st = clamp(stiff, 0, 1), fr = clamp(free, 0, 1), kRoot = (0.12 + 0.5 * st) * (1 - 0.75 * fr), kTip = 0.01 + 0.18 * st;   // free = 1: lò xo gốc còn ~50% → hạt 2-4 (vùng tóc mái) theo đầu có độ trễ, đung đưa được
   s.k[0] = 1;
   for (let i = 1; i < K; i++) {
     const k = kRoot + (kTip - kRoot) * (i - 1) / Math.max(K - 2, 1), boost = clamp(1 - (i - 1) / (3 - 1.5 * fr), 0, 1) * (1 - 0.5 * fr * (i > 1 ? 1 : 0));   // vài hạt sát gốc bám đầu chặt (free = 1: gần như chỉ hạt 1): không trễ quá → không kéo chỏm tóc lệch khỏi da đầu
@@ -122,7 +122,7 @@ function constrain(P, a, b, L, wa, wb) {
  * }
  */
 /** Trọng số lực vẫy theo hạt: tuyến tính theo i (gốc ≈ 0) → free càng cao càng lan về phía gốc (căn bậc hai), để tóc mái cũng bay nhẹ. */
-const swayW = (i, K, fr) => { const u = i / (K - 1); return u + (Math.sqrt(u) - u) * fr; };
+const swayW = (i, K, fr) => { const u = i / (K - 1); return u + (Math.pow(u, 0.3) - u) * fr; };   // free = 1: u^0,3 (hạt 2 ≈ 0,64 thay vì 0,22)
 export function substep(s, o) {
   // o.dt = h / STRAND_H: bước con có thể dài / ngắn hơn 1/60 s (chia đều thời gian khung hình, xem StrandChain.step) → quy đổi lực theo thời gian.
   // o.vr = h / h_trước: vận tốc Verlet (P − Q) lưu theo bước trước nên phải nhân tỉ lệ.
@@ -139,6 +139,11 @@ export function substep(s, o) {
   const rods = n => { for (let it = 0; it < n; it++) for (let i = 0; i < K - 1; i++) constrain(P, i, i + 1, len[i], i === 0 ? 0 : 1, 1); };
   rods(6);
   if (o.hit) { for (let i = 1; i < K; i++) o.hit(s, i); rods(3); }
+  if (fr > 0) {   // làm mượt: kéo độ lệch (P − T) của mỗi hạt về trung bình hai hạt kề → đường cong tóc trơn, hết gấp khúc / giật ở vùng gốc
+    const w = 0.12 * fr * Math.min(sc, 2);
+    for (let it = 0; it < 2; it++) for (let i = 2; i < K - 1; i++) { const b = 3 * i; for (let j = 0; j < 3; j++) P[b + j] += ((P[b - 3 + j] - T[b - 3 + j] + P[b + 3 + j] - T[b + 3 + j]) * 0.5 + T[b + j] - P[b + j]) * w; }
+    rods(3);
+  }
   for (let i = 1; i < K; i++) {   // biên độ tối đa: nhỏ ở gốc, lớn dần về ngọn
     const b = 3 * i, f = i / (K - 1), lim = o.reach * (0.3 + 0.7 * f) * ROOT_REACH(f, o.free), dx = P[b] - T[b], dy = P[b + 1] - T[b + 1], dz = P[b + 2] - T[b + 2], l = Math.hypot(dx, dy, dz);
     if (l > lim) { const f = lim / l; P[b] = T[b] + dx * f; P[b + 1] = T[b + 1] + dy * f; P[b + 2] = T[b + 2] + dz * f; }

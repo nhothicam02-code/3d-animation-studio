@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-console.info('[cloth-physics] build phys8 (tóc mái nhúc nhích được + thanh vẫy cho mọi loại đồ; va chạm bằng mesh thân nhân vật + giữ chặt chỏm tóc + giải va chạm cuối khung / tâm ô cho váy)');
+console.info('[cloth-physics] build phys9 (tóc mái nhúc nhích được + thanh vẫy cho mọi loại đồ; va chạm bằng mesh thân nhân vật + giữ chặt chỏm tóc + giải va chạm cuối khung / tâm ô cho váy)');
 import {getBodyCollider} from './body-collider.js';
-import {STRAND_K, rootRange, makeStrand, setStiffness, resetStrand, refreshLen, substep, strandQuats, fitStrand} from './strand-core.js?v=phys8';
+import {STRAND_K, rootRange, makeStrand, setStiffness, resetStrand, refreshLen, substep, strandQuats, fitStrand} from './strand-core.js?v=phys9';
 
 /**
  * Vật lý vải / tóc / đuôi cho đồ mặc (chạy trên CPU, rất nhẹ, hiển thị bằng vertex shader):
@@ -18,7 +18,7 @@ import {STRAND_K, rootRange, makeStrand, setStiffness, resetStrand, refreshLen, 
 export const CLOTH_N = 16, CLOTH_M = 6;
 export const PHYS_DEFAULT = {on: false, stiff: 0.4, weight: 1, drag: 0.12, reach: 0.3, collide: true, body: 1, sway: 0};   // sway = vẫy / bay nhẹ tự nhiên (0 = tắt, 1 = tối đa); body = hệ số nhân độ dày lớp đệm giữa vải và mesh thân (1 = 1,5 cm)
 /** Mặc định cho tóc / đuôi / dải: mềm hơn, cản ít hơn, biên độ lớn hơn; sway = vẫy / bay nhẹ tự nhiên (0 = tắt); flip = đảo đầu gốc. */
-export const PHYS_STRAND_DEFAULT = {on: false, stiff: 0.3, weight: 1, drag: 0.06, reach: 0.5, collide: true, sway: 0, flip: false, rootFree: 0.35};   // rootFree = độ thoáng vùng gốc (0 = gốc cứng như cũ; ~0,35 cho tóc mái nhúc nhích nhẹ; 1 = thoáng nhất, dễ lộ da đầu)
+export const PHYS_STRAND_DEFAULT = {on: false, stiff: 0.3, weight: 1, drag: 0.06, reach: 0.5, collide: true, sway: 0, flip: false, rootFree: 0.45};   // rootFree = độ thoáng vùng gốc (0 = gốc cứng như cũ; ~0,45 cho tóc mái nhúc nhích nhẹ; 1 = thoáng nhất, dễ lộ da đầu)
 export const STRAND_SLOTS = new Set(['hair', 'tail']);
 const SWAY_HZ = {tail: 1.3, hair: 0.7};
 /** Kiểu mô phỏng của một bộ: 'strand' (tóc, đuôi, dải) hoặc 'cloth' (váy, áo choàng). group.phys.mode = 'auto' | 'cloth' | 'strand'. */
@@ -527,7 +527,7 @@ class StrandChain {
         const o = this.o, sw = o.sway;
         o.g = 9.8 * uPM * clamp(p.weight, 0, 4) * 0.6 * H * H; o.drag = clamp(p.drag, 0, 0.9); o.reach = Math.max(p.reach, 0.02) * uPM;
         o.hit = col ? this.hit : null; o.free = clamp(p.rootFree, 0, 1);
-        sw.amp = clamp(p.sway, 0, 1) * 0.012 * uPM;
+        sw.amp = Math.max(clamp(p.sway, 0, 1), 0.3 * clamp(p.rootFree, 0, 1)) * 0.012 * uPM;   // độ thoáng gốc > 0 → luôn có chút gió nhẹ để tóc mái bay nhẹ kể cả khi thanh Vẫy = 0
         if (sw.amp) { _sSide.setFromMatrixColumn(cw, 0).normalize(); sw.dir[0] = _sSide.x; sw.dir[1] = _sSide.y; sw.dir[2] = _sSide.z; }
         for (let k = 0; k < n; k++) {
           this.time += hStep; sw.ph = 2 * Math.PI * this.hz * this.time;

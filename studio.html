@@ -61,7 +61,7 @@ import * as M from './js/model-loader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {clone as skClone} from 'three/addons/utils/SkeletonUtils.js';
 import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
-import * as K from './js/character-kit.js?v=phys8';
+import * as K from './js/character-kit.js?v=phys9';
 import * as FX from './js/fx-kit.js';
 import * as SK from './js/skin-kit.js';
 import * as BS from './js/body-shape.js';
@@ -561,7 +561,7 @@ function exprPanel(){const{it,ch}=exprCtx();
  if(!L.length)return '<b>😀 '+esc(ch.name)+'</b><div class="hint">Nhân vật này chưa có skin / biểu cảm (chọn skin ở trang Custom rồi lưu).</div>';
  const key=it?it.id:ch.id;if(exKey!==key){exKey=key;exPick=it&&L.some(e=>e.id===it.expr)?it.expr:null}
  const nm=id=>{const e=L.find(x=>x.id===id);return e?e.name:'—'},base=k.skin&&k.skin.base,on=!!exPick;
- let h=it?'<b>✏️ Clip biểu cảm · '+esc(ch.name)+'</b><div class="hint">Đang dùng: <b>'+esc(nm(it.expr))+'</b>. Chọn biểu cảm trong lưới rồi bấm “Thay” hoặc “Thêm mới”.</div>'+field('amt','Độ đậm','r',it.amt??1)+field('sync','Nhép miệng theo thoại (khi nhân vật đang nói)','b',it.sync!==false)+field('rest','Miệng khi không nói (0 = khép, 1 = như ảnh)','r',it.rest??0)+field('mamp','Biên độ nhép — % độ mở miệng khép lại ở nhịp nhỏ nhất (mặc định 0,5 · 1 = khép hẳn)','r',it.mamp??.5)+field('blink','Tự nháy mắt trong clip này (tắt cho biểu cảm đã nhắm mắt / cười híp)','b',it.blink!==false)+field('start','Bắt đầu (s)','n',it.start)+field('dur','Độ dài (s)','n',it.dur)
+ let h=it?'<b>✏️ Clip biểu cảm · '+esc(ch.name)+'</b><div class="hint">Đang dùng: <b>'+esc(nm(it.expr))+'</b>. Chọn biểu cảm trong lưới rồi bấm “Thay” hoặc “Thêm mới”.</div>'+field('amt','Độ đậm','r',it.amt??1)+field('sync','Nhép miệng theo thoại (khi nhân vật đang nói)','b',it.sync!==false)+field('rest','Miệng khi không nói (0 = khép, 1 = như ảnh)','r',it.rest??0)+field('mamp','Biên độ nhép — % độ mở miệng khép lại ở nhịp nhỏ nhất (mặc định 0,5 · 1 = khép hẳn)','r',it.mamp??.5)+field('blink','Tự nháy mắt trong clip này (tắt cho biểu cảm đã nhắm mắt / cười híp)','b',it.blink!==false)+field('tblink','Nháy mắt một cái khi chuyển sang biểu cảm này','b',it.tblink!==false)+field('start','Bắt đầu (s)','n',it.start)+field('dur','Độ dài (s)','n',it.dur)
    +'<div class="hint" style="margin-top:8px">Đang chọn: <b>'+esc(exPick?nm(exPick):'chưa chọn')+'</b></div><div class="r"><button class="pri" data-exprgo="add"'+(on?'':' disabled')+' title="Tạo clip mới với biểu cảm đang chọn tại đường đỏ">+ Thêm biểu cảm mới</button><button data-exprgo="rep"'+(on&&exPick!==it.expr?'':' disabled')+' title="Đổi biểu cảm của clip này">⇄ Thay biểu cảm</button></div><button class="del" data-act="del" style="width:100%;margin-top:6px">Xóa clip</button>'
   :'<b>😀 Thêm biểu cảm · '+esc(ch.name)+'</b><div class="hint">Chọn một biểu cảm trong lưới rồi bấm nút để thêm clip vào timeline tại đường đỏ (dài 2 giây).</div><div class="hint">Đang chọn: <b>'+esc(exPick?nm(exPick):'chưa chọn')+'</b></div><button class="pri" data-exprgo="add" style="width:100%"'+(on?'':' disabled')+'>+ Thêm biểu cảm vào timeline</button>';
  return h+'<div class="grid">'+L.map(e=>'<button class="cd'+(exPick===e.id?' on':'')+'" data-expr="'+esc(e.id)+'" title="'+esc(e.name)+'"><span class="ex-th">'+(base?'<img data-skp="'+esc((R[ch.id].skin.skin.baseThumb)||base)+'" alt="">':'')+'<img data-skp="'+esc(e.thumb||e.file)+'" alt=""></span><b>'+esc(e.name)+'</b>'+(it&&it.expr===e.id?'<small>đang dùng</small>':'')+'</button>').join('')+'</div>'}
@@ -1377,7 +1377,7 @@ const exprActive=(s,tt,id)=>{const all=[];for(const tr of s.tracks)for(const x o
  if(!on.length){const n=exprNormal(id);return n?[{id:n.id,amt:1,sync:true,rest:0,mamp:.5,blink:true}]:[]}
  return on.map(x=>({id:x.expr,amt:x.amt==null?1:+x.amt,sync:x.sync!==false,rest:x.rest==null?0:+x.rest,mamp:x.mamp==null?.5:+x.mamp,blink:x.blink!==false}))};
 function exprApply(s,tt){for(const ch of s.chars){const k=R[ch.id]&&R[ch.id].skin;if(!k)continue;const act=exprActive(s,tt,ch.id),top=act[act.length-1];
-  k.apply(act,()=>apply(),k.hasMouth&&top&&top.sync?mouthOpen(s,ch,tt,top.rest,top.mamp):null,k.hasEye&&top&&top.blink&&ch.blink!==false?blinkAmt(ch,tt):null)}}
+  k.apply(act,()=>apply(),k.hasMouth&&top&&top.sync?mouthOpen(s,ch,tt,top.rest,top.mamp):null,k.hasEye&&top&&top.blink&&ch.blink!==false?Math.max(blinkAmt(ch,tt),transBlink(s,ch,tt)):null)}}
 function skinPre(s){const used={};for(const tr of s.tracks)for(const x of tr.items)if(x.type==='expr'&&x.ch&&x.expr)(used[x.ch]=used[x.ch]||[]).push(x.expr);
  const need=s.chars.some(ch=>{const k=R[ch.id]&&R[ch.id].skin;return k&&k.hasMouth}),envs=[];if(need)for(const tr of s.tracks)for(const x of tr.items)if(x.type==='tts'&&srcOf(x))envs.push(loadEnv(srcOf(x)));
   return Promise.all([...s.chars.map(ch=>{const k=R[ch.id]&&R[ch.id].skin;return k?k.preload([...(used[ch.id]||[]),...(exprNormal(ch.id)?[exprNormal(ch.id).id]:[])]).catch(()=>{}):0}),...envs]).then(()=>{})}
@@ -1412,6 +1412,13 @@ const bHash=(id,j,k)=>{let h=2166136261^(j*374761393)^(k*668265263);for(let i=0;
 const bShape=u=>u<0||u>=.2?0:u<.05?u/.05:u<.08?1:1-(u-.08)/.12;
 function blinkHint(ch){const r=R[ch.id],k=r&&r.skin;
  return '<div class="hint" style="margin-top:6px">'+(!k?'⚠ Nhân vật này chưa gắn skin (gán skin ở trang Custom) nên chưa nháy mắt được.':!k.hasEye?'⚠ Skin “'+esc((k.skin&&k.skin.name)||'')+'” chưa có vùng mắt — vào Kho skin, bấm “👁 Mắt” ở một biểu cảm, khoanh hai mắt rồi “Lưu làm mặc định cả skin”, sau đó bấm ↻ Làm mới thư viện.':'✓ Skin đã có vùng mắt — nhân vật tự nháy khi đang có biểu cảm (clip biểu cảm hoặc biểu cảm “Bình thường” của skin).')+'</div>'}
+/** Nháy mắt khi chuyển biểu cảm: tại mỗi clip biểu cảm bắt đầu mà biểu cảm hiển thị thay đổi, nhân vật nháy MỘT cái, mắt nhắm hẳn đúng lúc đổi ảnh (giấu cú đổi). Tính thuần theo thời gian nên tua / xuất video khớp. */
+function transBlink(s,ch,tt){let m=0;
+ for(const tr of s.tracks)for(const x of tr.items){if(x.type!=='expr'||x.ch!==ch.id||!x.expr||x.start<=0||x.tblink===false||x.blink===false)continue;
+  const u=tt-(x.start-.065);if(u<0||u>=.2)continue;
+  const pv=exprActive(s,x.start-1e-4,ch.id),pt=pv[pv.length-1];if(pt&&pt.id===x.expr)continue;
+  m=Math.max(m,bShape(u))}
+ return m}
 function blinkAmt(ch,tt){const ev=Math.max(1,+ch.blinkEvery||2.5),rd=Math.min(.9,Math.max(0,ch.blinkRand==null?.7:+ch.blinkRand)),j0=Math.floor(tt/ev);let m=0;
  for(let j=j0-1;j<=j0;j++){if(j<0)continue;const st=(j+.5-rd/2+rd*bHash(ch.id,j,1))*ev;
   m=Math.max(m,bShape(tt-st));if(bHash(ch.id,j,2)<.12)m=Math.max(m,bShape(tt-st-.3))}

@@ -353,7 +353,7 @@ function fillPhys(g) {
   $('phDrag').value = Math.round(P.drag * 100); $('phDragV').textContent = Math.round(P.drag * 100) + '%';
   $('phReach').value = Math.round(P.reach * 100); $('phReachV').textContent = Math.round(P.reach * 100) + ' cm';
   $('phSway').value = Math.round((P.sway || 0) * 100); $('phSwayV').textContent = Math.round((P.sway || 0) * 100) + '%'; $('phFlip').checked = !!P.flip;
-  { const fv = P.rootFree === undefined ? 0.35 : P.rootFree; $('phFree').value = Math.round(fv * 100); $('phFreeV').textContent = Math.round(fv * 100) + '%'; }
+  { const fv = P.rootFree === undefined ? 0.45 : P.rootFree; $('phFree').value = Math.round(fv * 100); $('phFreeV').textContent = Math.round(fv * 100) + '%'; }
   $('phCol').checked = P.collide !== false;
   { const bv = P.body === undefined ? 1 : P.body; $('phBody').value = Math.round(bv * 100); $('phBodyV').textContent = Math.round(bv * 100) + '%'; }
   const i = K.physInfo(g), t = [];
