@@ -3,7 +3,7 @@
   "id": "himalaya-mx1cs2yg",
   "name": "Himalaya",
   "base": "thieu_nu_anime.character.json",
-  "updatedAt": "2026-11-29T05:20:37.158Z",
+  "updatedAt": "2026-11-29T06:17:26.832Z",
   "items": [
     {
       "id": "gtewo6ly",
@@ -94,6 +94,51 @@
         "weight": 0.75,
         "drag": 0.31,
         "reach": 0.42,
+        "collide": true
+      }
+    },
+    {
+      "id": "g0y31er3",
+      "slot": "outer",
+      "preset": "import",
+      "name": "áo tay dài màu hồng",
+      "color": "#ffffff",
+      "color2": "#ffffff",
+      "blend": 0,
+      "blendMode": "mix",
+      "visible": true,
+      "pieces": [
+        {
+          "uid": "p63oi0ul",
+          "part": "file",
+          "label": "áo tay dài màu hồng",
+          "bone": "spine2",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.85,
+          "visible": true,
+          "file": {
+            "name": "áo tay dài màu hồng.glb",
+            "ext": "glb",
+            "path": "library/assets/outer/ao1-mx1fyjasmdb.glb",
+            "lib": "ao1-mx1fyjasmdb"
+          }
+        }
+      ],
+      "phys": {
+        "on": false,
+        "stiff": 0.4,
+        "weight": 1,
+        "drag": 0.12,
+        "reach": 0.3,
         "collide": true
       }
     }
