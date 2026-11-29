@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-console.info('[cloth-physics] build phys4 (va chạm bằng mesh thân nhân vật)');
+console.info('[cloth-physics] build phys5 (va chạm bằng mesh thân nhân vật + giữ chặt chỏm tóc)');
 import {getBodyCollider} from './body-collider.js';
-import {STRAND_K, makeStrand, setStiffness, resetStrand, refreshLen, substep, strandQuats, fitStrand} from './strand-core.js';
+import {STRAND_K, STRAND_ROOT_LO, STRAND_ROOT_HI, makeStrand, setStiffness, resetStrand, refreshLen, substep, strandQuats, fitStrand} from './strand-core.js?v=phys5';
 
 /**
  * Vật lý vải / tóc / đuôi cho đồ mặc (chạy trên CPU, rất nhẹ, hiển thị bằng vertex shader):
@@ -340,6 +340,8 @@ class ClothGrid {
 const SK = STRAND_K;
 const STRAND_DECL = `
 #define STR_K ${SK}
+#define STR_LO ${STRAND_ROOT_LO.toFixed(4)}
+#define STR_HI ${STRAND_ROOT_HI.toFixed(4)}
 uniform mat4 uCenterW;
 uniform mat4 uCenterInv;
 uniform vec4 uOrigin;
@@ -357,7 +359,8 @@ vec3 strandDisp(vec3 p) {
   vec3 c = mix(uRest[i0], uRest[i0 + 1], t);
   vec3 pc = mix(uCur[i0], uCur[i0 + 1], t);
   vec4 q = normalize(mix(uQ[i0], uQ[i0 + 1], t));
-  vec3 w = (uCenterW * vec4(pc + strandRot(q, g - c) - g, 0.0)).xyz;
+  float rootHold = smoothstep(STR_LO, STR_HI, u);   // vùng gốc (chỏm, sát da đầu) đi cứng theo đầu, mềm dần xuống dưới → không lộ da đầu (khớp rootBlend trong strand-core.js)
+  vec3 w = (uCenterW * vec4((pc + strandRot(q, g - c) - g) * rootHold, 0.0)).xyz;
   return inverse(mat3(modelMatrix)) * w;
 }
 `;
@@ -380,7 +383,7 @@ class StrandChain {
       const P = S.P, o = 3 * i, v = this._p; v.set(P[o], P[o + 1], P[o + 2]);
       if (this.col.pushVec(v, this.req[i], this.maxPush, true)) { P[o] = v.x; P[o + 1] = v.y; P[o + 2] = v.z; }
     };
-    this.acc = 0; this.time = 0; this.fresh = true; this.anchor = V(); this.ready = false; this.compact = false; this.dirtyAt = 0; this.flip = false; this.ok = true;
+    this.acc = 0; this.lastH = H; this.time = 0; this.fresh = true; this.anchor = V(); this.ready = false; this.compact = false; this.dirtyAt = 0; this.flip = false; this.ok = true;
     this.relUpdate(true);
     this.scan();
     this.install();
@@ -451,7 +454,7 @@ class StrandChain {
             .replace('#include <common>', '#include <common>\n' + STRAND_DECL)
             .replace('#include <begin_vertex>', '#include <begin_vertex>\n  transformed += strandDisp(position);');
         };
-        m.customProgramCacheKey = () => 'strandchain' + SK;
+        m.customProgramCacheKey = () => 'strandchain' + SK + '_' + STRAND_ROOT_LO + '_' + STRAND_ROOT_HI;
         m.needsUpdate = true;
       }
     }
@@ -470,14 +473,18 @@ class StrandChain {
     if (!this.fresh && this.anchor.distanceTo(_sv) > TELEPORT * uPM) this.fresh = true;   // nhảy cảnh → thả lại
     this.anchor.copy(_sv);
     if (this.fresh) {
-      resetStrand(S); this.fresh = false; this.acc = 0;
+      resetStrand(S); this.fresh = false; this.acc = 0; this.lastH = H;
       const col = p.collide ? colliderOf(this.rig, uPM) : null;
       if (col && !col.hasRest) { const sc = centerScale(cw); for (let i = 3; i < SK; i++) this.gap[i] = col.probe(T[3 * i], T[3 * i + 1], T[3 * i + 2], true) / sc; }   // không có dáng gốc đáng tin → đo ở khung này
     }
     else {
+      // Chia ĐỀU thời gian khung hình cho n bước con (mỗi bước ≤ 1/60 s) thay vì cộng dồn bước cố định: tóc luôn đi đúng bằng thời gian thực như xương / thân,
+      // không còn xen kẽ 2–3 bước mỗi khung (giật khi trang chạy ~24–45 fps). dt đúng 1/60, 1/30… (xuất video) → y hệt cách cũ.
       this.acc += dt;
-      const n = Math.min(MAX_STEPS, Math.floor(this.acc / H)); this.acc = n === MAX_STEPS ? 0 : this.acc - n * H;
+      const total = this.acc, n = total < 0.25 * H ? 0 : Math.min(MAX_STEPS + 2, Math.max(1, Math.ceil(total / H - 1e-6)));
+      if (n) this.acc = 0;
       if (n) {
+        const hStep = total / n;
         const col = this.col = p.collide ? colliderOf(this.rig, uPM) : null;
         if (col && col.version !== this.colV) { this.calibrate(); this.fresh = true; }
         if (col) {
@@ -491,7 +498,11 @@ class StrandChain {
         o.hit = col ? this.hit : null;
         sw.amp = clamp(p.sway, 0, 1) * 0.012 * uPM;
         if (sw.amp) { _sSide.setFromMatrixColumn(cw, 0).normalize(); sw.dir[0] = _sSide.x; sw.dir[1] = _sSide.y; sw.dir[2] = _sSide.z; }
-        for (let k = 0; k < n; k++) { this.time += H; sw.ph = 2 * Math.PI * this.hz * this.time; substep(S, o); }
+        for (let k = 0; k < n; k++) {
+          this.time += hStep; sw.ph = 2 * Math.PI * this.hz * this.time;
+          o.dt = hStep / H; o.vr = hStep / this.lastH; this.lastH = hStep;   // quy đổi lực theo độ dài bước + giữ vận tốc Verlet
+          substep(S, o);
+        }
         if (!Number.isFinite(P[3 * SK - 1] + P[0])) { resetStrand(S); this.time = 0; }
       }
     }

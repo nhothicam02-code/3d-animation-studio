@@ -1,6 +1,6 @@
 // Chạy: node tests/strand-core.test.mjs
 import assert from 'node:assert/strict';
-import {STRAND_K as K, fitStrand, makeStrand, setStiffness, resetStrand, refreshLen, substep, strandQuats, deformPoint} from '../js/strand-core.js';
+import {STRAND_K as K, fitStrand, makeStrand, setStiffness, resetStrand, refreshLen, substep, strandQuats, deformPoint, STRAND_ROOT_LO, STRAND_ROOT_HI} from '../js/strand-core.js';
 
 const near = (a, b, e, m) => assert.ok(Math.abs(a - b) < e, (m || '') + ' ' + a + ' vs ' + b);
 
@@ -47,12 +47,23 @@ function tube(len = 0.5, r = 0.03, ox = 0, oy = 0, oz = 0, dir = [0, -1, 0]) {
   let worst = 0, cnt = 0;
   for (let k = 0; k < p.length / 3; k += 2) {
     const pt = [p[3 * k], p[3 * k + 1], p[3 * k + 2]], u = -pt[1] / fit.L;
-    if (u < 0.45) continue;   // vùng gốc được giảm xoay có chủ đích
+    if (u < STRAND_ROOT_HI) continue;   // vùng gốc được giữ cứng theo đầu có chủ đích (chống lộ da đầu)
     deformPoint(fit, cur, q, K, pt, out);
     const e = R([pt[0] - r0[0], pt[1] - r0[1], pt[2] - r0[2]]);
     worst = Math.max(worst, Math.hypot(out[0] - (r0[0] + e[0]), out[1] - (r0[1] + e[1]), out[2] - (r0[2] + e[2]))); cnt++;
   }
   assert.ok(cnt > 100 && worst < 5e-3, 'uốn ≈ xoay cứng, sai số tối đa ' + worst);
+  // vùng gốc (chỏm, sát da đầu): đỉnh KHÔNG được dời khỏi đầu dù chuỗi xoay / lệch bao nhiêu → không lộ da đầu
+  let rootMax = 0, rootCnt = 0, blendMono = true, prev = 0;
+  for (let k = 0; k < p.length / 3; k += 2) {
+    const pt = [p[3 * k], p[3 * k + 1], p[3 * k + 2]], u = -pt[1] / fit.L;
+    if (u > STRAND_ROOT_LO - 1e-6) continue;
+    deformPoint(fit, cur, q, K, pt, out); rootMax = Math.max(rootMax, Math.hypot(out[0] - pt[0], out[1] - pt[1], out[2] - pt[2])); rootCnt++;
+  }
+  assert.ok(rootCnt > 50 && rootMax < 1e-9, 'vùng gốc phải đứng yên theo đầu, dời ' + rootMax);
+  // chuyển tiếp mượt: độ dời tăng dần theo u (không có bước nhảy làm rách mesh)
+  for (let u = 0; u <= 1.0001; u += 0.02) { const pt = [0.03, -u * fit.L, 0]; deformPoint(fit, cur, q, K, pt, out); const d = Math.hypot(out[0] - pt[0], out[1] - pt[1], out[2] - pt[2]); if (u > STRAND_ROOT_HI && d < prev - 0.06) blendMono = false; prev = d; }
+  assert.ok(blendMono, 'chuyển tiếp vùng gốc phải mượt');
 }
 
 // 3) mô phỏng
@@ -73,6 +84,10 @@ const segErr = s => { let m = 0; for (let i = 0; i < K - 1; i++) m = Math.max(m,
   assert.ok(maxLag > 0.03, 'ngọn phải trễ khi gốc chạy, lag=' + maxLag);
   for (let k = 0; k < 300; k++) substep(s, O());
   near(tip(0), 0.3, 0.03, 'ngọn đuổi kịp');
+  // hạt 1, 2 (đỡ chỏm tóc) phải bám đầu chặt kể cả khi gốc chạy nhanh: trễ ≤ 1,5 cm / 5 cm
+  { const s5 = mk(); let l1 = 0, l2 = 0;
+    for (let k = 0; k < 90; k++) { const dx = Math.min(k, 30) * 0.02; for (let i = 0; i < K; i++) s5.T[3 * i] = T0(i)[0] + dx; refreshLen(s5); substep(s5, O()); l1 = Math.max(l1, Math.hypot(s5.P[3] - s5.T[3], s5.P[4] - s5.T[4], s5.P[5] - s5.T[5])); l2 = Math.max(l2, Math.hypot(s5.P[6] - s5.T[6], s5.P[7] - s5.T[7], s5.P[8] - s5.T[8])); }
+    assert.ok(l1 < 0.015 && l2 < 0.05, 'hạt sát gốc trễ quá: l1=' + l1 + ' l2=' + l2); }
   assert.ok(Number.isFinite(tip(1)) && segErr(s) < 3e-3, 'không NaN / độ dài ổn định');
   // reach
   const s2 = mk(0); for (let k = 0; k < 40; k++) { for (let i = 0; i < K; i++) s2.T[3 * i] = k * 0.05; refreshLen(s2); substep(s2, O({reach: 0.1})); }

@@ -11,7 +11,12 @@
  */
 export const STRAND_K = 10;
 export const STRAND_H = 1 / 60;
+/** Vùng gốc của mesh tóc (u = vị trí dọc trục / chiều dài): u ≤ LO đỉnh đi hoàn toàn theo đầu (chỏm, sát da đầu), u ≥ HI uốn đủ theo chuỗi, ở giữa chuyển mượt (smoothstep). Chống lộ da đầu khi đầu quay / lắc mạnh. */
+export const STRAND_ROOT_LO = 0.3, STRAND_ROOT_HI = 0.7;
+/** Hệ số siết biên độ ở vùng gốc: 0 ở gốc → 1 từ f ≥ 0,45 (ngọn không đổi). */
+const ROOT_REACH = f => { const t = Math.min(f / 0.45, 1); return t * t; };
 const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
+export const rootBlend = (lo, hi, u) => { const t = Math.min(Math.max((u - lo) / (hi - lo), 0), 1); return t * t * (3 - 2 * t); };
 
 /* ---------------- 1) Dựng đường tâm của mesh ---------------- */
 /**
@@ -86,7 +91,10 @@ export function makeStrand(K = STRAND_K) {
 export function setStiffness(s, stiff) {
   const K = s.K, st = clamp(stiff, 0, 1), kRoot = 0.12 + 0.5 * st, kTip = 0.01 + 0.18 * st;
   s.k[0] = 1;
-  for (let i = 1; i < K; i++) s.k[i] = kRoot + (kTip - kRoot) * (i - 1) / Math.max(K - 2, 1);
+  for (let i = 1; i < K; i++) {
+    const k = kRoot + (kTip - kRoot) * (i - 1) / Math.max(K - 2, 1), boost = clamp(1 - (i - 1) / 3, 0, 1);   // 3 hạt sát gốc bám đầu chặt: không trễ → không kéo chỏm tóc lệch khỏi da đầu
+    s.k[i] = k + (0.85 - k) * boost;
+  }
 }
 export function resetStrand(s) { s.P.set(s.T); s.Q.set(s.T); }
 /** Độ dài từng đoạn lấy theo mục tiêu hiện tại (mesh cứng → độ dài không đổi). */
@@ -109,13 +117,15 @@ function constrain(P, a, b, L, wa, wb) {
  * }
  */
 export function substep(s, o) {
-  const {K, P, Q, T, k, len} = s, keep = 1 - o.drag, sw = o.sway && o.sway.amp ? o.sway : null;
+  // o.dt = h / STRAND_H: bước con có thể dài / ngắn hơn 1/60 s (chia đều thời gian khung hình, xem StrandChain.step) → quy đổi lực theo thời gian.
+  // o.vr = h / h_trước: vận tốc Verlet (P − Q) lưu theo bước trước nên phải nhân tỉ lệ.
+  const {K, P, Q, T, k, len} = s, sc = o.dt === undefined ? 1 : o.dt, vr = o.vr === undefined ? 1 : o.vr, keep = (sc === 1 ? 1 - o.drag : Math.pow(1 - o.drag, sc)) * vr, g = o.g * sc * sc, sw = o.sway && o.sway.amp ? o.sway : null;
   for (let i = 1; i < K; i++) {
-    const b = 3 * i, vx = (P[b] - Q[b]) * keep, vy = (P[b + 1] - Q[b + 1]) * keep, vz = (P[b + 2] - Q[b + 2]) * keep;
+    const b = 3 * i, vx = (P[b] - Q[b]) * keep, vy = (P[b + 1] - Q[b + 1]) * keep, vz = (P[b + 2] - Q[b + 2]) * keep, ki = sc === 1 ? k[i] : 1 - Math.pow(1 - k[i], sc);
     Q[b] = P[b]; Q[b + 1] = P[b + 1]; Q[b + 2] = P[b + 2];
-    P[b] += vx; P[b + 1] += vy - o.g; P[b + 2] += vz;
-    if (sw) { const f = sw.amp * Math.sin(sw.ph - i * sw.lag) * (i / (K - 1)); P[b] += sw.dir[0] * f; P[b + 1] += sw.dir[1] * f; P[b + 2] += sw.dir[2] * f; }
-    P[b] += (T[b] - P[b]) * k[i]; P[b + 1] += (T[b + 1] - P[b + 1]) * k[i]; P[b + 2] += (T[b + 2] - P[b + 2]) * k[i];
+    P[b] += vx; P[b + 1] += vy - g; P[b + 2] += vz;
+    if (sw) { const f = sw.amp * sc * sc * Math.sin(sw.ph - i * sw.lag) * (i / (K - 1)); P[b] += sw.dir[0] * f; P[b + 1] += sw.dir[1] * f; P[b + 2] += sw.dir[2] * f; }
+    P[b] += (T[b] - P[b]) * ki; P[b + 1] += (T[b + 1] - P[b + 1]) * ki; P[b + 2] += (T[b + 2] - P[b + 2]) * ki;
   }
   const pin = () => { for (let j = 0; j < 3; j++) { P[j] = T[j]; Q[j] = T[j]; } };
   pin();
@@ -123,7 +133,7 @@ export function substep(s, o) {
   rods(6);
   if (o.hit) { for (let i = 1; i < K; i++) o.hit(s, i); rods(3); }
   for (let i = 1; i < K; i++) {   // biên độ tối đa: nhỏ ở gốc, lớn dần về ngọn
-    const b = 3 * i, lim = o.reach * (0.3 + 0.7 * i / (K - 1)), dx = P[b] - T[b], dy = P[b + 1] - T[b + 1], dz = P[b + 2] - T[b + 2], l = Math.hypot(dx, dy, dz);
+    const b = 3 * i, f = i / (K - 1), lim = o.reach * (0.3 + 0.7 * f) * ROOT_REACH(f), dx = P[b] - T[b], dy = P[b + 1] - T[b + 1], dz = P[b + 2] - T[b + 2], l = Math.hypot(dx, dy, dz);
     if (l > lim) { const f = lim / l; P[b] = T[b] + dx * f; P[b + 1] = T[b + 1] + dy * f; P[b + 2] = T[b + 2] + dz * f; }
   }
   pin();
@@ -164,7 +174,7 @@ function qrot(q, v, out) {
   out[0] = v[0] + q[3] * tx + (q[1] * tz - q[2] * ty); out[1] = v[1] + q[3] * ty + (q[2] * tx - q[0] * tz); out[2] = v[2] + q[3] * tz + (q[0] * ty - q[1] * tx);
 }
 /** Bản JS của strandDisp trong shader: đỉnh p (không gian center) → vị trí sau khi uốn theo chuỗi hạt. */
-export function deformPoint(fit, cur, quats, K, p, out = [0, 0, 0]) {
+export function deformPoint(fit, cur, quats, K, p, out = [0, 0, 0], hold = [STRAND_ROOT_LO, STRAND_ROOT_HI]) {
   const {O, dir, L, rest} = fit;
   const u = clamp(((p[0] - O[0]) * dir[0] + (p[1] - O[1]) * dir[1] + (p[2] - O[2]) * dir[2]) / L, 0, 1), f = u * (K - 1);
   const i0 = Math.min(Math.floor(f), K - 2), t = f - i0, i1 = i0 + 1;
@@ -173,6 +183,7 @@ export function deformPoint(fit, cur, quats, K, p, out = [0, 0, 0]) {
   for (let j = 0; j < 4; j++) q[j] = quats[4 * i0 + j] * (1 - t) + quats[4 * i1 + j] * t;
   const ql = Math.hypot(q[0], q[1], q[2], q[3]); for (let j = 0; j < 4; j++) q[j] /= ql;
   qrot(q, [p[0] - c[0], p[1] - c[1], p[2] - c[2]], r);
-  out[0] = pc[0] + r[0]; out[1] = pc[1] + r[1]; out[2] = pc[2] + r[2];
+  const s = hold ? rootBlend(hold[0], hold[1], u) : 1;   // giữ cứng vùng gốc: độ dời × s
+  out[0] = p[0] + (pc[0] + r[0] - p[0]) * s; out[1] = p[1] + (pc[1] + r[1] - p[1]) * s; out[2] = p[2] + (pc[2] + r[2] - p[2]) * s;
   return out;
 }
