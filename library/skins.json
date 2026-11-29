@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-11-29T10:27:46.606Z",
+ "updatedAt": "2026-11-29T10:28:03.640Z",
  "skins": [
   {
    "id": "skin-mx1cstzikjr",
@@ -237,10 +237,19 @@
     {
      "id": "ex-mx1n66jk80e",
      "name": "Sợ hãi",
-     "file": "library/skins/skin-mx1db8uqcen/ex-mx1n66jk80e-mx1n66jk.png"
+     "file": "library/skins/skin-mx1db8uqcen/ex-mx1n66jk80e-mx1n66jk.png",
+     "mouth": {
+      "x": 0.4094,
+      "y": 0.7833,
+      "w": 0.1859,
+      "h": 0.1197,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     }
    ],
-   "updatedAt": "2026-11-29T10:27:46.606Z",
+   "updatedAt": "2026-11-29T10:28:03.640Z",
    "mouth": {
     "x": 0.4094,
     "y": 0.7833,
