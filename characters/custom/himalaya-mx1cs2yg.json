@@ -3,7 +3,7 @@
   "id": "himalaya-mx1cs2yg",
   "name": "Himalaya",
   "base": "thieu_nu_anime.character.json",
-  "updatedAt": "2026-11-29T14:34:38.834Z",
+  "updatedAt": "2026-11-29T15:46:30.083Z",
   "items": [
     {
       "id": "gx6cb6nf",
@@ -134,13 +134,14 @@
       ],
       "phys": {
         "on": true,
-        "stiff": 0.09,
+        "stiff": 0.16,
         "weight": 0.2,
         "drag": 0.21,
         "reach": 0.26,
         "collide": true,
-        "sway": 0.22,
+        "sway": 0.06,
         "flip": false,
+        "rootFree": 0.71,
         "body": 0.98
       }
     }
