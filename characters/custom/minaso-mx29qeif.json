@@ -1,0 +1,134 @@
+{
+  "format": "3DiS-Character-1.0",
+  "id": "minaso-mx29qeif",
+  "name": "Minaso",
+  "base": "thieu_nu_anime.character.json",
+  "updatedAt": "2026-11-29T20:05:07.959Z",
+  "items": [
+    {
+      "id": "g67xr2fz",
+      "slot": "hair",
+      "preset": "import",
+      "name": "toc4",
+      "color": "#ffffff",
+      "color2": "#ffffff",
+      "blend": 0,
+      "blendMode": "mix",
+      "visible": true,
+      "pieces": [
+        {
+          "uid": "p1k4f58g",
+          "part": "file",
+          "label": "toc4",
+          "bone": "head",
+          "pos": [
+            0,
+            0.15,
+            -0.01
+          ],
+          "rot": [
+            0,
+            0,
+            3
+          ],
+          "scale": 1.92,
+          "visible": true,
+          "file": {
+            "name": "toc4.glb",
+            "ext": "glb",
+            "path": "library/assets/hair/toc4-mx28xrj27gb.glb",
+            "lib": "toc4-mx28xrj27gb"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gjwpv20x",
+      "slot": "outer",
+      "preset": "import",
+      "name": "aobalo1",
+      "color": "#0a0a0a",
+      "color2": "#ffffff",
+      "blend": 0.6,
+      "blendMode": "mix",
+      "visible": true,
+      "pieces": [
+        {
+          "uid": "pr2d6lgs",
+          "part": "file",
+          "label": "aobalo1",
+          "bone": "spine2",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "scale": 1.02,
+          "visible": true,
+          "file": {
+            "name": "aobalo1.fbx",
+            "ext": "fbx",
+            "path": "library/assets/outer/aobalo1-mx27utm2mfd.fbx",
+            "lib": "aobalo1-mx27utm2mfd"
+          }
+        }
+      ],
+      "followBody": true
+    },
+    {
+      "id": "ge3djgyh",
+      "slot": "skirt",
+      "preset": "import",
+      "name": "vay ngan xoe chu A",
+      "color": "#000000",
+      "color2": "#ffffff",
+      "blend": 0.89,
+      "blendMode": "mix",
+      "visible": true,
+      "pieces": [
+        {
+          "uid": "pej44fk6",
+          "part": "file",
+          "label": "vay ngan xoe chu A",
+          "bone": "hips",
+          "pos": [
+            0,
+            -0.095,
+            0.005
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "scale": 1.56,
+          "visible": true,
+          "file": {
+            "name": "vay ngan xoe chu A.glb",
+            "ext": "glb",
+            "path": "library/assets/skirt/vay1-mx1dor2aw9l.glb",
+            "lib": "vay1-mx1dor2aw9l"
+          }
+        }
+      ]
+    }
+  ],
+  "body": {
+    "hips": {
+      "k": 1.24
+    },
+    "butt": {
+      "k": 0.67
+    },
+    "waist": {
+      "k": 1.05
+    }
+  },
+  "skin": null,
+  "hiddenMeshes": []
+}
