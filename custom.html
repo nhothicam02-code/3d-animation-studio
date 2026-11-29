@@ -155,7 +155,12 @@ details.pc[open]>summary{border-bottom:1px solid var(--line)}
   </div>
   <div class="note">Mẹo: bấm trực tiếp vào món đồ trên màn hình để chọn nhanh. Màu áp dụng cho cả bộ.</div>
  </div>
-<h2>Biểu cảm <small id="exCount"></small> <button id="exReload" class="quiet" style="float:right;padding:3px 8px;font-size:11px;text-transform:none" title="Quét lại thư mục faces/ trên GitHub">↻ Quét ảnh</button></h2>
+<h2>Khuôn mặt <small>(mesh có sẵn trong model)</small> <button id="fpReload" class="quiet" style="float:right;padding:3px 8px;font-size:11px;text-transform:none" title="Quét lại thư mục facepacks/ trên GitHub">↻ Quét kiểu</button></h2>
+  <div class="note" id="fpNote" style="margin-top:-2px"></div>
+  <div id="fpRows"></div>
+  <div class="field" id="fpEmoRow"><label>Xem thử cảm xúc (Studio sẽ dùng đúng kiểu đã chọn ở trên)</label><select id="fpEmo"></select></div>
+  <div class="note">Thêm kiểu mới hoặc thêm biểu cảm cho một kiểu ở <a href="./library.html?cat=fp-eyes" target="_blank">Kho tài nguyên → Biểu cảm khuôn mặt</a>, rồi bấm “↻ Quét kiểu”.</div>
+  <h2>Biểu cảm <small id="exCount"></small> <button id="exReload" class="quiet" style="float:right;padding:3px 8px;font-size:11px;text-transform:none" title="Quét lại thư mục faces/ trên GitHub">↻ Quét ảnh</button></h2>
   <div class="extabs"><button id="tabTex" class="on" data-extab="texture">🖼 Texture</button><button id="tabKey" data-extab="keyshape">🦴 Keyshape</button></div>
   <div class="field"><div class="row"><select id="exSel"></select><button id="exNew">＋ Mới</button></div></div>
   <div class="field hide" id="exPresetRow"><select id="exPreset"><option value="">✨ Tạo từ mẫu có sẵn…</option></select></div>
@@ -197,6 +202,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mapClip} from './js/retarget.js';
 import * as K from './js/character-kit.js';
 import * as F from './js/face-kit.js';
+import * as PM from './js/face-meshes.js';
 import {KS_PRESETS, buildPreset} from './js/face-presets.js';
 
 const $ = id => document.getElementById(id);
@@ -206,7 +212,7 @@ const tag = (msg, bad) => { const t = $('stageTag'); t.textContent = msg; t.styl
 const D2R = Math.PI / 180;
 const DEFAULT_BONE = K.DEFAULT_BONE; // đồng bộ với danh mục ở Kho tài nguyên
 
-const S = {hiddenMeshes: new Set(), base: '', charId: '', groups: [], sel: null, slot: 'hat', model: null, wrap: null, rig: null, mixer: null, action: null, playing: false, restSnap: [], clips: [], saved: [], spin: 0, dirty: false, lib: [], libQ: '', libPage: 0, expr: [], fit: {...F.FACE_FIT}, face: null};
+const S = {hiddenMeshes: new Set(), base: '', charId: '', groups: [], sel: null, slot: 'hat', model: null, wrap: null, rig: null, mixer: null, action: null, playing: false, restSnap: [], clips: [], saved: [], spin: 0, dirty: false, lib: [], libQ: '', libPage: 0, expr: [], fit: {...F.FACE_FIT}, face: null, packs: {}, pd: null};
 const SH = F.createShapeDriver();   // điều khiển keyshape (morph target) của model
 let renderer, scene, camera, controls, spinG, selBox, loadSeq = 0;
 const clock = new THREE.Clock();
@@ -250,6 +256,7 @@ function setupScene() {
     const dt = Math.min(clock.getDelta(), 0.06);
     if (S.mixer && S.playing) S.mixer.update(dt);
     faceTick(dt);
+    fpTick();
     if ($('auto').checked) { S.spin = (S.spin + dt * 36) % 360; syncSpin(); }
     spinG.rotation.y = S.spin * D2R;
     K.stepPhysics(dt);   // vật lý vải (chạy cả khi tạm dừng để vải lắng xuống)
@@ -264,7 +271,7 @@ $('spin').oninput = e => { $('auto').checked = false; S.spin = parseFloat(e.targ
 $('spinNum').oninput = e => { const v = parseFloat(e.target.value); if (Number.isFinite(v)) { $('auto').checked = false; S.spin = ((v % 360) + 360) % 360; $('spin').value = S.spin; } };
 $('camReset').onclick = resetCamera;
 $('showBody').onchange = () => setBodyVisible($('showBody').checked);
-function isBodyMesh(o) { return (o.isSkinnedMesh && !isItemMesh(o)) || (o.isMesh && !o.userData.pieceUid && !isItemMesh(o)); }
+function isBodyMesh(o) { if (PM.partOfMeshName(o.name)) return false; return (o.isSkinnedMesh && !isItemMesh(o)) || (o.isMesh && !o.userData.pieceUid && !isItemMesh(o)); }
 function setBodyVisible(v) { if (S.model) S.model.traverse(o => { if (isBodyMesh(o)) o.visible = v && !S.hiddenMeshes.has(o.name); }); }
 /** Danh sách mesh của nhân vật gốc (đầu, thân, tay, chân…) để ẩn phần bị đồ che → áo/quần ôm sát không bị xuyên. */
 function renderParts() {
@@ -284,6 +291,7 @@ function clearModel() {
   stopClip(true);
   if (S.face) { S.face.dispose(); S.face = null; }
   if (TF) { TF.dispose(); TF = null; }
+  if (S.pd) { S.pd.dispose(); S.pd = null; }
   SH.clear();
   for (const g of S.groups) for (const p of g.pieces) K.unmountPiece(p);
   if (S.wrap) { spinG.remove(S.wrap); disposeObj(S.wrap); }
@@ -307,6 +315,7 @@ async function loadBase(name) {
   for (const g of S.groups) for (const p of g.pieces) K.mountPiece(g, p, rig);
   S.face = F.mountFaceOverlay(rig, S.fit);
   TF = mountTexFace(rig); if (TF) TF.setFit(S.fit);
+  S.pd = PM.createPackDriver(obj, S.packs); fpRender();
   onMorphs(SH.setModel(obj));
   renderParts(); setBodyVisible($('showBody').checked);
   tag(name + ' · ' + rig.bones.length + ' xương' + (rig.missing.length ? ' · thiếu: ' + rig.missing.map(k => K.BONE_LABELS[k]).join(', ') : ''));
@@ -584,7 +593,7 @@ $('speed').onchange = () => { if (S.action) S.action.timeScale = parseFloat($('s
 const INDEX = 'characters/custom/index.json';
 function buildDoc() {
   const name = $('charName').value.trim();
-  return {format: '3DiS-Character-1.0', id: S.charId, name, base: S.base, updatedAt: new Date().toISOString(), items: K.serializeOutfit(S.groups), expressions: JSON.parse(JSON.stringify(S.expr)), face: {...S.fit}, hiddenMeshes: [...S.hiddenMeshes]};
+  return {format: '3DiS-Character-1.0', id: S.charId, name, base: S.base, updatedAt: new Date().toISOString(), items: K.serializeOutfit(S.groups), expressions: JSON.parse(JSON.stringify(S.expr)), face: {...S.fit}, facePacks: {...S.packs}, hiddenMeshes: [...S.hiddenMeshes]};
 }
 function thumbData() {
   const wasSel = selBox.visible; selBox.visible = false;
@@ -649,6 +658,7 @@ async function loadSaved(id) {
   S.groups.forEach(g => g.pieces.forEach(K.unmountPiece));
   S.groups = doc.items; S.sel = null; S.charId = doc.id || id; S.hiddenMeshes = new Set(Array.isArray(doc.hiddenMeshes) ? doc.hiddenMeshes : []);
   S.expr = Array.isArray(doc.expressions) ? doc.expressions.map(upExpr) : []; S.fit = {...F.FACE_FIT, ...(doc.face || {})};
+  S.packs = {...(doc.facePacks || {})}; if (S.pd) S.pd.setPacks(S.packs); fpRender();
   EX.cur = null; exReset(); fitUI(); if (S.face) S.face.setFit(S.fit); if (TF) TF.setFit(S.fit); exRender();
   const pairObj = new Map();   // đồ cặp (giày/tất tách trái-phải): hai piece cùng file → chỉ tải + parse một lần
   const loadObj = async p => {
@@ -685,6 +695,7 @@ $('delSaved').onclick = async () => {
 $('newBtn').onclick = () => {
   if (S.dirty && !confirm('Bỏ các thay đổi chưa lưu?')) return;
   S.groups.forEach(g => g.pieces.forEach(K.unmountPiece)); S.groups = []; S.sel = null; S.charId = ''; S.dirty = false; S.hiddenMeshes = new Set(); renderParts(); setBodyVisible($('showBody').checked);
+  S.packs = {}; if (S.pd) S.pd.setPacks({}); fpRender();
   S.expr = []; S.fit = {...F.FACE_FIT}; EX.cur = null; exReset(); fitUI(); if (S.face) S.face.setFit(S.fit); if (TF) TF.setFit(S.fit); exRender();
   $('charName').value = ''; $('savedSel').value = ''; renderOutfit(); fillEditor(); updateSelBox(); say($('saveStatus'), 'Đã tạo mới.');
 };
@@ -692,6 +703,57 @@ $('baseSel').onchange = () => loadBase($('baseSel').value).catch(e => tag('Lỗi
 $('charName').oninput = dirty;
 
 /* ---------------- Biểu cảm: 2 tab — Texture (chuỗi ảnh PNG) và Keyshape (timeline kiểu Blender) ---------------- */
+/* ---------------- Khuôn mặt: chọn kiểu cho mesh_brows / mesh_eyes / mesh_nose / mesh_mouth ----------------
+   Nhân vật chỉ lưu id kiểu (facePacks). Studio tự lấy cảm xúc theo đúng kiểu này: facepacks/<bộ phận>/<id kiểu>/<cảm xúc>/NN.png */
+const FP = {lib: PM.emptyPackLib(), emo: PM.DEFAULT_EMOTION, src: ''};
+const FP_LABEL = {brows: 'Lông mày', eyes: 'Mắt', nose: 'Mũi', mouth: 'Miệng'};
+function fpThumb(part, id) {
+  const emos = FP.lib[part] && FP.lib[part][id]; if (!emos) return '';
+  const fr = emos[PM.DEFAULT_EMOTION] || emos[Object.keys(emos)[0]];
+  return fr && fr[0] ? fr[0] : '';
+}
+function fpRender() {
+  const rows = $('fpRows'); if (!rows) return;
+  const found = S.pd ? S.pd.found() : {}, n = PM.PACK_PARTS.filter(p => found[p.id]).length;
+  $('fpNote').innerHTML = !S.model ? 'Chọn nhân vật gốc để kiểm tra mesh mặt.'
+    : n ? 'Tìm thấy ' + n + '/4 mesh mặt trong model. Bộ phận để “giữ texture gốc” sẽ không bị đổi.'
+    : 'Model chưa có mesh nào tên <b>mesh_brows / mesh_eyes / mesh_nose / mesh_mouth</b> — đặt tên đúng trong Blender rồi import lại.';
+  rows.innerHTML = PM.PACK_PARTS.map(p => {
+    const ids = Object.keys(FP.lib[p.id] || {}), cur = S.packs[p.id] || '', th = cur ? fpThumb(p.id, cur) : '';
+    const warn = cur && !ids.includes(cur) ? ' <span style="color:var(--red)">(kiểu “' + esc(cur) + '” không còn trong thư viện)</span>' : '';
+    return '<div class="field"><label>' + p.label + ' <small style="opacity:.7">· ' + p.mesh + (S.model && !found[p.id] ? ' <span style="color:var(--red)">✗ không thấy trong model</span>' : '') + '</small>' + warn + '</label>' +
+      '<div class="row" style="align-items:center"><div class="chk" style="width:72px;height:48px;flex:none;border-radius:8px;overflow:hidden;display:grid;place-items:center">' +
+      (th ? '<img alt="" data-fpth="' + esc(th) + '" style="max-width:100%;max-height:100%">' : '<span style="font-size:11px;opacity:.6">gốc</span>') + '</div>' +
+      '<select data-fp="' + p.id + '" style="flex:1"><option value="">— giữ texture gốc —</option>' +
+      ids.map(id => '<option value="' + esc(id) + '"' + (id === cur ? ' selected' : '') + '>' + esc(id) + ' (' + Object.keys(FP.lib[p.id][id]).length + ' cảm xúc)</option>').join('') +
+      (cur && !ids.includes(cur) ? '<option value="' + esc(cur) + '" selected>' + esc(cur) + '</option>' : '') + '</select></div></div>';
+  }).join('');
+  for (const im of rows.querySelectorAll('img[data-fpth]')) K.setSrc(im, im.dataset.fpth, () => im.remove());
+  const emos = PM.emotionsOf(FP.lib, S.packs);
+  if (!emos.includes(FP.emo)) FP.emo = emos[0] || PM.DEFAULT_EMOTION;
+  $('fpEmo').innerHTML = emos.length ? emos.map(e => '<option value="' + esc(e) + '"' + (e === FP.emo ? ' selected' : '') + '>' + esc(PM.emoLabel(e)) + '</option>').join('') : '<option value="">— chưa chọn kiểu nào —</option>';
+  $('fpEmoRow').style.display = emos.length ? '' : 'none';
+}
+let FP_EXPR = null;
+function fpTick() {
+  if (!S.pd || !PM.PACK_PARTS.some(p => S.packs[p.id])) return;
+  if (!FP_EXPR || FP_EXPR.id !== 'emo:' + FP.emo) FP_EXPR = PM.virtualExpr(FP.emo);
+  S.pd.update(FP_EXPR, clock.elapsedTime, 1, FP.lib, null);
+}
+$('fpRows').onchange = e => {
+  const sel = e.target.closest('[data-fp]'); if (!sel) return;
+  if (sel.value) S.packs[sel.dataset.fp] = sel.value; else delete S.packs[sel.dataset.fp];
+  if (S.pd) S.pd.setPacks(S.packs);
+  dirty(); fpRender();
+};
+$('fpEmo').onchange = e => { FP.emo = e.target.value; };
+function fpScan() {
+  $('fpNote').textContent = 'Đang quét facepacks/…';
+  PM.packLib(true).then(l => { FP.lib = l; fpRender(); PM.syncPackManifest(l).catch(() => {}); }).catch(() => fpRender());
+}
+$('fpReload').onclick = fpScan;
+fpScan();
+
 // Biểu cảm thuộc về nhân vật: lưu trong characters/custom/<id>.json → "expressions", dùng lại được về sau.
 //  • Texture : {mode:'texture',  parts:{mask, browL, … : {set, fps}}}            (mặt nạ vẽ dưới cùng)
 //  • Keyshape: {mode:'keyshape', duration, ease, loop, parts:{mask}, tracks:{<tên keyshape>:{part?, keys:[{t,v}…]}}}

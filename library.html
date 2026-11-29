@@ -36,6 +36,12 @@ section{padding:22px;min-width:0}
 .up{display:grid;gap:6px;margin-top:10px;font-size:12px}.up div{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;background:#151720;border-radius:8px}.up span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hide{display:none!important}
 @media(max-width:800px){main{grid-template-columns:1fr}#cats{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);max-height:210px}section{padding:14px}.hact .opt{display:none}}
+
+.chkb{background:repeating-conic-gradient(#2b2e3b 0 25%,#232632 0 50%) 50%/16px 16px}
+.thumb.fp img{object-fit:contain;padding:8px}
+.emo{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;background:#151720}
+.emo h3{margin:0 0 8px;font-size:14px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.frames{display:flex;gap:8px;flex-wrap:wrap}.frames img{height:64px;min-width:48px;max-width:160px;object-fit:contain;border-radius:8px;border:1px solid var(--line)}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head><body>
@@ -44,7 +50,7 @@ section{padding:22px;min-width:0}
 <main>
  <aside id="cats"></aside>
  <section>
-  <div class="top"><h1 id="catTitle"></h1><input type="search" id="q" placeholder="Tìm theo tên…" autocomplete="off"><select id="sort"><option value="new">Mới nhất</option><option value="name">Tên A–Z</option></select><span class="muted" id="count"></span></div>
+  <div class="top"><h1 id="catTitle"></h1><input type="search" id="q" placeholder="Tìm theo tên…" autocomplete="off"><select id="sort"><option value="new">Mới nhất</option><option value="name">Tên A–Z</option></select><span class="muted" id="count"></span><button class="primary hide" id="addFp">＋ Thêm kiểu mới</button></div>
   <div class="grid" id="grid"></div><div class="pager" id="pager"></div>
  </section>
 </main>
@@ -67,6 +73,7 @@ import * as M from './js/model-loader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import * as K from './js/character-kit.js';
 import * as P from './js/character-pack.js';
+import * as PM from './js/face-meshes.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -87,9 +94,13 @@ const ENV = [
   {id: 'env-mountain', label: 'Núi', icon: '⛰️'}, {id: 'env-rock', label: 'Đá', icon: '🪨'}, {id: 'env-building', label: 'Nhà & công trình', icon: '🏠'},
   {id: 'env-prop', label: 'Đồ vật khác', icon: '📦'}
 ].map(c => ({...c, kind: 'model', accept: M.acceptOf(M.ITEM_EXTS), env: true}));
+const FP_NAME = {eyes: ['Mắt', '👁️'], brows: ['Lông mày', '〰️'], nose: ['Mũi', '👃'], mouth: ['Miệng', '👄']};
+const FPC = PM.PACK_PARTS.map(p => ({id: 'fp-' + p.id, part: p.id, label: FP_NAME[p.id][0], icon: FP_NAME[p.id][1], kind: 'facepack'}));
+const fpCat = id => FPC.find(c => c.id === id);
+const FPL = {lib: PM.emptyPackLib(), fresh: new Map()};   // fresh: đường dẫn → blob URL vừa tải lên (chưa có trên raw.githubusercontent)
 const CHAR_CAT = {id: 'character', label: 'Nhân vật (characters/)', icon: '🧍', kind: 'character', accept: M.acceptOf(M.CHAR_EXTS)};
 const PROJ_CAT = {id: 'project', label: 'Dự án phim (projects/)', icon: '🎞️', kind: 'project'};
-const CATS = [...MEDIA, ...ENV, ...WEAR], catOf = id => id === CHAR_CAT.id ? CHAR_CAT : id === PROJ_CAT.id ? PROJ_CAT : CATS.find(c => c.id === id);
+const CATS = [...MEDIA, ...ENV, ...WEAR], catOf = id => id === CHAR_CAT.id ? CHAR_CAT : id === PROJ_CAT.id ? PROJ_CAT : fpCat(id) || CATS.find(c => c.id === id);
 const S = {items: [], chars: [], projs: [], cat: new URLSearchParams(location.search).get('cat') || '', q: '', sort: 'new', page: 1, fresh: new Map(), pending: [], pendingChars: [], newChars: []};
 const allItems = () => S.items.concat(S.chars, S.projs);
 if (S.cat && !catOf(S.cat)) S.cat = '';
@@ -99,6 +110,7 @@ function renderCats() {
   const n = id => allItems().filter(x => x.category === id).length;
   const btn = (id, label, icon, count) => '<button class="cat' + (S.cat === id ? ' active' : '') + '" data-cat="' + id + '"><span>' + icon + ' ' + esc(label) + '</span><b>' + count + '</b></button>';
   $('cats').innerHTML = btn('', 'Tất cả', '📚', allItems().length) + '<div class="cg">Nhân vật</div>' + btn(CHAR_CAT.id, CHAR_CAT.label + ' (gốc + Custom)', CHAR_CAT.icon, n(CHAR_CAT.id)) + '<div class="cg">Dự án</div>' + btn(PROJ_CAT.id, PROJ_CAT.label, PROJ_CAT.icon, n(PROJ_CAT.id)) + '<div class="cg">Nền &amp; âm thanh</div>' + MEDIA.map(c => btn(c.id, c.label, c.icon, n(c.id))).join('') +
+    '<div class="cg">Biểu cảm khuôn mặt</div>' + FPC.map(c => btn(c.id, c.label, c.icon, Object.keys(FPL.lib[c.part] || {}).length)).join('') +
     '<div class="cg">Bối cảnh 3D</div>' + ENV.map(c => btn(c.id, c.label, c.icon, n(c.id))).join('') +
     '<div class="cg">Trang phục &amp; phụ kiện</div>' + WEAR.map(c => btn(c.id, c.label, c.icon, n(c.id))).join('');
 }
@@ -116,6 +128,8 @@ function card(x) {
 }
 function render() {
   renderCats();
+  if (fpCat(S.cat)) return renderFP();
+  $('sort').style.display = ''; $('addFp').classList.add('hide');
   const a = view(), pages = Math.max(1, Math.ceil(a.length / PAGE));
   S.page = Math.min(Math.max(S.page, 1), pages);
   const c = S.cat ? catOf(S.cat) : null;
@@ -141,12 +155,122 @@ $('cats').onclick = e => { const b = e.target.closest('[data-cat]'); if (!b) ret
 $('pager').onclick = e => { const b = e.target.closest('[data-pg]'); if (!b || b.disabled) return; S.page = +b.dataset.pg; render(); scrollTo({top: 0, behavior: 'smooth'}); };
 $('q').oninput = e => { S.q = e.target.value; S.page = 1; render(); };
 $('sort').onchange = e => { S.sort = e.target.value; S.page = 1; render(); };
-$('grid').onclick = e => { const c = e.target.closest('.card'); if (c) openDetail(c.dataset.id).catch(err => alert(err.message)); };
+$('grid').onclick = e => { const c = e.target.closest('.card'); if (c && !c.dataset.fp) openDetail(c.dataset.id).catch(err => alert(err.message)); };
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => $(b.dataset.close).classList.remove('open'));
+
+/* ---------------- Biểu cảm khuôn mặt: facepacks/<bộ phận>/<id kiểu>/<cảm xúc>/NN.png ---------------- */
+const fpImgSrc = (img, path) => { const f = FPL.fresh.get(path); if (f) img.src = f; else K.setSrc(img, path, () => img.remove()); };
+const fpStyles = part => Object.keys(FPL.lib[part] || {});
+const fpFramesCount = (part, id) => Object.values(FPL.lib[part][id] || {}).reduce((n, a) => n + a.length, 0);
+function fpThumbOf(part, id) { const e = FPL.lib[part][id] || {}, fr = e[PM.DEFAULT_EMOTION] || e[Object.keys(e)[0]]; return fr && fr[0] || ''; }
+function renderFP() {
+  const c = fpCat(S.cat), k = fold(S.q).trim();
+  const ids = fpStyles(c.part).filter(id => !k || fold(id).includes(k)).sort((a, b) => a.localeCompare(b, 'vi', {numeric: true}));
+  $('catTitle').textContent = c.icon + ' Biểu cảm ' + c.label.toLowerCase();
+  $('count').textContent = ids.length + ' kiểu';
+  $('sort').style.display = 'none'; $('addFp').classList.remove('hide'); $('pager').innerHTML = '';
+  $('grid').innerHTML = ids.length ? ids.map(id => {
+    const th = fpThumbOf(c.part, id), n = Object.keys(FPL.lib[c.part][id]).length;
+    return '<article class="card" data-fp="' + esc(id) + '"><div class="thumb fp chkb"><div class="ph">' + c.icon + '</div>' + (th ? '<img alt="" data-fpth="' + esc(th) + '">' : '') + '</div>' +
+      '<div class="cb"><div class="ct" title="' + esc(id) + '">' + esc(id) + '</div><div class="meta">' + n + ' biểu cảm · ' + fpFramesCount(c.part, id) + ' ảnh</div></div></article>';
+  }).join('') : '<div class="empty">Chưa có kiểu ' + esc(c.label.toLowerCase()) + ' nào' + (k ? ' khớp.' : '. Bấm “＋ Thêm kiểu mới” để tạo kiểu đầu tiên.') + '</div>';
+  for (const im of $('grid').querySelectorAll('img[data-fpth]')) fpImgSrc(im, im.dataset.fpth);
+}
+$('addFp').onclick = () => openFpStyle(fpCat(S.cat).part, '');
+
+/** Đọc kích thước + kiểu màu từ header PNG (không cần giải mã ảnh). */
+async function pngInfo(f) {
+  const b = new Uint8Array(await f.slice(0, 33).arrayBuffer());
+  const sig = [137, 80, 78, 71, 13, 10, 26, 10];
+  if (b.length < 26 || sig.some((v, i) => b[i] !== v)) throw Error('“' + f.name + '” không phải file PNG.');
+  const dv = new DataView(b.buffer);
+  return {w: dv.getUint32(16), h: dv.getUint32(20), alpha: b[25] === 4 || b[25] === 6 || b[25] === 3};
+}
+const natural = (a, b) => a.localeCompare(b, 'en', {numeric: true, sensitivity: 'base'});
+const dirOf = (part, id, emo) => PM.PACKS_DIR + '/' + part + '/' + id + (emo ? '/' + emo : '');
+function sizeOfStyle(part, id) { const e = FPL.lib[part][id]; const f = e && Object.values(e)[0] && Object.values(e)[0][0]; return f || ''; }
+async function imgSize(path) {
+  return new Promise(res => { const im = new Image(); im.onload = () => res({w: im.naturalWidth, h: im.naturalHeight}); im.onerror = () => res(null); fpImgSrc(im, path); if (!im.src) res(null); });
+}
+
+/** Thêm ảnh vào kiểu: tạo cảm xúc mới hoặc nối tiếp số thứ tự nếu cảm xúc đã có. */
+async function fpUpload(part, styleId, emoSlug, files, st) {
+  files = [...files].sort((a, b) => natural(a.name, b.name));
+  if (!files.length) throw Error('Chưa chọn ảnh PNG nào.');
+  const infos = []; for (const f of files) infos.push(await pngInfo(f));
+  const w = infos[0].w, h = infos[0].h;
+  if (infos.some(i => i.w !== w || i.h !== h)) throw Error('Các ảnh phải cùng kích thước (đang có ảnh khác ' + w + '×' + h + ').');
+  const ref = sizeOfStyle(part, styleId);
+  if (ref) { const rs = await imgSize(ref); if (rs && (rs.w !== w || rs.h !== h)) throw Error('Kích thước ảnh ' + w + '×' + h + ' khác các ảnh đã có của kiểu này (' + rs.w + '×' + rs.h + '). Mesh dùng chung một vùng UV nên mọi ảnh của một kiểu phải cùng cỡ.'); }
+  const noAlpha = infos.some(i => !i.alpha);
+  const old = (FPL.lib[part][styleId] && FPL.lib[part][styleId][emoSlug]) || [];
+  let n = old.reduce((m, p) => Math.max(m, parseInt(p.split('/').pop(), 10) || 0), 0);
+  const added = [];
+  for (const f of files) {
+    n++; const path = dirOf(part, styleId, emoSlug) + '/' + String(n).padStart(2, '0') + '.png';
+    say(st, 'Đang tải ' + (added.length + 1) + '/' + files.length + ' → ' + path + '…');
+    await K.ghPutBytes(path, new Uint8Array(await f.arrayBuffer()), 'Add face pack ' + part + '/' + styleId + '/' + emoSlug);
+    FPL.fresh.set(path, URL.createObjectURL(f)); added.push(path);
+  }
+  const lib = FPL.lib, byStyle = lib[part][styleId] || (lib[part][styleId] = {});
+  byStyle[emoSlug] = [...old, ...added];
+  PM.syncPackManifest(lib).catch(() => {});
+  return {n: added.length, noAlpha, w, h};
+}
+
+async function fpDelete(dir, msg, st, after) {
+  if (!confirm(msg)) return;
+  try { say(st, 'Đang xóa…'); await K.ghDeleteTree(dir, 'Delete face pack ' + dir, (a, b) => say(st, 'Đang xóa ' + a + '/' + b + '…')); after(); PM.syncPackManifest(FPL.lib).catch(() => {}); }
+  catch (e) { say(st, 'Lỗi: ' + e.message, 'bad'); }
+}
+
+/** Cửa sổ chi tiết của một kiểu (id = '' → tạo kiểu mới). */
+function openFpStyle(part, id) {
+  const c = FPC.find(x => x.part === part), isNew = !id;
+  $('dTitle').textContent = isNew ? '＋ Kiểu ' + c.label.toLowerCase() + ' mới' : c.icon + ' ' + c.label + ' — ' + id;
+  const emos = isNew ? {} : FPL.lib[part][id] || {};
+  const list = Object.keys(emos).sort((a, b) => (a === PM.DEFAULT_EMOTION ? -1 : b === PM.DEFAULT_EMOTION ? 1 : natural(a, b)));
+  const hints = (PM.EMOTION_HINTS[part] || []).map(h => '<option value="' + esc(PM.emoLabel(h)) + '">').join('');
+  $('dBody').innerHTML =
+    (isNew ? '<div class="row" style="margin-top:0"><div class="f"><label>Tên kiểu (sẽ thành id, ví dụ “mắt to xanh” → mat-to-xanh)</label><input id="fpName" maxlength="60" autocomplete="off"></div></div>' : '') +
+    (list.length ? list.map(e => '<div class="emo" data-emo="' + esc(e) + '"><h3><span>' + esc(PM.emoLabel(e)) + ' <span class="muted">· ' + esc(e) + ' · ' + emos[e].length + ' ảnh</span></span>' +
+      '<span><button data-addto="' + esc(e) + '">＋ Ảnh</button> <button class="danger" data-delemo="' + esc(e) + '">Xóa</button></span></h3>' +
+      '<div class="frames">' + emos[e].map(pth => '<img class="chkb" alt="" data-fpth="' + esc(pth) + '">').join('') + '</div></div>').join('') : (isNew ? '' : '<div class="empty" style="margin-top:10px">Kiểu này chưa có biểu cảm nào.</div>')) +
+    '<div class="emo"><h3>＋ ' + (isNew ? 'Biểu cảm đầu tiên' : 'Thêm biểu cảm cho kiểu này') + '</h3>' +
+    '<div class="row" style="margin-top:0"><div class="f"><label>Tên biểu cảm (ví dụ: Bình thường, Chớp mắt, Khóc, Cười…)</label><input id="fpEmoName" list="fpEmoHints" maxlength="40" autocomplete="off" value="' + (isNew ? 'Bình thường' : '') + '"><datalist id="fpEmoHints">' + hints + '</datalist></div></div>' +
+    '<div class="row"><div class="f"><label>Ảnh PNG nền trong suốt (nhiều ảnh = chuỗi khung chạy theo thứ tự tên file)</label><input type="file" id="fpFiles" accept="image/png" multiple></div></div>' +
+    '<div class="row"><button class="primary" id="fpGo">☁ Tải lên GitHub</button>' + (isNew ? '' : '<button class="danger" id="fpDelStyle" style="margin-left:auto">Xóa cả kiểu</button>') + '</div></div>' +
+    '<div class="status" id="fpSt">Mọi ảnh của một kiểu phải cùng kích thước (vd. mắt 512×256) vì mesh dùng chung một vùng UV. Nên có biểu cảm <b>Bình thường</b> (dự phòng khi kiểu thiếu cảm xúc được gọi)' + (part === 'eyes' ? ' và <b>Chớp mắt</b> (chớp mắt tự động)' : '') + (part === 'mouth' ? ', và <b>Nhép</b> (khép → mở to, dùng khi nhân vật nói)' : '') + '.</div>';
+  $('detail').classList.add('open');
+  const st = $('fpSt');
+  for (const im of $('dBody').querySelectorAll('img[data-fpth]')) fpImgSrc(im, im.dataset.fpth);
+  let target = '';   // ép cảm xúc khi bấm “＋ Ảnh” ở một dòng
+  $('dBody').onclick = e => {
+    const a = e.target.closest('[data-addto]'), d = e.target.closest('[data-delemo]');
+    if (a) { target = a.dataset.addto; $('fpEmoName').value = target; $('fpFiles').click(); }
+    if (d) fpDelete(dirOf(part, id, d.dataset.delemo), 'Xóa biểu cảm “' + d.dataset.delemo + '” của kiểu ' + id + '?', st, () => { delete FPL.lib[part][id][d.dataset.delemo]; render(); openFpStyle(part, id); });
+  };
+  const ds = $('fpDelStyle');
+  if (ds) ds.onclick = () => fpDelete(dirOf(part, id), 'Xóa VĨNH VIỄN kiểu “' + id + '” và mọi biểu cảm của nó?\n\nNhân vật Custom đang dùng kiểu này sẽ quay về texture gốc.', st, () => { delete FPL.lib[part][id]; closeDetail(); render(); });
+  $('fpGo').onclick = async () => {
+    const go = $('fpGo'); go.disabled = true;
+    try {
+      let sid = id;
+      if (isNew) { sid = K.slug($('fpName').value); if (!$('fpName').value.trim()) throw Error('Hãy nhập tên kiểu.'); if (FPL.lib[part][sid]) throw Error('Kiểu “' + sid + '” đã có — mở nó ra để thêm biểu cảm.'); }
+      const label = $('fpEmoName').value.trim(); if (!label) throw Error('Hãy nhập tên biểu cảm.');
+      const slug = K.slug(label), r = await fpUpload(part, sid, slug, $('fpFiles').files, st);
+      render();
+      say(st, '✓ Đã tải ' + r.n + ' ảnh (' + r.w + '×' + r.h + ') vào ' + dirOf(part, sid, slug) + '.' + (r.noAlpha ? ' ⚠ Có ảnh không có kênh trong suốt (alpha).' : ''), r.noAlpha ? '' : 'good');
+      setTimeout(() => openFpStyle(part, sid), 700);
+    } catch (e) { say(st, 'Lỗi: ' + e.message, 'bad'); } finally { go.disabled = false; }
+  };
+}
+$('grid').addEventListener('click', e => { const c = e.target.closest('.card[data-fp]'); if (c) openFpStyle(fpCat(S.cat).part, c.dataset.fp); }, true);
+PM.packLib(true).then(l => { FPL.lib = l; renderCats(); if (fpCat(S.cat)) render(); }).catch(() => {});
 
 /* ---------------- Chi tiết / xem ---------------- */
 let viewer = null, vtoken = 0;
-function closeDetail() { vtoken++; if (viewer) viewer.stop(); viewer = null; $('dBody').innerHTML = ''; $('detail').classList.remove('open'); }
+function closeDetail() { $('dBody').onclick = null; vtoken++; if (viewer) viewer.stop(); viewer = null; $('dBody').innerHTML = ''; $('detail').classList.remove('open'); }
 $('dClose').onclick = closeDetail;
 $('detail').addEventListener('click', e => { if (e.target === $('detail')) closeDetail(); });
 async function getBytes(it) {

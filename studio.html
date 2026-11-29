@@ -238,7 +238,7 @@ async function dressCustom(o,ch,mats,my){
   const rt=K.mountPiece(g,p,rig);
   if(!rt){warn.push((g.name||'đồ')+' › '+(p.label||p.part)+': không gắn được vào xương');continue}
   rt.content.traverse(n=>{if(n.isMesh&&n.material)mats.push(...[].concat(n.material))})}   // để chỉnh độ mờ cả đồ
- try{const fx=FR.createFaceRuntime({model:o,wrap,rig,doc});if(fx){res.fx=fx;res.exs=fx.list}}catch(e){warn.push('Biểu cảm Custom: '+e.message)}
+ try{const fx=FR.createFaceRuntime({model:o,wrap,rig,doc});if(fx){if(fx.ready)await fx.ready;res.fx=fx;res.exs=fx.list}}catch(e){warn.push('Biểu cảm Custom: '+e.message)}
  return res}
 /* Hộp bao CHÍNH XÁC của nhân vật có xương: cập nhật ma trận + skeleton rồi tính lại hộp bao của SkinnedMesh (three.js cache hộp này, nếu tính sớm/sai thì pivot lệch). */
 function bodyBox(o){o.updateMatrixWorld(true);o.traverse(n=>{if(n.isSkinnedMesh&&n.skeleton&&typeof n.computeBoundingBox==='function'){n.skeleton.update();n.boundingBox=null;n.computeBoundingBox()}});return new THREE.Box3().setFromObject(o)}
@@ -1328,7 +1328,7 @@ const hasBlink=r=>r.bk!==undefined?r.bk:(r.bk=!!(r.mm&&r.mm.some(m=>BLK.some(n=>
 function faceApply(s,tt){const all=s.tracks.flatMap(tr=>tr.items),fall=all.filter(x=>x.type==='face'),fs=fall.filter(x=>!FR.isCx(x.expr)),fc=fall.filter(x=>FR.isCx(x.expr)),sp=all.filter(x=>x.type==='tts'&&x.ch&&x.lip!==false);const lipOf=id=>{let o=-1;for(const x of sp){if(x.ch!==id||tt<x.start||tt>=x.start+x.dur)continue;const u=srcOf(x);if(u)o=Math.max(o,Math.min(1,envAt(u,(tt-x.start)*eff(x)+(x.off||0))*1.5))}return o<0?null:{open:o}};
  for(const ch of s.chars){const r=R[ch.id];let hasC=false;
   if(r&&r.fx){const cx=fc.find(x=>x.ch===ch.id&&tt>=x.start&&tt<x.start+x.dur&&r.fx.has(FR.cxId(x.expr)));
-   if(cx){const k=tt-cx.start,rp=Math.min(.2,cx.dur/3),w=Math.max(0,Math.min(1,k/rp,(cx.dur-k)/rp));hasC=true;r.fx.apply(r.fx.get(FR.cxId(cx.expr)),k,Math.min(1,w*(+cx.amt||1)),lipOf(ch.id))}else r.fx.apply(null)}
+   if(cx){const k=tt-cx.start,rp=Math.min(.2,cx.dur/3),w=Math.max(0,Math.min(1,k/rp,(cx.dur-k)/rp));hasC=true;r.fx.apply(r.fx.get(FR.cxId(cx.expr)),k,Math.min(1,w*(+cx.amt||1)),lipOf(ch.id))}else r.fx.apply(null,tt,1,lipOf(ch.id))}
   if(!r||!(r.hd||(r.mm&&r.mm.length)))continue;const mine=fs.filter(x=>x.ch===ch.id),spk=sp.filter(x=>x.ch===ch.id);const bOn=ch.ablink!==false,abOn=bOn&&hasBlink(r);if(!mine.length&&!spk.length&&!r.fa&&!abOn&&!r.ab)continue;
   const F={smile:0,open:0,brow:0,eye:1,hp:0,hy:0,hr:0};
   for(const x of mine){if(tt<x.start||tt>=x.start+x.dur)continue;const k=tt-x.start,rp=Math.min(.2,x.dur/3),w=(+x.amt||1)*Math.max(0,Math.min(1,k/rp,(x.dur-k)/rp)),p=(PRE[x.expr]||PRE.neutral)(k);for(const key in F)F[key]+=(p[key]||0)*w}
