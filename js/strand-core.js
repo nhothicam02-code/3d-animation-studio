@@ -138,12 +138,12 @@ export function substep(s, o) {
   pin();
   const rods = n => { for (let it = 0; it < n; it++) for (let i = 0; i < K - 1; i++) constrain(P, i, i + 1, len[i], i === 0 ? 0 : 1, 1); };
   rods(6);
-  if (o.hit) { for (let i = 1; i < K; i++) o.hit(s, i); rods(3); }
   if (fr > 0) {   // làm mượt: kéo độ lệch (P − T) của mỗi hạt về trung bình hai hạt kề → đường cong tóc trơn, hết gấp khúc / giật ở vùng gốc
     const w = 0.12 * fr * Math.min(sc, 2);
     for (let it = 0; it < 2; it++) for (let i = 2; i < K - 1; i++) { const b = 3 * i; for (let j = 0; j < 3; j++) P[b + j] += ((P[b - 3 + j] - T[b - 3 + j] + P[b + 3 + j] - T[b + 3 + j]) * 0.5 + T[b + j] - P[b + j]) * w; }
     rods(3);
   }
+  if (o.hit) { for (let i = 1; i < K; i++) o.hit(s, i); rods(3); }
   for (let i = 1; i < K; i++) {   // biên độ tối đa: nhỏ ở gốc, lớn dần về ngọn
     const b = 3 * i, f = i / (K - 1), lim = o.reach * (0.3 + 0.7 * f) * ROOT_REACH(f, o.free), dx = P[b] - T[b], dy = P[b + 1] - T[b + 1], dz = P[b + 2] - T[b + 2], l = Math.hypot(dx, dy, dz);
     if (l > lim) { const f = lim / l; P[b] = T[b] + dx * f; P[b + 1] = T[b + 1] + dy * f; P[b + 2] = T[b + 2] + dz * f; }
