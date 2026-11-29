@@ -3,7 +3,7 @@
   "id": "himalaya-mx1cs2yg",
   "name": "Himalaya",
   "base": "thieu_nu_anime.character.json",
-  "updatedAt": "2026-11-29T19:19:06.408Z",
+  "updatedAt": "2026-11-29T19:54:13.139Z",
   "items": [
     {
       "id": "gx6cb6nf",
@@ -88,6 +88,54 @@
           }
         }
       ]
+    },
+    {
+      "id": "gsu3rel7",
+      "slot": "hair",
+      "preset": "import",
+      "name": "toc3",
+      "color": "#ffffff",
+      "color2": "#ffffff",
+      "blend": 0,
+      "blendMode": "mix",
+      "visible": true,
+      "pieces": [
+        {
+          "uid": "phhpkc80",
+          "part": "file",
+          "label": "toc3",
+          "bone": "head",
+          "pos": [
+            0.005,
+            -0.14,
+            -0.07
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "scale": 1.77,
+          "visible": true,
+          "file": {
+            "name": "toc3.glb",
+            "ext": "glb",
+            "path": "library/assets/hair/toc3-mx28xgxb4ws.glb",
+            "lib": "toc3-mx28xgxb4ws"
+          }
+        }
+      ],
+      "phys": {
+        "on": true,
+        "stiff": 0.3,
+        "weight": 1,
+        "drag": 0.06,
+        "reach": 0.5,
+        "collide": true,
+        "sway": 0.24,
+        "flip": false,
+        "rootFree": 0.45
+      }
     }
   ],
   "body": {},
