@@ -62,7 +62,7 @@ function hydrate(root) {
 }
 function renderList() {
   $('skins').innerHTML = St.skins.length ? St.skins.map(s => '<button class="sk' + (s.id === St.sel ? ' on' : '') + '" data-id="' + esc(s.id) + '">' +
-    (s.base ? '<img ' + imgAttr(s.base) + ' alt="">' : '<div class="ph"></div>') + '<span style="min-width:0"><b>' + esc(s.name) + '</b><small>' + s.expressions.length + ' biểu cảm</small></span></button>').join('')
+    (s.base ? '<img ' + imgAttr(s.baseThumb || s.base) + ' alt="">' : '<div class="ph"></div>') + '<span style="min-width:0"><b>' + esc(s.name) + '</b><small>' + s.expressions.length + ' biểu cảm</small></span></button>').join('')
     : '<div class="empty">Chưa có skin nào.<br>Bấm “＋ Skin mới”.</div>';
   hydrate($('skins'));
 }
@@ -73,13 +73,13 @@ function renderDetail() {
   d.innerHTML = '<h1>' + esc(s.name) + '</h1>' +
     '<div class="card"><h2>Thông tin skin</h2><div class="row"><input type="text" id="skName" value="' + esc(s.name) + '" maxlength="40" placeholder="Tên skin"><button id="skRename">Đổi tên</button><button class="danger" id="skDel">Xóa skin</button></div></div>' +
     '<div class="card"><h2>Ảnh texture nền <span class="muted" style="font-weight:400">(skin mặc định, nằm dưới cùng)</span></h2><div class="base">' +
-    (s.base ? '<img ' + imgAttr(s.base) + ' alt="">' : '<div class="muted">Chưa có ảnh nền</div>') +
+    (s.base ? '<img ' + imgAttr(s.baseThumb || s.base) + ' alt="">' : '<div class="muted">Chưa có ảnh nền</div>') +
     '<div><button id="skBase">' + (s.base ? '↻ Thay ảnh nền' : '＋ Chọn ảnh nền') + '</button><div class="muted" style="margin-top:8px;max-width:360px">Ảnh này thay cho texture gốc của material được chọn trên nhân vật. Các biểu cảm phải cùng kích thước / khung UV với ảnh này.</div></div></div></div>' +
     '<div class="card"><h2>Biểu cảm <span class="muted" style="font-weight:400">(' + s.expressions.length + ')</span></h2>' +
     '<div class="muted">Thêm nhanh theo tên rồi chọn ảnh, hoặc chọn nhiều ảnh một lần (tên file thành tên biểu cảm).</div>' +
     '<div class="chips">' + SK.PRESET_EXPRS.map(n => '<button class="chip" data-add="' + esc(n) + '"' + (have.has(n.toLowerCase()) ? ' disabled title="Đã có"' : '') + '>＋ ' + esc(n) + '</button>').join('') + '</div>' +
-    '<div class="row"><input type="text" id="exName" maxlength="40" placeholder="Tên biểu cảm khác…"><button id="exAdd">＋ Thêm</button><button id="exMulti">🖼 Chọn nhiều ảnh</button></div><div class="status" id="status"></div></div>' +
-    (s.expressions.length ? '<div class="grid">' + s.expressions.map(e => '<div class="ex" data-ex="' + esc(e.id) + '"><img ' + imgAttr(e.file) + ' alt=""><input type="text" data-rn="' + esc(e.id) + '" value="' + esc(e.name) + '" maxlength="40"><div class="bt"><button data-mouth="' + esc(e.id) + '" title="Khoanh vùng miệng để nhép theo thoại">🗣 Miệng' + (e.mouth ? ' ✓' : '') + '</button><button data-rep="' + esc(e.id) + '">Thay ảnh</button><button class="danger" data-rm="' + esc(e.id) + '">Xóa</button></div></div>').join('') + '</div>'
+    '<div class="row"><input type="text" id="exName" maxlength="40" placeholder="Tên biểu cảm khác…"><button id="exAdd">＋ Thêm</button><button id="exMulti">🖼 Chọn nhiều ảnh</button>' + (missingThumbs(s) ? '<button id="skThumbs">⚡ Tạo thumbnail (' + missingThumbs(s) + ' ảnh)</button>' : '') + '</div><div class="status" id="status"></div></div>' +
+    (s.expressions.length ? '<div class="grid">' + s.expressions.map(e => '<div class="ex" data-ex="' + esc(e.id) + '"><img ' + imgAttr(e.thumb || e.file) + ' alt=""><input type="text" data-rn="' + esc(e.id) + '" value="' + esc(e.name) + '" maxlength="40"><div class="bt"><button data-mouth="' + esc(e.id) + '" title="Khoanh vùng miệng để nhép theo thoại">🗣 Miệng' + (e.mouth ? ' ✓' : '') + '</button><button data-rep="' + esc(e.id) + '">Thay ảnh</button><button class="danger" data-rm="' + esc(e.id) + '">Xóa</button></div></div>').join('') + '</div>'
       : '<div class="empty">Skin này chưa có biểu cảm nào.</div>');
   hydrate(d);
   mountMouth();
@@ -184,6 +184,37 @@ async function run(task, okMsg) {
   finally { St.busy = false; document.querySelectorAll('button').forEach(b => b.disabled = false); }
 }
 const stamp = () => Date.now().toString(36);
+/* ---------------- Thumbnail: bản thu nhỏ chỉ để xem trong danh sách; khi áp lên nhân vật vẫn dùng ảnh gốc ---------------- */
+const THUMB = 256;
+/** Tạo + tải lên thumbnail (giữ nền trong suốt) cạnh ảnh gốc. Trả đường dẫn, hoặc '' nếu lỗi (khi đó giao diện dùng ảnh gốc). */
+async function putThumb(path, blob) {
+  try {
+    const bm = await createImageBitmap(blob), sc = Math.min(1, THUMB / Math.max(bm.width, bm.height)), cv = document.createElement('canvas');
+    cv.width = Math.max(1, Math.round(bm.width * sc)); cv.height = Math.max(1, Math.round(bm.height * sc));
+    const cx = cv.getContext('2d'); cx.imageSmoothingQuality = 'high'; cx.drawImage(bm, 0, 0, cv.width, cv.height); bm.close();
+    const out = await new Promise(r => cv.toBlob(r, 'image/webp', 0.75)); if (!out) return '';
+    const tp = path.replace(/\.[^./]+$/, '') + '.thumb.' + (out.type === 'image/webp' ? 'webp' : 'png');   // trình duyệt không xuất được webp sẽ trả png
+    await K.ghPutBytes(tp, new Uint8Array(await out.arrayBuffer()), 'Skin thumbnail ' + tp);
+    fresh.set(tp, URL.createObjectURL(out)); return tp;
+  } catch (e) { console.warn('Thumbnail', path, e); return ''; }
+}
+const dropFile = p => p ? K.ghDelete(p, 'Remove old skin image').catch(() => {}) : null;
+const missingThumbs = s => (s.base && !s.baseThumb ? 1 : 0) + s.expressions.filter(e => !e.thumb).length;
+/** Tạo thumbnail cho các ảnh đã tải lên từ trước. */
+function backfill(s) {
+  return run(async () => {
+    const jobs = [...(s.base && !s.baseThumb ? [{file: s.base}] : []), ...s.expressions.filter(e => !e.thumb).map(e => ({id: e.id, file: e.file}))];
+    let n = 0;
+    for (const j of jobs) {
+      say('Đang tạo thumbnail ' + (++n) + '/' + jobs.length + '…');
+      try { j.thumb = await putThumb(j.file, new Blob([await K.fetchRepoBytes(j.file)])); } catch (e) { console.warn('Thumbnail', j.file, e); }
+    }
+    await mutate(l => { const k = l.find(x => x.id === s.id); if (!k) throw Error('Skin đã bị xóa.');
+      for (const j of jobs) { if (!j.thumb) continue; if (!j.id) { if (k.base === j.file) k.baseThumb = j.thumb; } else { const x = k.expressions.find(y => y.id === j.id); if (x && x.file === j.file) x.thumb = j.thumb; } }
+      k.updatedAt = new Date().toISOString(); }, 'Add skin thumbnails');
+    const fail = jobs.filter(j => !j.thumb).length; if (fail) throw Error(fail + ' ảnh chưa tạo được thumbnail, hãy bấm lại.');
+  }, 'Đã tạo thumbnail.');
+}
 
 $('newSkin').onclick = async () => {
   const name = (prompt('Tên skin mới (ví dụ: Skin 1):', 'Skin ' + (St.skins.length + 1)) || '').trim(); if (!name) return;
@@ -198,7 +229,7 @@ async function addExprs(items) {   // items: [{name, file}]
     const made = [];
     for (const it of items) {
       const id = SK.newId('ex'), path = 'library/skins/' + sid + '/' + id + '-' + stamp() + '.' + extOf(it.file);
-      say('Đang tải “' + it.name + '”…'); await putFile(path, it.file); made.push({id, name: it.name, file: path});
+      say('Đang tải “' + it.name + '”…'); await putFile(path, it.file); const thumb = await putThumb(path, it.file); made.push({id, name: it.name, file: path, ...(thumb ? {thumb} : {})});
     }
     await mutate(l => { const k = l.find(x => x.id === sid); if (!k) throw Error('Skin đã bị xóa.'); k.expressions.push(...made); k.updatedAt = new Date().toISOString(); }, 'Add expressions to ' + s.name);
   }, 'Đã thêm ' + items.length + ' biểu cảm.');
@@ -207,34 +238,38 @@ $('detail').onclick = async e => {
   const s = cur(); if (!s) return; const t = e.target.closest('button'); if (!t) return;
   if (t.dataset.mouth) { St.me = t.dataset.mouth; ME.k = 1; return renderDetail(); }
   if (['meSave', 'meAll', 'meClr', 'meClose'].includes(t.id)) return mouthAction(t.id);
+  if (t.id === 'skThumbs') return backfill(s);
   if (t.id === 'skRename') { const name = $('skName').value.trim(); if (!name) return; return run(() => mutate(l => { l.find(x => x.id === s.id).name = name; }, 'Rename skin'), 'Đã đổi tên.'); }
   if (t.id === 'skDel') {
     if (!confirm('Xóa skin “' + s.name + '” cùng ' + s.expressions.length + ' biểu cảm? Nhân vật Custom đang dùng skin này sẽ quay về texture mặc định.')) return;
     return run(async () => {
-      for (const f of [s.base, ...s.expressions.map(x => x.file)].filter(Boolean)) await K.ghDelete(f, 'Delete skin image').catch(() => {});
+      for (const f of [s.base, s.baseThumb, ...s.expressions.flatMap(x => [x.file, x.thumb])].filter(Boolean)) await K.ghDelete(f, 'Delete skin image').catch(() => {});
       await mutate(l => { l.splice(l.findIndex(x => x.id === s.id), 1); }, 'Delete skin ' + s.name); St.sel = St.skins[0] ? St.skins[0].id : '';
     });
   }
   if (t.id === 'skBase') return pick($('fileBase'), ([f]) => run(async () => {
-    const old = s.base, path = 'library/skins/' + s.id + '/base-' + stamp() + '.' + extOf(f);
-    say('Đang tải ảnh nền…'); await putFile(path, f);
-    await mutate(l => { const k = l.find(x => x.id === s.id); k.base = path; k.updatedAt = new Date().toISOString(); }, 'Set skin base image');
+    const old = s.base, oldTh = s.baseThumb, path = 'library/skins/' + s.id + '/base-' + stamp() + '.' + extOf(f);
+    say('Đang tải ảnh nền…'); await putFile(path, f); const thumb = await putThumb(path, f);
+    await mutate(l => { const k = l.find(x => x.id === s.id); k.base = path; k.baseThumb = thumb; k.updatedAt = new Date().toISOString(); }, 'Set skin base image');
     if (old) await K.ghDelete(old, 'Remove old skin base').catch(() => {});
+    await dropFile(oldTh);
   }, 'Đã cập nhật ảnh nền.'));
   if (t.dataset.add) return pick($('fileEx'), files => addExprs([{name: t.dataset.add, file: files[0]}]));
   if (t.id === 'exAdd') { const name = $('exName').value.trim(); if (!name) return say('Hãy nhập tên biểu cảm.', 'bad'); return pick($('fileEx'), files => addExprs([{name, file: files[0]}])); }
   if (t.id === 'exMulti') return pick($('fileEx'), files => addExprs(files.map(f => ({name: nameOf(f) || 'Biểu cảm', file: f}))));
   if (t.dataset.rep) return pick($('fileRep'), ([f]) => run(async () => {
-    const ex = s.expressions.find(x => x.id === t.dataset.rep), old = ex.file, path = 'library/skins/' + s.id + '/' + ex.id + '-' + stamp() + '.' + extOf(f);
-    await putFile(path, f);
-    await mutate(l => { const k = l.find(x => x.id === s.id), x = k.expressions.find(y => y.id === ex.id); if (x) x.file = path; k.updatedAt = new Date().toISOString(); }, 'Replace expression image');
+    const ex = s.expressions.find(x => x.id === t.dataset.rep), old = ex.file, oldTh = ex.thumb, path = 'library/skins/' + s.id + '/' + ex.id + '-' + stamp() + '.' + extOf(f);
+    await putFile(path, f); const thumb = await putThumb(path, f);
+    await mutate(l => { const k = l.find(x => x.id === s.id), x = k.expressions.find(y => y.id === ex.id); if (x) { x.file = path; x.thumb = thumb; } k.updatedAt = new Date().toISOString(); }, 'Replace expression image');
     await K.ghDelete(old, 'Remove old expression image').catch(() => {});
+    await dropFile(oldTh);
   }, 'Đã thay ảnh.'));
   if (t.dataset.rm) {
     const ex = s.expressions.find(x => x.id === t.dataset.rm); if (!confirm('Xóa biểu cảm “' + ex.name + '”?')) return;
     return run(async () => {
       await mutate(l => { const k = l.find(x => x.id === s.id); k.expressions = k.expressions.filter(y => y.id !== ex.id); k.updatedAt = new Date().toISOString(); }, 'Delete expression');
       await K.ghDelete(ex.file, 'Delete expression image').catch(() => {});
+      await dropFile(ex.thumb);
     }, 'Đã xóa biểu cảm.');
   }
 };
