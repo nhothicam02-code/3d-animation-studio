@@ -106,6 +106,7 @@ details.pc[open]>summary{border-bottom:1px solid var(--line)}
 
 <aside class="right">
  <h2>Đồ đã mặc</h2><div id="outfit"></div>
+ <details id="bodyDet" class="field" open><summary style="cursor:pointer;font-weight:700;font-size:13px;margin:6px 0 8px">🧬 Tỉ lệ cơ thể <small id="bodyCount" style="color:var(--muted,#9aa0b4);font-weight:400"></small></summary><div id="bodyBox"></div></details>
  <h2>Chỉnh mảnh đã chọn</h2>
  <div class="editor off" id="editor">
   <div class="field"><label>Mảnh đang chọn</label><input id="edLabel" disabled></div>
@@ -147,6 +148,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mapClip} from './js/retarget.js';
 import * as K from './js/character-kit.js';
 import * as SK from './js/skin-kit.js';
+import * as BS from './js/body-shape.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -155,7 +157,7 @@ const tag = (msg, bad) => { const t = $('stageTag'); t.textContent = msg; t.styl
 const D2R = Math.PI / 180;
 const DEFAULT_BONE = K.DEFAULT_BONE; // đồng bộ với danh mục ở Kho tài nguyên
 
-const S = {hiddenMeshes: new Set(), base: '', charId: '', groups: [], sel: null, slot: 'hat', model: null, wrap: null, rig: null, mixer: null, action: null, playing: false, restSnap: [], clips: [], saved: [], spin: 0, dirty: false, lib: [], libQ: '', libPage: 0, skins: [], skin: {id: '', mat: ''}, mats: [], skinRt: null, skinPrev: ''};
+const S = {body: {}, hiddenMeshes: new Set(), base: '', charId: '', groups: [], sel: null, slot: 'hat', model: null, wrap: null, rig: null, mixer: null, action: null, playing: false, restSnap: [], clips: [], saved: [], spin: 0, dirty: false, lib: [], libQ: '', libPage: 0, skins: [], skin: {id: '', mat: ''}, mats: [], skinRt: null, skinPrev: ''};
 let renderer, scene, camera, controls, spinG, selBox, loadSeq = 0;
 const clock = new THREE.Clock();
 const params = new URLSearchParams(location.search);
@@ -234,6 +236,23 @@ function clearModel() {
   if (S.wrap) { spinG.remove(S.wrap); disposeObj(S.wrap); }
   Object.assign(S, {model: null, wrap: null, rig: null, mixer: null, action: null, restSnap: []});
 }
+/* ---------------- Tỉ lệ cơ thể ---------------- */
+let bodyUi = null;
+function applyBody() {
+  if (!S.model || !S.rig) return;
+  try { BS.applyBodyShape(S.model, S.rig, S.body); } catch (e) { console.warn('Tỉ lệ cơ thể:', e); tag('Tỉ lệ cơ thể: ' + e.message, true); }
+}
+function bodyBadge() { const n = Object.keys(BS.cleanShape(S.body)).length; $('bodyCount').textContent = n ? '· đã chỉnh ' + n + ' vùng' : ''; }
+function mountBody() {
+  if (bodyUi) { bodyUi.destroy(); bodyUi = null; }
+  if (!S.rig) { $('bodyBox').innerHTML = ''; return; }
+  bodyUi = BS.mountBodyPanel($('bodyBox'), S.body, {
+    avail: BS.availableRegions(S.rig),
+    onInput: () => { applyBody(); dirty(); bodyBadge(); },
+    onChange: () => { applyBody(); dirty(); bodyBadge(); }
+  });
+  bodyBadge();
+}
 async function loadBase(name) {
   const my = ++loadSeq;
   tag('Đang tải ' + name + '…');
@@ -245,6 +264,8 @@ async function loadBase(name) {
   spinG.rotation.y = 0; spinG.add(wrap); spinG.updateMatrixWorld(true);
   const rig = K.buildRig(obj);              // phải gọi lúc rest pose và spin = 0
   S.model = obj; S.wrap = wrap; S.rig = rig; S.base = name;
+  BS.bindBodyFrame(obj, rig);               // nhớ khung toạ độ lúc rest pose, rồi chỉnh tỉ lệ thân TRƯỚC khi gắn đồ
+  applyBody(); mountBody();
   obj.traverse(o => { if (o.isBone) S.restSnap.push([o, o.position.clone(), o.quaternion.clone(), o.scale.clone()]); });
   S.mixer = new THREE.AnimationMixer(obj);
   $('baseSel').value = name;
@@ -528,7 +549,7 @@ $('speed').onchange = () => { if (S.action) S.action.timeScale = parseFloat($('s
 const INDEX = 'characters/custom/index.json';
 function buildDoc() {
   const name = $('charName').value.trim();
-  return {format: '3DiS-Character-1.0', id: S.charId, name, base: S.base, updatedAt: new Date().toISOString(), items: K.serializeOutfit(S.groups), skin: S.skin.id ? {...S.skin} : null, hiddenMeshes: [...S.hiddenMeshes]};
+  return {format: '3DiS-Character-1.0', id: S.charId, name, base: S.base, updatedAt: new Date().toISOString(), items: K.serializeOutfit(S.groups), body: BS.cleanShape(S.body), skin: S.skin.id ? {...S.skin} : null, hiddenMeshes: [...S.hiddenMeshes]};
 }
 function thumbData() {
   const wasSel = selBox.visible; selBox.visible = false;
@@ -592,6 +613,7 @@ async function loadSaved(id) {
   // dọn đồ cũ
   S.groups.forEach(g => g.pieces.forEach(K.unmountPiece));
   S.groups = doc.items; S.sel = null; S.charId = doc.id || id; S.skin = {id: (doc.skin && doc.skin.id) || '', mat: (doc.skin && doc.skin.mat) || ''}; S.skinPrev = ''; S.hiddenMeshes = new Set(Array.isArray(doc.hiddenMeshes) ? doc.hiddenMeshes : []);
+  S.body = JSON.parse(JSON.stringify(BS.cleanShape(doc.body || {})));   // tỉ lệ cơ thể đã lưu
   const pairObj = new Map();   // đồ cặp (giày/tất tách trái-phải): hai piece cùng file → chỉ tải + parse một lần
   const loadObj = async p => {
     const r = await fetch('./' + p.file.path.split('/').map(encodeURIComponent).join('/') + '?v=' + Date.now());
@@ -609,7 +631,7 @@ async function loadSaved(id) {
   }
   $('charName').value = doc.name || entry.name;
   if (doc.base !== S.base) await loadBase(doc.base);
-  else { for (const g of S.groups) for (const p of g.pieces) K.mountPiece(g, p, S.rig); skinUI(); applySkin(); renderParts(); setBodyVisible($('showBody').checked); renderOutfit(); fillEditor(); updateSelBox(); }
+  else { applyBody(); mountBody(); for (const g of S.groups) for (const p of g.pieces) K.mountPiece(g, p, S.rig); skinUI(); applySkin(); renderParts(); setBodyVisible($('showBody').checked); renderOutfit(); fillEditor(); updateSelBox(); }
   S.dirty = false;
   say($('saveStatus'), 'Đã tải “' + (doc.name || entry.name) + '”.', 'good');
 }
@@ -626,7 +648,7 @@ $('delSaved').onclick = async () => {
 };
 $('newBtn').onclick = () => {
   if (S.dirty && !confirm('Bỏ các thay đổi chưa lưu?')) return;
-  S.groups.forEach(g => g.pieces.forEach(K.unmountPiece)); S.groups = []; S.sel = null; S.charId = ''; S.dirty = false; S.hiddenMeshes = new Set(); S.skin = {id: '', mat: ''}; S.skinPrev = ''; skinUI(); applySkin(); renderParts(); setBodyVisible($('showBody').checked);
+  S.groups.forEach(g => g.pieces.forEach(K.unmountPiece)); S.groups = []; S.sel = null; S.charId = ''; S.dirty = false; S.hiddenMeshes = new Set(); S.body = {}; applyBody(); mountBody(); S.skin = {id: '', mat: ''}; S.skinPrev = ''; skinUI(); applySkin(); renderParts(); setBodyVisible($('showBody').checked);
   $('charName').value = ''; $('savedSel').value = ''; renderOutfit(); fillEditor(); updateSelBox(); say($('saveStatus'), 'Đã tạo mới.');
 };
 $('baseSel').onchange = () => loadBase($('baseSel').value).catch(e => tag('Lỗi tải nhân vật: ' + e.message, true));

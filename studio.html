@@ -63,6 +63,7 @@ import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
 import * as K from './js/character-kit.js?v=phys3';
 import * as FX from './js/fx-kit.js';
 import * as SK from './js/skin-kit.js';
+import * as BS from './js/body-shape.js';
 import * as ENVK from './js/env-kit.js?v=pzoom3';
 const $=id=>document.getElementById(id),KEY='3dis.projects',LW=130,esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').toLowerCase().replace(/^.*:/,'').replace(/^mixamorig/,'').replace(/[^a-z0-9]/g,'');
@@ -242,6 +243,7 @@ async function dressCustom(o,ch,mats,my){
            // giống hệt trang Custom: cao 1.8, quay mặt +Z
  o.traverse(n=>{if(n.isSkinnedMesh)n.frustumCulled=false});
  const rig=K.buildRig(o),groups=JSON.parse(JSON.stringify(doc.items)),res={wrap,warn,ver:doc.updatedAt||''};
+ BS.bindBodyFrame(o,rig);{const sh=doc.body;if(sh&&!BS.isShapeEmpty(sh)){try{BS.applyBodyShape(o,rig,sh)}catch(e){warn.push('Tỉ lệ cơ thể: '+e.message)}}}   // chỉnh tỉ lệ thân TRƯỚC khi gắn đồ: chỉ thân gốc bị biến dạng, đồ mặc giữ nguyên
  if(doc.skin&&doc.skin.id){try{res.skin=SK.createSkinRuntime(o,doc.skin,await getSkins())}catch(e){warn.push('Skin: '+e.message)}}   // trước khi gắn đồ: chỉ thấy material model gốc
  for(const g of groups)for(const p of g.pieces||[]){
   p.pos=p.pos||[0,0,0];p.rot=p.rot||[0,0,0];p.scale=p.scale||1;
