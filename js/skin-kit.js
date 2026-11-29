@@ -26,7 +26,7 @@ export function restoreMouth(ctx, src, m) {
   ctx.clearRect(r.x, r.y, r.w, r.h); ctx.drawImage(src, r.x, r.y, r.w, r.h, r.x, r.y, r.w, r.h);
 }
 /** Vẽ miệng co lại lên ctx. src = ảnh ghép (nền + biểu cảm, miệng mở), base = ảnh nền (da, để lấp chỗ miệng bỏ trống), tmp = canvas đệm. */
-export function squashMouth(ctx, src, base, m, k, tmp) {
+export function squashMouth(ctx, src, base, m, k, tmp, edge) {   // edge = true (mắt): vùng trống lấp bằng da kéo giãn từ mép trên / dưới vùng, KHÔNG lấy từ ảnh nền (nền đã có sẵn mắt mở → bị mắt chồng mắt)
   const W = src.width, H = src.height, r = mouthRect(m, W, H); if (r.w < 2 || r.h < 2) return;
   const a = clamp01(m.a ?? 0.4), mn = Math.min(1, Math.max(0.01, m.min ?? 0.06)), f = Math.min(0.45, Math.max(0, m.f ?? 0.18));
   const sc = mn + (1 - mn) * clamp01(k);
@@ -43,7 +43,11 @@ export function squashMouth(ctx, src, base, m, k, tmp) {
     t.globalCompositeOperation = 'source-over';
   }
   ctx.clearRect(r.x, r.y, r.w, r.h);
-  ctx.drawImage(base, r.x * base.width / W, r.y * base.height / H, r.w * base.width / W, r.h * base.height / H, r.x, r.y, r.w, r.h);
+  if (edge) {
+    const yl = r.y + a * r.h;   // trên đường mi: kéo giãn hàng da trên cùng; dưới đường mi: hàng da dưới cùng
+    ctx.drawImage(src, r.x, r.y, r.w, 1, r.x, r.y, r.w, Math.max(1, yl - r.y));
+    ctx.drawImage(src, r.x, r.y + r.h - 1, r.w, 1, r.x, yl, r.w, Math.max(1, r.y + r.h - yl));
+  } else ctx.drawImage(base, r.x * base.width / W, r.y * base.height / H, r.w * base.width / W, r.h * base.height / H, r.x, r.y, r.w, r.h);
   const y0 = r.y + a * r.h, nh = r.h * sc;
   ctx.drawImage(tmp, 0, 0, r.w, r.h, r.x, y0 - a * nh, r.w, nh);
 }
@@ -155,7 +159,7 @@ export function createSkinRuntime(model, cfg, skins) {
       }
       else { if (mreg) restoreMouth(ctx, comp, mreg); if (breg) restoreMouth(ctx, comp, breg); }   // chỉ đổi độ mở miệng / mắt → vẽ lại đúng vùng đó
       if (want >= 0) { squashMouth(ctx, comp, bmps.get(skin.base), reg, want / MOUTH_LV, mcv); mreg = reg; } else mreg = null;
-      if (bwant >= 0) { squashMouth(ctx, comp, bmps.get(skin.base), ereg, bwant / BLINK_LV, mcv); breg = ereg; } else breg = null;
+      if (bwant >= 0) { squashMouth(ctx, comp, bmps.get(skin.base), ereg, bwant / BLINK_LV, mcv, true); breg = ereg; } else breg = null;
       msig = want; bsig = bwant; tex.needsUpdate = true;
     },
     dispose() { disposed = true; if (applied) for (const o of orig) { o.m.map = o.map; o.m.needsUpdate = true; } tex.dispose(); }
