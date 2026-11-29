@@ -15,7 +15,7 @@ import {STRAND_K, makeStrand, setStiffness, resetStrand, refreshLen, substep, st
  * Gọi stepPhysics(dt) mỗi khung hình (sau khi cập nhật animation, trước khi render).
  */
 export const CLOTH_N = 16, CLOTH_M = 6;
-export const PHYS_DEFAULT = {on: false, stiff: 0.4, weight: 1, drag: 0.12, reach: 0.3, collide: true};
+export const PHYS_DEFAULT = {on: false, stiff: 0.4, weight: 1, drag: 0.12, reach: 0.3, collide: true, body: 1};   // body = hệ số nhân độ dày va chạm (1 = vừa khít với mesh thân)
 /** Mặc định cho tóc / đuôi / dải: mềm hơn, cản ít hơn, biên độ lớn hơn; sway = vẫy / bay nhẹ tự nhiên (0 = tắt); flip = đảo đầu gốc. */
 export const PHYS_STRAND_DEFAULT = {on: false, stiff: 0.3, weight: 1, drag: 0.06, reach: 0.5, collide: true, sway: 0, flip: false};
 export const STRAND_SLOTS = new Set(['hair', 'tail']);
@@ -46,7 +46,9 @@ function unitsPerMeter(rig) {
   return d > 1e-4 ? d / 1.5 : 1;   // đầu ↔ cổ chân ≈ 1,5 m
 }
 /** Hình trụ va chạm (capsule) bám theo xương: đùi, cẳng chân, hông. Bán kính tính bằng mét. */
-const COLLIDERS = [['lUp', 'lLeg', 0.095], ['lLeg', 'lFoot', 0.06], ['rUp', 'rLeg', 0.095], ['rLeg', 'rFoot', 0.06], ['hips', 'spine', 0.14], ['hips', 'lUp', 0.11], ['hips', 'rUp', 0.11]];   // 2 capsule cuối phủ phần hông / mông bên hông
+const COLLIDERS = [['lUp', 'lLeg', 0.095], ['lLeg', 'lFoot', 0.06], ['rUp', 'rLeg', 0.095], ['rLeg', 'rFoot', 0.06], ['hips', 'spine', 0.14], ['hips', 'lUp', 0.11], ['hips', 'rUp', 0.11],   // 2 capsule này phủ phần hông / mông bên hông
+  ['spine', 'spine1', 0.14], ['spine1', 'spine2', 0.145],   // eo / bụng / ngực (váy cạp cao, áo ngắn)
+  ['lArm', 'lFore', 0.05], ['rArm', 'rFore', 0.05], ['lFore', 'lHand', 0.04], ['rFore', 'rHand', 0.04]];   // tay vung ngang hông / vạt váy
 /** Tóc / đuôi cần thêm đầu, cổ, thân và tay để không xuyên vào người. */
 const STRAND_COLLIDERS = [['hips', 'spine', 0.14], ['spine', 'spine1', 0.14], ['spine1', 'spine2', 0.145], ['spine2', 'neck', 0.15], ['neck', 'head', 0.06], ['head', 'headTop', 0.1],
   ['lArm', 'lFore', 0.05], ['rArm', 'rFore', 0.05], ['lUp', 'lLeg', 0.095], ['lLeg', 'lFoot', 0.06], ['rUp', 'rLeg', 0.095], ['rLeg', 'rFoot', 0.06]];
@@ -55,8 +57,51 @@ function makeColliders(rig, defs = COLLIDERS) {
   for (const [a, b, r] of defs) { const A = rig.bone(a), B = rig.bone(b); if (A && B) out.push({A, B, r, a: V(), b: V(), rw: r}); }
   return out;
 }
-function updateColliders(list, uPM) {
-  for (const c of list) { c.a.setFromMatrixPosition(c.A.matrixWorld); c.b.setFromMatrixPosition(c.B.matrixWorld); c.rw = c.r * uPM; }
+function updateColliders(list, uPM, scale = 1) {
+  for (const c of list) { c.a.setFromMatrixPosition(c.A.matrixWorld); c.b.setFromMatrixPosition(c.B.matrixWorld); c.rw = c.r * uPM * scale; }
+}
+/** Đo bán kính THẬT của từng capsule từ mesh thân (nhân vật 1 mesh liền): lấy các đỉnh mà xương A hoặc B chiếm trọng số lớn nhất,
+ *  tính khoảng cách tới trục capsule ở tư thế bind, lấy phân vị 90% → capsule vừa khít đùi / hông / mông / tay kể cả khi đã chỉnh Body Shape
+ *  (body-shape.js sửa trực tiếp đỉnh nên đọc lại là thấy). Không đủ dữ liệu → giữ bán kính mặc định. Giới hạn 0.6×–1.8× mặc định cho an toàn. */
+const isPieceMesh = m => { for (let o = m; o; o = o.parent) if ((o.userData && o.userData.pieceUid) || /^holder_/.test(o.name || '')) return true; return false; };
+function fitColliders(rig, caps) {
+  try {
+    const meshes = [];
+    rig.model.traverse(o => { if (o.isSkinnedMesh && o.skeleton && o.geometry && o.geometry.attributes.skinIndex && o.geometry.attributes.skinWeight && !isPieceMesh(o)) meshes.push(o); });
+    if (!meshes.length || !caps.length) return false;
+    const D = caps.map(() => []), tmp = new THREE.Matrix4(), v = V(), pa = V(), ab = V(), w = V();
+    for (const mesh of meshes) {
+      const sk = mesh.skeleton, pos = mesh.geometry.attributes.position, si = mesh.geometry.attributes.skinIndex, sw = mesh.geometry.attributes.skinWeight;
+      const bindOf = b => { const i = b ? sk.bones.indexOf(b) : -1; if (i < 0 || !sk.boneInverses[i]) return null; tmp.copy(sk.boneInverses[i]).invert(); return {i, p: V().setFromMatrixPosition(tmp)}; };
+      const head = bindOf(rig.bone('head')), foot = bindOf(rig.bone('lFoot') || rig.bone('rFoot'));
+      if (!head || !foot) continue;
+      const bpm = head.p.distanceTo(foot.p) / 1.5;   // đơn vị bind / mét
+      if (!(bpm > 1e-4)) continue;
+      const segs = caps.map(c => { const a = bindOf(c.A), b = bindOf(c.B); return a && b ? {ia: a.i, ib: b.i, a: a.p, b: b.p} : null; });
+      const st = Math.max(1, Math.floor(pos.count / 6000)), gw = [sw.getX, sw.getY, sw.getZ, sw.getW], gi = [si.getX, si.getY, si.getZ, si.getW];
+      for (let k = 0; k < pos.count; k += st) {
+        let bi = -1, bw = 0;
+        for (let c = 0; c < 4; c++) { const wt = gw[c].call(sw, k); if (wt > bw) { bw = wt; bi = gi[c].call(si, k); } }
+        if (bi < 0 || bw < 0.4) continue;
+        v.fromBufferAttribute(pos, k).applyMatrix4(mesh.bindMatrix);
+        for (let ci = 0; ci < segs.length; ci++) {
+          const sg = segs[ci]; if (!sg || (bi !== sg.ia && bi !== sg.ib)) continue;
+          ab.subVectors(sg.b, sg.a); const l2 = ab.lengthSq(), t = l2 > 1e-12 ? clamp(w.subVectors(v, sg.a).dot(ab) / l2, 0, 1) : 0;
+          pa.copy(sg.a).addScaledVector(ab, t);
+          D[ci].push(pa.distanceTo(v) / bpm);
+        }
+      }
+    }
+    let any = false;
+    caps.forEach((c, ci) => {
+      if (c.r0 === undefined) c.r0 = c.r;
+      const d = D[ci].filter(x => x < c.r0 * 2.2);
+      if (d.length < 40) { c.r = c.r0; return; }
+      d.sort((x, y) => x - y);
+      c.r = clamp(d[Math.floor(d.length * 0.9)], c.r0 * 0.6, c.r0 * 1.8); any = true;
+    });
+    return any;
+  } catch (e) { console.warn('[cloth-physics] fitColliders', e); return false; }
 }
 const _ab = V(), _c = V(), _d = V();
 function closest(cap, p, out) {
@@ -75,7 +120,7 @@ function pushOut(p, target, caps, margin, free, base = 0, fixed = false) {
   for (let ci = 0; ci < caps.length; ci++) {
     const c = caps[ci];
     let r = c.rw + margin;
-    if (free && fixed) r = Math.min(r, free[base + ci] * 0.97);   // `free` = khoảng cách thật giữa váy và capsule ở tư thế gốc (đã đo sẵn)
+    if (free && fixed) r = Math.max(Math.min(r, free[base + ci] * 0.97), r * 0.92);   // `free` = khoảng cách thật giữa váy và capsule ở tư thế gốc (đã đo sẵn)
     else {
       const dT = closest(c, target, _c).distanceTo(target);
       if (free) { if (dT > free[base + ci]) free[base + ci] = dT; r = Math.min(r, free[base + ci] * 0.97); }
@@ -202,6 +247,7 @@ class ClothGrid {
    *  nên tăng dần theo cử động và làm váy méo / phồng ở mông. Không có rig.rest → quay về cách đoán cũ. */
   calibrate() {
     this.fixed = false;
+    fitColliders(this.rig, this.caps);   // bán kính capsule khớp mesh thân thật
     const rest = this.rig.rest, hb = this.rt.holder && this.rt.holder.parent, hp = hb && rest && rest.get(hb), nc = this.caps.length;
     if (!hp || !nc) return;
     const o = V().copy(hp.pos).add(this.rt.center.position), segs = [];   // gốc của center ở tư thế gốc (thế giới) = vị trí xương gắn + center.position
@@ -270,7 +316,7 @@ class ClothGrid {
       this.acc += dt;
       const n = Math.min(MAX_STEPS, Math.floor(this.acc / H)); this.acc = n === MAX_STEPS ? 0 : this.acc - n * H;
       if (n) {
-        if (p.collide) updateColliders(this.caps, uPM);
+        if (p.collide) updateColliders(this.caps, uPM, clamp(p.body === undefined ? 1 : p.body, 0.5, 2));
         if (this.fixed) {   // khoảng cách gốc: đơn vị center → thế giới
           const e = cw.elements, sc = Math.hypot(e[0], e[1], e[2]);
           for (let q = 0; q < this.rc.length; q++) { this.free[q] = this.rc[q] * sc; this.freeH[q] = this.rcH[q] * sc; this.freeV[q] = this.rcV[q] * sc; }
@@ -300,22 +346,33 @@ class ClothGrid {
       }
     }
     this.smooth();   // trải chỗ bị đẩy ra các hạt kề → không còn "cục" nhọn ở mông / đùi
-    const margin = 0.02 * uPM, nc = caps.length;
+    this.collide(uPM, true);
+    // lần 2: một vòng ràng buộc nhẹ rồi va chạm lại → va chạm luôn là bước CUỐI nên hông / đùi / tay khi cử động mạnh không còn bị kéo ngược vào trong
+    for (let j = 0; j < M; j++) for (let i = 0; i < N; i++) {
+      this.link(j * N + i, j * N + (i + 1) % N);
+      if (j < M - 1) this.link(j * N + i, (j + 1) * N + i);
+    }
+    this.collide(uPM, false);
+  }
+  /** Một lượt va chạm: giới hạn biên độ → đẩy hạt ra khỏi capsule → (lượt 1) giữ hàng sát eo không hở cạp → đẩy điểm giữa cạnh lưới.
+   *  Bản cũ kẹp lại hàng sát eo SAU va chạm làm hông xuyên váy; giờ va chạm chạy lại ở lượt 2. */
+  collide(uPM, waistClamp) {
+    const N = CLOTH_N, M = CLOTH_M, {P, T, p, caps} = this;
+    const maxR = Math.max(p.reach, 0.02) * uPM, margin = 0.02 * uPM, nc = caps.length;
     for (let j = 1; j < M; j++) {
-      const mj = margin * (0.25 + 0.75 * (j - 1) / (M - 2));   // sát eo / mông: gần như không đệm thêm; gấu váy: đệm đủ để không chạm đùi
+      const mj = margin * (0.25 + 0.75 * (j - 1) / (M - 2));
       for (let i = 0; i < N; i++) {
         const idx = j * N + i, a = P[idx];
-        _d.subVectors(a, T[idx]); const l = _d.length();   // biên độ tối đa: nhỏ ở hàng sát eo / hông, lớn dần tới gấu váy
+        _d.subVectors(a, T[idx]); const l = _d.length();
         const lim = maxR * (0.2 + 0.8 * (j - 1) / (M - 2));
-        if (l > lim) a.copy(T[idx]).addScaledVector(_d, lim / l);
+        if (l > lim && waistClamp) a.copy(T[idx]).addScaledVector(_d, lim / l);
         if (p.collide && nc) pushOut(a, T[idx], caps, mj, this.free, idx * nc, this.fixed);
-        if (j <= 2) {   // hàng sát eo / hông: sau va chạm vẫn không cho rời eo quá xa, nếu không cạp váy hở ra một khe → lộ da bụng / hông
+        if (waistClamp && j <= 2) {
           _d.subVectors(a, T[idx]); const l2 = _d.length(), lim2 = lim * (j === 1 ? 0.5 : 0.8);
           if (l2 > lim2) a.copy(T[idx]).addScaledVector(_d, lim2 / l2);
         }
       }
     }
-    // đùi nằm lọt giữa hai hạt kề nhau vẫn xuyên được mặt vải → đẩy luôn điểm giữa của mỗi cạnh lưới
     if (p.collide && nc) for (let j = 1; j < M; j++) {
       const mj = margin * (0.25 + 0.75 * (j - 1) / (M - 2));
       for (let i = 0; i < N; i++) {
