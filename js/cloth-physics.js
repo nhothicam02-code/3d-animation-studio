@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 console.info('[cloth-physics] build phys6 (va chạm bằng mesh thân nhân vật + giữ chặt chỏm tóc + giải va chạm cuối khung / tâm ô cho váy)');
 import {getBodyCollider} from './body-collider.js';
-import {STRAND_K, STRAND_ROOT_LO, STRAND_ROOT_HI, makeStrand, setStiffness, resetStrand, refreshLen, substep, strandQuats, fitStrand} from './strand-core.js?v=phys5';
+import {STRAND_K, rootRange, makeStrand, setStiffness, resetStrand, refreshLen, substep, strandQuats, fitStrand} from './strand-core.js?v=phys7';
 
 /**
  * Vật lý vải / tóc / đuôi cho đồ mặc (chạy trên CPU, rất nhẹ, hiển thị bằng vertex shader):
@@ -16,9 +16,9 @@ import {STRAND_K, STRAND_ROOT_LO, STRAND_ROOT_HI, makeStrand, setStiffness, rese
  * Gọi stepPhysics(dt) mỗi khung hình (sau khi cập nhật animation, trước khi render).
  */
 export const CLOTH_N = 16, CLOTH_M = 6;
-export const PHYS_DEFAULT = {on: false, stiff: 0.4, weight: 1, drag: 0.12, reach: 0.3, collide: true, body: 1};   // body = hệ số nhân độ dày lớp đệm giữa vải và mesh thân (1 = 1,5 cm)
+export const PHYS_DEFAULT = {on: false, stiff: 0.4, weight: 1, drag: 0.12, reach: 0.3, collide: true, body: 1, sway: 0};   // sway = vẫy / bay nhẹ tự nhiên (0 = tắt, 1 = tối đa); body = hệ số nhân độ dày lớp đệm giữa vải và mesh thân (1 = 1,5 cm)
 /** Mặc định cho tóc / đuôi / dải: mềm hơn, cản ít hơn, biên độ lớn hơn; sway = vẫy / bay nhẹ tự nhiên (0 = tắt); flip = đảo đầu gốc. */
-export const PHYS_STRAND_DEFAULT = {on: false, stiff: 0.3, weight: 1, drag: 0.06, reach: 0.5, collide: true, sway: 0, flip: false};
+export const PHYS_STRAND_DEFAULT = {on: false, stiff: 0.3, weight: 1, drag: 0.06, reach: 0.5, collide: true, sway: 0, flip: false, rootFree: 0.2};   // rootFree = độ thoáng vùng gốc (0 = gốc cứng như cũ; ~0,2 cho tóc mái nhúc nhích nhẹ; 1 = thoáng nhất, dễ lộ da đầu)
 export const STRAND_SLOTS = new Set(['hair', 'tail']);
 const SWAY_HZ = {tail: 1.3, hair: 0.7};
 /** Kiểu mô phỏng của một bộ: 'strand' (tóc, đuôi, dải) hoặc 'cloth' (váy, áo choàng). group.phys.mode = 'auto' | 'cloth' | 'strand'. */
@@ -93,8 +93,8 @@ vec3 clothDisp(vec3 p) {
 `;
 
 class ClothGrid {
-  constructor(rt, rig) {
-    this.kind = 'grid'; this.rt = rt; this.rig = rig; this.p = params();
+  constructor(rt, rig, hz = 0.9) {
+    this.kind = 'grid'; this.rt = rt; this.rig = rig; this.p = params(); this.hz = hz; this.time = 0; this.side = V().set(1, 0, 0);
     this.meshes = [];
     rt.content.traverse(o => { if (o.isMesh && !o.isSkinnedMesh && o.geometry && o.geometry.attributes.position) this.meshes.push({mesh: o, rel: new THREE.Matrix4(), sig: ''}); });
     if (!this.meshes.length) { this.ok = false; return; }
@@ -231,7 +231,8 @@ class ClothGrid {
         const sc = centerScale(cw), body = clamp(p.body === undefined ? 1 : p.body, 0.5, 2);
         for (let q = 0; q < N * M; q++) this.req[q] = needGap(this.gap[q], sc, uPM, body);
       }
-      for (let s = 0; s < n; s++) this.sub(uPM);
+      if (p.sway > 0) this.side.setFromMatrixColumn(cw, 0).normalize();
+      for (let s = 0; s < n; s++) { this.time += H; this.sub(uPM); }
       if (col) this.resolve();   // khung nào cũng kết thúc bằng một lượt va chạm với thân Ở TƯ THẾ HIỆN TẠI
     }
     // độ lệch (thế giới) → không gian center → uniform cho shader
@@ -241,11 +242,18 @@ class ClothGrid {
   }
   sub(uPM) {
     const N = CLOTH_N, M = CLOTH_M, {P, Q, T, k, p} = this;
-    const g = 9.8 * uPM * clamp(p.weight, 0, 4) * 0.6 * GRAV_REST * H * H, drag = clamp(p.drag, 0, 0.9), maxR = Math.max(p.reach, 0.02) * uPM;
+    const g = 9.8 * uPM * clamp(p.weight, 0, 4) * 0.6 * GRAV_REST * H * H, drag = clamp(p.drag, 0, 0.9), maxR = Math.max(p.reach, 0.02) * uPM, sw = clamp(p.sway || 0, 0, 1);
     for (let j = 1; j < M; j++) for (let i = 0; i < N; i++) {
       const idx = j * N + i, a = P[idx], q = Q[idx];
       const vx = (a.x - q.x) * (1 - drag), vy = (a.y - q.y) * (1 - drag), vz = (a.z - q.z) * (1 - drag);
       q.copy(a); a.x += vx; a.y += vy - g; a.z += vz;
+      if (sw) {   // vẫy / bay nhẹ: sóng ngang (trái-phải) + sóng hướng tâm lan quanh vòng váy, nhân k[j] để độ lệch cân bằng ≈ sway·0,25·reach bất kể độ cứng
+        const fj = (j - 1) / (M - 2), amp = sw * 0.25 * maxR * k[j] * (0.35 + 0.65 * fj), ph = 2 * Math.PI * this.hz * this.time - j * 0.55;
+        const side = amp * Math.sin(ph + i * 0.4), rad = amp * 0.5 * Math.sin(ph * 1.27 + i * 2 * Math.PI * 2 / N);
+        a.addScaledVector(this.side, side);
+        const rx = T[idx].x - T[i].x, rz = T[idx].z - T[i].z, rl = Math.hypot(rx, rz);   // hướng tâm nằm ngang (từ hạt cạp váy cùng cột)
+        if (rl > 1e-9) { a.x += rx / rl * rad; a.z += rz / rl * rad; }
+      }
       a.lerp(T[idx], k[j]);   // lò xo kéo về dáng gốc: đáy mềm hơn, sát eo cứng hơn
     }
     for (let i = 0; i < N; i++) { P[i].copy(T[i]); Q[i].copy(T[i]); }   // hàng trên cùng ghim vào eo
@@ -363,12 +371,11 @@ class ClothGrid {
 const SK = STRAND_K;
 const STRAND_DECL = `
 #define STR_K ${SK}
-#define STR_LO ${STRAND_ROOT_LO.toFixed(4)}
-#define STR_HI ${STRAND_ROOT_HI.toFixed(4)}
 uniform mat4 uCenterW;
 uniform mat4 uCenterInv;
 uniform vec4 uOrigin;
 uniform vec3 uDir;
+uniform vec2 uHold;
 uniform vec3 uRest[STR_K];
 uniform vec3 uCur[STR_K];
 uniform vec4 uQ[STR_K];
@@ -382,7 +389,7 @@ vec3 strandDisp(vec3 p) {
   vec3 c = mix(uRest[i0], uRest[i0 + 1], t);
   vec3 pc = mix(uCur[i0], uCur[i0 + 1], t);
   vec4 q = normalize(mix(uQ[i0], uQ[i0 + 1], t));
-  float rootHold = smoothstep(STR_LO, STR_HI, u);   // vùng gốc (chỏm, sát da đầu) đi cứng theo đầu, mềm dần xuống dưới → không lộ da đầu (khớp rootBlend trong strand-core.js)
+  float rootHold = smoothstep(uHold.x, uHold.y, u);   // vùng gốc (chỏm, sát da đầu) đi cứng theo đầu, mềm dần xuống dưới → không lộ da đầu (khớp rootBlend trong strand-core.js; uHold = rootRange(rootFree))
   vec3 w = (uCenterW * vec4((pc + strandRot(q, g - c) - g) * rootHold, 0.0)).xyz;
   return inverse(mat3(modelMatrix)) * w;
 }
@@ -396,7 +403,7 @@ class StrandChain {
     if (!this.meshes.length) { this.ok = false; return; }
     this.S = makeStrand(SK); this.cur = new Float64Array(3 * SK); this.quats = new Float64Array(4 * SK);
     this.U = {
-      uCenterW: {value: new THREE.Matrix4()}, uCenterInv: {value: new THREE.Matrix4()}, uOrigin: {value: new THREE.Vector4(0, 0, 0, 1)}, uDir: {value: new THREE.Vector3(0, -1, 0)},
+      uCenterW: {value: new THREE.Matrix4()}, uCenterInv: {value: new THREE.Matrix4()}, uOrigin: {value: new THREE.Vector4(0, 0, 0, 1)}, uHold: {value: new THREE.Vector2(0.3, 0.7)}, uDir: {value: new THREE.Vector3(0, -1, 0)},
       uRest: {value: Array.from({length: SK}, V)}, uCur: {value: Array.from({length: SK}, V)}, uQ: {value: Array.from({length: SK}, () => new THREE.Vector4(0, 0, 0, 1))}
     };
     this.col = null; this.colV = -1; this.gap = new Float64Array(SK).fill(Infinity); this.req = new Float64Array(SK);   // gap: khoảng cách gốc hạt ↔ mặt thân (đơn vị center); req: độ sâu tối thiểu hiện tại (thế giới)
@@ -413,7 +420,8 @@ class StrandChain {
   }
   setParams(p) {
     this.p = {...PHYS_STRAND_DEFAULT, ...(p || {})};
-    setStiffness(this.S, this.p.stiff);
+    setStiffness(this.S, this.p.stiff, this.p.rootFree);
+    const h = rootRange(this.p.rootFree); this.U.uHold.value.set(h[0], h[1]);
     if (!!this.p.flip !== this.flip) { this.flip = !!this.p.flip; if (this.ok) this.scan(); }
   }
   relUpdate(force) {   // ma trận mesh → không gian center (giống ClothGrid)
@@ -446,7 +454,7 @@ class StrandChain {
     for (let i = 0; i < SK; i++) { U.uRest.value[i].set(fit.rest[3 * i], fit.rest[3 * i + 1], fit.rest[3 * i + 2]); U.uCur.value[i].copy(U.uRest.value[i]); U.uQ.value[i].set(0, 0, 0, 1); }
     this.ready = true; this.fresh = true; this.setParamsKeep();
   }
-  setParamsKeep() { setStiffness(this.S, this.p.stiff); }
+  setParamsKeep() { setStiffness(this.S, this.p.stiff, this.p.rootFree); }
   /** Khoảng cách gốc từng hạt trên chuỗi tới mặt mesh thân ở dáng gốc (xem ClothGrid.calibrate). */
   calibrate() {
     const col = getBodyCollider(this.rig), o = restOrigin(this.rt, this.rig), r = this.fit.rest;
@@ -477,7 +485,7 @@ class StrandChain {
             .replace('#include <common>', '#include <common>\n' + STRAND_DECL)
             .replace('#include <begin_vertex>', '#include <begin_vertex>\n  transformed += strandDisp(position);');
         };
-        m.customProgramCacheKey = () => 'strandchain' + SK + '_' + STRAND_ROOT_LO + '_' + STRAND_ROOT_HI;
+        m.customProgramCacheKey = () => 'strandchain' + SK + '_uhold';
         m.needsUpdate = true;
       }
     }
@@ -518,7 +526,7 @@ class StrandChain {
         refreshLen(S);
         const o = this.o, sw = o.sway;
         o.g = 9.8 * uPM * clamp(p.weight, 0, 4) * 0.6 * H * H; o.drag = clamp(p.drag, 0, 0.9); o.reach = Math.max(p.reach, 0.02) * uPM;
-        o.hit = col ? this.hit : null;
+        o.hit = col ? this.hit : null; o.free = clamp(p.rootFree, 0, 1);
         sw.amp = clamp(p.sway, 0, 1) * 0.012 * uPM;
         if (sw.amp) { _sSide.setFromMatrixColumn(cw, 0).normalize(); sw.dir[0] = _sSide.x; sw.dir[1] = _sSide.y; sw.dir[2] = _sSide.z; }
         for (let k = 0; k < n; k++) {
@@ -539,7 +547,7 @@ class StrandChain {
       this.cur[3 * i] = _sv.x; this.cur[3 * i + 1] = _sv.y; this.cur[3 * i + 2] = _sv.z;
       this.U.uCur.value[i].copy(_sv);
     }
-    strandQuats(rest, this.cur, SK, this.quats);
+    strandQuats(rest, this.cur, SK, this.quats, p.rootFree);
     for (let i = 0; i < SK; i++) this.U.uQ.value[i].set(this.quats[4 * i], this.quats[4 * i + 1], this.quats[4 * i + 2], this.quats[4 * i + 3]);
   }
   dispose() {
@@ -591,7 +599,7 @@ class SpringBones {
     const steps = Math.max(n, this.joints.some(j => !j.init) ? 1 : 0);
     if (!steps) return;
     this.col = p.collide ? colliderOf(this.rig, uPM) : null;
-    if (this.strand) { this.time += n * H; this.side.setFromMatrixColumn(this.rig.model.matrixWorld, 0).normalize(); }
+    if (p.sway > 0 || this.strand) { this.time += n * H; this.side.setFromMatrixColumn(this.rig.model.matrixWorld, 0).normalize(); }
     for (let s = 0; s < steps; s++) for (const j of this.joints) this.joint(j, uPM, s < n);
   }
   joint(j, uPM, simulate) {
@@ -609,7 +617,7 @@ class SpringBones {
     const drag = clamp(p.drag, 0, 0.9), next = V();
     next.copy(j.cur).addScaledVector(V().subVectors(j.cur, j.prev), 1 - drag).addScaledVector(rest, stiffN);
     next.y -= grav;
-    if (this.strand && p.sway > 0) next.addScaledVector(this.side, clamp(p.sway, 0, 1) * 0.5 * stiffN * Math.sin(2 * Math.PI * this.hz * this.time - j.depth * 0.6));   // vẫy: lực ngang theo sin, tỉ lệ với độ cứng nên góc vẫy ~ 25° ở sway = 100%
+    if (p.sway > 0) next.addScaledVector(this.side, clamp(p.sway, 0, 1) * 0.5 * stiffN * Math.sin(2 * Math.PI * this.hz * this.time - j.depth * 0.6));   // vẫy: lực ngang theo sin, tỉ lệ với độ cứng nên góc vẫy ~ 25° ở sway = 100%
     const fix = () => { _d.subVectors(next, head); if (_d.lengthSq() < 1e-14) _d.copy(rest); next.copy(head).addScaledVector(_d.normalize(), j.len); };
     fix();
     if (this.col) {   // va chạm mesh thân: độ sâu tối thiểu đo một lần từ vị trí đích lúc khởi tạo (đồ ôm sát không bị đẩy phồng, đồ rộng giữ lớp đệm)
@@ -634,7 +642,7 @@ function create(rt, rig, group) {
   if (!rt || !rig) return null;
   const strand = resolveMode(group) === 'strand', hz = SWAY_HZ[group && group.slot] || 0.9;
   if (rt.skinned) return (rt.extra && rt.extra.length) ? new SpringBones(rt, rig, strand, hz) : null;
-  const o = strand ? new StrandChain(rt, rig, hz) : new ClothGrid(rt, rig);
+  const o = strand ? new StrandChain(rt, rig, hz) : new ClothGrid(rt, rig, hz);
   return o.ok ? o : null;
 }
 /** Bật/tắt/cập nhật vật lý cho một piece theo group.phys. Gọi từ applyPiece. */

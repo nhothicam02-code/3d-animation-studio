@@ -4,7 +4,8 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 const jsDir = process.argv[2] ? path.resolve(process.argv[2]) : path.resolve(path.dirname(new URL(import.meta.url).pathname), '../js');
 const core = await import(pathToFileURL(path.join(jsDir, 'strand-core.js')).href);
-const {fitStrand, makeStrand, setStiffness, resetStrand, refreshLen, substep, strandQuats, deformPoint, STRAND_K: K} = core;
+const {fitStrand, makeStrand, setStiffness, resetStrand, refreshLen, substep, strandQuats, deformPoint, rootRange, STRAND_K: K} = core;
+const FREE = Number(process.env.FREE || 0);   // độ thoáng vùng gốc (0 = như cũ)
 const H = 1 / 60;
 
 // ---------- hình học: đầu bán kính 9 cm (m), chụp tóc dày 1 cm + tóc rủ ----------
@@ -47,22 +48,23 @@ const applyInv = (M, w) => { const d = [w[0] - M.p[0], w[1] - M.p[1], w[2] - M.p
 
 // ---------- chạy ----------
 const params = {stiff: 0.3, weight: 1, drag: 0.06, reach: 0.5};
-const S = makeStrand(K); setStiffness(S, params.stiff);
-const cur = new Float64Array(3 * K), quats = new Float64Array(4 * K), o = {g: 9.8 * params.weight * 0.6 * H * H, drag: params.drag, reach: params.reach, hit: null, sway: null};
+const S = makeStrand(K); setStiffness(S, params.stiff, FREE);
+const cur = new Float64Array(3 * K), quats = new Float64Array(4 * K), o = {g: 9.8 * params.weight * 0.6 * H * H, drag: params.drag, reach: params.reach, hit: null, sway: null, free: FREE};
 let M = headMat(0);
 for (let i = 0; i < K; i++) { const w = apply(M, [fit.rest[3 * i], fit.rest[3 * i + 1], fit.rest[3 * i + 2]]); S.T.set(w, 3 * i); }
 resetStrand(S);
 const COVER = 0.025;   // da đầu coi là lộ nếu không có đỉnh tóc nào trong 2,5 cm
 let worstFrac = 0, sumFrac = 0, frames = 0, worstT = 0, worstSlip = 0;
 const HOLD = process.argv[3] === undefined ? undefined : (process.argv[3] === "off" ? null : process.argv[3].split(",").map(Number));
+const HOLD2 = HOLD === undefined ? rootRange(FREE) : HOLD;
 for (let f = 1; f <= 240; f++) {
   const t = f * H; M = headMat(t);
   for (let i = 0; i < K; i++) { const w = apply(M, [fit.rest[3 * i], fit.rest[3 * i + 1], fit.rest[3 * i + 2]]); S.T.set(w, 3 * i); }
   refreshLen(S); substep(S, o);
   // cur = vị trí hạt trong hệ đầu (center)
   for (let i = 0; i < K; i++) { const l = applyInv(M, [S.P[3 * i], S.P[3 * i + 1], S.P[3 * i + 2]]); cur.set(l, 3 * i); }
-  strandQuats(fit.rest, cur, K, quats);
-  const def = hair.map(p => deformPoint(fit, cur, quats, K, p, [0, 0, 0], HOLD));
+  strandQuats(fit.rest, cur, K, quats, FREE);
+  const def = hair.map(p => deformPoint(fit, cur, quats, K, p, [0, 0, 0], HOLD2));
   // phần da đầu (hệ đầu) không được che
   let bare = 0;
   for (const s of scalp) {

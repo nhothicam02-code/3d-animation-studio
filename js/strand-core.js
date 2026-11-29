@@ -13,8 +13,13 @@ export const STRAND_K = 10;
 export const STRAND_H = 1 / 60;
 /** Vùng gốc của mesh tóc (u = vị trí dọc trục / chiều dài): u ≤ LO đỉnh đi hoàn toàn theo đầu (chỏm, sát da đầu), u ≥ HI uốn đủ theo chuỗi, ở giữa chuyển mượt (smoothstep). Chống lộ da đầu khi đầu quay / lắc mạnh. */
 export const STRAND_ROOT_LO = 0.3, STRAND_ROOT_HI = 0.7;
-/** Hệ số siết biên độ ở vùng gốc: 0 ở gốc → 1 từ f ≥ 0,45 (ngọn không đổi). */
-const ROOT_REACH = f => { const t = Math.min(f / 0.45, 1); return t * t; };
+/**
+ * free ∈ [0,1] = độ "thoáng" của vùng gốc (0 = như cũ, cứng nhất; 1 = thoáng nhất) — để tóc mái / mảnh sát trán có vật lý nhẹ.
+ * Kéo vùng giữ cứng lên sát gốc hơn, nới biên độ + lò xo + góc xoay ở gốc; hạt 0 vẫn ghim cứng vào xương nên không bong khỏi đầu.
+ */
+export const rootRange = (free = 0) => { const f = clamp(free, 0, 1); return [STRAND_ROOT_LO - 0.25 * f, STRAND_ROOT_HI - 0.45 * f]; };
+/** Hệ số siết biên độ ở vùng gốc: 0 ở gốc → 1 từ f ≥ 0,45 (free = 1: từ f ≥ 0,15). Ngọn không đổi. */
+const ROOT_REACH = (f, free = 0) => { const t = Math.min(f / (0.45 - 0.3 * clamp(free, 0, 1)), 1); return t * t; };
 const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
 export const rootBlend = (lo, hi, u) => { const t = Math.min(Math.max((u - lo) / (hi - lo), 0), 1); return t * t * (3 - 2 * t); };
 
@@ -88,11 +93,11 @@ export function makeStrand(K = STRAND_K) {
   return {K, P: new Float64Array(3 * K), Q: new Float64Array(3 * K), T: new Float64Array(3 * K), k: new Float64Array(K), len: new Float64Array(K - 1)};
 }
 /** Lò xo kéo về dáng gốc: sát gốc cứng, ngọn mềm. stiff ∈ [0,1]. */
-export function setStiffness(s, stiff) {
-  const K = s.K, st = clamp(stiff, 0, 1), kRoot = 0.12 + 0.5 * st, kTip = 0.01 + 0.18 * st;
+export function setStiffness(s, stiff, free = 0) {
+  const K = s.K, st = clamp(stiff, 0, 1), fr = clamp(free, 0, 1), kRoot = 0.12 + 0.5 * st, kTip = 0.01 + 0.18 * st;
   s.k[0] = 1;
   for (let i = 1; i < K; i++) {
-    const k = kRoot + (kTip - kRoot) * (i - 1) / Math.max(K - 2, 1), boost = clamp(1 - (i - 1) / 3, 0, 1);   // 3 hạt sát gốc bám đầu chặt: không trễ → không kéo chỏm tóc lệch khỏi da đầu
+    const k = kRoot + (kTip - kRoot) * (i - 1) / Math.max(K - 2, 1), boost = clamp(1 - (i - 1) / (3 - 2 * fr), 0, 1);   // 3 hạt sát gốc bám đầu chặt (free = 1: chỉ 1 hạt): không trễ → không kéo chỏm tóc lệch khỏi da đầu
     s.k[i] = k + (0.85 - k) * boost;
   }
 }
@@ -133,7 +138,7 @@ export function substep(s, o) {
   rods(6);
   if (o.hit) { for (let i = 1; i < K; i++) o.hit(s, i); rods(3); }
   for (let i = 1; i < K; i++) {   // biên độ tối đa: nhỏ ở gốc, lớn dần về ngọn
-    const b = 3 * i, f = i / (K - 1), lim = o.reach * (0.3 + 0.7 * f) * ROOT_REACH(f), dx = P[b] - T[b], dy = P[b + 1] - T[b + 1], dz = P[b + 2] - T[b + 2], l = Math.hypot(dx, dy, dz);
+    const b = 3 * i, f = i / (K - 1), lim = o.reach * (0.3 + 0.7 * f) * ROOT_REACH(f, o.free), dx = P[b] - T[b], dy = P[b + 1] - T[b + 1], dz = P[b + 2] - T[b + 2], l = Math.hypot(dx, dy, dz);
     if (l > lim) { const f = lim / l; P[b] = T[b] + dx * f; P[b + 1] = T[b + 1] + dy * f; P[b + 2] = T[b + 2] + dz * f; }
   }
   pin();
@@ -157,14 +162,14 @@ const unit = (out, x, y, z) => { const l = Math.hypot(x, y, z) || 1; out[0] = x 
  * quats[4i..] = xoay từ hướng tiếp tuyến lúc nghỉ → hướng hiện tại tại hạt i (cả hai trong không gian center).
  * Gần gốc xoay được giảm dần về 0 để phần mũ tóc / chỗ buộc không bị bong khỏi đầu.
  */
-export function strandQuats(rest, cur, K, quats) {
+export function strandQuats(rest, cur, K, quats, free = 0) {
   const a = [0, 0, 0], b = [0, 0, 0];
   for (let i = 0; i < K; i++) {
     const i0 = Math.max(i - 1, 0), i1 = Math.min(i + 1, K - 1);
     unit(a, rest[3 * i1] - rest[3 * i0], rest[3 * i1 + 1] - rest[3 * i0 + 1], rest[3 * i1 + 2] - rest[3 * i0 + 2]);
     unit(b, cur[3 * i1] - cur[3 * i0], cur[3 * i1 + 1] - cur[3 * i0 + 1], cur[3 * i1 + 2] - cur[3 * i0 + 2]);
     unitArc(quats, 4 * i, a[0], a[1], a[2], b[0], b[1], b[2]);
-    const m = clamp(i / (0.25 * (K - 1)), 0, 1), o = 4 * i;   // nlerp với quaternion đơn vị
+    const m = clamp(i / (0.25 * (1 - 0.6 * clamp(free, 0, 1)) * (K - 1)), 0, 1), o = 4 * i;   // nlerp với quaternion đơn vị
     const x = quats[o] * m, y = quats[o + 1] * m, z = quats[o + 2] * m, w = 1 - m + quats[o + 3] * m, l = Math.hypot(x, y, z, w);
     quats[o] = x / l; quats[o + 1] = y / l; quats[o + 2] = z / l; quats[o + 3] = w / l;
   }
