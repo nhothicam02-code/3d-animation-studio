@@ -643,8 +643,18 @@ export function snapPhysics() { for (const s of ACTIVE) s.reset(); }
 /** Mỗi khung hình: dt = giây trôi qua (0 khi tạm dừng — vẫn cập nhật hiển thị theo tư thế hiện tại). */
 export function stepPhysics(dt = 0) {
   dt = clamp(dt || 0, 0, 0.1);
-  const models = new Set();
-  for (const s of [...ACTIVE]) { if (!s.alive()) { s.dispose(); continue; } if (s.rt.holder.visible) models.add(s.rig.model); }
+  const models = new Set(), live = [], now = performance.now();
+  for (const s of [...ACTIVE]) {
+    if (!s.born) s.born = now;
+    if (s.alive()) s.seen = true;
+    else {
+      // Studio gắn đồ vào nhân vật TRƯỚC khi nhân vật được thêm vào scene (còn phải tải thêm file giữa chừng) → chưa gắn thì chỉ bỏ qua,
+      // đừng huỷ: huỷ ở đây làm rt.phys trỏ tới vật lý đã chết và syncPhysics không bao giờ dựng lại. Chỉ huỷ khi đã từng ở trong scene rồi bị gỡ, hoặc chờ quá lâu.
+      if (s.seen || now - s.born > 30000) { s.dispose(); if (s.rt && s.rt.phys === s) s.rt.phys = null; }
+      continue;
+    }
+    if (s.rt.holder.visible) { models.add(s.rig.model); live.push(s); }
+  }
   for (const m of models) m.updateWorldMatrix(true, true);
-  for (const s of ACTIVE) if (s.rt.holder.visible) s.step(dt);
+  for (const s of live) s.step(dt);
 }

@@ -269,7 +269,7 @@ async function addRt(ch,my){const o=skClone(await getF(ch.file));if(my!==tok)ret
  const g=new THREE.Group();let fit;
  if(w){g.add(w);fit=1.7/1.8}
  else{o.position.set(0,0,0);const bx=bodyBox(o),sz=bx.getSize(new THREE.Vector3()),c=bx.getCenter(new THREE.Vector3());o.position.set(-c.x,-bx.min.y,-c.z);g.add(o);fit=1.7/Math.max(sz.y,.001);bodyBox(g)}
- tscene.add(g);R[ch.id]={g,o,w,ver,mats,fit,skin:sk,mx:new THREE.AnimationMixer(o),cur:'~',clips:{}};smoothObj(g);place(ch);headInit(R[ch.id])}
+ tscene.add(g);R[ch.id]={g,o,w,ver,mats,fit,skin:sk,mx:new THREE.AnimationMixer(o),cur:'~',clips:{}};smoothObj(g);place(ch);K.snapPhysics();headInit(R[ch.id])}
 /* Thanh tiến độ khi tải cảnh / mở dự án: mỗi nhân vật + mô hình xong là nhích một bước, giữa các bước chạy chậm dần để không đứng yên */
 let LDL='';const LD={tm:0,n:1,d:0,v:0,id:0,lab:''};
 function ldDraw(){$('ldrb').style.width=(LD.v*100)+'%';$('ldrt').textContent=LD.lab+'… '+Math.round(LD.v*100)+'%'+(LD.n>0?' ('+LD.d+'/'+LD.n+')':'')}
