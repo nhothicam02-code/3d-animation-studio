@@ -129,3 +129,12 @@ Bỏ hẳn cách tính cũ (các capsule đùi / cẳng chân / hông / tay xấ
 - **Tóc / đuôi không va chạm với ĐẦU** (mẫu thuộc xương đầu và xương con của nó bị bỏ qua) nhưng vẫn va chạm cổ, vai, lưng, tay: tóc vốn ôm da đầu nên chạm đầu làm tóc bị đẩy lệch.
 
 File thay đổi: js/body-collider.js (MỚI), js/cloth-physics.js, js/strand-core.js, js/character-kit.js (đổi `?v=phys4`), tests/strand-core.test.mjs. custom.html / studio.html không cần sửa.
+
+## Thanh vẫy cho mọi loại đồ + tóc mái có vật lý nhẹ
+- **Vẫy / bay nhẹ tự nhiên** giờ hiện ở MỌI kiểu mô phỏng (trước chỉ hiện với Chuỗi): áo, váy, áo choàng, khăn, phụ kiện (lưới vải), đồ skin có xương riêng (spring-bone), tóc, đuôi. 0% = tắt (mặc định).
+- **Độ thoáng gốc / tóc mái** (mới, chỉ hiện với kiểu Chuỗi, trường `rootFree` trong `phys`, mặc định 35%): cho vùng gần gốc tóc (tóc mái, mảnh sát trán) đung đưa theo vật lý.
+  - Nới lò xo của các hạt sát gốc, cho lực vẫy lan về phía gốc, kéo vùng "giữ cứng theo đầu" lên sát gốc hơn. Hạt 0 vẫn ghim cứng vào xương nên tóc không bong khỏi đầu.
+  - 0% = gốc cứng như bản cũ. Càng cao tóc mái càng bay, nhưng khi quay đầu RẤT mạnh có thể lộ da đầu thoáng qua (bài kiểm tra quay ≈ 11 rad/s: 0% → 2%, 35% → 7%, 50% → 12% diện tích da đầu không được che ở khung xấu nhất). Thấy lộ da đầu thì giảm thanh này.
+  - Đồ cũ chưa lưu `rootFree` tự lấy mặc định 35%.
+- Kiểm thử: `node tests/strand-core.test.mjs`, `FREE=0.35 node tests/scalp-exposure.mjs`.
+File thay đổi: js/strand-core.js, js/cloth-physics.js, js/character-kit.js (đổi `?v=phys8`), custom.html, studio.html (đổi `?v=phys8`), tests/strand-core.test.mjs, tests/scalp-exposure.mjs.

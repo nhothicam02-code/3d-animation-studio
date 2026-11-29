@@ -102,4 +102,26 @@ const segErr = s => { let m = 0; for (let i = 0; i < K - 1; i++) m = Math.max(m,
   for (let k = 0; k < 200; k++) { for (let i = 0; i < K; i++) s4.T[3 * i] = Math.min(k, 100) * 0.006; refreshLen(s4); substep(s4, O({hit, reach: 1})); }
   for (let i = 1; i < K; i++) { if (Math.abs(s4.T[3 * i] - 0.2) < 1) { const d = Math.hypot(s4.P[3 * i] - 0.2, s4.P[3 * i + 2]); assert.ok(d > R - 5e-3 || s4.T[3 * i] > 0.2, 'xuyên thân hạt ' + i + ' d=' + d); } }
 }
+// độ thoáng gốc (tóc mái): free > 0 → hạt 3-4 (vùng tóc mái) vẫy rõ hơn hẳn, hạt 1 vẫn bám đầu, độ dài đoạn không đổi, free = 0 giữ như cũ
+{
+  const Hh = 1 / 60, rest = i => [0, -0.3 * i / (K - 1), 0];
+  const run = free => {
+    const s = makeStrand(K); setStiffness(s, 0.3, free);
+    for (let i = 0; i < K; i++) s.T.set(rest(i), 3 * i);
+    resetStrand(s);
+    const mx = new Float64Array(K);
+    for (let f = 1; f <= 600; f++) {
+      refreshLen(s);
+      substep(s, {g: 9.8 * 0.6 * Hh * Hh, drag: 0.06, reach: 0.5, hit: null, free, sway: {amp: 0.012, dir: [1, 0, 0], ph: 2 * Math.PI * 0.7 * f * Hh, lag: 0.55}});
+      if (f > 120) for (let i = 0; i < K; i++) mx[i] = Math.max(mx[i], Math.hypot(s.P[3 * i] - s.T[3 * i], s.P[3 * i + 1] - s.T[3 * i + 1], s.P[3 * i + 2] - s.T[3 * i + 2]));
+    }
+    let seg = 0; for (let i = 0; i < K - 1; i++) seg = Math.max(seg, Math.abs(Math.hypot(s.P[3 * i + 3] - s.P[3 * i], s.P[3 * i + 4] - s.P[3 * i + 1], s.P[3 * i + 5] - s.P[3 * i + 2]) - s.len[i]));
+    return {mx, seg};
+  };
+  const a = run(0), b = run(0.5);
+  assert.ok(b.mx[3] > 1.4 * a.mx[3] && b.mx[3] > 0.012, 'tóc mái (hạt 3) phải vẫy rõ hơn: free0=' + a.mx[3] + ' free0.5=' + b.mx[3]);
+  assert.ok(b.mx[1] < 0.006, 'hạt 1 vẫn bám đầu: ' + b.mx[1]);
+  assert.ok(b.seg < 3e-3 && a.seg < 3e-3, 'độ dài đoạn không đổi');
+  assert.ok(Math.abs(a.mx[9] - b.mx[9]) < 0.02, 'ngọn gần như không đổi khi tăng free');
+}
 console.log('strand-core: tất cả kiểm thử đạt');

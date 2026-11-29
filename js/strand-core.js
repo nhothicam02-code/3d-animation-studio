@@ -92,12 +92,12 @@ export function fitStrand(pts, n, anchor, K = STRAND_K, flip = false) {
 export function makeStrand(K = STRAND_K) {
   return {K, P: new Float64Array(3 * K), Q: new Float64Array(3 * K), T: new Float64Array(3 * K), k: new Float64Array(K), len: new Float64Array(K - 1)};
 }
-/** Lò xo kéo về dáng gốc: sát gốc cứng, ngọn mềm. stiff ∈ [0,1]. */
+/** Lò xo kéo về dáng gốc: sát gốc cứng, ngọn mềm. stiff ∈ [0,1]. free ∈ [0,1] (độ thoáng gốc): nới lò xo của vài hạt sát gốc để tóc mái / mảnh sát trán lắc nhẹ được. */
 export function setStiffness(s, stiff, free = 0) {
-  const K = s.K, st = clamp(stiff, 0, 1), fr = clamp(free, 0, 1), kRoot = 0.12 + 0.5 * st, kTip = 0.01 + 0.18 * st;
+  const K = s.K, st = clamp(stiff, 0, 1), fr = clamp(free, 0, 1), kRoot = (0.12 + 0.5 * st) * (1 - 0.5 * fr), kTip = 0.01 + 0.18 * st;   // free = 1: lò xo gốc còn ~50% → hạt 2-4 (vùng tóc mái) theo đầu có độ trễ, đung đưa được
   s.k[0] = 1;
   for (let i = 1; i < K; i++) {
-    const k = kRoot + (kTip - kRoot) * (i - 1) / Math.max(K - 2, 1), boost = clamp(1 - (i - 1) / (3 - 2 * fr), 0, 1);   // 3 hạt sát gốc bám đầu chặt (free = 1: chỉ 1 hạt): không trễ → không kéo chỏm tóc lệch khỏi da đầu
+    const k = kRoot + (kTip - kRoot) * (i - 1) / Math.max(K - 2, 1), boost = clamp(1 - (i - 1) / (3 - 1.5 * fr), 0, 1) * (1 - 0.5 * fr * (i > 1 ? 1 : 0));   // vài hạt sát gốc bám đầu chặt (free = 1: gần như chỉ hạt 1): không trễ quá → không kéo chỏm tóc lệch khỏi da đầu
     s.k[i] = k + (0.85 - k) * boost;
   }
 }
@@ -121,15 +121,17 @@ function constrain(P, a, b, L, wa, wb) {
  *   sway: null | {amp, dir:[x,y,z], ph, lag}  — lực ngang theo sin (vẫy đuôi / tóc bay nhẹ)
  * }
  */
+/** Trọng số lực vẫy theo hạt: tuyến tính theo i (gốc ≈ 0) → free càng cao càng lan về phía gốc (căn bậc hai), để tóc mái cũng bay nhẹ. */
+const swayW = (i, K, fr) => { const u = i / (K - 1); return u + (Math.sqrt(u) - u) * fr; };
 export function substep(s, o) {
   // o.dt = h / STRAND_H: bước con có thể dài / ngắn hơn 1/60 s (chia đều thời gian khung hình, xem StrandChain.step) → quy đổi lực theo thời gian.
   // o.vr = h / h_trước: vận tốc Verlet (P − Q) lưu theo bước trước nên phải nhân tỉ lệ.
-  const {K, P, Q, T, k, len} = s, sc = o.dt === undefined ? 1 : o.dt, vr = o.vr === undefined ? 1 : o.vr, keep = (sc === 1 ? 1 - o.drag : Math.pow(1 - o.drag, sc)) * vr, g = o.g * sc * sc, sw = o.sway && o.sway.amp ? o.sway : null;
+  const {K, P, Q, T, k, len} = s, sc = o.dt === undefined ? 1 : o.dt, vr = o.vr === undefined ? 1 : o.vr, keep = (sc === 1 ? 1 - o.drag : Math.pow(1 - o.drag, sc)) * vr, g = o.g * sc * sc, sw = o.sway && o.sway.amp ? o.sway : null, fr = clamp(o.free || 0, 0, 1);
   for (let i = 1; i < K; i++) {
     const b = 3 * i, vx = (P[b] - Q[b]) * keep, vy = (P[b + 1] - Q[b + 1]) * keep, vz = (P[b + 2] - Q[b + 2]) * keep, ki = sc === 1 ? k[i] : 1 - Math.pow(1 - k[i], sc);
     Q[b] = P[b]; Q[b + 1] = P[b + 1]; Q[b + 2] = P[b + 2];
     P[b] += vx; P[b + 1] += vy - g; P[b + 2] += vz;
-    if (sw) { const f = sw.amp * sc * sc * Math.sin(sw.ph - i * sw.lag) * (i / (K - 1)); P[b] += sw.dir[0] * f; P[b + 1] += sw.dir[1] * f; P[b + 2] += sw.dir[2] * f; }
+    if (sw) { const f = sw.amp * sc * sc * Math.sin(sw.ph - i * sw.lag) * swayW(i, K, fr); P[b] += sw.dir[0] * f; P[b + 1] += sw.dir[1] * f; P[b + 2] += sw.dir[2] * f; }
     P[b] += (T[b] - P[b]) * ki; P[b + 1] += (T[b + 1] - P[b + 1]) * ki; P[b + 2] += (T[b + 2] - P[b + 2]) * ki;
   }
   const pin = () => { for (let j = 0; j < 3; j++) { P[j] = T[j]; Q[j] = T[j]; } };
