@@ -1362,12 +1362,19 @@ $('xGo').onclick=async()=>{if(xRun)return;xRun=true;XC=false;$('xGo').disabled=t
 
 
 /* ---------- Biểu cảm = clip ảnh của skin ghép vào material nhân vật. Clip chồng nhau: track dưới vẽ trước, track trên vẽ sau ---------- */
-const exprActive=(s,tt,id)=>{const o=[];for(const tr of s.tracks)for(const x of tr.items)if(x.type==='expr'&&x.ch===id&&x.expr&&tt>=x.start&&tt<x.start+x.dur)o.push({id:x.expr,amt:x.amt==null?1:+x.amt,sync:x.sync!==false,rest:x.rest==null?0:+x.rest,mamp:x.mamp==null?.3:+x.mamp});return o};
+/* Đang có clip → vẽ các clip đó. Hết clip → GIỮ biểu cảm hiển thị sau cùng tới khi có clip mới. Chưa có clip nào → biểu cảm "Bình thường" của skin (nếu có). */
+const exprNormal=id=>exprList(id).find(e=>/^(bình thường|binh thuong|normal)$/.test(String(e.name||'').normalize('NFC').trim().toLowerCase()));
+const exprActive=(s,tt,id)=>{const all=[];for(const tr of s.tracks)for(const x of tr.items)if(x.type==='expr'&&x.ch===id&&x.expr)all.push(x);
+ let on=all.filter(x=>tt>=x.start&&tt<x.start+x.dur);
+ if(!on.length){let end=-Infinity;for(const x of all){const e=x.start+x.dur;if(e<=tt&&e>end)end=e}
+  on=all.filter(x=>x.start<end&&Math.abs(x.start+x.dur-end)<1e-6)}   // các clip xếp chồng cùng kết thúc sau cùng được giữ nguyên cả bộ
+ if(!on.length){const n=exprNormal(id);return n?[{id:n.id,amt:1,sync:true,rest:0,mamp:.3}]:[]}
+ return on.map(x=>({id:x.expr,amt:x.amt==null?1:+x.amt,sync:x.sync!==false,rest:x.rest==null?0:+x.rest,mamp:x.mamp==null?.3:+x.mamp}))};
 function exprApply(s,tt){for(const ch of s.chars){const k=R[ch.id]&&R[ch.id].skin;if(!k)continue;const act=exprActive(s,tt,ch.id),top=act[act.length-1];
   k.apply(act,()=>apply(),k.hasMouth&&top&&top.sync?mouthOpen(s,ch,tt,top.rest,top.mamp):null)}}
 function skinPre(s){const used={};for(const tr of s.tracks)for(const x of tr.items)if(x.type==='expr'&&x.ch&&x.expr)(used[x.ch]=used[x.ch]||[]).push(x.expr);
  const need=s.chars.some(ch=>{const k=R[ch.id]&&R[ch.id].skin;return k&&k.hasMouth}),envs=[];if(need)for(const tr of s.tracks)for(const x of tr.items)if(x.type==='tts'&&srcOf(x))envs.push(loadEnv(srcOf(x)));
-  return Promise.all([...s.chars.map(ch=>{const k=R[ch.id]&&R[ch.id].skin;return k?k.preload(used[ch.id]||[]).catch(()=>{}):0}),...envs]).then(()=>{})}
+  return Promise.all([...s.chars.map(ch=>{const k=R[ch.id]&&R[ch.id].skin;return k?k.preload([...(used[ch.id]||[]),...(exprNormal(ch.id)?[exprNormal(ch.id).id]:[])]).catch(()=>{}):0}),...envs]).then(()=>{})}
 const exprList=id=>{const r=R[id];return(r&&r.skin&&r.skin.list)||[]},exprName=it=>{const e=exprList(it.ch).find(x=>x.id===it.expr);return e?e.name:'Biểu cảm'};
 /* ---------- Nhép miệng: độ to nhỏ của giọng đọc (tts) → độ mở miệng (1 = như ảnh biểu cảm, 0 = khép). Tính trước theo thời gian nên kéo timeline / xuất video đều khớp ---------- */
 const ENV_HZ=100,VENV={},VENVP={},EXDEF={rest:0,mamp:.3};   // mặc định cho clip biểu cảm cũ chưa có trường này
