@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-11-29T11:11:27.065Z",
+ "updatedAt": "2026-11-29T11:12:19.611Z",
  "skins": [
   {
    "id": "skin-mx1cstzikjr",
@@ -220,47 +220,56 @@
     {
      "id": "ex-mx1dbo23hxp",
      "name": "Bình thường",
-     "file": "library/skins/skin-mx1db8uqcen/ex-mx1dbo23hxp-mx1dbo23.png"
+     "file": "library/skins/skin-mx1db8uqcen/ex-mx1dbo23hxp-mx1dbo23.png",
+     "thumb": "library/skins/skin-mx1db8uqcen/ex-mx1dbo23hxp-mx1dbo23.thumb.webp"
     },
     {
      "id": "ex-mx1n0mtchkr",
      "name": "Vui",
-     "file": "library/skins/skin-mx1db8uqcen/ex-mx1n0mtchkr-mx1n0mtc.png"
+     "file": "library/skins/skin-mx1db8uqcen/ex-mx1n0mtchkr-mx1n0mtc.png",
+     "thumb": "library/skins/skin-mx1db8uqcen/ex-mx1n0mtchkr-mx1n0mtc.thumb.webp"
     },
     {
      "id": "ex-mx1n0x8pc3z",
      "name": "Buồn",
-     "file": "library/skins/skin-mx1db8uqcen/ex-mx1n0x8pc3z-mx1n0x8p.png"
+     "file": "library/skins/skin-mx1db8uqcen/ex-mx1n0x8pc3z-mx1n0x8p.png",
+     "thumb": "library/skins/skin-mx1db8uqcen/ex-mx1n0x8pc3z-mx1n0x8p.thumb.webp"
     },
     {
      "id": "ex-mx1n18h76e4",
      "name": "Giận",
-     "file": "library/skins/skin-mx1db8uqcen/ex-mx1n18h76e4-mx1n18h7.png"
+     "file": "library/skins/skin-mx1db8uqcen/ex-mx1n18h76e4-mx1n18h7.png",
+     "thumb": "library/skins/skin-mx1db8uqcen/ex-mx1n18h76e4-mx1n18h7.thumb.webp"
     },
     {
      "id": "ex-mx1n1lzzwdj",
      "name": "Ngạc nhiên",
-     "file": "library/skins/skin-mx1db8uqcen/ex-mx1n1lzzwdj-mx1n1lzz.png"
+     "file": "library/skins/skin-mx1db8uqcen/ex-mx1n1lzzwdj-mx1n1lzz.png",
+     "thumb": "library/skins/skin-mx1db8uqcen/ex-mx1n1lzzwdj-mx1n1lzz.thumb.webp"
     },
     {
      "id": "ex-mx1n2urjvkj",
      "name": "Cười lớn",
-     "file": "library/skins/skin-mx1db8uqcen/ex-mx1n2urjvkj-mx1n2urj.png"
+     "file": "library/skins/skin-mx1db8uqcen/ex-mx1n2urjvkj-mx1n2urj.png",
+     "thumb": "library/skins/skin-mx1db8uqcen/ex-mx1n2urjvkj-mx1n2urj.thumb.webp"
     },
     {
      "id": "ex-mx1n3bxq0zi",
      "name": "Khóc",
-     "file": "library/skins/skin-mx1db8uqcen/ex-mx1n3bxq0zi-mx1n3bxq.png"
+     "file": "library/skins/skin-mx1db8uqcen/ex-mx1n3bxq0zi-mx1n3bxq.png",
+     "thumb": "library/skins/skin-mx1db8uqcen/ex-mx1n3bxq0zi-mx1n3bxq.thumb.webp"
     },
     {
      "id": "ex-mx1n3nk7xbo",
      "name": "Nhắm mắt",
-     "file": "library/skins/skin-mx1db8uqcen/ex-mx1n3nk7xbo-mx1n3nk7.png"
+     "file": "library/skins/skin-mx1db8uqcen/ex-mx1n3nk7xbo-mx1n3nk7.png",
+     "thumb": "library/skins/skin-mx1db8uqcen/ex-mx1n3nk7xbo-mx1n3nk7.thumb.webp"
     },
     {
      "id": "ex-mx1n4jdg0px",
      "name": "Lo lắng",
-     "file": "library/skins/skin-mx1db8uqcen/ex-mx1n4jdg0px-mx1n4jdg.png"
+     "file": "library/skins/skin-mx1db8uqcen/ex-mx1n4jdg0px-mx1n4jdg.png",
+     "thumb": "library/skins/skin-mx1db8uqcen/ex-mx1n4jdg0px-mx1n4jdg.thumb.webp"
     },
     {
      "id": "ex-mx1n66jk80e",
@@ -274,10 +283,11 @@
       "a": 0.4,
       "min": 0.06,
       "f": 0.18
-     }
+     },
+     "thumb": "library/skins/skin-mx1db8uqcen/ex-mx1n66jk80e-mx1n66jk.thumb.webp"
     }
    ],
-   "updatedAt": "2026-11-29T10:41:01.597Z",
+   "updatedAt": "2026-11-29T11:12:19.611Z",
    "mouth": {
     "x": 0.4094,
     "y": 0.7833,
@@ -286,7 +296,8 @@
     "a": 0.4,
     "min": 0.06,
     "f": 0.18
-   }
+   },
+   "baseThumb": "library/skins/skin-mx1db8uqcen/base-mx1pk67b.thumb.webp"
   },
   {
    "id": "skin-mx1dca4akos",
