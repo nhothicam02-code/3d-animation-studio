@@ -28,6 +28,8 @@ h1,h2{margin:0 0 10px}h1{font-size:20px}h2{font-size:15px}
 .status{margin-top:8px;font-size:12px;color:var(--muted);min-height:16px}.status.good{color:var(--green)}.status.bad{color:var(--red)}
 .empty{color:var(--muted);padding:30px;text-align:center}
 .hide{display:none!important}
+#meCv{max-width:100%;border:1px solid var(--line);border-radius:10px;touch-action:none;cursor:crosshair;background:repeating-conic-gradient(#1b1d27 0 25%,#232634 0 50%) 0 0/16px 16px;display:block}
+.me3{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}input[type=range]{padding:0}
 @media(max-width:800px){main{grid-template-columns:1fr}#list{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);max-height:240px}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -47,7 +49,7 @@ import * as SK from './js/skin-kit.js';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const MAX_BYTES = 20 * 1048576;
-const St = {skins: [], sel: '', busy: false};
+const St = {skins: [], sel: '', busy: false, me: ''};   // me = id biểu cảm đang khoanh miệng
 const fresh = new Map();   // đường dẫn → object URL của ảnh vừa tải lên (xem được ngay, không đợi GitHub Pages)
 const say = (m, t) => { const e = $('status'); if (e) { e.textContent = m; e.className = 'status ' + (t || ''); } };
 const cur = () => St.skins.find(s => s.id === St.sel);
@@ -77,11 +79,80 @@ function renderDetail() {
     '<div class="muted">Thêm nhanh theo tên rồi chọn ảnh, hoặc chọn nhiều ảnh một lần (tên file thành tên biểu cảm).</div>' +
     '<div class="chips">' + SK.PRESET_EXPRS.map(n => '<button class="chip" data-add="' + esc(n) + '"' + (have.has(n.toLowerCase()) ? ' disabled title="Đã có"' : '') + '>＋ ' + esc(n) + '</button>').join('') + '</div>' +
     '<div class="row"><input type="text" id="exName" maxlength="40" placeholder="Tên biểu cảm khác…"><button id="exAdd">＋ Thêm</button><button id="exMulti">🖼 Chọn nhiều ảnh</button></div><div class="status" id="status"></div></div>' +
-    (s.expressions.length ? '<div class="grid">' + s.expressions.map(e => '<div class="ex" data-ex="' + esc(e.id) + '"><img ' + imgAttr(e.file) + ' alt=""><input type="text" data-rn="' + esc(e.id) + '" value="' + esc(e.name) + '" maxlength="40"><div class="bt"><button data-rep="' + esc(e.id) + '">Thay ảnh</button><button class="danger" data-rm="' + esc(e.id) + '">Xóa</button></div></div>').join('') + '</div>'
+    (s.expressions.length ? '<div class="grid">' + s.expressions.map(e => '<div class="ex" data-ex="' + esc(e.id) + '"><img ' + imgAttr(e.file) + ' alt=""><input type="text" data-rn="' + esc(e.id) + '" value="' + esc(e.name) + '" maxlength="40"><div class="bt"><button data-mouth="' + esc(e.id) + '" title="Khoanh vùng miệng để nhép theo thoại">🗣 Miệng' + (e.mouth ? ' ✓' : '') + '</button><button data-rep="' + esc(e.id) + '">Thay ảnh</button><button class="danger" data-rm="' + esc(e.id) + '">Xóa</button></div></div>').join('') + '</div>'
       : '<div class="empty">Skin này chưa có biểu cảm nào.</div>');
   hydrate(d);
+  mountMouth();
 }
 function renderAll() { renderList(); renderDetail(); }
+
+/* ---------------- Khoanh miệng (nhép theo thoại) ---------------- */
+const ME = {m: null, k: 1, base: null, ex: null, cv: null, tmp: document.createElement('canvas'), drag: null, tok: 0};
+const mClean = m => m && ({x: +m.x.toFixed(4), y: +m.y.toFixed(4), w: +m.w.toFixed(4), h: +m.h.toFixed(4), a: +(+m.a).toFixed(3), min: +(+m.min).toFixed(3), f: +(+m.f).toFixed(3)});
+function meDraw() {
+  const cv = ME.cv; if (!cv || !ME.base || !ME.ex) return; const ctx = cv.getContext('2d'), W = cv.width, H = cv.height, m = ME.m;
+  ctx.clearRect(0, 0, W, H); ctx.drawImage(ME.base, 0, 0, W, H); ctx.drawImage(ME.ex, 0, 0, W, H);
+  if (m && ME.k < 0.995) {   // xem thử: ảnh ghép (miệng mở) làm nguồn, vẽ lại vùng miệng đã co
+    const src = document.createElement('canvas'); src.width = W; src.height = H; const sx = src.getContext('2d'); sx.drawImage(ME.base, 0, 0, W, H); sx.drawImage(ME.ex, 0, 0, W, H);
+    SK.squashMouth(ctx, src, ME.base, m, ME.k, ME.tmp);
+  }
+  if (m) {
+    const x = m.x * W, y = m.y * H, w = m.w * W, h = m.h * H;
+    ctx.lineWidth = Math.max(2, W / 400); ctx.strokeStyle = '#9a83ff'; ctx.strokeRect(x, y, w, h);
+    ctx.strokeStyle = '#66d6a3'; ctx.setLineDash([8, 6]); ctx.beginPath(); ctx.moveTo(x, y + m.a * h); ctx.lineTo(x + w, y + m.a * h); ctx.stroke(); ctx.setLineDash([]);
+  }
+}
+function meSync() {
+  const m = ME.m; $('meA').disabled = $('meMin').disabled = $('meF').disabled = !m;
+  if (m) { $('meA').value = Math.round(m.a * 100); $('meMin').value = Math.round(m.min * 100); $('meF').value = Math.round(m.f * 100); }
+  $('meAv').textContent = m ? Math.round(m.a * 100) + '%' : '—'; $('meMinv').textContent = m ? Math.round(m.min * 100) + '%' : '—'; $('meFv').textContent = m ? Math.round(m.f * 100) + '%' : '—'; $('meKv').textContent = Math.round(ME.k * 100) + '%';
+  $('meSave').disabled = !m;
+}
+async function mountMouth() {
+  const s = cur(), e = s && s.expressions.find(x => x.id === St.me);
+  if (!e) { St.me = ''; return; }
+  const my = ++ME.tok, card = document.createElement('div'); card.className = 'card'; card.id = 'mouthEd';
+  card.innerHTML = '<h2>🗣 Miệng nhép · ' + esc(e.name) + '</h2><div class="muted" style="margin-bottom:10px">Miệng trong ảnh biểu cảm là miệng <b>mở</b>. Kéo chuột trên ảnh để khoanh vùng quanh miệng (<b>khoanh rộng hơn miệng một chút, chừa da xung quanh</b>). Khi nói, vùng này co theo chiều dọc về <span style="color:var(--green)">đường môi khép</span> (nét xanh lá), khép lại rồi mở ra theo giọng. Kéo thanh “Độ mở” để xem thử.</div><canvas id="meCv"></canvas>' +
+    '<div class="me3"><div><label>Độ mở (xem thử) <b id="meKv"></b></label><input type="range" id="meK" min="0" max="100" value="' + Math.round(ME.k * 100) + '"></div>' +
+    '<div><label>Đường môi khép <b id="meAv"></b></label><input type="range" id="meA" min="0" max="100"></div>' +
+    '<div><label>Độ khép tối đa (còn lại) <b id="meMinv"></b></label><input type="range" id="meMin" min="0" max="40"></div>' +
+    '<div><label>Độ mềm viền <b id="meFv"></b></label><input type="range" id="meF" min="0" max="45"></div></div>' +
+    '<div class="row"><button class="primary" id="meSave">Lưu cho biểu cảm này</button><button id="meAll" title="Biểu cảm nào chưa khoanh riêng sẽ dùng vùng này">Lưu làm mặc định cả skin</button><button class="danger" id="meClr">Xóa vùng</button><button class="quiet" id="meClose">Đóng</button></div>' +
+    '<div class="muted" style="margin-top:8px">Vùng riêng của biểu cảm được ưu tiên; không có thì dùng vùng mặc định của skin. Miệng mỗi biểu cảm ở chỗ khác nhau thì khoanh riêng từng cái.</div>';
+  const d = $('detail'); d.insertBefore(card, d.children[1] || null);
+  ME.m = e.mouth ? {...e.mouth} : (s.mouth ? {...s.mouth, own: 0} : null); if (ME.m) delete ME.m.own;
+  ME.cv = $('meCv'); ME.base = ME.ex = null;
+  try {
+    const [b, x] = await Promise.all([SK.loadImage(s.base), SK.loadImage(e.file)]);
+    if (my !== ME.tok) return;
+    ME.base = b; ME.ex = x; const sc = Math.min(1, 1024 / Math.max(b.width, b.height)); ME.cv.width = Math.round(b.width * sc); ME.cv.height = Math.round(b.height * sc);
+  } catch (err) { card.insertAdjacentHTML('beforeend', '<div class="status bad">Không tải được ảnh nền / biểu cảm: ' + esc(err.message) + '</div>'); return; }
+  const pos = ev => { const r = ME.cv.getBoundingClientRect(); return {x: Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width)), y: Math.min(1, Math.max(0, (ev.clientY - r.top) / r.height))}; };
+  ME.cv.onpointerdown = ev => { ME.cv.setPointerCapture(ev.pointerId); ME.drag = pos(ev); };
+  ME.cv.onpointermove = ev => {
+    if (!ME.drag) return; const p = pos(ev), x0 = Math.min(ME.drag.x, p.x), y0 = Math.min(ME.drag.y, p.y), w = Math.abs(p.x - ME.drag.x), h = Math.abs(p.y - ME.drag.y);
+    if (w < 0.01 || h < 0.01) return;
+    ME.m = {a: 0.4, min: 0.06, f: 0.18, ...(ME.m || {}), x: x0, y: y0, w, h}; meDraw(); meSync();
+  };
+  ME.cv.onpointerup = ME.cv.onpointercancel = () => { ME.drag = null; };
+  $('meK').oninput = ev => { ME.k = ev.target.value / 100; meDraw(); meSync(); };
+  $('meA').oninput = ev => { if (ME.m) { ME.m.a = ev.target.value / 100; meDraw(); meSync(); } };
+  $('meMin').oninput = ev => { if (ME.m) { ME.m.min = Math.max(0.01, ev.target.value / 100); meDraw(); meSync(); } };
+  $('meF').oninput = ev => { if (ME.m) { ME.m.f = ev.target.value / 100; meDraw(); meSync(); } };
+  meDraw(); meSync();
+}
+async function mouthAction(id) {
+  const s = cur(), exId = St.me; if (!s || !exId) return;
+  if (id === 'meClose') { St.me = ''; return renderDetail(); }
+  if (id === 'meSave' || id === 'meAll') {
+    if (!ME.m) return; const m = mClean(ME.m);
+    return run(() => mutate(l => { const k = l.find(x => x.id === s.id); if (!k) throw Error('Skin đã bị xóa.'); if (id === 'meAll') k.mouth = m; else { const x = k.expressions.find(y => y.id === exId); if (x) x.mouth = m; } k.updatedAt = new Date().toISOString(); }, 'Set mouth region'), id === 'meAll' ? 'Đã lưu vùng miệng mặc định của skin.' : 'Đã lưu vùng miệng cho biểu cảm.');
+  }
+  if (id === 'meClr') {
+    if (!confirm('Xóa vùng miệng của biểu cảm này?')) return;
+    ME.m = null; return run(() => mutate(l => { const k = l.find(x => x.id === s.id), x = k && k.expressions.find(y => y.id === exId); if (x) delete x.mouth; if (k) k.updatedAt = new Date().toISOString(); }, 'Clear mouth region'), 'Đã xóa vùng miệng.');
+  }
+}
 
 /* ---------------- Ghi lên GitHub ---------------- */
 const needToken = () => { if (!K.auth().token) { say('Chưa có GitHub token — nhập ở trang Cài đặt (index.html) để thêm / sửa / xóa.', 'bad'); return true; } return false; };
@@ -123,6 +194,8 @@ async function addExprs(items) {   // items: [{name, file}]
 }
 $('detail').onclick = async e => {
   const s = cur(); if (!s) return; const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.mouth) { St.me = t.dataset.mouth; ME.k = 1; return renderDetail(); }
+  if (['meSave', 'meAll', 'meClr', 'meClose'].includes(t.id)) return mouthAction(t.id);
   if (t.id === 'skRename') { const name = $('skName').value.trim(); if (!name) return; return run(() => mutate(l => { l.find(x => x.id === s.id).name = name; }, 'Rename skin'), 'Đã đổi tên.'); }
   if (t.id === 'skDel') {
     if (!confirm('Xóa skin “' + s.name + '” cùng ' + s.expressions.length + ' biểu cảm? Nhân vật Custom đang dùng skin này sẽ quay về texture mặc định.')) return;

@@ -102,3 +102,10 @@ Camera là một **clip nằm trên track** như chữ, ảnh, hiệu ứng… (
 - **Hiệu ứng ống kính kèm theo**: thêm nhanh viền đen điện ảnh, tối viền, nhiễu hạt, phủ màu vào timeline đúng khoảng thời gian của clip.
 - Các hiệu ứng camera ở tab ✨ Hiệu ứng (rung, lia, orbit, zoom…) vẫn dùng được và **cộng dồn** lên clip camera.
 - Nếu hai clip camera chồng thời gian, clip bắt đầu sau được ưu tiên.
+
+## Nhép miệng theo thoại
+Miệng trong ảnh biểu cảm là miệng MỞ; khi nhân vật nói, vùng miệng co dọc về đường môi: mở dần đầu câu → giữ mở, dao động nhẹ theo độ to nhỏ giọng (khe giữa các từ < 0,3 s không đóng) → khép dần cuối câu.
+- Trang Kho skin → mỗi biểu cảm có nút "🗣 Miệng": kéo chuột khoanh vùng quanh miệng (rộng hơn miệng một chút, chừa da), chỉnh đường môi khép / độ khép / độ mềm viền, kéo "Độ mở" xem thử. "Lưu làm mặc định cả skin" cho biểu cảm chưa khoanh riêng.
+- Studio: khối giọng đọc (tts) chọn "Nhân vật nói" (cảnh chỉ có 1 nhân vật thì tự hiểu); cần đã có file giọng. Clip biểu cảm có: "Nhép miệng theo thoại" (tắt cho clip cười lớn…), "Miệng khi không nói" (0 = khép, 1 = như ảnh biểu cảm), "Biên độ nhép" (nhỏ = miệng gần như giữ nguyên khi nói).
+- Độ mở tính trước từ âm lượng giọng nên kéo timeline và xuất video đều khớp.
+File thay đổi: js/skin-kit.js, skins.html, studio.html.
