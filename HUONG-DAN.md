@@ -120,10 +120,12 @@ Nhân vật tự nháy mắt lâu lâu suốt cảnh, biểu cảm và nhép mi�
 ## Va chạm vải / tóc / đuôi bằng mesh thân (thay capsule)
 Bỏ hẳn cách tính cũ (các capsule đùi / cẳng chân / hông / tay xấp xỉ + bán kính đo lại + bộ nhớ "khoảng xa nhất từng thấy"). Giờ collider là CHÍNH mesh thân của nhân vật.
 - **js/body-collider.js (MỚI)**: lấy mọi SkinnedMesh của nhân vật (không phải đồ mặc, kể cả mesh đang bị ẩn vì bị áo che; bỏ mắt / lông mi / lông mày / răng / lưỡi / tóc gốc của model), chọn ~9.000 đỉnh rải đều (~1,5 cm/đỉnh) kèm pháp tuyến + trọng số xương. Mỗi khung skin các đỉnh mẫu theo xương hiện tại (~0,7 ms) rồi xếp vào lưới băm → hỏi "cách mặt thân bao xa, về phía nào" gần như tức thì. Một nhân vật dùng chung một collider cho mọi món đồ.
-- **Không xuyên thịt**: hạt vải / chuỗi tóc / đầu xương bị đẩy ra theo pháp tuyến mặt thân tới khi cách mặt ≥ lớp đệm (1,2 cm × "Độ dày va chạm thân"). Điểm giữa mỗi cạnh lưới váy cũng được kiểm tra, nên giữa hai hạt không còn thịt lòi ra.
+- **Không xuyên thịt**: hạt vải / chuỗi tóc / đầu xương bị đẩy ra theo pháp tuyến mặt thân tới khi cách mặt ≥ lớp đệm (1,5 cm × "Độ dày va chạm thân"). Điểm giữa mỗi cạnh lưới váy cũng được kiểm tra, nên giữa hai hạt không còn thịt lòi ra.
 - **Giữ dáng gốc**: lúc dựng, đo khoảng cách thật từ vải tới mặt thân ở dáng gốc (rest). Đồ ôm sát không bị đẩy phồng; đồ rộng giữ lớp đệm; không hạt nào được lún sâu hơn dáng gốc. Xương riêng của đồ skin (spring-bone) đo một lần lúc khởi tạo / thả lại.
 - **Body Shape**: chỉnh tỉ lệ cơ thể sửa đỉnh trực tiếp nên collider tự dựng lại (sau 0,25 s ngừng kéo) và vải đo lại khoảng cách gốc theo thân mới.
 - Nhân vật không có mesh skin nào (hoặc mesh không có skin weight) → không có va chạm thân (vải vẫn chạy, chỉ không đẩy ra khỏi thân).
 - Kiểm thử lõi chuỗi: `node tests/strand-core.test.mjs` (hàm va chạm giờ là callback `hit`).
+
+- **Tóc / đuôi không va chạm với ĐẦU** (mẫu thuộc xương đầu và xương con của nó bị bỏ qua) nhưng vẫn va chạm cổ, vai, lưng, tay: tóc vốn ôm da đầu nên chạm đầu làm tóc bị đẩy lệch.
 
 File thay đổi: js/body-collider.js (MỚI), js/cloth-physics.js, js/strand-core.js, js/character-kit.js (đổi `?v=phys4`), tests/strand-core.test.mjs. custom.html / studio.html không cần sửa.

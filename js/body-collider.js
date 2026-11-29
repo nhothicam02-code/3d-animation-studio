@@ -25,12 +25,13 @@ const isPieceMesh = m => { for (let o = m; o; o = o.parent) if ((o.userData && o
 class Hash {
   constructor() { this.head = new Int32Array(TS); this.next = new Int32Array(0); this.cell = 1; this.n = 0; }
   static key(ix, iy, iz) { return ((ix * 73856093) ^ (iy * 19349663) ^ (iz * 83492791)) & (TS - 1); }
-  build(pos, n, cell) {
+  build(pos, n, cell, skip) {
     this.cell = cell; this.n = n;
     if (this.next.length < n) this.next = new Int32Array(n);
     this.head.fill(-1);
     const inv = 1 / cell;
     for (let i = 0; i < n; i++) {
+      if (skip && skip[i]) continue;
       const h = Hash.key(Math.floor(pos[3 * i] * inv), Math.floor(pos[3 * i + 1] * inv), Math.floor(pos[3 * i + 2] * inv));
       this.next[i] = this.head[h]; this.head[h] = i;
     }
@@ -56,7 +57,7 @@ export class BodyCollider {
     this.sets = []; this.n = 0; this.sig = ''; this.frame = -1; this.dirtyAt = 0;
     this.wp = new Float32Array(0); this.wn = new Float32Array(0);   // vị trí / pháp tuyến thế giới (cập nhật mỗi khung)
     this.rp = null; this.rn = null; this.restUpm = 1;               // mẫu ở dáng gốc (hệ toạ độ rig.rest)
-    this.hash = new Hash(); this.rhash = new Hash();
+    this.hash = new Hash(); this.hashNH = new Hash(); this.rhash = new Hash(); this.rhashNH = new Hash(); this.isHead = new Uint8Array(0);   // hashNH: lưới không có mẫu thuộc đầu (tóc / đuôi không va chạm với đầu)
     this.hit = -1; this.nx = 0; this.ny = 1; this.nz = 0;          // kết quả của probe() gần nhất
     this.build();
   }
@@ -126,6 +127,12 @@ export class BodyCollider {
     }
     if (!this.n) { this.sets = []; return; }
     this.wp = new Float32Array(3 * this.n); this.wn = new Float32Array(3 * this.n);
+    // mẫu thuộc ĐẦU (xương đầu và mọi xương con của nó): tóc / đuôi bỏ qua vì tóc vốn ôm da đầu — chạm vào đầu là tóc bị đẩy lệch
+    this.isHead = new Uint8Array(this.n);
+    for (const st of this.sets) {
+      const bones = st.mesh.skeleton.bones, hb = boneHead, flag = bones.map(b => { for (let o = b; o; o = o.parent) if (o === hb) return 1; return 0; });
+      for (let q = 0; q < st.n; q++) { let bi = 0, bw = -1; for (let c = 0; c < 4; c++) if (st.bw[4 * q + c] > bw) { bw = st.bw[4 * q + c]; bi = st.bi[4 * q + c]; } this.isHead[st.off + q] = hb ? flag[bi] : 0; }
+    }
     this.ok = true;
     // 3) bản ở dáng gốc (hệ toạ độ rig.rest): đồng dạng bind → rest, neo ở xương hông
     try { this.buildRest(bindPos, ref || ms[0], bpm, boneHead, boneFoot, boneHips); } catch (e) { console.warn('[body-collider] rest', e); this.hasRest = false; }
@@ -159,7 +166,7 @@ export class BodyCollider {
     return {per, total};
   }
   buildRest(bindPos, refMesh, bpm, boneHead, boneFoot, boneHips) {
-    const rest = this.rig.rest;
+    const rest = this.rig.rest, rig = this.rig;
     if (!rest || !boneHead || !boneFoot || !boneHips || !rest.get(boneHead) || !rest.get(boneFoot) || !rest.get(boneHips)) return;
     const hB = bindPos(refMesh, boneHead), fB = bindPos(refMesh, boneFoot), aB = bindPos(refMesh, boneHips);
     if (!hB || !fB || !aB) return;
@@ -174,7 +181,16 @@ export class BodyCollider {
     }
     this.rp = rp; this.rn = rn; this.restUpm = dR / 1.5;
     this.rhash.build(rp, this.n, REACH * this.restUpm);
-    this.hasRest = true;
+    this.restNH = true;
+    // kiểm tra phép đổi bind → rest: xương hông / thân / đầu phải nằm TRONG thân. Lệch hệ toạ độ thì bỏ bản rest (vải quay về cách đo ở khung đầu tiên)
+    let good = 0;
+    for (const b of [boneHips, rig.bone('spine1') || rig.bone('spine'), boneHead]) {
+      const r = b && rest.get(b); if (!r) continue;
+      const d = this.restProbeRaw(r.pos.x, r.pos.y, r.pos.z);
+      if (Number.isFinite(d) && d < 0.02 * this.restUpm) good++;
+    }
+    this.hasRest = good >= 2;
+    if (!this.hasRest) console.warn('[body-collider] không khớp dáng gốc với mesh thân → dùng khoảng cách đo ở khung đầu');
   }
   /** Cập nhật mẫu thân theo xương hiện tại. Mỗi khung chỉ làm một lần (nhiều món đồ dùng chung). uPM = đơn vị thế giới / mét. */
   update(uPM, frame) {
@@ -213,12 +229,13 @@ export class BodyCollider {
       }
     }
     this.hash.build(wp, this.n, REACH * uPM);
+    this.hashNH.build(wp, this.n, REACH * uPM, this.isHead);
     return true;
   }
   /** Khoảng cách CÓ DẤU từ (x,y,z) tới mặt thân gần nhất (dương = bên ngoài, âm = đã lọt vào trong). Infinity nếu không có mặt thân nào trong ~6 cm.
    *  Pháp tuyến của mẫu gần nhất để ở this.nx/ny/nz, chỉ số mẫu ở this.hit. */
-  probe(x, y, z) {
-    const s = this.hash.nearest(this.wp, x, y, z);
+  probe(x, y, z, noHead) {
+    const s = (noHead ? this.hashNH : this.hash).nearest(this.wp, x, y, z);
     this.hit = s;
     if (s < 0) return Infinity;
     const wn = this.wn, wp = this.wp;
@@ -226,16 +243,19 @@ export class BodyCollider {
     return (x - wp[3 * s]) * this.nx + (y - wp[3 * s + 1]) * this.ny + (z - wp[3 * s + 2]) * this.nz;
   }
   /** Nếu v cách mặt thân gần hơn `req` thì đẩy ra theo pháp tuyến đúng tới `req`. Trả về true nếu có đẩy. req âm = cho phép lún tới độ sâu đó. */
-  pushVec(v, req) {
-    const d = this.probe(v.x, v.y, v.z);
+  pushVec(v, req, maxPush = Infinity, noHead = false) {
+    const d = this.probe(v.x, v.y, v.z, noHead);
     if (this.hit < 0 || !(d < req)) return false;
-    const k = req - d; v.x += this.nx * k; v.y += this.ny * k; v.z += this.nz * k;
+    const k = Math.min(req - d, maxPush);   // giới hạn mỗi lần đẩy: lệch đo đạc cũng không hất vải / tóc đi xa
+    v.x += this.nx * k; v.y += this.ny * k; v.z += this.nz * k;
     return true;
   }
   /** Như probe nhưng ở DÁNG GỐC (hệ toạ độ rig.rest, đơn vị rest). Infinity nếu không đo được. */
-  restProbe(x, y, z) {
-    if (!this.hasRest) return Infinity;
-    const s = this.rhash.nearest(this.rp, x, y, z);
+  restProbe(x, y, z, noHead) { return this.hasRest ? this.restProbeRaw(x, y, z, noHead) : Infinity; }
+  restProbeRaw(x, y, z, noHead) {
+    if (!this.rp) return Infinity;
+    if (noHead && this.restNH) { this.rhashNH.build(this.rp, this.n, REACH * this.restUpm, this.isHead); this.restNH = false; }   // dựng lưới rest không đầu một lần khi cần
+    const s = (noHead ? this.rhashNH : this.rhash).nearest(this.rp, x, y, z);
     if (s < 0) return Infinity;
     return (x - this.rp[3 * s]) * this.rn[3 * s] + (y - this.rp[3 * s + 1]) * this.rn[3 * s + 1] + (z - this.rp[3 * s + 2]) * this.rn[3 * s + 2];
   }
