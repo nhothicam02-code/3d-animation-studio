@@ -106,6 +106,13 @@ Camera là một **clip nằm trên track** như chữ, ảnh, hiệu ứng… (
 ## Nhép miệng theo thoại
 Miệng trong ảnh biểu cảm là miệng MỞ; khi nhân vật nói, vùng miệng co dọc về đường môi: mở dần đầu câu → giữ mở, dao động nhẹ theo độ to nhỏ giọng (khe giữa các từ < 0,3 s không đóng) → khép dần cuối câu.
 - Trang Kho skin → mỗi biểu cảm có nút "🗣 Miệng": kéo chuột khoanh vùng quanh miệng (rộng hơn miệng một chút, chừa da), chỉnh đường môi khép / độ khép / độ mềm viền, kéo "Độ mở" xem thử. "Lưu làm mặc định cả skin" cho biểu cảm chưa khoanh riêng.
-- Studio: khối giọng đọc (tts) chọn "Nhân vật nói" (cảnh chỉ có 1 nhân vật thì tự hiểu); cần đã có file giọng. Clip biểu cảm có: "Nhép miệng theo thoại" (tắt cho clip cười lớn…), "Miệng khi không nói" (0 = khép, 1 = như ảnh biểu cảm), "Biên độ nhép" (nhỏ = miệng gần như giữ nguyên khi nói).
+- Studio: khối giọng đọc (tts) chọn "Nhân vật nói" (cảnh chỉ có 1 nhân vật thì tự hiểu); cần đã có file giọng. Clip biểu cảm có: "Nhép miệng theo thoại" (tắt cho clip cười lớn…), "Miệng khi không nói" (0 = khép, 1 = như ảnh biểu cảm), "Biên độ nhép" tính theo **phần trăm độ mở của chính cái miệng** (0 = đứng yên, mặc định 0,5, 1 = khép hẳn); dao động luôn quét đủ khoảng này dù giọng to hay nhỏ. Miệng bè ngang như miệng sợ hãi khép ít thì tăng lên 0,8–1, miệng tròn nhỏ để 0,3–0,5.
 - Độ mở tính trước từ âm lượng giọng nên kéo timeline và xuất video đều khớp.
 File thay đổi: js/skin-kit.js, skins.html, studio.html.
+
+## Tự động nháy mắt xuyên suốt cảnh
+Nhân vật tự nháy mắt lâu lâu suốt cảnh, biểu cảm và nhép miệng vẫn chạy như cũ (vùng mắt và vùng miệng độc lập nhau).
+- Trang Kho skin → mỗi biểu cảm có thêm nút "👁 Mắt": kéo chuột khoanh vùng quanh **cả hai mắt** (chừa lông mày, đừng khoanh dính miệng), chỉnh đường mi khép / độ khép / độ mềm viền, kéo "Độ mở" xem thử. "Lưu làm mặc định cả skin" cho biểu cảm chưa khoanh riêng. Mắt trong ảnh biểu cảm là mắt MỞ; khi nháy, vùng này co dọc về đường mi.
+- Studio → chọn nhân vật → tab Thuộc tính: "Tự động nháy mắt cả cảnh" (mặc định bật) và "Nháy trung bình mỗi (giây)" (mặc định 4). Skin chưa khoanh vùng mắt thì không nháy.
+- Clip biểu cảm có ô "Tự nháy mắt trong clip này": tắt cho biểu cảm đã nhắm mắt / cười híp để khỏi nháy chồng lên.
+- Nhịp nháy tính theo thời gian và id nhân vật (thỉnh thoảng nháy đúp), nên tua và xuất video cho kết quả giống hệt xem trước.
