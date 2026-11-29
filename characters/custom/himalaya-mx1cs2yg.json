@@ -3,7 +3,7 @@
   "id": "himalaya-mx1cs2yg",
   "name": "Himalaya",
   "base": "thieu_nu_anime.character.json",
-  "updatedAt": "2026-11-29T04:42:38.968Z",
+  "updatedAt": "2026-11-29T05:02:27.898Z",
   "items": [
     {
       "id": "gtewo6ly",
@@ -43,6 +43,9 @@
       ]
     }
   ],
-  "skin": null,
+  "skin": {
+    "id": "skin-mx1db8uqcen",
+    "mat": "character"
+  },
   "hiddenMeshes": []
 }
