@@ -28,6 +28,7 @@ export function resolveMode(group) {
 export const physDefaults = group => (resolveMode(group) === 'strand' ? PHYS_STRAND_DEFAULT : PHYS_DEFAULT);
 
 const K_SHAPE = [1, 0.83, 0.44, 0.17, 0.055];   // hệ số lò xo từ sát eo (1) tới gấu váy (0.055)
+const GRAV_REST = 0.3;   // trọng lực hiệu dụng: dáng gốc của váy đã là dáng khi treo, nếu cộng đủ trọng lực thì lúc nghỉ gấu váy bị võng xuống khỏi form (võng = g / độ cứng lò xo)
 const SMOOTH = 0.22;   // mức làm mịn độ lệch giữa các hạt vải kề nhau mỗi bước (0 = tắt)
 const H = 1 / 60, MAX_STEPS = 4, TELEPORT = 0.35;   // bước cố định; quá TELEPORT mét/khung = nhảy cảnh → thả lại
 const ACTIVE = new Set();
@@ -123,6 +124,7 @@ class ClothGrid {
     this.U = {uCenterW: {value: new THREE.Matrix4()}, uCenterInv: {value: new THREE.Matrix4()}, uGrid: {value: new THREE.Vector4(0, 0, 0, 1)}, uOff: {value: this.off}};
     this.rest = Array.from({length: n}, V); this.P = Array.from({length: n}, V); this.Q = Array.from({length: n}, V); this.T = Array.from({length: n}, V);
     this.k = new Array(CLOTH_M).fill(0); this.caps = makeColliders(rig); this.free = new Float32Array(n * this.caps.length);
+    this.freeH = new Float32Array(n * this.caps.length); this.freeV = new Float32Array(n * this.caps.length);   // bộ nhớ riêng cho điểm giữa cạnh ngang / dọc
     this.D = Array.from({length: n}, V);   // đệm cho bước làm mịn độ lệch
     this.acc = 0; this.fresh = true; this.anchor = V(); this.ready = false; this.dirtyAt = 0; this.ok = true;
     this.relUpdate(true);
@@ -182,7 +184,7 @@ class ClothGrid {
       this.rest[j * N + i].set(cx + r * Math.cos(ang), yMax - j * hgt / (M - 1), cz + r * Math.sin(ang));
     }
     this.U.uGrid.value.set(cx, cz, yMin, yMax);
-    if (this.free) this.free.fill(0);   // dáng gốc đổi → xét lại đồ nào ôm sát
+    if (this.free) { this.free.fill(0); this.freeH.fill(0); this.freeV.fill(0); }   // dáng gốc đổi → xét lại đồ nào ôm sát
     this.ready = true; this.fresh = true; this.setParams(this.p);
   }
   install() {
@@ -240,7 +242,7 @@ class ClothGrid {
   }
   sub(uPM) {
     const N = CLOTH_N, M = CLOTH_M, {P, Q, T, k, p, caps} = this;
-    const g = 9.8 * uPM * clamp(p.weight, 0, 4) * 0.6 * H * H, drag = clamp(p.drag, 0, 0.9), maxR = Math.max(p.reach, 0.02) * uPM;
+    const g = 9.8 * uPM * clamp(p.weight, 0, 4) * 0.6 * GRAV_REST * H * H, drag = clamp(p.drag, 0, 0.9), maxR = Math.max(p.reach, 0.02) * uPM;
     for (let j = 1; j < M; j++) for (let i = 0; i < N; i++) {
       const idx = j * N + i, a = P[idx], q = Q[idx];
       const vx = (a.x - q.x) * (1 - drag), vy = (a.y - q.y) * (1 - drag), vz = (a.z - q.z) * (1 - drag);
@@ -275,8 +277,8 @@ class ClothGrid {
       const mj = margin * (0.25 + 0.75 * (j - 1) / (M - 2));
       for (let i = 0; i < N; i++) {
         const a = j * N + i;
-        this.edge(a, j * N + (i + 1) % N, mj);
-        if (j < M - 1) this.edge(a, (j + 1) * N + i, mj);
+        this.edge(a, j * N + (i + 1) % N, mj, this.freeH);
+        if (j < M - 1) this.edge(a, (j + 1) * N + i, mj, this.freeV);
       }
     }
   }
@@ -294,11 +296,12 @@ class ClothGrid {
     }
     for (let j = 1; j < M; j++) for (let i = 0; i < N; i++) P[j * N + i].copy(D[j * N + i]);
   }
-  edge(a, b, margin) {
+  edge(a, b, margin, free) {
     const {P, T, caps} = this;
     _m.addVectors(P[a], P[b]).multiplyScalar(0.5); _m0.copy(_m);
     _tm.addVectors(T[a], T[b]).multiplyScalar(0.5);
-    pushOut(_m, _tm, caps, margin, this.free, a * caps.length);
+    // PHẢI dùng bộ nhớ riêng của điểm giữa: bản cũ dùng chung với hạt `a` nên điểm giữa (nằm trong, gần trục capsule hơn hạt) luôn bị coi là "lọt" → váy bị đẩy lệch khỏi dáng gốc ngay cả khi đứng yên
+    pushOut(_m, _tm, caps, margin, free, a * caps.length);
     _m.sub(_m0);
     if (_m.lengthSq() > 1e-14) { _m.multiplyScalar(0.5); P[a].add(_m); P[b].add(_m); }   // chỉ đẩy một nửa: đẩy đủ sẽ làm phồng cả vùng quanh cạnh
   }
