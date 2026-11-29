@@ -1,0 +1,48 @@
+{
+  "format": "3DiS-Character-1.0",
+  "id": "himalaya-mx1cs2yg",
+  "name": "Himalaya",
+  "base": "thieu_nu_anime.character.json",
+  "updatedAt": "2026-11-29T04:42:38.968Z",
+  "items": [
+    {
+      "id": "gtewo6ly",
+      "slot": "hair",
+      "preset": "import",
+      "name": "toc ngan",
+      "color": "#ffffff",
+      "color2": "#ffffff",
+      "blend": 0,
+      "blendMode": "mix",
+      "visible": true,
+      "pieces": [
+        {
+          "uid": "pwgrhr5l",
+          "part": "file",
+          "label": "toc ngan",
+          "bone": "head",
+          "pos": [
+            0.01,
+            0.085,
+            -0.025
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "scale": 1.89,
+          "visible": true,
+          "file": {
+            "name": "toc ngan.glb",
+            "ext": "glb",
+            "path": "library/assets/hair/nhanvat1toc-mwxq68voj48.glb",
+            "lib": "nhanvat1toc-mwxq68voj48"
+          }
+        }
+      ]
+    }
+  ],
+  "skin": null,
+  "hiddenMeshes": []
+}
