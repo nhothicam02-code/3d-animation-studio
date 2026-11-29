@@ -126,6 +126,7 @@ details.pc[open]>summary{border-bottom:1px solid var(--line)}
       <div class="field" style="margin-bottom:8px"><label>Kiểu mô phỏng</label><select id="phMode"><option value="auto">Tự động theo danh mục (Tóc, Đuôi → chuỗi; còn lại → vải)</option><option value="cloth">Lưới vải — váy, áo choàng, khăn rộng</option><option value="strand">Chuỗi — tóc, đuôi, dải, dây</option></select></div>
       <div class="row"><div><label>Độ cứng <span id="phStiffV"></span></label><input type="range" id="phStiff" min="0" max="100" step="1"></div><div><label>Độ nặng <span id="phWeightV"></span></label><input type="range" id="phWeight" min="0" max="200" step="5"></div></div>
       <div class="row" style="margin-top:8px"><div><label>Cản gió <span id="phDragV"></span></label><input type="range" id="phDrag" min="0" max="60" step="1"></div><div><label>Biên độ tối đa <span id="phReachV"></span></label><input type="range" id="phReach" min="5" max="100" step="1"></div></div>
+      <div class="row" style="margin-top:8px"><div><label>Độ dày va chạm thân <span id="phBodyV"></span></label><input type="range" id="phBody" min="70" max="150" step="1"></div></div>
       <div class="row" style="margin-top:8px"><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="phCol"> Va chạm cơ thể</label><button id="phReset" style="flex:1">↺ Thả lại</button></div>
       <div class="row" id="phStrandRow" style="margin-top:8px"><div style="flex:2"><label>Vẫy / bay nhẹ tự nhiên <span id="phSwayV"></span></label><input type="range" id="phSway" min="0" max="100" step="1"></div><label style="display:flex;gap:6px;align-items:center;margin:0" title="Đổi đầu được ghim vào xương (khi đồ nhập vào bị ghim nhầm đầu)"><input type="checkbox" id="phFlip"> Đảo đầu gốc</label></div>
       <div class="note" id="phNote"></div>
@@ -350,6 +351,7 @@ function fillPhys(g) {
   $('phReach').value = Math.round(P.reach * 100); $('phReachV').textContent = Math.round(P.reach * 100) + ' cm';
   $('phSway').value = Math.round((P.sway || 0) * 100); $('phSwayV').textContent = Math.round((P.sway || 0) * 100) + '%'; $('phFlip').checked = !!P.flip;
   $('phCol').checked = P.collide !== false;
+  { const bv = P.body === undefined ? 1 : P.body; $('phBody').value = Math.round(bv * 100); $('phBodyV').textContent = Math.round(bv * 100) + '%'; }
   const i = K.physInfo(g), t = [];
   if (i.grid) t.push('Đồ cứng (' + i.grid + ' mảnh): bề mặt rung theo lưới hạt, hợp với váy, áo choàng, khăn…');
   if (i.strand) t.push('Tóc / đuôi / dải (' + i.strand + ' mảnh): mesh uốn theo chuỗi 10 hạt dọc trục dài, gốc ghim vào xương, ngọn mềm dần. Nếu đầu gốc bị ghim nhầm, bấm “Đảo đầu gốc”.');
@@ -377,6 +379,7 @@ $('phWeight').oninput = e => setPhys({weight: e.target.value / 100});
 $('phDrag').oninput = e => setPhys({drag: e.target.value / 100});
 $('phReach').oninput = e => setPhys({reach: e.target.value / 100});
 $('phCol').onchange = e => setPhys({collide: e.target.checked});
+$('phBody').oninput = e => setPhys({body: e.target.value / 100});
 $('phReset').onclick = () => { const {g} = curSel(); if (g) K.resetPhysics(g); };
 function bindNum(id, apply) { $(id).oninput = e => { const {g, p} = curSel(); const v = parseFloat(String(e.target.value).replace(',', '.')); if (!p || !Number.isFinite(v)) return; apply(p, v); K.applyPiece(g, p); dirty(); }; }
 ['px', 'py', 'pz'].forEach((id, i) => bindNum(id, (p, v) => p.pos[i] = v));
