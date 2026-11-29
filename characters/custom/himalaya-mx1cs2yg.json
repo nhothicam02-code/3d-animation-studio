@@ -3,7 +3,7 @@
   "id": "himalaya-mx1cs2yg",
   "name": "Himalaya",
   "base": "thieu_nu_anime.character.json",
-  "updatedAt": "2026-11-29T14:30:39.868Z",
+  "updatedAt": "2026-11-29T14:32:08.390Z",
   "items": [
     {
       "id": "gx6cb6nf",
@@ -24,14 +24,14 @@
           "pos": [
             0.005,
             -0.07,
-            -0.005
+            -0.025
           ],
           "rot": [
-            3.5,
+            9,
             0,
             0
           ],
-          "scale": 1.51,
+          "scale": 1.57,
           "visible": true,
           "file": {
             "name": "vay ngan xoe chu A.glb",
@@ -134,12 +134,12 @@
       ],
       "phys": {
         "on": true,
-        "stiff": 0.27,
+        "stiff": 0.06,
         "weight": 0.2,
         "drag": 0.21,
         "reach": 0.26,
         "collide": true,
-        "sway": 0.6,
+        "sway": 0.77,
         "flip": false,
         "body": 0.98
       }
