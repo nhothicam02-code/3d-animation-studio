@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-11-29T04:54:06.601Z",
+ "updatedAt": "2026-11-29T04:54:17.731Z",
  "skins": [
   {
    "id": "skin-mx1cstzikjr",
@@ -110,8 +110,14 @@
    "id": "skin-mx1d6iewgwv",
    "name": "Skin 9",
    "base": "library/skins/skin-mx1d6iewgwv/base-mx1d6qfs.png",
-   "expressions": [],
-   "updatedAt": "2026-11-29T04:54:06.601Z"
+   "expressions": [
+    {
+     "id": "ex-mx1d6yvhf61",
+     "name": "Bình thường",
+     "file": "library/skins/skin-mx1d6iewgwv/ex-mx1d6yvhf61-mx1d6yvh.png"
+    }
+   ],
+   "updatedAt": "2026-11-29T04:54:17.731Z"
   }
  ]
 }
