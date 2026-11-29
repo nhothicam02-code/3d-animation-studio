@@ -1058,7 +1058,7 @@ $('panel').onclick=async e=>{const el=e.target,d=el.dataset,s=sc();
  const b=el.closest('[data-add],[data-addc],[data-clip]');
  if(b&&(b.dataset.add||b.dataset.addc)){const cc=b.dataset.addc?custom.find(x=>x.id===b.dataset.addc):null;if(b.dataset.addc&&!cc)return;const f=cc?cc.base:b.dataset.add,n=s.chars.length,ch={id:uid(),file:f,name:cc?cc.name:M.stripExt(f),...(cc?{custom:{id:cc.id,dataPath:cc.dataPath,name:cc.name}}:{}),x:n?(n%2?1:-1)*Math.ceil(n/2)*1.2:0,z:0,rot:0,scale:1,opacity:1,y:0,rx:0,rz:0,sx:1,sy:1,sz:1,lock:true,fixed:true,clips:[]};s.chars.push(ch);sel={id:ch.id};touch();renderPanel();renderTL();addRt(ch,tok).then(()=>{if(!s.cam)autoCam();apply()}).catch(x=>say('Lỗi '+f+': '+x.message))}
  if(b&&b.dataset.clip){clPick=b.dataset.clip;renderPanel();return}   // chỉ chọn (chưa thêm / thay): bấm nút bên trên để thực hiện
- if(b&&b.dataset.clipgo){if(!b.disabled)clipGo(b.dataset.clipgo);return}
+ const cg=el.closest('[data-clipgo]');if(cg){if(!cg.disabled)clipGo(cg.dataset.clipgo);return}   // b ở trên chỉ khớp data-add / data-addc / data-clip nên không bắt được data-clipgo
  if(d.act==='del')remove();
  if(d.act==='autosub')return void autoSubs();if(d.act==='msync')openMouthSync();if(d.act==='test')speak(cur());if(d.act==='vgen'){const it=cur();VOLD.clear();genVoice(it).then(()=>alignAfterVoice(it)).catch(()=>VOLD.clear())}if(d.act==='vup')$('fVoice').click();
  if(d.act==='est'){const it=cur();it.dur=estDur(it.text,it.rate);touch();renderTL();sync()}
