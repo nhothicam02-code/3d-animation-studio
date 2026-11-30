@@ -376,8 +376,12 @@ async function nextScene(){playing=false;si++;renderAll();await loadScene(true)}
 function seek(v){t=Math.min(Math.max(0,v),sc().duration);for(const k in AU)AU[k].pause();for(const k in spoken)delete spoken[k];window.speechSynthesis&&speechSynthesis.cancel();apply();renderOv();syncTp()}
 function tick(){requestAnimationFrame(tick);const dt=Math.min(clock.getDelta(),.06);syncPlayBtn();
  if(P&&camera&&controls){if(LTAB==='cam'&&tab!=='cam'&&LASTP){camera.position.copy(LASTP.p);controls.target.copy(LASTP.a);if(Math.abs(camera.fov-LASTP.fov)>1e-4){camera.fov=LASTP.fov;camera.updateProjectionMatrix()}controls.update();LASTP=null}if(LTAB==='cam'&&tab!=='cam')VHOLD=FXT;if(tab==='cam'){VHOLD=null;const fc=camCur();FREEID=fc?fc.id:'__d'}if(tab==='cam')LASTP=null;LTAB=tab}
- if(P&&playing&&!busy){t+=dt;const s=sc();if(t>=s.duration){t=s.duration;if(allMode&&si<P.scenes.length-1){nextScene();return}pause()}apply();renderOv();syncTp();audioSync()}
- if(!EXP){const sim=P&&playing&&!busy;if(!sim)K.snapPhysics();K.stepPhysics(sim?dt:0)}   /* khi xuất video: vòng xuất tự mô phỏng theo từng khung — không được snap/reset ở đây */   /* đang dừng: tóc / váy / đồ vật lý bám đúng nhân vật khi kéo, xoay, tua */
+ let stepN=0;   /* số KHUNG VIDEO vừa trôi qua trong lần vẽ này: tư thế + vật lý chỉ đổi đúng lúc sang khung mới, mỗi khung mô phỏng đúng 1/fps giây (y hệt lúc xuất video) */
+ if(P&&playing&&!busy){const fps=P.fmt.fps,f0=Math.floor(t*fps+1e-6);t+=dt;const s=sc();if(t>=s.duration){t=s.duration;if(allMode&&si<P.scenes.length-1){nextScene();return}pause()}
+  const f1=Math.floor(t*fps+1e-6);stepN=Math.min(Math.max(f1-f0,0),4);
+  if(stepN&&!EXP){const tr=t;for(let k=stepN-1;k>=0;k--){t=(f1-k)/fps;apply();K.stepPhysics(1/fps)}t=tr}else apply();
+  renderOv();syncTp();audioSync()}
+ if(!EXP){const sim=P&&playing&&!busy;if(!sim){K.snapPhysics();K.stepPhysics(0)}else if(!stepN)K.stepPhysics(0)}   /* khi xuất video: vòng xuất tự mô phỏng theo từng khung — không được snap/reset ở đây */   /* đang dừng: tóc / váy / đồ vật lý bám đúng nhân vật khi kéo, xoay, tua */
  if(EXP)return;vgStep(dt);{const fe=P?camFreeTick():null,ca=!!(P&&!fe&&!(tab!=='cam'&&holdOn())&&(camActive(sc(),FXT)||camPrev()));controls.enabled=!ca||(!playing&&!EXP);if(ca!==CAMON){CAMON=ca;$('flab').textContent=flabTxt()}}controls.update();const co=fxCamOn();updSel3D();drawVG();updGiz();ENVE.render(renderer,tscene,camera,FXE);fxCamOff(co)}
 $('bPlay').onclick=()=>togglePlay();$('bAll').onclick=()=>{if(playing){pause();return}if(si){si=0;renderAll();loadScene().then(()=>play(true))}else play(true)};
 /* Phát / tạm dừng: một nút + phím Space (tiếp tục đúng chế độ Cảnh / Phim đang chạy) */
@@ -1354,7 +1358,7 @@ async function exportVideo(fmt,onP){
   for(let k=0;k<P.scenes.length;k++){si=k;await loadScene();busy=true;const s=P.scenes[k];{const eu=envUrl(s);if(eu)await ENVE.preload(eu).catch(()=>{})}
    
    for(let j=0;j<nF[k];j++){if(XC)throw Error('Đã huỷ xuất.');if(ERR)throw ERR;
-    t=j/fps;{const vu=bgVidUrl(s,t);EXPV=vu?await vFrame(vu,t,true):null}await apply();await ENVE.settle();if(j===0){K.snapPhysics();K.stepPhysics(0)}else{K.stepPhysics(.5/fps);K.stepPhysics(.5/fps)}if(GRID)GRID.visible=false;if(gzG)gzG.visible=false;if(SB)SB.visible=false;{const co=fxCamOn();ENVE.render(renderer,tscene,camera,FXE);fxCamOff(co)}await compose(c,s,t,W,H);
+    t=j/fps;{const vu=bgVidUrl(s,t);EXPV=vu?await vFrame(vu,t,true):null}await apply();await ENVE.settle();if(j===0){K.snapPhysics();K.stepPhysics(0)}else K.stepPhysics(1/fps);if(GRID)GRID.visible=false;if(gzG)gzG.visible=false;if(SB)SB.visible=false;{const co=fxCamOn();ENVE.render(renderer,tscene,camera,FXE);fxCamOff(co)}await compose(c,s,t,W,H);
     while(ve.encodeQueueSize>6)await new Promise(r=>setTimeout(r,4));
     const vf=new VideoFrame(cv,{timestamp:Math.round(n*1e6/fps),duration:Math.round(1e6/fps)});ve.encode(vf,{keyFrame:n%(fps*2)===0});vf.close();n++;
     if(n%4===0){onP(n/total,'Khung '+n+' / '+total);await new Promise(r=>setTimeout(r))}}}

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-console.info('[cloth-physics] build phys11 (tóc mái nhúc nhích được + thanh vẫy cho mọi loại đồ; va chạm bằng mesh thân nhân vật + giữ chặt chỏm tóc + giải va chạm cuối khung / tâm ô cho váy)');
+console.info('[cloth-physics] build phys12 (tóc mái nhúc nhích được + thanh vẫy cho mọi loại đồ; va chạm bằng mesh thân nhân vật + giữ chặt chỏm tóc + giải va chạm cuối khung / tâm ô cho váy)');
 import {getBodyCollider} from './body-collider.js?v=col2';
 import {STRAND_K, rootRange, makeStrand, setStiffness, resetStrand, refreshLen, substep, strandQuats, fitStrand} from './strand-core.js?v=phys11';
 
@@ -228,14 +228,17 @@ class ClothGrid {
       this.fresh = false; this.acc = 0;
     }
     else {
+      // Chia ĐỀU dt cho n bước con (mỗi bước ≈ 1/60 s) thay vì cộng dồn bước cố định: dt = 1/fps của video (24, 25, 30…) → mỗi khung luôn đúng n bước như nhau, không xen kẽ 2–3 bước (giật).
       this.acc += dt;
-      const n = Math.min(MAX_STEPS, Math.floor(this.acc / H)); this.acc = n === MAX_STEPS ? 0 : this.acc - n * H;
+      const total = this.acc, n = total < 0.25 * H ? 0 : Math.min(MAX_STEPS + 2, Math.max(1, Math.round(total / H)));
+      if (n) this.acc = 0;
+      const hS = n ? total / n : H;
       if (col) {   // độ sâu tối thiểu của từng hạt so với mặt thân: đơn vị center → thế giới (tính MỖI khung, kể cả khung không có substep)
         const sc = centerScale(cw), body = clamp(p.body === undefined ? 1 : p.body, 0.5, 2);
         for (let q = 0; q < N * M; q++) this.req[q] = needGap(this.gap[q], sc, uPM, body);
       }
       if (p.sway > 0) this.side.setFromMatrixColumn(cw, 0).normalize();
-      for (let s = 0; s < n; s++) { this.time += H; this.sub(uPM); }
+      for (let s = 0; s < n; s++) { this.time += hS; this.sub(uPM, hS); }
       if (col) this.resolve();   // khung nào cũng kết thúc bằng một lượt va chạm với thân Ở TƯ THẾ HIỆN TẠI
     }
     // độ lệch (thế giới) → không gian center → uniform cho shader
@@ -243,9 +246,9 @@ class ClothGrid {
     for (let i = 0; i < N; i++) this.off[i].set(0, 0, 0);
     for (let i = N; i < N * M; i++) this.off[i].subVectors(P[i], T[i]).applyMatrix3(inv);
   }
-  sub(uPM) {
+  sub(uPM, h = H) {
     const N = CLOTH_N, M = CLOTH_M, {P, Q, T, k, p} = this;
-    const g = 9.8 * uPM * clamp(p.weight, 0, 4) * 0.6 * GRAV_REST * H * H, drag = clamp(p.drag, 0, 0.9), maxR = Math.max(p.reach, 0.02) * uPM, sw = clamp(p.sway || 0, 0, 1);
+    const g = 9.8 * uPM * clamp(p.weight, 0, 4) * 0.6 * GRAV_REST * h * h, drag = clamp(p.drag, 0, 0.9), maxR = Math.max(p.reach, 0.02) * uPM, sw = clamp(p.sway || 0, 0, 1);
     for (let j = 1; j < M; j++) for (let i = 0; i < N; i++) {
       const idx = j * N + i, a = P[idx], q = Q[idx];
       const vx = (a.x - q.x) * (1 - drag), vy = (a.y - q.y) * (1 - drag), vz = (a.z - q.z) * (1 - drag);
@@ -607,11 +610,13 @@ class SpringBones {
     const uPM = unitsPerMeter(this.rig), p = this.p;
     if (this.fresh) { for (const j of this.joints) { j.b.quaternion.copy(j.restQ); j.b.updateMatrixWorld(true); j.init = false; } this.fresh = false; this.acc = 0; }
     this.acc += dt;
-    const n = Math.min(MAX_STEPS, Math.floor(this.acc / H)); this.acc = n === MAX_STEPS ? 0 : this.acc - n * H;
+    const total = this.acc, n = total < 0.25 * H ? 0 : Math.min(MAX_STEPS + 2, Math.max(1, Math.round(total / H)));   // chia đều dt cho n bước con (xem ClothGrid.step)
+    if (n) this.acc = 0;
+    this.h = n ? total / n : H;
     const steps = Math.max(n, this.joints.some(j => !j.init) ? 1 : 0);
     if (!steps) return;
     this.col = p.collide ? colliderOf(this.rig, uPM) : null;
-    if (p.sway > 0 || this.strand) { this.time += n * H; this.side.setFromMatrixColumn(this.rig.model.matrixWorld, 0).normalize(); }
+    if (p.sway > 0 || this.strand) { this.time += n * this.h; this.side.setFromMatrixColumn(this.rig.model.matrixWorld, 0).normalize(); }
     for (let s = 0; s < steps; s++) for (const j of this.joints) this.joint(j, uPM, s < n);
   }
   joint(j, uPM, simulate) {
@@ -625,7 +630,7 @@ class SpringBones {
     rest.normalize();
     if (!j.init) { j.len = restLen * ps.x; j.cur.copy(head).addScaledVector(rest, j.len); j.prev.copy(j.cur); j.init = true; j.req = undefined; }
     if (!simulate) return;
-    const stiffN = (0.3 + 3 * clamp(p.stiff, 0, 1)) * H * uPM * 0.5 * (this.strand ? 1 - 0.65 * j.f : 1), grav = 0.15 * clamp(p.weight, 0, 4) * H * uPM * 0.5;
+    const h = this.h || H, stiffN = (0.3 + 3 * clamp(p.stiff, 0, 1)) * h * uPM * 0.5 * (this.strand ? 1 - 0.65 * j.f : 1), grav = 0.15 * clamp(p.weight, 0, 4) * h * uPM * 0.5;
     const drag = clamp(p.drag, 0, 0.9), next = V();
     next.copy(j.cur).addScaledVector(V().subVectors(j.cur, j.prev), 1 - drag).addScaledVector(rest, stiffN);
     next.y -= grav;
