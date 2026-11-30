@@ -181,3 +181,12 @@ Nguyên nhân: danh sách skin được nhớ suốt đời trang; nút "↻ Là
 - "↻ Làm mới thư viện" giờ tải lại danh sách skin; nếu biểu cảm của nhân vật đang trong cảnh đã đổi thì tự dựng lại cảnh.
 - Mỗi lần tải / đổi cảnh, danh sách skin được tải lại nếu bản đang giữ cũ hơn 3 giây.
 File thay đổi: studio.html.
+
+## Tóc chạm áo / thân: không xuyên, dội ngược mượt (phys13)
+Trước đây khi tóc đụng áo, hạt tóc bị "chiếu" thẳng ra mặt theo pháp tuyến của một điểm mẫu gần nhất rồi Verlet tự hiểu phần dịch đó là vận tốc → tóc bị hất bật ra, ép sát thì rung li ti, vai vung nhanh thì tóc vẫn lọt vào áo vài khung.
+- **Pháp tuyến + khoảng cách nội suy mượt** (`BodyCollider.contact` / `restContact`, js/body-collider.js): lấy trung bình có trọng số Gauss (σ ≈ 1 cm) của các mẫu quanh điểm hỏi (chỉ mẫu cùng phía) nên khi tóc trượt trên mặt áo, hướng đẩy đổi liên tục, không nhảy giữa các mẫu cách nhau 1,5 cm.
+- **Phản xạ vận tốc** (`contactResolve`, js/strand-core.js): vùng đệm 2 cm phía ngoài mặt — tóc đi vào càng gần mặt càng bị hãm (smoothstep) nên chậm dần rồi mới chạm. Chạm / lún thì dời ra đúng độ lún (≤ 3 cm / bước) và đặt lại vận tốc: thành phần đi vào bị đảo theo hệ số nảy, thành phần trượt bị hãm 12%. Vào chậm (nằm sát mặt dưới trọng lực) thì dính êm, không nảy → không rung li ti.
+- **Giải va chạm cuối khung** cho tóc (`StrandChain.hardResolve`): vai / tay hất nhanh hơn 3 cm / khung thì được đẩy tới 12 cm, phần vận tốc cộng thêm bị chặn nên tóc bị hất đi êm chứ không bật. Va chạm là lượt cuối, ràng buộc độ dài không kéo tóc ngược vào áo.
+- Thanh **“Độ nảy khi tóc chạm áo / thân”** (`phys.bounce`, mặc định 35%, chỉ hiện với tóc / đuôi / dải): 0% = chạm là dính êm vào mặt, 100% = dội mạnh. Spring-bone của tóc có xương riêng dùng cùng cách phản xạ.
+- Số đo (tests/hair-contact.mjs, tóc vung vào hình cầu bán kính 8 cm): lún tối đa 10,5 / 82,9 / 27,8 mm → 0 mm; tỉ lệ tốc độ ra / vào khi vung nhanh 1,6 (bị hất thêm năng lượng) → 0,44; gia tốc đỉnh khi chạm vừa 8,9 → 4,7 mm / khung².
+- Vẫn thấy tóc xuyên: tăng “Độ dày va chạm thân”. Nếu ở dáng gốc tóc đã nằm trong áo thì collider coi đó là dáng chuẩn (như phys11).
