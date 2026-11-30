@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-11-30T16:02:51.717Z",
+ "updatedAt": "2026-11-30T16:03:40.574Z",
  "skins": [
   {
    "id": "skin-mx1cstzikjr",
@@ -545,7 +545,7 @@
      "thumb": "library/skins/skin-mx1dd2ca30b/ex-mx3fd0z7u25-mx3fd0z7.thumb.webp"
     }
    ],
-   "updatedAt": "2026-11-30T16:02:51.717Z",
+   "updatedAt": "2026-11-30T16:03:40.574Z",
    "baseThumb": "library/skins/skin-mx1dd2ca30b/base-mx3fm7no.thumb.webp",
    "mouth": {
     "x": 0.3723,
@@ -555,6 +555,15 @@
     "a": 0.4,
     "min": 0.06,
     "f": 0.18
+   },
+   "eye": {
+    "x": 0.1444,
+    "y": 0.5125,
+    "w": 0.7121,
+    "h": 0.2177,
+    "a": 0.61,
+    "min": 0.05,
+    "f": 0.2
    }
   }
  ]
