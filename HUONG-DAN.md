@@ -175,12 +175,3 @@ Nguyên nhân: thoại có `off` (bắt đầu phát từ giây thứ `off` củ
 - Xem trước, nhép miệng và xuất video: nếu `off` vượt độ dài file thì coi như 0 (project cũ tự hết câm, không cần sửa tay).
 - Lỗi giải mã âm thanh khi xuất giờ báo ra console thay vì nuốt im lặng.
 File thay đổi: studio.html.
-
-## Tải nhanh hơn: từ mở trang tới hiện viewport
-- **Chữ (Google Fonts) không còn chặn hiển thị lần đầu** (tải nền, có `display=swap`); thêm `preconnect` tới CDN three.js, Google Fonts, GitHub raw.
-- **`modulepreload`** cho three.js, loader FBX/GLTF và toàn bộ module nội bộ → trình duyệt tải song song thay vì phát hiện từng tầng import.
-- **Khởi động song song**: manifest + danh sách nhân vật Custom + thư viện media tải cùng lúc (trước: tuần tự, tổng thời gian = cộng 3 lần mạng). Dùng `cache: 'no-cache'` (hỏi lại server, 304 nếu không đổi) thay vì thêm `?v=Date.now()` luôn tải lại cả file.
-- **Tải model sớm**: model + đồ Custom của cảnh đầu bắt đầu tải ngay khi mở dự án, song song với việc dựng WebGL / giao diện (trước: chờ dựng xong mới tải).
-- **Làm nóng cảnh khác**: khi cảnh hiện tại đã hiện, lúc rảnh tự tải trước model / đồ của các cảnh còn lại → đổi cảnh, phát phim, xuất video không chờ mạng.
-- Console in thời gian từng bước `[studio] … : x.xxs` (có từ trước) để đo tiếp.
-File thay đổi: studio.html.
