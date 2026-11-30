@@ -3,7 +3,7 @@
   "id": "himalaya-mx1cs2yg",
   "name": "Himalaya",
   "base": "thieu_nu_anime.character.json",
-  "updatedAt": "2026-11-29T19:57:03.016Z",
+  "updatedAt": "2026-11-30T22:50:58.188Z",
   "items": [
     {
       "id": "gx6cb6nf",
@@ -90,10 +90,10 @@
       ]
     },
     {
-      "id": "gsu3rel7",
+      "id": "gr5hmp1i",
       "slot": "hair",
       "preset": "import",
-      "name": "toc3",
+      "name": "toc2",
       "color": "#ffffff",
       "color2": "#ffffff",
       "blend": 0,
@@ -101,40 +101,41 @@
       "visible": true,
       "pieces": [
         {
-          "uid": "phhpkc80",
+          "uid": "pucl5dlk",
           "part": "file",
-          "label": "toc3",
+          "label": "toc2",
           "bone": "head",
           "pos": [
             0,
-            -0.15,
+            -0.09,
             -0.06
           ],
           "rot": [
             0,
-            0,
+            7,
             0
           ],
-          "scale": 1.88,
+          "scale": 1.76,
           "visible": true,
           "file": {
-            "name": "toc3.glb",
+            "name": "toc2.glb",
             "ext": "glb",
-            "path": "library/assets/hair/toc3-mx28xgxb4ws.glb",
-            "lib": "toc3-mx28xgxb4ws"
+            "path": "library/assets/hair/toc2-mx29a6bj3pi.glb",
+            "lib": "toc2-mx29a6bj3pi"
           }
         }
       ],
       "phys": {
         "on": true,
-        "stiff": 0.3,
+        "stiff": 0.11,
         "weight": 1,
         "drag": 0.06,
         "reach": 0.5,
         "collide": true,
-        "sway": 0.24,
+        "sway": 0.26,
         "flip": false,
-        "rootFree": 0.45
+        "rootFree": 0.45,
+        "bounce": 0.35
       }
     }
   ],
