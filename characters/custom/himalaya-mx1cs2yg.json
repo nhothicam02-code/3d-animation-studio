@@ -3,7 +3,7 @@
   "id": "himalaya-mx1cs2yg",
   "name": "Himalaya",
   "base": "thieu_nu_anime.character.json",
-  "updatedAt": "2026-11-30T23:05:45.875Z",
+  "updatedAt": "2026-11-30T23:37:13.742Z",
   "items": [
     {
       "id": "gx6cb6nf",
@@ -31,7 +31,7 @@
             0,
             0
           ],
-          "scale": 2.08,
+          "scale": 1.59,
           "visible": true,
           "file": {
             "name": "vay ngan xoe chu A.glb",
@@ -90,54 +90,6 @@
       ]
     },
     {
-      "id": "gn8wt5bo",
-      "slot": "hair",
-      "preset": "import",
-      "name": "toc xanh 1",
-      "color": "#ffffff",
-      "color2": "#ffffff",
-      "blend": 0,
-      "blendMode": "mix",
-      "visible": true,
-      "pieces": [
-        {
-          "uid": "pfkosbdb",
-          "part": "file",
-          "label": "toc xanh 1",
-          "bone": "head",
-          "pos": [
-            -0.005,
-            -0.04,
-            -0.085
-          ],
-          "rot": [
-            0,
-            5.5,
-            0
-          ],
-          "scale": 1.75,
-          "visible": true,
-          "file": {
-            "name": "toc xanh 1.glb",
-            "ext": "glb",
-            "path": "library/assets/hair/toc-mwxoeztj2o0.glb",
-            "lib": "toc-mwxoeztj2o0"
-          }
-        }
-      ],
-      "phys": {
-        "on": true,
-        "stiff": 0.23,
-        "weight": 1,
-        "drag": 0.06,
-        "reach": 0.5,
-        "collide": true,
-        "sway": 0.63,
-        "flip": false,
-        "rootFree": 0.45
-      }
-    },
-    {
       "id": "g2mstxed",
       "slot": "outer",
       "preset": "import",
@@ -156,7 +108,7 @@
           "pos": [
             0,
             0,
-            0
+            0.005
           ],
           "rot": [
             0,
@@ -173,11 +125,60 @@
           }
         }
       ]
+    },
+    {
+      "id": "gg5f6hj2",
+      "slot": "hair",
+      "preset": "import",
+      "name": "toc1",
+      "color": "#ffffff",
+      "color2": "#ffffff",
+      "blend": 0,
+      "blendMode": "mix",
+      "visible": true,
+      "pieces": [
+        {
+          "uid": "pl1g69w0",
+          "part": "file",
+          "label": "toc1",
+          "bone": "head",
+          "pos": [
+            0,
+            -0.145,
+            -0.125
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "scale": 1.8,
+          "visible": true,
+          "file": {
+            "name": "toc1.glb",
+            "ext": "glb",
+            "path": "library/assets/hair/toc1-mx28wsrc4p5.glb",
+            "lib": "toc1-mx28wsrc4p5"
+          }
+        }
+      ],
+      "phys": {
+        "on": true,
+        "stiff": 0.3,
+        "weight": 1,
+        "drag": 0.06,
+        "reach": 0.5,
+        "collide": true,
+        "sway": 0,
+        "flip": false,
+        "rootFree": 0.45,
+        "bounce": 0.1
+      }
     }
   ],
   "body": {},
   "skin": {
-    "id": "skin-mx1db8uqcen",
+    "id": "skin-mx1dd2ca30b",
     "mat": "character"
   },
   "hiddenMeshes": []
