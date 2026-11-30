@@ -162,39 +162,6 @@ export function substep(s, o) {
   pin();
 }
 
-/** Chạy n lượt ràng buộc độ dài (không giãn) cho chuỗi — dùng sau khi va chạm đẩy hạt đi (hạt 0 ghim cứng). */
-export function strandRods(s, n = 3) { const {K, P, len} = s; for (let it = 0; it < n; it++) for (let i = 0; i < K - 1; i++) constrain(P, i, i + 1, len[i], i === 0 ? 0 : 1, 1); }
-
-/* ---------------- 2b) Va chạm mượt: giảm tốc trước khi chạm + dội ngược khi chạm ---------------- */
-/** Mặc định (đơn vị thế giới do nơi gọi nhân theo uPM): skin = bề dày vùng đệm phía ngoài mặt; cushion = mức giảm tốc tối đa của thành phần vận tốc đi VÀO mặt trong vùng đệm;
- *  bounce = hệ số dội (0 = dính, 1 = nảy hoàn toàn); friction = mức hãm vận tốc trượt dọc mặt; restV = vận tốc vào nhỏ hơn mức này coi như đang nằm yên (không nảy, tránh rung li ti);
- *  carry = phần dịch chuyển do bị đẩy ra được cộng vào vận tốc (mặt di chuyển hất tóc đi theo); carryMax = trần của phần cộng thêm. */
-export const CONTACT_DEFAULT = {maxPush: 0.03, skin: 0.02, cushion: 0.55, bounce: 0.35, friction: 0.12, restV: 0.0004, carry: 0.3, carryMax: 0.012};
-const smooth01 = t => { t = Math.min(Math.max(t, 0), 1); return t * t * (3 - 2 * t); };
-/**
- * Phản xạ cho MỘT hạt Verlet chạm bề mặt. Thay cho kiểu cũ "chiếu vị trí ra mặt rồi để Verlet tự hiểu" (vận tốc bị hất ra ngoài → bật giật, cứ ép vào là rung).
- *  v = [vx,vy,vz] vận tốc Verlet của bước này (P − Q), n = [nx,ny,nz] pháp tuyến đơn vị hướng RA NGOÀI mặt, d = khoảng cách có dấu tới mặt (dương = bên ngoài), req = khoảng cách tối thiểu phải giữ.
- *  out = [vx,vy,vz] ghi vận tốc mới. Trả về −1: không chạm (không đổi gì); 0: đang ở vùng đệm (chỉ giảm tốc, KHÔNG dời); > 0: phải dời hạt ra theo n đúng chừng đó (đã giới hạn maxPush).
- *  Người gọi: nếu k > 0 thì P += n·k; sau đó đặt Q = P − out để Verlet dùng đúng vận tốc mới.
- */
-export function contactResolve(v, n, d, req, o, out) {
-  const gap = d - req;
-  if (!(gap < o.skin)) return -1;
-  const vn = v[0] * n[0] + v[1] * n[1] + v[2] * n[2];
-  if (gap >= 0) {   // vùng đệm: càng gần mặt càng hãm thành phần đi vào (smoothstep) → tóc chậm dần rồi mới chạm, không đập vào mặt
-    if (vn >= 0) return -1;
-    const c = o.cushion * smooth01(1 - gap / o.skin);
-    out[0] = v[0] - n[0] * vn * c; out[1] = v[1] - n[1] * vn * c; out[2] = v[2] - n[2] * vn * c;
-    return 0;
-  }
-  const k = Math.min(-gap, o.maxPush), fr = 1 - o.friction;
-  let vn2 = vn;
-  if (vn < 0) { const a = -vn, e = o.bounce * smooth01(a / (3 * o.restV)); vn2 = a * e; }   // vào chậm → dính êm; vào nhanh → dội ra theo hệ số bounce (chuyển dần, không có ngưỡng gãy)
-  vn2 += Math.min(o.carry * k, o.carryMax);
-  out[0] = (v[0] - n[0] * vn) * fr + n[0] * vn2; out[1] = (v[1] - n[1] * vn) * fr + n[1] * vn2; out[2] = (v[2] - n[2] * vn) * fr + n[2] * vn2;
-  return k;
-}
-
 /* ---------------- 3) Góc xoay từng hạt + bản JS của shader ---------------- */
 function unitArc(out, o, ax, ay, az, bx, by, bz) {   // quaternion xoay ngắn nhất a → b (a, b đã chuẩn hoá)
   const d = ax * bx + ay * by + az * bz;
