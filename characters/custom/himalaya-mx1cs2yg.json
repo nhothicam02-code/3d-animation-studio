@@ -3,7 +3,7 @@
   "id": "himalaya-mx1cs2yg",
   "name": "Himalaya",
   "base": "thieu_nu_anime.character.json",
-  "updatedAt": "2026-11-30T22:58:07.683Z",
+  "updatedAt": "2026-11-30T23:05:21.527Z",
   "items": [
     {
       "id": "gx6cb6nf",
@@ -90,10 +90,10 @@
       ]
     },
     {
-      "id": "gr5hmp1i",
+      "id": "gn8wt5bo",
       "slot": "hair",
       "preset": "import",
-      "name": "toc2",
+      "name": "toc xanh 1",
       "color": "#ffffff",
       "color2": "#ffffff",
       "blend": 0,
@@ -101,42 +101,67 @@
       "visible": true,
       "pieces": [
         {
-          "uid": "pucl5dlk",
+          "uid": "pfkosbdb",
           "part": "file",
-          "label": "toc2",
+          "label": "toc xanh 1",
           "bone": "head",
           "pos": [
-            0,
-            -0.09,
-            -0.06
+            -0.005,
+            -0.04,
+            -0.085
           ],
           "rot": [
             0,
-            7,
+            5.5,
             0
           ],
-          "scale": 1.76,
+          "scale": 1.75,
           "visible": true,
           "file": {
-            "name": "toc2.glb",
+            "name": "toc xanh 1.glb",
             "ext": "glb",
-            "path": "library/assets/hair/toc2-mx29a6bj3pi.glb",
-            "lib": "toc2-mx29a6bj3pi"
+            "path": "library/assets/hair/toc-mwxoeztj2o0.glb",
+            "lib": "toc-mwxoeztj2o0"
           }
         }
-      ],
-      "phys": {
-        "on": true,
-        "stiff": 0.11,
-        "weight": 1,
-        "drag": 0.06,
-        "reach": 0.5,
-        "collide": true,
-        "sway": 0.26,
-        "flip": false,
-        "rootFree": 0.45,
-        "bounce": 0.35
-      }
+      ]
+    },
+    {
+      "id": "g2mstxed",
+      "slot": "outer",
+      "preset": "import",
+      "name": "áo tay dài màu hồng",
+      "color": "#ffffff",
+      "color2": "#ffffff",
+      "blend": 0,
+      "blendMode": "mix",
+      "visible": true,
+      "pieces": [
+        {
+          "uid": "ppoa8o8y",
+          "part": "file",
+          "label": "áo tay dài màu hồng",
+          "bone": "spine2",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.93,
+          "visible": true,
+          "file": {
+            "name": "áo tay dài màu hồng.glb",
+            "ext": "glb",
+            "path": "library/assets/outer/ao1-mx1fyjasmdb.glb",
+            "lib": "ao1-mx1fyjasmdb"
+          }
+        }
+      ]
     }
   ],
   "body": {},
