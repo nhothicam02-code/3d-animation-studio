@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-console.info('[cloth-physics] build phys12 (tóc mái nhúc nhích được + thanh vẫy cho mọi loại đồ; va chạm bằng mesh thân nhân vật + giữ chặt chỏm tóc + giải va chạm cuối khung / tâm ô cho váy)');
-import {getBodyCollider} from './body-collider.js?v=col2';
-import {STRAND_K, rootRange, makeStrand, setStiffness, resetStrand, refreshLen, substep, strandQuats, fitStrand} from './strand-core.js?v=phys11';
+console.info('[cloth-physics] build phys15 (chạm thật cho MỌI trang phục: pháp tuyến nội suy mượt, giảm tốc trước khi chạm, trượt dọc bề mặt, dừng hẳn khi gần đứng yên, chỉ dội rất nhẹ)');
+import {getBodyCollider} from './body-collider.js?v=col4';
+import {STRAND_K, rootRange, makeStrand, setStiffness, resetStrand, refreshLen, substep, strandQuats, fitStrand, contactResolve, strandRods, CONTACT_DEFAULT} from './strand-core.js?v=phys15';
 
 /**
  * Vật lý vải / tóc / đuôi cho đồ mặc (chạy trên CPU, rất nhẹ, hiển thị bằng vertex shader):
@@ -18,7 +18,7 @@ import {STRAND_K, rootRange, makeStrand, setStiffness, resetStrand, refreshLen, 
 export const CLOTH_N = 16, CLOTH_M = 6;
 export const PHYS_DEFAULT = {on: false, stiff: 0.4, weight: 1, drag: 0.12, reach: 0.3, collide: true, body: 1, sway: 0};   // sway = vẫy / bay nhẹ tự nhiên (0 = tắt, 1 = tối đa); body = hệ số nhân độ dày lớp đệm giữa vải và mesh thân (1 = 1,5 cm)
 /** Mặc định cho tóc / đuôi / dải: mềm hơn, cản ít hơn, biên độ lớn hơn; sway = vẫy / bay nhẹ tự nhiên (0 = tắt); flip = đảo đầu gốc. */
-export const PHYS_STRAND_DEFAULT = {on: false, stiff: 0.3, weight: 1, drag: 0.06, reach: 0.5, collide: true, sway: 0, flip: false, rootFree: 0.45};   // rootFree = độ thoáng vùng gốc (0 = gốc cứng như cũ; ~0,45 cho tóc mái nhúc nhích nhẹ; 1 = thoáng nhất, dễ lộ da đầu)
+export const PHYS_STRAND_DEFAULT = {on: false, stiff: 0.3, weight: 1, drag: 0.06, reach: 0.5, collide: true, sway: 0, flip: false, rootFree: 0.45, bounce: 0.1};   // bounce = độ dội khi tóc chạm áo / thân (0 = chạm là dính êm và trượt dọc mặt, 1 = dội tối đa nhưng vẫn nhẹ: hệ số phản xạ thực tế ≤ 0,25); rootFree = độ thoáng vùng gốc (0 = gốc cứng như cũ; ~0,45 cho tóc mái nhúc nhích nhẹ; 1 = thoáng nhất, dễ lộ da đầu)
 export const STRAND_SLOTS = new Set(['hair', 'tail']);
 const SWAY_HZ = {tail: 1.3, hair: 0.7};
 /** Kiểu mô phỏng của một bộ: 'strand' (tóc, đuôi, dải) hoặc 'cloth' (váy, áo choàng). group.phys.mode = 'auto' | 'cloth' | 'strand'. */
@@ -63,6 +63,16 @@ const needGap = (gap, sc, uPM, body, slack = SLACK_M) => Math.min(MARGIN_M * uPM
 /** Tóc / đuôi: lớp đệm = max(đệm chuẩn, ~60% bán kính khối tóc quanh hạt, tối đa 4 cm) — mặt tóc nhô ra khỏi đường tâm đúng bằng bán kính nên không còn ló vào áo / thân; vẫn bị chặn trên bởi khoảng cách ở dáng gốc (tóc ôm sát không bị đẩy phồng). */
 const STRAND_THICK = 0.6, STRAND_THICK_MAX_M = 0.04;
 const needGapStrand = (gap, sc, uPM, body, rad = 0) => Math.min(Math.max(MARGIN_M * uPM * body, Math.min(STRAND_THICK * rad * sc, STRAND_THICK_MAX_M * uPM)), gap * sc - STRAND_SLACK_M * uPM);
+const REST_MAX = 0.25, CLOTH_E = 0.03, CLOTH_FRIC = 0.04, CLOTH_VN_M = 0.003;   // hệ số phản xạ tối đa của thanh bounce (tóc); phản xạ / ma sát trượt của vải lưới; vận tốc đâm vào (mét / bước) để phản xạ đạt đủ CLOTH_E
+const CONTACT_SKIN_M = 0.02, CONTACT_REST_M = 0.0004, STRAND_HARD_ITERS = 2;   // vùng đệm 2 cm phía ngoài lớp đệm va chạm (tóc chậm dần trước khi chạm); vận tốc vào < 0,4 mm / bước coi như nằm yên; số lượt giải va chạm cuối khung cho tóc
+/** Tuỳ chọn va chạm mượt cho tóc / đuôi theo khung hiện tại (đơn vị thế giới). bounce (0..1) từ thanh "Độ nảy khi chạm". */
+function fillContactOpt(c, p, uPM, maxPush) {
+  const bn = clamp(p.bounce === undefined ? PHYS_STRAND_DEFAULT.bounce : p.bounce, 0, 1);
+  c.maxPush = maxPush; c.skin = uPM * CONTACT_SKIN_M; c.restV = uPM * CONTACT_REST_M; c.carryMax = uPM * CONTACT_DEFAULT.carryMax;
+  c.bounce = bn * REST_MAX; c.carry = CONTACT_DEFAULT.carry * (0.4 + 0.6 * bn);
+  c.cushion = CONTACT_DEFAULT.cushion * (0.6 + 0.4 * bn);   // bounce thấp → hãm thêm trước khi chạm (dính êm), cao → chạm dứt khoát hơn
+  c.friction = CONTACT_DEFAULT.friction;
+}
 const centerScale = cw => { const e = cw.elements; return Math.hypot(e[0], e[1], e[2]); };
 const _m = V(), _m0 = V(), _d = V();
 const EDGE_H = [0.25, 0.5, 0.75], EDGE_V = [0.5];
@@ -175,7 +185,7 @@ class ClothGrid {
     const col = getBodyCollider(this.rig), o = restOrigin(this.rt, this.rig), R = this.rest;
     this.colV = col.version; this.gap.fill(Infinity);
     if (!o || !col.hasRest) return;
-    for (let i = CLOTH_N; i < CLOTH_N * CLOTH_M; i++) this.gap[i] = col.restProbe(R[i].x + o.x, R[i].y + o.y, R[i].z + o.z);
+    for (let i = CLOTH_N; i < CLOTH_N * CLOTH_M; i++) this.gap[i] = col.restContact(R[i].x + o.x, R[i].y + o.y, R[i].z + o.z, false);   // cùng cách nội suy mượt với contact() lúc chạy → so được với khoảng cách hiện tại
   }
   install() {
     const U = this.U, seen = new Set();   // vật liệu có thể dùng chung giữa nhiều mesh: chỉ gắn shader một lần
@@ -224,7 +234,7 @@ class ClothGrid {
     this.anchor.copy(T[0]);
     if (this.fresh) {
       for (let i = 0; i < N * M; i++) { P[i].copy(T[i]); Q[i].copy(T[i]); }
-      if (col && !col.hasRest) { const sc = centerScale(cw); for (let i = N; i < N * M; i++) { const d = col.probe(T[i].x, T[i].y, T[i].z); this.gap[i] = d / sc; } }   // không có dáng gốc đáng tin → đo khoảng cách ở khung này
+      if (col && !col.hasRest) { const sc = centerScale(cw); for (let i = N; i < N * M; i++) { const d = col.contact(T[i].x, T[i].y, T[i].z, false); this.gap[i] = d / sc; } }   // không có dáng gốc đáng tin → đo khoảng cách ở khung này
       this.fresh = false; this.acc = 0;
     }
     else {
@@ -237,6 +247,7 @@ class ClothGrid {
         const sc = centerScale(cw), body = clamp(p.body === undefined ? 1 : p.body, 0.5, 2);
         for (let q = 0; q < N * M; q++) this.req[q] = needGap(this.gap[q], sc, uPM, body);
       }
+      if (col) { if (!this.cOpt) { this.cOpt = {...CONTACT_DEFAULT}; this._cn = [0, 0, 0]; this._cv = [0, 0, 0]; this._co = [0, 0, 0]; } fillContactOpt(this.cOpt, p, uPM, uPM * MAX_PUSH_M); }
       if (p.sway > 0) this.side.setFromMatrixColumn(cw, 0).normalize();
       for (let s = 0; s < n; s++) { this.time += hS; this.sub(uPM, hS); }
       if (col) this.resolve();   // khung nào cũng kết thúc bằng một lượt va chạm với thân Ở TƯ THẾ HIỆN TẠI
@@ -289,7 +300,7 @@ class ClothGrid {
         _d.subVectors(a, T[idx]); const l = _d.length();
         const lim = maxR * (0.2 + 0.8 * (j - 1) / (M - 2));
         if (l > lim && waistClamp) a.copy(T[idx]).addScaledVector(_d, lim / l);
-        if (col) col.pushVec(a, req[idx], this.uPM * pushM);
+        if (col) this.touch(idx, pushM);
         if (waistClamp && j <= 2) {
           _d.subVectors(a, T[idx]); const l2 = _d.length(), lim2 = lim * (j === 1 ? 0.5 : 0.8);
           if (l2 > lim2) a.copy(T[idx]).addScaledVector(_d, lim2 / l2);
@@ -326,9 +337,10 @@ class ClothGrid {
     const {P, col, req} = this, rq = Math.min(req[a], req[b]), mp = this.uPM * pushM;
     for (const t of ts) {
       _m.lerpVectors(P[a], P[b], t); _m0.copy(_m);
-      if (!col.pushVec(_m, rq, mp)) continue;
+      if (!col.pushSmooth(_m, rq, mp)) continue;
       _m.sub(_m0).multiplyScalar(0.9);
       P[a].add(_m); P[b].add(_m);
+      const ex = _m.x, ey = _m.y, ez = _m.z; this.slide(a, ex, ey, ez); this.slide(b, ex, ey, ez);
     }
   }
   /** Tâm ô lưới (nội suy song tuyến của 4 hạt): đùi vung xuyên qua giữa ô thì cả 4 hạt góc và điểm giữa cạnh đều nằm ngoài thân nhưng mặt vải ở giữa ô vẫn lọt vào thịt.
@@ -339,14 +351,41 @@ class ClothGrid {
       const wa = (1 - u) * (1 - v), wb = u * (1 - v), wc = (1 - u) * v, wd = u * v;
       _m.set(P[a].x * wa + P[b].x * wb + P[c].x * wc + P[d].x * wd, P[a].y * wa + P[b].y * wb + P[c].y * wc + P[d].y * wd, P[a].z * wa + P[b].z * wb + P[c].z * wc + P[d].z * wd);
       _m0.copy(_m);
-      if (!col.pushVec(_m, rq, mp)) continue;
+      if (!col.pushSmooth(_m, rq, mp)) continue;
       _m.sub(_m0);
       const fa = a < CLOTH_N ? 0 : 1, fb = b < CLOTH_N ? 0 : 1, fc = c < CLOTH_N ? 0 : 1, fd = d < CLOTH_N ? 0 : 1;   // hàng 0 đứng yên → phần đẩy dồn cho các hạt còn lại
       const s = wa * fa + wb * fb + wc * fc + wd * fd;
       if (s < 1e-6) continue;
       const k = 0.9 / s;   // chia theo trọng số: tâm ô dời đúng bằng vectơ đẩy
-      if (fa) P[a].addScaledVector(_m, k); if (fb) P[b].addScaledVector(_m, k); if (fc) P[c].addScaledVector(_m, k); if (fd) P[d].addScaledVector(_m, k);
+      const cx = _m.x * k, cy = _m.y * k, cz = _m.z * k;
+      if (fa) { P[a].addScaledVector(_m, k); this.slide(a, cx, cy, cz); } if (fb) { P[b].addScaledVector(_m, k); this.slide(b, cx, cy, cz); } if (fc) { P[c].addScaledVector(_m, k); this.slide(c, cx, cy, cz); } if (fd) { P[d].addScaledVector(_m, k); this.slide(d, cx, cy, cz); }
     }
+  }
+  /** Tiếp xúc của MỘT hạt với mặt thân (cùng contactResolve với tóc): pháp tuyến nội suy mượt, chậm dần trong vùng đệm trước khi chạm, chạm thì dời ra
+   *  đúng độ lún, bỏ vận tốc đâm vào (phản xạ rất nhẹ), giữ vận tốc trượt (ma sát nhỏ + ma sát tĩnh để dừng hẳn khi gần như đứng yên). */
+  touch(idx, pushM) {
+    const c = this.col, P = this.P[idx], Q = this.Q[idx], n = this._cn, v = this._cv, out = this._co, op = this.cOpt;
+    const d = c.contact(P.x, P.y, P.z, false);
+    if (c.hit < 0) return;
+    n[0] = c.nx; n[1] = c.ny; n[2] = c.nz; v[0] = P.x - Q.x; v[1] = P.y - Q.y; v[2] = P.z - Q.z;
+    op.maxPush = this.uPM * pushM;
+    const k = contactResolve(v, n, d, this.req[idx], op, out);
+    if (k < 0) return;
+    if (k > 0) { P.x += n[0] * k; P.y += n[1] * k; P.z += n[2] * k; }
+    Q.x = P.x - out[0]; Q.y = P.y - out[1]; Q.z = P.z - out[2];
+  }
+  /** Chạm như thật: hạt idx vừa bị đẩy ra khỏi mặt thân một đoạn (dx,dy,dz); pháp tuyến ở col.nx/ny/nz.
+   *  (1) Dời Q cùng P → phần bị đẩy ra KHÔNG biến thành vận tốc (Verlet cũ hiểu nó là xung hất ngược → vải nảy).
+   *  (2) Bỏ thành phần vận tốc đâm VÀO mặt (chỉ phản xạ rất nhẹ, CLOTH_E, nhỏ dần khi vào chậm).
+   *  (3) Giữ thành phần dọc mặt (ma sát nhỏ CLOTH_FRIC) → vải trượt theo bề mặt thay vì dính hay bật. */
+  slide(idx, dx, dy, dz) {
+    const P = this.P[idx], Q = this.Q[idx], c = this.col, nx = c.nx, ny = c.ny, nz = c.nz;
+    Q.x += dx; Q.y += dy; Q.z += dz;
+    const vx = P.x - Q.x, vy = P.y - Q.y, vz = P.z - Q.z, vn = vx * nx + vy * ny + vz * nz;
+    if (vn >= 0) return;   // đang rời mặt / chạy song song: giữ nguyên vận tốc
+    const a = -vn, t = Math.min(1, a / (CLOTH_VN_M * (this.uPM || 1))), e = CLOTH_E * t * t * (3 - 2 * t), fr = 1 - CLOTH_FRIC;
+    const wx = (vx - nx * vn) * fr + nx * a * e, wy = (vy - ny * vn) * fr + ny * a * e, wz = (vz - nz * vn) * fr + nz * a * e;
+    Q.x = P.x - wx; Q.y = P.y - wy; Q.z = P.z - wz;
   }
   /** Ràng buộc không giãn quá 4% độ dài gốc (độ dài gốc lấy theo vị trí đích hiện tại). */
   link(a, b) {
@@ -415,16 +454,36 @@ class StrandChain {
     this.col = null; this.colV = -1; this.gap = new Float64Array(SK).fill(Infinity); this.req = new Float64Array(SK);   // gap: khoảng cách gốc hạt ↔ mặt thân (đơn vị center); req: độ sâu tối thiểu hiện tại (thế giới)
     this._p = V(); this._m2 = V(); this.maxPush = 0;
     this.o = {g: 0, drag: 0, reach: 0, hit: null, sway: {amp: 0, dir: [1, 0, 0], ph: 0, lag: 0.55}};
-    this.hit = (S, i) => {   // va chạm mesh thân cho hạt i (gọi từ strand-core.substep)
-      const P = S.P, o = 3 * i, v = this._p; v.set(P[o], P[o + 1], P[o + 2]);
-      if (this.col.pushVec(v, this.req[i], this.maxPush, true)) { P[o] = v.x; P[o + 1] = v.y; P[o + 2] = v.z; }
+    this.cOpt = {...CONTACT_DEFAULT}; this._v = [0, 0, 0]; this._o = [0, 0, 0]; this._o2 = [0, 0, 0]; this._n = [0, 0, 0]; this.vOut = [0, 0, 0];
+    /** Đặt vận tốc Verlet của hạt b (chỉ số mảng ×3) = vel: Q = P − vel. */
+    const setVel = (S, b, vel) => { S.Q[b] = S.P[b] - vel[0]; S.Q[b + 1] = S.P[b + 1] - vel[1]; S.Q[b + 2] = S.P[b + 2] - vel[2]; };
+    this.hit = (S, i) => {   // va chạm mesh thân + áo cho hạt i (gọi từ strand-core.substep): pháp tuyến nội suy mượt, vùng đệm giảm tốc, chạm thì dời ra + dội theo hệ số bounce
+      if (i < 3) return;   // 3 hạt sát gốc ôm da đầu / thân: không va chạm
+      const P = S.P, Q = S.Q, col = this.col, o = 3 * i, op = this.cOpt, v = this._v, n = this._n, out = this._o;
+      const d = col.contact(P[o], P[o + 1], P[o + 2], true);
+      if (col.hit >= 0) {
+        n[0] = col.nx; n[1] = col.ny; n[2] = col.nz; v[0] = P[o] - Q[o]; v[1] = P[o + 1] - Q[o + 1]; v[2] = P[o + 2] - Q[o + 2];
+        const k = contactResolve(v, n, d, this.req[i], op, out);
+        if (k >= 0) { if (k > 0) { P[o] += n[0] * k; P[o + 1] += n[1] * k; P[o + 2] += n[2] * k; } setVel(S, o, out); }
+      }
       // điểm giữa đoạn (i-1 → i): tóc nằm vắt giữa hai hạt không còn xuyên áo / vai; đẩy cả hai hạt đầu đoạn
       if (i >= 2) {
-        const q = 3 * (i - 1), m = this._m2.set((P[q] + P[o]) * 0.5, (P[q + 1] + P[o + 1]) * 0.5, (P[q + 2] + P[o + 2]) * 0.5), r = Math.min(this.req[i], this.req[i - 1]), x0 = m.x, y0 = m.y, z0 = m.z;
-        if (this.col.pushVec(m, r, this.maxPush, true)) {
-          const dx = m.x - x0, dy = m.y - y0, dz = m.z - z0;
-          P[o] += dx; P[o + 1] += dy; P[o + 2] += dz;
-          if (i - 1 >= 3) { P[q] += dx; P[q + 1] += dy; P[q + 2] += dz; }   // 3 hạt sát gốc vẫn ghim theo đầu
+        const q = 3 * (i - 1), mx = (P[q] + P[o]) * 0.5, my = (P[q + 1] + P[o + 1]) * 0.5, mz = (P[q + 2] + P[o + 2]) * 0.5, r = Math.min(this.req[i], this.req[i - 1]);
+        const dm = col.contact(mx, my, mz, true);
+        if (col.hit >= 0) {
+          n[0] = col.nx; n[1] = col.ny; n[2] = col.nz;
+          v[0] = P[o] - Q[o]; v[1] = P[o + 1] - Q[o + 1]; v[2] = P[o + 2] - Q[o + 2];
+          const k = contactResolve(v, n, dm, r, op, out);
+          if (k >= 0) {
+            if (k > 0) { P[o] += n[0] * k; P[o + 1] += n[1] * k; P[o + 2] += n[2] * k; }
+            setVel(S, o, out);
+            if (i - 1 >= 3) {   // 3 hạt sát gốc vẫn ghim theo đầu
+              const w = this._o2; v[0] = P[q] - Q[q]; v[1] = P[q + 1] - Q[q + 1]; v[2] = P[q + 2] - Q[q + 2];
+              const k2 = contactResolve(v, n, dm, r, op, w);
+              if (k > 0) { P[q] += n[0] * k; P[q + 1] += n[1] * k; P[q + 2] += n[2] * k; }
+              if (k2 >= 0) setVel(S, q, w);
+            }
+          }
         }
       }
     };
@@ -475,7 +534,7 @@ class StrandChain {
     const col = getBodyCollider(this.rig), o = restOrigin(this.rt, this.rig), r = this.fit.rest;
     this.colV = col.version; this.gap.fill(Infinity);
     if (!o || !col.hasRest) return;
-    for (let i = 1; i < SK; i++) this.gap[i] = col.restProbe(r[3 * i] + o.x, r[3 * i + 1] + o.y, r[3 * i + 2] + o.z, true);
+    for (let i = 1; i < SK; i++) this.gap[i] = col.restContact(r[3 * i] + o.x, r[3 * i + 1] + o.y, r[3 * i + 2] + o.z, true);
   }
   install() {   // gắn shader vào vật liệu (giống ClothGrid, khác hàm uốn)
     const U = this.U, seen = new Set();
@@ -505,6 +564,15 @@ class StrandChain {
       }
     }
   }
+  /** Lượt giải va chạm CUỐI khung (như ClothGrid.resolve): vai / tay / áo vung nhanh hơn 3 cm / khung thì lượt êm trong substep không đẩy kịp → tóc lọt vào áo.
+   *  Ở đây cho đẩy xa hơn (12 cm) nhưng phần vận tốc cộng thêm bị chặn (carryMax) nên tóc chỉ bị hất đi êm, không bật. Hạt chỉ bị đẩy khi thực sự lún nên lúc bình thường không đổi gì. */
+  hardResolve(uPM) {
+    const S = this.S, c = this.cOpt, keep = c.maxPush;
+    c.maxPush = uPM * HARD_PUSH_M;
+    refreshLen(S);
+    for (let it = 0; it < STRAND_HARD_ITERS; it++) { strandRods(S, 2); for (let i = 3; i < SK; i++) this.hit(S, i); }   // va chạm là lượt CUỐI: không để ràng buộc độ dài kéo tóc ngược vào áo
+    c.maxPush = keep;
+  }
   alive() { let o = this.rt.holder; while (o.parent) o = o.parent; return !!o.isScene; }
   reset() { this.fresh = true; this.time = 0; }
   step(dt) {
@@ -521,7 +589,7 @@ class StrandChain {
     if (this.fresh) {
       resetStrand(S); this.fresh = false; this.acc = 0; this.lastH = H;
       const col = p.collide ? colliderOf(this.rig, uPM) : null;
-      if (col && !col.hasRest) { const sc = centerScale(cw); for (let i = 3; i < SK; i++) this.gap[i] = col.probe(T[3 * i], T[3 * i + 1], T[3 * i + 2], true) / sc; }   // không có dáng gốc đáng tin → đo ở khung này
+      if (col && !col.hasRest) { const sc = centerScale(cw); for (let i = 3; i < SK; i++) this.gap[i] = col.contact(T[3 * i], T[3 * i + 1], T[3 * i + 2], true) / sc; }   // không có dáng gốc đáng tin → đo ở khung này
     }
     else {
       // Chia ĐỀU thời gian khung hình cho n bước con (mỗi bước ≤ 1/60 s) thay vì cộng dồn bước cố định: tóc luôn đi đúng bằng thời gian thực như xương / thân,
@@ -537,6 +605,7 @@ class StrandChain {
           const sc = centerScale(cw), body = clamp(p.body === undefined ? 1 : p.body, 0.5, 2);
           for (let i = 0; i < SK; i++) this.req[i] = i < 3 ? -1e9 : needGapStrand(this.gap[i], sc, uPM, body, this.fit.rad[i]);   // 3 hạt sát gốc ôm da đầu / thân: không va chạm
           this.maxPush = uPM * MAX_PUSH_M;
+          fillContactOpt(this.cOpt, p, uPM, this.maxPush);
         }
         refreshLen(S);
         const o = this.o, sw = o.sway;
@@ -550,6 +619,7 @@ class StrandChain {
           substep(S, o);
         }
         if (!Number.isFinite(P[3 * SK - 1] + P[0])) { resetStrand(S); this.time = 0; }
+        else if (col) this.hardResolve(uPM);
       }
     }
     // Luôn ghim gốc theo đầu, kể cả khung không chạy bước mô phỏng nào (màn không đúng 60Hz, rớt khung):
@@ -584,7 +654,7 @@ class SpringBones {
   /** strand = true (tóc, đuôi, dải): ngọn mềm hơn gốc, thêm va chạm đầu/thân/tay và vẫy tự nhiên. */
   constructor(rt, rig, strand = false, hz = 0.9) {
     this.kind = 'bones'; this.rt = rt; this.rig = rig; this.p = params(); this.strand = strand; this.hz = hz; this.time = 0; this.side = V().set(1, 0, 0);
-    this.col = null;
+    this.col = null; this.cOpt = {...CONTACT_DEFAULT}; this._cv = [0, 0, 0]; this._cn = [0, 0, 0]; this._co = [0, 0, 0];
     this.acc = 0; this.ok = true;
     const ex = rt.extra || [];
     const depthOf = b => { let d = 0; for (let o = b.parent; o && ex.includes(o); o = o.parent) d++; return d; };
@@ -616,6 +686,7 @@ class SpringBones {
     const steps = Math.max(n, this.joints.some(j => !j.init) ? 1 : 0);
     if (!steps) return;
     this.col = p.collide ? colliderOf(this.rig, uPM) : null;
+    if (this.col) fillContactOpt(this.cOpt, p, uPM, uPM * MAX_PUSH_M);   // mọi spring-bone (tóc lẫn váy / áo) dùng cùng cách phản xạ mượt
     if (p.sway > 0 || this.strand) { this.time += n * this.h; this.side.setFromMatrixColumn(this.rig.model.matrixWorld, 0).normalize(); }
     for (let s = 0; s < steps; s++) for (const j of this.joints) this.joint(j, uPM, s < n);
   }
@@ -637,11 +708,21 @@ class SpringBones {
     if (p.sway > 0) next.addScaledVector(this.side, clamp(p.sway, 0, 1) * 0.5 * stiffN * Math.sin(2 * Math.PI * this.hz * this.time - j.depth * 0.6));   // vẫy: lực ngang theo sin, tỉ lệ với độ cứng nên góc vẫy ~ 25° ở sway = 100%
     const fix = () => { _d.subVectors(next, head); if (_d.lengthSq() < 1e-14) _d.copy(rest); next.copy(head).addScaledVector(_d.normalize(), j.len); };
     fix();
-    if (this.col) {   // va chạm mesh thân: độ sâu tối thiểu đo một lần từ vị trí đích lúc khởi tạo (đồ ôm sát không bị đẩy phồng, đồ rộng giữ lớp đệm)
-      if (j.req === undefined) { const t = V().copy(head).addScaledVector(rest, j.len), d = this.col.probe(t.x, t.y, t.z, this.strand); j.req = Math.min(MARGIN_M * uPM * clamp(p.body === undefined ? 1 : p.body, 0.5, 2), d - SLACK_M * uPM); }
-      if (this.col.pushVec(next, j.req, uPM * MAX_PUSH_M, this.strand)) fix();
+    let hv = null;   // vận tốc mới sau va chạm (tóc / đuôi): phản xạ mượt thay cho "chiếu ra rồi để Verlet tự hiểu"
+    if (this.col) {   // va chạm mesh thân + áo: độ sâu tối thiểu đo một lần từ vị trí đích lúc khởi tạo (đồ ôm sát không bị đẩy phồng, đồ rộng giữ lớp đệm)
+      const body = clamp(p.body === undefined ? 1 : p.body, 0.5, 2);
+      const nh = this.strand;   // tóc / đuôi bỏ qua mesh đầu (noHead); đồ khác thì tính cả đầu
+      if (j.req === undefined) { const t = V().copy(head).addScaledVector(rest, j.len), d = this.col.contact(t.x, t.y, t.z, nh); j.req = Math.min(MARGIN_M * uPM * body, d - SLACK_M * uPM); }
+      const d = this.col.contact(next.x, next.y, next.z, nh);
+      if (this.col.hit >= 0) {
+        const n = this._cn, v = this._cv, out = this._co;
+        n[0] = this.col.nx; n[1] = this.col.ny; n[2] = this.col.nz; v[0] = next.x - j.cur.x; v[1] = next.y - j.cur.y; v[2] = next.z - j.cur.z;
+        const k = contactResolve(v, n, d, j.req, this.cOpt, out);
+        if (k >= 0) { if (k > 0) { next.x += n[0] * k; next.y += n[1] * k; next.z += n[2] * k; fix(); } hv = out; }
+      }
     }
     j.prev.copy(j.cur); j.cur.copy(next);
+    if (hv) j.prev.set(j.cur.x - hv[0], j.cur.y - hv[1], j.cur.z - hv[2]);
     // áp góc quay: xoay hướng đuôi pose gốc → hướng mới (trong không gian xương cha)
     const dirP = V().subVectors(next, head).normalize().applyQuaternion(pq.clone().invert());
     const restP = j.tail.clone().normalize().applyQuaternion(j.restQ);
