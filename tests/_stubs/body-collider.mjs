@@ -33,24 +33,14 @@ const col = {
   version: 0, hasRest: true,
   update() { return true; },
   restProbe(x, y, z) { return localSD(x, y, z, 0, 0); },
-  hit: 1, nx: 0, ny: 1, nz: 0,
-  restContact(x, y, z) { return localSD(x, y, z, 0, 0); },
-  contact(x, y, z) {   // bản mượt của probe: ở đây thân giả đã là SDF trơn nên trùng probe; ghi thêm pháp tuyến thế giới
-    _v.set(x, y, z).applyMatrix4(BODY.Minv);
-    const sd = localSD(_v.x, _v.y, _v.z), n = grad(_v.x, _v.y, _v.z), e = BODY.M.elements;
-    col.nx = e[0] * n[0] + e[4] * n[1] + e[8] * n[2]; col.ny = e[1] * n[0] + e[5] * n[1] + e[9] * n[2]; col.nz = e[2] * n[0] + e[6] * n[1] + e[10] * n[2];
-    return sd;
-  },
   probe(x, y, z) { _v.set(x, y, z).applyMatrix4(BODY.Minv); return localSD(_v.x, _v.y, _v.z); },
   pushVec(v, req, maxPush) {
     _v.copy(v).applyMatrix4(BODY.Minv);
     const sd = localSD(_v.x, _v.y, _v.z);
     if (sd >= req) return false;
     const n = grad(_v.x, _v.y, _v.z), amt = Math.min(req - sd, maxPush), e = BODY.M.elements;
-    col.nx = e[0] * n[0] + e[4] * n[1] + e[8] * n[2]; col.ny = e[1] * n[0] + e[5] * n[1] + e[9] * n[2]; col.nz = e[2] * n[0] + e[6] * n[1] + e[10] * n[2];   // như collider thật: pushVec để lại pháp tuyến ở col.nx/ny/nz
-    v.x += col.nx * amt; v.y += col.ny * amt; v.z += col.nz * amt;
+    v.x += (e[0] * n[0] + e[4] * n[1] + e[8] * n[2]) * amt; v.y += (e[1] * n[0] + e[5] * n[1] + e[9] * n[2]) * amt; v.z += (e[2] * n[0] + e[6] * n[1] + e[10] * n[2]) * amt;
     return true;
   }
 };
-col.pushSmooth = col.pushVec;
 export const getBodyCollider = () => col;

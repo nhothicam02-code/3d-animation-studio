@@ -50,30 +50,6 @@ class Hash {
     }
     return best;
   }
-  /** Như nearest nhưng NỘI SUY: khoảng cách có dấu + pháp tuyến lấy trung bình có trọng số (Gauss, s2 = σ²) của các mẫu quanh điểm hỏi, chỉ tính mẫu cùng phía với mẫu gần nhất (cos > 0,35)
-   *  → pháp tuyến / khoảng cách đổi liên tục khi tóc trượt trên mặt (không nhảy giữa các mẫu cách nhau ~1,5 cm). Ghi out = [d, nx, ny, nz]; trả mẫu gần nhất (−1 nếu không có). */
-  smooth(pos, nrm, x, y, z, s2, out) {
-    const near = this.nearest(pos, x, y, z);
-    if (near < 0) return -1;
-    const n0x = nrm[3 * near], n0y = nrm[3 * near + 1], n0z = nrm[3 * near + 2];
-    const e0x = pos[3 * near] - x, e0y = pos[3 * near + 1] - y, e0z = pos[3 * near + 2] - z, bd = e0x * e0x + e0y * e0y + e0z * e0z;
-    const inv = 1 / this.cell, cx = Math.floor(x * inv), cy = Math.floor(y * inv), cz = Math.floor(z * inv), head = this.head, next = this.next, c2 = this.cell * this.cell, cut = 9 * s2, k = -0.5 / s2;
-    let sw = 0, sd = 0, sx = 0, sy = 0, sz = 0;
-    for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (let dz = -1; dz <= 1; dz++) {
-      for (let s = head[Hash.key(cx + dx, cy + dy, cz + dz)]; s >= 0; s = next[s]) {
-        const ex = pos[3 * s] - x, ey = pos[3 * s + 1] - y, ez = pos[3 * s + 2] - z, d2 = ex * ex + ey * ey + ez * ez;
-        if (d2 >= c2 || d2 - bd > cut) continue;
-        const nx = nrm[3 * s], ny = nrm[3 * s + 1], nz = nrm[3 * s + 2];
-        if (nx * n0x + ny * n0y + nz * n0z < 0.35) continue;
-        const w = Math.exp((d2 - bd) * k);
-        sw += w; sd -= w * (ex * nx + ey * ny + ez * nz); sx += w * nx; sy += w * ny; sz += w * nz;   // (p − s)·n = −e·n
-      }
-    }
-    const l = Math.hypot(sx, sy, sz);
-    if (!(sw > 0) || l < 1e-6) { out[0] = -(e0x * n0x + e0y * n0y + e0z * n0z); out[1] = n0x; out[2] = n0y; out[3] = n0z; return near; }
-    out[0] = sd / sw; out[1] = sx / l; out[2] = sy / l; out[3] = sz / l;
-    return near;
-  }
 }
 
 export class BodyCollider {
@@ -84,7 +60,6 @@ export class BodyCollider {
     this.rp = null; this.rn = null; this.restUpm = 1;               // mẫu ở dáng gốc (hệ toạ độ rig.rest)
     this.hash = new Hash(); this.hashNH = new Hash(); this.rhash = new Hash(); this.rhashNH = new Hash(); this.isHead = new Uint8Array(0);   // hashNH: lưới không có mẫu thuộc đầu (tóc / đuôi không va chạm với đầu)
     this.hit = -1; this.nx = 0; this.ny = 1; this.nz = 0;          // kết quả của probe() gần nhất
-    this._sm = new Float64Array(4); this.upm = 1;                   // đệm cho contact() (nội suy mượt); upm = đơn vị thế giới / mét của khung gần nhất
     this.build();
   }
   collect() {
@@ -248,7 +223,7 @@ export class BodyCollider {
   /** Cập nhật mẫu thân theo xương hiện tại. Mỗi khung chỉ làm một lần (nhiều món đồ dùng chung). uPM = đơn vị thế giới / mét. */
   update(uPM, frame) {
     if (this.frame === frame && this.ok) return true;
-    this.frame = frame; this.upm = uPM || 1;
+    this.frame = frame;
     if (this.ok) {   // Body Shape vừa sửa đỉnh? → dựng lại khi hết kéo 0,25 s
       const now = performance.now(), dirty = this.sets.some(s => s.mesh.geometry.attributes.position.version !== s.ver && s.ver !== undefined);
       for (const s of this.sets) if (s.ver === undefined) s.ver = s.mesh.geometry.attributes.position.version;
@@ -306,33 +281,6 @@ export class BodyCollider {
     const k = Math.min(req - d, maxPush);   // giới hạn mỗi lần đẩy: lệch đo đạc cũng không hất vải / tóc đi xa
     v.x += this.nx * k; v.y += this.ny * k; v.z += this.nz * k;
     return true;
-  }
-  /** Như pushVec nhưng đo bằng contact() (nội suy mượt): khoảng cách + pháp tuyến đổi LIÊN TỤC khi vải trượt trên mặt thân → không còn rung lên xuống ở ranh giới giữa hai mẫu.
-   *  Dùng với khoảng cách gốc đo bằng restContact (cùng cách nội suy). Pháp tuyến để ở this.nx/ny/nz. */
-  pushSmooth(v, req, maxPush = Infinity, noHead = false) {
-    const d = this.contact(v.x, v.y, v.z, noHead);
-    if (this.hit < 0 || !(d < req)) return false;
-    const k = Math.min(req - d, maxPush);
-    v.x += this.nx * k; v.y += this.ny * k; v.z += this.nz * k;
-    return true;
-  }
-  /** Như probe nhưng NỘI SUY MƯỢT giữa các mẫu lân cận (σ ≈ 1/6 bán kính tìm = 1 cm): khoảng cách + pháp tuyến đổi liên tục khi tóc trượt / dội trên mặt thân hoặc áo.
-   *  Pháp tuyến (đã chuẩn hoá) để ở this.nx/ny/nz, mẫu gần nhất ở this.hit. Infinity nếu không có mặt nào trong ~6 cm. */
-  contact(x, y, z, noHead) {
-    const h = noHead ? this.hashNH : this.hash, sg = h.cell / 6, o = this._sm;
-    const s = h.smooth(this.wp, this.wn, x, y, z, sg * sg, o);
-    this.hit = s;
-    if (s < 0) return Infinity;
-    this.nx = o[1]; this.ny = o[2]; this.nz = o[3];
-    return o[0];
-  }
-  /** Như contact nhưng ở DÁNG GỐC (cùng cách nội suy để khoảng cách gốc và khoảng cách hiện tại so được với nhau). Infinity nếu không đo được. */
-  restContact(x, y, z, noHead) {
-    if (!this.hasRest || !this.rp) return Infinity;
-    if (noHead && this.restNH) { this.rhashNH.build(this.rp, this.n, REACH * this.restUpm, this.isHead); this.restNH = false; }
-    const h = noHead ? this.rhashNH : this.rhash, sg = h.cell / 6;
-    const s = h.smooth(this.rp, this.rn, x, y, z, sg * sg, this._sm);
-    return s < 0 ? Infinity : this._sm[0];
   }
   /** Như probe nhưng ở DÁNG GỐC (hệ toạ độ rig.rest, đơn vị rest). Infinity nếu không đo được. */
   restProbe(x, y, z, noHead) { return this.hasRest ? this.restProbeRaw(x, y, z, noHead) : Infinity; }

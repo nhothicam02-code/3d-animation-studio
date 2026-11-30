@@ -131,7 +131,6 @@ details.pc[open]>summary{border-bottom:1px solid var(--line)}
       <div class="row" style="margin-top:8px"><div style="flex:1"><label>Vẫy / bay nhẹ tự nhiên <span id="phSwayV"></span></label><input type="range" id="phSway" min="0" max="100" step="1"></div></div>
       <div id="phStrandRow" style="display:none;margin-top:8px">
         <div class="row"><div style="flex:2"><label title="Cho vùng gần gốc (tóc mái, mảnh sát trán) đung đưa theo vật lý. 0 = gốc ghim cứng như cũ. Cao quá khi quay đầu mạnh có thể lộ da đầu.">Độ thoáng gốc / tóc mái <span id="phFreeV"></span></label><input type="range" id="phFree" min="0" max="100" step="1"></div><label style="display:flex;gap:6px;align-items:center;margin:0" title="Đổi đầu được ghim vào xương (khi đồ nhập vào bị ghim nhầm đầu)"><input type="checkbox" id="phFlip"> Đảo đầu gốc</label></div>
-        <div class="row" style="margin-top:8px"><div style="flex:1"><label title="Khi tóc chạm áo / vai / lưng: tóc không xuyên qua được, trượt dọc theo bề mặt và chỉ dội rất nhẹ. 0% = chạm là dính êm, 100% = dội nhiều nhất (vẫn nhẹ, hệ số phản xạ ≤ 0,25). Tóc luôn chậm dần trước khi chạm nên không đập giật.">Độ dội khi tóc chạm áo / thân <span id="phBounceV"></span></label><input type="range" id="phBounce" min="0" max="100" step="1"></div></div>
       </div>
       <div class="note" id="phNote"></div>
     </div>
@@ -354,7 +353,6 @@ function fillPhys(g) {
   $('phDrag').value = Math.round(P.drag * 100); $('phDragV').textContent = Math.round(P.drag * 100) + '%';
   $('phReach').value = Math.round(P.reach * 100); $('phReachV').textContent = Math.round(P.reach * 100) + ' cm';
   $('phSway').value = Math.round((P.sway || 0) * 100); $('phSwayV').textContent = Math.round((P.sway || 0) * 100) + '%'; $('phFlip').checked = !!P.flip;
-  { const bv = P.bounce === undefined ? 0.1 : P.bounce; $('phBounce').value = Math.round(bv * 100); $('phBounceV').textContent = Math.round(bv * 100) + '%'; }
   { const fv = P.rootFree === undefined ? 0.45 : P.rootFree; $('phFree').value = Math.round(fv * 100); $('phFreeV').textContent = Math.round(fv * 100) + '%'; }
   $('phCol').checked = P.collide !== false;
   { const bv = P.body === undefined ? 1 : P.body; $('phBody').value = Math.round(bv * 100); $('phBodyV').textContent = Math.round(bv * 100) + '%'; }
@@ -381,7 +379,6 @@ $('phMode').onchange = e => setPhys({mode: e.target.value});
 $('phSway').oninput = e => setPhys({sway: e.target.value / 100});
 $('phFlip').onchange = e => setPhys({flip: e.target.checked});
 $('phFree').oninput = e => setPhys({rootFree: e.target.value / 100});
-$('phBounce').oninput = e => setPhys({bounce: e.target.value / 100});
 $('phStiff').oninput = e => setPhys({stiff: e.target.value / 100});
 $('phWeight').oninput = e => setPhys({weight: e.target.value / 100});
 $('phDrag').oninput = e => setPhys({drag: e.target.value / 100});
