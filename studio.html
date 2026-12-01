@@ -607,12 +607,26 @@ const _cBox=new THREE.Box3(),_cSz=new THREE.Vector3(),_cCt=new THREE.Vector3(),_
 function camSubject(id){
  const r=R[id];if(!r||!r.g||r.lt)return null;   /* đối tượng hợp lệ cho camera */const g=r.g;g.updateMatrixWorld(true);
  _cBox.setFromObject(g);if(_cBox.isEmpty())return null;_cBox.getSize(_cSz);_cBox.getCenter(_cCt);
- const k=g.scale.y.toFixed(4);if(!r.cs||r.cs.k!==k)r.cs={k,h:Math.max(.05,_cSz.y),w:Math.max(.05,Math.max(_cSz.x,_cSz.z)),m:Math.max(.05,_cSz.x,_cSz.y,_cSz.z)};
- const S={prop:!!r.prop,cx:_cCt.x,cy:_cCt.y,cz:_cCt.z,h:r.cs.h,w:r.cs.w,m:r.cs.m,hx:_cCt.x,hy:_cCt.y,hz:_cCt.z,fx:0,fz:1};
+ const k=g.scale.y.toFixed(4)+(r.hd?'h':'b');
+ if(!r.cs||r.cs.k!==k){
+  /* Nhân vật: đo chiều cao theo xương đầu (ổn định, không phụ thuộc bounding box skinned mesh / tư thế lúc đo). Không có xương đầu mới dùng bbox. */
+  if(!r.prop&&r.hd){r.hd.getWorldPosition(_cHd);const base=g.getWorldPosition(new THREE.Vector3()).y,h=Math.max(.3,_cHd.y-base+(+r.hh||.22)*g.scale.y);
+   r.cs={k,h,w:h*.4,m:h}}
+  else r.cs={k,h:Math.max(.05,_cSz.y),w:Math.max(.05,Math.max(_cSz.x,_cSz.z)),m:Math.max(.05,_cSz.x,_cSz.y,_cSz.z)}}
+ const S={id,prop:!!r.prop,cx:_cCt.x,cy:_cCt.y,cz:_cCt.z,h:r.cs.h,w:r.cs.w,m:r.cs.m,hx:_cCt.x,hy:_cCt.y,hz:_cCt.z,fx:0,fz:1};
  if(!S.prop){S.hy=_cBox.max.y-S.h*.07;S.hx=_cCt.x;S.hz=_cCt.z;
   if(r.hd){r.hd.getWorldPosition(_cHd);S.hx=_cHd.x;S.hz=_cHd.z;S.hy=_cHd.y+(+r.hh||.22)*g.scale.y*.45}}
  g.getWorldQuaternion(_cQt);_cFw.set(0,0,1).applyQuaternion(_cQt);const L=Math.hypot(_cFw.x,_cFw.z);if(L>1e-3){S.fx=_cFw.x/L;S.fz=_cFw.z/L}
  return S}
+/* Tránh xuyên qua / bị che bởi nhân vật khác: thử xoay camera quanh đối tượng (0, ±12°, ±24°…) lấy góc nhỏ nhất mà camera không nằm trong người khác và tia nhìn tới điểm nhắm không đi qua người khác. */
+function camBlockers(S){const a=[];for(const k in R){if(k===S.id)continue;const r=R[k];if(!r||!r.g||r.lt||r.prop)continue;const g=r.g,p=g.getWorldPosition(new THREE.Vector3()),h=(r.cs&&r.cs.h)||1.7,w=(r.cs&&r.cs.w)||.5;a.push({x:p.x,z:p.z,y0:p.y,y1:p.y+h,r:Math.max(.2,w*.5)+.08})}return a}
+function camHit(B,px,py,pz,ax,az_){ /* đoạn camera→điểm nhắm (xz) cắt trụ của người khác? */
+ for(const b of B){const dx=ax-px,dz=az_-pz,L2=dx*dx+dz*dz;let t=L2>1e-9?((b.x-px)*dx+(b.z-pz)*dz)/L2:0;t=Math.min(1,Math.max(0,t));
+  const cx=px+dx*t-b.x,cz=pz+dz*t-b.z;if(cx*cx+cz*cz<b.r*b.r&&py>b.y0-.1&&py<b.y1+.3)return true}return false}
+function camClear(S,az,dist,ay,hOff,lat,B){
+ const ca=Math.cos(az),sa=Math.sin(az),dx=S.fx*ca+S.fz*sa,dz=-S.fx*sa+S.fz*ca,rx=dz,rz=-dx;
+ const px=S.hx+dx*dist+rx*lat,pz=S.hz+dz*dist+rz*lat,py=ay+hOff;
+ return !camHit(B,px,py,pz,S.hx+rx*0,S.hz+rz*0)}
 /* Tư thế camera của một clip tại thời điểm tt → o={p,a,fov,roll} */
 function camPose(c,tt,o){
  const free=c.shot==='free'&&Array.isArray(c.fp)&&Array.isArray(c.fa)&&c.fp.length>2&&c.fa.length>2,S=free?{prop:1,fx:0,fz:1,hx:+c.fa[0],hz:+c.fa[2],cy:+c.fa[1],m:1,w:1,h:1}:camSubject(c.target);if(!S)return false;
@@ -636,6 +650,9 @@ function camPose(c,tt,o){
   case'pulse':dist*=1-.06*I*Math.pow(Math.max(0,Math.sin(tt*Math.PI*2*1.2)),8);break;
   case'drift':lat+=nz(.25,8)*.08*d*I;vy+=nz(.2,9)*.04*V*I;roll=nz(.15,10)*.5*I*D2R;break}
  dist=Math.max(dist,d*.15);
+ if(!free&&!S.prop&&S.id){const B=camBlockers(S);if(B.length){const base=az,hh=ay+hOff+vy;let best=null;
+   for(let i=0;i<=15&&best===null;i++){for(const sg of(i?[1,-1]:[1])){const t=base+sg*i*.2094;if(camClear(S,t,dist,hh,0,lat,B)){best=t;break}}}
+   if(best!==null)az=best}}
  const ca=Math.cos(az),sa=Math.sin(az),dx=S.fx*ca+S.fz*sa,dz=-S.fx*sa+S.fz*ca,rx=dz,rz=-dx;   // dx,dz: hướng từ mặt ra camera · rx,rz: phải màn hình
  o.a.set(S.hx+rx*(lat+jx),ay+jy,S.hz+rz*(lat+jx));
  o.p.set(S.hx+dx*dist+rx*(lat+jx*.5),ay+hOff+vy+jy*.5,S.hz+dz*dist+rz*(lat+jx*.5));
