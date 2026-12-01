@@ -618,7 +618,9 @@ function camSubject(id){
   else r.cs={k,h:Math.max(.05,_cSz.y),w:Math.max(.05,Math.max(_cSz.x,_cSz.z)),m:Math.max(.05,_cSz.x,_cSz.y,_cSz.z)}}
  const S={id,prop:!!r.prop,cx:_cCt.x,cy:_cCt.y,cz:_cCt.z,h:r.cs.h,w:r.cs.w,m:r.cs.m,hx:_cCt.x,hy:_cCt.y,hz:_cCt.z,fx:0,fz:1};
  if(!S.prop){S.hy=_cBox.max.y-S.h*.07;S.hx=_cCt.x;S.hz=_cCt.z;
-  if(r.hd){r.hd.getWorldPosition(_cHd);S.hx=_cHd.x;S.hz=_cHd.z;S.hy=_cHd.y+(+r.hh||.22)*g.scale.y*.45}}
+  if(r.hd){r.hd.getWorldPosition(_cHd);S.hx=_cHd.x;S.hz=_cHd.z;S.hy=_cHd.y+(+r.hh||.22)*g.scale.y*.45;
+   /* Tâm thân = nửa chiều cao đo theo xương đầu (không dùng tâm bbox skinned mesh: bbox cache sai khi nhân vật chưa có clip → cảnh “Toàn cảnh” ngắm lệch, không thấy người) */
+   S.cy=g.getWorldPosition(_cHd).y+S.h*.5}}
  g.getWorldQuaternion(_cQt);_cFw.set(0,0,1).applyQuaternion(_cQt);const L=Math.hypot(_cFw.x,_cFw.z);if(L>1e-3){S.fx=_cFw.x/L;S.fz=_cFw.z/L}
  return S}
 /* Tránh xuyên qua / bị che bởi nhân vật khác: thử xoay camera quanh đối tượng (0, ±12°, ±24°…) lấy góc nhỏ nhất mà camera không nằm trong người khác và tia nhìn tới điểm nhắm không đi qua người khác. */
