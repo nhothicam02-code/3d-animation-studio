@@ -217,3 +217,19 @@ Mỗi vùng ở “Tỉ lệ cơ thể” (Cơ thể gốc) và “Tỉ lệ xư
 - Chỉ sửa đỉnh mesh, xương và animation vẫn nguyên. Hạn chế: bàn tay / bàn chân vẫn xoay quanh khớp gốc, nên kéo dài tay / chân rất nhiều rồi gập cổ tay / cổ chân mạnh thì khớp hơi lệch. Hông chỉ co giãn quanh điểm (không dời phần khác).
 - Kiểm thử không cần trình duyệt: `node tests/body-shape.test.mjs`.
 File thay đổi: js/body-shape.js, custom.html và studio.html (chỉ đổi `?v=shape2` để trình duyệt nạp bản mới), tests/body-shape.test.mjs (MỚI).
+
+## 🪄 Kịch bản AI trong Film Studio (ý tưởng → cảnh)
+
+Tab **Kịch bản AI** (cạnh tab Nguồn) biến một đoạn ý tưởng thành các cảnh có sẵn nhân vật, hành động, camera, hiệu ứng, thoại và nhạc — dùng đúng thư viện của bạn.
+
+### Cách dùng
+1. Gõ ý tưởng, chọn số cảnh (và tổng số giây nếu muốn).
+2. **Không cần API key:** bấm “📋 Sao chép prompt”, dán vào Claude / ChatGPT, rồi dán JSON trả về vào ô bên dưới và bấm “✚ Tạo cảnh từ JSON”.
+   *(Tùy chọn, nâng cao)* nhập API key Anthropic và bấm “🪄 Tạo bằng Claude” (key chỉ lưu trong localStorage, như token GitHub).
+3. Studio thêm cảnh mới vào cuối (hoặc thay toàn bộ nếu tick ô “Thay toàn bộ”). Mục AI bịa ra ngoài danh mục sẽ bị bỏ và liệt kê trong phần cảnh báo.
+4. Bấm “🎙 Tạo giọng & căn lại” để sinh giọng và dời timeline theo độ dài thoại, rồi “💬 Tự tạo / cập nhật phụ đề”.
+
+### Giới hạn
+- AI chỉ **sắp đặt** bằng những gì bạn có (nhân vật, clip, FX, âm thanh); nó không tự tạo chuyển động mới.
+- Camera chỉ nhắm vào nhân vật (clip camera hiện có); chưa đặt ảnh/video nền từ thư viện.
+- Logic nằm ở `js/script-kit.js`, có test: `node tests/script-kit.test.mjs`.

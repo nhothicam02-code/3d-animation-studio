@@ -63,6 +63,7 @@ import {clone as skClone} from 'three/addons/utils/SkeletonUtils.js';
 import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
 import * as K from './js/character-kit.js?v=phys13';
 import * as FX from './js/fx-kit.js';
+import * as SKIT from './js/script-kit.js?v=ai1';
 import * as SK from './js/skin-kit.js';
 import * as BS from './js/body-shape.js?v=shape2';
 import * as ENVK from './js/env-kit.js?v=pzoom3';
@@ -990,7 +991,45 @@ function envClick(el,s){
  return false}
 
 /* ---------- Panel ---------- */
-const TABS=[['src','Nguồn'],['audio','Âm thanh'],['chars','Nhân vật'],['env','Bối cảnh'],['light','Ánh sáng'],['fx','✨ Hiệu ứng'],['cam','🎥 Camera'],['clip','Clip'],['expr','😀 Biểu cảm'],['props','Thuộc tính'],['scene','Cảnh'],['film','Phim']];
+const TABS=[['src','Nguồn'],['ai','🪄 Kịch bản AI'],['audio','Âm thanh'],['chars','Nhân vật'],['env','Bối cảnh'],['light','Ánh sáng'],['fx','✨ Hiệu ứng'],['cam','🎥 Camera'],['clip','Clip'],['expr','😀 Biểu cảm'],['props','Thuộc tính'],['scene','Cảnh'],['film','Phim']];
+
+/* ---------- 🪄 Kịch bản AI: ý tưởng → JSON → cảnh (logic thuần ở js/script-kit.js) ---------- */
+const AI=(()=>{let key='',model='';try{key=localStorage.getItem('3dis.ai.key')||'';model=localStorage.getItem('3dis.ai.model')||''}catch{}return{brief:'',n:'3',total:'0',json:'',replace:false,key,model:model||'claude-sonnet-5-5',msg:'',busy:false}})();
+const aiCat=()=>SKIT.buildCatalog({characters:manifest.characters,custom,animations:manifest.animations,fx:FX.FX,audio:media.filter(m=>m.lib&&m.type==='aud')});
+const aiOpts=()=>({scenes:Math.min(12,Math.max(1,parseInt(AI.n)||3)),total:Math.max(0,parseInt(AI.total)||0),lang:'vi'});
+const aiMsg=m=>{AI.msg=m;const e=$('aiMsg');if(e)e.textContent=m};
+function aiPanel(){return '<div class="hint">Gõ ý tưởng → AI viết kịch bản JSON (dùng đúng nhân vật, clip, hiệu ứng, âm thanh có trong thư viện của bạn) → Studio tự dựng thành cảnh: nhân vật, hành động, camera, FX, thoại, nhạc.</div>'
+ +'<label>Ý tưởng / cốt truyện</label><textarea data-ai="brief" rows="5" style="width:100%" placeholder="VD: Cô Mai đi dưới mưa, gặp bạn cũ, hai người chào nhau rồi cùng bước đi…">'+esc(AI.brief)+'</textarea>'
+ +'<div class="r"><div><label>Số cảnh</label><input type="text" inputmode="numeric" data-ai="n" value="'+esc(AI.n)+'"></div><div><label>Tổng giây (0 = tự do)</label><input type="text" inputmode="numeric" data-ai="total" value="'+esc(AI.total)+'"></div></div>'
+ +'<label class="chk" style="margin-top:6px"><input type="checkbox" data-ai="replace"'+(AI.replace?' checked':'')+'> Thay toàn bộ cảnh hiện có (bỏ chọn = thêm vào cuối)</label>'
+ +'<label>Dùng chatbot bất kỳ (Claude, ChatGPT, Gemini… — không cần API key)</label><button data-act="aicopy" class="pri" style="width:100%">📋 Sao chép prompt (kèm danh mục của bạn)</button>'
+ +'<textarea data-ai="json" rows="6" style="width:100%;margin-top:6px" placeholder="Dán JSON AI trả về vào đây…">'+esc(AI.json)+'</textarea><button data-act="aiapply" style="width:100%;margin-top:6px">✚ Tạo cảnh từ JSON</button>'
+ +'<details style="margin-top:10px"><summary style="cursor:pointer">Nâng cao · Gọi Claude API trực tiếp (cần API key, có thể bỏ qua)</summary><input type="password" data-ai="key" autocomplete="off" placeholder="API key (sk-ant-…)" value="'+esc(AI.key)+'"><input type="text" data-ai="model" value="'+esc(AI.model)+'" style="margin-top:6px"><button data-act="aigen" class="pri" style="width:100%;margin-top:6px">🪄 Tạo bằng Claude</button>'
+ +'<div class="hint">Key chỉ lưu trong localStorage của trình duyệt này (như token GitHub) và gửi thẳng tới api.anthropic.com. Có chi phí theo lượt gọi; đừng dùng trên máy dùng chung.</div></details>'
+ +'<div class="hint" id="aiMsg" style="white-space:pre-wrap;margin-top:8px">'+esc(AI.msg)+'</div>'}
+async function aiBuild(text){
+ const res=SKIT.normalize(SKIT.extractJSON(text),aiCat(),{uid,CAMD,fxDefaults:FX.fxDefaults,fxDur:FX.defaultDur,estDur,lang:'vi'});
+ if(AI.replace&&!confirm('Thay toàn bộ '+P.scenes.length+' cảnh hiện có bằng '+res.scenes.length+' cảnh mới? (Có thể hoàn tác bằng Ctrl+Z)'))return aiMsg('Đã huỷ.');
+ pause();const first=AI.replace?0:P.scenes.length;if(AI.replace)P.scenes=[];P.scenes.push(...res.scenes);
+ ensure(P);si=first;sel=null;touch();renderAll();await loadScene();
+ aiMsg('✓ Đã tạo '+res.scenes.length+' cảnh'+(res.title?' cho “'+res.title+'”':'')+'.'+(res.warnings.length?'\n⚠ '+res.warnings.join('\n⚠ '):'')+'\nBước tiếp: bấm “🎙 Tạo giọng & căn lại” (thanh timeline), rồi “💬 Tự tạo / cập nhật phụ đề” ở tab Nguồn.')}
+async function aiAct(act){
+ if(AI.busy)return;
+ try{
+  if(act==='aiapply')return await aiBuild(AI.json);
+  if(!AI.brief.trim())return aiMsg('Hãy nhập ý tưởng trước.');
+  const prompt=SKIT.buildPrompt(AI.brief,aiCat(),aiOpts());
+  if(act==='aicopy'){await navigator.clipboard.writeText(prompt);return aiMsg('✓ Đã sao chép prompt ('+prompt.length+' ký tự). Dán vào Claude / ChatGPT, rồi dán JSON trả về vào ô bên dưới và bấm “Tạo cảnh từ JSON”.')}
+  if(act==='aigen'){
+   if(!AI.key.trim())return aiMsg('Nhập API key trước (hoặc dùng Cách 1).');
+   try{localStorage.setItem('3dis.ai.key',AI.key.trim());localStorage.setItem('3dis.ai.model',AI.model.trim())}catch{}
+   AI.busy=true;aiMsg('⏳ Đang nhờ Claude viết kịch bản…');
+   const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':AI.key.trim(),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:AI.model.trim(),max_tokens:8000,messages:[{role:'user',content:prompt}]})});
+   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));
+   AI.json=(j.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('\n');
+   const ta=document.querySelector('[data-ai="json"]');if(ta)ta.value=AI.json;
+   await aiBuild(AI.json)}
+ }catch(e){aiMsg('Lỗi: '+e.message)}finally{AI.busy=false}}
 function customCard(c){const th=String(c.thumbnail||'').replace(/^\.\//,''),ep=th.split('/').map(encodeURIComponent).join('/'),tip=esc(c.name+' · '+(c.items||0)+' món đồ · gốc: '+(c.base||''));
  return '<button class="cd" data-addc="'+esc(c.id)+'" title="'+tip+'">'+(th?'<img alt="" src="./'+esc(ep)+'" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=\''+esc(LRAW()+ep)+'\'}else this.style.visibility=\'hidden\'">':'<div class="ic">✦</div>')+'<b>✦ '+esc(c.name)+'</b></button>'}
 function renderAll(){renderStrip();renderTabs();renderPanel();renderTL();$('pn').textContent=P.name}
@@ -1040,6 +1079,7 @@ function renderPanel(){const s=sc();let h='';if(tab==='props'&&stype()==='cam'){
  if(tab==='clip')h=clipPanel();
  if(tab==='props'){const it=cur(),ty=stype();h=it?(ty==='light'?lightFields(it):ty==='fx'?FX.fxFields(it):SCH[ty].filter(f=>!f.vis||f.vis(it))).map(f=>field(f[0],f[1],f[2],it[f[0]]??EXDEF[f[0]],f)).join('')+(ty==='char'?blinkHint(it):'')+(ty==='fx'&&FX.FX[it.fx]&&FX.FX[it.fx].note?'<div class="hint">'+esc(FX.FX[it.fx].note)+'</div>':'')+(ty==='txt'||ty==='dlg'?'<div class="r" style="margin-top:12px"><button class="pri" data-act="t2a">🔊 Chuyển thành audio</button><button data-act="test">▶ Nghe thử</button></div>':'')+(ty==='tts'?'<div class="hint">'+(srcOf(it)?'✓ Đã có file giọng (wav/mp3)'+(it.baked&&(it.baked.eng==='edge'?(it.baked.rate!==(+it.rate||1)||it.baked.pitch!==(+it.pitch||1)):it.baked.pitch!==(+it.pitch||1))?(it.baked.eng==='edge'?' — đã đổi tốc độ/cao độ: bấm ⚡ Tạo lại giọng':' — Piper không chỉnh được cao độ'):''):'Chưa có file giọng')+'</div><div class="r" style="margin-top:8px"><button class="pri" data-act="vgen">⚡ Tự tạo giọng (Edge → Piper)</button><button data-act="vup">⬆ Tải wav/mp3</button><button data-act="test">▶ Nghe thử</button></div><button data-act="msync" style="width:100%;margin-top:8px" title="Chép mọi thuộc tính của giọng này (trừ nội dung nói, thời điểm, độ dài và file âm thanh) sang các giọng khác của cùng nhân vật">🔗 Sao chép thuộc tính cho các giọng khác</button>':'')+'<button class="del" style="margin-top:12px;width:100%" data-act="del">Xóa mục này (Delete)</button>':'<div class="hint">Bấm một đối tượng trong khung video hoặc một khối trên timeline. Kéo đối tượng để dời, kéo chấm tím để xoay (giữ Shift để xoay theo bước 15°), kéo ô vuông góc dưới phải để phóng to/thu nhỏ. Giá trị chỉnh ở đây cập nhật ngay.</div>'}
  if(tab==='scene'){h='<label>Tên cảnh</label><input type="text" data-sc="name" value="'+esc(s.name)+'"><div class="r"><div><label>Thời lượng (s)</label><input type="number" min="1" data-sc="duration" value="'+s.duration+'"></div></div><button data-act="splitsc" style="width:100%;margin-top:8px" title="Chia cảnh này làm hai tại đường đỏ: phần trước giữ ở cảnh hiện tại, phần sau thành cảnh mới ngay kế bên">✂ Cắt cảnh tại vị trí hiện tại</button>'+bgUI(s)+'<label>Camera của cảnh này</label><div class="r"><button id="camS" class="pri">Lưu góc nhìn</button><button id="camA">Tự động</button></div><div class="hint">'+(s.cam?'Đã lưu góc camera riêng.':'Đang dùng camera tự động.')+' Kéo vào vùng trống trong khung để xoay camera, cuộn để zoom, rồi bấm “Lưu góc nhìn”.</div><label>Quản lý cảnh</label><div class="r"><button data-m="up">‹ Lên</button><button data-m="down">Xuống ›</button><button data-m="dup">Nhân bản</button><button class="del" data-m="del">Xóa</button></div>'}
+ if(tab==='ai'){h=aiPanel()}
  if(tab==='film'){const f=P.fmt;h='<label>Tên dự án</label><input type="text" data-pj="name" value="'+esc(P.name)+'"><label>Tỉ lệ khung hình</label><select data-f="aspect">'+opts(Object.keys(ASP),f.aspect)+'</select><label>Độ phân giải (cạnh ngắn, px)</label><select data-f="res">'+opts([480,720,1080,1440,2160].map(String),String(f.res))+'</select><label>FPS</label><select data-f="fps">'+opts([12,24,25,30,60].map(String),String(f.fps))+'</select><div class="hint">Khung tím là giới hạn hình ảnh khi xuất: '+f.w+'×'+f.h+'.</div><label>Bề mặt mô hình</label><label style="display:flex;gap:8px;align-items:center;margin:4px 0"><input type="checkbox" data-pj="smooth"'+(P.smooth?' checked':'')+'> Làm mượt (Smooth shading)</label><div class="r"><div><label>Góc làm mượt (độ)</label><input type="number" min="1" max="180" step="1" data-pj="smoothA" value="'+(P.smoothA||80)+'"></div></div><div class="hint">Bật để xoá các mặt phẳng / cạnh gãy của mô hình low-poly. Tăng góc = mượt hơn (cạnh cứng cũng bị làm tròn); giảm góc = giữ lại các cạnh gập rõ.</div><div class="r" style="margin-top:12px"><button id="snap" class="pri">📷 Chụp khung 3D (PNG)</button><button id="exp">Xuất JSON</button></div><div class="hint">File nguồn lưu trong trình duyệt này (IndexedDB), không nằm trong file JSON và không đồng bộ lên GitHub.</div>'}
  $('panel').innerHTML=h;$('panel').querySelectorAll('img[data-skp]').forEach(im=>{const p=im.dataset.skp;im.removeAttribute('data-skp');K.setSrc(im,p,()=>{im.style.visibility='hidden'})})}
 $('panel').addEventListener('dragstart',e=>{const c=e.target.closest('[data-mid]');if(c)e.dataTransfer.setData('text/mid',c.dataset.mid);const pc=e.target.closest('[data-addp]');if(pc)e.dataTransfer.setData('text/prop',pc.dataset.addp)});
@@ -1072,6 +1112,7 @@ $('panel').onclick=async e=>{const el=e.target,d=el.dataset,s=sc();
  if(b&&b.dataset.clip){clPick=b.dataset.clip;renderPanel();return}   // chỉ chọn (chưa thêm / thay): bấm nút bên trên để thực hiện
  const cg=el.closest('[data-clipgo]');if(cg){if(!cg.disabled)clipGo(cg.dataset.clipgo);return}   // b ở trên chỉ khớp data-add / data-addc / data-clip nên không bắt được data-clipgo
  if(d.act==='del')remove();
+ if(d.act&&d.act.startsWith('ai')){aiAct(d.act);return}
  if(d.act==='autosub')return void autoSubs();if(d.act==='msync')openMouthSync();if(d.act==='test')speak(cur());if(d.act==='vgen'){const it=cur();VOLD.clear();genVoice(it).then(()=>alignAfterVoice(it)).catch(()=>VOLD.clear())}if(d.act==='vup')$('fVoice').click();
  if(d.act==='est'){const it=cur();it.dur=estDur(it.text,it.rate);touch();renderTL();sync()}
  if(d.act==='t2a'){const it=cur();addItem('tts',{text:it.text,ch:((sc().chars.find(c=>c.name&&c.name===it.who)||{}).id)||'',lang:langOf(it),voice:it.voice||'',rate:it.rate??1,pitch:it.pitch??1,vol:it.vol??1,start:it.start,dur:estDur(it.text,1)});say('Đã tạo track giọng đọc — đang tạo file giọng…');{const n=cur();if(n&&n.type==='tts')genVoice(n)}setTimeout(()=>say(''),2500)}
@@ -1087,6 +1128,7 @@ $('panel').onclick=async e=>{const el=e.target,d=el.dataset,s=sc();
  if(el.id==='snap'){const o=renderer.domElement;renderer.setPixelRatio(1);renderer.setSize(P.fmt.w,P.fmt.h,false);gzG.visible=false;SB.visible=false;FXE.hideHelpers();{const co=fxCamOn();ENVE.render(renderer,tscene,camera,FXE);fxCamOff(co)}o.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=P.name+'.png';a.click()});layout();fxStep()}};
 /* chỉnh thông số realtime */
 $('panel').oninput=e=>{const el=e.target,d=el.dataset,s=sc();
+ if(d.ai!==undefined){AI[d.ai]=el.type==='checkbox'?el.checked:el.value;return}
  if(el.id==='fi'){importFiles([...el.files]);el.value='';return}
  if(el.id==='fm'){importModels([...el.files]);el.value='';return}
  if(el.id==='ffl'){importFiles([...el.files]).then(r=>{const m=r.find(x=>x.type==='img'||x.type==='vid');if(m){const f=s.floor||(s.floor={mid:'',size:20,rep:1,rot:0});f.mid=m.id;touch();renderPanel();apply()}});el.value='';return}

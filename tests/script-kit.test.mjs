@@ -1,0 +1,50 @@
+// Chạy: node tests/script-kit.test.mjs — kiểm tra js/script-kit.js (kịch bản AI → cảnh Studio).
+import assert from 'node:assert/strict';
+import * as SKIT from '../js/script-kit.js';
+
+let n = 0; const uid = () => 'id' + (++n);
+const cat = SKIT.buildCatalog({
+  characters: { 'Hero.glb': {} }, custom: [{ id: 'c1', name: 'Cô Mai', base: 'Girl.glb', dataPath: 'characters/custom/c1.json' }],
+  animations: [{ id: 'walk', name: 'Đi bộ', duration: 2.5, loop: true }, { id: 'wave', name: 'Vẫy tay', duration: 1.8, loop: false }],
+  fx: { rain: { name: 'Mưa' }, shake: { name: 'Rung', cam: true }, sky: { name: 'Sky', hidden: true } },
+  audio: [{ id: 'lib:m1', name: 'Nhạc buồn', dur: 30 }],
+});
+const ctx = { uid, CAMD: { target: '', shot: 'close', mv: 'none', fxk: 'none' }, fxDefaults: id => ({ fx: id, intensity: 1 }), fxDur: () => 3, estDur: t => Math.max(1, t.length * .08), lang: 'vi' };
+
+// 1) catalog: ẩn fx hidden, gộp custom + base
+assert.equal(cat.chars.length, 2); assert.deepEqual(cat.fx.map(f => f.id), ['rain', 'shake']);
+
+// 2) prompt chứa danh mục và ý tưởng
+const p = SKIT.buildPrompt('Cô Mai đi dưới mưa', cat, { scenes: 2 });
+assert.ok(p.includes('Cô Mai đi dưới mưa') && p.includes('walk | Đi bộ | 2.5') && p.includes('rain | Mưa | scene'));
+
+// 3) extractJSON: rào ```json, chữ thừa, dấu phẩy thừa
+const j = SKIT.extractJSON('Đây là kịch bản:\n```json\n{"scenes":[{"name":"A",}],}\n```\nChúc vui!');
+assert.equal(j.scenes[0].name, 'A');
+assert.throws(() => SKIT.extractJSON('không có json'), /Không tìm thấy/);
+
+// 4) normalize: map đúng định dạng Studio, cảnh báo mục sai, tránh chồng giờ
+const raw = { title: 'Thử', scenes: [{
+  name: 'Cảnh 1', duration: 5, bg: '#112233',
+  chars: [{ ref: 'A', character: 'co mai', x: -1 }, { ref: 'B', character: 'Hero' }, { ref: 'C', character: 'không có' }],
+  actions: [{ who: 'A', clip: 'Đi bộ', start: 0 }, { who: 'B', clip: 'vay tay', start: 1 }, { who: 'A', clip: 'bay lên' }],
+  camera: [{ target: 'A', shot: 'wide', start: 0, dur: 4 }, { target: 'B', shot: 'close', start: 2, dur: 3, move: 'push' }],
+  fx: [{ fx: 'rain', intensity: 2 }, { fx: 'bão' }],
+  speech: [{ who: 'A', text: 'Chào bạn', start: 0 }, { who: 'B', text: 'Chào lại', start: 0 }],
+  audio: [{ id: 'Nhạc buồn', dur: 99, vol: 2 }],
+}] };
+const r = SKIT.normalize(raw, cat, ctx), s = r.scenes[0];
+assert.equal(s.bg, '#112233'); assert.equal(s.chars.length, 2);
+assert.equal(s.chars[0].custom.id, 'c1'); assert.equal(s.chars[0].file, 'Girl.glb'); assert.equal(s.chars[1].file, 'Hero.glb');
+assert.equal(s.chars[0].clips[0].clip, 'walk'); assert.equal(s.chars[0].clips[0].dur, 2.5); assert.equal(s.chars[1].clips[0].clip, 'wave'); assert.equal(s.chars[1].clips[0].loop, false);
+const cams = s.tracks.find(t => t.items[0].type === 'cam').items;
+assert.equal(cams[1].start, 4, 'camera sau phải nối tiếp, không chồng'); assert.equal(cams[1].target, s.chars[1].id); assert.equal(cams[1].mv, 'push');
+const fx = s.tracks.find(t => t.items[0].type === 'fx').items[0]; assert.equal(fx.fx, 'rain'); assert.equal(fx.intensity, 2);
+const tts = s.tracks.find(t => t.items[0].type === 'tts').items; assert.ok(tts[1].start >= tts[0].start + tts[0].dur, 'thoại không chồng nhau'); assert.equal(tts[0].ch, s.chars[0].id);
+const au = s.tracks.find(t => t.items[0].type === 'aud').items[0]; assert.equal(au.media, 'lib:m1'); assert.equal(au.vol, 1); assert.equal(au.dur, 30);
+assert.ok(s.duration >= 30, 'thời lượng cảnh phải phủ hết khối âm thanh dài nhất');
+assert.equal(r.warnings.length, 3, r.warnings.join(" | "));   // nhân vật lạ, clip lạ, hiệu ứng lạ
+
+// 5) lỗi cấu trúc
+assert.throws(() => SKIT.normalize({}, cat, ctx), /scenes/);
+console.log('script-kit: OK (' + r.warnings.length + ' cảnh báo như mong đợi)');

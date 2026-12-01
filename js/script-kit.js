@@ -1,0 +1,185 @@
+/* Kịch bản AI → cảnh Studio.
+   Phần thuần (không đụng DOM / three) để kiểm thử bằng node: tests/script-kit.test.mjs.
+   Luồng: buildPrompt() → AI trả JSON → extractJSON() → normalize() → mảng cảnh đúng định dạng Studio. */
+
+export const SHOTS = ['wide', 'medium', 'close', 'xclose'];
+export const MOVES = ['none', 'push', 'pull', 'orbL', 'orbR', 'up', 'down', 'truckL', 'truckR', 'vertigo'];
+export const CAMSHAKE = ['none', 'handheld', 'shake', 'sway', 'pulse', 'drift'];
+export const MAX_SCENE = 120;
+
+const r2 = v => Math.round(v * 100) / 100;
+const num = (v, d) => (Number.isFinite(+v) && v !== null && v !== '' ? +v : d);
+export const fold = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase().trim();
+
+/** Tìm mục theo id → tên đúng → tên chứa (không dấu). list: [{id,name}] */
+export function findBy(list, q) {
+  if (q === undefined || q === null || q === '') return null;
+  const s = String(q), f = fold(s);
+  return list.find(x => x.id === s) || list.find(x => fold(x.name) === f) || list.find(x => fold(x.name).includes(f) || (f.length > 3 && f.includes(fold(x.name)))) || null;
+}
+
+/** Gom danh mục từ dữ liệu Studio. */
+export function buildCatalog({ characters = {}, custom = [], animations = [], fx = {}, audio = [] }) {
+  const chars = [
+    ...custom.map(c => ({ id: 'custom:' + c.id, name: c.name, custom: c })),
+    ...Object.keys(characters).map(f => ({ id: 'base:' + f, name: f.replace(/\.[^.]+$/, ''), file: f })),
+  ];
+  return {
+    chars,
+    anims: animations.map(a => ({ id: a.id, name: a.name, dur: r2(a.duration || 2), loop: a.loop !== false })),
+    fx: Object.keys(fx).filter(k => !fx[k].hidden).map(k => ({ id: k, name: fx[k].name, kind: fx[k].cam ? 'camera' : fx[k].screen ? 'screen' : 'scene' })),
+    audio: audio.map(a => ({ id: a.id, name: a.name, dur: r2(a.dur || 0), cat: a.cat || '' })),
+  };
+}
+
+const SCHEMA = `{
+  "title": "tên phim",
+  "scenes": [
+    {
+      "name": "tên cảnh",
+      "duration": 8,
+      "bg": "#171923",
+      "chars": [ { "ref": "A", "character": "<id hoặc tên trong DANH SÁCH NHÂN VẬT>", "x": -1, "z": 0, "rot": 0, "scale": 1 } ],
+      "actions": [ { "who": "A", "clip": "<id hoặc tên trong DANH SÁCH CLIP>", "start": 0, "dur": 3, "loop": true } ],
+      "camera": [ { "target": "A", "shot": "wide|medium|close|xclose", "move": "none|push|pull|orbL|orbR|up|down|truckL|truckR|vertigo", "shake": "none|handheld|shake|sway|pulse|drift", "start": 0, "dur": 4 } ],
+      "fx": [ { "fx": "<id trong DANH SÁCH HIỆU ỨNG>", "start": 0, "dur": 8, "intensity": 1 } ],
+      "speech": [ { "who": "A", "text": "lời thoại", "start": 1 } ],
+      "audio": [ { "id": "<id hoặc tên trong DANH SÁCH ÂM THANH>", "start": 0, "dur": 8, "vol": 0.6 } ]
+    }
+  ]
+}`;
+
+/** Prompt gửi cho AI (dán vào Claude / ChatGPT, hoặc gửi qua API). */
+export function buildPrompt(brief, cat, { scenes = 3, total = 0, lang = 'vi', maxAnims = 250, maxAudio = 60 } = {}) {
+  const L = (arr, f) => arr.length ? arr.map(f).join('\n') : '(trống)';
+  const anims = cat.anims.slice(0, maxAnims), audio = cat.audio.slice(0, maxAudio);
+  return `Bạn là đạo diễn phim hoạt hình 3D. Hãy chuyển ý tưởng dưới đây thành KỊCH BẢN JSON để nạp vào phần mềm Film Studio.
+
+Ý TƯỞNG:
+${String(brief).trim()}
+
+YÊU CẦU:
+- Tạo khoảng ${scenes} cảnh${total ? `, tổng thời lượng khoảng ${total} giây` : ''}. Mỗi cảnh 3–20 giây.
+- Chỉ dùng id / tên có trong các DANH SÁCH bên dưới. Không bịa. Nếu không có mục phù hợp thì bỏ mục đó, đừng đặt tên khác.
+- "ref" là nhãn ngắn do bạn đặt (A, B, C…) để nối nhân vật với hành động, camera, lời thoại trong CÙNG một cảnh.
+- Thời gian (start, dur) tính bằng giây, bắt đầu từ 0 trong từng cảnh. x, z là vị trí trên sàn (mét, khoảng −3…3); nhân vật nhìn về phía +z; rot là độ xoay quanh trục dọc (độ).
+- Mỗi cảnh nên có 1–3 khối camera nối tiếp nhau (không chồng giờ), đổi cỡ cảnh (wide → medium → close) để có nhịp.
+- Lời thoại viết bằng ngôn ngữ "${lang}", ngắn gọn; mỗi câu một khối speech, các câu cách nhau đủ thời gian đọc (~0,08 giây mỗi ký tự).
+- Chỉ trả về MỘT khối JSON hợp lệ theo mẫu, không giải thích thêm.
+
+MẪU JSON:
+${SCHEMA}
+
+DANH SÁCH NHÂN VẬT (id | tên):
+${L(cat.chars, c => c.id + ' | ' + c.name)}
+
+DANH SÁCH CLIP ANIMATION (id | tên | giây):
+${L(anims, a => a.id + ' | ' + a.name + ' | ' + a.dur)}${cat.anims.length > anims.length ? `\n(… còn ${cat.anims.length - anims.length} clip nữa, không liệt kê)` : ''}
+
+DANH SÁCH HIỆU ỨNG (id | tên | loại):
+${L(cat.fx, f => f.id + ' | ' + f.name + ' | ' + f.kind)}
+
+DANH SÁCH ÂM THANH (id | tên | giây):
+${L(audio, a => a.id + ' | ' + a.name + ' | ' + a.dur)}`;
+}
+
+/** Lấy JSON từ câu trả lời của AI (có thể kèm ```json … ``` hoặc chữ thừa). */
+export function extractJSON(text) {
+  let s = String(text ?? '').trim();
+  const fence = s.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  if (fence) s = fence[1].trim();
+  const a = s.indexOf('{'), b = s.lastIndexOf('}');
+  if (a < 0 || b <= a) throw new Error('Không tìm thấy JSON trong nội dung đã dán.');
+  s = s.slice(a, b + 1);
+  try { return JSON.parse(s); }
+  catch (e) {
+    try { return JSON.parse(s.replace(/,\s*([}\]])/g, '$1')); }   // bỏ dấu phẩy thừa
+    catch { throw new Error('JSON sai cú pháp: ' + e.message); }
+  }
+}
+
+/**
+ * Chuẩn hóa kịch bản AI thành cảnh Studio.
+ * ctx: { uid, CAMD, fxDefaults(id), fxDur(id, sceneDur, start), estDur(text, rate), lang, spacing }
+ * Trả { title, scenes, warnings }.
+ */
+export function normalize(raw, cat, ctx) {
+  const W = [], { uid } = ctx;
+  const list = Array.isArray(raw) ? raw : Array.isArray(raw && raw.scenes) ? raw.scenes : null;
+  if (!list || !list.length) throw new Error('Kịch bản không có mảng "scenes".');
+  const scenes = [];
+
+  list.forEach((rs, i) => {
+    const nm = (rs && rs.name) || 'Cảnh ' + (i + 1), tag = '“' + nm + '”: ';
+    const s = { id: uid(), name: String(nm).slice(0, 60), duration: 8, bg: /^#[0-9a-f]{6}$/i.test(rs.bg || '') ? rs.bg : '#171923', cam: null, chars: [], props: [], lights: [], tracks: [] };
+    const refs = new Map();
+
+    (rs.chars || []).forEach((rc, k) => {
+      const m = findBy(cat.chars, rc.character || rc.name || rc.id);
+      if (!m) return W.push(tag + 'không tìm thấy nhân vật “' + (rc.character || rc.name || rc.id) + '” — đã bỏ.');
+      const n = s.chars.length, ch = {
+        id: uid(), file: m.custom ? m.custom.base : m.file, name: m.name,
+        ...(m.custom ? { custom: { id: m.custom.id, dataPath: m.custom.dataPath, name: m.custom.name } } : {}),
+        x: r2(num(rc.x, n ? (n % 2 ? 1 : -1) * Math.ceil(n / 2) * 1.2 : 0)), z: r2(num(rc.z, 0)), y: 0,
+        rot: r2(num(rc.rot, 0)), scale: Math.max(.1, num(rc.scale, 1)), opacity: 1, rx: 0, rz: 0, sx: 1, sy: 1, sz: 1, lock: true, fixed: true, clips: [],
+      };
+      ch.sx = ch.sy = ch.sz = ch.scale;
+      s.chars.push(ch); refs.set(String(rc.ref ?? k), ch);
+      if (rc.ref === undefined) refs.set(String(m.name), ch);
+    });
+    const ch = r => refs.get(String(r)) || (typeof r === 'string' ? [...refs.values()].find(c => fold(c.name) === fold(r)) : null) || (refs.size === 1 ? s.chars[0] : null);
+    let end = 0;
+    const bump = (st, dur) => { end = Math.max(end, st + dur); };
+
+    for (const a of rs.actions || []) {
+      const c = ch(a.who), an = findBy(cat.anims, a.clip);
+      if (!c) { W.push(tag + 'hành động trỏ tới nhân vật không có: “' + a.who + '”.'); continue; }
+      if (!an) { W.push(tag + 'không tìm thấy clip “' + a.clip + '” — đã bỏ.'); continue; }
+      const st = Math.max(0, r2(num(a.start, 0))), dur = Math.max(.2, r2(num(a.dur, an.dur)));
+      c.clips.push({ id: uid(), clip: an.id, start: st, dur, loop: a.loop === undefined ? an.loop : !!a.loop }); bump(st, dur);
+    }
+
+    const track = items => { s.tracks.push({ id: uid(), items }); };
+
+    let prevEnd = 0; const camItems = [];
+    for (const cm of [...(rs.camera || [])].sort((p, q) => num(p.start, 0) - num(q.start, 0))) {
+      const c = ch(cm.target);
+      if (!c) { W.push(tag + 'camera nhắm vào nhân vật không có: “' + cm.target + '”.'); continue; }
+      const st = Math.max(prevEnd, r2(num(cm.start, 0))), dur = Math.max(.5, r2(num(cm.dur, 3)));
+      camItems.push({ id: uid(), type: 'cam', ...ctx.CAMD, target: c.id, shot: SHOTS.includes(cm.shot) ? cm.shot : 'medium', mv: MOVES.includes(cm.move) ? cm.move : 'none', fxk: CAMSHAKE.includes(cm.shake) ? cm.shake : 'none', start: st, dur });
+      prevEnd = st + dur; bump(st, dur);
+    }
+    if (camItems.length) track(camItems);
+
+    for (const f of rs.fx || []) {
+      const d = findBy(cat.fx, f.fx || f.id);
+      if (!d) { W.push(tag + 'không tìm thấy hiệu ứng “' + (f.fx || f.id) + '” — đã bỏ.'); continue; }
+      const st = Math.max(0, r2(num(f.start, 0))), dur = Math.max(.3, r2(num(f.dur, ctx.fxDur ? ctx.fxDur(d.id, Math.max(num(rs.duration, 8), st + 1), st) : 3)));
+      const it = { id: uid(), type: 'fx', ...ctx.fxDefaults(d.id), start: st, dur };
+      if (f.intensity !== undefined) it.intensity = Math.min(3, Math.max(0, num(f.intensity, 1)));
+      track([it]); bump(st, dur);
+    }
+
+    let ttsEnd = 0; const tts = [];
+    for (const sp of [...(rs.speech || [])].sort((p, q) => num(p.start, 0) - num(q.start, 0))) {
+      const text = String(sp.text ?? '').trim();
+      if (!text) continue;
+      const c = ch(sp.who), st = Math.max(ttsEnd, r2(num(sp.start, 0))), dur = ctx.estDur(text, 1);
+      tts.push({ id: uid(), type: 'tts', text, lang: ctx.lang || 'vi', voice: '', ch: c ? c.id : '', rate: 1, pitch: 1, vol: 1, start: st, dur });
+      ttsEnd = st + dur + (ctx.spacing ?? .3); bump(st, dur);
+    }
+    if (tts.length) track(tts);
+
+    for (const au of rs.audio || []) {
+      const m = findBy(cat.audio, au.id || au.name);
+      if (!m) { W.push(tag + 'không tìm thấy âm thanh “' + (au.id || au.name) + '” — đã bỏ.'); continue; }
+      const st = Math.max(0, r2(num(au.start, 0))), want = num(au.dur, m.dur || 5), dur = Math.max(.5, r2(m.dur > 0 ? Math.min(want, m.dur) : want));
+      track([{ id: uid(), type: 'aud', media: m.id, name: m.name, vol: Math.min(1, Math.max(0, num(au.vol, .8))), start: st, dur }]); bump(st, dur);
+    }
+
+    s.duration = Math.min(MAX_SCENE, Math.max(1, Math.ceil(Math.max(num(rs.duration, 8), end))));
+    if (!s.chars.length) W.push(tag + 'cảnh không có nhân vật hợp lệ nào.');
+    scenes.push(s);
+  });
+  return { title: String(raw.title || '').slice(0, 80), scenes, warnings: W };
+}
