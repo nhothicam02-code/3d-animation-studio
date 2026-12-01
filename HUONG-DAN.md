@@ -84,6 +84,19 @@ Clip có thể chồng lên nhau (đặt ở các track khác nhau): track dư�
 
 File: js/skin-kit.js (MỚI), skins.html (MỚI), custom.html, studio.html, library.html.
 
+## Độ bóng & tương phản (Custom)
+**Custom** → chọn "Cơ thể gốc" ở danh sách *Đồ đã mặc* → mục **✨ Độ bóng & tương phản** (ngay dưới Màu da).
+- **Độ bóng** −100…+100: > 0 giảm roughness + tăng phản chiếu môi trường (bóng hơn); < 0 tăng roughness và giảm phản chiếu môi trường / metalness / clearcoat / specular (lì hơn; −100 = hết bóng). 0 = như model gốc.
+- **Kim loại** −100…+100: −100 = không kim loại (metalness 0), 0 = như model gốc, +100 = kim loại hoàn toàn (metalness 1). Three.js giới hạn 0–1 nên model gốc đã =1 chỉ giảm xuống được.
+- **IOR (chiết suất)** 1.00…2.33: 1.50 = như model gốc. Quyết định độ phản xạ bề mặt của vật liệu không kim loại (F0 = ((IOR−1)/(IOR+1))²: 1.5 → 4%, 2.0 → 11%, 2.33 → 16%; 1.0 → không phản xạ). Vật liệu kim loại gần như không đổi. Material có sẵn `ior` (MeshPhysicalMaterial) thì đặt thẳng, còn MeshStandardMaterial thì thay hằng F0 trong shader bằng uniform (kéo mượt, không biên dịch lại). Về 1.50 là trả lại giá trị gốc của model.
+- **Độ đục (alpha)** 0…100%: 100 = như model gốc, giảm dần là trong suốt dần (nhân với opacity gốc, tự bật transparent). Vật trong suốt chồng nhau có thể sắp xếp lớp chưa hoàn hảo.
+- **Độ tương phản** −100…+100: kéo giãn / co màu albedo (texture × màu) quanh xám trung bình (×3 ở +100, ×⅓ ở −100). Chạy trên GPU qua uniform nên kéo thanh trượt mượt, không biên dịch lại shader.
+- **Áp lên material**: mặc định mọi material của thân; hoặc chọn một material riêng (ví dụ chỉ áo / chỉ da).
+- Lưu trong file nhân vật: `finish: {gloss, contrast, metal, alpha, ior, mat}` (gloss/contrast/metal −1…1, alpha 0…1, ior 1…2.33); Studio áp lại khi dựng cảnh, kể cả lúc xuất video. Nhân vật cũ không có trường này vẫn mở bình thường.
+- Chỉ áp lên material của model gốc (không đụng đồ đã mặc). Độ bóng thấy rõ nhất khi cảnh có đèn / môi trường phản chiếu.
+
+File thay đổi: js/skin-kit.js (`defaultFinish`, `cleanFinish`, `applyFinish`), custom.html, studio.html (đổi `skin-kit.js?v=fin5`).
+
 ## Tab 🎥 Camera trong Film Studio (clip camera nhắm vào mặt đối tượng)
 
 Camera là một **clip nằm trên track** như chữ, ảnh, hiệu ứng… (track chỉ có clip camera được gắn nhãn “🎥 Camera”).

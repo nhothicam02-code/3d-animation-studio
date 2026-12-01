@@ -116,6 +116,17 @@ details.pc[open]>summary{border-bottom:1px solid var(--line)}
   <div class="row"><button id="toneReset" style="flex:1">↺ Về màu da gốc</button></div>
   <div class="note">Màu được pha vào material da của thân (nhân với texture nên chạy cùng skin / biểu cảm). 0% = màu gốc của model. Nếu tô nhầm cả mắt / tóc, đổi “Áp lên material” sang đúng material da. Lưu cùng nhân vật và Studio dùng lại đúng màu này.</div>
  </div>
+ <div class="field" style="margin-top:6px;padding-top:10px;border-top:1px solid rgba(128,128,128,.3)">
+  <label style="font-weight:700;font-size:13px;color:inherit">✨ Độ bóng, kim loại, tương phản, IOR &amp; độ đục</label>
+  <div class="row"><div style="flex:1"><label>Độ bóng <span id="finGlossV">0</span></label><input type="range" id="finGloss" min="-100" max="100" step="1" value="0"></div></div>
+  <div class="row"><div style="flex:1"><label>Độ tương phản <span id="finContrastV">0</span></label><input type="range" id="finContrast" min="-100" max="100" step="1" value="0"></div></div>
+  <div class="row"><div style="flex:1"><label>Kim loại <span id="finMetalV">0</span></label><input type="range" id="finMetal" min="-100" max="100" step="1" value="0"></div></div>
+  <div class="row"><div style="flex:1"><label>IOR (chiết suất) <span id="finIorV">1.50</span></label><input type="range" id="finIor" min="100" max="233" step="1" value="150"></div></div>
+  <div class="row"><div style="flex:1"><label>Độ đục (alpha) <span id="finAlphaV">100</span>%</label><input type="range" id="finAlpha" min="0" max="100" step="1" value="100"></div></div>
+  <div class="field" style="margin-top:8px"><label>Áp lên material</label><select id="finMat"></select></div>
+  <div class="row"><button id="finReset" style="flex:1">↺ Về bóng / tương phản gốc</button></div>
+  <div class="note">Độ bóng: &gt; 0 bóng hơn (giảm roughness), &lt; 0 lì hơn. Kim loại: &lt; 0 giảm về không kim loại, &gt; 0 tăng (tối đa 1; model gốc đã là 1 thì chỉ giảm được). IOR: 1.50 = như gốc; tăng thì phản xạ bề mặt mạnh hơn (1.0 = gần như không phản xạ, 2.33 = tối đa của three.js), chỉ thấy rõ với vật liệu không kim loại. Độ đục: 100% = như gốc, giảm dần là trong suốt dần (0% = biến mất). Tương phản: &gt; 0 sáng–tối rõ hơn, &lt; 0 nhạt hơn. 0 = như model gốc. Lưu cùng nhân vật, Studio dùng lại đúng thông số này. Độ bóng thấy rõ nhất khi cảnh có đèn / môi trường phản chiếu.</div>
+ </div>
  <h2>Skin <small id="skinCount"></small> <button id="skinReload" class="quiet" style="float:right;padding:3px 8px;font-size:11px;text-transform:none" title="Tải lại danh sách skin từ kho">↻ Tải lại</button></h2>
  <div class="field"><label>Skin (ảnh trong Kho › Skin &amp; biểu cảm)</label><select id="skinSel"></select></div>
  <div class="field" id="skinMatRow"><label>Áp lên material</label><select id="skinMat"></select></div>
@@ -168,7 +179,7 @@ import * as M from './js/model-loader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mapClip} from './js/retarget.js';
 import * as K from './js/character-kit.js';
-import * as SK from './js/skin-kit.js';
+import * as SK from './js/skin-kit.js?v=fin5';
 import * as BS from './js/body-shape.js?v=shape2';
 
 const $ = id => document.getElementById(id);
@@ -178,7 +189,7 @@ const tag = (msg, bad) => { const t = $('stageTag'); t.textContent = msg; t.styl
 const D2R = Math.PI / 180;
 const DEFAULT_BONE = K.DEFAULT_BONE; // đồng bộ với danh mục ở Kho tài nguyên
 
-const S = {body: {}, hiddenMeshes: new Set(), base: '', charId: '', groups: [], sel: null, slot: 'hat', model: null, wrap: null, rig: null, mixer: null, action: null, playing: false, restSnap: [], clips: [], saved: [], spin: 0, dirty: false, lib: [], libQ: '', libPage: 0, skins: [], skin: {id: '', mat: ''}, mats: [], skinRt: null, skinPrev: '', tone: SK.defaultTone()};
+const S = {body: {}, hiddenMeshes: new Set(), base: '', charId: '', groups: [], sel: null, slot: 'hat', model: null, wrap: null, rig: null, mixer: null, action: null, playing: false, restSnap: [], clips: [], saved: [], spin: 0, dirty: false, lib: [], libQ: '', libPage: 0, skins: [], skin: {id: '', mat: ''}, mats: [], skinRt: null, skinPrev: '', tone: SK.defaultTone(), finish: SK.defaultFinish()};
 const BODY = '__body';   // "Cơ thể gốc" là một mục chọn được như các item (S.sel = {g: BODY})
 const isBodySel = () => S.sel?.g === BODY;
 let renderer, scene, camera, controls, spinG, selBox, loadSeq = 0;
@@ -395,13 +406,25 @@ function mountOwn(g, canFollow) {
 }
 /* ---------------- Cơ thể gốc (mục chọn như item): màu da · skin · tỉ lệ · phần cơ thể ---------------- */
 const TONES = [['#ffe3d0', 'Rất sáng'], ['#f6d0b8', 'Sáng'], ['#e8b894', 'Tự nhiên'], ['#c98f5f', 'Rám nắng'], ['#8d5a35', 'Nâu'], ['#5a3822', 'Nâu đậm']];
-function applyToneNow() { if (S.model) try { SK.applyTone(S.model, S.tone); } catch (e) { console.warn('Màu da:', e); } }
+function applyToneNow() {
+  if (!S.model) return;
+  try { SK.applyTone(S.model, S.tone); } catch (e) { console.warn('Màu da:', e); }
+  try { SK.applyFinish(S.model, S.finish); } catch (e) { console.warn('Độ bóng / tương phản:', e); }
+}
 function fillBodyEditor() {
   $('bodyLabel').value = 'Cơ thể gốc' + (S.base ? ' · ' + M.stripExt(S.base) : '');
   const t = S.tone, guess = S.mats.find(m => m.key === SK.guessMaterial(S.mats));
   $('toneCol').value = t.color; $('toneAmt').value = Math.round(t.amt * 100); $('toneAmtV').textContent = Math.round(t.amt * 100) + '%';
   $('toneMat').innerHTML = '<option value="">Tự nhận da' + (guess ? ' (' + esc(guess.name) + ')' : '') + '</option><option value="*">Tất cả material của thân</option>' + S.mats.map(m => '<option value="' + esc(m.key) + '">' + esc(m.name) + '</option>').join('');
   $('toneMat').value = t.mat || '';
+  const F = S.finish;
+  $('finGloss').value = Math.round(F.gloss * 100); $('finGlossV').textContent = Math.round(F.gloss * 100);
+  $('finContrast').value = Math.round(F.contrast * 100); $('finContrastV').textContent = Math.round(F.contrast * 100);
+  $('finMetal').value = Math.round((F.metal || 0) * 100); $('finMetalV').textContent = Math.round((F.metal || 0) * 100);
+  $('finIor').value = Math.round((F.ior ?? 1.5) * 100); $('finIorV').textContent = (F.ior ?? 1.5).toFixed(2);
+  $('finAlpha').value = Math.round((F.alpha ?? 1) * 100); $('finAlphaV').textContent = Math.round((F.alpha ?? 1) * 100);
+  $('finMat').innerHTML = '<option value="">Tất cả material của thân</option>' + S.mats.map(m => '<option value="' + esc(m.key) + '">' + esc(m.name) + '</option>').join('');
+  $('finMat').value = F.mat || '';
   $('toneSw').innerHTML = TONES.map(([c, n]) => '<button class="chip" data-tone="' + c + '" title="' + n + '" style="border-left:14px solid ' + c + '">' + n + '</button>').join('');
 }
 function toneChanged() { applyToneNow(); fillBodyEditor(); dirty(); }
@@ -410,6 +433,13 @@ $('toneAmt').oninput = e => { S.tone.amt = (+e.target.value) / 100; toneChanged(
 $('toneMat').onchange = e => { S.tone.mat = e.target.value; toneChanged(); };
 $('toneSw').onclick = e => { const b = e.target.closest('[data-tone]'); if (!b) return; S.tone.color = b.dataset.tone; if (!(S.tone.amt > 0.4)) S.tone.amt = 0.8; toneChanged(); };
 $('toneReset').onclick = () => { S.tone = SK.defaultTone(); toneChanged(); };
+$('finGloss').oninput = e => { S.finish.gloss = e.target.value / 100; $('finGlossV').textContent = e.target.value; applyToneNow(); dirty(); };
+$('finContrast').oninput = e => { S.finish.contrast = e.target.value / 100; $('finContrastV').textContent = e.target.value; applyToneNow(); dirty(); };
+$('finMetal').oninput = e => { S.finish.metal = e.target.value / 100; $('finMetalV').textContent = e.target.value; applyToneNow(); dirty(); };
+$('finIor').oninput = e => { S.finish.ior = e.target.value / 100; $('finIorV').textContent = (e.target.value / 100).toFixed(2); applyToneNow(); dirty(); };
+$('finAlpha').oninput = e => { S.finish.alpha = e.target.value / 100; $('finAlphaV').textContent = e.target.value; applyToneNow(); dirty(); };
+$('finMat').onchange = e => { S.finish.mat = e.target.value; applyToneNow(); dirty(); };
+$('finReset').onclick = () => { S.finish = SK.defaultFinish(); toneChanged(); };
 
 /* ---------------- Vật lý vải (theo cả bộ: group.phys) ---------------- */
 function fillPhys(g) {
@@ -642,7 +672,7 @@ function buildDoc() {
   const name = $('charName').value.trim();
   const items = K.serializeOutfit(S.groups);
   for (const g of items) if (g.shape) { const c = BS.cleanShape(g.shape); if (Object.keys(c).length) g.shape = c; else delete g.shape; }   // tỉ lệ xương riêng: bỏ vùng = 100%
-  return {format: '3DiS-Character-1.0', id: S.charId, name, base: S.base, updatedAt: new Date().toISOString(), items, body: BS.cleanShape(S.body), tone: SK.cleanTone(S.tone), skin: S.skin.id ? {...S.skin} : null, hiddenMeshes: [...S.hiddenMeshes]};
+  return {format: '3DiS-Character-1.0', id: S.charId, name, base: S.base, updatedAt: new Date().toISOString(), items, body: BS.cleanShape(S.body), tone: SK.cleanTone(S.tone), finish: SK.cleanFinish(S.finish), skin: S.skin.id ? {...S.skin} : null, hiddenMeshes: [...S.hiddenMeshes]};
 }
 function thumbData() {
   const wasSel = selBox.visible; selBox.visible = false;
@@ -707,6 +737,7 @@ async function loadSaved(id) {
   S.groups.forEach(g => g.pieces.forEach(K.unmountPiece));
   S.groups = doc.items; S.sel = {g: BODY}; S.charId = doc.id || id; S.skin = {id: (doc.skin && doc.skin.id) || '', mat: (doc.skin && doc.skin.mat) || ''}; S.skinPrev = ''; S.hiddenMeshes = new Set(Array.isArray(doc.hiddenMeshes) ? doc.hiddenMeshes : []);
   S.body = JSON.parse(JSON.stringify(BS.cleanShape(doc.body || {})));   // tỉ lệ cơ thể đã lưu
+  S.finish = {...SK.defaultFinish(), ...(SK.cleanFinish(doc.finish) || {})};
   S.tone = {...SK.defaultTone(), ...(SK.cleanTone(doc.tone) || {})};   // màu da đã lưu
   const pairObj = new Map();   // đồ cặp (giày/tất tách trái-phải): hai piece cùng file → chỉ tải + parse một lần
   const loadObj = async p => {
@@ -742,7 +773,7 @@ $('delSaved').onclick = async () => {
 };
 $('newBtn').onclick = () => {
   if (S.dirty && !confirm('Bỏ các thay đổi chưa lưu?')) return;
-  S.groups.forEach(g => g.pieces.forEach(K.unmountPiece)); S.groups = []; S.sel = {g: BODY}; S.charId = ''; S.dirty = false; S.hiddenMeshes = new Set(); S.body = {}; S.tone = SK.defaultTone(); applyBody(); applyToneNow(); mountBody(); S.skin = {id: '', mat: ''}; S.skinPrev = ''; skinUI(); applySkin(); renderParts(); setBodyVisible($('showBody').checked);
+  S.groups.forEach(g => g.pieces.forEach(K.unmountPiece)); S.groups = []; S.sel = {g: BODY}; S.charId = ''; S.dirty = false; S.hiddenMeshes = new Set(); S.body = {}; S.tone = SK.defaultTone(); S.finish = SK.defaultFinish(); applyBody(); applyToneNow(); mountBody(); S.skin = {id: '', mat: ''}; S.skinPrev = ''; skinUI(); applySkin(); renderParts(); setBodyVisible($('showBody').checked);
   $('charName').value = ''; $('savedSel').value = ''; renderOutfit(); fillEditor(); updateSelBox(); say($('saveStatus'), 'Đã tạo mới.');
 };
 $('baseSel').onchange = () => loadBase($('baseSel').value).catch(e => tag('Lỗi tải nhân vật: ' + e.message, true));

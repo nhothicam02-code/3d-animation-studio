@@ -67,7 +67,7 @@ import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
 import * as K from './js/character-kit.js?v=phys13';
 import * as FX from './js/fx-kit.js';
 import * as SKIT from './js/script-kit.js?v=ai5';
-import * as SK from './js/skin-kit.js';
+import * as SK from './js/skin-kit.js?v=fin5';
 import * as BS from './js/body-shape.js?v=shape2';
 import * as ENVK from './js/env-kit.js?v=pzoom3';
 const $=id=>document.getElementById(id),KEY='3dis.projects',LW=130,esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -257,6 +257,7 @@ async function dressCustom(o,ch,mats,my){
  const rig=K.buildRig(o),groups=JSON.parse(JSON.stringify(doc.items)),res={wrap,warn,ver:doc.updatedAt||''};
  BS.bindBodyFrame(o,rig);{const sh=doc.body;if(sh&&!BS.isShapeEmpty(sh)){try{BS.applyBodyShape(o,rig,sh)}catch(e){warn.push('Tỉ lệ cơ thể: '+e.message)}}}   // chỉnh tỉ lệ thân TRƯỚC khi gắn đồ: chỉ thân gốc bị biến dạng, đồ mặc giữ nguyên
  try{SK.applyTone(o,doc.tone)}catch(e){warn.push('Màu da: '+e.message)}   // màu da đã lưu ở Custom: áp trước skin và trước khi gắn đồ (chỉ thấy material thân gốc)
+ try{SK.applyFinish(o,doc.finish)}catch(e){warn.push('Độ bóng / tương phản: '+e.message)}   // độ bóng + tương phản đã lưu ở Custom (cũng chỉ thấy material thân gốc)
  if(doc.skin&&doc.skin.id){try{res.skin=SK.createSkinRuntime(o,doc.skin,await ldTimed('danh sách skin',getSkins))}catch(e){warn.push('Skin: '+e.message)}}   // trước khi gắn đồ: chỉ thấy material model gốc
  for(const g of groups)for(const p of g.pieces||[]){
   p.pos=p.pos||[0,0,0];p.rot=p.rot||[0,0,0];p.scale=p.scale||1;
