@@ -1011,7 +1011,7 @@ function envClick(el,s){
 const TABS=[['src','Nguồn'],['ai','🪄 Kịch bản AI'],['audio','Âm thanh'],['chars','Nhân vật'],['env','Bối cảnh'],['light','Ánh sáng'],['fx','✨ Hiệu ứng'],['cam','🎥 Camera'],['clip','Clip'],['expr','😀 Biểu cảm'],['props','Thuộc tính'],['scene','Cảnh'],['film','Phim']];
 
 /* ---------- 🪄 Kịch bản AI: ý tưởng → JSON → cảnh (logic thuần ở js/script-kit.js) ---------- */
-const AI=(()=>{let key='',model='';try{key=localStorage.getItem('3dis.ai.key')||'';model=localStorage.getItem('3dis.ai.model')||''}catch{}return{brief:'',n:'3',total:'0',json:'',replace:false,key,model:model||'claude-sonnet-5-5',msg:'',busy:false}})();
+const AI=(()=>{let key='',model='';try{key=localStorage.getItem('3dis.ai.key')||'';model=localStorage.getItem('3dis.ai.model')||''}catch{}return{brief:'',n:'3',total:'0',json:'',replace:false,auto:true,key,model:model||'claude-sonnet-5-5',msg:'',busy:false}})();
 const aiCat=()=>SKIT.buildCatalog({characters:manifest.characters,custom,animations:manifest.animations,fx:FX.FX,audio:media.filter(m=>m.lib&&m.type==='aud')});
 const aiOpts=()=>({scenes:Math.min(12,Math.max(1,parseInt(AI.n)||3)),total:Math.max(0,parseInt(AI.total)||0),lang:'vi'});
 const aiMsg=m=>{AI.msg=m;const e=$('aiMsg');if(e)e.textContent=m};
@@ -1020,7 +1020,7 @@ function aiPanel(){return '<div class="hint">Gõ ý tưởng → AI viết kịc
  +'<div class="r"><div><label>Số cảnh</label><input type="text" inputmode="numeric" data-ai="n" value="'+esc(AI.n)+'"></div><div><label>Tổng giây (0 = tự do)</label><input type="text" inputmode="numeric" data-ai="total" value="'+esc(AI.total)+'"></div></div>'
  +'<label class="chk" style="margin-top:6px"><input type="checkbox" data-ai="replace"'+(AI.replace?' checked':'')+'> Thay toàn bộ cảnh hiện có (bỏ chọn = thêm vào cuối)</label>'
  +'<label>Dùng chatbot bất kỳ (Claude, ChatGPT, Gemini… — không cần API key)</label><div class="r"><button data-act="aicopy" class="pri">📋 Sao chép prompt</button><button data-act="aitxt" class="pri" title="Tải prompt thành file .txt khi sao chép bị cắt vì quá dài">⬇ Tải prompt (.txt)</button></div>'
- +'<textarea data-ai="json" rows="6" style="width:100%;margin-top:6px" placeholder="Dán JSON AI trả về vào đây…">'+esc(AI.json)+'</textarea><input type="file" id="aiFile" accept=".json,.txt,text/plain,application/json" hidden><div class="r" style="margin-top:6px"><button data-act="aiapply">✚ Tạo cảnh từ JSON</button><button data-act="aifile" title="Nạp JSON từ file .txt / .json thay vì dán">📂 Mở file JSON…</button></div>'
+ +'<textarea data-ai="json" rows="6" style="width:100%;margin-top:6px" placeholder="Dán JSON AI trả về vào đây… (hoặc kéo thả file .json / .txt vào ô này)">'+esc(AI.json)+'</textarea><input type="file" id="aiFile" accept=".json,.txt,.md,text/plain,application/json" multiple hidden><div class="r" style="margin-top:6px"><button data-act="aiapply">✚ Tạo cảnh từ JSON</button><button data-act="aifile" class="pri" title="Chọn một hoặc nhiều file kịch bản .json / .txt (cũng có thể kéo thả file vào ô dán)">📂 Nhập kịch bản từ file…</button></div><label class="chk" style="margin-top:6px"><input type="checkbox" data-ai="auto"'+(AI.auto?' checked':'')+'> Tạo cảnh ngay sau khi chọn file (bỏ chọn = chỉ nạp vào ô dán để xem / sửa)</label>'
  +'<details style="margin-top:10px"><summary style="cursor:pointer">Nâng cao · Gọi Claude API trực tiếp (cần API key, có thể bỏ qua)</summary><input type="password" data-ai="key" autocomplete="off" placeholder="API key (sk-ant-…)" value="'+esc(AI.key)+'"><input type="text" data-ai="model" value="'+esc(AI.model)+'" style="margin-top:6px"><button data-act="aigen" class="pri" style="width:100%;margin-top:6px">🪄 Tạo bằng Claude</button>'
  +'<div class="hint">Key chỉ lưu trong localStorage của trình duyệt này (như token GitHub) và gửi thẳng tới api.anthropic.com. Có chi phí theo lượt gọi; đừng dùng trên máy dùng chung.</div></details>'
  +'<div class="hint" id="aiMsg" style="white-space:pre-wrap;margin-top:8px">'+esc(AI.msg)+'</div>'}
@@ -1030,6 +1030,18 @@ async function aiBuild(text){
  pause();const first=AI.replace?0:P.scenes.length;if(AI.replace)P.scenes=[];P.scenes.push(...res.scenes);
  ensure(P);si=first;sel=null;touch();renderAll();await loadScene();
  aiMsg('✓ Đã tạo '+res.scenes.length+' cảnh'+(res.title?' cho “'+res.title+'”':'')+'.'+(res.warnings.length?'\n⚠ '+res.warnings.join('\n⚠ '):'')+'\nBước tiếp: bấm “🎙 Tạo giọng & căn lại” (thanh timeline), rồi “💬 Tự tạo / cập nhật phụ đề” ở tab Nguồn.')}
+async function aiLoadFiles(files){
+ files=[...files].filter(f=>f&&f.size>=0);if(!files.length||AI.busy)return;
+ try{AI.busy=true;const parts=[];
+  for(const f of files){const t=(await f.text()).replace(/^\uFEFF/,'');if(t.trim())parts.push({name:f.name,t})}
+  if(!parts.length)return aiMsg('File rỗng.');
+  AI.json=parts[0].t;const ta=document.querySelector('[data-ai="json"]');if(ta)ta.value=AI.json;
+  if(!AI.auto)return aiMsg('✓ Đã nạp “'+parts[0].name+'” ('+parts[0].t.length+' ký tự)'+(parts.length>1?' — chỉ nạp file đầu, bật “Tạo cảnh ngay” để nhập nhiều file':'')+'. Bấm “✚ Tạo cảnh từ JSON”.');
+  const rep=AI.replace;let done=0,fail=[];
+  for(let i=0;i<parts.length;i++){AI.replace=rep&&i===0;try{await aiBuild(parts[i].t);done++}catch(e){fail.push(parts[i].name+': '+e.message)}}
+  AI.replace=rep;
+  if(fail.length)aiMsg((done?'Đã nhập '+done+' file. ':'')+'Lỗi:\n'+fail.join('\n'))
+ }catch(e){aiMsg('Lỗi đọc file: '+e.message)}finally{AI.busy=false}}
 async function aiAct(act){
  if(AI.busy)return;
  try{
@@ -1145,9 +1157,11 @@ $('panel').onclick=async e=>{const el=e.target,d=el.dataset,s=sc();
   touch();sel=null;renderAll();loadScene()}
  if(el.id==='exp')dl(P.name+'.film.json',P);
  if(el.id==='snap'){const o=renderer.domElement;renderer.setPixelRatio(1);renderer.setSize(P.fmt.w,P.fmt.h,false);gzG.visible=false;SB.visible=false;FXE.hideHelpers();{const co=fxCamOn();ENVE.render(renderer,tscene,camera,FXE);fxCamOff(co)}o.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=P.name+'.png';a.click()});layout();fxStep()}};
+$('panel').addEventListener('dragover',e=>{if(e.target.closest&&e.target.closest('[data-ai="json"]')&&e.dataTransfer&&[...e.dataTransfer.types].includes('Files'))e.preventDefault()});
+$('panel').addEventListener('drop',e=>{if(e.target.closest&&e.target.closest('[data-ai="json"]')&&e.dataTransfer&&e.dataTransfer.files.length){e.preventDefault();e.stopPropagation();aiLoadFiles(e.dataTransfer.files)}},true);
 /* chỉnh thông số realtime */
 $('panel').oninput=e=>{const el=e.target,d=el.dataset,s=sc();
- if(el.id==='aiFile'){const f=el.files[0];el.value='';if(f)f.text().then(t=>{AI.json=t;const ta=document.querySelector('[data-ai="json"]');if(ta)ta.value=t;aiMsg('✓ Đã nạp “'+f.name+'” ('+t.length+' ký tự). Bấm “✚ Tạo cảnh từ JSON”.')});return}
+ if(el.id==='aiFile'){const fs=[...el.files];el.value='';aiLoadFiles(fs);return}
  if(d.ai!==undefined){AI[d.ai]=el.type==='checkbox'?el.checked:el.value;return}
  if(el.id==='fi'){importFiles([...el.files]);el.value='';return}
  if(el.id==='fm'){importModels([...el.files]);el.value='';return}
