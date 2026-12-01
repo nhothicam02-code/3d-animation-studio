@@ -19,7 +19,7 @@ export function findBy(list, q) {
 }
 
 /** Gom danh mục từ dữ liệu Studio. */
-export function buildCatalog({ characters = {}, custom = [], animations = [], fx = {}, audio = [] }) {
+export function buildCatalog({ characters = {}, custom = [], animations = [], fx = {}, audio = [], backgrounds = [] }) {
   const chars = [
     ...custom.map(c => ({ id: 'custom:' + c.id, name: c.name, custom: c })),
     ...Object.keys(characters).map(f => ({ id: 'base:' + f, name: f.replace(/\.[^.]+$/, ''), file: f })),
@@ -29,7 +29,16 @@ export function buildCatalog({ characters = {}, custom = [], animations = [], fx
     anims: animations.map(a => ({ id: a.id, name: a.name, dur: r2(a.duration || 2), loop: a.loop !== false })),
     fx: Object.keys(fx).filter(k => !fx[k].hidden).map(k => ({ id: k, name: fx[k].name, kind: fx[k].cam ? 'camera' : fx[k].screen ? 'screen' : 'scene' })),
     audio: audio.map(a => ({ id: a.id, name: a.name, dur: r2(a.dur || 0), cat: a.cat || '' })),
+    bgs: backgrounds.filter(b => b && b.id && (b.type === 'img' || b.type === 'vid')).map(bgEntry),
   };
+}
+
+/** Một mục nền thư viện → { id, name, kind: 'image' | 'video' | 'pano' }.
+ *  Ảnh có chữ “360” / “pano” trong tên được coi là ảnh 360° (equirectangular) và đặt thành nền 360° thay vì ảnh phẳng. */
+export const PANO_RE = /360|pano|equirect/i;
+function bgEntry(b) {
+  const name = String(b.name || b.id);
+  return { id: b.id, name, kind: b.type === 'vid' ? 'video' : PANO_RE.test(name) ? 'pano' : 'image', dur: r2(b.dur || 0) };
 }
 
 const SCHEMA = `{
@@ -39,6 +48,7 @@ const SCHEMA = `{
       "name": "tên cảnh",
       "duration": 8,
       "bg": "#171923",
+      "bgm": "<id trong DANH SÁCH NỀN, hoặc bỏ trống>",
       "chars": [ { "ref": "A", "character": "<id hoặc tên trong DANH SÁCH NHÂN VẬT>", "x": -1, "z": 0, "rot": 0, "scale": 1 } ],
       "actions": [ { "who": "A", "clip": "<id hoặc tên trong DANH SÁCH CLIP>", "start": 0, "dur": 3, "loop": true } ],
       "camera": [ { "target": "A", "shot": "wide|medium|close|xclose", "move": "none|push|pull|orbL|orbR|up|down|truckL|truckR|vertigo", "shake": "none|handheld|shake|sway|pulse|drift", "start": 0, "dur": 4 } ],
@@ -50,9 +60,9 @@ const SCHEMA = `{
 }`;
 
 /** Prompt gửi cho AI (dán vào Claude / ChatGPT, hoặc gửi qua API). */
-export function buildPrompt(brief, cat, { scenes = 3, total = 0, lang = 'vi', maxAnims = 250, maxAudio = 60 } = {}) {
+export function buildPrompt(brief, cat, { scenes = 3, total = 0, lang = 'vi', maxAnims = 250, maxAudio = 60, maxBgs = 120 } = {}) {
   const L = (arr, f) => arr.length ? arr.map(f).join('\n') : '(trống)';
-  const anims = cat.anims.slice(0, maxAnims), audio = cat.audio.slice(0, maxAudio);
+  const anims = cat.anims.slice(0, maxAnims), audio = cat.audio.slice(0, maxAudio), bgs = (cat.bgs || []).slice(0, maxBgs);
   return `Bạn là đạo diễn phim hoạt hình 3D. Hãy chuyển ý tưởng dưới đây thành KỊCH BẢN JSON để nạp vào phần mềm Film Studio.
 
 Ý TƯỞNG:
@@ -63,6 +73,7 @@ YÊU CẦU:
 - Chỉ dùng id / tên có trong các DANH SÁCH bên dưới. Không bịa. Nếu không có mục phù hợp thì bỏ mục đó, đừng đặt tên khác.
 - "ref" là nhãn ngắn do bạn đặt (A, B, C…) để nối nhân vật với hành động, camera, lời thoại trong CÙNG một cảnh.
 - Thời gian (start, dur) tính bằng giây, bắt đầu từ 0 trong từng cảnh. x, z là vị trí trên sàn (mét, khoảng −3…3); nhân vật nhìn về phía +z; rot là độ xoay quanh trục dọc (độ).
+- Nền cảnh: nếu có mục trong DANH SÁCH NỀN hợp với bối cảnh của cảnh thì điền id của nó vào "bgm" (mỗi cảnh tối đa một nền; các cảnh cùng địa điểm thì dùng lại cùng id). Không có nền phù hợp thì bỏ "bgm" và chỉ đặt màu "bg". Loại "video" là nền chuyển động, "pano" là ảnh 360°.
 - Mỗi cảnh nên có 1–3 khối camera nối tiếp nhau (không chồng giờ), đổi cỡ cảnh (wide → medium → close) để có nhịp.
 - Lời thoại viết bằng ngôn ngữ "${lang}", ngắn gọn; mỗi câu một khối speech, các câu cách nhau đủ thời gian đọc (~0,08 giây mỗi ký tự).
 - Chỉ trả về MỘT khối JSON hợp lệ theo mẫu, không giải thích thêm.
@@ -78,6 +89,9 @@ ${L(anims, a => a.id + ' | ' + a.name + ' | ' + a.dur)}${cat.anims.length > anim
 
 DANH SÁCH HIỆU ỨNG (id | tên | loại):
 ${L(cat.fx, f => f.id + ' | ' + f.name + ' | ' + f.kind)}
+
+DANH SÁCH NỀN (id | tên | loại):
+${L(bgs, b => b.id + ' | ' + b.name + ' | ' + b.kind)}${(cat.bgs || []).length > bgs.length ? `\n(… còn ${cat.bgs.length - bgs.length} nền nữa, không liệt kê)` : ''}
 
 DANH SÁCH ÂM THANH (id | tên | giây):
 ${L(audio, a => a.id + ' | ' + a.name + ' | ' + a.dur)}`;
@@ -113,6 +127,17 @@ export function normalize(raw, cat, ctx) {
     const nm = (rs && rs.name) || 'Cảnh ' + (i + 1), tag = '“' + nm + '”: ';
     const s = { id: uid(), name: String(nm).slice(0, 60), duration: 8, bg: /^#[0-9a-f]{6}$/i.test(rs.bg || '') ? rs.bg : '#171923', cam: null, chars: [], props: [], lights: [], tracks: [] };
     const refs = new Map();
+
+    /* Nền từ thư viện: ưu tiên bgm; nếu AI lỡ ghi id / tên nền vào "bg" (không phải màu #rrggbb) thì vẫn nhận. */
+    {
+      const bgq = rs.bgm ?? rs.background ?? rs.bgId, has = bgq !== undefined && bgq !== null && bgq !== '', hexBg = /^#[0-9a-f]{6}$/i.test(rs.bg || '');
+      const want = has ? bgq : (!hexBg && rs.bg ? rs.bg : null);
+      if (want !== null) {
+        const m = findBy(cat.bgs || [], want);
+        if (m) { s.bgt = m.kind === 'video' ? 'vid' : m.kind === 'pano' ? 'pano' : 'img'; s.bgm = m.id; s.bgfit = 'cover'; }
+        else if (has) W.push(tag + 'không tìm thấy nền “' + bgq + '” — dùng màu nền.');
+      }
+    }
 
     (rs.chars || []).forEach((rc, k) => {
       const m = findBy(cat.chars, rc.character || rc.name || rc.id);

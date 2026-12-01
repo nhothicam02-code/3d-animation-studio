@@ -45,6 +45,30 @@ const au = s.tracks.find(t => t.items[0].type === 'aud').items[0]; assert.equal(
 assert.ok(s.duration >= 30, 'thời lượng cảnh phải phủ hết khối âm thanh dài nhất');
 assert.equal(r.warnings.length, 3, r.warnings.join(" | "));   // nhân vật lạ, clip lạ, hiệu ứng lạ
 
+// 4b) nền từ thư viện: AI chọn theo id → Studio đặt ảnh / video / 360° vào cảnh
+const catBg = SKIT.buildCatalog({ backgrounds: [
+  { id: 'lib:rung', name: 'Rừng đêm', type: 'img' }, { id: 'lib:bien', name: 'Biển hoàng hôn 360', type: 'img' },
+  { id: 'lib:mua', name: 'Mưa phố', type: 'vid', dur: 12 }, { id: 'lib:nhac', name: 'Nhạc', type: 'aud' },
+] });
+assert.deepEqual(catBg.bgs.map(b => b.kind), ['image', 'pano', 'video'], 'chỉ ảnh/video; tên có 360 → pano');
+const pb = SKIT.buildPrompt('thử', catBg, {});
+assert.ok(pb.includes('DANH SÁCH NỀN') && pb.includes('lib:rung | Rừng đêm | image') && pb.includes('lib:mua | Mưa phố | video') && !pb.includes('lib:nhac | Nhạc | '));
+const rb = SKIT.normalize({ scenes: [
+  { name: 'A', bgm: 'lib:rung', bg: '#112233', chars: [] },
+  { name: 'B', bgm: 'Mưa phố', chars: [] },
+  { name: 'C', bgm: 'lib:bien', chars: [] },
+  { name: 'D', bg: 'lib:rung', chars: [] },          // AI ghi nhầm id vào bg
+  { name: 'E', bgm: 'lib:khong-co', bg: '#445566', chars: [] },
+  { name: 'F', bg: '#778899', chars: [] },
+] }, catBg, ctx);
+const [sa, sb, sc_, sd, se, sf] = rb.scenes;
+assert.equal(sa.bgt, 'img'); assert.equal(sa.bgm, 'lib:rung'); assert.equal(sa.bg, '#112233', 'giữ màu nền làm dự phòng');
+assert.equal(sb.bgt, 'vid'); assert.equal(sb.bgm, 'lib:mua', 'tìm theo tên không dấu cũng được');
+assert.equal(sc_.bgt, 'pano'); assert.equal(sd.bgt, 'img'); assert.equal(sd.bg, '#171923', 'bg không phải màu → màu mặc định');
+assert.equal(se.bgt, undefined); assert.equal(se.bgm, undefined); assert.equal(se.bg, '#445566');
+assert.equal(sf.bgt, undefined); assert.ok(rb.warnings.some(w => w.includes('nền “lib:khong-co”')));
+assert.equal(rb.warnings.filter(w => w.includes('nền')).length, 1, 'chỉ cảnh E báo nền lạ');
+
 // 5) lỗi cấu trúc
 assert.throws(() => SKIT.normalize({}, cat, ctx), /scenes/);
 console.log('script-kit: OK (' + r.warnings.length + ' cảnh báo như mong đợi)');

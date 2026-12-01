@@ -231,7 +231,16 @@ Tab **Kịch bản AI** (cạnh tab Nguồn) biến một đoạn ý tưởng th
 
 Prompt quá dài, sao chép bị cắt? Bấm **⬇ Tải prompt (.txt)** để lấy file, rồi chép từ file hoặc tải file lên chatbot. JSON dài cũng có thể nạp bằng **📂 Mở file JSON…** thay vì dán.
 
+### Nền ảnh / video từ thư viện
+Prompt có thêm **DANH SÁCH NỀN** (id | tên | loại) lấy từ mục **Ảnh nền** và **Video nền** của Kho tài nguyên. AI điền id vào trường `"bgm"` của từng cảnh; Studio tự đặt vào cảnh (tab Nền hiện đúng mục đã chọn, đổi lại được như thường).
+- Ảnh → nền **Ảnh**; video → nền **Video** (lặp theo thời gian cảnh); ảnh có chữ `360`, `pano` hoặc `equirect` trong **tên** → nền **🌐 Ảnh 360°**. Muốn AI hiểu là 360° thì đặt tên ảnh có “360”.
+- Màu `"bg"` vẫn được giữ làm màu dự phòng (khi file nền chưa tải được).
+- AI ghi id / tên nền không có trong thư viện → bỏ, giữ màu nền và liệt kê trong cảnh báo. Nếu AI lỡ ghi id nền vào `"bg"` thay vì `"bgm"` thì Studio vẫn nhận.
+- Danh sách nền cắt ở 120 mục đầu để prompt không quá dài. Tên nền càng mô tả rõ (“Phòng học buổi sáng”, “Phố đêm mưa”) thì AI chọn càng đúng.
+- Cảnh nối tiếp cùng địa điểm: AI được yêu cầu dùng lại cùng id.
+File thay đổi: js/script-kit.js, studio.html, tests/script-kit.test.mjs.
+
 ### Giới hạn
 - AI chỉ **sắp đặt** bằng những gì bạn có (nhân vật, clip, FX, âm thanh); nó không tự tạo chuyển động mới.
-- Camera chỉ nhắm vào nhân vật (clip camera hiện có); chưa đặt ảnh/video nền từ thư viện.
+- Camera chỉ nhắm vào nhân vật (clip camera hiện có).
 - Logic nằm ở `js/script-kit.js`, có test: `node tests/script-kit.test.mjs`.

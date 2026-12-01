@@ -63,7 +63,7 @@ import {clone as skClone} from 'three/addons/utils/SkeletonUtils.js';
 import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
 import * as K from './js/character-kit.js?v=phys13';
 import * as FX from './js/fx-kit.js';
-import * as SKIT from './js/script-kit.js?v=ai1';
+import * as SKIT from './js/script-kit.js?v=ai2';
 import * as SK from './js/skin-kit.js';
 import * as BS from './js/body-shape.js?v=shape2';
 import * as ENVK from './js/env-kit.js?v=pzoom3';
@@ -1012,10 +1012,10 @@ const TABS=[['src','Nguồn'],['ai','🪄 Kịch bản AI'],['audio','Âm thanh'
 
 /* ---------- 🪄 Kịch bản AI: ý tưởng → JSON → cảnh (logic thuần ở js/script-kit.js) ---------- */
 const AI=(()=>{let key='',model='';try{key=localStorage.getItem('3dis.ai.key')||'';model=localStorage.getItem('3dis.ai.model')||''}catch{}return{brief:'',n:'3',total:'0',json:'',replace:false,auto:true,key,model:model||'claude-sonnet-5-5',msg:'',busy:false}})();
-const aiCat=()=>SKIT.buildCatalog({characters:manifest.characters,custom,animations:manifest.animations,fx:FX.FX,audio:media.filter(m=>m.lib&&m.type==='aud')});
+const aiCat=()=>SKIT.buildCatalog({characters:manifest.characters,custom,animations:manifest.animations,fx:FX.FX,audio:media.filter(m=>m.lib&&m.type==='aud'),backgrounds:media.filter(m=>m.lib&&(m.cat==='bgimage'||m.cat==='bgvideo')&&(m.type==='img'||m.type==='vid'))});
 const aiOpts=()=>({scenes:Math.min(12,Math.max(1,parseInt(AI.n)||3)),total:Math.max(0,parseInt(AI.total)||0),lang:'vi'});
 const aiMsg=m=>{AI.msg=m;const e=$('aiMsg');if(e)e.textContent=m};
-function aiPanel(){return '<div class="hint">Gõ ý tưởng → AI viết kịch bản JSON (dùng đúng nhân vật, clip, hiệu ứng, âm thanh có trong thư viện của bạn) → Studio tự dựng thành cảnh: nhân vật, hành động, camera, FX, thoại, nhạc.</div>'
+function aiPanel(){return '<div class="hint">Gõ ý tưởng → AI viết kịch bản JSON (dùng đúng nhân vật, clip, hiệu ứng, nền ảnh/video, âm thanh có trong thư viện của bạn) → Studio tự dựng thành cảnh: nhân vật, hành động, camera, FX, thoại, nhạc.</div>'
  +'<label>Ý tưởng / cốt truyện</label><textarea data-ai="brief" rows="5" style="width:100%" placeholder="VD: Cô Mai đi dưới mưa, gặp bạn cũ, hai người chào nhau rồi cùng bước đi…">'+esc(AI.brief)+'</textarea>'
  +'<div class="r"><div><label>Số cảnh</label><input type="text" inputmode="numeric" data-ai="n" value="'+esc(AI.n)+'"></div><div><label>Tổng giây (0 = tự do)</label><input type="text" inputmode="numeric" data-ai="total" value="'+esc(AI.total)+'"></div></div>'
  +'<label class="chk" style="margin-top:6px"><input type="checkbox" data-ai="replace"'+(AI.replace?' checked':'')+'> Thay toàn bộ cảnh hiện có (bỏ chọn = thêm vào cuối)</label>'
@@ -1029,7 +1029,7 @@ async function aiBuild(text){
  if(AI.replace&&!confirm('Thay toàn bộ '+P.scenes.length+' cảnh hiện có bằng '+res.scenes.length+' cảnh mới? (Có thể hoàn tác bằng Ctrl+Z)'))return aiMsg('Đã huỷ.');
  pause();const first=AI.replace?0:P.scenes.length;if(AI.replace)P.scenes=[];P.scenes.push(...res.scenes);
  ensure(P);si=first;sel=null;touch();renderAll();await loadScene();
- aiMsg('✓ Đã tạo '+res.scenes.length+' cảnh'+(res.title?' cho “'+res.title+'”':'')+'.'+(res.warnings.length?'\n⚠ '+res.warnings.join('\n⚠ '):'')+'\nBước tiếp: bấm “🎙 Tạo giọng & căn lại” (thanh timeline), rồi “💬 Tự tạo / cập nhật phụ đề” ở tab Nguồn.')}
+ const nb=res.scenes.filter(x=>x.bgm).length;aiMsg('✓ Đã tạo '+res.scenes.length+' cảnh'+(res.title?' cho “'+res.title+'”':'')+(nb?' (đặt nền ảnh/video cho '+nb+' cảnh)':'')+'.'+(res.warnings.length?'\n⚠ '+res.warnings.join('\n⚠ '):'')+'\nBước tiếp: bấm “🎙 Tạo giọng & căn lại” (thanh timeline), rồi “💬 Tự tạo / cập nhật phụ đề” ở tab Nguồn.')}
 async function aiLoadFiles(files){
  files=[...files].filter(f=>f&&f.size>=0);if(!files.length||AI.busy)return;
  try{AI.busy=true;const parts=[];
