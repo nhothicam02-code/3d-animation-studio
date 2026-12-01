@@ -229,6 +229,8 @@ Tab **Kịch bản AI** (cạnh tab Nguồn) biến một đoạn ý tưởng th
 3. Studio thêm cảnh mới vào cuối (hoặc thay toàn bộ nếu tick ô “Thay toàn bộ”). Mục AI bịa ra ngoài danh mục sẽ bị bỏ và liệt kê trong phần cảnh báo.
 4. Bấm “🎙 Tạo giọng & căn lại” để sinh giọng và dời timeline theo độ dài thoại, rồi “💬 Tự tạo / cập nhật phụ đề”.
 
+Prompt quá dài, sao chép bị cắt? Bấm **⬇ Tải prompt (.txt)** để lấy file, rồi chép từ file hoặc tải file lên chatbot. JSON dài cũng có thể nạp bằng **📂 Mở file JSON…** thay vì dán.
+
 ### Giới hạn
 - AI chỉ **sắp đặt** bằng những gì bạn có (nhân vật, clip, FX, âm thanh); nó không tự tạo chuyển động mới.
 - Camera chỉ nhắm vào nhân vật (clip camera hiện có); chưa đặt ảnh/video nền từ thư viện.
