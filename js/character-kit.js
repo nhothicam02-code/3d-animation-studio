@@ -636,7 +636,9 @@ export function applyPiece(group, piece) {
   if (rt.skinned) {
     applySkinOffset(rt, piece);   // đồ skin: chỉnh trên pose gốc trước khi skin
     // "Co giãn theo cơ thể": body-shape.js chỉ biến dạng mesh của đồ có cờ này (group.followBody)
-    const fb = !!group.followBody; rt.content.traverse(o => { if (o.isSkinnedMesh) o.userData.followBody = fb; });
+    // Không tick: món đó chỉ co giãn theo shape RIÊNG (group.shape, cùng định dạng với tỉ lệ cơ thể) → userData.ownShape
+    const fb = !!group.followBody, own = !fb && group.shape && typeof group.shape === 'object' ? group.shape : null;
+    rt.content.traverse(o => { if (o.isSkinnedMesh) { o.userData.followBody = fb; o.userData.ownShape = own; } });
   } else {
     rt.offset.position.set(...piece.pos);
     rt.offset.rotation.set(piece.rot[0] * D2R, piece.rot[1] * D2R, piece.rot[2] * D2R);

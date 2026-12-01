@@ -69,7 +69,6 @@ details.pc[open]>summary{border-bottom:1px solid var(--line)}
 <aside class="left">
  <h2>Nhân vật</h2>
  <div class="field"><label>Nhân vật gốc (thư mục characters/)</label><select id="baseSel"></select></div>
- <details class="field" id="partsBox" style="display:none"><summary style="cursor:pointer;color:var(--muted,#9aa0b4)">Phần cơ thể · ẩn phần bị áo/quần che <span id="partsCount"></span></summary><div id="partsList" style="display:grid;gap:4px;margin-top:8px;max-height:200px;overflow:auto"></div></details>
  <div class="field"><label>Nhân vật đã lưu</label><div class="row"><select id="savedSel"><option value="">— chưa chọn —</option></select><button id="loadSaved">Tải</button><button id="delSaved" class="danger" title="Gỡ khỏi danh sách (file vẫn giữ trên GitHub)">✕</button></div></div>
  <div class="field"><label>Tên nhân vật</label><input id="charName" placeholder="Ví dụ: Mina - đồ mùa đông" maxlength="60"></div>
  <div class="row"><button class="primary" id="saveBtn" style="flex:1">☁ Lưu &amp; đồng bộ GitHub</button></div>
@@ -106,7 +105,27 @@ details.pc[open]>summary{border-bottom:1px solid var(--line)}
 
 <aside class="right">
  <h2>Đồ đã mặc</h2><div id="outfit"></div>
+ <div id="bodyEditor" class="hide">
+  <h2>Chỉnh cơ thể gốc</h2>
+  <div class="field"><label>Đang chọn</label><input id="bodyLabel" disabled></div>
+ <div class="field" style="margin-top:6px;padding-top:10px;border-top:1px solid rgba(128,128,128,.3)">
+  <label style="font-weight:700;font-size:13px;color:inherit">🎨 Màu da</label>
+  <div class="chips" id="toneSw" style="margin:6px 0"></div>
+  <div class="row"><div><label>Màu</label><input type="color" id="toneCol" value="#f2c9a5"></div><div style="flex:2"><label>Độ phủ màu <span id="toneAmtV">0%</span></label><input type="range" id="toneAmt" min="0" max="100" step="1" value="0"></div></div>
+  <div class="field" style="margin-top:8px"><label>Áp lên material</label><select id="toneMat"></select></div>
+  <div class="row"><button id="toneReset" style="flex:1">↺ Về màu da gốc</button></div>
+  <div class="note">Màu được pha vào material da của thân (nhân với texture nên chạy cùng skin / biểu cảm). 0% = màu gốc của model. Nếu tô nhầm cả mắt / tóc, đổi “Áp lên material” sang đúng material da. Lưu cùng nhân vật và Studio dùng lại đúng màu này.</div>
+ </div>
+ <h2>Skin <small id="skinCount"></small> <button id="skinReload" class="quiet" style="float:right;padding:3px 8px;font-size:11px;text-transform:none" title="Tải lại danh sách skin từ kho">↻ Tải lại</button></h2>
+ <div class="field"><label>Skin (ảnh trong Kho › Skin &amp; biểu cảm)</label><select id="skinSel"></select></div>
+ <div class="field" id="skinMatRow"><label>Áp lên material</label><select id="skinMat"></select></div>
+ <div class="field" id="skinPrevRow"><label>Xem thử biểu cảm (chỉ để xem, không lưu)</label><select id="skinPrev"></select></div>
+ <div class="note" id="skinNote">Chọn “Mặc định” để dùng texture gốc của model. Biểu cảm của skin được gắn lên timeline ở Studio.</div>
+ <div class="row"><a href="./skins.html" target="_blank" style="font-size:12px">🎨 Quản lý skin &amp; biểu cảm →</a></div>
  <details id="bodyDet" class="field" open><summary style="cursor:pointer;font-weight:700;font-size:13px;margin:6px 0 8px">🧬 Tỉ lệ cơ thể <small id="bodyCount" style="color:var(--muted,#9aa0b4);font-weight:400"></small></summary><div id="bodyBox"></div></details>
+ <details class="field" id="partsBox" style="display:none"><summary style="cursor:pointer;color:var(--muted,#9aa0b4)">Phần cơ thể · ẩn phần bị áo/quần che <span id="partsCount"></span></summary><div id="partsList" style="display:grid;gap:4px;margin-top:8px;max-height:200px;overflow:auto"></div></details>
+ </div>
+ <div id="itemEditor">
  <h2>Chỉnh mảnh đã chọn</h2>
  <div class="editor off" id="editor">
   <div class="field"><label>Mảnh đang chọn</label><input id="edLabel" disabled></div>
@@ -118,7 +137,8 @@ details.pc[open]>summary{border-bottom:1px solid var(--line)}
   <div class="row" style="margin-top:10px"><div><label>Tỉ lệ</label><input type="number" id="sc" step="0.01" min="0.01" value="1"></div><div><label>Màu chính</label><input type="color" id="col1"></div><div><label>Màu phụ</label><input type="color" id="col2"></div></div>
   <div class="row" style="margin-top:10px"><div style="flex:2"><label>Blend màu (đồ thư viện / nhập) <span id="blendVal">0%</span></label><input type="range" id="blend" min="0" max="100" step="1" value="0"></div><div><label>Kiểu</label><select id="blendMode"><option value="mix">Pha trộn</option><option value="multiply">Nhân màu</option></select></div></div>
   <div class="row" style="margin-top:10px"><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="vP" checked> Hiện mảnh</label><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="vG" checked> Hiện cả bộ</label></div>
-  <div class="field" style="margin-top:10px"><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="followBody"> 📐 Co giãn theo cơ thể (áp dụng cả bộ)</label><div id="followNote" style="font-size:11px;color:var(--muted,#9aa0b4);margin-top:4px"></div></div>
+  <div class="field" style="margin-top:10px"><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="followBody"> 📐 Co giãn theo cơ thể gốc (áp dụng cả bộ)</label><div id="followNote" style="font-size:11px;color:var(--muted,#9aa0b4);margin-top:4px"></div>
+    <div id="ownShapeBox" class="hide" style="margin-top:8px"><details open><summary style="cursor:pointer;font-weight:700;font-size:13px;margin:4px 0 8px">🧬 Tỉ lệ xương riêng của món này <small id="ownCount" style="color:var(--muted,#9aa0b4);font-weight:400"></small></summary><div id="ownShapeHost"></div></details></div></div>
   <div class="row" style="margin-top:10px"><button id="resetP" style="flex:1">↺ Đặt lại</button><button id="delP" class="danger" style="flex:1">Xóa mảnh</button><button id="delG" class="danger" style="flex:1">Xóa cả bộ</button></div>
   <div class="field" style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(128,128,128,.3)">
     <label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="phOn"> 🧵 Vật lý vải / tóc / đuôi (áp dụng cả bộ)</label>
@@ -138,12 +158,7 @@ details.pc[open]>summary{border-bottom:1px solid var(--line)}
   </div>
   <div class="note">Mẹo: bấm trực tiếp vào món đồ trên màn hình để chọn nhanh. Màu áp dụng cho cả bộ.</div>
  </div>
- <h2>Skin <small id="skinCount"></small> <button id="skinReload" class="quiet" style="float:right;padding:3px 8px;font-size:11px;text-transform:none" title="Tải lại danh sách skin từ kho">↻ Tải lại</button></h2>
- <div class="field"><label>Skin (ảnh trong Kho › Skin &amp; biểu cảm)</label><select id="skinSel"></select></div>
- <div class="field" id="skinMatRow"><label>Áp lên material</label><select id="skinMat"></select></div>
- <div class="field" id="skinPrevRow"><label>Xem thử biểu cảm (chỉ để xem, không lưu)</label><select id="skinPrev"></select></div>
- <div class="note" id="skinNote">Chọn “Mặc định” để dùng texture gốc của model. Biểu cảm của skin được gắn lên timeline ở Studio.</div>
- <div class="row"><a href="./skins.html" target="_blank" style="font-size:12px">🎨 Quản lý skin &amp; biểu cảm →</a></div>
+ </div>
 </aside>
 </main>
 
@@ -163,7 +178,9 @@ const tag = (msg, bad) => { const t = $('stageTag'); t.textContent = msg; t.styl
 const D2R = Math.PI / 180;
 const DEFAULT_BONE = K.DEFAULT_BONE; // đồng bộ với danh mục ở Kho tài nguyên
 
-const S = {body: {}, hiddenMeshes: new Set(), base: '', charId: '', groups: [], sel: null, slot: 'hat', model: null, wrap: null, rig: null, mixer: null, action: null, playing: false, restSnap: [], clips: [], saved: [], spin: 0, dirty: false, lib: [], libQ: '', libPage: 0, skins: [], skin: {id: '', mat: ''}, mats: [], skinRt: null, skinPrev: ''};
+const S = {body: {}, hiddenMeshes: new Set(), base: '', charId: '', groups: [], sel: null, slot: 'hat', model: null, wrap: null, rig: null, mixer: null, action: null, playing: false, restSnap: [], clips: [], saved: [], spin: 0, dirty: false, lib: [], libQ: '', libPage: 0, skins: [], skin: {id: '', mat: ''}, mats: [], skinRt: null, skinPrev: '', tone: SK.defaultTone()};
+const BODY = '__body';   // "Cơ thể gốc" là một mục chọn được như các item (S.sel = {g: BODY})
+const isBodySel = () => S.sel?.g === BODY;
 let renderer, scene, camera, controls, spinG, selBox, loadSeq = 0;
 const clock = new THREE.Clock();
 const params = new URLSearchParams(location.search);
@@ -198,8 +215,9 @@ function setupScene() {
     ray.setFromCamera(ndc, camera);
     const meshes = [];
     for (const g of S.groups) for (const p of g.pieces) if (p._rt && p._rt.holder.visible) p._rt.content.traverse(o => { if (o.isMesh) meshes.push(o); });
+    if (S.model) S.model.traverse(o => { if (o.isMesh && o.visible && isBodyMesh(o)) meshes.push(o); });   // bấm vào thân → chọn "Cơ thể gốc"
     const hit = ray.intersectObjects(meshes, false)[0];
-    if (hit) { const uid = hit.object.userData.pieceUid; for (const g of S.groups) { const p = g.pieces.find(x => x.uid === uid); if (p) { select(g.id, p.uid); break; } } }
+    if (hit) { const uid = hit.object.userData.pieceUid; if (!uid) select(BODY); else for (const g of S.groups) { const p = g.pieces.find(x => x.uid === uid); if (p) { select(g.id, p.uid); break; } } }
   });
   (function tick() {
     requestAnimationFrame(tick);
@@ -207,7 +225,7 @@ function setupScene() {
     if (S.mixer && S.playing) S.mixer.update(dt);
     if ($('auto').checked) { S.spin = (S.spin + dt * 36) % 360; syncSpin(); }
     spinG.rotation.y = S.spin * D2R;
-    followCheck();       // đồ bật "co giãn theo cơ thể" vừa gắn / dời / xoay → áp lại tỉ lệ cơ thể
+    followCheck();       // đồ bật "co giãn theo cơ thể" hoặc có tỉ lệ xương riêng vừa gắn / dời / xoay → áp lại
     K.stepPhysics(dt);   // vật lý vải (chạy cả khi tạm dừng để vải lắng xuống)
     controls.update();
     if (selBox.visible) selBox.update();
@@ -219,7 +237,7 @@ function syncSpin() { $('spin').value = S.spin; $('spinNum').value = S.spin.toFi
 $('spin').oninput = e => { $('auto').checked = false; S.spin = parseFloat(e.target.value) || 0; syncSpin(); };
 $('spinNum').oninput = e => { const v = parseFloat(e.target.value); if (Number.isFinite(v)) { $('auto').checked = false; S.spin = ((v % 360) + 360) % 360; $('spin').value = S.spin; } };
 $('camReset').onclick = resetCamera;
-$('showBody').onchange = () => setBodyVisible($('showBody').checked);
+$('showBody').onchange = () => { setBodyVisible($('showBody').checked); renderOutfit(); };
 function isBodyMesh(o) { return (o.isSkinnedMesh && !isItemMesh(o)) || (o.isMesh && !o.userData.pieceUid && !isItemMesh(o)); }
 function setBodyVisible(v) { if (S.model) S.model.traverse(o => { if (isBodyMesh(o)) o.visible = v && !S.hiddenMeshes.has(o.name); }); }
 /** Danh sách mesh của nhân vật gốc (đầu, thân, tay, chân…) để ẩn phần bị đồ che → áo/quần ôm sát không bị xuyên. */
@@ -253,7 +271,7 @@ function applyBody() {
 let followSig = '';
 function followCheck() {
   let s = '';
-  for (const g of S.groups) if (g.followBody) for (const p of g.pieces) { const rt = p._rt; if (rt && rt.skinned) s += rt.holder.uuid + ':' + p.pos + '|' + p.rot + '|' + p.scale + ';'; }
+  for (const g of S.groups) if (g.followBody || (g.shape && !BS.isShapeEmpty(g.shape))) for (const p of g.pieces) { const rt = p._rt; if (rt && rt.skinned) s += rt.holder.uuid + ':' + p.pos + '|' + p.rot + '|' + p.scale + ';'; }
   if (s !== followSig) { followSig = s; applyBody(); }
 }
 function bodyBadge() { const n = Object.keys(BS.cleanShape(S.body)).length; $('bodyCount').textContent = n ? '· đã chỉnh ' + n + ' vùng' : ''; }
@@ -262,6 +280,7 @@ function mountBody() {
   if (!S.rig) { $('bodyBox').innerHTML = ''; return; }
   bodyUi = BS.mountBodyPanel($('bodyBox'), S.body, {
     avail: BS.availableRegions(S.rig),
+    hint: 'Kéo thanh để thu / phóng từng vùng của thân gốc. Đồ tick “Co giãn theo cơ thể gốc” biến dạng theo; đồ khác dùng tỉ lệ xương riêng của nó.',
     onInput: () => { applyBody(); dirty(); bodyBadge(); },
     onChange: () => { applyBody(); dirty(); bodyBadge(); }
   });
@@ -286,8 +305,9 @@ async function loadBase(name) {
   fillBoneSelect();
   S.mats = SK.listMaterials(obj);   // trước khi gắn đồ để chỉ có material của model gốc
   for (const g of S.groups) for (const p of g.pieces) K.mountPiece(g, p, rig);
-  skinUI(); applySkin();
+  skinUI(); applySkin(); applyToneNow();
   renderParts(); setBodyVisible($('showBody').checked);
+  if (!S.sel) S.sel = {g: BODY};
   tag(name + ' · ' + rig.bones.length + ' xương' + (rig.missing.length ? ' · thiếu: ' + rig.missing.map(k => K.BONE_LABELS[k]).join(', ') : ''));
   renderOutfit(); fillEditor(); updateSelBox();
 }
@@ -300,10 +320,15 @@ function fillBoneSelect() {
 /* ---------------- Danh sách đồ & chọn ---------------- */
 function curSel() { const g = S.groups.find(x => x.id === S.sel?.g); const p = g?.pieces.find(x => x.uid === S.sel?.p); return {g, p}; }
 function select(gid, pid) { S.sel = gid ? {g: gid, p: pid || S.groups.find(x => x.id === gid)?.pieces[0]?.uid} : null; renderOutfit(); fillEditor(); updateSelBox(); }
-function updateSelBox() { const {p} = curSel(); if (p && p._rt) { selBox.setFromObject(p._rt.offset); selBox.visible = true; } else selBox.visible = false; }
+function updateSelBox() { const {p} = curSel(); if (!isBodySel() && p && p._rt) { selBox.setFromObject(p._rt.offset); selBox.visible = true; } else selBox.visible = false; }
+function bodyRow() {
+  return '<div class="grp' + (isBodySel() ? ' sel' : '') + '"><div class="grow" data-g="' + BODY + '"><span>🧍</span><b title="Cơ thể gốc">Cơ thể gốc' + (S.base ? ' · ' + esc(M.stripExt(S.base)) : '') + '</b>' +
+    '<button data-act="bvis" title="Ẩn/hiện thân">' + ($('showBody').checked ? '👁' : '🚫') + '</button></div></div>';
+}
 function renderOutfit() {
-  if (!S.groups.length) { $('outfit').innerHTML = '<div class="empty">Chưa có món đồ nào. Chọn mục bên trái rồi bấm một mẫu để thêm.</div>'; return; }
-  $('outfit').innerHTML = S.groups.map(g => {
+  const empty = '<div class="empty">Chưa có món đồ nào. Chọn mục bên trái rồi bấm một mẫu để thêm.</div>';
+  if (!S.groups.length) { $('outfit').innerHTML = bodyRow() + empty; return; }
+  $('outfit').innerHTML = bodyRow() + S.groups.map(g => {
     const slot = K.SLOTS.find(s => s.id === g.slot);
     return '<div class="grp' + (S.sel?.g === g.id ? ' sel' : '') + '"><div class="grow" data-g="' + g.id + '"><span>' + (slot ? slot.icon : '•') + '</span><b title="' + esc(g.name) + '">' + esc(g.name) + '</b>' +
       '<button data-act="vis" data-g="' + g.id + '" title="Ẩn/hiện">' + (g.visible === false ? '🚫' : '👁') + '</button><button data-act="del" data-g="' + g.id + '" class="danger" title="Xóa">🗑</button></div>' +
@@ -312,6 +337,7 @@ function renderOutfit() {
 }
 $('outfit').onclick = e => {
   const b = e.target.closest('[data-act]');
+  if (b && b.dataset.act === 'bvis') { $('showBody').checked = !$('showBody').checked; setBodyVisible($('showBody').checked); renderOutfit(); return; }
   if (b) { const g = S.groups.find(x => x.id === b.dataset.g); if (!g) return;
     if (b.dataset.act === 'vis') { g.visible = g.visible === false; g.pieces.forEach(p => K.applyPiece(g, p)); dirty(); renderOutfit(); fillEditor(); }
     else deleteGroup(g.id);
@@ -321,15 +347,17 @@ $('outfit').onclick = e => {
 function deleteGroup(id) {
   const g = S.groups.find(x => x.id === id); if (!g) return;
   g.pieces.forEach(K.unmountPiece); S.groups = S.groups.filter(x => x !== g);
-  if (S.sel?.g === id) S.sel = null;
+  if (S.sel?.g === id) S.sel = {g: BODY};
   dirty(); renderOutfit(); fillEditor(); updateSelBox();
 }
 
 /* ---------------- Bộ chỉnh ---------------- */
 function fillEditor() {
-  const {g, p} = curSel();
+  const {g, p} = curSel(), bodySel = isBodySel();
+  $('bodyEditor').classList.toggle('hide', !bodySel); $('itemEditor').classList.toggle('hide', bodySel);
+  if (bodySel) { disposeOwn(); fillBodyEditor(); return; }
   $('editor').classList.toggle('off', !p);
-  if (!p) { $('edLabel').value = ''; return; }
+  if (!p) { $('edLabel').value = ''; disposeOwn(); return; }
   $('edLabel').value = g.name + ' › ' + p.label;
   $('edBone').value = p.bone; $('edBone').disabled = !!(p._rt && p._rt.skinned);   // đồ skin bám cả bộ xương, không gắn vào 1 xương
   ['px', 'py', 'pz'].forEach((id, i) => $(id).value = +p.pos[i].toFixed(4));
@@ -341,9 +369,47 @@ function fillEditor() {
   $('vP').checked = p.visible !== false; $('vG').checked = g.visible !== false;
   const canFollow = g.pieces.some(q => q._rt && q._rt.skinned);   // chỉ đồ skin bám xương nhân vật mới co giãn theo cơ thể được
   $('followBody').checked = !!g.followBody && canFollow; $('followBody').disabled = !canFollow;
-  $('followNote').textContent = canFollow ? 'Đồ biến dạng theo các vùng ở mục “Tỉ lệ cơ thể”: tay to → tay áo to, ngực nhỏ → ngực áo nhỏ…' : 'Đồ này gắn cứng vào 1 xương (không có skin trùng xương với nhân vật) nên không co giãn theo cơ thể được.';
+  $('followNote').textContent = !canFollow ? 'Đồ này gắn cứng vào 1 xương (không có skin trùng xương với nhân vật) nên không co giãn theo cơ thể được.' :
+    g.followBody ? 'Đang tick: đồ biến dạng đúng như thân gốc theo mục “Tỉ lệ cơ thể” của Cơ thể gốc (tay to → tay áo to, ngực nhỏ → ngực áo nhỏ…).' :
+    'Bỏ tick: đồ không theo thân gốc, chỉ co giãn các xương / vùng bạn chỉnh riêng ở bảng bên dưới; thân và đồ khác không đổi.';
+  mountOwn(g, canFollow);
   fillPhys(g);
 }
+/* ---------------- Tỉ lệ xương RIÊNG của món (group.shape) — dùng khi KHÔNG tick "Co giãn theo cơ thể" ---------------- */
+let ownUi = null;
+function disposeOwn() { if (ownUi) { ownUi.destroy(); ownUi = null; } $('ownShapeBox').classList.add('hide'); }
+function mountOwn(g, canFollow) {
+  disposeOwn();
+  if (!canFollow || g.followBody || !S.rig) return;
+  g.shape = g.shape || {};
+  const badge = () => { const n = Object.keys(BS.cleanShape(g.shape)).length; $('ownCount').textContent = n ? '· đã chỉnh ' + n + ' vùng' : ''; };
+  const fire = () => { applyBody(); dirty(); badge(); };
+  ownUi = BS.mountBodyPanel($('ownShapeHost'), g.shape, {
+    avail: BS.availableRegions(S.rig),
+    hint: 'Kéo thanh để thu / phóng từng vùng xương của RIÊNG món này. Thân gốc và đồ khác giữ nguyên.',
+    note: 'Chỉ món này bị biến dạng theo vùng xương; xương và animation không đổi. Muốn đồ theo thân gốc thì tick “Co giãn theo cơ thể gốc”.',
+    onInput: fire, onChange: fire
+  });
+  $('ownShapeBox').classList.remove('hide'); badge();
+}
+/* ---------------- Cơ thể gốc (mục chọn như item): màu da · skin · tỉ lệ · phần cơ thể ---------------- */
+const TONES = [['#ffe3d0', 'Rất sáng'], ['#f6d0b8', 'Sáng'], ['#e8b894', 'Tự nhiên'], ['#c98f5f', 'Rám nắng'], ['#8d5a35', 'Nâu'], ['#5a3822', 'Nâu đậm']];
+function applyToneNow() { if (S.model) try { SK.applyTone(S.model, S.tone); } catch (e) { console.warn('Màu da:', e); } }
+function fillBodyEditor() {
+  $('bodyLabel').value = 'Cơ thể gốc' + (S.base ? ' · ' + M.stripExt(S.base) : '');
+  const t = S.tone, guess = S.mats.find(m => m.key === SK.guessMaterial(S.mats));
+  $('toneCol').value = t.color; $('toneAmt').value = Math.round(t.amt * 100); $('toneAmtV').textContent = Math.round(t.amt * 100) + '%';
+  $('toneMat').innerHTML = '<option value="">Tự nhận da' + (guess ? ' (' + esc(guess.name) + ')' : '') + '</option><option value="*">Tất cả material của thân</option>' + S.mats.map(m => '<option value="' + esc(m.key) + '">' + esc(m.name) + '</option>').join('');
+  $('toneMat').value = t.mat || '';
+  $('toneSw').innerHTML = TONES.map(([c, n]) => '<button class="chip" data-tone="' + c + '" title="' + n + '" style="border-left:14px solid ' + c + '">' + n + '</button>').join('');
+}
+function toneChanged() { applyToneNow(); fillBodyEditor(); dirty(); }
+$('toneCol').oninput = e => { S.tone.color = e.target.value; if (!(S.tone.amt > 0)) S.tone.amt = 0.7; toneChanged(); };
+$('toneAmt').oninput = e => { S.tone.amt = (+e.target.value) / 100; toneChanged(); };
+$('toneMat').onchange = e => { S.tone.mat = e.target.value; toneChanged(); };
+$('toneSw').onclick = e => { const b = e.target.closest('[data-tone]'); if (!b) return; S.tone.color = b.dataset.tone; if (!(S.tone.amt > 0.4)) S.tone.amt = 0.8; toneChanged(); };
+$('toneReset').onclick = () => { S.tone = SK.defaultTone(); toneChanged(); };
+
 /* ---------------- Vật lý vải (theo cả bộ: group.phys) ---------------- */
 function fillPhys(g) {
   const P = {...K.physDefaults(g), ...(g.phys || {})}, on = !!P.on, strand = K.resolveMode(g) === 'strand';
@@ -396,7 +462,7 @@ bindNum('sc', (p, v) => p.scale = Math.max(v, 0.001));
 $('col1').oninput = e => { const {g} = curSel(); if (!g) return; g.color = e.target.value; if (g.preset === 'import' && !(g.blend > 0)) { g.blend = 0.6; $('blend').value = 60; $('blendVal').textContent = '60%'; } g.pieces.forEach(p => K.applyPiece(g, p)); dirty(); };
 $('col2').oninput = e => { const {g} = curSel(); if (!g) return; g.color2 = e.target.value; g.pieces.forEach(p => K.applyPiece(g, p)); dirty(); };
 $('blend').oninput = e => { const {g} = curSel(); if (!g) return; g.blend = (+e.target.value) / 100; $('blendVal').textContent = e.target.value + '%'; g.pieces.forEach(p => K.applyPiece(g, p)); dirty(); };
-$('followBody').onchange = e => { const {g} = curSel(); if (!g) return; g.followBody = e.target.checked; g.pieces.forEach(q => K.applyPiece(g, q)); applyBody(); dirty(); };
+$('followBody').onchange = e => { const {g} = curSel(); if (!g) return; g.followBody = e.target.checked; g.pieces.forEach(q => K.applyPiece(g, q)); applyBody(); dirty(); fillEditor(); };
 $('blendMode').onchange = e => { const {g} = curSel(); if (!g) return; g.blendMode = e.target.value; g.pieces.forEach(p => K.applyPiece(g, p)); dirty(); };
 $('vP').onchange = e => { const {g, p} = curSel(); if (!p) return; p.visible = e.target.checked; K.applyPiece(g, p); dirty(); };
 $('vG').onchange = e => { const {g} = curSel(); if (!g) return; g.visible = e.target.checked; g.pieces.forEach(p => K.applyPiece(g, p)); dirty(); renderOutfit(); };
@@ -573,7 +639,9 @@ $('speed').onchange = () => { if (S.action) S.action.timeScale = parseFloat($('s
 const INDEX = 'characters/custom/index.json';
 function buildDoc() {
   const name = $('charName').value.trim();
-  return {format: '3DiS-Character-1.0', id: S.charId, name, base: S.base, updatedAt: new Date().toISOString(), items: K.serializeOutfit(S.groups), body: BS.cleanShape(S.body), skin: S.skin.id ? {...S.skin} : null, hiddenMeshes: [...S.hiddenMeshes]};
+  const items = K.serializeOutfit(S.groups);
+  for (const g of items) if (g.shape) { const c = BS.cleanShape(g.shape); if (Object.keys(c).length) g.shape = c; else delete g.shape; }   // tỉ lệ xương riêng: bỏ vùng = 100%
+  return {format: '3DiS-Character-1.0', id: S.charId, name, base: S.base, updatedAt: new Date().toISOString(), items, body: BS.cleanShape(S.body), tone: SK.cleanTone(S.tone), skin: S.skin.id ? {...S.skin} : null, hiddenMeshes: [...S.hiddenMeshes]};
 }
 function thumbData() {
   const wasSel = selBox.visible; selBox.visible = false;
@@ -636,8 +704,9 @@ async function loadSaved(id) {
   if (!doc || !Array.isArray(doc.items)) throw Error('Không đọc được dữ liệu nhân vật.');
   // dọn đồ cũ
   S.groups.forEach(g => g.pieces.forEach(K.unmountPiece));
-  S.groups = doc.items; S.sel = null; S.charId = doc.id || id; S.skin = {id: (doc.skin && doc.skin.id) || '', mat: (doc.skin && doc.skin.mat) || ''}; S.skinPrev = ''; S.hiddenMeshes = new Set(Array.isArray(doc.hiddenMeshes) ? doc.hiddenMeshes : []);
+  S.groups = doc.items; S.sel = {g: BODY}; S.charId = doc.id || id; S.skin = {id: (doc.skin && doc.skin.id) || '', mat: (doc.skin && doc.skin.mat) || ''}; S.skinPrev = ''; S.hiddenMeshes = new Set(Array.isArray(doc.hiddenMeshes) ? doc.hiddenMeshes : []);
   S.body = JSON.parse(JSON.stringify(BS.cleanShape(doc.body || {})));   // tỉ lệ cơ thể đã lưu
+  S.tone = {...SK.defaultTone(), ...(SK.cleanTone(doc.tone) || {})};   // màu da đã lưu
   const pairObj = new Map();   // đồ cặp (giày/tất tách trái-phải): hai piece cùng file → chỉ tải + parse một lần
   const loadObj = async p => {
     const r = await fetch('./' + p.file.path.split('/').map(encodeURIComponent).join('/') + '?v=' + Date.now());
@@ -655,7 +724,7 @@ async function loadSaved(id) {
   }
   $('charName').value = doc.name || entry.name;
   if (doc.base !== S.base) await loadBase(doc.base);
-  else { applyBody(); mountBody(); for (const g of S.groups) for (const p of g.pieces) K.mountPiece(g, p, S.rig); skinUI(); applySkin(); renderParts(); setBodyVisible($('showBody').checked); renderOutfit(); fillEditor(); updateSelBox(); }
+  else { applyBody(); mountBody(); for (const g of S.groups) for (const p of g.pieces) K.mountPiece(g, p, S.rig); skinUI(); applySkin(); applyToneNow(); renderParts(); setBodyVisible($('showBody').checked); renderOutfit(); fillEditor(); updateSelBox(); }
   S.dirty = false;
   say($('saveStatus'), 'Đã tải “' + (doc.name || entry.name) + '”.', 'good');
 }
@@ -672,7 +741,7 @@ $('delSaved').onclick = async () => {
 };
 $('newBtn').onclick = () => {
   if (S.dirty && !confirm('Bỏ các thay đổi chưa lưu?')) return;
-  S.groups.forEach(g => g.pieces.forEach(K.unmountPiece)); S.groups = []; S.sel = null; S.charId = ''; S.dirty = false; S.hiddenMeshes = new Set(); S.body = {}; applyBody(); mountBody(); S.skin = {id: '', mat: ''}; S.skinPrev = ''; skinUI(); applySkin(); renderParts(); setBodyVisible($('showBody').checked);
+  S.groups.forEach(g => g.pieces.forEach(K.unmountPiece)); S.groups = []; S.sel = {g: BODY}; S.charId = ''; S.dirty = false; S.hiddenMeshes = new Set(); S.body = {}; S.tone = SK.defaultTone(); applyBody(); applyToneNow(); mountBody(); S.skin = {id: '', mat: ''}; S.skinPrev = ''; skinUI(); applySkin(); renderParts(); setBodyVisible($('showBody').checked);
   $('charName').value = ''; $('savedSel').value = ''; renderOutfit(); fillEditor(); updateSelBox(); say($('saveStatus'), 'Đã tạo mới.');
 };
 $('baseSel').onchange = () => loadBase($('baseSel').value).catch(e => tag('Lỗi tải nhân vật: ' + e.message, true));

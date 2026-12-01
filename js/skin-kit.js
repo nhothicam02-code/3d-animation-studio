@@ -94,6 +94,24 @@ export function guessMaterial(list) {
   return (skin || list.find(e => e.hasMap) || list[0] || {key: ''}).key;
 }
 
+/* ---------------- Màu da ----------------
+   tone = {color: '#rrggbb', amt: 0–1, mat: '' (tự nhận da) | '*' (mọi material của thân) | key material}. amt = 0 → màu gốc của model.
+   Pha màu da vào `color` của material (nhân với texture trên GPU) nên chạy cùng skin / biểu cảm, không phải vẽ lại texture. Gọi lại lúc nào cũng được. */
+export const defaultTone = () => ({color: '#f2c9a5', amt: 0, mat: ''});
+export const cleanTone = t => (t && /^#[0-9a-f]{6}$/i.test(t.color || '') && +t.amt > 0.004) ? {color: t.color.toLowerCase(), amt: Math.round(Math.min(1, +t.amt) * 100) / 100, mat: t.mat || ''} : null;
+export function applyTone(model, tone) {
+  const list = listMaterials(model), t = cleanTone(tone);
+  const key = t ? (t.mat === '*' ? '*' : (list.some(e => e.key === t.mat) ? t.mat : guessMaterial(list))) : null;
+  const col = t ? new THREE.Color(t.color) : null;
+  for (const e of list) for (const m of e.mats) {
+    if (!m.color) continue;
+    if (!m.userData.__toneBase) m.userData.__toneBase = m.color.clone();
+    m.color.copy(m.userData.__toneBase);
+    if (t && (key === '*' || e.key === key)) m.color.lerp(col, t.amt);
+  }
+  return list.length;
+}
+
 /* ---------------- Bộ ghép texture ---------------- */
 /** cfg = {id: id skin, mat: key material}. Trả null nếu không có skin / material. */
 export function createSkinRuntime(model, cfg, skins) {

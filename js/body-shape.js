@@ -8,6 +8,8 @@
    - Đồ mặc là SkinnedMesh đã bind vào xương nhân vật (áo, quần, váy…) mà có userData.followBody = true (character-kit đặt theo
      group.followBody, tick "Co giãn theo cơ thể" ở trang Custom) thì bị biến dạng GIỐNG HỆT thân: tay to → tay áo to, ngực nhỏ → ngực áo nhỏ.
      Đồ gắn cứng vào 1 xương (không skin) không co giãn được.
+   - Đồ skin KHÔNG bật followBody mà có userData.ownShape (character-kit đặt theo group.shape) thì chỉ bị biến dạng theo shape RIÊNG của món đó:
+     thân gốc và các đồ khác không đổi ("chỉ co giãn xương ở item đó").
    - Gọi lại lúc nào cũng được: mỗi lần gọi đều khôi phục đỉnh gốc rồi áp lại từ đầu (idempotent). Đồ tắt followBody được trả về nguyên bản.
    - Không phụ thuộc three.js (chỉ đọc mảng số), dùng được ở Custom, Studio, hoặc bất kỳ trang nào.
 
@@ -154,21 +156,29 @@ export function applyBodyShape(model, rig, shape, opts = {}) {
   if (opts.frame) FRAME.set(rig, Array.from(opts.frame));
   else if (!FRAME.has(rig)) FRAME.set(rig, Array.from(model.matrixWorld.elements));
   const frame = FRAME.get(rig), modelInv = inv4(Array.from(model.matrixWorld.elements));
-  const g = makeCtx(rig), clean = cleanShape(shape), units = [];
-  for (const r of BODY_REGIONS) {
-    const v = clean[r.id]; if (!v) continue;
-    let us; try { us = r.units(g); } catch (e) { us = null; }
-    if (!Array.isArray(us) || !us.length || !us.every(Boolean)) continue;
-    const sc = scalesOf(r, v);
-    for (const u of us) {
-      const kc = Object.entries(u.kc).filter(([k]) => k in KI && g.has(k)).map(([k, c]) => [KI[k], c]);
-      if (!kc.length) continue;
-      const unit = {id: r.id, kc, piv: u.piv, mask: u.mask, limb: r.kind === 'limb'};
-      if (unit.limb) { const a = u.axis, [b, c] = perp(a); unit.e = [a, b, c]; unit.k = sc.k; unit.len = u.len || 1; unit.env = u.env; }
-      else { unit.e = [WX, WY, WZ]; unit.s = sc.s; }
-      units.push(unit);
+  const g = makeCtx(rig);
+  /** Dựng danh sách đơn vị biến dạng cho một shape (thân gốc, hoặc shape riêng của từng món đồ). */
+  const buildUnits = sh => {
+    const clean = cleanShape(sh), out = [];
+    for (const r of BODY_REGIONS) {
+      const v = clean[r.id]; if (!v) continue;
+      let us; try { us = r.units(g); } catch (e) { us = null; }
+      if (!Array.isArray(us) || !us.length || !us.every(Boolean)) continue;
+      const sc = scalesOf(r, v);
+      for (const u of us) {
+        const kc = Object.entries(u.kc).filter(([k]) => k in KI && g.has(k)).map(([k, c]) => [KI[k], c]);
+        if (!kc.length) continue;
+        const unit = {id: r.id, kc, piv: u.piv, mask: u.mask, limb: r.kind === 'limb'};
+        if (unit.limb) { const a = u.axis, [b, c] = perp(a); unit.e = [a, b, c]; unit.k = sc.k; unit.len = u.len || 1; unit.env = u.env; }
+        else { unit.e = [WX, WY, WZ]; unit.s = sc.s; }
+        out.push(unit);
+      }
     }
-  }
+    return out;
+  };
+  const bodyUnits = buildUnits(shape), ownCache = new Map();   // ownCache: shape riêng của từng món → units (mỗi shape dựng một lần mỗi lượt gọi)
+  const unitsFor = sh => { let u = ownCache.get(sh); if (!u) { u = buildUnits(sh); ownCache.set(sh, u); } return u; };
+  const usedIds = new Set(bodyUnits.map(u => u.id));
   // xương → khoá trọng số: xương không có tên chuẩn đi theo xương cha gần nhất có tên chuẩn (ngón tay → bàn tay, xương tóc → đầu…)
   const own = new Map(); for (const k of KEYS) { const b = rig.bone(k); if (b) own.set(b, KI[k]); }
   const keyOf = b => { for (let o = b; o; o = o.parent) if (own.has(o)) return own.get(o); return -1; };
@@ -177,7 +187,13 @@ export function applyBodyShape(model, rig, shape, opts = {}) {
   model.traverse(m => {
     const kind = meshKind(m);
     if (!kind) return;
-    if (kind === 2 && !m.userData.followBody) { restoreMesh(m); return; }
+    // đồ skin: theo thân gốc (followBody) · hoặc theo shape RIÊNG của món (ownShape, khi không tick followBody) · còn lại giữ nguyên
+    let units = bodyUnits;
+    if (kind === 2 && !m.userData.followBody) {
+      const own = m.userData.ownShape;
+      if (own && !isShapeEmpty(own)) { units = unitsFor(own); for (const u of units) usedIds.add(u.id); }
+      else { restoreMesh(m); return; }
+    }
     const st = stateOf(m), geo = st.geo, P = geo.attributes.position, N = geo.attributes.normal, SI = geo.attributes.skinIndex, SW = geo.attributes.skinWeight;
     P.array.set(st.pos0); if (N && st.nor0) N.array.set(st.nor0);
     if (kind === 2) items++; else meshes++;
@@ -228,7 +244,7 @@ export function applyBodyShape(model, rig, shape, opts = {}) {
     P.needsUpdate = true; if (N) N.needsUpdate = true;
     geo.boundingBox = null; geo.boundingSphere = null;
   });
-  return {meshes, items, regions: [...new Set(units.map(u => u.id))]};
+  return {meshes, items, regions: [...usedIds]};
 }
 
 /* ============================================================
@@ -244,7 +260,7 @@ const pct = v => Math.round(getF({v}, 'v') * 100) + '%';
 
 /**
  * Dựng giao diện vào `host`. `shape` được sửa trực tiếp.
- * opts: avail (mảng id vùng dùng được; mặc định tất cả) · onInput(shape) khi đang kéo · onChange(shape) khi thả/lưu · min, max (%, mặc định 1–200)
+ * opts: avail (mảng id vùng dùng được; mặc định tất cả) · hint / note (chữ đầu / cuối bảng, tuỳ chọn) · onInput(shape) khi đang kéo · onChange(shape) khi thả/lưu · min, max (%, mặc định 1–200)
  * Trả về {refresh(), destroy()}.
  */
 export function mountBodyPanel(host, shape, opts = {}) {
@@ -252,14 +268,14 @@ export function mountBodyPanel(host, shape, opts = {}) {
   const avail = new Set(opts.avail || BODY_REGIONS.map(r => r.id)), min = opts.min || 1, max = opts.max || 200;
   const rows = BODY_REGIONS.filter(r => avail.has(r.id));
   const slider = (rid, f, val) => `<input type="range" data-bs-r="${rid}" data-bs-f="${f}" min="${min}" max="${max}" step="1" value="${Math.round(val * 100)}">`;
-  const html = () => `<div class="bs"><div class="bs-top"><span>Kéo thanh để thu / phóng từng vùng của thân. Đồ mặc giữ nguyên, trừ đồ bật “Co giãn theo cơ thể”.</span><button type="button" data-bs-all>↺ Đặt lại hết</button></div>` +
+  const html = () => `<div class="bs"><div class="bs-top"><span>${opts.hint || 'Kéo thanh để thu / phóng từng vùng của thân. Đồ mặc giữ nguyên, trừ đồ bật “Co giãn theo cơ thể”.'}</span><button type="button" data-bs-all>↺ Đặt lại hết</button></div>` +
     rows.map(r => {
       const v = shape[r.id] || {}, sub = r.ax.split('').filter(Boolean);
       return `<div class="bs-row${shape[r.id] && Object.keys(cleanShape({[r.id]: v})).length ? ' on' : ''}" data-bs-row="${r.id}"><div class="bs-h"><span>${r.icon}</span><b>${r.label}</b><span class="bs-v" data-bs-val="${r.id}">${pct(v.k)}</span><button type="button" class="bs-rs" data-bs-rs="${r.id}" title="Đặt lại vùng này">↺</button></div>` +
         `<div class="bs-hint"${r.hint ? '' : ' hidden'}>${r.hint || ''}</div>` + slider(r.id, 'k', getF(v, 'k')) +
         (sub.length ? `<details><summary>Chỉnh riêng ngang / dày${sub.includes('y') ? ' / cao' : ''}</summary>${sub.map(a => `<div class="bs-sub"><span>${AXL[a]}</span>${slider(r.id, a, getF(v, a))}<span data-bs-sv="${r.id}.${a}">${pct(v[a])}</span></div>`).join('')}</details>` : '') + '</div>';
     }).join('') + (rows.length ? '' : '<div class="bs-note">Nhân vật này thiếu xương chuẩn nên chưa chỉnh được tỉ lệ.</div>') +
-    `<div class="bs-note">Thân gốc (và đồ bật “Co giãn theo cơ thể”) bị biến dạng; xương và animation không đổi. Đổi độ dài tay/chân cần chỉnh xương nên chưa hỗ trợ.</div></div>`;
+    `<div class="bs-note">${opts.note || 'Thân gốc (và đồ bật “Co giãn theo cơ thể”) bị biến dạng; xương và animation không đổi. Đổi độ dài tay/chân cần chỉnh xương nên chưa hỗ trợ.'}</div></div>`;
   let raf = 0;
   const fire = (final) => { if (final) { cancelAnimationFrame(raf); raf = 0; if (opts.onInput) opts.onInput(shape); if (opts.onChange) opts.onChange(shape); return; } if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (opts.onInput) opts.onInput(shape); }); };
   const mark = rid => { const row = host.querySelector(`[data-bs-row="${rid}"]`); if (row) row.classList.toggle('on', !!Object.keys(cleanShape({[rid]: shape[rid]})).length); };

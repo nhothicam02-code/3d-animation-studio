@@ -191,3 +191,19 @@ Trước đây khi tóc đụng áo, hạt tóc bị "chiếu" thẳng ra mặt 
 - Chuyển động tiếp xúc tự nhiên (chống rung lên xuống): vải / spring-bone đo khoảng cách bằng `contact()` nội suy mượt (không dùng `probe()` nhảy bậc giữa các mẫu), chậm dần trong vùng đệm 2 cm trước khi chạm, trượt dọc mặt khi di chuyển, và có ma sát tĩnh (`stick` / `stickV` trong `CONTACT_DEFAULT`) để dừng hẳn khi gần như đứng yên. Chỉnh `stick` (0 = tắt, 1 = dừng cứng) nếu muốn vải trôi lâu hơn hoặc dừng nhanh hơn.
 - Số đo (tests/hair-contact.mjs, tóc vung vào hình cầu bán kính 8 cm): lún tối đa 10,5 / 82,9 / 27,8 mm → 0 mm; tỉ lệ tốc độ ra / vào khi vung nhanh 1,6 (bị hất thêm năng lượng) → 0,44; gia tốc đỉnh khi chạm vừa 8,9 → 4,7 mm / khung².
 - Vẫn thấy tóc xuyên: tăng “Độ dày va chạm thân”. Nếu ở dáng gốc tóc đã nằm trong áo thì collider coi đó là dáng chuẩn (như phys11).
+
+
+## Cơ thể gốc là một mục chọn được · tỉ lệ xương riêng từng item · màu da
+**Cơ thể gốc** nằm đầu danh sách “Đồ đã mặc” (🧍), chọn như mọi item (bấm vào hàng, hoặc bấm thẳng vào thân trên màn hình). Khi chọn nó, cột phải hiện bảng **Chỉnh cơ thể gốc**:
+- 🎨 **Màu da**: chọn màu / mẫu nhanh, “Độ phủ màu” (0% = màu gốc), “Áp lên material” (Tự nhận da · Tất cả · một material cụ thể). Màu pha vào `color` của material nên nhân với texture, chạy cùng skin / biểu cảm. Lưu trong json nhân vật: `tone: {color, amt, mat}`; Studio áp lại đúng màu khi dựng cảnh / xuất video.
+- **Skin** (texture + biểu cảm), **Tỉ lệ cơ thể** (như cũ, áp lên thân gốc) và **Phần cơ thể** (ẩn mesh bị che) được chuyển vào bảng này.
+- Nút 👁 ở hàng Cơ thể gốc = ô “Thân” dưới khung xem.
+
+**Ô “📐 Co giãn theo cơ thể gốc (áp dụng cả bộ)”** của đồ skin:
+- **Tick**: hoạt động như cũ — đồ biến dạng giống hệt thân gốc theo “Tỉ lệ cơ thể” của Cơ thể gốc.
+- **Không tick**: đồ KHÔNG theo thân gốc; hiện bảng **🧬 Tỉ lệ xương riêng của món này** (cùng các vùng đầu, cổ, vai, ngực, eo, hông, tay, đùi…). Chỉ món đó co giãn theo các vùng xương bạn chỉnh, thân gốc và đồ khác không đổi. Lưu trong json: `items[].shape` (cùng định dạng `body`); vùng để 100% tự được bỏ khi lưu.
+- Đồ gắn cứng vào 1 xương (không skin) vẫn không co giãn theo xương được (dùng ô “Tỉ lệ” như cũ).
+
+Kỹ thuật: `body-shape.js` chọn bộ biến dạng cho từng mesh — thân gốc và đồ tick followBody dùng shape thân; đồ không tick dùng `userData.ownShape` (character-kit đặt từ `group.shape`); đồ không có shape riêng giữ nguyên. `skin-kit.js` thêm `applyTone(model, tone)`, `cleanTone`, `defaultTone`.
+
+File thay đổi: js/body-shape.js, js/character-kit.js, js/skin-kit.js, custom.html, studio.html.
