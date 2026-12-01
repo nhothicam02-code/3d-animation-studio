@@ -616,11 +616,11 @@ function camSubject(id){
   if(!r.prop&&r.hd){r.hd.getWorldPosition(_cHd);const base=g.getWorldPosition(new THREE.Vector3()).y,h=Math.max(.3,_cHd.y-base+(+r.hh||.22)*g.scale.y);
    r.cs={k,h,w:h*.4,m:h}}
   else r.cs={k,h:Math.max(.05,_cSz.y),w:Math.max(.05,Math.max(_cSz.x,_cSz.z)),m:Math.max(.05,_cSz.x,_cSz.y,_cSz.z)}}
- const S={id,prop:!!r.prop,cx:_cCt.x,cy:_cCt.y,cz:_cCt.z,h:r.cs.h,w:r.cs.w,m:r.cs.m,hx:_cCt.x,hy:_cCt.y,hz:_cCt.z,fx:0,fz:1};
+ const S={id,prop:!!r.prop,cx:_cCt.x,cy:_cCt.y,cz:_cCt.z,h:r.cs.h,w:r.cs.w,m:r.cs.m,hx:_cCt.x,hy:_cCt.y,hz:_cCt.z,ht:_cBox.max.y,fx:0,fz:1};
  if(!S.prop){S.hy=_cBox.max.y-S.h*.07;S.hx=_cCt.x;S.hz=_cCt.z;
   if(r.hd){r.hd.getWorldPosition(_cHd);S.hx=_cHd.x;S.hz=_cHd.z;S.hy=_cHd.y+(+r.hh||.22)*g.scale.y*.45;
    /* Tâm thân = nửa chiều cao đo theo xương đầu (không dùng tâm bbox skinned mesh: bbox cache sai khi nhân vật chưa có clip → cảnh “Toàn cảnh” ngắm lệch, không thấy người) */
-   S.cy=g.getWorldPosition(_cHd).y+S.h*.5}}
+   S.cy=g.getWorldPosition(_cHd).y+S.h*.5;S.ht=g.getWorldPosition(_cHd).y+S.h}}   /* ht = đỉnh đầu (m) — dùng để không cắt đầu khi camera tiến vào */
  g.getWorldQuaternion(_cQt);_cFw.set(0,0,1).applyQuaternion(_cQt);const L=Math.hypot(_cFw.x,_cFw.z);if(L>1e-3){S.fx=_cFw.x/L;S.fz=_cFw.z/L}
  return S}
 /* Tránh xuyên qua / bị che bởi nhân vật khác: thử xoay camera quanh đối tượng (0, ±12°, ±24°…) lấy góc nhỏ nhất mà camera không nằm trong người khác và tia nhìn tới điểm nhắm không đi qua người khác. */
@@ -655,6 +655,8 @@ function camPose(c,tt,o){
   case'pulse':dist*=1-.06*I*Math.pow(Math.max(0,Math.sin(tt*Math.PI*2*1.2)),8);break;
   case'drift':lat+=nz(.25,8)*.08*d*I;vy+=nz(.2,9)*.04*V*I;roll=nz(.15,10)*.5*I*D2R;break}
  dist=Math.max(dist,d*.15);
+ /* Giữ đầu luôn trong khung: khi camera tiến vào (push / vertigo / nhịp tim) khung dọc co lại; nếu đỉnh đầu sắp chạm mép trên thì nâng điểm nhắm lên vừa đủ, để không bị chiếu ngực/bụng mà cắt mất đầu. Không áp cho Đặc tả (cố tình cắt sát mắt). */
+ if(!free&&!S.prop&&S.ht!==undefined&&sh!=='xclose'){const Vd=2*dist*Math.tan(fov*D2R/2),ymin=S.ht+.06*Vd-Vd/2;if(ay<ymin)ay=ymin}
  if(!free&&!S.prop&&S.id){const B=camBlockers(S);if(B.length){const base=az,hh=ay+hOff+vy;let best=null;
    for(let i=0;i<=15&&best===null;i++){for(const sg of(i?[1,-1]:[1])){const t=base+sg*i*.2094;if(camClear(S,t,dist,hh,0,lat,B)){best=t;break}}}
    if(best!==null)az=best}}
