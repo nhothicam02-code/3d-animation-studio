@@ -3,7 +3,7 @@
   "id": "himalaya-mx1cs2yg",
   "name": "Himalaya",
   "base": "thieu_nu_anime.character.json",
-  "updatedAt": "2026-11-30T23:37:13.742Z",
+  "updatedAt": "2026-12-01T00:33:23.861Z",
   "items": [
     {
       "id": "gx6cb6nf",
@@ -169,16 +169,21 @@
         "drag": 0.06,
         "reach": 0.5,
         "collide": true,
-        "sway": 0,
+        "sway": 0.63,
         "flip": false,
-        "rootFree": 0.45,
+        "rootFree": 0.79,
         "bounce": 0.1
       }
     }
   ],
   "body": {},
+  "tone": {
+    "color": "#5a3822",
+    "amt": 0.34,
+    "mat": ""
+  },
   "skin": {
-    "id": "skin-mx1dd2ca30b",
+    "id": "skin-mx1dca4akos",
     "mat": "character"
   },
   "hiddenMeshes": []
