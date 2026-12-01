@@ -169,7 +169,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mapClip} from './js/retarget.js';
 import * as K from './js/character-kit.js';
 import * as SK from './js/skin-kit.js';
-import * as BS from './js/body-shape.js';
+import * as BS from './js/body-shape.js?v=shape2';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -280,7 +280,7 @@ function mountBody() {
   if (!S.rig) { $('bodyBox').innerHTML = ''; return; }
   bodyUi = BS.mountBodyPanel($('bodyBox'), S.body, {
     avail: BS.availableRegions(S.rig),
-    hint: 'Kéo thanh để thu / phóng từng vùng của thân gốc. Đồ tick “Co giãn theo cơ thể gốc” biến dạng theo; đồ khác dùng tỉ lệ xương riêng của nó.',
+    hint: 'Kéo thanh để thu / phóng từng vùng của thân gốc; mở “Chỉnh riêng dài / rộng / sâu” để chỉnh từng chiều. Đồ tick “Co giãn theo cơ thể gốc” biến dạng theo; đồ khác dùng tỉ lệ xương riêng của nó.',
     onInput: () => { applyBody(); dirty(); bodyBadge(); },
     onChange: () => { applyBody(); dirty(); bodyBadge(); }
   });
@@ -387,7 +387,7 @@ function mountOwn(g, canFollow) {
   const fire = () => { applyBody(); dirty(); badge(); };
   ownUi = BS.mountBodyPanel($('ownShapeHost'), g.shape, {
     avail: BS.availableRegions(S.rig),
-    hint: 'Kéo thanh để thu / phóng từng vùng xương của RIÊNG món này. Thân gốc và đồ khác giữ nguyên.',
+    hint: 'Kéo thanh để thu / phóng từng vùng xương của RIÊNG món này; mở “Chỉnh riêng dài / rộng / sâu” để chỉnh từng chiều. Thân gốc và đồ khác giữ nguyên.',
     note: 'Chỉ món này bị biến dạng theo vùng xương; xương và animation không đổi. Muốn đồ theo thân gốc thì tick “Co giãn theo cơ thể gốc”.',
     onInput: fire, onChange: fire
   });

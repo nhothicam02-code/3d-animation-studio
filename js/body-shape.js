@@ -13,8 +13,11 @@
    - Gọi lại lúc nào cũng được: mỗi lần gọi đều khôi phục đỉnh gốc rồi áp lại từ đầu (idempotent). Đồ tắt followBody được trả về nguyên bản.
    - Không phụ thuộc three.js (chỉ đọc mảng số), dùng được ở Custom, Studio, hoặc bất kỳ trang nào.
 
-   Dữ liệu lưu: shape = { chest: {k: 0.9, z: 0.85}, hips: {k: 1.1}, ... }   (1 = 100 %, trường nào bằng 1 thì có thể bỏ)
-     k = kích thước chung · x = ngang · y = cao · z = dày (trước–sau). Tay/chân/vai chỉ có k = độ dày.
+   Dữ liệu lưu: shape = { chest: {k: 0.9, y: 1.2, z: 0.85}, arms: {y: 1.15, x: 1.1}, ... }   (1 = 100 %, trường nào bằng 1 thì có thể bỏ)
+     k = kích thước chung (thân: nhân vào rộng + sâu; tay/chân/vai: độ dày) · y = DÀI (dọc theo xương; thân thì là chiều cao)
+     x = RỘNG (ngang) · z = SÂU (trước–sau, tính ở pose gốc). Mọi vùng đều có đủ dài / rộng / sâu.
+   Dài của vùng có "đoạn" (vai, tay, đùi, cẳng chân, cổ, ngực, eo): kéo dãn đoạn đó và DỜI phần phía sau (bàn tay, bàn chân, đầu, vai…) theo,
+     nên không hở ở khớp. Chỉ sửa đỉnh mesh — xương và animation vẫn nguyên (bàn tay xoay quanh cổ tay gốc nên kéo dài tay quá nhiều thì khớp cổ tay hơi lệch khi gập mạnh).
 
    Cách dùng
      import {applyBodyShape, availableRegions, mountBodyPanel} from './body-shape.js';
@@ -47,31 +50,52 @@ const KI = Object.fromEntries(KEYS.map((k, i) => [k, i]));
 const nrm = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const avg = (...p) => [0, 1, 2].map(i => p.reduce((s, q) => s + q[i], 0) / p.length);
-function perp(a) { const h = Math.abs(a[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]; const b = nrm([a[1] * h[2] - a[2] * h[1], a[2] * h[0] - a[0] * h[2], a[0] * h[1] - a[1] * h[0]]); const c = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; return [b, c]; }
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const dist3 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+/** Hai trục vuông góc với trục xương `a`: [Rộng, Sâu]. Sâu = hướng trước–sau (trục Z thế giới); xương nằm dọc Z (bàn chân) thì Sâu = hướng lên (Y). */
+function perpBasis(a) { const r = Math.abs(a[2]) < 0.9 ? [0, 0, 1] : [0, 1, 0], d = a[0] * r[0] + a[1] * r[1] + a[2] * r[2], D = nrm([r[0] - d * a[0], r[1] - d * a[1], r[2] - d * a[2]]); return [nrm(cross(a, D)), D]; }
+const LR = ['l', 'r'], UP = [0, 1, 0];
+const armKeys = s => [s + 'Arm', s + 'Fore', s + 'Hand'];
+const upperKeys = ['neck', 'head', 'headTop', 'lSho', 'rSho', ...armKeys('l'), ...armKeys('r')];   // mọi xương phía trên ngực: dời theo khi ngực / eo dài ra
+const H_LIMB = 'Thanh chính = độ dày (rộng + sâu). “Dài” kéo dài / rút ngắn; phần phía sau (bàn tay, bàn chân…) tự dời theo.';
+const H_TORSO = '“Dài” kéo dài / rút ngắn đoạn này; phần phía trên (cổ, đầu, vai, tay) tự dời theo.';
+const limbSt = (g, s, kcKeys, a0, a1, ds) => ({kc: Object.fromEntries(kcKeys.map(k => [s + k, 1])), ds: ds.map(k => s + k), a: g.p(s + a0), axis: nrm(sub(g.p(s + a1), g.p(s + a0))), len: dist3(g.p(s + a1), g.p(s + a0))});
 
 /**
- * Mỗi vùng: kind 'free' (co giãn theo trục thế giới X ngang · Y cao · Z dày) hoặc 'limb' (chỉ độ dày, vuông góc trục xương).
- * ax = các trục có thanh chỉnh riêng ('xyz' | 'xz' | ''); k luôn có. mask(p) giới hạn vùng theo vị trí (0..1).
+ * Mỗi vùng: kind 'free' (co giãn quanh một điểm theo 3 trục: rộng · dài · sâu — mặc định trục thế giới X · Y · Z, hoặc u.basis = [rộng, dài, sâu])
+ * hoặc 'limb' (độ dày vuông góc trục xương, mờ dần ở hai đầu theo env).
+ * ax = các trục có thanh chỉnh riêng (luôn 'xyz'); k luôn có. mask(p) giới hạn vùng theo vị trí (0..1).
+ * ky: k có nhân vào chiều dài (y) không (head / bầu ngực / mông / bàn tay / bàn chân: có; hông: không).
+ * stretch(g): vùng có \"đoạn\" — trường Dài kéo dãn đoạn rồi dời các xương ds phía sau theo, trả về [{kc, ds, a, axis, len}].
  * units(g) trả về danh sách đơn vị (trái/phải tách riêng nếu cần) hoặc null nếu nhân vật thiếu xương.
  */
 export const BODY_REGIONS = [
-  {id: 'head', label: 'Đầu', icon: '🗣️', kind: 'free', ax: 'xyz', units: g => g.has('head') && [{kc: {head: 1, headTop: 1}, piv: g.p('head')}]},
-  {id: 'neck', label: 'Cổ', icon: '🦒', kind: 'free', ax: 'xz', units: g => g.has('neck') && [{kc: {neck: 1}, piv: g.p('neck')}]},
-  {id: 'shoulders', label: 'Vai', icon: '🤷', kind: 'limb', ax: '', units: g => ['l', 'r'].every(s => g.has(s + 'Sho', s + 'Arm')) && ['l', 'r'].map(s => ({kc: {[s + 'Sho']: 1}, piv: g.p(s + 'Sho'), axis: nrm(sub(g.p(s + 'Arm'), g.p(s + 'Sho'))), len: Math.hypot(...sub(g.p(s + 'Arm'), g.p(s + 'Sho'))), env: [0, 0.2, 0.6, 1]}))},
-  {id: 'chest', label: 'Ngực / thân trên', icon: '👕', kind: 'free', ax: 'xz', units: g => g.has('spine2') && [{kc: {spine2: 1, spine1: 0.35}, piv: g.p('spine2')}]},
-  {id: 'bust', label: 'Bầu ngực', icon: '🍈', kind: 'free', ax: 'xyz', hint: 'Chỉ phần phía trước ngực — dùng khi ngực lòi ra khỏi áo',
+  {id: 'head', label: 'Đầu', icon: '🗣️', kind: 'free', ax: 'xyz', ky: true, units: g => g.has('head') && [{kc: {head: 1, headTop: 1}, piv: g.p('head')}]},
+  {id: 'neck', label: 'Cổ', icon: '🦒', kind: 'free', ax: 'xyz', hint: '“Dài” kéo dài / rút ngắn cổ; đầu dời theo.', units: g => g.has('neck') && [{kc: {neck: 1}, piv: g.p('neck')}],
+    stretch: g => g.has('head') ? [{kc: {neck: 1}, ds: ['head', 'headTop'], a: g.p('neck'), axis: UP, len: g.p('head')[1] - g.p('neck')[1]}] : []},
+  {id: 'shoulders', label: 'Vai', icon: '🤷', kind: 'limb', ax: 'xyz', hint: H_LIMB, units: g => LR.every(s => g.has(s + 'Sho', s + 'Arm')) && LR.map(s => ({kc: {[s + 'Sho']: 1}, piv: g.p(s + 'Sho'), axis: nrm(sub(g.p(s + 'Arm'), g.p(s + 'Sho'))), len: dist3(g.p(s + 'Arm'), g.p(s + 'Sho')), env: [0, 0.2, 0.6, 1]})),
+    stretch: g => LR.map(s => limbSt(g, s, ['Sho'], 'Sho', 'Arm', ['Arm', 'Fore', 'Hand']))},
+  {id: 'chest', label: 'Ngực / thân trên', icon: '👕', kind: 'free', ax: 'xyz', hint: H_TORSO, units: g => g.has('spine2') && [{kc: {spine2: 1, spine1: 0.35}, piv: g.p('spine2')}],
+    stretch: g => { const top = g.has('neck') ? g.p('neck') : g.has('head') ? g.p('head') : null; return top ? [{kc: {spine2: 1, spine1: 0.35}, ds: upperKeys, a: g.p('spine2'), axis: UP, len: top[1] - g.p('spine2')[1]}] : []; }},
+  {id: 'bust', label: 'Bầu ngực', icon: '🍈', kind: 'free', ax: 'xyz', ky: true, hint: 'Chỉ phần phía trước ngực — dùng khi ngực lòi ra khỏi áo',
     units: g => g.has('spine2') && [{kc: {spine2: 1, spine1: 0.6}, piv: p => [g.cx + (p[0] >= g.cx ? 1 : -1) * g.halfW * 0.4, g.p('spine2')[1] + 0.04, g.p('spine2')[2]],
       mask: p => { const s = g.p('spine2'); return sm(0.0, 0.05, p[2] - s[2]) * (1 - sm(0.1, 0.18, Math.abs(p[1] - (s[1] + 0.04)))); }}]},
-  {id: 'waist', label: 'Eo', icon: '⏳', kind: 'free', ax: 'xz', units: g => g.has('spine') && [{kc: {spine: 1, spine1: 0.65}, piv: g.has('spine1') ? avg(g.p('spine'), g.p('spine1')) : g.p('spine')}]},
-  {id: 'hips', label: 'Hông', icon: '🍐', kind: 'free', ax: 'xz', units: g => g.has('hips') && [{kc: {hips: 1}, piv: g.p('hips')}]},
-  {id: 'butt', label: 'Mông', icon: '🍑', kind: 'free', ax: 'xyz', hint: 'Chỉ phần phía sau hông / đùi trên',
+  {id: 'waist', label: 'Eo', icon: '⏳', kind: 'free', ax: 'xyz', hint: H_TORSO, units: g => g.has('spine') && [{kc: {spine: 1, spine1: 0.65}, piv: g.has('spine1') ? avg(g.p('spine'), g.p('spine1')) : g.p('spine')}],
+    stretch: g => g.has('spine2') ? [{kc: {spine: 1, spine1: 0.65}, ds: ['spine2', ...upperKeys], a: g.p('spine'), axis: UP, len: g.p('spine2')[1] - g.p('spine')[1]}] : []},
+  {id: 'hips', label: 'Hông', icon: '🍐', kind: 'free', ax: 'xyz', units: g => g.has('hips') && [{kc: {hips: 1}, piv: g.p('hips')}]},
+  {id: 'butt', label: 'Mông', icon: '🍑', kind: 'free', ax: 'xyz', ky: true, hint: 'Chỉ phần phía sau hông / đùi trên',
     units: g => g.has('hips') && [{kc: {hips: 1, lUp: 0.8, rUp: 0.8}, piv: p => [g.cx + (p[0] >= g.cx ? 1 : -1) * g.halfT, g.p('hips')[1] - 0.07, g.p('hips')[2]],
       mask: p => { const h = g.p('hips'), dy = p[1] - h[1]; return sm(0.0, 0.05, h[2] - p[2]) * sm(-0.22, -0.14, dy) * (1 - sm(0.02, 0.09, dy)); }}]},
-  {id: 'arms', label: 'Tay', icon: '💪', kind: 'limb', ax: '', units: g => ['l', 'r'].every(s => g.has(s + 'Arm', s + 'Hand')) && ['l', 'r'].map(s => ({kc: {[s + 'Arm']: 1, [s + 'Fore']: 1}, piv: g.p(s + 'Arm'), axis: nrm(sub(g.p(s + 'Hand'), g.p(s + 'Arm'))), len: Math.hypot(...sub(g.p(s + 'Hand'), g.p(s + 'Arm'))), env: [-1, -0.5, 0.5, 1]}))},
-  {id: 'hands', label: 'Bàn tay', icon: '✋', kind: 'free', ax: '', units: g => ['l', 'r'].every(s => g.has(s + 'Hand')) && ['l', 'r'].map(s => ({kc: {[s + 'Hand']: 1}, piv: g.p(s + 'Hand')}))},
-  {id: 'thighs', label: 'Đùi', icon: '🦵', kind: 'limb', ax: '', units: g => ['l', 'r'].every(s => g.has(s + 'Up', s + 'Leg')) && ['l', 'r'].map(s => ({kc: {[s + 'Up']: 1}, piv: g.p(s + 'Up'), axis: nrm(sub(g.p(s + 'Leg'), g.p(s + 'Up'))), len: Math.hypot(...sub(g.p(s + 'Leg'), g.p(s + 'Up'))), env: [0, 0.25, 0.75, 1]}))},
-  {id: 'calves', label: 'Cẳng chân', icon: '🦶', kind: 'limb', ax: '', units: g => ['l', 'r'].every(s => g.has(s + 'Leg', s + 'Foot')) && ['l', 'r'].map(s => ({kc: {[s + 'Leg']: 1}, piv: g.p(s + 'Leg'), axis: nrm(sub(g.p(s + 'Foot'), g.p(s + 'Leg'))), len: Math.hypot(...sub(g.p(s + 'Foot'), g.p(s + 'Leg'))), env: [0, 0.2, 0.7, 1]}))},
-  {id: 'feet', label: 'Bàn chân', icon: '👣', kind: 'free', ax: '', units: g => ['l', 'r'].every(s => g.has(s + 'Foot')) && ['l', 'r'].map(s => ({kc: {[s + 'Foot']: 1, [s + 'Toe']: 1}, piv: g.p(s + 'Foot')}))}
+  {id: 'arms', label: 'Tay', icon: '💪', kind: 'limb', ax: 'xyz', hint: H_LIMB, units: g => LR.every(s => g.has(s + 'Arm', s + 'Hand')) && LR.map(s => ({kc: {[s + 'Arm']: 1, [s + 'Fore']: 1}, piv: g.p(s + 'Arm'), axis: nrm(sub(g.p(s + 'Hand'), g.p(s + 'Arm'))), len: dist3(g.p(s + 'Hand'), g.p(s + 'Arm')), env: [-1, -0.5, 0.5, 1]})),
+    stretch: g => LR.map(s => limbSt(g, s, ['Arm', 'Fore'], 'Arm', 'Hand', ['Hand']))},
+  {id: 'hands', label: 'Bàn tay', icon: '✋', kind: 'free', ax: 'xyz', ky: true, hint: '“Dài” theo chiều bàn tay (từ cổ tay ra đầu ngón).',
+    units: g => LR.every(s => g.has(s + 'Hand') && (g.has(s + 'Fore') || g.has(s + 'Arm'))) && LR.map(s => { const f = g.p(g.has(s + 'Fore') ? s + 'Fore' : s + 'Arm'), a = nrm(sub(g.p(s + 'Hand'), f)), [w, d] = perpBasis(a); return {kc: {[s + 'Hand']: 1}, piv: g.p(s + 'Hand'), basis: [w, a, d]}; })},
+  {id: 'thighs', label: 'Đùi', icon: '🦵', kind: 'limb', ax: 'xyz', hint: H_LIMB, units: g => LR.every(s => g.has(s + 'Up', s + 'Leg')) && LR.map(s => ({kc: {[s + 'Up']: 1}, piv: g.p(s + 'Up'), axis: nrm(sub(g.p(s + 'Leg'), g.p(s + 'Up'))), len: dist3(g.p(s + 'Leg'), g.p(s + 'Up')), env: [0, 0.25, 0.75, 1]})),
+    stretch: g => LR.map(s => limbSt(g, s, ['Up'], 'Up', 'Leg', ['Leg', 'Foot', 'Toe']))},
+  {id: 'calves', label: 'Cẳng chân', icon: '🦶', kind: 'limb', ax: 'xyz', hint: H_LIMB, units: g => LR.every(s => g.has(s + 'Leg', s + 'Foot')) && LR.map(s => ({kc: {[s + 'Leg']: 1}, piv: g.p(s + 'Leg'), axis: nrm(sub(g.p(s + 'Foot'), g.p(s + 'Leg'))), len: dist3(g.p(s + 'Foot'), g.p(s + 'Leg')), env: [0, 0.2, 0.7, 1]})),
+    stretch: g => LR.map(s => limbSt(g, s, ['Leg'], 'Leg', 'Foot', ['Foot', 'Toe']))},
+  {id: 'feet', label: 'Bàn chân', icon: '👣', kind: 'free', ax: 'xyz', ky: true, hint: '“Dài” theo chiều bàn chân (gót → mũi), “Sâu” = độ dày bàn chân.',
+    units: g => LR.every(s => g.has(s + 'Foot')) && LR.map(s => { const f = g.p(s + 'Foot'), t = g.has(s + 'Toe') ? g.p(s + 'Toe') : null, hx = t ? t[0] - f[0] : 0, hz = t ? t[2] - f[2] : 0, h = Math.hypot(hx, hz), a = h > 1e-3 ? [hx / h, 0, hz / h] : [0, 0, 1]; return {kc: {[s + 'Foot']: 1, [s + 'Toe']: 1}, piv: f, basis: [nrm(cross(UP, a)), a, UP]}; })}
 ];
 const RID = Object.fromEntries(BODY_REGIONS.map(r => [r.id, r]));
 
@@ -110,10 +134,9 @@ export const isShapeEmpty = shape => !Object.keys(cleanShape(shape)).length;
 const getF = (v, f) => (v && Number.isFinite(+v[f]) && +v[f] > 0 ? +v[f] : 1);
 function scalesOf(r, v) {
   const k = getF(v, 'k'), x = getF(v, 'x'), y = getF(v, 'y'), z = getF(v, 'z');
-  if (r.kind === 'limb') return {k: clampS(k)};
-  if (r.ax === 'xyz') return {s: [clampS(k * x), clampS(k * y), clampS(k * z)]};
-  if (r.ax === 'xz') return {s: [clampS(k * x), 1, clampS(k * z)]};
-  return {s: [clampS(k), clampS(k), clampS(k)]};
+  if (r.kind === 'limb') return {w: clampS(k * x), d: clampS(k * z), L: clampS(y)};   // w = rộng, d = sâu (độ dày theo k), L = dài
+  // vùng có đoạn (stretch): chiều dài do bước kéo dãn lo, phần co giãn quanh điểm chỉ lo rộng + sâu
+  return {s: [clampS(k * x), clampS(r.stretch ? 1 : r.ky ? k * y : y), clampS(k * z)], L: clampS(y)};
 }
 
 /* ---------- Áp dụng lên mesh ---------- */
@@ -159,19 +182,29 @@ export function applyBodyShape(model, rig, shape, opts = {}) {
   const g = makeCtx(rig);
   /** Dựng danh sách đơn vị biến dạng cho một shape (thân gốc, hoặc shape riêng của từng món đồ). */
   const buildUnits = sh => {
-    const clean = cleanShape(sh), out = [];
+    const clean = cleanShape(sh), out = [], one = v => Math.abs(v - 1) < 1e-6;
+    const keyList = kc => Object.entries(kc).filter(([k]) => k in KI && g.has(k)).map(([k, c]) => [KI[k], c]);
     for (const r of BODY_REGIONS) {
       const v = clean[r.id]; if (!v) continue;
       let us; try { us = r.units(g); } catch (e) { us = null; }
       if (!Array.isArray(us) || !us.length || !us.every(Boolean)) continue;
       const sc = scalesOf(r, v);
       for (const u of us) {
-        const kc = Object.entries(u.kc).filter(([k]) => k in KI && g.has(k)).map(([k, c]) => [KI[k], c]);
+        const kc = keyList(u.kc);
         if (!kc.length) continue;
+        if (r.kind === 'limb' ? one(sc.w) && one(sc.d) : sc.s.every(one)) continue;   // chỉ đổi chiều dài → không cần bước co giãn quanh điểm
         const unit = {id: r.id, kc, piv: u.piv, mask: u.mask, limb: r.kind === 'limb'};
-        if (unit.limb) { const a = u.axis, [b, c] = perp(a); unit.e = [a, b, c]; unit.k = sc.k; unit.len = u.len || 1; unit.env = u.env; }
-        else { unit.e = [WX, WY, WZ]; unit.s = sc.s; }
+        if (unit.limb) { const a = u.axis, [b, c] = perpBasis(a); unit.e = [a, b, c]; unit.s1 = sc.w; unit.s2 = sc.d; unit.len = u.len || 1; unit.env = u.env; }
+        else { unit.e = u.basis || [WX, WY, WZ]; unit.s = sc.s; }
         out.push(unit);
+      }
+      if (r.stretch && !one(sc.L)) {   // chiều dài: kéo dãn đoạn rồi dời các xương phía sau
+        let ss; try { ss = r.stretch(g) || []; } catch (e) { ss = []; }
+        for (const u of ss) {
+          const kc = keyList(u.kc), ds = (u.ds || []).filter(k => k in KI && g.has(k)).map(k => KI[k]);
+          if (!kc.length || !(u.len > 0.01)) continue;
+          out.push({id: r.id, str: true, kc, ds, a: u.a, axis: u.axis, len: u.len, L: sc.L});
+        }
       }
     }
     return out;
@@ -210,10 +243,12 @@ export function applyBodyShape(model, rig, shape, opts = {}) {
           if (!any) continue;
           const x = pa[i * 3], y = pa[i * 3 + 1], z = pa[i * 3 + 2];
           let p = [M[0] * x + M[4] * y + M[8] * z + M[12], M[1] * x + M[5] * y + M[9] * z + M[13], M[2] * x + M[6] * y + M[10] * z + M[14]];
+          const p0 = p.slice();   // vị trí gốc: bước kéo dãn chiều dài tính theo toạ độ gốc nên cộng dồn được với bước co giãn quanh điểm
           let nv = null;
           if (na) { const a = na[i * 3], b = na[i * 3 + 1], c = na[i * 3 + 2]; nv = [Mi[0] * a + Mi[1] * b + Mi[2] * c, Mi[4] * a + Mi[5] * b + Mi[6] * c, Mi[8] * a + Mi[9] * b + Mi[10] * c]; }
           let moved = false;
           for (const u of units) {
+            if (u.str) continue;
             let w = 0; for (const [k, c] of u.kc) w += c * acc[k];
             if (w <= 1e-4) continue;
             w = Math.min(1, w); if (u.mask) w *= u.mask(p);
@@ -225,11 +260,24 @@ export function applyBodyShape(model, rig, shape, opts = {}) {
               const t = (d[0] * e0[0] + d[1] * e0[1] + d[2] * e0[2]) / u.len, ev = u.env;
               w *= sm(ev[0], ev[1], t) * (1 - sm(ev[2], ev[3], t));
               if (w <= 1e-4) continue;
-              s0 = 1; s1 = s2 = 1 + w * (u.k - 1);
+              s0 = 1; s1 = 1 + w * (u.s1 - 1); s2 = 1 + w * (u.s2 - 1);
             } else { s0 = 1 + w * (u.s[0] - 1); s1 = 1 + w * (u.s[1] - 1); s2 = 1 + w * (u.s[2] - 1); }
             const d0 = d[0] * e0[0] + d[1] * e0[1] + d[2] * e0[2], d1 = d[0] * e1[0] + d[1] * e1[1] + d[2] * e1[2], d2 = d[0] * e2[0] + d[1] * e2[1] + d[2] * e2[2];
             for (let q = 0; q < 3; q++) p[q] += (s0 - 1) * d0 * e0[q] + (s1 - 1) * d1 * e1[q] + (s2 - 1) * d2 * e2[q];
             if (nv) { const n0 = nv[0] * e0[0] + nv[1] * e0[1] + nv[2] * e0[2], n1 = nv[0] * e1[0] + nv[1] * e1[1] + nv[2] * e1[2], n2 = nv[0] * e2[0] + nv[1] * e2[1] + nv[2] * e2[2]; for (let q = 0; q < 3; q++) nv[q] = n0 / s0 * e0[q] + n1 / s1 * e1[q] + n2 / s2 * e2[q]; }
+            moved = true;
+          }
+          // Dài: vertex của chính đoạn xương (kc) được kéo dãn theo vị trí dọc trục (t: 0 → 1);
+          // vertex thuộc xương phía sau (ds: bàn tay, đầu, vai…) dời CỨNG đúng bằng phần dài thêm — dù nằm ở đâu (tay chống hông / thả xuống vẫn không méo)
+          for (const u of units) {
+            if (!u.str) continue;
+            let wk = 0, wd = 0; for (const [k, c] of u.kc) wk += c * acc[k]; for (const k of u.ds) wd += acc[k];
+            if (wk + wd <= 1e-4) continue;
+            const ax = u.axis, t = ((p0[0] - u.a[0]) * ax[0] + (p0[1] - u.a[1]) * ax[1] + (p0[2] - u.a[2]) * ax[2]) / u.len, tc = Math.min(1, Math.max(0, t));
+            const dl = (u.L - 1) * u.len * (wk * tc + wd);
+            if (!dl) continue;
+            p[0] += dl * ax[0]; p[1] += dl * ax[1]; p[2] += dl * ax[2];
+            if (nv && t > 0 && t < 1 && wk > 0) { const sa = 1 + wk * (u.L - 1), na0 = nv[0] * ax[0] + nv[1] * ax[1] + nv[2] * ax[2], f = na0 / sa - na0; nv[0] += f * ax[0]; nv[1] += f * ax[1]; nv[2] += f * ax[2]; }
             moved = true;
           }
           if (!moved) continue;
@@ -255,7 +303,7 @@ const CSS = `.bs{font-size:12px}.bs-top{display:flex;gap:6px;align-items:center;
 .bs-row.on{border-color:var(--ac,#9a83ff)}.bs-h{display:flex;align-items:center;gap:6px}.bs-h b{flex:1;font-weight:650}.bs-v{min-width:42px;text-align:right;color:var(--muted,#9da3b4);font-variant-numeric:tabular-nums}
 .bs-row input[type=range]{width:100%;margin:6px 0 0}.bs-row details{margin-top:4px}.bs-row summary{cursor:pointer;color:var(--muted,#9da3b4);font-size:11px}.bs-sub{display:grid;grid-template-columns:54px 1fr 40px;gap:6px;align-items:center;margin-top:4px}
 .bs-sub span:last-child{text-align:right;color:var(--muted,#9da3b4)}.bs-hint{color:var(--muted,#9da3b4);font-size:11px;margin-top:2px}.bs-note{color:var(--muted,#9da3b4);font-size:11px;margin-top:6px}`;
-const AXL = {x: 'Ngang', y: 'Cao', z: 'Dày'};
+const AXL = {y: 'Dài', x: 'Rộng', z: 'Sâu'}, AXO = ['y', 'x', 'z'];
 const pct = v => Math.round(getF({v}, 'v') * 100) + '%';
 
 /**
@@ -268,14 +316,14 @@ export function mountBodyPanel(host, shape, opts = {}) {
   const avail = new Set(opts.avail || BODY_REGIONS.map(r => r.id)), min = opts.min || 1, max = opts.max || 200;
   const rows = BODY_REGIONS.filter(r => avail.has(r.id));
   const slider = (rid, f, val) => `<input type="range" data-bs-r="${rid}" data-bs-f="${f}" min="${min}" max="${max}" step="1" value="${Math.round(val * 100)}">`;
-  const html = () => `<div class="bs"><div class="bs-top"><span>${opts.hint || 'Kéo thanh để thu / phóng từng vùng của thân. Đồ mặc giữ nguyên, trừ đồ bật “Co giãn theo cơ thể”.'}</span><button type="button" data-bs-all>↺ Đặt lại hết</button></div>` +
+  const html = () => `<div class="bs"><div class="bs-top"><span>${opts.hint || 'Kéo thanh để thu / phóng từng vùng của thân; mở “Chỉnh riêng dài / rộng / sâu” để chỉnh từng chiều. Đồ mặc giữ nguyên, trừ đồ bật “Co giãn theo cơ thể”.'}</span><button type="button" data-bs-all>↺ Đặt lại hết</button></div>` +
     rows.map(r => {
-      const v = shape[r.id] || {}, sub = r.ax.split('').filter(Boolean);
+      const v = shape[r.id] || {}, sub = AXO.filter(a => r.ax.includes(a));
       return `<div class="bs-row${shape[r.id] && Object.keys(cleanShape({[r.id]: v})).length ? ' on' : ''}" data-bs-row="${r.id}"><div class="bs-h"><span>${r.icon}</span><b>${r.label}</b><span class="bs-v" data-bs-val="${r.id}">${pct(v.k)}</span><button type="button" class="bs-rs" data-bs-rs="${r.id}" title="Đặt lại vùng này">↺</button></div>` +
         `<div class="bs-hint"${r.hint ? '' : ' hidden'}>${r.hint || ''}</div>` + slider(r.id, 'k', getF(v, 'k')) +
-        (sub.length ? `<details><summary>Chỉnh riêng ngang / dày${sub.includes('y') ? ' / cao' : ''}</summary>${sub.map(a => `<div class="bs-sub"><span>${AXL[a]}</span>${slider(r.id, a, getF(v, a))}<span data-bs-sv="${r.id}.${a}">${pct(v[a])}</span></div>`).join('')}</details>` : '') + '</div>';
+        (sub.length ? `<details${sub.some(a => getF(v, a) !== 1) ? ' open' : ''}><summary>Chỉnh riêng dài / rộng / sâu</summary>${sub.map(a => `<div class="bs-sub"><span>${AXL[a]}</span>${slider(r.id, a, getF(v, a))}<span data-bs-sv="${r.id}.${a}">${pct(v[a])}</span></div>`).join('')}</details>` : '') + '</div>';
     }).join('') + (rows.length ? '' : '<div class="bs-note">Nhân vật này thiếu xương chuẩn nên chưa chỉnh được tỉ lệ.</div>') +
-    `<div class="bs-note">${opts.note || 'Thân gốc (và đồ bật “Co giãn theo cơ thể”) bị biến dạng; xương và animation không đổi. Đổi độ dài tay/chân cần chỉnh xương nên chưa hỗ trợ.'}</div></div>`;
+    `<div class="bs-note">${opts.note || 'Thân gốc (và đồ bật “Co giãn theo cơ thể”) bị biến dạng; xương và animation không đổi. Dài = dọc theo xương (thân: chiều cao), Rộng = ngang, Sâu = trước–sau (tính ở pose gốc).'}</div></div>`;
   let raf = 0;
   const fire = (final) => { if (final) { cancelAnimationFrame(raf); raf = 0; if (opts.onInput) opts.onInput(shape); if (opts.onChange) opts.onChange(shape); return; } if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (opts.onInput) opts.onInput(shape); }); };
   const mark = rid => { const row = host.querySelector(`[data-bs-row="${rid}"]`); if (row) row.classList.toggle('on', !!Object.keys(cleanShape({[rid]: shape[rid]})).length); };

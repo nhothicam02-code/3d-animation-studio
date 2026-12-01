@@ -207,3 +207,13 @@ Trước đây khi tóc đụng áo, hạt tóc bị "chiếu" thẳng ra mặt 
 Kỹ thuật: `body-shape.js` chọn bộ biến dạng cho từng mesh — thân gốc và đồ tick followBody dùng shape thân; đồ không tick dùng `userData.ownShape` (character-kit đặt từ `group.shape`); đồ không có shape riêng giữ nguyên. `skin-kit.js` thêm `applyTone(model, tone)`, `cleanTone`, `defaultTone`.
 
 File thay đổi: js/body-shape.js, js/character-kit.js, js/skin-kit.js, custom.html, studio.html.
+
+## Tỉ lệ xương: chỉnh theo Dài · Rộng · Sâu (mọi vùng)
+Mỗi vùng ở “Tỉ lệ cơ thể” (Cơ thể gốc) và “Tỉ lệ xương riêng của món này” giờ có thanh chính + mục **Chỉnh riêng dài / rộng / sâu** (tự mở khi vùng đã chỉnh):
+- **Dài** (`y`): theo chiều xương — tay, vai, đùi, cẳng chân, bàn tay, bàn chân; với thân là chiều cao (cổ, ngực, eo, hông, đầu…).
+- **Rộng** (`x`) = ngang · **Sâu** (`z`) = trước–sau (bàn chân: Sâu = độ dày). Tính theo trục thế giới ở pose gốc.
+- Thanh chính (`k`): thân = nhân vào rộng + sâu; tay / chân / vai = độ dày. Dữ liệu đã lưu trước đây (chỉ có `k`, `x`, `y`, `z` cũ) mở ra giống hệt như cũ.
+- **Dài của đoạn xương** (vai, tay, đùi, cẳng chân, cổ, ngực, eo) kéo dãn đoạn đó và **dời cứng phần phía sau** (bàn tay, bàn chân, đầu, vai…) theo nên không hở ở khớp: tay dài ra thì bàn tay ra xa theo; ngực dài ra thì cổ, đầu, vai, tay nâng lên.
+- Chỉ sửa đỉnh mesh, xương và animation vẫn nguyên. Hạn chế: bàn tay / bàn chân vẫn xoay quanh khớp gốc, nên kéo dài tay / chân rất nhiều rồi gập cổ tay / cổ chân mạnh thì khớp hơi lệch. Hông chỉ co giãn quanh điểm (không dời phần khác).
+- Kiểm thử không cần trình duyệt: `node tests/body-shape.test.mjs`.
+File thay đổi: js/body-shape.js, custom.html và studio.html (chỉ đổi `?v=shape2` để trình duyệt nạp bản mới), tests/body-shape.test.mjs (MỚI).
