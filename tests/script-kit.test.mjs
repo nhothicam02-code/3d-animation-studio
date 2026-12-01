@@ -103,6 +103,44 @@ const bigA = SKIT.buildCatalog({ animations: Array.from({ length: 300 }, (_, i) 
 assert.ok(SKIT.buildPrompt('x', bigA, { animFilter: 'chạy' }).length < SKIT.buildPrompt('x', bigA, {}).length - 3000, 'lọc làm prompt nhẹ hơn rõ rệt');
 assert.ok(SKIT.buildPrompt('x', bigA, {}).includes('còn 50 clip nữa'), 'không lọc → hành vi cũ');
 
+// 7) chế độ PHIM HOÀN CHỈNH
+const plan = SKIT.filmPlan(10);
+assert.equal(plan.open + plan.dev + plan.end, plan.n); assert.ok(plan.open >= 1 && plan.dev >= 1 && plan.end >= 2);
+assert.equal(SKIT.filmPlan(1).n, SKIT.FILM_MIN, 'tối thiểu'); assert.equal(SKIT.filmPlan(999).n, SKIT.FILM_MAX, 'tối đa');
+const pFilm = SKIT.buildPrompt('Cô Mai đi tìm con mèo', cat, { mode: 'film', scenes: 10, total: 120, humor: 4, genre: 'phiêu lưu', theme: 'biết ơn' });
+for (const k of ['HOOK Ở ĐẦU', 'MỞ ĐẦU', 'MÂU THUẪN', 'XUNG ĐỘT LEO THANG', 'HÀI HƯỚC', 'CÚ NGOẶT KẾT', 'Ý NGHĨA & GIÁ TRỊ', 'BỘ PHIM HOÀN CHỈNH', '"theme"', '"twist"', '"foreshadow"'])
+  assert.ok(pFilm.includes(k), 'prompt phim thiếu: ' + k);
+assert.ok(pFilm.includes('ít nhất 4 tình huống gây cười') && pFilm.includes('phiêu lưu') && pFilm.includes('biết ơn') && pFilm.includes('120 giây'));
+assert.ok(pFilm.includes(plan.open + ' cảnh MỞ ĐẦU') && pFilm.includes(plan.end + ' cảnh KẾT THÚC'));
+assert.ok(pFilm.includes('walk | Đi bộ | 2.5'), 'vẫn liệt kê danh mục');
+const pScn = SKIT.buildPrompt('Cô Mai đi dưới mưa', cat, { scenes: 2 });
+assert.ok(!pScn.includes('HOOK Ở ĐẦU') && !pScn.includes('"theme"') && pScn.includes('Tạo khoảng 2 cảnh'), 'chế độ cảnh rời giữ nguyên như cũ');
+
+const good = { title: 'Mèo mất tích', logline: 'l', genre: 'hài', hook: 'Con mèo đội nón bay qua cửa sổ', conflict: 'muốn tìm mèo ↔ sợ bóng tối', twist: 'Con mèo là người mất tích', theme: 'Biết trân trọng điều ở bên mình', scenes: [
+  { name: 'Mèo bay', act: 'open', beat: 'hook', chars: [{ ref: 'A', character: 'Cô Mai' }], actions: [{ who: 'A', clip: 'wave', start: 0 }], speech: [{ who: 'A', text: 'Á!', start: 0.5 }], foreshadow: 'chiếc nón' },
+  { name: 'Khởi hành', act: 'open', beat: 'incite', chars: [{ ref: 'A', character: 'Cô Mai' }] },
+  { name: 'Vấp ngã', act: 'develop', beat: 'comedy', gags: ['trượt vỏ chuối', 'nói chuyện với bù nhìn'], chars: [{ ref: 'A', character: 'Cô Mai' }] },
+  { name: 'Đối đầu', act: 'develop', beat: 'conflict', chars: [{ ref: 'A', character: 'Cô Mai' }] },
+  { name: 'Leo thang', act: 'develop', beat: 'escalate', gags: ['gà đuổi'], chars: [{ ref: 'A', character: 'Cô Mai' }] },
+  { name: 'Tồi tệ nhất', act: 'develop', beat: 'crisis', chars: [{ ref: 'A', character: 'Cô Mai' }] },
+  { name: 'Cao trào', act: 'end', beat: 'climax', chars: [{ ref: 'A', character: 'Cô Mai' }] },
+  { name: 'Ngoặt', act: 'end', beat: 'twist', payoff: 'chiếc nón', chars: [{ ref: 'A', character: 'Cô Mai' }] },
+  { name: 'Dư âm', act: 'end', beat: 'resolve', chars: [{ ref: 'A', character: 'Cô Mai' }] },
+] };
+const rf = SKIT.normalize(good, cat, ctx);
+assert.ok(rf.film && rf.film.theme === good.theme && rf.film.twist === good.twist, 'trả thông tin phim');
+assert.deepEqual(rf.warnings, [], 'phim đủ cấu trúc → không cảnh báo: ' + rf.warnings.join(' | '));
+assert.ok(rf.scenes[0].name.startsWith('🎣') && rf.scenes[7].name.startsWith('🌀'), 'emoji beat trước tên cảnh');
+assert.equal(rf.scenes[0].beat, 'hook'); assert.equal(rf.scenes[0].act, 'open'); assert.equal(rf.scenes[2].gags.length, 2);
+
+const bad = { scenes: [{ name: 'Chào', beat: 'setup', chars: [{ character: 'Cô Mai' }], speech: [{ text: 'Xin chào', start: 6 }] }, { name: 'Đi', chars: [{ character: 'Cô Mai' }] }, { name: 'Hết', chars: [{ character: 'Cô Mai' }] }] };
+const wb = SKIT.checkFilm(bad, { humor: 3 }).join(' | ');
+for (const k of ['Hook: cảnh đầu chỉ bắt đầu sau giây', 'beat "hook"', 'conflict', 'Xung đột', 'crisis', 'Hài hước', 'twist', 'foreshadow', 'theme'])
+  assert.ok(wb.includes(k), 'phải cảnh báo: ' + k + ' — ' + wb);
+assert.ok(SKIT.checkFilm({ scenes: [{}] }).some(w => w.includes('quá ngắn')));
+assert.equal(SKIT.normalize({ scenes: [{ name: 'X', chars: [] }] }, cat, ctx).film, null, 'kịch bản thường không có film');
+assert.ok(SKIT.normalize({ scenes: [{ name: 'X', chars: [] }] }, cat, { ...ctx, film: true }).film, 'ctx.film ép chế độ phim');
+
 // 5) lỗi cấu trúc
 assert.throws(() => SKIT.normalize({}, cat, ctx), /scenes/);
 console.log('script-kit: OK (' + r.warnings.length + ' cảnh báo như mong đợi)');

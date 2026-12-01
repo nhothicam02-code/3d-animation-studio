@@ -7,6 +7,21 @@ export const MOVES = ['none', 'push', 'pull', 'orbL', 'orbR', 'up', 'down', 'tru
 export const CAMSHAKE = ['none', 'handheld', 'shake', 'sway', 'pulse', 'drift'];
 export const MAX_SCENE = 120;
 
+/* ---------- Chế độ PHIM HOÀN CHỈNH ---------- */
+export const MODES = ['scenes', 'film'];
+export const ACTS = { open: 'Mở đầu', develop: 'Diễn biến', end: 'Kết thúc' };
+/* beat = vai trò của cảnh trong mạch phim; emoji hiện trước tên cảnh để nhìn thanh cảnh là thấy cấu trúc */
+export const BEATS = { hook: '🎣', setup: '🎬', incite: '⚡', conflict: '⚔️', comedy: '😂', escalate: '🔥', crisis: '💥', climax: '🏔️', twist: '🌀', resolve: '🌅' };
+export const FILM_GENRES = [['', 'AI tự chọn (hài + cảm động)'], ['hài hước', 'Hài hước'], ['chính kịch cảm động', 'Chính kịch / cảm động'], ['phiêu lưu', 'Phiêu lưu'], ['trinh thám bí ẩn', 'Trinh thám / bí ẩn'], ['kỳ ảo', 'Kỳ ảo'], ['khoa học viễn tưởng', 'Khoa học viễn tưởng'], ['kinh dị pha hài', 'Kinh dị pha hài'], ['gia đình học đường', 'Gia đình / học đường']];
+export const FILM_MIN = 5, FILM_MAX = 30;
+
+/** Chia số cảnh theo 3 hồi: mở đầu ~17%, kết thúc ~25% (cao trào + cú ngoặt + dư âm), còn lại là diễn biến. */
+export function filmPlan(n) {
+  n = Math.min(FILM_MAX, Math.max(FILM_MIN, Math.round(+n) || FILM_MIN));
+  const open = Math.max(1, Math.round(n * .17)), end = Math.max(2, Math.round(n * .25));
+  return { n, open, end, dev: Math.max(1, n - open - end) };
+}
+
 const r2 = v => Math.round(v * 100) / 100;
 const num = (v, d) => (Number.isFinite(+v) && v !== null && v !== '' ? +v : d);
 export const fold = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase().trim();
@@ -87,6 +102,36 @@ const SCHEMA = `{
   ]
 }`;
 
+const FILM_SCHEMA = `{
+  "title": "tên phim",
+  "logline": "1 câu tóm tắt phim: ai muốn gì, bị cản bởi cái gì",
+  "genre": "thể loại",
+  "hook": "mô tả hook mở đầu (điều gì khiến người xem không thể rời mắt trong 5 giây đầu)",
+  "conflict": "mâu thuẫn chính: nhân vật muốn gì ↔ điều gì cản (bên trong + bên ngoài)",
+  "twist": "cú ngoặt kết bất ngờ, 1–2 câu",
+  "theme": "thông điệp / giá trị của phim, 1 câu",
+  "scenes": [
+    {
+      "name": "tên cảnh",
+      "act": "open|develop|end",
+      "beat": "hook|setup|incite|conflict|comedy|escalate|crisis|climax|twist|resolve",
+      "note": "mục đích của cảnh trong mạch truyện (1 câu)",
+      "gags": ["mô tả ngắn từng tình huống gây cười trong cảnh, nếu có"],
+      "foreshadow": "chi tiết được gài ở cảnh này để dùng cho cú ngoặt (nếu có)",
+      "payoff": "chi tiết gài từ trước được bật lên ở cảnh này (nếu có)",
+      "duration": 8,
+      "bg": "#171923",
+      "bgm": "<id trong DANH SÁCH NỀN, hoặc bỏ trống>",
+      "chars": [ { "ref": "A", "character": "<id hoặc tên trong DANH SÁCH NHÂN VẬT>", "x": -1, "z": 0, "rot": 0, "scale": 1 } ],
+      "actions": [ { "who": "A", "clip": "<id hoặc tên trong DANH SÁCH CLIP>", "start": 0, "dur": 3, "loop": true } ],
+      "camera": [ { "target": "A", "shot": "wide|medium|close|xclose", "move": "none|push|pull|orbL|orbR|up|down|truckL|truckR|vertigo", "shake": "none|handheld|shake|sway|pulse|drift", "start": 0, "dur": 4 } ],
+      "fx": [ { "fx": "<id trong DANH SÁCH HIỆU ỨNG>", "start": 0, "dur": 8, "intensity": 1 } ],
+      "speech": [ { "who": "A", "text": "lời thoại", "start": 1 } ],
+      "audio": [ { "id": "<id hoặc tên trong DANH SÁCH ÂM THANH>", "start": 0, "dur": 8, "vol": 0.6 } ]
+    }
+  ]
+}`;
+
 /** Lọc clip theo từ khóa (không phân biệt hoa-thường / dấu; khớp tên hoặc id).
  *  Dấu phẩy / chấm phẩy / xuống dòng = HOẶC; trong một cụm, các từ cách nhau bằng dấu cách = VÀ.
  *  VD: "đi, chạy" → clip có “đi” hoặc “chạy”; "vẫy tay" → clip có cả “vẫy” và “tay”. Rỗng → giữ nguyên tất cả. */
@@ -99,20 +144,47 @@ export function filterClips(anims, q) {
   return anims.filter(a => { const h = fold(a.name) + ' ' + fold(a.id); return groups.some(g => g.every(w => h.includes(w))); });
 }
 
-/** Prompt gửi cho AI (dán vào Claude / ChatGPT, hoặc gửi qua API). */
-export function buildPrompt(brief, cat, { scenes = 3, total = 0, lang = 'vi', maxAnims = 250, maxAudio = 60, maxBgs = 120, animFilter = '' } = {}) {
+/** Phần yêu cầu riêng của chế độ PHIM HOÀN CHỈNH (hook · mâu thuẫn · xung đột · hài · kết bất ngờ · ý nghĩa). */
+function filmRules({ plan, humor, genre, theme, total }) {
+  const g = String(genre || '').trim(), th = String(theme || '').trim();
+  return `- Đây là MỘT BỘ PHIM HOÀN CHỈNH, không phải các cảnh rời rạc. Viết khoảng ${plan.n} cảnh (${plan.open} cảnh MỞ ĐẦU · ${plan.dev} cảnh DIỄN BIẾN · ${plan.end} cảnh KẾT THÚC)${total ? `, tổng thời lượng khoảng ${total} giây` : ''}. Mỗi cảnh 4–20 giây, mỗi cảnh phải đẩy câu chuyện đi tiếp (ghi mục đích vào "note").
+- Thể loại: ${g || 'AI tự chọn, ưu tiên hài hước pha cảm động'}.${th ? `\n- Thông điệp người dùng muốn gửi gắm: ${th}.` : ''}
+- Mọi cảnh đều phải có "act" (open | develop | end) và "beat" (hook | setup | incite | conflict | comedy | escalate | crisis | climax | twist | resolve).
+
+CẤU TRÚC BẮT BUỘC — thiếu một mục là kịch bản bị loại:
+1) HOOK Ở ĐẦU (bắt buộc). Cảnh đầu tiên (beat "hook") phải túm lấy người xem trong 5 giây đầu bằng một hình ảnh, sự cố hoặc câu thoại gây tò mò / sốc / buồn cười và đặt ra một câu hỏi lớn. KHÔNG mở bằng chào hỏi, giới thiệu dài dòng hay cảnh đi bộ vô nghĩa. Hành động hoặc lời thoại đầu tiên phải bắt đầu ở giây 0–2; camera mở bằng close hoặc move "push". Ghi mô tả hook vào trường "hook" của phim.
+2) MỞ ĐẦU (act "open"). Cho thấy nhân vật chính là ai, họ MUỐN gì và vì sao điều đó quan trọng với họ. Gài sẵn 1–2 chi tiết nhỏ, vô hại (một vật, một câu nói, một thói quen) để làm nền cho cú ngoặt ở cuối — ghi vào "foreshadow". Kết phần mở đầu bằng một sự kiện khởi động (beat "incite") ép nhân vật phải hành động.
+3) MÂU THUẪN & XUNG ĐỘT (act "develop"):
+   • MÂU THUẪN: nhân vật muốn X nhưng bị cản bởi chính niềm tin / nỗi sợ / điểm yếu của mình (mâu thuẫn bên trong) VÀ bởi một người hoặc hoàn cảnh đối lập (mâu thuẫn bên ngoài). Tóm tắt vào trường "conflict".
+   • XUNG ĐỘT LEO THANG: mỗi cảnh diễn biến phải khó hơn, rủi ro cao hơn cảnh trước; giữa phim có một cú đảo chiều; trước cao trào có khoảnh khắc tồi tệ nhất (beat "crisis") khi tưởng như hết hy vọng. Không lặp lại cùng một kiểu cảnh.
+   • Cho các nhân vật đối đầu thật sự: mong muốn trái nhau, thoại có sức nặng, camera cắt qua lại giữa họ.
+4) HÀI HƯỚC: ít nhất ${humor} tình huống gây cười rõ rệt, rải đều suốt phim (không dồn một chỗ). Dùng nhiều kiểu: hài hình thể (tận dụng clip chuyển động của thư viện), hài đối thoại (hiểu lầm, đáp lạc đề, cãi nhau vô lý), hài tình huống (kết quả ngược kỳ vọng), hài lặp lại rồi phá vỡ (running gag). Gag phải bắt nguồn từ tính cách nhân vật và KHÔNG được làm mất căng thẳng của xung đột. Liệt kê từng gag ngắn gọn vào mảng "gags" của cảnh đó (cảnh hài chính dùng beat "comedy").
+5) KẾT THÚC (act "end"): cao trào (beat "climax") giải quyết xung đột bằng LỰA CHỌN của nhân vật, không phải may mắn. Sau đó là CÚ NGOẶT KẾT (beat "twist") THẬT SỰ BẤT NGỜ — người xem không đoán nổi, nhưng nhìn lại thì hợp lý vì đã được gài từ đầu (ghi "foreshadow" ở cảnh gài và "payoff" ở cảnh bật lên). Cấm các cú ngoặt sáo mòn ("tất cả chỉ là giấc mơ", "hóa ra là tưởng tượng", nhân vật bỗng có phép thuật vô cớ). Ghi cú ngoặt vào trường "twist". Cuối cùng là một hình ảnh hoặc câu thoại cuối (beat "resolve") để lại dư âm.
+6) Ý NGHĨA & GIÁ TRỊ: phim phải có một thông điệp nhân văn rõ ràng (1 câu, ghi vào "theme"), thể hiện qua hành động và lựa chọn của nhân vật chứ không giảng đạo bằng thoại. Nhân vật chính phải thay đổi từ đầu đến cuối. Câu thoại / hình ảnh cuối phim phải chạm cảm xúc và khiến người xem nghĩ lại về cả câu chuyện.
+7) TỰ KIỂM TRA trước khi trả lời: có hook ở giây 0–5? có mâu thuẫn và xung đột leo thang? có ≥ ${humor} gag? cú ngoặt có bất ngờ mà vẫn có gài từ trước? thông điệp có rõ? Nếu thiếu mục nào, sửa lại rồi mới trả.
+- Nhạc / âm thanh: nhạc căng ở xung đột, nhẹ hoặc ấm ở phần kết; dùng hiệu ứng để nhấn các khoảnh khắc hook, crisis, twist (chỉ dùng mục có trong danh sách).`;
+}
+
+/** Prompt gửi cho AI (dán vào Claude / ChatGPT, hoặc gửi qua API).
+ *  mode 'film' → kịch bản PHIM HOÀN CHỈNH (hook, mâu thuẫn, xung đột, hài, kết bất ngờ, thông điệp); mặc định 'scenes' như cũ. */
+export function buildPrompt(brief, cat, { scenes = 3, total = 0, lang = 'vi', maxAnims = 250, maxAudio = 60, maxBgs = 120, animFilter = '', mode = 'scenes', genre = '', humor = 3, theme = '' } = {}) {
   const L = (arr, f) => arr.length ? arr.map(f).join('\n') : '(trống)';
   const filtered = filterClips(cat.anims, animFilter), anims = filtered.slice(0, maxAnims), audio = cat.audio.slice(0, maxAudio), bgs = (cat.bgs || []).slice(0, maxBgs);
   /* Có thẻ @nhân vật → chỉ đưa những nhân vật đó cho AI (prompt ngắn hơn, AI không chọn lung tung). Không có thẻ → đưa cả thư viện như cũ. */
   const tagged = findMentions(brief, cat), chars = tagged.length ? tagged : cat.chars;
   brief = tagged.length ? stripMentions(brief, cat) : brief;
-  return `Bạn là đạo diễn phim hoạt hình 3D. Hãy chuyển ý tưởng dưới đây thành KỊCH BẢN JSON để nạp vào phần mềm Film Studio.
+  const film = mode === 'film', plan = filmPlan(scenes), hum = Math.min(8, Math.max(1, Math.round(+humor) || 3));
+  const head = film
+    ? 'Bạn là biên kịch kiêm đạo diễn phim hoạt hình 3D. Hãy phát triển ý tưởng dưới đây thành MỘT BỘ PHIM HOÀN CHỈNH (có mở đầu, diễn biến, kết thúc) dưới dạng KỊCH BẢN JSON để nạp vào phần mềm Film Studio.'
+    : 'Bạn là đạo diễn phim hoạt hình 3D. Hãy chuyển ý tưởng dưới đây thành KỊCH BẢN JSON để nạp vào phần mềm Film Studio.';
+  const first = film ? filmRules({ plan, humor: hum, genre, theme, total }) : `- Tạo khoảng ${scenes} cảnh${total ? `, tổng thời lượng khoảng ${total} giây` : ''}. Mỗi cảnh 3–20 giây.`;
+  return `${head}
 
 Ý TƯỞNG:
 ${String(brief).trim()}
 
 YÊU CẦU:
-- Tạo khoảng ${scenes} cảnh${total ? `, tổng thời lượng khoảng ${total} giây` : ''}. Mỗi cảnh 3–20 giây.
+${first}
 - Chỉ dùng id / tên có trong các DANH SÁCH bên dưới. Không bịa.${tagged.length ? '\n- Chỉ dùng nhân vật được gắn thẻ @ trong ý tưởng, không thêm nhân vật khác.' : ''} Nếu không có mục phù hợp thì bỏ mục đó, đừng đặt tên khác.
 - "ref" là nhãn ngắn do bạn đặt (A, B, C…) để nối nhân vật với hành động, camera, lời thoại trong CÙNG một cảnh.
 - Thời gian (start, dur) tính bằng giây, bắt đầu từ 0 trong từng cảnh. x, z là vị trí trên sàn (mét, khoảng −3…3); nhân vật nhìn về phía +z; rot là độ xoay quanh trục dọc (độ).
@@ -122,7 +194,7 @@ YÊU CẦU:
 - Chỉ trả về MỘT khối JSON hợp lệ theo mẫu, không giải thích thêm.
 
 MẪU JSON:
-${SCHEMA}
+${film ? FILM_SCHEMA : SCHEMA}
 
 DANH SÁCH NHÂN VẬT${tagged.length ? ' ĐƯỢC CHỈ ĐỊNH' : ''} (id | tên):
 ${L(chars, c => c.id + ' | ' + c.name)}
@@ -155,6 +227,41 @@ export function extractJSON(text) {
   }
 }
 
+/** Kiểm tra cấu trúc phim (thuần, không đụng DOM): hook · mâu thuẫn/xung đột · hài · cú ngoặt kết · thông điệp.
+ *  Trả mảng cảnh báo tiếng Việt (rỗng = đạt). Không chặn việc tạo cảnh — chỉ để người dùng biết chỗ cần sửa. */
+export function checkFilm(raw, { humor = 3 } = {}) {
+  const W = [], list = Array.isArray(raw && raw.scenes) ? raw.scenes : [], has = v => String(v ?? '').trim().length > 0;
+  const bt = s => String((s && s.beat) || '').toLowerCase().trim(), ac = s => String((s && s.act) || '').toLowerCase().trim();
+  if (list.length < 3) W.push('Phim quá ngắn (' + list.length + ' cảnh) — một phim hoàn chỉnh cần ít nhất mở đầu, diễn biến, kết thúc.');
+  if (!list.length) return W;
+
+  const f = list[0], starts = [...(f.actions || []), ...(f.speech || []), ...(f.camera || []), ...(f.fx || [])].map(x => num(x.start, 0));
+  if (!starts.length) W.push('Hook: cảnh đầu không có hành động / thoại / camera nào.');
+  else if (Math.min(...starts) > 3) W.push('Hook: cảnh đầu chỉ bắt đầu sau giây thứ ' + r2(Math.min(...starts)) + ' — nên có chuyện xảy ra trong 0–3 giây đầu.');
+  if (bt(f) !== 'hook') W.push('Hook: cảnh đầu không được đánh dấu beat "hook".');
+  if (!has(raw.hook)) W.push('Thiếu mô tả "hook" của phim.');
+
+  if (!has(raw.conflict)) W.push('Thiếu "conflict" (mâu thuẫn chính của phim).');
+  const heat = list.filter(s => ['conflict', 'escalate', 'crisis', 'climax'].includes(bt(s))).length;
+  if (heat < 2) W.push('Xung đột: chỉ có ' + heat + ' cảnh xung đột / leo thang — nên ≥ 2 để căng dần.');
+  if (!list.some(s => bt(s) === 'crisis')) W.push('Chưa có cảnh "crisis" (khoảnh khắc tồi tệ nhất trước cao trào).');
+
+  const gags = list.reduce((n, s) => n + (Array.isArray(s.gags) && s.gags.filter(has).length ? s.gags.filter(has).length : bt(s) === 'comedy' ? 1 : 0), 0);
+  if (gags < humor) W.push('Hài hước: mới có ' + gags + ' tình huống gây cười, yêu cầu ≥ ' + humor + '.');
+
+  const tail = list.slice(-3);
+  if (!tail.some(s => bt(s) === 'twist')) W.push('Kết thúc: không có cảnh "twist" trong 3 cảnh cuối.');
+  if (!has(raw.twist)) W.push('Thiếu "twist" (cú ngoặt kết bất ngờ).');
+  if (!list.some(s => has(s.foreshadow))) W.push('Cú ngoặt chưa được gài từ trước (không cảnh nào có "foreshadow") — dễ bị cảm giác gượng ép.');
+  else if (!list.some(s => has(s.payoff))) W.push('Có "foreshadow" nhưng không cảnh nào "payoff" — chi tiết gài chưa được dùng.');
+  if (bt(list[list.length - 1]) !== 'resolve' && bt(list[list.length - 1]) !== 'twist') W.push('Cảnh cuối nên là "resolve" (dư âm) hoặc "twist".');
+
+  if (!has(raw.theme)) W.push('Thiếu "theme" (thông điệp / giá trị của phim).');
+  const acts = new Set(list.map(ac).filter(Boolean));
+  for (const k of Object.keys(ACTS)) if (acts.size && !acts.has(k)) W.push('Thiếu hồi “' + ACTS[k] + '” (act "' + k + '").');
+  return W;
+}
+
 /**
  * Chuẩn hóa kịch bản AI thành cảnh Studio.
  * ctx: { uid, CAMD, fxDefaults(id), fxDur(id, sceneDur, start), estDur(text, rate), lang, spacing }
@@ -168,7 +275,8 @@ export function normalize(raw, cat, ctx) {
 
   list.forEach((rs, i) => {
     const nm = (rs && rs.name) || 'Cảnh ' + (i + 1), tag = '“' + nm + '”: ';
-    const s = { id: uid(), name: String(nm).slice(0, 60), duration: 8, bg: /^#[0-9a-f]{6}$/i.test(rs.bg || '') ? rs.bg : '#171923', cam: null, chars: [], props: [], lights: [], tracks: [] };
+    const beat = String(rs.beat || '').toLowerCase().trim(), act = String(rs.act || '').toLowerCase().trim();
+    const s = { id: uid(), name: ((BEATS[beat] ? BEATS[beat] + ' ' : '') + String(nm)).slice(0, 60), duration: 8, bg: /^#[0-9a-f]{6}$/i.test(rs.bg || '') ? rs.bg : '#171923', cam: null, chars: [], props: [], lights: [], tracks: [] };
     const refs = new Map();
 
     /* Nền từ thư viện: ưu tiên bgm; nếu AI lỡ ghi id / tên nền vào "bg" (không phải màu #rrggbb) thì vẫn nhận. */
@@ -247,7 +355,18 @@ export function normalize(raw, cat, ctx) {
 
     s.duration = Math.min(MAX_SCENE, Math.max(1, Math.ceil(Math.max(num(rs.duration, 8), end))));
     if (!s.chars.length) W.push(tag + 'cảnh không có nhân vật hợp lệ nào.');
+    if (BEATS[beat]) s.beat = beat;
+    if (ACTS[act]) s.act = act;
+    if (rs.note) s.note = String(rs.note).slice(0, 300);
+    if (Array.isArray(rs.gags) && rs.gags.length) s.gags = rs.gags.map(g => String(g).slice(0, 200)).filter(Boolean);
     scenes.push(s);
   });
-  return { title: String(raw.title || '').slice(0, 80), scenes, warnings: W };
+  const isFilm = !!(ctx.film || (raw && !Array.isArray(raw) && ['logline', 'theme', 'twist', 'hook', 'conflict'].some(k => raw[k])));
+  let film = null;
+  if (isFilm && raw && !Array.isArray(raw)) {
+    const S = (v, n) => String(v ?? '').slice(0, n);
+    film = { logline: S(raw.logline, 300), genre: S(raw.genre, 60), hook: S(raw.hook, 300), conflict: S(raw.conflict, 300), twist: S(raw.twist, 300), theme: S(raw.theme, 300) };
+    W.push(...checkFilm(raw, { humor: ctx.humor ?? 3 }));
+  }
+  return { title: String((raw && raw.title) || '').slice(0, 80), scenes, warnings: W, film };
 }

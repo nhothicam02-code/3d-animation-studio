@@ -261,6 +261,25 @@ Thư viện nhiều clip làm prompt rất dài, file .txt vẫn nặng? Gõ t�
 - Mẹo: kịch bản nào chỉ cần vài kiểu chuyển động thì lọc đúng những kiểu đó; có thể kết hợp với thẻ @nhân vật để prompt ngắn hơn nữa.
 File thay đổi: js/script-kit.js (`parseClipFilter`, `filterClips`, `buildPrompt` thêm `animFilter`), studio.html (đổi `?v=ai4`), tests/script-kit.test.mjs.
 
+### 🎬 Phim hoàn chỉnh (mở đầu · diễn biến · kết thúc)
+Ở đầu tab **Kịch bản AI** có ô **Kiểu kịch bản**: chọn **🎬 Phim hoàn chỉnh** thay vì **🎞 Cảnh rời** (như cũ). Các bước còn lại (sao chép prompt → dán JSON → Tạo cảnh) giữ nguyên.
+Khi chọn phim, hiện thêm: **Thể loại**, **Số tình huống hài tối thiểu** (mặc định 3), **Thông điệp muốn gửi gắm** (để trống = AI tự chọn). Số cảnh 5–30 (tự đặt 8 và 90 giây nếu đang để mặc định), Studio chia ~17% mở đầu · phần lớn diễn biến · ~25% kết thúc.
+
+Prompt phim bắt buộc AI viết đủ:
+- **🎣 Hook** — cảnh đầu phải túm người xem trong 5 giây đầu, có hành động / thoại ở giây 0–2, không mở bằng chào hỏi.
+- **Mở đầu** — nhân vật chính, điều họ MUỐN, gài sẵn chi tiết nhỏ (`foreshadow`), kết bằng sự kiện khởi động (`incite`).
+- **⚔️ Mâu thuẫn & xung đột** — mâu thuẫn bên trong (niềm tin / nỗi sợ) + bên ngoài (người / hoàn cảnh); mỗi cảnh khó hơn cảnh trước, có cú đảo chiều giữa phim và khoảnh khắc tồi tệ nhất (`crisis`).
+- **😂 Hài hước** — ≥ N tình huống gây cười rải đều (hài hình thể dùng clip của thư viện, hài thoại, hài tình huống, running gag), không phá căng thẳng; liệt kê vào `gags`.
+- **🌀 Kết bất ngờ** — sau cao trào (`climax`) là cú ngoặt (`twist`) không ai đoán được nhưng hợp lý nhờ chi tiết đã gài (`foreshadow` → `payoff`); cấm kiểu “chỉ là giấc mơ”. Cuối cùng là hình ảnh / câu thoại dư âm (`resolve`).
+- **🌅 Ý nghĩa & giá trị** — thông điệp 1 câu (`theme`), thể hiện bằng lựa chọn của nhân vật, nhân vật thay đổi từ đầu đến cuối.
+
+JSON phim có thêm: `logline`, `genre`, `hook`, `conflict`, `twist`, `theme` ở cấp phim; mỗi cảnh có `act` (open | develop | end), `beat` (hook, setup, incite, conflict, comedy, escalate, crisis, climax, twist, resolve), `note`, `gags`, `foreshadow`, `payoff`.
+Sau khi tạo cảnh:
+- Tên cảnh có biểu tượng vai trò ở đầu (🎣 🎬 ⚡ ⚔️ 😂 🔥 💥 🏔️ 🌀 🌅) để nhìn thanh cảnh là thấy nhịp phim.
+- Studio in tóm tắt phim (logline, hook, mâu thuẫn, cú ngoặt, thông điệp) và **tự kiểm cấu trúc**: cảnh đầu có bắt đầu trong 3 giây không, có mâu thuẫn / xung đột / crisis, đủ số gag, có twist trong 3 cảnh cuối, twist có gài (`foreshadow`) và bật (`payoff`), có thông điệp, đủ 3 hồi. Mục nào thiếu hiện trong phần ⚠ — dán lại cho AI kèm câu “sửa các mục còn thiếu” là được.
+- Gọi API trực tiếp dùng `max_tokens` 16000 cho phim (phim dài hơn cảnh rời).
+File thay đổi: js/script-kit.js (`filmPlan`, `checkFilm`, `buildPrompt` thêm `mode/genre/humor/theme`, `normalize` trả thêm `film`), studio.html (đổi `?v=ai5`), tests/script-kit.test.mjs.
+
 ### Giới hạn
 - AI chỉ **sắp đặt** bằng những gì bạn có (nhân vật, clip, FX, âm thanh); nó không tự tạo chuyển động mới.
 - Camera chỉ nhắm vào nhân vật (clip camera hiện có).
