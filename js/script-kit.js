@@ -41,6 +41,34 @@ function bgEntry(b) {
   return { id: b.id, name, kind: b.type === 'vid' ? 'video' : PANO_RE.test(name) ? 'pano' : 'image', dur: r2(b.dur || 0) };
 }
 
+/** Thẻ @nhân vật trong ý tưởng: "@Cô Mai đi dưới mưa, gặp @Hero". Tên có thể chứa dấu cách / dấu tiếng Việt;
+ *  so khớp không phân biệt hoa-thường và dấu, ưu tiên tên dài nhất. Trả về các nhân vật (theo thứ tự xuất hiện, không trùng). */
+export function findMentions(brief, cat) {
+  const text = String(brief ?? ''), out = [], seen = new Set();
+  const byLen = [...cat.chars].sort((a, b) => fold(b.name).length - fold(a.name).length);
+  for (let i = text.indexOf('@'); i >= 0; i = text.indexOf('@', i + 1)) {
+    if (i > 0 && /[\p{L}\p{N}]/u.test(text[i - 1])) continue;                 // email, a@b — không phải thẻ
+    const rest = fold(text.slice(i + 1));
+    const m = byLen.find(c => {
+      const n = fold(c.name);
+      return n && rest.startsWith(n) && !/[a-z0-9]/.test(rest[n.length] || ' ');
+    });
+    if (m && !seen.has(m.id)) { seen.add(m.id); out.push({ ...m, at: i }); }
+  }
+  return out.sort((a, b) => a.at - b.at).map(({ at, ...c }) => c);
+}
+
+/** Bỏ dấu @ trước tên nhân vật đã gắn thẻ để câu văn tự nhiên: "@Cô Mai" → "Cô Mai".
+ *  only: chỉ gỡ thẻ của nhân vật có id này (dùng cho nút ✕ trên chip); bỏ trống = gỡ hết. */
+export function stripMentions(brief, cat, only) {
+  let t = String(brief ?? '');
+  for (const c of findMentions(t, cat).filter(c => !only || c.id === only).sort((a, b) => b.name.length - a.name.length)) {
+    const re = new RegExp('(^|[^\\p{L}\\p{N}])@' + c.name.trim().split(/\s+/).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+'), 'giu');
+    t = t.replace(re, (_, pre) => pre + c.name);
+  }
+  return t;
+}
+
 const SCHEMA = `{
   "title": "tên phim",
   "scenes": [
@@ -63,6 +91,9 @@ const SCHEMA = `{
 export function buildPrompt(brief, cat, { scenes = 3, total = 0, lang = 'vi', maxAnims = 250, maxAudio = 60, maxBgs = 120 } = {}) {
   const L = (arr, f) => arr.length ? arr.map(f).join('\n') : '(trống)';
   const anims = cat.anims.slice(0, maxAnims), audio = cat.audio.slice(0, maxAudio), bgs = (cat.bgs || []).slice(0, maxBgs);
+  /* Có thẻ @nhân vật → chỉ đưa những nhân vật đó cho AI (prompt ngắn hơn, AI không chọn lung tung). Không có thẻ → đưa cả thư viện như cũ. */
+  const tagged = findMentions(brief, cat), chars = tagged.length ? tagged : cat.chars;
+  brief = tagged.length ? stripMentions(brief, cat) : brief;
   return `Bạn là đạo diễn phim hoạt hình 3D. Hãy chuyển ý tưởng dưới đây thành KỊCH BẢN JSON để nạp vào phần mềm Film Studio.
 
 Ý TƯỞNG:
@@ -70,7 +101,7 @@ ${String(brief).trim()}
 
 YÊU CẦU:
 - Tạo khoảng ${scenes} cảnh${total ? `, tổng thời lượng khoảng ${total} giây` : ''}. Mỗi cảnh 3–20 giây.
-- Chỉ dùng id / tên có trong các DANH SÁCH bên dưới. Không bịa. Nếu không có mục phù hợp thì bỏ mục đó, đừng đặt tên khác.
+- Chỉ dùng id / tên có trong các DANH SÁCH bên dưới. Không bịa.${tagged.length ? '\n- Chỉ dùng nhân vật được gắn thẻ @ trong ý tưởng, không thêm nhân vật khác.' : ''} Nếu không có mục phù hợp thì bỏ mục đó, đừng đặt tên khác.
 - "ref" là nhãn ngắn do bạn đặt (A, B, C…) để nối nhân vật với hành động, camera, lời thoại trong CÙNG một cảnh.
 - Thời gian (start, dur) tính bằng giây, bắt đầu từ 0 trong từng cảnh. x, z là vị trí trên sàn (mét, khoảng −3…3); nhân vật nhìn về phía +z; rot là độ xoay quanh trục dọc (độ).
 - Nền cảnh: nếu có mục trong DANH SÁCH NỀN hợp với bối cảnh của cảnh thì điền id của nó vào "bgm" (mỗi cảnh tối đa một nền; các cảnh cùng địa điểm thì dùng lại cùng id). Không có nền phù hợp thì bỏ "bgm" và chỉ đặt màu "bg". Loại "video" là nền chuyển động, "pano" là ảnh 360°.
@@ -81,8 +112,8 @@ YÊU CẦU:
 MẪU JSON:
 ${SCHEMA}
 
-DANH SÁCH NHÂN VẬT (id | tên):
-${L(cat.chars, c => c.id + ' | ' + c.name)}
+DANH SÁCH NHÂN VẬT${tagged.length ? ' ĐƯỢC CHỈ ĐỊNH' : ''} (id | tên):
+${L(chars, c => c.id + ' | ' + c.name)}
 
 DANH SÁCH CLIP ANIMATION (id | tên | giây):
 ${L(anims, a => a.id + ' | ' + a.name + ' | ' + a.dur)}${cat.anims.length > anims.length ? `\n(… còn ${cat.anims.length - anims.length} clip nữa, không liệt kê)` : ''}

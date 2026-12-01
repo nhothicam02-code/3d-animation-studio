@@ -240,6 +240,17 @@ Prompt có thêm **DANH SÁCH NỀN** (id | tên | loại) lấy từ mục **�
 - Cảnh nối tiếp cùng địa điểm: AI được yêu cầu dùng lại cùng id.
 File thay đổi: js/script-kit.js, studio.html, tests/script-kit.test.mjs.
 
+### Thẻ @nhân vật khi gõ ý tưởng
+Trong ô **Ý tưởng / cốt truyện**, gõ **@** để mở danh sách nhân vật đã lưu (✦ Custom và nhân vật gốc); gõ tiếp vài chữ để lọc (không cần dấu: `@mai` → Cô Mai).
+- Chọn bằng chuột, hoặc ↑ ↓ rồi **Enter / Tab**; **Esc** để đóng. Trên điện thoại bấm nút **“@ Gắn nhân vật”**.
+- Ví dụ: `@Cô Mai đi dưới mưa, gặp @Minh, hai người chào nhau rồi cùng bước đi…`
+- Dưới ô gõ có chip “Gửi cho AI 2/30 nhân vật”; bấm ✕ trên chip để gỡ thẻ (chữ vẫn giữ lại, chỉ bỏ dấu @).
+- **Có gắn thẻ** → prompt chỉ liệt kê đúng các nhân vật đó (kèm dòng yêu cầu không thêm nhân vật khác), nên ngắn hơn và AI không chọn lung tung. Dấu @ được bỏ khỏi câu ý tưởng trong prompt.
+- **Không gắn thẻ** → như trước: đưa cả thư viện nhân vật cho AI.
+- Khi nạp JSON, Studio vẫn tra theo cả thư viện nên bước “Tạo cảnh” không đổi.
+- Tên có dấu cách (“Cô Mai”) vẫn nhận đúng; thẻ dính vào chữ khác (email `a@Hero.com`) không bị tính.
+File thay đổi: js/script-kit.js (`findMentions`, `stripMentions`, `buildPrompt`), studio.html (đổi `?v=ai3`), tests/script-kit.test.mjs.
+
 ### Giới hạn
 - AI chỉ **sắp đặt** bằng những gì bạn có (nhân vật, clip, FX, âm thanh); nó không tự tạo chuyển động mới.
 - Camera chỉ nhắm vào nhân vật (clip camera hiện có).

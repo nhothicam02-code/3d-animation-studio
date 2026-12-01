@@ -43,6 +43,7 @@ aside{grid-row:1;grid-column:2;background:var(--panel);border-left:1px solid var
 dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;width:min(440px,92vw);padding:16px}dialog::backdrop{background:#000a}dialog h3{margin:0 0 4px}header nav button.on{border-color:#6fd3a0}.chk{display:flex;gap:8px;align-items:center;color:var(--text);font-size:12px}#ghSt{min-height:30px;white-space:pre-wrap}
 #vg{position:absolute;right:8px;top:48px;z-index:5;width:110px}#vgc{width:110px;height:110px;display:block;cursor:pointer}#vgb{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:2px}#vgb button{padding:3px 0;font-size:11px}
 #dSb{width:min(1240px,96vw);height:86vh;padding:14px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px}#dSb[open]{display:flex;flex-direction:column;gap:10px}#sbH{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#sbH h3{margin:0;flex:none}#sbT,#sbS{color:var(--muted);font-size:12px}#sbG{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;align-content:start}.sbc{background:var(--p2);border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px}.sbc.on{border-color:var(--ac)}.sbc.dl{box-shadow:inset 4px 0 0 var(--ac)}.sbc.dr{box-shadow:inset -4px 0 0 var(--ac)}.sbc.dg{opacity:.4}.sbi{position:relative;aspect-ratio:var(--ar);background:#0b0c10;border-radius:6px;overflow:hidden;cursor:grab;display:grid;place-items:center;color:var(--muted);font-size:12px}.sbi img{width:100%;height:100%;object-fit:cover;display:block}.sbi b,.sbi em{position:absolute;top:4px;font-style:normal;font-size:11px;background:#000a;padding:1px 6px;border-radius:8px}.sbi b{left:4px}.sbi em{right:4px}.sbh{display:flex;gap:6px}.sbh input[data-nm]{flex:1;min-width:0}.sbh label{display:flex;align-items:center;gap:2px;font-size:12px;color:var(--muted)}.sbh input[type=number]{width:58px}.sbm{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sbc textarea{resize:vertical;font:inherit;font-size:12px}.sbb{display:flex;gap:4px;justify-content:space-between}
+.mn{position:relative}#aiMn{position:absolute;left:0;right:0;top:100%;z-index:30;margin-top:2px;background:var(--panel);border:1px solid var(--ac);border-radius:8px;max-height:220px;overflow:auto;box-shadow:0 8px 24px #0008;display:none}#aiMn.on{display:block}#aiMn button{display:flex;width:100%;gap:6px;align-items:center;text-align:left;border:0;border-radius:0;background:none;font-weight:500;padding:6px 9px}#aiMn button.on,#aiMn button:hover{background:var(--p2);color:var(--ac)}#aiMn small{color:var(--muted);margin-left:auto;font-size:10px}.aic{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;align-items:center}.aic span{display:inline-flex;gap:4px;align-items:center;background:var(--p2);border:1px solid var(--ac);color:var(--ac);border-radius:999px;padding:1px 4px 1px 9px;font-size:12px}.aic span button{border:0;background:none;padding:0 5px;color:var(--muted);font-size:12px}.aic span button:hover{color:var(--red)}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script></head><body>
 <header><div class="brand"><span>3DiS</span> / FILM STUDIO</div><nav><a href="./index.html">Thư viện</a><a href="./library.html">Kho tài nguyên</a><button id="bRefresh" title="Tải lại danh sách nhân vật, nhân vật Custom, clip và nguồn media từ GitHub mà không cần mở lại trang">↻ Làm mới thư viện</button><button id="bGh" class="pri" title="Lưu dự án (JSON) vào thư mục projects/ trên GitHub — dùng token trong Cài đặt của trang Thư viện">☁ Lưu lên GitHub</button><button id="bRest" title="Bỏ chỉnh sửa chưa lưu, quay về bản đang lưu trên GitHub">↩ Bản git</button></nav></header>
@@ -65,7 +66,7 @@ import {clone as skClone} from 'three/addons/utils/SkeletonUtils.js';
 import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
 import * as K from './js/character-kit.js?v=phys13';
 import * as FX from './js/fx-kit.js';
-import * as SKIT from './js/script-kit.js?v=ai2';
+import * as SKIT from './js/script-kit.js?v=ai3';
 import * as SK from './js/skin-kit.js';
 import * as BS from './js/body-shape.js?v=shape2';
 import * as ENVK from './js/env-kit.js?v=pzoom3';
@@ -1017,8 +1018,33 @@ const AI=(()=>{let key='',model='';try{key=localStorage.getItem('3dis.ai.key')||
 const aiCat=()=>SKIT.buildCatalog({characters:manifest.characters,custom,animations:manifest.animations,fx:FX.FX,audio:media.filter(m=>m.lib&&m.type==='aud'),backgrounds:media.filter(m=>m.lib&&(m.cat==='bgimage'||m.cat==='bgvideo')&&(m.type==='img'||m.type==='vid'))});
 const aiOpts=()=>({scenes:Math.min(12,Math.max(1,parseInt(AI.n)||3)),total:Math.max(0,parseInt(AI.total)||0),lang:'vi'});
 const aiMsg=m=>{AI.msg=m;const e=$('aiMsg');if(e)e.textContent=m};
+/* ---- Thẻ @nhân vật: gõ @ → chọn nhân vật đã lưu → prompt chỉ gửi các nhân vật được gắn thẻ ---- */
+const MN={items:[],i:0,from:-1};
+function aiChips(){const cat=aiCat(),t=SKIT.findMentions(AI.brief,cat);
+ return t.length?'<span style="border:0;background:none;color:var(--muted);padding:0">Gửi cho AI '+t.length+'/'+cat.chars.length+' nhân vật:</span>'+t.map(c=>'<span title="Bấm ✕ để gỡ thẻ (giữ lại chữ)">'+(c.custom?'✦ ':'🧍 ')+esc(c.name)+'<button data-mnx="'+esc(c.id)+'">✕</button></span>').join(''):'<span style="border:0;background:none;color:var(--muted);padding:0">Chưa gắn thẻ @ → gửi cả thư viện ('+cat.chars.length+' nhân vật).</span>'}
+function aiMnShow(){const b=$('aiMn');if(!b)return;
+ if(!MN.items.length){b.classList.remove('on');b.innerHTML='';return}
+ b.innerHTML=MN.items.map((c,k)=>'<button type="button" data-mnp="'+k+'" class="'+(k===MN.i?'on':'')+'">'+(c.custom?'✦ ':'🧍 ')+esc(c.name)+'<small>'+(c.custom?'Custom':'Gốc')+'</small></button>').join('');b.classList.add('on');
+ const on=b.querySelector('.on');if(on)on.scrollIntoView({block:'nearest'})}
+function aiMnClose(){MN.items=[];MN.from=-1;aiMnShow()}
+/* Mở / lọc danh sách theo chữ đang gõ sau dấu @ gần con trỏ nhất */
+function aiMnUpdate(ta){const pos=ta.selectionStart,before=ta.value.slice(0,pos),at=before.lastIndexOf('@');
+ if(at<0||(at>0&&/[\p{L}\p{N}]/u.test(before[at-1])))return aiMnClose();
+ const q=before.slice(at+1);if(/\n/.test(q)||q.length>24)return aiMnClose();
+ const f=SKIT.fold(q),all=aiCat().chars,tagged=new Set(SKIT.findMentions(before.slice(0,at)+' '+ta.value.slice(pos),{chars:all}).map(c=>c.id));
+ const hit=all.filter(c=>!f||SKIT.fold(c.name).includes(f));
+ hit.sort((a,b)=>(SKIT.fold(b.name).startsWith(f)-SKIT.fold(a.name).startsWith(f))||(tagged.has(a.id)-tagged.has(b.id)));
+ MN.items=hit.slice(0,8);MN.i=0;MN.from=at;aiMnShow()}
+function aiMnPick(k){const ta=document.querySelector('[data-ai="brief"]'),c=MN.items[k];if(!ta||!c||MN.from<0)return;
+ const pos=ta.selectionStart,ins='@'+c.name+' ';
+ ta.value=ta.value.slice(0,MN.from)+ins+ta.value.slice(pos);AI.brief=ta.value;
+ const np=MN.from+ins.length;ta.focus();ta.setSelectionRange(np,np);aiMnClose();aiChipsRefresh()}
+function aiChipsRefresh(){const e=$('aiChips');if(e)e.innerHTML=aiChips()}
+function aiMnInsertAt(){const ta=document.querySelector('[data-ai="brief"]');if(!ta)return;ta.focus();
+ const p=ta.selectionStart,pre=ta.value.slice(0,p),sp=p>0&&!/\s/.test(pre[pre.length-1])?' ':'';
+ ta.value=pre+sp+'@'+ta.value.slice(ta.selectionEnd);const np=p+sp.length+1;ta.setSelectionRange(np,np);AI.brief=ta.value;aiMnUpdate(ta)}
 function aiPanel(){return '<div class="hint">Gõ ý tưởng → AI viết kịch bản JSON (dùng đúng nhân vật, clip, hiệu ứng, nền ảnh/video, âm thanh có trong thư viện của bạn) → Studio tự dựng thành cảnh: nhân vật, hành động, camera, FX, thoại, nhạc.</div>'
- +'<label>Ý tưởng / cốt truyện</label><textarea data-ai="brief" rows="5" style="width:100%" placeholder="VD: Cô Mai đi dưới mưa, gặp bạn cũ, hai người chào nhau rồi cùng bước đi…">'+esc(AI.brief)+'</textarea>'
+ +'<label>Ý tưởng / cốt truyện <span style="color:var(--muted);font-weight:400">· gõ <b>@</b> để gắn nhân vật</span></label><div class="mn"><textarea data-ai="brief" rows="5" style="width:100%" placeholder="VD: @Cô Mai đi dưới mưa, gặp @Hero, hai người chào nhau rồi cùng bước đi…">'+esc(AI.brief)+'</textarea><div id="aiMn"></div></div><div class="r" style="margin-top:6px"><button type="button" data-mnins="1" class="pri" title="Chèn @ tại con trỏ rồi chọn nhân vật (hữu ích trên điện thoại)">@ Gắn nhân vật</button></div><div class="aic" id="aiChips">'+aiChips()+'</div>'
  +'<div class="r"><div><label>Số cảnh</label><input type="text" inputmode="numeric" data-ai="n" value="'+esc(AI.n)+'"></div><div><label>Tổng giây (0 = tự do)</label><input type="text" inputmode="numeric" data-ai="total" value="'+esc(AI.total)+'"></div></div>'
  +'<label class="chk" style="margin-top:6px"><input type="checkbox" data-ai="replace"'+(AI.replace?' checked':'')+'> Thay toàn bộ cảnh hiện có (bỏ chọn = thêm vào cuối)</label>'
  +'<label>Dùng chatbot bất kỳ (Claude, ChatGPT, Gemini… — không cần API key)</label><div class="r"><button data-act="aicopy" class="pri">📋 Sao chép prompt</button><button data-act="aitxt" class="pri" title="Tải prompt thành file .txt khi sao chép bị cắt vì quá dài">⬇ Tải prompt (.txt)</button></div>'
@@ -1161,10 +1187,20 @@ $('panel').onclick=async e=>{const el=e.target,d=el.dataset,s=sc();
  if(el.id==='snap'){const o=renderer.domElement;renderer.setPixelRatio(1);renderer.setSize(P.fmt.w,P.fmt.h,false);gzG.visible=false;SB.visible=false;FXE.hideHelpers();{const co=fxCamOn();ENVE.render(renderer,tscene,camera,FXE);fxCamOff(co)}o.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=P.name+'.png';a.click()});layout();fxStep()}};
 $('panel').addEventListener('dragover',e=>{if(e.target.closest&&e.target.closest('[data-ai="json"]')&&e.dataTransfer&&[...e.dataTransfer.types].includes('Files'))e.preventDefault()});
 $('panel').addEventListener('drop',e=>{if(e.target.closest&&e.target.closest('[data-ai="json"]')&&e.dataTransfer&&e.dataTransfer.files.length){e.preventDefault();e.stopPropagation();aiLoadFiles(e.dataTransfer.files)}},true);
+$('panel').addEventListener('keydown',e=>{const ta=e.target;if(!ta.dataset||ta.dataset.ai!=='brief'||!MN.items.length)return;
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();MN.i=(MN.i+(e.key==='ArrowDown'?1:MN.items.length-1))%MN.items.length;aiMnShow()}
+ else if((e.key==='Enter'||e.key==='Tab')&&!e.isComposing){e.preventDefault();aiMnPick(MN.i)}
+ else if(e.key==='Escape'){e.preventDefault();aiMnClose()}});
+$('panel').addEventListener('mousedown',e=>{const b=e.target.closest&&e.target.closest('[data-mnp]');if(b){e.preventDefault();aiMnPick(+b.dataset.mnp)}});
+$('panel').addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('[data-mnx]');
+ if(x){const ta=document.querySelector('[data-ai="brief"]');if(ta){ta.value=SKIT.stripMentions(ta.value,aiCat(),x.dataset.mnx);AI.brief=ta.value;aiChipsRefresh()}return}
+ if(e.target.dataset&&e.target.dataset.mnins){aiMnInsertAt();return}
+ if(e.target.dataset&&e.target.dataset.ai==='brief')aiMnClose()});
+$('panel').addEventListener('focusout',e=>{if(e.target.dataset&&e.target.dataset.ai==='brief')setTimeout(aiMnClose,120)});
 /* chỉnh thông số realtime */
 $('panel').oninput=e=>{const el=e.target,d=el.dataset,s=sc();
  if(el.id==='aiFile'){const fs=[...el.files];el.value='';aiLoadFiles(fs);return}
- if(d.ai!==undefined){AI[d.ai]=el.type==='checkbox'?el.checked:el.value;return}
+ if(d.ai!==undefined){AI[d.ai]=el.type==='checkbox'?el.checked:el.value;if(d.ai==='brief'){aiMnUpdate(el);aiChipsRefresh()}return}
  if(el.id==='fi'){importFiles([...el.files]);el.value='';return}
  if(el.id==='fm'){importModels([...el.files]);el.value='';return}
  if(el.id==='ffl'){importFiles([...el.files]).then(r=>{const m=r.find(x=>x.type==='img'||x.type==='vid');if(m){const f=s.floor||(s.floor={mid:'',size:20,rep:1,rot:0});f.mid=m.id;touch();renderPanel();apply()}});el.value='';return}

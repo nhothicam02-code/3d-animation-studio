@@ -69,6 +69,25 @@ assert.equal(se.bgt, undefined); assert.equal(se.bgm, undefined); assert.equal(s
 assert.equal(sf.bgt, undefined); assert.ok(rb.warnings.some(w => w.includes('nền “lib:khong-co”')));
 assert.equal(rb.warnings.filter(w => w.includes('nền')).length, 1, 'chỉ cảnh E báo nền lạ');
 
+// 6) thẻ @nhân vật: chỉ đưa nhân vật được gắn thẻ cho AI
+const catM = SKIT.buildCatalog({ characters: { 'Hero.glb': {}, 'Girl.glb': {} }, custom: [{ id: 'c1', name: 'Cô Mai', base: 'Girl.glb' }, { id: 'c2', name: 'Cô', base: 'Girl.glb' }],
+  animations: [{ id: 'walk', name: 'Đi bộ', duration: 2 }] });
+const brief = '@Cô Mai đi dưới mưa, gặp @hero. Gửi a@Hero.com cho @Cô';
+assert.deepEqual(SKIT.findMentions(brief, catM).map(c => c.id), ['custom:c1', 'base:Hero.glb', 'custom:c2'], 'tên dài thắng tên ngắn, không phân biệt hoa-thường/dấu, bỏ email');
+assert.deepEqual(SKIT.findMentions('@Cô Mai và @Cô Mai nữa', catM).map(c => c.id), ['custom:c1'], 'không trùng');
+assert.deepEqual(SKIT.findMentions('@Coxyz', catM), [], 'sau tên phải là ranh giới');
+assert.equal(SKIT.stripMentions('@Cô Mai gặp @hero', catM), 'Cô Mai gặp Hero');
+assert.equal(SKIT.stripMentions('@Cô Mai gặp @Hero', catM, 'base:Hero.glb'), '@Cô Mai gặp Hero', 'chỉ gỡ thẻ của một nhân vật');
+const pm = SKIT.buildPrompt('@Cô Mai đi dưới mưa', catM, {});
+const listM = pm.split('DANH SÁCH NHÂN VẬT ĐƯỢC CHỈ ĐỊNH')[1].split('DANH SÁCH CLIP')[0];
+assert.ok(listM.includes('custom:c1 | Cô Mai') && !listM.includes('Hero') && !listM.includes('custom:c2'), 'chỉ liệt kê nhân vật được gắn thẻ');
+assert.ok(pm.includes('Cô Mai đi dưới mưa') && !pm.includes('@Cô Mai'), 'bỏ @ trong ý tưởng');
+const pAll = SKIT.buildPrompt('không gắn thẻ', catM, {});
+assert.ok(pAll.includes('base:Hero.glb | Hero') && pAll.includes('custom:c1 | Cô Mai'), 'không thẻ → cả thư viện như cũ');
+const catBig = SKIT.buildCatalog({ characters: Object.fromEntries(Array.from({ length: 30 }, (_, i) => ['Nhan-vat-so-' + i + '.glb', {}])), custom: [{ id: 'c1', name: 'Cô Mai', base: 'Girl.glb' }] });
+assert.ok(SKIT.buildPrompt('@Cô Mai đi dưới mưa', catBig, {}).length < SKIT.buildPrompt('Cô Mai đi dưới mưa', catBig, {}).length - 500, 'thư viện lớn: prompt có thẻ ngắn hơn rõ rệt');
+assert.equal(SKIT.normalize({ scenes: [{ name: 'X', chars: [{ character: 'Cô Mai' }] }] }, catM, ctx).scenes[0].chars.length, 1, 'normalize vẫn tra theo cả thư viện');
+
 // 5) lỗi cấu trúc
 assert.throws(() => SKIT.normalize({}, cat, ctx), /scenes/);
 console.log('script-kit: OK (' + r.warnings.length + ' cảnh báo như mong đợi)');
