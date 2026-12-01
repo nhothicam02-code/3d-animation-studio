@@ -382,6 +382,7 @@ function mountOwn(g, canFollow) {
   disposeOwn();
   if (!canFollow || g.followBody || !S.rig) return;
   g.shape = g.shape || {};
+  g.pieces.forEach(q => K.applyPiece(g, q));   // gắn cờ ownShape lên mesh của đồ (nếu không, kéo thanh không có tác dụng vì mesh chưa biết shape riêng)
   const badge = () => { const n = Object.keys(BS.cleanShape(g.shape)).length; $('ownCount').textContent = n ? '· đã chỉnh ' + n + ' vùng' : ''; };
   const fire = () => { applyBody(); dirty(); badge(); };
   ownUi = BS.mountBodyPanel($('ownShapeHost'), g.shape, {
