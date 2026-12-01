@@ -88,6 +88,21 @@ const catBig = SKIT.buildCatalog({ characters: Object.fromEntries(Array.from({ l
 assert.ok(SKIT.buildPrompt('@Cô Mai đi dưới mưa', catBig, {}).length < SKIT.buildPrompt('Cô Mai đi dưới mưa', catBig, {}).length - 500, 'thư viện lớn: prompt có thẻ ngắn hơn rõ rệt');
 assert.equal(SKIT.normalize({ scenes: [{ name: 'X', chars: [{ character: 'Cô Mai' }] }] }, catM, ctx).scenes[0].chars.length, 1, 'normalize vẫn tra theo cả thư viện');
 
+// 4c) lọc clip theo từ khóa
+const catF = SKIT.buildCatalog({ animations: [{ id: 'a1', name: 'Đi bộ', duration: 2 }, { id: 'a2', name: 'Chạy nhanh', duration: 1 }, { id: 'a3', name: 'Vẫy tay chào', duration: 1.5 }, { id: 'a4', name: 'Ngồi xuống', duration: 2 }] });
+assert.deepEqual(SKIT.filterClips(catF.anims, '').map(a => a.id), ['a1', 'a2', 'a3', 'a4'], 'rỗng → giữ hết');
+assert.deepEqual(SKIT.filterClips(catF.anims, 'di, chay').map(a => a.id), ['a1', 'a2'], 'dấu phẩy = HOẶC, không phân biệt dấu');
+assert.deepEqual(SKIT.filterClips(catF.anims, 'vay tay').map(a => a.id), ['a3'], 'dấu cách = VÀ');
+assert.deepEqual(SKIT.filterClips(catF.anims, 'ĐI BỘ\nngồi').map(a => a.id), ['a1', 'a4'], 'xuống dòng = HOẶC, hoa-thường');
+assert.deepEqual(SKIT.filterClips(catF.anims, 'xyz'), [], 'không khớp → rỗng');
+const pf = SKIT.buildPrompt('thử', catF, { animFilter: 'chạy, vẫy' });
+const listF = pf.split('DANH SÁCH CLIP ANIMATION')[1].split('DANH SÁCH HIỆU ỨNG')[0];
+assert.ok(listF.includes('a2 | Chạy nhanh') && listF.includes('a3 | Vẫy tay chào') && !listF.includes('a1 |') && !listF.includes('a4 |'), 'prompt chỉ có clip khớp');
+assert.ok(listF.includes('2/4 clip'), 'ghi chú đã lọc 2/4');
+const bigA = SKIT.buildCatalog({ animations: Array.from({ length: 300 }, (_, i) => ({ id: 'clip' + i, name: (i % 10 ? 'Khác ' : 'Chạy ') + i, duration: 1 })) });
+assert.ok(SKIT.buildPrompt('x', bigA, { animFilter: 'chạy' }).length < SKIT.buildPrompt('x', bigA, {}).length - 3000, 'lọc làm prompt nhẹ hơn rõ rệt');
+assert.ok(SKIT.buildPrompt('x', bigA, {}).includes('còn 50 clip nữa'), 'không lọc → hành vi cũ');
+
 // 5) lỗi cấu trúc
 assert.throws(() => SKIT.normalize({}, cat, ctx), /scenes/);
 console.log('script-kit: OK (' + r.warnings.length + ' cảnh báo như mong đợi)');

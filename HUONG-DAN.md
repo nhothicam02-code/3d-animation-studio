@@ -251,6 +251,16 @@ Trong ô **Ý tưởng / cốt truyện**, gõ **@** để mở danh sách nhân
 - Tên có dấu cách (“Cô Mai”) vẫn nhận đúng; thẻ dính vào chữ khác (email `a@Hero.com`) không bị tính.
 File thay đổi: js/script-kit.js (`findMentions`, `stripMentions`, `buildPrompt`), studio.html (đổi `?v=ai3`), tests/script-kit.test.mjs.
 
+### Lọc clip theo từ khóa (prompt nhẹ hơn)
+Thư viện nhiều clip làm prompt rất dài, file .txt vẫn nặng? Gõ từ khóa vào ô **Lọc clip theo từ khóa** (phía trên “Số cảnh”): prompt chỉ liệt kê các clip khớp.
+- Không phân biệt hoa-thường và dấu: `chay` khớp “Chạy nhanh”. Khớp theo tên hoặc id clip.
+- **Dấu phẩy / chấm phẩy / xuống dòng = HOẶC**: `đi, chạy, ngồi` → clip có “đi” hoặc “chạy” hoặc “ngồi”.
+- **Dấu cách = VÀ**: `vẫy tay` → clip có cả “vẫy” lẫn “tay”.
+- Dưới ô có dòng đếm trực tiếp: “Gửi cho AI 12/250 clip khớp từ khóa · prompt ≈ 3.037 ký tự”. Không clip nào khớp thì báo đỏ và không tạo prompt.
+- Để trống = như trước (gửi tối đa 250 clip đầu). Prompt có ghi chú “Đã lọc theo từ khóa … 12/250 clip” để AI biết danh sách đã được rút gọn.
+- Mẹo: kịch bản nào chỉ cần vài kiểu chuyển động thì lọc đúng những kiểu đó; có thể kết hợp với thẻ @nhân vật để prompt ngắn hơn nữa.
+File thay đổi: js/script-kit.js (`parseClipFilter`, `filterClips`, `buildPrompt` thêm `animFilter`), studio.html (đổi `?v=ai4`), tests/script-kit.test.mjs.
+
 ### Giới hạn
 - AI chỉ **sắp đặt** bằng những gì bạn có (nhân vật, clip, FX, âm thanh); nó không tự tạo chuyển động mới.
 - Camera chỉ nhắm vào nhân vật (clip camera hiện có).

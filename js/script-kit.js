@@ -87,10 +87,22 @@ const SCHEMA = `{
   ]
 }`;
 
+/** Lọc clip theo từ khóa (không phân biệt hoa-thường / dấu; khớp tên hoặc id).
+ *  Dấu phẩy / chấm phẩy / xuống dòng = HOẶC; trong một cụm, các từ cách nhau bằng dấu cách = VÀ.
+ *  VD: "đi, chạy" → clip có “đi” hoặc “chạy”; "vẫy tay" → clip có cả “vẫy” và “tay”. Rỗng → giữ nguyên tất cả. */
+export function parseClipFilter(q) {
+  return String(q ?? '').split(/[,;\n]+/).map(g => fold(g).split(/\s+/).filter(Boolean)).filter(g => g.length);
+}
+export function filterClips(anims, q) {
+  const groups = parseClipFilter(q);
+  if (!groups.length) return anims;
+  return anims.filter(a => { const h = fold(a.name) + ' ' + fold(a.id); return groups.some(g => g.every(w => h.includes(w))); });
+}
+
 /** Prompt gửi cho AI (dán vào Claude / ChatGPT, hoặc gửi qua API). */
-export function buildPrompt(brief, cat, { scenes = 3, total = 0, lang = 'vi', maxAnims = 250, maxAudio = 60, maxBgs = 120 } = {}) {
+export function buildPrompt(brief, cat, { scenes = 3, total = 0, lang = 'vi', maxAnims = 250, maxAudio = 60, maxBgs = 120, animFilter = '' } = {}) {
   const L = (arr, f) => arr.length ? arr.map(f).join('\n') : '(trống)';
-  const anims = cat.anims.slice(0, maxAnims), audio = cat.audio.slice(0, maxAudio), bgs = (cat.bgs || []).slice(0, maxBgs);
+  const filtered = filterClips(cat.anims, animFilter), anims = filtered.slice(0, maxAnims), audio = cat.audio.slice(0, maxAudio), bgs = (cat.bgs || []).slice(0, maxBgs);
   /* Có thẻ @nhân vật → chỉ đưa những nhân vật đó cho AI (prompt ngắn hơn, AI không chọn lung tung). Không có thẻ → đưa cả thư viện như cũ. */
   const tagged = findMentions(brief, cat), chars = tagged.length ? tagged : cat.chars;
   brief = tagged.length ? stripMentions(brief, cat) : brief;
@@ -116,7 +128,7 @@ DANH SÁCH NHÂN VẬT${tagged.length ? ' ĐƯỢC CHỈ ĐỊNH' : ''} (id | t�
 ${L(chars, c => c.id + ' | ' + c.name)}
 
 DANH SÁCH CLIP ANIMATION (id | tên | giây):
-${L(anims, a => a.id + ' | ' + a.name + ' | ' + a.dur)}${cat.anims.length > anims.length ? `\n(… còn ${cat.anims.length - anims.length} clip nữa, không liệt kê)` : ''}
+${L(anims, a => a.id + ' | ' + a.name + ' | ' + a.dur)}${parseClipFilter(animFilter).length ? `\n(Đã lọc theo từ khóa “${String(animFilter).trim().replace(/\s*\n\s*/g, ', ')}”: ${filtered.length}/${cat.anims.length} clip${filtered.length > anims.length ? `, còn ${filtered.length - anims.length} clip nữa không liệt kê` : ''})` : cat.anims.length > anims.length ? `\n(… còn ${cat.anims.length - anims.length} clip nữa, không liệt kê)` : ''}
 
 DANH SÁCH HIỆU ỨNG (id | tên | loại):
 ${L(cat.fx, f => f.id + ' | ' + f.name + ' | ' + f.kind)}
