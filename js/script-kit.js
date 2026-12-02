@@ -2,6 +2,8 @@
    Phần thuần (không đụng DOM / three) để kiểm thử bằng node: tests/script-kit.test.mjs.
    Luồng: buildPrompt() → AI trả JSON → extractJSON() → normalize() → mảng cảnh đúng định dạng Studio. */
 
+import * as PG from './pose-gen.js?v=gen1';
+
 export const SHOTS = ['wide', 'medium', 'close', 'xclose'];
 export const MOVES = ['none', 'push', 'pull', 'orbL', 'orbR', 'up', 'down', 'truckL', 'truckR', 'vertigo'];
 export const CAMSHAKE = ['none', 'handheld', 'shake', 'sway', 'pulse', 'drift'];
@@ -135,6 +137,22 @@ const FILM_SCHEMA = `{
   ]
 }`;
 
+/* ---------- ✨ Hành động tự sáng tạo (newActions) ---------- */
+const NEW_ACTIONS_SCHEMA = `  "newActions": [ { "id": "ten-ngan", "name": "tên hành động", "dur": 2, "loop": false, "keys": [ { "t": 0, "pose": "idle" }, { "t": 1, "pose": { "rArm": "up out:0.5", "rFore": "up" } } ] } ],\n`;
+const genSchema = schema => schema.replace('  "scenes": [', NEW_ACTIONS_SCHEMA + '  "scenes": [').replace('"clip": "<id hoặc tên trong DANH SÁCH CLIP>"', '"clip": "<id trong DANH SÁCH CLIP, hoặc id trong newActions>"');
+const genRules = () => `
+HÀNH ĐỘNG TỰ SÁNG TẠO ("newActions") — Studio chạy thẳng, không cần clip có sẵn:
+- ƯU TIÊN clip trong DANH SÁCH CLIP nếu có clip hợp nội dung. CHỈ KHI không clip nào diễn đạt đúng hành động (vd. "chỉ tay về phía cửa", "ôm đầu rồi quỵ xuống", "cúi chào", "ngồi xuống ghế") thì tự tạo: khai báo trong mảng "newActions" (cấp ngoài cùng của JSON, cạnh "scenes"), rồi trong "actions" ghi "clip" = "id" của nó. Một hành động tự tạo dùng lại được cho nhiều nhân vật / nhiều cảnh.
+- Hành động = vài KHUNG TƯ THẾ ("keys") theo thời gian "t" (giây, tính từ đầu hành động); Studio tự nội suy mượt giữa các khung. Khung sau chỉ ghi phần THAY ĐỔI, phần không ghi giữ như khung trước. Khung đầu thường là "pose": "idle" (đứng thường) hoặc tư thế mở đầu. Dùng 2–6 khung; muốn có cú đánh / giật thì đặt hai khung gần nhau (cách ~0,15–0,3 giây).
+- "dur" 0.5–8 giây (thường 1–3). "loop": true cho hành động lặp (thở, vẫy tay, đi bộ). "repeat": N = lặp N chu kỳ trong "dur" (khi đó "t" chỉ nằm trong MỘT chu kỳ = dur/N, cuối chu kỳ tự quay về khung đầu). "ease": smooth (mặc định) | linear | hold.
+- Hướng nhìn: nhân vật nhìn về phía trước; "left"/"right" là bên TRÁI/PHẢI của nhân vật.
+- TAY & CHÂN — ghi HƯỚNG đoạn xương chỉ về đâu (đơn giản hơn góc xoay): chữ up, down, fwd, back, left, right, out (ra xa thân), in (vào phía thân), ghép bằng dấu cách, có thể kèm trọng số "up out:0.5". Hoặc mảng [x,y,z] (x = trái, y = lên, z = trước). Tên: lArm / rArm = cánh tay (vai→khuỷu), lFore / rFore = cẳng tay (khuỷu→cổ tay), lUp / rUp = đùi, lLeg / rLeg = cẳng chân. Khuỷu và gối tự gập đúng chiều giải phẫu nên đừng yêu cầu gập ngược; cẳng không ghi = thẳng theo cánh tay / đùi.
+- THÂN / ĐẦU / HÔNG — ghi GÓC (độ): "torso": {"bend": cúi(+) / ngửa(−), "turn": xoay sang trái(+), "lean": nghiêng sang trái(+)}; "head": {"nod": gật xuống(+), "turn": xoay sang trái(+), "tilt": nghiêng sang trái(+)}; "hips": {"bend", "turn", "lean", "y": hạ(−) / nâng(+) hông tính bằng MÉT}. Giới hạn: bend ±100, turn ±120, lean/tilt ±60.
+- Hông tự hạ / nâng để bàn chân thấp hơn vẫn chạm sàn (ngồi, quỳ, bước dài tự đúng). Nhảy / bay: thêm "ground": false và dùng "hips": {"y": …}.
+- Ví dụ (đây là hành động hợp lệ, chỉ để học cách viết):
+${PG.EXAMPLES.map(e => '  ' + JSON.stringify(e)).join('\n')}
+`;
+
 /** Lọc clip theo từ khóa (không phân biệt hoa-thường / dấu; khớp tên hoặc id).
  *  Dấu phẩy / chấm phẩy / xuống dòng = HOẶC; trong một cụm, các từ cách nhau bằng dấu cách = VÀ.
  *  VD: "đi, chạy" → clip có “đi” hoặc “chạy”; "vẫy tay" → clip có cả “vẫy” và “tay”. Rỗng → giữ nguyên tất cả. */
@@ -170,7 +188,7 @@ CẤU TRÚC BẮT BUỘC — thiếu một mục là kịch bản bị loại:
 
 /** Prompt gửi cho AI (dán vào Claude / ChatGPT, hoặc gửi qua API).
  *  mode 'film' → kịch bản PHIM HOÀN CHỈNH (hook, mâu thuẫn, xung đột, hài, kết bất ngờ, thông điệp); mặc định 'scenes' như cũ. */
-export function buildPrompt(brief, cat, { scenes = 3, total = 0, lang = 'vi', maxAnims = 250, maxAudio = 60, maxBgs = 120, animFilter = '', mode = 'scenes', genre = '', humor = 3, theme = '' } = {}) {
+export function buildPrompt(brief, cat, { scenes = 3, total = 0, lang = 'vi', maxAnims = 250, maxAudio = 60, maxBgs = 120, animFilter = '', mode = 'scenes', genre = '', humor = 3, theme = '', gen = true } = {}) {
   const L = (arr, f) => arr.length ? arr.map(f).join('\n') : '(trống)';
   const filtered = filterClips(cat.anims, animFilter), anims = filtered.slice(0, maxAnims), audio = cat.audio.slice(0, maxAudio), bgs = (cat.bgs || []).slice(0, maxBgs);
   /* Có thẻ @nhân vật → chỉ đưa những nhân vật đó cho AI (prompt ngắn hơn, AI không chọn lung tung). Không có thẻ → đưa cả thư viện như cũ. */
@@ -188,7 +206,7 @@ ${String(brief).trim()}
 
 YÊU CẦU:
 ${first}
-- Chỉ dùng id / tên có trong các DANH SÁCH bên dưới. Không bịa.${tagged.length ? '\n- Chỉ dùng nhân vật được gắn thẻ @ trong ý tưởng, không thêm nhân vật khác.' : ''} Nếu không có mục phù hợp thì bỏ mục đó, đừng đặt tên khác.
+- Chỉ dùng id / tên có trong các DANH SÁCH bên dưới. Không bịa${gen ? ' (ngoại lệ duy nhất: hành động tự tạo trong "newActions", xem phần HÀNH ĐỘNG TỰ SÁNG TẠO)' : ''}.${tagged.length ? '\n- Chỉ dùng nhân vật được gắn thẻ @ trong ý tưởng, không thêm nhân vật khác.' : ''} Nếu không có mục phù hợp thì bỏ mục đó, đừng đặt tên khác.
 - "ref" là nhãn ngắn do bạn đặt (A, B, C…) để nối nhân vật với hành động, camera, lời thoại trong CÙNG một cảnh.
 - Thời gian (start, dur) tính bằng giây, bắt đầu từ 0 trong từng cảnh. x, z là vị trí trên sàn (mét, khoảng −3…3); nhân vật nhìn về phía +z; rot là độ xoay quanh trục dọc (độ).
 - Nền cảnh: nếu có mục trong DANH SÁCH NỀN hợp với bối cảnh của cảnh thì điền id của nó vào "bgm" (mỗi cảnh tối đa một nền; các cảnh cùng địa điểm thì dùng lại cùng id). Không có nền phù hợp thì bỏ "bgm" và chỉ đặt màu "bg". Loại "video" là nền chuyển động, "pano" là ảnh 360°.
@@ -198,10 +216,10 @@ ${first}
   • "amount" (0–2) — độ mạnh của "move".
   Gợi ý: thoại hai người → xen kẽ quarterL / quarterR (cảnh – phản cảnh); nhân vật mạnh / đe dọa → low; nhỏ bé / bị đè nén → high; bỏ đi, hồi hộp, bí ẩn → back hoặc backL / backR; tâm sự → profile; hỗn loạn / hành động → fov rộng + handheld; khoảnh khắc cảm xúc → xclose + fov nhỏ + push; mở cảnh → wide + move chậm (orbL / pull / up).
 - Lời thoại viết bằng ngôn ngữ "${lang}", ngắn gọn; mỗi câu một khối speech, các câu cách nhau đủ thời gian đọc (~0,08 giây mỗi ký tự).
-- Chỉ trả về MỘT khối JSON hợp lệ theo mẫu, không giải thích thêm.
+- Chỉ trả về MỘT khối JSON hợp lệ theo mẫu, không giải thích thêm.${gen ? '\n' + genRules() : ''}
 
 MẪU JSON:
-${film ? FILM_SCHEMA : SCHEMA}
+${gen ? genSchema(film ? FILM_SCHEMA : SCHEMA) : film ? FILM_SCHEMA : SCHEMA}
 
 DANH SÁCH NHÂN VẬT${tagged.length ? ' ĐƯỢC CHỈ ĐỊNH' : ''} (id | tên):
 ${L(chars, c => c.id + ' | ' + c.name)}
@@ -280,6 +298,15 @@ export function normalize(raw, cat, ctx) {
   if (!list || !list.length) throw new Error('Kịch bản không có mảng "scenes".');
   const scenes = [];
 
+  /* ✨ Hành động tự sáng tạo: gom newActions (cấp ngoài cùng hoặc trong từng cảnh), chuẩn hóa; chỉ giữ cái được dùng. */
+  const genOn = ctx.gen !== false, genList = [], genUsed = new Map(), rawDefs = [];
+  const collect = o => { if (o && typeof o === 'object') for (const k of ['newActions', 'customActions', 'newClips', 'customClips']) if (Array.isArray(o[k])) rawDefs.push(...o[k]); };
+  if (!Array.isArray(raw)) collect(raw);
+  list.forEach(collect);
+  if (rawDefs.length && !genOn) W.push('JSON có ' + rawDefs.length + ' hành động tự tạo (newActions) nhưng chế độ “tự sáng tạo hành động” đang tắt — đã bỏ qua.');
+  else for (const rd of rawDefs) { const def = PG.normalizeDef(rd, W); if (def) genList.push({ id: String(rd.id ?? rd.name ?? def.id), name: def.name, def }); }
+  const useGen = def => { genUsed.set(def.id, def); return { id: def.id, dur: def.dur, loop: def.loop }; };
+
   list.forEach((rs, i) => {
     const nm = (rs && rs.name) || 'Cảnh ' + (i + 1), tag = '“' + nm + '”: ';
     const beat = String(rs.beat || '').toLowerCase().trim(), act = String(rs.act || '').toLowerCase().trim();
@@ -315,7 +342,13 @@ export function normalize(raw, cat, ctx) {
     const bump = (st, dur) => { end = Math.max(end, st + dur); };
 
     for (const a of rs.actions || []) {
-      const c = ch(a.who), an = findBy(cat.anims, a.clip);
+      const c = ch(a.who);
+      let an = null;
+      if (genOn && Array.isArray(a.keys)) { const d = PG.normalizeDef({ name: a.name || a.clip || 'Hành động', ...a }, W); if (d) an = useGen(d); }   // định nghĩa ngay trong hành động
+      else {
+        const q = a.clip, g0 = genList.find(x => x.id === String(q)) || genList.find(x => fold(x.name) === fold(q));
+        an = g0 ? useGen(g0.def) : findBy(cat.anims, q) || (g => g ? useGen(g.def) : null)(findBy(genList, q));
+      }
       if (!c) { W.push(tag + 'hành động trỏ tới nhân vật không có: “' + a.who + '”.'); continue; }
       if (!an) { W.push(tag + 'không tìm thấy clip “' + a.clip + '” — đã bỏ.'); continue; }
       const st = Math.max(0, r2(num(a.start, 0))), dur = Math.max(.2, r2(num(a.dur, an.dur)));
@@ -377,5 +410,5 @@ export function normalize(raw, cat, ctx) {
     film = { logline: S(raw.logline, 300), genre: S(raw.genre, 60), hook: S(raw.hook, 300), conflict: S(raw.conflict, 300), twist: S(raw.twist, 300), theme: S(raw.theme, 300) };
     W.push(...checkFilm(raw, { humor: ctx.humor ?? 3 }));
   }
-  return { title: String((raw && raw.title) || '').slice(0, 80), scenes, warnings: W, film };
+  return { title: String((raw && raw.title) || '').slice(0, 80), scenes, warnings: W, film, genClips: Object.fromEntries(genUsed) };
 }
