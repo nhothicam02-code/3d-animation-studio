@@ -3,7 +3,7 @@
   "id": "minaso-mx29qeif",
   "name": "Minaso",
   "base": "thieu_nu_anime.character.json",
-  "updatedAt": "2026-12-02T03:54:08.295Z",
+  "updatedAt": "2026-12-02T04:34:50.617Z",
   "items": [
     {
       "id": "g67xr2fz",
@@ -232,6 +232,11 @@
     "id": "skin-mx1dca4akos",
     "mat": "character",
     "finish": null
+  },
+  "idle": {
+    "clip": "dung-tho-tay-tha",
+    "time": 0,
+    "loop": true
   },
   "hiddenMeshes": []
 }
