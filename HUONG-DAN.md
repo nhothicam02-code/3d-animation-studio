@@ -310,7 +310,7 @@ File thay đổi: js/script-kit.js (`filmPlan`, `checkFilm`, `buildPrompt` thêm
 - `dur` 0,3–30 giây · `loop` · `repeat: N` (lặp N chu kỳ trong `dur`; `t` chỉ nằm trong **một** chu kỳ, cuối chu kỳ tự khép về khung đầu) · `ease`: `smooth` / `linear` / `hold` · `from`: `idle` / `tpose`. Mỗi hành động tối đa 24 khung. Có thể ghi định nghĩa ngay trong một mục `actions` (có `keys`) hoặc đặt `newActions` trong từng cảnh.
 - **Khuỷu và gối luôn gập đúng chiều giải phẫu** — Studio tự tính độ xoay cánh tay / đùi để bản lề đúng mặt phẳng; yêu cầu gập ngược sẽ bị giảm / duỗi thẳng thay vì bẻ sai. Góc xoay vai kẹp ±120°, đùi ±50°, gập tối đa 150°.
 - **Hông tự hạ / nâng để bàn chân thấp hơn chạm sàn** (ngồi, quỳ, bước dài tự đúng độ cao). Nhảy / bay: `"ground": false` + `hips.y`.
-- Chống xuyên thịt (`pose-guard`) vẫn chạy trên các clip này như clip thường.
+- Clip tự sáng tạo chạy đúng như AI mô tả (không có bước đẩy tay / chân ra khỏi thân): tay quắp ngang ngực hay chân bắt chéo có thể xuyên thân, hãy nhờ AI chỉnh hướng tay / chân nếu thấy.
 
 Hành động tạo ra xuất hiện trong danh sách clip với dấu **✨** (nhóm “AI tự tạo”), chọn lại được cho cảnh khác. **Lưu theo dự án:** định nghĩa gọn (vài trăm byte, dạng số) nằm trong `P.genClips`; clip đầy đủ được dựng lại mỗi lần mở dự án / làm mới thư viện. Id có dạng `ai-<tên>-<mã nội dung>` nên nhập lại cùng kịch bản không tạo bản trùng. Nạp kịch bản có hành động mới sẽ in dòng “✨ Tự sáng tạo N hành động: …”.
 
@@ -321,6 +321,30 @@ File thay đổi: js/pose-gen.js (MỚI), js/script-kit.js (`genRules`, `buildPr
 - AI sắp đặt bằng những gì bạn có (nhân vật, clip, FX, âm thanh); chuyển động mới chỉ có khi bật **✨ tự sáng tạo hành động** (mục trên) và chỉ ở mức tư thế thân / tay / chân / đầu.
 - Camera chỉ nhắm vào nhân vật (clip camera hiện có).
 - Logic nằm ở `js/script-kit.js`, có test: `node tests/script-kit.test.mjs`.
+
+## 😀 Biểu cảm & 💬 Phụ đề trong kịch bản AI (JSON)
+
+Mỗi cảnh trong JSON nhận thêm 3 thứ (đều tùy chọn, kịch bản cũ không đổi):
+
+```json
+"speech": [ { "who": "A", "text": "Xin chào!", "start": 0.2, "expr": "Vui" },
+            { "who": "B", "text": "Ồn quá…",  "start": 3,   "sub": false } ],
+"expressions": [ { "who": "B", "expr": "Giận", "start": 0.5, "dur": 2 } ],
+"subtitles":   [ { "who": "", "text": "Sáng hôm sau…", "start": 6, "dur": 2 } ]
+```
+- **`speech[].expr`** — biểu cảm của người nói, bắt đầu cùng câu thoại và kéo dài hết câu (+0,2 giây).
+- **`expressions`** — đổi biểu cảm khi nhân vật im lặng / phản ứng: `who` (ref nhân vật), `expr` (tên biểu cảm), `start`, `dur` (mặc định 2 giây). Hai khối của cùng một nhân vật mà chồng giờ thì khối sau cắt đuôi khối trước; hết khối, mặt giữ biểu cảm cuối cho tới khối kế (như clip biểu cảm thường). Chấp nhận thêm khóa `emotions`, `expression`, `emotion`.
+- **Phụ đề tự động cho mọi `speech`** — Studio tạo sẵn khối 💬 Phụ đề (tên người nói + lời thoại, đúng kiểu chữ / hiệu ứng đang chọn ở tab Nguồn) gắn với khối Giọng đọc, nên “💬 Tự tạo / cập nhật phụ đề” sau này chỉ cập nhật chứ không tạo trùng. Muốn một câu không hiện phụ đề: `"sub": false`.
+- **`subtitles`** — chữ KHÔNG có giọng đọc (lời dẫn, chú thích thời gian / địa điểm, tiếng động). `who` để trống = không hiện tên. Không ghi `dur` thì tự tính theo độ dài chữ (tối thiểu 1,5 giây). Loại này được đánh dấu `solo` nên nút cập nhật phụ đề không ghi đè.
+
+**Tên biểu cảm tra thế nào.** Prompt có thêm mục **DANH SÁCH BIỂU CẢM** (tên biểu cảm của mọi skin trong Kho skin, bỏ trùng; chưa có skin nào thì dùng bộ chuẩn Bình thường · Vui · Buồn · Giận · Ngạc nhiên · Cười lớn · Khóc · Nhắm mắt). Id biểu cảm riêng từng skin nên Studio chỉ ghi **tên** lúc nạp JSON, rồi tra id trong skin của đúng nhân vật khi cảnh dựng xong: khớp theo id → tên đúng → tên chứa → từ đồng nghĩa không dấu (`happy`, `cười` → Vui; `angry` → Giận; `surprised` → Ngạc nhiên…). Skin không có biểu cảm đó → báo “⚠ Skin không có biểu cảm …”, khối giữ trống để bạn chọn lại ở tab 😀 Biểu cảm; nhân vật chưa gắn skin thì khối chưa có tác dụng.
+
+Lưu ý: phụ đề tự tạo dùng độ dài ước lượng theo số chữ. Sau khi “🎙 Tạo giọng & căn lại”, bấm “💬 Tự tạo / cập nhật phụ đề” để phụ đề khớp độ dài giọng thật (phụ đề `subtitles` đứng riêng thì giữ nguyên giờ).
+File thay đổi: js/script-kit.js (`SCHEMA`, `FILM_SCHEMA`, `buildCatalog` thêm `exprs`, `matchExpr`, `normalize` trả thêm `stats`), studio.html (`aiCat` / `aiExprWarm`, `exprFix`, `autoSubs` bỏ qua phụ đề `solo`, đổi `?v=ai8`), tests/script-kit.test.mjs, vi-du-kich-ban-tu-sang-tao.json (ví dụ có biểu cảm + phụ đề).
+
+## Đã bỏ: Chống xuyên thịt
+
+Tính năng “Chống xuyên thịt” (`js/pose-guard.js`) đã bị gỡ hoàn toàn: không còn đẩy tay / chân ra khỏi thân sau mỗi khung hình, không còn ô tick ở tab Phim (Studio) và cạnh nút Lặp (Custom), file `js/pose-guard.js` và `tests/pose-guard.test.mjs` đã xóa. Clip chạy nguyên bản như dữ liệu xương. Va chạm vải / tóc với thân (js/cloth-physics.js, js/strand-core.js) là phần khác và giữ nguyên.
 
 ## Chế độ 2D nét vẽ (Studio)
 
@@ -350,15 +374,3 @@ Trong Studio, nhân vật dùng tư thế này khi chưa có clip hành động 
 
 Thư mục `library/animations/` có 6 clip tạo sẵn (danh mục Idle, xương Mixamo nên retarget cho mọi nhân vật như clip Mixamo thường): *Đứng thở · tay thả tự nhiên*, *dồn trọng tâm*, *chắp tay trước bụng*, *Nói chuyện · nhẹ nhàng (một tay)*, *sôi nổi (hai tay)*, *Đứng nghe · gật đầu nhẹ*. Danh sách nằm ở `library/sample-animations.json`; Custom nhân vật và Studio tự gộp vào danh sách clip (không cần sửa `manifest.json`, id trùng thì bỏ qua). Muốn dùng làm tư thế mặc định: Custom nhân vật → chọn clip → 🔁 Lặp clip đang chọn. Clip chạy lặp mượt (khung cuối = khung đầu), chưa có chuyển động ngón tay.
 
-## Chống xuyên thịt (tay / chân không chui vào thân)
-
-`js/pose-guard.js` chạy **sau mỗi khung hình** của clip (Studio và xem trước ở Custom) và dùng **chính mesh thân của nhân vật**:
-- Các đỉnh mẫu của mesh thân (không phải đồ mặc, không phải mắt / tóc) được skin theo xương của khung hiện tại, rồi gom đỉnh thuộc hông / cột sống / cổ (và đùi, cho vùng hông trở xuống) thành **bản đồ bán kính quanh trục thân** (độ cao × góc). Thân cúi / nghiêng / xoay vẫn đúng vì dựng lại mỗi khung.
-- Bán kính từng đoạn tay / chân (cánh tay, cẳng tay, bàn tay, đùi, cẳng chân) đo từ chính các đỉnh do xương đó chi phối, lưu theo model.
-- Điểm dọc tay nằm trong thân (+ lớp áo mỏng ~0,6 cm) thì **xoay xương** đẩy ra (độ dài xương giữ nguyên); hai chân đẩy nhau ra. Lực tỉ lệ độ lún nên không bật nhảy; tay buông tự nhiên, xa thân không bị đụng tới.
-- Model không có mesh thân có skin → tự dùng hình trụ elip dựng từ xương hông / vai.
-- Mỗi khung tính lại từ pose gốc của clip nên tua / xuất video giống hệt xem trước. Áp cho mọi clip hiện có và sau này.
-- Studio: tab **Phim** → “Chống xuyên thịt” (mặc định bật, lưu theo dự án). Custom: ô “Chống xuyên thịt” cạnh Lặp.
-- Giới hạn: chỉ xét tay ↔ thân và chân ↔ chân (không xét tay ↔ tay, tay ↔ đầu; đồ mặc / tóc đã có mô phỏng va chạm riêng và chưa tính vào thân). Chỉ sửa lún nông (vài cm); cánh tay xuyên ngang cả ngực thì không gỡ hết. Cần xương tên kiểu Mixamo / VRM / Blender.
-- Chỉnh tay: `guardPose(root, {k: 1.1})` nhân độ dày thân; `{mesh: false}` ép dùng hình elip.
-- Test: `node --import ./tests/_stubs/register.mjs tests/pose-guard.test.mjs`.

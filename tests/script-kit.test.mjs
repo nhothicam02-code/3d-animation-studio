@@ -203,4 +203,57 @@ assert.throws(() => SKIT.normalize({}, cat, ctx), /scenes/);
   assert.deepEqual(SKIT.normalize([{ name: 'X', chars: [{ character: 'Hero' }], actions: [{ clip: 'walk' }] }], cat, ctx).genClips, {});
 }
 
+/* ---------- 😀 Biểu cảm & 💬 Phụ đề trong kịch bản JSON ---------- */
+{
+  const catE = SKIT.buildCatalog({ characters: { 'Hero.glb': {} }, exprs: ['Vui', 'Buồn', 'Vui', 'Giận', ''] });
+  assert.deepEqual(catE.exprs, ['Vui', 'Buồn', 'Giận'], 'danh sách biểu cảm bỏ trùng / rỗng');
+  const pe = SKIT.buildPrompt('thử', catE, {});
+  assert.ok(pe.includes('"expressions"') && pe.includes('"subtitles"') && pe.includes('"expr"'), 'mẫu JSON có expressions / subtitles / expr');
+  assert.ok(pe.split('DANH SÁCH BIỂU CẢM (tên):')[1].trim().startsWith('Vui | Buồn | Giận'), 'prompt liệt kê biểu cảm của thư viện');
+  const pd = SKIT.buildPrompt('thử', SKIT.buildCatalog({}), {});
+  assert.ok(pd.includes('Bình thường | Vui | Buồn') && pd.includes('bộ tên chuẩn'), 'chưa có skin → dùng bộ tên chuẩn');
+
+  const raw = { scenes: [{ name: 'E', duration: 6, chars: [{ ref: 'A', character: 'Hero' }, { ref: 'B', character: 'Hero' }],
+    speech: [{ who: 'A', text: 'Chào bạn', start: 0, expr: 'Vui' }, { who: 'B', text: 'Ồn ào quá', start: 0, sub: false }],
+    expressions: [{ who: 'B', expr: 'angry', start: 0.5, dur: 2 }, { who: 'B', expr: 'Buồn', start: 1.5, dur: 2 }, { who: 'Z', expr: 'Vui', start: 0 }],
+    subtitles: [{ who: '', text: 'Sáng hôm sau…', start: 5, dur: 2 }, { who: 'A', text: 'thì thầm', start: 0.1, dur: 1 }, { text: '   ' }] }] };
+  const re = SKIT.normalize(raw, cat, ctx), se = re.scenes[0], all = se.tracks.flatMap(t => t.items);
+  const dl = all.filter(x => x.type === 'dlg'), ex = all.filter(x => x.type === 'expr'), tt = all.filter(x => x.type === 'tts');
+  // phụ đề: mỗi thoại 1 phụ đề gắn from (trừ sub:false) + phụ đề đứng riêng (solo)
+  const lnk = dl.filter(x => x.from);
+  assert.equal(lnk.length, 1, 'chỉ thoại không sub:false có phụ đề tự động');
+  assert.equal(lnk[0].from, tt[0].id); assert.equal(lnk[0].text, 'Chào bạn'); assert.equal(lnk[0].who, se.chars[0].name);
+  assert.equal(lnk[0].start, tt[0].start); assert.equal(lnk[0].dur, tt[0].dur);
+  const solo = dl.filter(x => x.solo); assert.equal(solo.length, 2);
+  assert.equal(solo.find(x => x.text === 'Sáng hôm sau…').nm, false, 'lời dẫn không có tên người nói');
+  assert.equal(solo.find(x => x.text === 'thì thầm').who, se.chars[0].name);
+  assert.ok(dl.every(x => x.y === 88 && x.size === 34 && x.lock === true), 'phụ đề có đủ trường kiểu chữ mặc định');
+  for (const tr of se.tracks.filter(t => t.items.some(x => x.type === 'dlg'))) {
+    assert.ok(tr.subs === true && tr.items.every(x => x.type === 'dlg'), 'phụ đề nằm riêng trong track subs');
+    const a = [...tr.items].sort((p, q) => p.start - q.start); for (let i = 1; i < a.length; i++) assert.ok(a[i].start >= a[i - 1].start + a[i - 1].dur - 1e-6, 'phụ đề cùng track không chồng giờ');
+  }
+  // biểu cảm: tên giữ ở exprName (id tra theo skin lúc dựng cảnh); khối sau cắt đuôi khối trước; nhân vật lạ bị cảnh báo
+  assert.equal(ex.length, 3); assert.ok(ex.every(x => x.expr === '' && x.exprName && x.sync === true && x.blink === true));
+  const eA = ex.filter(x => x.ch === se.chars[0].id), eB = ex.filter(x => x.ch === se.chars[1].id).sort((p, q) => p.start - q.start);
+  assert.equal(eA.length, 1); assert.equal(eA[0].exprName, 'Vui'); assert.equal(eA[0].start, tt[0].start, 'expr trong speech bắt đầu cùng câu thoại'); assert.ok(eA[0].dur >= tt[0].dur);
+  assert.equal(eB.length, 2); assert.equal(eB[0].dur, 1, 'khối biểu cảm sau cắt đuôi khối trước (0,5 → 1,5)');
+  assert.ok(re.warnings.some(w => w.includes('“Z”')), re.warnings.join('|'));
+  assert.deepEqual(re.stats, { expr: 3, subs: 3 });
+  assert.ok(se.duration >= 7, 'phụ đề cuối (5 + 2 giây) kéo dài cảnh');
+
+  // ctx.dlgDefaults / ctx.subOpts (Studio truyền DEFS.dlg và tùy chọn phụ đề): áp vào phụ đề tự động
+  const rc = SKIT.normalize({ scenes: [{ chars: [{ character: 'Hero' }], speech: [{ text: 'Hi', start: 0 }] }] }, cat, { ...ctx, dlgDefaults: () => ({ size: 50, color: '#ff0', x: 50, y: 90, nm: true, anim: 'none', dur: 3, who: '' }), subOpts: { nm: false, anim: 'fade' } });
+  const dc = rc.scenes[0].tracks.flatMap(t => t.items).find(x => x.type === 'dlg');
+  assert.equal(dc.size, 50); assert.equal(dc.color, '#ff0'); assert.equal(dc.nm, false); assert.equal(dc.anim, 'fade');
+
+  // matchExpr: id → tên đúng → chứa → đồng nghĩa (không dấu)
+  const L = [{ id: 'e1', name: 'Bình thường' }, { id: 'e2', name: 'Vui' }, { id: 'e3', name: 'Ngạc nhiên' }, { id: 'e4', name: 'Giận' }, { id: 'e5', name: 'Khóc' }];
+  assert.equal(SKIT.matchExpr(L, 'e3').name, 'Ngạc nhiên'); assert.equal(SKIT.matchExpr(L, 'vui').id, 'e2'); assert.equal(SKIT.matchExpr(L, 'ngac nhien').id, 'e3');
+  assert.equal(SKIT.matchExpr(L, 'happy').id, 'e2'); assert.equal(SKIT.matchExpr(L, 'angry').id, 'e4'); assert.equal(SKIT.matchExpr(L, 'surprised').id, 'e3');
+  assert.equal(SKIT.matchExpr(L, 'Normal').id, 'e1'); assert.equal(SKIT.matchExpr(L, 'đói bụng'), null); assert.equal(SKIT.matchExpr([], 'vui'), null); assert.equal(SKIT.matchExpr(L, ''), null);
+
+  // kịch bản cũ (không expr / subtitles) vẫn chạy; thoại vẫn có phụ đề tự động
+  assert.deepEqual(SKIT.normalize({ scenes: [{ chars: [{ character: 'Hero' }] }] }, cat, ctx).stats, { expr: 0, subs: 0 });
+}
+
 console.log('script-kit: OK (' + r.warnings.length + ' cảnh báo như mong đợi)');

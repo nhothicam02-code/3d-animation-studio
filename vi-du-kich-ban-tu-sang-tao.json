@@ -1,0 +1,237 @@
+{
+  "title": "Thử hành động, biểu cảm và phụ đề",
+  "newActions": [
+    {
+      "id": "vay-tay",
+      "name": "Vẫy tay chào",
+      "dur": 2,
+      "repeat": 3,
+      "keys": [
+        {
+          "t": 0,
+          "pose": {
+            "rArm": "out up:0.7",
+            "rFore": "up out:0.3",
+            "head": {
+              "tilt": 6
+            }
+          }
+        },
+        {
+          "t": 0.33,
+          "pose": {
+            "rFore": "up in:0.4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cui-chao",
+      "name": "Cúi chào",
+      "dur": 2.4,
+      "keys": [
+        {
+          "t": 0,
+          "pose": "idle"
+        },
+        {
+          "t": 0.9,
+          "pose": {
+            "hips": {
+              "bend": 35
+            },
+            "torso": {
+              "bend": 25
+            },
+            "head": {
+              "nod": 15
+            },
+            "lArm": "down fwd:0.3",
+            "rArm": "down fwd:0.3",
+            "lFore": "down fwd:0.3",
+            "rFore": "down fwd:0.3",
+            "lUp": "down",
+            "rUp": "down",
+            "lLeg": "down",
+            "rLeg": "down"
+          }
+        },
+        {
+          "t": 1.5,
+          "pose": {}
+        },
+        {
+          "t": 2.4,
+          "pose": "idle"
+        }
+      ]
+    },
+    {
+      "id": "ngoi-xuong",
+      "name": "Ngồi xuống ghế",
+      "dur": 1.5,
+      "keys": [
+        {
+          "t": 0,
+          "pose": "idle"
+        },
+        {
+          "t": 1,
+          "pose": {
+            "lUp": "fwd down:0.1",
+            "rUp": "fwd down:0.1",
+            "lLeg": "down",
+            "rLeg": "down",
+            "lArm": "down fwd:0.5",
+            "rArm": "down fwd:0.5",
+            "lFore": "fwd down:0.5",
+            "rFore": "fwd down:0.5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "di-bo",
+      "name": "Đi bộ tại chỗ",
+      "dur": 2,
+      "repeat": 2,
+      "keys": [
+        {
+          "t": 0,
+          "pose": {
+            "lUp": "down fwd:0.5",
+            "lLeg": "down",
+            "rUp": "down back:0.5",
+            "rLeg": "down back:0.7",
+            "lArm": "down back:0.4",
+            "rArm": "down fwd:0.4",
+            "lFore": "down fwd:0.2",
+            "rFore": "down fwd:0.5",
+            "hips": {
+              "y": -0.02
+            }
+          }
+        },
+        {
+          "t": 0.5,
+          "pose": {
+            "rUp": "down fwd:0.5",
+            "rLeg": "down",
+            "lUp": "down back:0.5",
+            "lLeg": "down back:0.7",
+            "rArm": "down back:0.4",
+            "lArm": "down fwd:0.4",
+            "rFore": "down fwd:0.2",
+            "lFore": "down fwd:0.5"
+          }
+        }
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Bốn hành động tự tạo",
+      "duration": 10,
+      "bg": "#171923",
+      "chars": [
+        {
+          "ref": "A",
+          "character": "ĐỔI-THÀNH-TÊN-NHÂN-VẬT-CỦA-BẠN",
+          "x": 0,
+          "z": 0,
+          "rot": 0,
+          "scale": 1
+        }
+      ],
+      "actions": [
+        {
+          "who": "A",
+          "clip": "vay-tay",
+          "start": 0,
+          "dur": 2
+        },
+        {
+          "who": "A",
+          "clip": "cui-chao",
+          "start": 2,
+          "dur": 2.4
+        },
+        {
+          "who": "A",
+          "clip": "ngoi-xuong",
+          "start": 4.4,
+          "dur": 1.5
+        },
+        {
+          "who": "A",
+          "clip": "di-bo",
+          "start": 6,
+          "dur": 4,
+          "loop": true
+        }
+      ],
+      "camera": [
+        {
+          "target": "A",
+          "shot": "wide",
+          "angle": "quarterL",
+          "fov": 35,
+          "move": "none",
+          "start": 0,
+          "dur": 5
+        },
+        {
+          "target": "A",
+          "shot": "medium",
+          "angle": "quarterR",
+          "fov": 35,
+          "move": "push",
+          "start": 5,
+          "dur": 5
+        }
+      ],
+      "speech": [
+        {
+          "who": "A",
+          "text": "Xin chào mọi người!",
+          "start": 0.2,
+          "expr": "Vui"
+        },
+        {
+          "who": "A",
+          "text": "Em xin cúi chào quý vị.",
+          "start": 2.6,
+          "expr": "Vui"
+        },
+        {
+          "who": "A",
+          "text": "Mệt quá, ngồi nghỉ một chút nhé.",
+          "start": 4.6,
+          "expr": "Buồn"
+        }
+      ],
+      "expressions": [
+        {
+          "who": "A",
+          "expr": "Ngạc nhiên",
+          "start": 6.0,
+          "dur": 1.5
+        },
+        {
+          "who": "A",
+          "expr": "Bình thường",
+          "start": 7.5,
+          "dur": 2.5
+        }
+      ],
+      "subtitles": [
+        {
+          "who": "",
+          "text": "Sau một buổi tập dài…",
+          "start": 8.2,
+          "dur": 1.8
+        }
+      ]
+    }
+  ]
+}

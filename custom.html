@@ -100,7 +100,7 @@ details.pc[open]>summary{border-bottom:1px solid var(--line)}
 <section class="center">
  <div id="stage"><video id="bgVideo" muted loop playsinline></video><div id="viewport"></div><div class="tag" id="stageTag">Đang khởi tạo…</div>
   <div class="spinbar"><label for="spin">Xoay 360°</label><input type="range" id="spin" min="0" max="360" step="0.1" value="0"><input class="num" type="number" id="spinNum" min="0" max="360" step="0.1" value="0"><label><input type="checkbox" id="auto"> Tự xoay</label><label><input type="checkbox" id="showBody" checked> Thân</label><button id="camReset" title="Đưa camera về chính diện">⌖</button></div></div>
- <div class="animbar"><b>Xem trước hoạt ảnh</b><select id="clipSel"><option value="">— T-pose (đứng yên) —</option></select><button id="playBtn" class="primary">▶ Phát</button><button id="pauseBtn">Ⅱ</button><button id="stopBtn">■ Dừng</button><label><input type="checkbox" id="loop" checked> Lặp</label><label title="Đẩy tay / chân ra khỏi thân khi clip làm chúng lún vào nhau"><input type="checkbox" id="noclip" checked> Chống xuyên thịt</label><select class="sp" id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><span id="animStatus" class="muted"></span></div>
+ <div class="animbar"><b>Xem trước hoạt ảnh</b><select id="clipSel"><option value="">— T-pose (đứng yên) —</option></select><button id="playBtn" class="primary">▶ Phát</button><button id="pauseBtn">Ⅱ</button><button id="stopBtn">■ Dừng</button><label><input type="checkbox" id="loop" checked> Lặp</label><select class="sp" id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><span id="animStatus" class="muted"></span></div>
  <div class="animbar" title="Tư thế nhân vật đứng khi Studio không có clip hành động. Chọn clip ở trên, bấm Phát rồi Ⅱ tạm dừng ở khung muốn giữ."><b>Tư thế mặc định (Studio)</b><button id="idlePose">📌 Lấy khung đang xem</button><button id="idleLoop">🔁 Lặp clip đang chọn</button><button id="idleClr">✕ Bỏ</button><span id="idleStatus" class="muted"></span></div>
 </section>
 
@@ -183,7 +183,6 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mapClip} from './js/retarget.js';
 import * as K from './js/character-kit.js?v=fin6';
 import * as SK from './js/skin-kit.js?v=fin6';
-import {guardPose} from './js/pose-guard.js?v=pg1';
 import * as BS from './js/body-shape.js?v=shape2';
 
 const $ = id => document.getElementById(id);
@@ -237,7 +236,7 @@ function setupScene() {
   (function tick() {
     requestAnimationFrame(tick);
     const dt = Math.min(clock.getDelta(), 0.06);
-    if (S.mixer && S.playing) { S.mixer.update(dt); if (S.model && $('noclip').checked) try { guardPose(S.model); } catch (e) { /* thiếu xương → bỏ qua */ } }
+    if (S.mixer && S.playing) { S.mixer.update(dt);  }
     if ($('auto').checked) { S.spin = (S.spin + dt * 36) % 360; syncSpin(); }
     spinG.rotation.y = S.spin * D2R;
     followCheck();       // đồ bật "co giãn theo cơ thể" hoặc có tỉ lệ xương riêng vừa gắn / dời / xoay → áp lại
