@@ -100,7 +100,8 @@ details.pc[open]>summary{border-bottom:1px solid var(--line)}
 <section class="center">
  <div id="stage"><video id="bgVideo" muted loop playsinline></video><div id="viewport"></div><div class="tag" id="stageTag">Đang khởi tạo…</div>
   <div class="spinbar"><label for="spin">Xoay 360°</label><input type="range" id="spin" min="0" max="360" step="0.1" value="0"><input class="num" type="number" id="spinNum" min="0" max="360" step="0.1" value="0"><label><input type="checkbox" id="auto"> Tự xoay</label><label><input type="checkbox" id="showBody" checked> Thân</label><button id="camReset" title="Đưa camera về chính diện">⌖</button></div></div>
- <div class="animbar"><b>Xem trước hoạt ảnh</b><select id="clipSel"><option value="">— T-pose (đứng yên) —</option></select><button id="playBtn" class="primary">▶ Phát</button><button id="pauseBtn">Ⅱ</button><button id="stopBtn">■ Dừng</button><label><input type="checkbox" id="loop" checked> Lặp</label><select class="sp" id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><span id="animStatus" class="muted"></span></div>
+ <div class="animbar"><b>Xem trước hoạt ảnh</b><select id="clipSel"><option value="">— T-pose (đứng yên) —</option></select><button id="playBtn" class="primary">▶ Phát</button><button id="pauseBtn">Ⅱ</button><button id="stopBtn">■ Dừng</button><label><input type="checkbox" id="loop" checked> Lặp</label><label title="Đẩy tay / chân ra khỏi thân khi clip làm chúng lún vào nhau"><input type="checkbox" id="noclip" checked> Chống xuyên thịt</label><select class="sp" id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><span id="animStatus" class="muted"></span></div>
+ <div class="animbar" title="Tư thế nhân vật đứng khi Studio không có clip hành động. Chọn clip ở trên, bấm Phát rồi Ⅱ tạm dừng ở khung muốn giữ."><b>Tư thế mặc định (Studio)</b><button id="idlePose">📌 Lấy khung đang xem</button><button id="idleLoop">🔁 Lặp clip đang chọn</button><button id="idleClr">✕ Bỏ</button><span id="idleStatus" class="muted"></span></div>
 </section>
 
 <aside class="right">
@@ -180,8 +181,9 @@ import * as THREE from 'three';
 import * as M from './js/model-loader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mapClip} from './js/retarget.js';
-import * as K from './js/character-kit.js?v=fin5';
-import * as SK from './js/skin-kit.js?v=fin5';
+import * as K from './js/character-kit.js?v=fin6';
+import * as SK from './js/skin-kit.js?v=fin6';
+import {guardPose} from './js/pose-guard.js?v=pg1';
 import * as BS from './js/body-shape.js?v=shape2';
 
 const $ = id => document.getElementById(id);
@@ -191,7 +193,7 @@ const tag = (msg, bad) => { const t = $('stageTag'); t.textContent = msg; t.styl
 const D2R = Math.PI / 180;
 const DEFAULT_BONE = K.DEFAULT_BONE; // đồng bộ với danh mục ở Kho tài nguyên
 
-const S = {body: {}, hiddenMeshes: new Set(), base: '', charId: '', groups: [], sel: null, slot: 'hat', model: null, wrap: null, rig: null, mixer: null, action: null, playing: false, restSnap: [], clips: [], saved: [], spin: 0, dirty: false, lib: [], libQ: '', libPage: 0, skins: [], skin: {id: '', mat: ''}, mats: [], skinRt: null, skinPrev: '', tone: SK.defaultTone(), finish: SK.defaultFinish()};
+const S = {body: {}, hiddenMeshes: new Set(), base: '', charId: '', groups: [], sel: null, slot: 'hat', model: null, wrap: null, rig: null, mixer: null, action: null, playing: false, restSnap: [], idle: null, clips: [], saved: [], spin: 0, dirty: false, lib: [], libQ: '', libPage: 0, skins: [], skin: {id: '', mat: ''}, mats: [], skinRt: null, skinPrev: '', tone: SK.defaultTone(), finish: SK.defaultFinish()};
 const BODY = '__body';   // "Cơ thể gốc" là một mục chọn được như các item (S.sel = {g: BODY})
 const isBodySel = () => S.sel?.g === BODY;
 let renderer, scene, camera, controls, spinG, selBox, loadSeq = 0;
@@ -235,7 +237,7 @@ function setupScene() {
   (function tick() {
     requestAnimationFrame(tick);
     const dt = Math.min(clock.getDelta(), 0.06);
-    if (S.mixer && S.playing) S.mixer.update(dt);
+    if (S.mixer && S.playing) { S.mixer.update(dt); if (S.model && $('noclip').checked) try { guardPose(S.model); } catch (e) { /* thiếu xương → bỏ qua */ } }
     if ($('auto').checked) { S.spin = (S.spin + dt * 36) % 360; syncSpin(); }
     spinG.rotation.y = S.spin * D2R;
     followCheck();       // đồ bật "co giãn theo cơ thể" hoặc có tỉ lệ xương riêng vừa gắn / dời / xoay → áp lại
@@ -679,6 +681,21 @@ async function playClip() {
     $('animStatus').textContent = entry.name + ' · ' + res.mapped + '/' + res.total + ' track';
   } catch (err) { $('animStatus').textContent = 'Lỗi clip: ' + err.message; }
 }
+/* Tư thế mặc định: studio dùng khi nhân vật chưa có clip hành động (thay cho T-pose giang tay) */
+function idleShow() {
+  const i = S.idle, c = i && S.clips.find(x => x.id === i.clip);
+  $('idleStatus').className = 'muted';
+  $('idleStatus').textContent = !i ? 'Chưa đặt → Studio hiện T-pose.' : (c ? c.name : i.clip) + (i.loop ? ' · lặp liên tục' : ' · giữ khung ' + (+i.time || 0).toFixed(2) + 's');
+}
+function idleSet(loop) {
+  const id = $('clipSel').value;
+  if (!id) { say($('idleStatus'), 'Chọn một clip ở ô "Xem trước hoạt ảnh" trước.', 'err'); return; }
+  const t = S.action && S.action._id === id ? S.action.time : 0;
+  S.idle = {clip: id, time: loop ? 0 : Math.round(t * 1000) / 1000, loop}; S.dirty = true; idleShow();
+}
+$('idlePose').onclick = () => idleSet(false);
+$('idleLoop').onclick = () => idleSet(true);
+$('idleClr').onclick = () => { S.idle = null; S.dirty = true; idleShow(); };
 $('playBtn').onclick = playClip;
 $('pauseBtn').onclick = () => { S.playing = false; };
 $('stopBtn').onclick = () => stopClip();
@@ -692,7 +709,7 @@ function buildDoc() {
   const name = $('charName').value.trim();
   const items = K.serializeOutfit(S.groups);
   for (const g of items) if (g.shape) { const c = BS.cleanShape(g.shape); if (Object.keys(c).length) g.shape = c; else delete g.shape; }   // tỉ lệ xương riêng: bỏ vùng = 100%
-  return {format: '3DiS-Character-1.0', id: S.charId, name, base: S.base, updatedAt: new Date().toISOString(), items, body: BS.cleanShape(S.body), tone: SK.cleanTone(S.tone), finish: SK.cleanFinish(S.finish), skin: S.skin.id ? {...S.skin} : null, hiddenMeshes: [...S.hiddenMeshes]};
+  return {format: '3DiS-Character-1.0', id: S.charId, name, base: S.base, updatedAt: new Date().toISOString(), items, body: BS.cleanShape(S.body), tone: SK.cleanTone(S.tone), finish: SK.cleanFinish(S.finish), skin: S.skin.id ? {...S.skin} : null, idle: S.idle ? {...S.idle} : undefined, hiddenMeshes: [...S.hiddenMeshes]};
 }
 function thumbData() {
   const wasSel = selBox.visible; selBox.visible = false;
@@ -755,7 +772,7 @@ async function loadSaved(id) {
   if (!doc || !Array.isArray(doc.items)) throw Error('Không đọc được dữ liệu nhân vật.');
   // dọn đồ cũ
   S.groups.forEach(g => g.pieces.forEach(K.unmountPiece));
-  S.groups = doc.items; S.sel = {g: BODY}; S.charId = doc.id || id; S.skin = {id: (doc.skin && doc.skin.id) || '', mat: (doc.skin && doc.skin.mat) || '', finish: (doc.skin && doc.skin.finish) || null}; S.skinPrev = ''; S.hiddenMeshes = new Set(Array.isArray(doc.hiddenMeshes) ? doc.hiddenMeshes : []);
+  S.groups = doc.items; S.sel = {g: BODY}; S.charId = doc.id || id; S.idle = doc.idle && doc.idle.clip ? {clip: String(doc.idle.clip), time: +doc.idle.time || 0, loop: !!doc.idle.loop} : null; idleShow(); S.skin = {id: (doc.skin && doc.skin.id) || '', mat: (doc.skin && doc.skin.mat) || '', finish: (doc.skin && doc.skin.finish) || null}; S.skinPrev = ''; S.hiddenMeshes = new Set(Array.isArray(doc.hiddenMeshes) ? doc.hiddenMeshes : []);
   S.body = JSON.parse(JSON.stringify(BS.cleanShape(doc.body || {})));   // tỉ lệ cơ thể đã lưu
   S.finish = {...SK.defaultFinish(), ...(SK.cleanFinish(doc.finish) || {})};
   S.tone = {...SK.defaultTone(), ...(SK.cleanTone(doc.tone) || {})};   // màu da đã lưu
@@ -793,7 +810,7 @@ $('delSaved').onclick = async () => {
 };
 $('newBtn').onclick = () => {
   if (S.dirty && !confirm('Bỏ các thay đổi chưa lưu?')) return;
-  S.groups.forEach(g => g.pieces.forEach(K.unmountPiece)); S.groups = []; S.sel = {g: BODY}; S.charId = ''; S.dirty = false; S.hiddenMeshes = new Set(); S.body = {}; S.tone = SK.defaultTone(); S.finish = SK.defaultFinish(); applyBody(); applyToneNow(); mountBody(); S.skin = {id: '', mat: ''}; S.skinPrev = ''; skinUI(); applySkin(); renderParts(); setBodyVisible($('showBody').checked);
+  S.groups.forEach(g => g.pieces.forEach(K.unmountPiece)); S.groups = []; S.sel = {g: BODY}; S.charId = ''; S.idle = null; idleShow(); S.dirty = false; S.hiddenMeshes = new Set(); S.body = {}; S.tone = SK.defaultTone(); S.finish = SK.defaultFinish(); applyBody(); applyToneNow(); mountBody(); S.skin = {id: '', mat: ''}; S.skinPrev = ''; skinUI(); applySkin(); renderParts(); setBodyVisible($('showBody').checked);
   $('charName').value = ''; $('savedSel').value = ''; renderOutfit(); fillEditor(); updateSelBox(); say($('saveStatus'), 'Đã tạo mới.');
 };
 $('baseSel').onchange = () => loadBase($('baseSel').value).catch(e => tag('Lỗi tải nhân vật: ' + e.message, true));
@@ -849,7 +866,8 @@ async function init() {
   const [models, manifest, idx, assets, skins] = await Promise.all([K.listModels(), K.readJSON('library/manifest.json', {animations: []}), K.readJSON(INDEX, {characters: []}), K.readJSON('library/assets.json', {items: []}), SK.loadSkins().catch(() => [])]);
   S.skins = skins;
   S.lib = (assets && Array.isArray(assets.items)) ? assets.items : []; renderLib(); fillScene();
-  S.clips = (manifest && manifest.animations) || []; S.saved = (idx && idx.characters) || [];
+  S.clips = (manifest && manifest.animations) || [];
+  try { const sa = await K.readJSON('library/sample-animations.json', []); for (const e of (Array.isArray(sa) ? sa : [])) if (!S.clips.some(x => x.id === e.id)) S.clips.push(e); } catch (e) { /* không có clip mẫu */ } S.saved = (idx && idx.characters) || [];
   $('clipSel').innerHTML = '<option value="">— T-pose (đứng yên) —</option>' + S.clips.map(c => '<option value="' + esc(c.id) + '">' + esc(c.name) + ' · ' + Number(c.duration || 0).toFixed(1) + 's</option>').join('');
   renderSaved();
   $('baseSel').innerHTML = models.map(m => '<option value="' + esc(m) + '">' + esc(M.isPackFile(m) ? M.stripExt(m) + ' · tách mesh' : m) + '</option>').join('');

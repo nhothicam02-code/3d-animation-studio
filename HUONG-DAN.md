@@ -98,7 +98,7 @@ File: js/skin-kit.js (MỚI), skins.html (MỚI), custom.html, studio.html, libr
 - Lưu trong file nhân vật: `finish: {gloss, contrast, metal, alpha, ior, mat}` (gloss/contrast/metal −1…1, alpha 0…1, ior 1…2.33); Studio áp lại khi dựng cảnh, kể cả lúc xuất video. Nhân vật cũ không có trường này vẫn mở bình thường.
 - Chỉ áp lên material của model gốc (không đụng đồ đã mặc). Độ bóng thấy rõ nhất khi cảnh có đèn / môi trường phản chiếu.
 
-File thay đổi: js/skin-kit.js (`defaultFinish`, `cleanFinish`, `applyFinish`), custom.html, studio.html (đổi `skin-kit.js?v=fin5`).
+File thay đổi: js/skin-kit.js (`defaultFinish`, `cleanFinish`, `applyFinish`), custom.html, studio.html (đổi `skin-kit.js?v=fin6`).
 
 ## Tab 🎥 Camera trong Film Studio (clip camera nhắm vào mặt đối tượng)
 
@@ -314,7 +314,30 @@ Biến cả khung hình (nền + nhân vật) thành tranh vẽ tay 2D: tô màu
 
 Mỗi khối `camera` trong JSON AI ngoài `shot` (wide / medium / close / xclose) còn nhận: `angle` (eye, low, high, quarterL, quarterR, profileL, profileR, backL, backR, back) hoặc số `yaw` (−180…180) và `height` (−1…1); `fov` (15–90); `amount` (0–2, độ mạnh của `move`). Các trường này khớp với “Góc ngang / Độ cao camera / FOV” của clip camera trong Studio. Camera vẫn bám vào nhân vật (`target`) nên AI không cần đưa tọa độ. Prompt yêu cầu 2–4 khối camera mỗi cảnh, hai khối liền nhau phải khác cỡ cảnh hoặc góc. “Góc tự do” (`free`) cố ý không đưa cho AI vì cần tọa độ thế giới tuyệt đối; muốn dùng thì chỉnh tay trong Studio.
 
-## Camera Đặc tả ghim vào mắt
+## Camera Đặc tả / Cận cảnh ghim vào mắt
 
-Clip camera cỡ **Đặc tả** giờ nhắm và tiến vào (push / vertigo / orbit…) quanh **mắt** thay vì đỉnh đầu. Điểm mắt lấy từ xương mắt của model (tên có “eye”, bỏ qua lông mày / mi / target) và lấy trung bình hai mắt; model không có xương mắt (vd. Mixamo) thì ước lượng = xương đầu + 38% chiều cao đầu (`EYEK` trong `studio.html`, tăng / giảm nếu mắt hay lệch). Các cỡ cảnh khác giữ nguyên. Thanh mới **“Dời khung (− xuống, + lên)”** (`pin`) đẩy cả điểm nhắm lên / xuống theo chiều cao khung hình, dùng để tinh chỉnh khi ước lượng chưa trúng mắt; khác “Độ cao camera” (`hgt`) chỉ nâng / hạ máy quay.
+Clip camera cỡ **Đặc tả** và **Cận cảnh** giờ nhắm và tiến vào (push / vertigo / orbit…) quanh **mắt** thay vì đỉnh đầu. Điểm mắt lấy từ xương mắt của model (tên có “eye”, bỏ qua lông mày / mi / target) và lấy trung bình hai mắt; model không có xương mắt (vd. Mixamo) thì ước lượng = xương đầu + 38% chiều cao đầu (`EYEK` trong `studio.html`, tăng / giảm nếu mắt hay lệch). Toàn cảnh / Trung cảnh giữ nguyên. Cận cảnh vẫn giữ cơ chế không cắt mất đỉnh đầu khi tiến vào. Thanh mới **“Dời khung (− xuống, + lên)”** (`pin`) đẩy cả điểm nhắm lên / xuống theo chiều cao khung hình, dùng để tinh chỉnh khi ước lượng chưa trúng mắt; khác “Độ cao camera” (`hgt`) chỉ nâng / hạ máy quay.
 
+
+## Tư thế mặc định của nhân vật Custom (thay T-pose)
+
+Trong **Custom nhân vật**, dưới thanh “Xem trước hoạt ảnh” có khối **Tư thế mặc định (Studio)**: chọn một clip → bấm ▶ Phát → bấm Ⅱ tạm dừng ở khung muốn giữ → bấm **📌 Lấy khung đang xem** (đứng yên ở tư thế đó), hoặc **🔁 Lặp clip đang chọn** (vd. clip idle thở / đung đưa, chạy liên tục). **✕ Bỏ** để về T-pose. Nhớ **Lưu & đồng bộ GitHub** — tư thế lưu trong file nhân vật (`idle`: `{clip, time, loop}`).
+
+Trong Studio, nhân vật dùng tư thế này khi chưa có clip hành động nào (trước clip đầu tiên) và khi một clip không lặp đã chạy hết. Clip hành động trên timeline vẫn ưu tiên như cũ. Nhân vật gốc (không phải Custom) không có tư thế mặc định. Mở lại cảnh trong Studio (hoặc tải lại trang) sau khi lưu nhân vật để nhận tư thế mới.
+
+## Clip mẫu: đứng thở / nói chuyện / nghe
+
+Thư mục `library/animations/` có 6 clip tạo sẵn (danh mục Idle, xương Mixamo nên retarget cho mọi nhân vật như clip Mixamo thường): *Đứng thở · tay thả tự nhiên*, *dồn trọng tâm*, *chắp tay trước bụng*, *Nói chuyện · nhẹ nhàng (một tay)*, *sôi nổi (hai tay)*, *Đứng nghe · gật đầu nhẹ*. Danh sách nằm ở `library/sample-animations.json`; Custom nhân vật và Studio tự gộp vào danh sách clip (không cần sửa `manifest.json`, id trùng thì bỏ qua). Muốn dùng làm tư thế mặc định: Custom nhân vật → chọn clip → 🔁 Lặp clip đang chọn. Clip chạy lặp mượt (khung cuối = khung đầu), chưa có chuyển động ngón tay.
+
+## Chống xuyên thịt (tay / chân không chui vào thân)
+
+`js/pose-guard.js` chạy **sau mỗi khung hình** của clip (Studio và xem trước ở Custom) và dùng **chính mesh thân của nhân vật**:
+- Các đỉnh mẫu của mesh thân (không phải đồ mặc, không phải mắt / tóc) được skin theo xương của khung hiện tại, rồi gom đỉnh thuộc hông / cột sống / cổ (và đùi, cho vùng hông trở xuống) thành **bản đồ bán kính quanh trục thân** (độ cao × góc). Thân cúi / nghiêng / xoay vẫn đúng vì dựng lại mỗi khung.
+- Bán kính từng đoạn tay / chân (cánh tay, cẳng tay, bàn tay, đùi, cẳng chân) đo từ chính các đỉnh do xương đó chi phối, lưu theo model.
+- Điểm dọc tay nằm trong thân (+ lớp áo mỏng ~0,6 cm) thì **xoay xương** đẩy ra (độ dài xương giữ nguyên); hai chân đẩy nhau ra. Lực tỉ lệ độ lún nên không bật nhảy; tay buông tự nhiên, xa thân không bị đụng tới.
+- Model không có mesh thân có skin → tự dùng hình trụ elip dựng từ xương hông / vai.
+- Mỗi khung tính lại từ pose gốc của clip nên tua / xuất video giống hệt xem trước. Áp cho mọi clip hiện có và sau này.
+- Studio: tab **Phim** → “Chống xuyên thịt” (mặc định bật, lưu theo dự án). Custom: ô “Chống xuyên thịt” cạnh Lặp.
+- Giới hạn: chỉ xét tay ↔ thân và chân ↔ chân (không xét tay ↔ tay, tay ↔ đầu; đồ mặc / tóc đã có mô phỏng va chạm riêng và chưa tính vào thân). Chỉ sửa lún nông (vài cm); cánh tay xuyên ngang cả ngực thì không gỡ hết. Cần xương tên kiểu Mixamo / VRM / Blender.
+- Chỉnh tay: `guardPose(root, {k: 1.1})` nhân độ dày thân; `{mesh: false}` ép dùng hình elip.
+- Test: `node --import ./tests/_stubs/register.mjs tests/pose-guard.test.mjs`.

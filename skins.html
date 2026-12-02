@@ -45,7 +45,7 @@ h1,h2{margin:0 0 10px}h1{font-size:20px}h2{font-size:15px}
 <input type="file" id="fileRep" accept="image/*" class="hide">
 <script type="module">
 import * as K from './js/character-kit.js';
-import * as SK from './js/skin-kit.js';
+import * as SK from './js/skin-kit.js?v=fin6';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const MAX_BYTES = 20 * 1048576;
