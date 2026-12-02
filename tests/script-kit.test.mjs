@@ -39,6 +39,16 @@ assert.equal(s.chars[0].custom.id, 'c1'); assert.equal(s.chars[0].file, 'Girl.gl
 assert.equal(s.chars[0].clips[0].clip, 'walk'); assert.equal(s.chars[0].clips[0].dur, 2.5); assert.equal(s.chars[1].clips[0].clip, 'wave'); assert.equal(s.chars[1].clips[0].loop, false);
 const cams = s.tracks.find(t => t.items[0].type === 'cam').items;
 assert.equal(cams[1].start, 4, 'camera sau phải nối tiếp, không chồng'); assert.equal(cams[1].target, s.chars[1].id); assert.equal(cams[1].mv, 'push');
+assert.equal(cams[0].yaw, 0); assert.equal(cams[0].fov, 35);   // không khai báo góc → mặc định thẳng mặt
+{ // góc có tên + số ghi đè + kẹp giới hạn
+  const r2_ = SKIT.normalize({ scenes: [{ name: 'G', chars: [{ ref: 'A', character: 'co mai' }], camera: [
+    { target: 'A', shot: 'medium', angle: 'low', fov: 24, start: 0, dur: 2 }, { target: 'A', shot: 'close', angle: 'profileR', height: 0.3, start: 2, dur: 2 },
+    { target: 'A', shot: 'wide', yaw: 999, height: -9, fov: 500, amount: 9, start: 4, dur: 2 }, { target: 'A', shot: 'close', angle: 'xyz', start: 6, dur: 2 }] }] }, cat, ctx);
+  const c3 = r2_.scenes[0].tracks.find(t => t.items[0].type === 'cam').items;
+  assert.equal(c3[0].hgt, -0.6); assert.equal(c3[0].fov, 24); assert.equal(c3[1].yaw, 90); assert.equal(c3[1].hgt, 0.3);
+  assert.equal(c3[2].yaw, 180); assert.equal(c3[2].hgt, -1); assert.equal(c3[2].fov, 90); assert.equal(c3[2].mva, 2);
+  assert.equal(c3[3].yaw, 0, 'góc lạ → bỏ qua, về thẳng mặt');
+}
 const fx = s.tracks.find(t => t.items[0].type === 'fx').items[0]; assert.equal(fx.fx, 'rain'); assert.equal(fx.intensity, 2);
 const tts = s.tracks.find(t => t.items[0].type === 'tts').items; assert.ok(tts[1].start >= tts[0].start + tts[0].dur, 'thoại không chồng nhau'); assert.equal(tts[0].ch, s.chars[0].id);
 const au = s.tracks.find(t => t.items[0].type === 'aud').items[0]; assert.equal(au.media, 'lib:m1'); assert.equal(au.vol, 1); assert.equal(au.dur, 30);
