@@ -5,6 +5,8 @@
 export const SHOTS = ['wide', 'medium', 'close', 'xclose'];
 export const MOVES = ['none', 'push', 'pull', 'orbL', 'orbR', 'up', 'down', 'truckL', 'truckR', 'vertigo'];
 export const CAMSHAKE = ['none', 'handheld', 'shake', 'sway', 'pulse', 'drift'];
+/* Góc nhìn quanh đối tượng (camera vẫn bám theo nó, không cần tọa độ): yaw = độ quanh mặt (0 = thẳng mặt), hgt = độ cao (−1 thấp … +1 cao). Trùng tên với trường yaw / hgt của clip camera Studio. */
+export const ANGLES = {eye: {yaw: 0, hgt: 0}, low: {yaw: 0, hgt: -.6}, high: {yaw: 0, hgt: .6}, quarterL: {yaw: -35, hgt: 0}, quarterR: {yaw: 35, hgt: 0}, profileL: {yaw: -90, hgt: 0}, profileR: {yaw: 90, hgt: 0}, backL: {yaw: -150, hgt: .15}, backR: {yaw: 150, hgt: .15}, back: {yaw: 180, hgt: .1}};
 export const MAX_SCENE = 120;
 
 /* ---------- Chế độ PHIM HOÀN CHỈNH ---------- */
@@ -24,6 +26,7 @@ export function filmPlan(n) {
 
 const r2 = v => Math.round(v * 100) / 100;
 const num = (v, d) => (Number.isFinite(+v) && v !== null && v !== '' ? +v : d);
+const clampN = (v, a, b) => Math.min(b, Math.max(a, v));
 export const fold = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase().trim();
 
 /** Tìm mục theo id → tên đúng → tên chứa (không dấu). list: [{id,name}] */
@@ -94,7 +97,7 @@ const SCHEMA = `{
       "bgm": "<id trong DANH SÁCH NỀN, hoặc bỏ trống>",
       "chars": [ { "ref": "A", "character": "<id hoặc tên trong DANH SÁCH NHÂN VẬT>", "x": -1, "z": 0, "rot": 0, "scale": 1 } ],
       "actions": [ { "who": "A", "clip": "<id hoặc tên trong DANH SÁCH CLIP>", "start": 0, "dur": 3, "loop": true } ],
-      "camera": [ { "target": "A", "shot": "wide|medium|close|xclose", "move": "none|push|pull|orbL|orbR|up|down|truckL|truckR|vertigo", "shake": "none|handheld|shake|sway|pulse|drift", "start": 0, "dur": 4 } ],
+      "camera": [ { "target": "A", "shot": "wide|medium|close|xclose", "angle": "eye|low|high|quarterL|quarterR|profileL|profileR|backL|backR|back", "fov": 35, "move": "none|push|pull|orbL|orbR|up|down|truckL|truckR|vertigo", "shake": "none|handheld|shake|sway|pulse|drift", "start": 0, "dur": 4 } ],
       "fx": [ { "fx": "<id trong DANH SÁCH HIỆU ỨNG>", "start": 0, "dur": 8, "intensity": 1 } ],
       "speech": [ { "who": "A", "text": "lời thoại", "start": 1 } ],
       "audio": [ { "id": "<id hoặc tên trong DANH SÁCH ÂM THANH>", "start": 0, "dur": 8, "vol": 0.6 } ]
@@ -124,7 +127,7 @@ const FILM_SCHEMA = `{
       "bgm": "<id trong DANH SÁCH NỀN, hoặc bỏ trống>",
       "chars": [ { "ref": "A", "character": "<id hoặc tên trong DANH SÁCH NHÂN VẬT>", "x": -1, "z": 0, "rot": 0, "scale": 1 } ],
       "actions": [ { "who": "A", "clip": "<id hoặc tên trong DANH SÁCH CLIP>", "start": 0, "dur": 3, "loop": true } ],
-      "camera": [ { "target": "A", "shot": "wide|medium|close|xclose", "move": "none|push|pull|orbL|orbR|up|down|truckL|truckR|vertigo", "shake": "none|handheld|shake|sway|pulse|drift", "start": 0, "dur": 4 } ],
+      "camera": [ { "target": "A", "shot": "wide|medium|close|xclose", "angle": "eye|low|high|quarterL|quarterR|profileL|profileR|backL|backR|back", "fov": 35, "move": "none|push|pull|orbL|orbR|up|down|truckL|truckR|vertigo", "shake": "none|handheld|shake|sway|pulse|drift", "start": 0, "dur": 4 } ],
       "fx": [ { "fx": "<id trong DANH SÁCH HIỆU ỨNG>", "start": 0, "dur": 8, "intensity": 1 } ],
       "speech": [ { "who": "A", "text": "lời thoại", "start": 1 } ],
       "audio": [ { "id": "<id hoặc tên trong DANH SÁCH ÂM THANH>", "start": 0, "dur": 8, "vol": 0.6 } ]
@@ -189,7 +192,11 @@ ${first}
 - "ref" là nhãn ngắn do bạn đặt (A, B, C…) để nối nhân vật với hành động, camera, lời thoại trong CÙNG một cảnh.
 - Thời gian (start, dur) tính bằng giây, bắt đầu từ 0 trong từng cảnh. x, z là vị trí trên sàn (mét, khoảng −3…3); nhân vật nhìn về phía +z; rot là độ xoay quanh trục dọc (độ).
 - Nền cảnh: nếu có mục trong DANH SÁCH NỀN hợp với bối cảnh của cảnh thì điền id của nó vào "bgm" (mỗi cảnh tối đa một nền; các cảnh cùng địa điểm thì dùng lại cùng id). Không có nền phù hợp thì bỏ "bgm" và chỉ đặt màu "bg". Loại "video" là nền chuyển động, "pano" là ảnh 360°.
-- Mỗi cảnh nên có 1–3 khối camera nối tiếp nhau (không chồng giờ), đổi cỡ cảnh (wide → medium → close) để có nhịp.
+- CAMERA — phải ĐA DẠNG, không chỉ toàn / trung / cận. Mỗi cảnh 2–4 khối camera nối tiếp (không chồng giờ); hai khối liền nhau phải khác nhau về cỡ cảnh HOẶC góc, và cả phim đừng lặp mãi một kiểu. Camera luôn bám vào "target" nên KHÔNG cần tọa độ. Ngoài "shot" (cỡ cảnh) còn có:
+  • "angle" — góc nhìn quanh nhân vật: eye (ngang mắt, thẳng mặt), low (thấp nhìn lên), high (cao nhìn xuống), quarterL / quarterR (chéo 3/4), profileL / profileR (nhìn ngang, nghiêng mặt), backL / backR (từ sau lưng chếch), back (sau lưng). Có thể thay bằng số: "yaw" (−180…180, 0 = thẳng mặt), "height" (−1 thấp … +1 cao).
+  • "fov" — ống kính 15–90 (mặc định 35): 20–28 = tele, nén cảnh, thân mật; 60–80 = góc rộng, méo, kịch tính / hỗn loạn.
+  • "amount" (0–2) — độ mạnh của "move".
+  Gợi ý: thoại hai người → xen kẽ quarterL / quarterR (cảnh – phản cảnh); nhân vật mạnh / đe dọa → low; nhỏ bé / bị đè nén → high; bỏ đi, hồi hộp, bí ẩn → back hoặc backL / backR; tâm sự → profile; hỗn loạn / hành động → fov rộng + handheld; khoảnh khắc cảm xúc → xclose + fov nhỏ + push; mở cảnh → wide + move chậm (orbL / pull / up).
 - Lời thoại viết bằng ngôn ngữ "${lang}", ngắn gọn; mỗi câu một khối speech, các câu cách nhau đủ thời gian đọc (~0,08 giây mỗi ký tự).
 - Chỉ trả về MỘT khối JSON hợp lệ theo mẫu, không giải thích thêm.
 
@@ -322,7 +329,9 @@ export function normalize(raw, cat, ctx) {
       const c = ch(cm.target);
       if (!c) { W.push(tag + 'camera nhắm vào nhân vật không có: “' + cm.target + '”.'); continue; }
       const st = Math.max(prevEnd, r2(num(cm.start, 0))), dur = Math.max(.5, r2(num(cm.dur, 3)));
-      camItems.push({ id: uid(), type: 'cam', ...ctx.CAMD, target: c.id, shot: SHOTS.includes(cm.shot) ? cm.shot : 'medium', mv: MOVES.includes(cm.move) ? cm.move : 'none', fxk: CAMSHAKE.includes(cm.shake) ? cm.shake : 'none', start: st, dur });
+      const pre = ANGLES[cm.angle] || {};   // góc có tên → yaw / hgt; số yaw / height ghi đè nếu có
+      camItems.push({ id: uid(), type: 'cam', ...ctx.CAMD, target: c.id, shot: SHOTS.includes(cm.shot) ? cm.shot : 'medium', mv: MOVES.includes(cm.move) ? cm.move : 'none', fxk: CAMSHAKE.includes(cm.shake) ? cm.shake : 'none', start: st, dur,
+        yaw: r2(clampN(num(cm.yaw, pre.yaw ?? 0), -180, 180)), hgt: r2(clampN(num(cm.height ?? cm.hgt, pre.hgt ?? 0), -1, 1)), fov: r2(clampN(num(cm.fov, (ctx.CAMD && ctx.CAMD.fov) || 35), 15, 90)), mva: r2(clampN(num(cm.amount, (ctx.CAMD && ctx.CAMD.mva) ?? 1), 0, 2)) });
       prevEnd = st + dur; bump(st, dur);
     }
     if (camItems.length) track(camItems);

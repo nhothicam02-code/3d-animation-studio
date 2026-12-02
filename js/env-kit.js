@@ -471,6 +471,34 @@ vec2 warp(vec2 uv){
   else { vec2 p=(uv-.5)*vec2(uAsp,1.); uv=.5+p*(1.+a*.9*dot(p,p))/vec2(uAsp,1.); }
   return clamp(uv,.001,.999);
 }
+/* 2D ink-and-paint: cel bands + Sobel ink lines on colour + line wobble + paper grain, in perceptual sRGB. */
+uniform float uToon,uInk,uWid,uBands,uFlat,uSoft,uSat,uPaper,uWob,uFr; uniform vec3 uInkC;
+float th21(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+float tvn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(th21(i),th21(i+vec2(1.,0.)),f.x),mix(th21(i+vec2(0.,1.)),th21(i+vec2(1.,1.)),f.x),f.y); }
+vec3 tS(vec3 c){ return pow(max(c,vec3(0.)),vec3(.4545)); }
+vec3 tL(vec3 c){ return pow(max(c,vec3(0.)),vec3(2.2)); }
+vec3 toonPass(vec3 lin,vec2 uv){
+  float sc=max(uRes.y/1080.,.5); vec2 px=1./uRes;
+  vec2 q=vUv*vec2(uAsp,1.)*6.;
+  vec2 wv=vec2(tvn(q+uFr*1.37),tvn(q+17.3+uFr*2.11))-.5;   // line jitter, changes per redraw step
+  vec2 o=uv+wv*uWob*5.*sc*px, d=px*uWid*sc;
+  vec3 a=tS(texture2D(tMap,o+vec2(-d.x,-d.y)).rgb), b=tS(texture2D(tMap,o+vec2(0.,-d.y)).rgb), c=tS(texture2D(tMap,o+vec2(d.x,-d.y)).rgb);
+  vec3 e=tS(texture2D(tMap,o+vec2(-d.x,0.)).rgb), g=tS(texture2D(tMap,o+vec2(d.x,0.)).rgb);
+  vec3 h=tS(texture2D(tMap,o+vec2(-d.x,d.y)).rgb), i=tS(texture2D(tMap,o+vec2(0.,d.y)).rgb), j=tS(texture2D(tMap,o+vec2(d.x,d.y)).rgb);
+  vec3 gx=(c+2.*g+j)-(a+2.*e+h), gy=(h+2.*i+j)-(a+2.*b+c);
+  float en=sqrt(dot(gx,gx)+dot(gy,gy))*.25, k=max(uInk,.02);
+  float ln=smoothstep(.10/k,.26/k,en)*step(.001,uInk);
+  vec3 s=tS(lin); float L=dot(s,vec3(.299,.587,.114));
+  float qv=L*uBands, fq=floor(qv), fr=qv-fq, w=max(uSoft,.01);
+  float Lq=(fq+smoothstep(.5-w,.5+w,fr))/uBands;            // soft round to nearest band
+  vec3 col=mix(s,s*clamp(Lq/max(L,.04),0.,3.),uFlat);       // keep hue, drop smooth shading
+  float gl=dot(col,vec3(.299,.587,.114)); col=mix(vec3(gl),col,uSat);
+  float pn=tvn(vUv*uRes/(1.8*sc))*.6+tvn(vUv*uRes/(5.*sc)+9.1)*.4;   // static paper grain
+  col*=1.+(pn-.5)*uPaper*.35; col=mix(col,col*vec3(1.,.975,.94),uPaper*.4);
+  ln*=mix(1.,clamp(.45+1.1*pn,0.,1.),uPaper*.7);            // pencil-like broken lines
+  col=mix(col,tS(uInkC),clamp(ln,0.,1.));
+  return tL(col);
+}
 void main(){
   vec2 uv=warp(vUv); vec4 c=texture2D(tMap,uv);
   if(uGlow>0.){
@@ -478,6 +506,7 @@ void main(){
     for(int i=0;i<12;i++){ float an=float(i)*.5236; for(int j=1;j<=2;j++){ vec2 o=vec2(cos(an),sin(an))*rad*float(j)*.5/uRes; b+=texture2D(tMap,uv+o); n+=1.; } }
     b/=n; c=mix(c,b,uGlow*.55); c.rgb+=max(b.rgb-.55,0.)*uGlow*.9;
   }
+  if(uToon>.001) c.rgb=mix(c.rgb,toonPass(c.rgb,uv),min(uToon,1.));
   gl_FragColor=c;
   #include <colorspace_fragment>
 }`;
@@ -594,7 +623,8 @@ export function createEnvEngine(scene, camera, renderer) {
   const scat = createScatter(scene);
 
   /* --- hậu kỳ --- */
-  const PU = {tMap: {value: null}, uT: {value: 0}, uAmp: {value: 0}, uType: {value: 0}, uGlow: {value: 0}, uAsp: {value: 1}, uRes: {value: new THREE.Vector2(1, 1)}};
+  const PU = {tMap: {value: null}, uT: {value: 0}, uAmp: {value: 0}, uType: {value: 0}, uGlow: {value: 0}, uAsp: {value: 1}, uRes: {value: new THREE.Vector2(1, 1)},
+    uToon: {value: 0}, uInk: {value: 1}, uWid: {value: 2.4}, uBands: {value: 4}, uFlat: {value: .8}, uSoft: {value: .08}, uSat: {value: 1.15}, uPaper: {value: .3}, uWob: {value: .4}, uFr: {value: 0}, uInkC: {value: new THREE.Color('#1a1410')}};
   const postMat = new THREE.ShaderMaterial({uniforms: PU, vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }', fragmentShader: POST_FS, depthTest: false, depthWrite: false, blending: THREE.NoBlending});
   const postScene = new THREE.Scene(), postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), pq = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), postMat); pq.frustumCulled = false; postScene.add(pq);
   let rt = null; const v2 = new THREE.Vector2();
@@ -685,7 +715,10 @@ export function createEnvEngine(scene, camera, renderer) {
 
       /* hậu kỳ: tham số lấy từ khối hiệu ứng (fx-kit) */
       const pp = ctx.post || {amp: 0, type: 0, glow: 0, speed: 1};
-      S.post = pp.amp > .001 || pp.glow > .001;
+      const tn = pp.toon, ton = !!tn && tn.amt > .001;   // 2D nét vẽ (khối fx 'toon')
+      S.post = pp.amp > .001 || pp.glow > .001 || ton;
+      PU.uToon.value = ton ? tn.amt : 0;
+      if (ton) { PU.uInk.value = tn.line; PU.uWid.value = tn.width; PU.uBands.value = Math.max(2, Math.round(tn.bands)); PU.uFlat.value = tn.flat; PU.uSoft.value = tn.soft; PU.uSat.value = tn.sat; PU.uPaper.value = tn.paper; PU.uWob.value = tn.wobble; PU.uFr.value = tn.frame; PU.uInkC.value.copy(tn.ink); }
       PU.uT.value = t * (pp.speed || 1); PU.uAmp.value = pp.amp; PU.uGlow.value = pp.glow; PU.uType.value = pp.type || 0; PU.uAsp.value = ctx.aspect || 1;
 
       if (L.h) {

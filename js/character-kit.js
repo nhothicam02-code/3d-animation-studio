@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {applyItemFinish, cleanItemFinish} from './finish-kit.js?v=fin5';
 import {norm} from './retarget.js';
 import {CHAR_EXTS, extRegex} from './model-loader.js';
 import {PACK_RE, bindSkinnedItem} from './character-pack.js';
@@ -650,6 +651,7 @@ export function applyPiece(group, piece) {
     const t = new THREE.Color(group.color || '#ffffff'), b = Math.min(Math.max(group.blend || 0, 0), 1), mul = group.blendMode === 'multiply';
     for (const m of rt.tint) { m.color.copy(m._base); if (b > 0) m.color.lerp(mul ? m._base.clone().multiply(t) : t, b); }
   }
+  applyItemFinish(rt.content, group.finish);   // độ bóng / kim loại / IOR / độ đục RIÊNG của món (group.finish; rỗng = như gốc)
   syncPhysics(group, piece);   // vật lý vải theo group.phys (bật/tắt/đổi thông số)
 }
 export function newPiece(part, label, bone) {
@@ -679,5 +681,5 @@ export function fitImported(obj) {
 
 /** Xuất JSON lưu trữ (bỏ trường runtime bắt đầu bằng _). */
 export function serializeOutfit(groups) {
-  return JSON.parse(JSON.stringify(groups, (k, v) => (k.startsWith('_') ? undefined : v)));
+  return JSON.parse(JSON.stringify(groups, (k, v) => (k.startsWith('_') ? undefined : k === 'finish' && v && typeof v === 'object' && !Array.isArray(v) ? (cleanItemFinish(v) || undefined) : v)));
 }

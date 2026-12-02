@@ -109,7 +109,12 @@ export const FX = {
   grain: {g: 'screen', ic: '▒', name: 'Nhiễu hạt phim', screen: true, fill: 1, def: {intensity: .6, speed: 1}, ps: [['size', 'Cỡ hạt', 'r', .5, 4, .1, 1.5]]},
   flash: {g: 'screen', ic: '⚪', name: 'Chớp sáng', screen: true, dur: 1, fi: 0, fo: 0, def: {intensity: 1, speed: 1, color: '#ffffff'}, ps: [['times', 'Số lần chớp', 'r', 1, 12, 1, 1], ['curve', 'Kiểu', 's', [['pulse', 'Chớp rồi tắt'], ['hold', 'Sáng dần rồi giữ'], ['strobe', 'Nhấp nháy']], 'pulse']]},
   letterbox: {g: 'screen', ic: '▬', name: 'Viền đen điện ảnh', screen: true, fill: 1, fi: 1, fo: 1, def: {intensity: 1, speed: 1, color: '#000000'}, ps: [['ratio', 'Tỉ lệ khung (rộng / cao)', 'r', 1.4, 3, .01, 2.39]]},
-  tint: {g: 'screen', ic: '🎨', name: 'Phủ màu (color grade)', screen: true, fill: 1, def: {intensity: .35, speed: 1, color: '#ff9a3c'}, ps: []}
+  tint: {g: 'screen', ic: '🎨', name: 'Phủ màu (color grade)', screen: true, fill: 1, def: {intensity: .35, speed: 1, color: '#ff9a3c'}, ps: []},
+  toon: {g: 'screen', ic: '✏️', name: '2D nét vẽ (hoạt hình tay)', screen: true, post: true, fill: 1, fi: .5, fo: .5, def: {intensity: 1, speed: 1}, ps: [
+    ['ink', 'Màu nét viền', 'c', '#1a1410'], ['line', 'Độ đậm nét viền (0 = không viền)', 'r', 0, 2, .01, 1], ['width', 'Độ dày nét (px ở 1080p)', 'r', .5, 6, .1, 2.4],
+    ['bands', 'Số mức tô màu (cel shading)', 'r', 2, 10, 1, 4], ['flat', 'Độ phẳng màu (0 = giữ bóng 3D)', 'r', 0, 1, .01, .8], ['soft', 'Độ mềm mép giữa các mức', 'r', 0, .5, .01, .08],
+    ['sat', 'Độ rực màu', 'r', 0, 2, .01, 1.15], ['paper', 'Hạt giấy · nét bút chì', 'r', 0, 1, .01, .3], ['wobble', 'Run nét vẽ tay', 'r', 0, 1, .01, .4], ['fps', 'Nhịp vẽ lại nét (khung/giây, 0 = đứng yên)', 'r', 0, 24, 1, 12]],
+    note: 'Biến cả khung (nền + nhân vật) thành tranh 2D: tô màu phẳng theo mức sáng, viền mực quanh vật thể, nét run nhẹ như vẽ tay và hạt giấy. “Cường độ” = mức pha giữa 3D và 2D (1 = hoàn toàn 2D). Chạy trước viền đen / nhiễu hạt nên các lớp đó vẫn nét; áp cho cả xem trước, chụp ảnh và xuất video.'}
 };
 export const FX_IDS = Object.keys(FX);
 export const isCamFx = id => !!(FX[id] && FX[id].cam);
@@ -782,7 +787,7 @@ function makeScreenQuad(scene) {
    Bộ máy
    ============================================================ */
 export function createFxEngine(scene, camera) {
-  const rt = new Map(), screen = makeScreenQuad(scene), post = {amp: 0, type: 0, glow: 0, speed: 1, t: 0};
+  const rt = new Map(), screen = makeScreenQuad(scene), post = {amp: 0, type: 0, glow: 0, speed: 1, t: 0, toon: {amt: 0, line: 1, width: 2.4, bands: 4, flat: .8, soft: .08, sat: 1.15, paper: .3, wobble: .4, frame: 0, ink: new THREE.Color('#1a1410')}};
   const fog = new THREE.FogExp2(0xc9d3df, 0); scene.fog = fog;     // luôn có sương (mật độ 0) để vật liệu không phải biên dịch lại khi bật / tắt
   const saved = {p: new THREE.Vector3(), q: new THREE.Quaternion(), fov: 35, on: false};
   const tmp = new THREE.Vector3(), tmpq = new THREE.Quaternion(), tmpE = new THREE.Euler(), tmpv = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), target = new THREE.Vector3();
@@ -808,7 +813,7 @@ export function createFxEngine(scene, camera) {
       const wind = windAt(items, t), sc = screen.U;
       let fogD = 0, fogC = null, flash = 0, acts = null;
       sc.uVig.value = 0; sc.uGrain.value = 0; sc.uBars.value = 0; sc.uTint.value = 0; sc.uT.value = t;
-      post.amp = 0; post.glow = 0; post.type = 0; post.speed = 1; post.t = t;
+      post.amp = 0; post.glow = 0; post.type = 0; post.speed = 1; post.t = t; post.toon.amt = 0;
       if (ctx.view && ctx.view.w > 0 && ctx.view.h > 0) { sc.uAsp.value = ctx.view.w / ctx.view.h; sc.uRes.value.set(ctx.view.w, ctx.view.h); }
       for (const it of items) {
         const d = FX[it.fx]; if (!d) continue;
@@ -817,6 +822,15 @@ export function createFxEngine(scene, camera) {
           if (!e) continue;
           const I = nz(it.intensity, 1) * e, a = t - (+it.start || 0), D = Math.max(.01, nz(it.dur, 1)), sp = nz(it.speed, 1);
           if (it.fx === 'glow') { post.glow = Math.max(post.glow, clamp(I, 0, 1)); }
+          else if (it.fx === 'toon') {
+            const T = post.toon, am = clamp(I, 0, 1);
+            if (am > T.amt) {   // nhiều khối toon chồng nhau: khối đậm nhất thắng
+              const fps = clamp(nz(it.fps, 12), 0, 60);
+              T.amt = am; T.line = clamp(nz(it.line, 1), 0, 2); T.width = clamp(nz(it.width, 2.4), .3, 8); T.bands = clamp(nz(it.bands, 4), 2, 12); T.flat = clamp(nz(it.flat, .8), 0, 1);
+              T.soft = clamp(nz(it.soft, .08), 0, .5); T.sat = clamp(nz(it.sat, 1.15), 0, 2.5); T.paper = clamp(nz(it.paper, .3), 0, 1); T.wobble = clamp(nz(it.wobble, .4), 0, 1);
+              T.frame = fps > 0 ? Math.floor(t * fps + 1e-6) : 0; T.ink.set(it.ink || '#1a1410');
+            }
+          }
           else if (it.fx === 'distort') { const am = clamp(I, 0, 1.5); if (am > post.amp) { post.amp = am; post.type = Math.max(0, DISTORT_KINDS.findIndex(x => x[0] === it.kind)); post.speed = sp; } }
           else if (it.fx === 'vignette') { sc.uVig.value = Math.max(sc.uVig.value, clamp(I, 0, 1.5)); sc.uVigS.value = nz(it.size, .75); sc.uVigC.value.set(it.color || '#000000'); }
           else if (it.fx === 'grain') { sc.uGrain.value = Math.max(sc.uGrain.value, clamp(I, 0, 2)); sc.uGrainS.value = nz(it.size, 1.5); }
