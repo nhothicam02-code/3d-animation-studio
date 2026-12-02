@@ -2,6 +2,15 @@
   "version": 1,
   "characters": [
     {
+      "id": "minaso-mx29qeif",
+      "name": "Minaso",
+      "base": "thieu_nu_anime.character.json",
+      "items": 4,
+      "dataPath": "characters/custom/minaso-mx29qeif.json",
+      "thumbnail": "./characters/custom/thumbs/minaso-mx29qeif.png",
+      "updatedAt": "2026-12-02T03:18:06.778Z"
+    },
+    {
       "id": "himalaya-mx1cs2yg",
       "name": "Himalaya",
       "base": "thieu_nu_anime.character.json",
@@ -9,15 +18,6 @@
       "dataPath": "characters/custom/himalaya-mx1cs2yg.json",
       "thumbnail": "./characters/custom/thumbs/himalaya-mx1cs2yg.png",
       "updatedAt": "2026-12-02T03:17:02.783Z"
-    },
-    {
-      "id": "minaso-mx29qeif",
-      "name": "Minaso",
-      "base": "thieu_nu_anime.character.json",
-      "items": 4,
-      "dataPath": "characters/custom/minaso-mx29qeif.json",
-      "thumbnail": "./characters/custom/thumbs/minaso-mx29qeif.png",
-      "updatedAt": "2026-12-02T01:24:36.752Z"
     }
   ]
 }
