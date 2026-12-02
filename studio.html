@@ -104,6 +104,7 @@ return {clip:new THREE.AnimationClip(source.name,source.duration,tracks),mapped,
 const uid=()=>Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-3),fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'),r2=v=>Math.round(v*100)/100;
 const FONTS=['Be Vietnam Pro','Roboto','Montserrat','Playfair Display','Pacifico','Lobster','Dancing Script','Oswald','Arial','Georgia','Courier New','Impact'],V2=['txt','dlg','img','vid'],ICON={clip:'🎞',txt:'T',dlg:'💬',img:'🖼',vid:'🎬',aud:'🎵',tts:'🗣',expr:'😀',bg:'■',fx:'',cam:'🎥'};
 let projects=[];try{projects=JSON.parse(localStorage.getItem(KEY)||'[]')}catch{}
+let DRAFT=null,CPV=null;const DRAFT_ID='__draft';
 let P=null,si=0,sel=null,tab='src',pps=60,t=0,playing=false,allMode=false,busy=false,manifest={characters:{},animations:[]},cq='',media=[];const murl={},spoken={};let envLib=[],lmodels=[],lysel=null;
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(projects))}catch(e){say('Không lưu được: '+e.message)}},touch=()=>{P.updated=Date.now();persist();commit()};let tmr;const touchSoon=()=>{P.updated=Date.now();clearTimeout(tmr);tmr=setTimeout(()=>{persist();commit()},300)};
 const sc=()=>P.scenes[si],snap=v=>Math.max(0,Math.round(v*P.fmt.fps)/P.fmt.fps),say=m=>{$('say').textContent=m||'';$('say').hidden=!m},dl=(n,o)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));a.download=n;a.click()};
@@ -310,7 +311,7 @@ async function loadScene(resume){const s=sc(),my=++tok;if(!EXP&&Date.now()-SKT>3
 /* ✨ Hành động AI tự sáng tạo lưu trong dự án (P.genClips: định nghĩa gọn, clip xương dựng khi cần) — hiện chung danh sách với clip thư viện */
 const genAnims=()=>Object.values((P&&P.genClips)||{}).map(g=>({id:g.id,name:'✨ '+g.name,duration:g.dur,loop:!!g.loop,category:'AI',gen:true}));
 const allAnims=()=>manifest.animations.concat(genAnims());
-async function getClip(r,id){if(id in r.clips)return r.clips[id];const e=allAnims().find(x=>x.id===id);r.clips[id]=null;if(!e)return null;try{const d=e.gen?{clip:AK.buildClip(P.genClips[id])}:(jc[id]||(jc[id]=await(await fetch('./'+e.dataPath)).json())),s0=r.g.scale.clone(),q0=r.g.quaternion.clone(),w0=r.w&&{p:r.w.position.clone(),q:r.w.quaternion.clone(),s:r.w.scale.clone()};r.g.scale.setScalar(1);r.g.quaternion.identity();if(r.w){r.w.position.set(0,0,0);r.w.quaternion.identity();r.w.scale.setScalar(1)}r.g.updateMatrixWorld(true);let m;try{m=mapClip(THREE.AnimationClip.parse(d.clip),r.o)}finally{r.g.scale.copy(s0);r.g.quaternion.copy(q0);if(w0){r.w.position.copy(w0.p);r.w.quaternion.copy(w0.q);r.w.scale.copy(w0.s)}r.g.updateMatrixWorld(true)}r.clips[id]=m.clip.tracks.length?m.clip:null}catch{}return r.clips[id]}
+async function getClip(r,id){if(id in r.clips)return r.clips[id];const e=id===DRAFT_ID?(DRAFT?{gen:true}:null):allAnims().find(x=>x.id===id);r.clips[id]=null;if(!e)return null;try{const d=e.gen?{clip:AK.buildClip(id===DRAFT_ID?DRAFT.def:P.genClips[id])}:(jc[id]||(jc[id]=JSON.parse(new TextDecoder().decode(await K.fetchRepoBytes(e.dataPath))))),s0=r.g.scale.clone(),q0=r.g.quaternion.clone(),w0=r.w&&{p:r.w.position.clone(),q:r.w.quaternion.clone(),s:r.w.scale.clone()};r.g.scale.setScalar(1);r.g.quaternion.identity();if(r.w){r.w.position.set(0,0,0);r.w.quaternion.identity();r.w.scale.setScalar(1)}r.g.updateMatrixWorld(true);let m;try{m=mapClip(THREE.AnimationClip.parse(d.clip),r.o)}finally{r.g.scale.copy(s0);r.g.quaternion.copy(q0);if(w0){r.w.position.copy(w0.p);r.w.quaternion.copy(w0.q);r.w.scale.copy(w0.s)}r.g.updateMatrixWorld(true)}r.clips[id]=m.clip.tracks.length?m.clip:null}catch{}return r.clips[id]}
 /* ---------- Sàn bằng ảnh tùy chỉnh (s.floor = {mid, size, rep, rot}) ---------- */
 let FLU='',FLP=null,FLV=null,FLL='';
 function floorSync(s,tt){if(!FLM)return null;const f=s&&s.floor,md=f&&f.mid?media.find(x=>x.id===f.mid):null,u=md&&(md.type==='img'||md.type==='vid')?murl[md.id]||'':'';
@@ -333,7 +334,9 @@ function floorSync(s,tt){if(!FLM)return null;const f=s&&s.floor,md=f&&f.mid?medi
   else{if(!v.paused)v.pause();if(Math.abs(v.currentTime-want)>.05)try{v.currentTime=want}catch{}}}
  return FLP}
 async function apply(){if(!P)return;const s=sc(),tt=Math.floor(t*P.fmt.fps+1e-6)/P.fmt.fps;kfApply(s,tt);lightsSync(s);{const fp=floorSync(s,tt);if(fp)await fp}
- for(const ch of s.chars){const r=R[ch.id];if(!r)continue;let top=ch.clips.filter(c=>c.clip&&c.start<=tt+1e-6).sort((a,b)=>b.start-a.start)[0];const idl=r.idle&&r.idle.clip?r.idle:null;if(top&&idl&&!top.loop&&tt>=top.start+top.dur-1e-6)top=null;   /* có tư thế mặc định: trước clip đầu / sau khi clip hết thì về tư thế đó thay vì T-pose */
+ for(const ch of s.chars){const r=R[ch.id];if(!r)continue;
+  if(CPV&&DRAFT&&CPV.ch===ch.id){const c=await getClip(r,DRAFT_ID);if(c&&CPV){if(r.cur!=='~pv'){r.cur='~pv';r.mx.stopAllAction();r.act=r.mx.clipAction(c);r.act.play()}const d=c.duration||1;r.act.time=DRAFT.def.loop?CPV.t%d:Math.min(CPV.t,d);r.mx.update(0);noclip(r)}continue}   /* đang xem thử clip tùy chỉnh (tab Clip) */
+  let top=ch.clips.filter(c=>c.clip&&c.start<=tt+1e-6).sort((a,b)=>b.start-a.start)[0];const idl=r.idle&&r.idle.clip?r.idle:null;if(top&&idl&&!top.loop&&tt>=top.start+top.dur-1e-6)top=null;   /* có tư thế mặc định: trước clip đầu / sau khi clip hết thì về tư thế đó thay vì T-pose */
   const key=top?top.id+top.clip:(idl?'~idle'+idl.clip:'');
   if(key!==r.cur){r.cur=key;r.mx.stopAllAction();r.act=null;const cid=top?top.clip:(idl&&idl.clip);if(cid){const c=await getClip(r,cid);if(c&&r.cur===key){r.act=r.mx.clipAction(c);r.act.play()}}}
   if(r.act&&top&&r.cur===top.id+top.clip){const d=r.act.getClip().duration,x=Math.min(tt-top.start,top.dur)+(top.off||0);r.act.time=top.loop?x%d:Math.min(x,d);r.mx.update(0);noclip(r)}
@@ -567,12 +570,82 @@ function clipPanel(){const{it,ch}=clipCtx();
  const head=it?'<b>🎞 Clip · '+esc(ch.name)+'</b><div class="hint">Đang dùng: <b>'+esc(nm(it.clip))+'</b>. Chọn animation trong lưới rồi bấm “Thay thế” hoặc “Thêm mới”.</div>'+field('start','Bắt đầu (s)','n',it.start)+field('dur','Độ dài (s)','n',it.dur)+field('loop','Lặp trong khoảng này','b',it.loop)
    +'<div class="hint" style="margin-top:8px">Đang chọn: <b>'+esc(clPick?nm(clPick):'chưa chọn')+'</b></div><div class="r"><button class="pri" data-clipgo="add"'+(on?'':' disabled')+' title="Tạo clip mới với animation đang chọn tại đường đỏ">+ Thêm clip mới</button><button data-clipgo="rep"'+(on&&clPick!==it.clip?'':' disabled')+' title="Đổi animation của clip này">⇄ Thay thế</button></div><button class="del" data-act="del" style="width:100%;margin-top:6px">Xóa clip</button>'
   :'<b>🎞 Thêm clip · '+esc(ch.name)+'</b><div class="hint">Chọn một animation trong lưới rồi bấm nút để thêm clip vào timeline tại đường đỏ.</div><div class="hint">Đang chọn: <b>'+esc(clPick?nm(clPick):'chưa chọn')+'</b></div><button class="pri" data-clipgo="add" style="width:100%"'+(on?'':' disabled')+'>+ Thêm clip vào timeline</button>';
- return head+'<input id="cq" type="text" placeholder="Tìm clip…" value="'+esc(cq)+'" style="margin-top:6px"><div class="grid">'+allAnims().filter(a=>!k||a.name.toLowerCase().includes(k)).map(a=>'<button class="cd'+(clPick===a.id?' on':'')+'" data-clip="'+esc(a.id)+'"><img alt="" src="'+esc(a.thumbnail||'')+'" onerror="this.style.visibility=\'hidden\'"><b>'+esc(a.name)+' · '+(+a.duration).toFixed(1)+'s</b>'+(it&&it.clip===a.id?'<small>đang dùng</small>':'')+'</button>').join('')+'</div>'}
+ return head+ccPanel()+'<input id="cq" type="text" placeholder="Tìm clip…" value="'+esc(cq)+'" style="margin-top:6px"><div class="grid">'+allAnims().filter(a=>!k||a.name.toLowerCase().includes(k)).map(a=>'<button class="cd'+(clPick===a.id?' on':'')+'" data-clip="'+esc(a.id)+'"><img alt="" src="'+esc(a.thumbnail||'')+'" onerror="this.style.visibility=\'hidden\'"><b>'+esc(a.name)+' · '+(+a.duration).toFixed(1)+'s</b>'+(it&&it.clip===a.id?'<small>đang dùng</small>':'')+'</button>').join('')+'</div>'}
 /** add = tạo clip mới với animation đang chọn tại đường đỏ (đang sửa clip thì chọn luôn clip mới; không thì giữ nhân vật đang chọn để thêm tiếp) · rep = đổi animation của clip đang sửa. */
 function clipGo(mode){const{it,ch}=clipCtx();if(!ch||!clPick)return;const s=sc(),a=allAnims().find(x=>x.id===clPick);if(!a)return;
  if(mode==='rep'&&it){it.clip=a.id;it.dur=r2(a.duration||2);if((it.start||0)+it.dur>s.duration)s.duration=Math.ceil(it.start+it.dur);if(R[ch.id])R[ch.id].cur='~';touch();renderTL();renderPanel();apply();return}
  const c={id:uid(),clip:a.id,start:snap(t),dur:r2(a.duration||2),loop:a.loop!==false};ch.clips.push(c);sel={id:it?c.id:ch.id};
  if(c.start+c.dur>s.duration)s.duration=Math.ceil(c.start+c.dur);touch();renderTL();renderPanel();apply()}
+/* ---------- ✨ Tạo clip tùy chỉnh (tab Clip): mô tả → prompt cho AI → dán JSON → xem thử → lưu lên Git + thêm vào danh sách clip ---------- */
+const CLC={open:false,desc:'',json:'',name:'',cat:'Custom',msg:'',busy:false,saved:'',pid:''},CLC_CATS=['Custom','Action','Emotion','Idle','Locomotion'];
+const ccMsg=m=>{CLC.msg=m;const e=$('ccMsg');if(e)e.textContent=m};
+function ccPrompt(){return 'Bạn là họa sĩ hoạt hình 3D. Hãy thiết kế MỘT hành động (clip chuyển động) cho nhân vật người theo mô tả dưới đây.\n\nMÔ TẢ HÀNH ĐỘNG: '+CLC.desc.trim()+'\n\nYÊU CẦU ĐẦU RA: chỉ trả về MỘT khối JSON hợp lệ, không giải thích, không thêm chữ nào khác. Dạng: {\"customActions\":[ { đúng 1 hành động } ]}. \"name\" là tên tiếng Việt ngắn gọn; \"id\" gồm chữ thường, số, gạch ngang; \"dur\" hợp với mô tả (thường 1–6 giây); \"loop\": true nếu là động tác lặp được (thở, vẫy, đi, nói chuyện…), ngược lại false. Lần này KHÔNG có cảnh (\"scenes\") hay \"actions\" — chỉ cần mảng \"customActions\" có một phần tử.\n\n'+AK.actionGuide('full')}
+function ccPanel(){const ch=chOf();if(!ch)return '';const sv=!!CLC.saved;
+ return '<details id=\"ccBox\" style=\"margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:8px\"'+(CLC.open||DRAFT?' open':'')+'><summary style=\"cursor:pointer;font-weight:650\">✨ Tạo clip tùy chỉnh bằng AI</summary>'
+ +'<div class=\"hint\" style=\"margin-top:6px\">Mô tả hành động → sao chép prompt gửi cho AI (Claude, ChatGPT…) → dán JSON AI trả về → tạo clip và xem thử trên <b>'+esc(ch.name)+'</b> → ưng thì lưu lên Git và thêm vào danh sách clip.</div>'
+ +'<label>1 · Mô tả hành động</label><textarea data-ccf=\"desc\" rows=\"3\" style=\"width:100%\" placeholder=\"VD: nhân vật gãi đầu bối rối rồi nhún vai, mất khoảng 3 giây\">'+esc(CLC.desc)+'</textarea>'
+ +'<button class=\"pri\" data-cc=\"copy\" style=\"width:100%;margin-top:6px\">📋 Sao chép prompt cho AI</button>'
+ +'<label>2 · Dán JSON AI trả về</label><textarea data-ccf=\"json\" rows=\"5\" style=\"width:100%\" placeholder=\"Dán JSON (customActions) vào đây…\">'+esc(CLC.json)+'</textarea>'
+ +'<button class=\"pri\" data-cc=\"make\" style=\"width:100%;margin-top:6px\">🎬 Tạo clip</button>'
+ +(DRAFT?'<div style=\"margin-top:8px;padding:8px;border-radius:8px;background:var(--p2)\"><b>👁 Xem thử · '+esc(DRAFT.def.name)+'</b> · '+(+DRAFT.def.dur).toFixed(1)+'s'+(DRAFT.def.loop?' · lặp':'')
+   +'<div class=\"r\" style=\"margin-top:6px\"><button data-cc=\"pv\">'+(CPV?'⏸ Dừng xem':'▶ Xem lại')+'</button><button class=\"del\" data-cc=\"drop\">Bỏ bản nháp</button></div>'
+   +'<label>Tên clip</label><input type=\"text\" data-ccf=\"name\" value=\"'+esc(CLC.name)+'\"><label>Danh mục</label><select data-ccf=\"cat\">'+CLC_CATS.map(c=>'<option'+(CLC.cat===c?' selected':'')+'>'+c+'</option>').join('')+'</select>'
+   +'<button class=\"pri\" data-cc=\"save\" style=\"width:100%;margin-top:8px\"'+(sv||CLC.busy?' disabled':'')+'>'+(sv?'✓ Đã lưu · '+esc(CLC.saved):CLC.busy?'⏳ Đang lưu…':'☁ Thêm vào Git &amp; danh sách clip')+'</button></div>':'')
+ +'<div class=\"hint\" id=\"ccMsg\" style=\"white-space:pre-wrap;margin-top:6px\">'+esc(CLC.msg)+'</div></details>'}
+function ccDropCache(){for(const k in R){delete R[k].clips[DRAFT_ID];if(R[k].cur==='~pv')R[k].cur='~'}}
+function ccPlay(){const ch=chOf();if(!ch||!DRAFT)return;pause();CPV={ch:ch.id,t:0,last:performance.now(),busy:false,hold:false};requestAnimationFrame(ccTick)}
+function ccStop(){if(!CPV)return;const r=R[CPV.ch];CPV=null;if(r)r.cur='~';apply()}
+function ccTick(now){if(!CPV)return;const c=chOf();
+ if(tab!=='clip'||!c||c.id!==CPV.ch||playing||!DRAFT){const was=tab==='clip';ccStop();if(was)renderPanel();return}
+ const dt=Math.min(Math.max((now-CPV.last)/1000,0),.1);CPV.last=now;
+ if(!CPV.hold){const d=DRAFT.def.dur;CPV.t=(CPV.t+dt)%(DRAFT.def.loop?d:d+.7)}   // clip không lặp: nghỉ 0,7 giây ở dáng cuối rồi phát lại
+ if(!CPV.busy){CPV.busy=true;apply().finally(()=>{if(CPV)CPV.busy=false})}requestAnimationFrame(ccTick)}
+function ccMake(){const ch=chOf();if(!ch)return ccMsg('Chọn nhân vật trước (bấm tên nhân vật trên timeline).');if(!CLC.json.trim())return ccMsg('Hãy dán JSON AI trả về vào ô số 2.');
+ try{const raw=SKIT.extractJSON(CLC.json),ca=raw&&raw.customActions,list=Array.isArray(ca)?ca:Array.isArray(raw)?raw:null,a=list?list[0]:(ca&&typeof ca==='object'?ca:raw);
+  const{def,warnings}=AK.sanitizeAction(a,0);if(list&&list.length>1)warnings.push('AI trả '+list.length+' hành động — chỉ dùng hành động đầu tiên.');
+  AK.buildClip(def);   // báo lỗi sớm nếu dữ liệu không dựng được
+  DRAFT={def};CLC.name=def.name;CLC.saved='';CLC.pid='';ccDropCache();ccPlay();renderPanel();
+  ccMsg('✓ Đã tạo clip “'+def.name+'” ('+(+def.dur).toFixed(1)+'s, '+def.keys.length+' key) — đang xem thử trên '+ch.name+'.'+(warnings.length?'\n⚠ '+warnings.join('\n⚠ '):''))}
+ catch(e){ccMsg('Lỗi: '+e.message)}}
+function ccDrop(){ccStop();DRAFT=null;CLC.saved='';CLC.pid='';CLC.msg='';ccDropCache();renderPanel()}
+/** Ảnh đại diện 256×256 từ khung 3D đang xem, chụp ở giữa chuyển động (không có gizmo / khung chọn). Lỗi → trả '' (clip vẫn lưu, chỉ thiếu ảnh). */
+async function ccThumb(){try{if(!CPV)ccPlay();if(!CPV)return '';CPV.hold=true;CPV.t=DRAFT.def.dur*.4;await apply();
+  const o=renderer.domElement,g0=gzG.visible,b0=SB.visible;gzG.visible=false;SB.visible=false;FXE.hideHelpers();
+  const co=fxCamOn();ENVE.render(renderer,tscene,camera,FXE);fxCamOff(co);
+  const w=o.width,h=o.height,m=Math.min(w,h),c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#171923';x.fillRect(0,0,256,256);x.drawImage(o,(w-m)/2,(h-m)/2,m,m,0,0,256,256);const u=c.toDataURL('image/png');
+  gzG.visible=g0;SB.visible=b0;fxStep();if(CPV)CPV.hold=false;return u}catch(e){console.warn('[clip-thumb]',e);if(CPV)CPV.hold=false;return ''}}
+async function ccSave(){if(!DRAFT||CLC.busy||CLC.saved)return;
+ if(!K.auth().token)return ccMsg('Chưa có GitHub token — mở trang Thư viện (index.html) → ⚙ Cài đặt, nhập token (quyền Contents: Read and write), rồi quay lại bấm lưu.');
+ CLC.busy=true;renderPanel();
+ try{const def=DRAFT.def,name=(CLC.name||'').trim()||def.name,id=CLC.pid||(CLC.pid=K.slug(name)+'-'+Date.now().toString(36));
+  ccMsg('⏳ Đọc library/manifest.json trên GitHub…');
+  const m=await K.readJSON('library/manifest.json',null);
+  if(!m||typeof m!=='object')throw new Error('không đọc được library/manifest.json trên GitHub — dừng lại để không ghi đè danh sách clip.');
+  if(!Array.isArray(m.animations))m.animations=[];
+  const d2={...def,id,name},clip=AK.buildClip(d2);
+  ccMsg('⏳ Chụp ảnh đại diện…');const th=await ccThumb();
+  const entry={id,name,category:CLC.cat,duration:clip.duration,loop:!!def.loop,speed:1,tracks:clip.tracks.length,keyframes:clip.tracks.reduce((n,t)=>n+t.times.length,0),source:'Tạo tùy chỉnh bằng AI (Studio) — '+CLC.desc.trim().replace(/\s+/g,' ').slice(0,120),createdAt:new Date().toISOString(),dataPath:'library/animations/'+id+'.json',thumbnailPath:th?'library/thumbnails/animations/'+id+'.png':'',thumbnail:th?'./library/thumbnails/animations/'+id+'.png':'',rigSignature:AK.BONES.map(AK.mixamoName)};
+  ccMsg('⏳ Lưu dữ liệu chuyển động lên GitHub…');
+  await K.ghPutText(entry.dataPath,JSON.stringify({format:'3DiS-AnimationClip-1.0',metadata:entry,clip,action:d2},null,2),'Add animation clip '+name);
+  if(th){ccMsg('⏳ Lưu ảnh đại diện…');await K.ghPutDataUrl(entry.thumbnailPath,th,'Add animation thumbnail '+name)}
+  ccMsg('⏳ Thêm vào danh sách clip (manifest)…');
+  m.animations=[entry,...m.animations.filter(x=>x.id!==id)];
+  await K.ghPutText('library/manifest.json',JSON.stringify(m,null,2),'Register animation clip '+name);
+  manifest.animations=[{...entry,thumbnail:th||''},...manifest.animations.filter(x=>x.id!==id)];jc[id]={clip};   // có ngay trong lưới, không phải chờ GitHub Pages
+  CLC.saved=name;CLC.busy=false;clPick=id;renderPanel();
+  ccMsg('✓ Đã lưu lên GitHub và thêm vào danh sách clip (đang được chọn trong lưới bên dưới). Bấm “+ Thêm clip vào timeline” để dùng.')}
+ catch(e){CLC.busy=false;renderPanel();ccMsg('Lưu chưa hoàn tất: '+e.message+'\nKiểm tra token (quyền Contents: Read and write) rồi bấm lưu lại — bấm lại sẽ ghi tiếp vào cùng một clip, không tạo bản trùng.')}}
+async function ccAct(a){
+ if(a==='copy'){if(!CLC.desc.trim())return ccMsg('Hãy nhập mô tả hành động ở ô số 1 trước.');const p=ccPrompt();
+  try{await navigator.clipboard.writeText(p)}catch{const t=document.createElement('textarea');t.value=p;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();if(!ok)return ccMsg('Trình duyệt không cho sao chép tự động — hãy cho phép quyền clipboard rồi thử lại.')}
+  return ccMsg('✓ Đã sao chép prompt ('+p.length.toLocaleString('vi-VN')+' ký tự). Dán vào chatbot, rồi dán JSON trả về vào ô số 2 và bấm “Tạo clip”.')}
+ if(a==='make')return ccMake();
+ if(a==='pv'){if(CPV)ccStop();else ccPlay();renderPanel();return}
+ if(a==='drop')return ccDrop();
+ if(a==='save')return ccSave()}
+$('panel').addEventListener('input',e=>{const f=e.target.dataset&&e.target.dataset.ccf;if(f)CLC[f]=e.target.value});
+$('panel').addEventListener('toggle',e=>{if(e.target.id==='ccBox')CLC.open=e.target.open},true);
+$('panel').addEventListener('click',e=>{const b=e.target.closest('[data-cc]');if(b&&P&&!b.disabled)ccAct(b.dataset.cc)});
 /** Ngữ cảnh tab Biểu cảm: đang chọn 1 clip biểu cảm → {it, ch} (sửa clip) · đang chọn nhân vật → {it:null, ch} (thêm clip mới). */
 function exprCtx(){const it=cur();if(it&&stype()==='expr')return{it,ch:sc().chars.find(c=>c.id===it.ch)||null};return{it:null,ch:chOf()}}
 let exPick=null,exKey='';   // biểu cảm đang được chọn trong lưới (chưa áp dụng); reset khi đổi đối tượng đang chọn
