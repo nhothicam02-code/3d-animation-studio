@@ -18,6 +18,7 @@ const KEYS = NEED.concat(['spine', 'spine1', 'spine2', 'neck', 'head', 'lSho', '
 const SKIP_NAME = /eye|lash|brow|hair|teeth|tooth|tongue|cornea|iris|pupil/i;
 const G = {torso: 1, lArm: 2, lFore: 3, lHand: 4, rArm: 5, rFore: 6, rHand: 7, lUp: 8, lLeg: 9, lFoot: 10, rUp: 11, rLeg: 12, rFoot: 13};
 const MAX_SAMPLES = 7000, NT = 28, NA = 36, T0 = -1.6, T1 = 1.35;
+const MAX_ARM = 0.5, MAX_FORE = 0.7, MAX_HAND = 0.6, MAX_LEG = 0.2;   // TỔNG góc tối đa (rad) được lệch khỏi pose gốc của clip: ~29° / 40° / 34° / 11°
 const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 const mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -110,17 +111,37 @@ export function makeGuard(T) {
     b.quaternion.copy(tq);
     b.updateMatrixWorld(true);
   }
-  /** Xoay `bone` quanh gốc để điểm mẫu có độ lún lớn nhất được đẩy ra. pts = [{p, r}], pen(p, r) → vectơ đẩy hoặc null. */
-  function step(bone, pts, pen, maxAng) {
-    let best = null, bm = 1e-6;
-    for (const s of pts) { const d = pen(s.p, s.r); if (!d) continue; const m = len(d); if (m > bm) { bm = m; best = {p: s.p, d}; } }
-    if (!best) return false;
-    const J = wpos(bone), v = sub(best.p, J), l = len(v);
-    if (l < 1e-6) return false;
-    const vh = mul(v, 1 / l), dperp = sub(best.d, mul(vh, dot(best.d, vh))), m = len(dperp);
+  /** Giới hạn TỔNG độ lệch của `bone` so với pose gốc của clip (q0 = {x,y,z,w} cục bộ) ≤ max (rad): chống bẻ quái dị khi nhiều vòng chỉnh cộng dồn. */
+  function limitTotal(bone, q0, max) {
+    const q = bone.quaternion;
+    // d = q0⁻¹ · q  (xoay cục bộ đã thêm vào)
+    let dx = -q0.x * q.w + q0.w * q.x - q0.y * q.z + q0.z * q.y, dy = -q0.y * q.w + q0.w * q.y - q0.z * q.x + q0.x * q.z,
+        dz = -q0.z * q.w + q0.w * q.z - q0.x * q.y + q0.y * q.x, dw = q0.w * q.w + q0.x * q.x + q0.y * q.y + q0.z * q.z;
+    if (dw < 0) { dx = -dx; dy = -dy; dz = -dz; dw = -dw; }
+    const s = Math.hypot(dx, dy, dz), ang = 2 * Math.atan2(s, dw);
+    if (ang <= max || s < 1e-9) return;
+    const sn = Math.sin(max / 2) / s, cx = dx * sn, cy = dy * sn, cz = dz * sn, cw = Math.cos(max / 2);   // cùng trục, góc = max
+    bone.quaternion.copy({x: q0.w * cx + q0.x * cw + q0.y * cz - q0.z * cy, y: q0.w * cy - q0.x * cz + q0.y * cw + q0.z * cx, z: q0.w * cz + q0.x * cy - q0.y * cx + q0.z * cw, w: q0.w * cw - q0.x * cx - q0.y * cy - q0.z * cz});
+    bone.updateMatrixWorld(true);
+  }
+  /** Xoay `bone` quanh gốc để ĐẨY RA CÁC điểm mẫu đang lún. pts = [{p, r}], pen(p, r) → vectơ đẩy hoặc null.
+   *  Trước đây chỉ lấy điểm lún sâu nhất (argmax) → khi điểm sâu nhất đổi chỗ giữa hai khung, trục xoay đổi hẳn → cánh tay giật / bị bẻ.
+   *  Nay lấy bình phương tối thiểu có trọng số theo độ lún: ω = Σ w·(v × d) / Σ w·|v|², w = |d| → liên tục theo pose (điểm mới lún có w≈0 nên không làm nhảy). */
+  function step(bone, pts, pen, maxAng, lim) {
+    const J = wpos(bone);
+    let ox = 0, oy = 0, oz = 0, den = 0;
+    for (const s of pts) {
+      const d = pen(s.p, s.r); if (!d) continue;
+      const v = sub(s.p, J), l2 = dot(v, v); if (l2 < 1e-10) continue;
+      const vh = mul(v, 1 / Math.sqrt(l2)), dp = sub(d, mul(vh, dot(d, vh))), w = len(dp); if (w < 1e-6) continue;
+      const c = cross(v, dp);   // (v × d)/|v|² = góc cần xoay của riêng điểm này
+      ox += w * c[0] / l2; oy += w * c[1] / l2; oz += w * c[2] / l2; den += w;
+    }
+    if (den < 1e-9) return false;
+    const om = [ox / den, oy / den, oz / den], m = len(om);
     if (m < 1e-6) return false;
-    const axis = unit(cross(v, dperp)), ang = Math.min(Math.asin(Math.min(1, m / l)), maxAng) * 0.9;
-    rotateBone(bone, axis, ang);
+    rotateBone(bone, mul(om, 1 / m), Math.min(Math.asin(Math.min(1, m)), maxAng) * 0.9);
+    if (lim) limitTotal(bone, lim.q0, lim.max);
     return true;
   }
   const along = (a, b, fr) => fr.map(f => lerp3(a, b, f));
@@ -179,17 +200,20 @@ export function makeGuard(T) {
     };
     const rad = (code, fb) => (R && R[code]) || fb;
     let n = 0;
+    const q0 = new Map(), keep = b => { if (b) q0.set(b, {x: b.quaternion.x, y: b.quaternion.y, z: b.quaternion.z, w: b.quaternion.w}); };
+    for (const k2 of ['lArm', 'lFore', 'lHand', 'rArm', 'rFore', 'rHand', 'lUp', 'lLeg', 'rUp', 'rLeg']) keep(B[k2]);   // pose gốc của clip (cục bộ)
+    const LIM = b => ({q0: q0.get(b), max: b === B.lArm || b === B.rArm ? MAX_ARM : b === B.lFore || b === B.rFore ? MAX_FORE : b === B.lHand || b === B.rHand ? MAX_HAND : MAX_LEG});
     for (const s of ['l', 'r']) {
       const arm = B[s + 'Arm'], fore = B[s + 'Fore'], hand = B[s + 'Hand'], side = s === 'l' ? 1 : -1;
       const pen = (p, r) => penTorso(p, r, side), rA_ = rad(G[s + 'Arm'], 0.14 * La), rF = rad(G[s + 'Fore'], 0.125 * La), rH = rad(G[s + 'Hand'], 0.15 * La);
       for (let it = 0; it < 4; it++) {
         let moved = false;
         const pa = wpos(arm), pf = wpos(fore);
-        moved = step(arm, along(pa, pf, [0.3, 0.55, 0.8]).map(p => ({p, r: rA_})), pen, 0.6) || moved;
+        moved = step(arm, along(pa, pf, [0.3, 0.55, 0.8]).map(p => ({p, r: rA_})), pen, 0.6, LIM(arm)) || moved;
         const pf2 = wpos(fore), ph2 = wpos(hand), tip = add(ph2, mul(sub(ph2, pf2), 0.4));
-        moved = step(fore, along(pf2, ph2, [0.35, 0.65, 0.95]).map(p => ({p, r: rF})).concat(along(ph2, tip, [0.6, 1]).map(p => ({p, r: rH}))), pen, 0.6) || moved;
+        moved = step(fore, along(pf2, ph2, [0.35, 0.65, 0.95]).map(p => ({p, r: rF})).concat(along(ph2, tip, [0.6, 1]).map(p => ({p, r: rH}))), pen, 0.6, LIM(fore)) || moved;
         const ph3 = wpos(hand), pf3 = wpos(fore), tip3 = add(ph3, mul(sub(ph3, pf3), 0.4));
-        moved = step(hand, along(ph3, tip3, [0.6, 1]).map(p => ({p, r: rH})), pen, 0.5) || moved;
+        moved = step(hand, along(ph3, tip3, [0.6, 1]).map(p => ({p, r: rH})), pen, 0.5, LIM(hand)) || moved;
         if (!moved) break;
         n++;
       }
@@ -201,7 +225,7 @@ export function makeGuard(T) {
       const penLeg = other => (p, r) => {
         let best = null, bd = 0;
         for (const [a, b, q] of other) {
-          const ab = sub(b, a), tt = clamp(dot(sub(p, a), ab) / (dot(ab, ab) || 1), 0, 1), c = add(a, mul(ab, tt)), dv = sub(p, c), dist = len(dv), need = r + q - dist;
+          const ab = sub(b, a), tt = clamp(dot(sub(p, a), ab) / (dot(ab, ab) || 1), 0, 1), c = add(a, mul(ab, tt)), dv = sub(p, c), dist = len(dv), need = (r + q) * 0.85 - dist - 0.004 * (Lt / 0.44);
           if (need > bd && dist > 1e-6) { bd = need; best = mul(dv, 0.5 * need / dist); }   // mỗi chân tự lùi nửa đoạn
         }
         return best;
@@ -210,8 +234,8 @@ export function makeGuard(T) {
         let moved = false;
         for (const s of ['l', 'r']) {
           const o = s === 'l' ? 'r' : 'l', pen = penLeg(segs(o)), up = B[s + 'Up'], lg = B[s + 'Leg'], ft = B[s + 'Foot'];
-          moved = step(up, along(wpos(up), wpos(lg), [0.35, 0.65, 0.95]).map(p => ({p, r: rr[s][0]})), pen, 0.3) || moved;
-          moved = step(lg, along(wpos(lg), wpos(ft), [0.35, 0.65, 0.95]).map(p => ({p, r: rr[s][1]})), pen, 0.3) || moved;
+          moved = step(up, along(wpos(up), wpos(lg), [0.35, 0.65, 0.95]).map(p => ({p, r: rr[s][0]})), pen, 0.12, LIM(up)) || moved;
+          moved = step(lg, along(wpos(lg), wpos(ft), [0.35, 0.65, 0.95]).map(p => ({p, r: rr[s][1]})), pen, 0.12, LIM(lg)) || moved;
         }
         if (!moved) break;
         n++;
