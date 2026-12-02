@@ -18,9 +18,10 @@ const alignQ=new Map();
   if(dv.angleTo(want)>0.12)alignQ.set(b,new THREE.Quaternion().setFromUnitVectors(dv,want))}
 }
 const qaOf=b=>{for(let o=b;o;o=o.parent)if(alignQ.has(o))return alignQ.get(o);return null};
+const native=String(source.uuid||'').startsWith('blender-');/* clip xuất từ addon Blender: cùng bộ xương, chỉ ghép tên, không retarget Mixamo */
 const tracks=[];let mapped=0,retargeted=0;
 for(const tr of source.tracks){let p;try{p=THREE.PropertyBinding.parseTrackName(tr.name)}catch{continue}const dest=exact.get(norm(p.nodeName||''))||canon.get(keyOf(p.nodeName||''));if(!dest)continue;const t=tr.clone();t.name=dest.name+'.'+p.propertyName+(p.propertyIndex!==undefined?'['+p.propertyIndex+']':'');
- const rs=MIXAMO_REST[norm(p.nodeName||'')];
+ const rs=native?null:MIXAMO_REST[norm(p.nodeName||'')];
  if(rs){const Rs=new THREE.Quaternion().fromArray(rs,0),Ps=new THREE.Quaternion().fromArray(rs,4),Rt=new THREE.Quaternion(),Pt=new THREE.Quaternion();dest.getWorldQuaternion(Rt);if(dest.parent)dest.parent.getWorldQuaternion(Pt);{const qc=alignQ.size?qaOf(dest):null,qp=alignQ.size&&dest.parent?qaOf(dest.parent):null;if(qc)Rt.premultiply(qc);if(qp)Pt.premultiply(qp)}
   const left=Pt.clone().invert().multiply(Ps),right=Rs.clone().invert().multiply(Rt);
   if(p.propertyName==='quaternion'){for(let i=0;i<t.values.length;i+=4){qa.fromArray(t.values,i).premultiply(left).multiply(right).normalize().toArray(t.values,i)}retargeted++}
