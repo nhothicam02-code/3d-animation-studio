@@ -3,7 +3,7 @@
 
    Luồng: AI viết "customActions" trong kịch bản JSON  →  sanitizeAction()  →  def gọn (lưu trong dự án: P.genClips)
           →  buildClip(def)  →  clip JSON đúng định dạng THREE.AnimationClip với tên xương Mixamo
-          →  đi qua mapClip() như mọi clip thư viện (retarget sang mọi nhân vật) → pose-guard chống xuyên thịt.
+          →  đi qua mapClip() như mọi clip thư viện (retarget sang mọi nhân vật).
 
    Cách tính (vì sao chạy đúng trên mọi rig):
      • Mỗi khớp có một phép xoay d (trục quy ước theo NHÂN VẬT: +x trái, +y lên, +z ra trước), đặt RELATIVE so với khớp cha đã xoay.

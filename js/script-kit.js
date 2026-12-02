@@ -2,7 +2,8 @@
    Phần thuần (không đụng DOM / three) để kiểm thử bằng node: tests/script-kit.test.mjs.
    Luồng: buildPrompt() → AI trả JSON → extractJSON() → normalize() → mảng cảnh đúng định dạng Studio. */
 
-import * as PG from './pose-gen.js?v=gen1';
+import * as AK from './action-kit.js';
+export { CREATIVE, CREATIVE_LABELS } from './action-kit.js';
 
 export const SHOTS = ['wide', 'medium', 'close', 'xclose'];
 export const MOVES = ['none', 'push', 'pull', 'orbL', 'orbR', 'up', 'down', 'truckL', 'truckR', 'vertigo'];
@@ -26,6 +27,9 @@ export function filmPlan(n) {
   return { n, open, end, dev: Math.max(1, n - open - end) };
 }
 
+/* Mặc định khối phụ đề (type 'dlg') — khớp DEFS.dlg của studio.html; studio có thể truyền ctx.dlgDefaults() để dùng đúng kiểu của dự án. */
+const DLG_DEF = { nm: true, anim: 'none', animd: .35, lang: 'vi', voice: '', rate: 1, pitch: 1, vol: 1, who: '', font: 'Be Vietnam Pro', text: '', size: 34, color: '#ffffff', x: 50, y: 88, rot: 0, opacity: 1, dur: 3, rx: 0, ry: 0, zi: 0, sx: 1, sy: 1, lock: true };
+
 const r2 = v => Math.round(v * 100) / 100;
 const num = (v, d) => (Number.isFinite(+v) && v !== null && v !== '' ? +v : d);
 const clampN = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -38,43 +42,20 @@ export function findBy(list, q) {
   return list.find(x => x.id === s) || list.find(x => fold(x.name) === f) || list.find(x => fold(x.name).includes(f) || (f.length > 3 && f.includes(fold(x.name)))) || null;
 }
 
-/* ---------- 😀 Biểu cảm & 💬 Phụ đề ---------- */
-/** Tên biểu cảm mặc định của Kho skin (khớp PRESET_EXPRS trong js/skin-kit.js): dùng khi thư viện chưa có skin nào để liệt kê. */
-export const PRESET_EXPRS = ['Bình thường', 'Vui', 'Buồn', 'Giận', 'Ngạc nhiên', 'Cười lớn', 'Khóc', 'Nhắm mắt'];
-/* Nhóm từ đồng nghĩa (đã bỏ dấu): AI ghi “happy”, “cười”… vẫn trúng biểu cảm “Vui” của skin. */
-const EXPR_SYN = [
-  ['binh thuong', 'normal', 'neutral', 'default', 'idle', 'trung tinh'],
-  ['vui', 'happy', 'smile', 'cuoi', 'vui ve', 'hanh phuc', 'joy'],
-  ['buon', 'sad', 'u sau', 'tui than', 'that vong'],
-  ['gian', 'angry', 'anger', 'tuc', 'cau', 'gian du', 'mad'],
-  ['ngac nhien', 'surprise', 'surprised', 'shock', 'soc', 'bat ngo', 'hoang hot', 'so hai'],
-  ['cuoi lon', 'laugh', 'haha', 'cuoi to', 'cuoi ha ha'],
-  ['khoc', 'cry', 'tears', 'nuoc mat', 'khoc nuc no'],
-  ['nham mat', 'close', 'closed', 'sleep', 'ngu', 'mat nham'],
-];
-/** Tìm biểu cảm trong danh sách của skin theo tên AI ghi: id → tên đúng → tên chứa → đồng nghĩa. list: [{id,name}] */
-export function matchExpr(list, q) {
-  if (!Array.isArray(list) || !list.length || q === undefined || q === null || q === '') return null;
-  const f = fold(q), hit = findBy(list, q);
-  if (hit) return hit;
-  const grp = EXPR_SYN.find(g => g.includes(f) || g.some(w => w.length > 3 && f.includes(w)));
-  if (grp) for (const w of grp) { const m = list.find(x => fold(x.name) === w || fold(x.id) === w); if (m) return m; }
-  return null;
-}
-
 /** Gom danh mục từ dữ liệu Studio. */
-export function buildCatalog({ characters = {}, custom = [], animations = [], fx = {}, audio = [], backgrounds = [], exprs = [] }) {
+/** exprs: { '<id nhân vật trong danh mục>': [{ id, name }] } — biểu cảm (ảnh mặt của skin) mà từng nhân vật có; nhân vật không có skin thì không có mục. */
+export function buildCatalog({ characters = {}, custom = [], animations = [], fx = {}, audio = [], backgrounds = [], exprs = {} }) {
+  const ex = id => (Array.isArray(exprs[id]) ? exprs[id].filter(e => e && e.id).map(e => ({ id: String(e.id), name: String(e.name || e.id) })) : []);
   const chars = [
-    ...custom.map(c => ({ id: 'custom:' + c.id, name: c.name, custom: c })),
-    ...Object.keys(characters).map(f => ({ id: 'base:' + f, name: f.replace(/\.[^.]+$/, ''), file: f })),
+    ...custom.map(c => ({ id: 'custom:' + c.id, name: c.name, custom: c, exprs: ex('custom:' + c.id) })),
+    ...Object.keys(characters).map(f => ({ id: 'base:' + f, name: f.replace(/\.[^.]+$/, ''), file: f, exprs: ex('base:' + f) })),
   ];
   return {
     chars,
-    anims: animations.map(a => ({ id: a.id, name: a.name, dur: r2(a.duration || 2), loop: a.loop !== false })),
+    anims: animations.map(a => ({ id: a.id, name: a.name, dur: r2(a.duration || 2), loop: a.loop !== false, ...(a.gen ? { gen: true } : {}) })),
     fx: Object.keys(fx).filter(k => !fx[k].hidden).map(k => ({ id: k, name: fx[k].name, kind: fx[k].cam ? 'camera' : fx[k].screen ? 'screen' : 'scene' })),
     audio: audio.map(a => ({ id: a.id, name: a.name, dur: r2(a.dur || 0), cat: a.cat || '' })),
     bgs: backgrounds.filter(b => b && b.id && (b.type === 'img' || b.type === 'vid')).map(bgEntry),
-    exprs: [...new Set((exprs || []).map(e => String(e || '').trim()).filter(Boolean))],
   };
 }
 
@@ -126,13 +107,15 @@ const SCHEMA = `{
       "actions": [ { "who": "A", "clip": "<id hoặc tên trong DANH SÁCH CLIP>", "start": 0, "dur": 3, "loop": true } ],
       "camera": [ { "target": "A", "shot": "wide|medium|close|xclose", "angle": "eye|low|high|quarterL|quarterR|profileL|profileR|backL|backR|back", "fov": 35, "move": "none|push|pull|orbL|orbR|up|down|truckL|truckR|vertigo", "shake": "none|handheld|shake|sway|pulse|drift", "start": 0, "dur": 4 } ],
       "fx": [ { "fx": "<id trong DANH SÁCH HIỆU ỨNG>", "start": 0, "dur": 8, "intensity": 1 } ],
-      "speech": [ { "who": "A", "text": "lời thoại", "start": 1, "expr": "<tên biểu cảm khi nói, hoặc bỏ trống>" } ],
-      "expressions": [ { "who": "A", "expr": "<tên trong DANH SÁCH BIỂU CẢM>", "start": 0, "dur": 2 } ],
-      "subtitles": [ { "who": "", "text": "dòng chữ phụ đề không có giọng đọc (lời dẫn, chú thích)", "start": 0, "dur": 3 } ],
+      "speech": [ { "who": "A", "text": "lời thoại", "start": 1 } ],
+      "subtitles": [ { "who": "A", "text": "chú thích / lời dẫn không có giọng đọc (tùy chọn)", "start": 0, "dur": 3 } ],
+      "expressions": [ { "who": "A", "expr": "<id hoặc tên trong DANH SÁCH BIỂU CẢM của nhân vật đó>", "start": 0, "dur": 3 } ],
       "audio": [ { "id": "<id hoặc tên trong DANH SÁCH ÂM THANH>", "start": 0, "dur": 8, "vol": 0.6 } ]
     }
   ]
 }`;
+
+const EXPR_LINE = /\n[ \t]*"expressions":[^\n]*/;   // bỏ khỏi mẫu khi không nhân vật nào có biểu cảm
 
 const FILM_SCHEMA = `{
   "title": "tên phim",
@@ -158,29 +141,13 @@ const FILM_SCHEMA = `{
       "actions": [ { "who": "A", "clip": "<id hoặc tên trong DANH SÁCH CLIP>", "start": 0, "dur": 3, "loop": true } ],
       "camera": [ { "target": "A", "shot": "wide|medium|close|xclose", "angle": "eye|low|high|quarterL|quarterR|profileL|profileR|backL|backR|back", "fov": 35, "move": "none|push|pull|orbL|orbR|up|down|truckL|truckR|vertigo", "shake": "none|handheld|shake|sway|pulse|drift", "start": 0, "dur": 4 } ],
       "fx": [ { "fx": "<id trong DANH SÁCH HIỆU ỨNG>", "start": 0, "dur": 8, "intensity": 1 } ],
-      "speech": [ { "who": "A", "text": "lời thoại", "start": 1, "expr": "<tên biểu cảm khi nói, hoặc bỏ trống>" } ],
-      "expressions": [ { "who": "A", "expr": "<tên trong DANH SÁCH BIỂU CẢM>", "start": 0, "dur": 2 } ],
-      "subtitles": [ { "who": "", "text": "dòng chữ phụ đề không có giọng đọc (lời dẫn, chú thích)", "start": 0, "dur": 3 } ],
+      "speech": [ { "who": "A", "text": "lời thoại", "start": 1 } ],
+      "subtitles": [ { "who": "A", "text": "chú thích / lời dẫn không có giọng đọc (tùy chọn)", "start": 0, "dur": 3 } ],
+      "expressions": [ { "who": "A", "expr": "<id hoặc tên trong DANH SÁCH BIỂU CẢM của nhân vật đó>", "start": 0, "dur": 3 } ],
       "audio": [ { "id": "<id hoặc tên trong DANH SÁCH ÂM THANH>", "start": 0, "dur": 8, "vol": 0.6 } ]
     }
   ]
 }`;
-
-/* ---------- ✨ Hành động tự sáng tạo (newActions) ---------- */
-const NEW_ACTIONS_SCHEMA = `  "newActions": [ { "id": "ten-ngan", "name": "tên hành động", "dur": 2, "loop": false, "keys": [ { "t": 0, "pose": "idle" }, { "t": 1, "pose": { "rArm": "up out:0.5", "rFore": "up" } } ] } ],\n`;
-const genSchema = schema => schema.replace('  "scenes": [', NEW_ACTIONS_SCHEMA + '  "scenes": [').replace('"clip": "<id hoặc tên trong DANH SÁCH CLIP>"', '"clip": "<id trong DANH SÁCH CLIP, hoặc id trong newActions>"');
-const genRules = () => `
-HÀNH ĐỘNG TỰ SÁNG TẠO ("newActions") — Studio chạy thẳng, không cần clip có sẵn:
-- ƯU TIÊN clip trong DANH SÁCH CLIP nếu có clip hợp nội dung. CHỈ KHI không clip nào diễn đạt đúng hành động (vd. "chỉ tay về phía cửa", "ôm đầu rồi quỵ xuống", "cúi chào", "ngồi xuống ghế") thì tự tạo: khai báo trong mảng "newActions" (cấp ngoài cùng của JSON, cạnh "scenes"), rồi trong "actions" ghi "clip" = "id" của nó. Một hành động tự tạo dùng lại được cho nhiều nhân vật / nhiều cảnh.
-- Hành động = vài KHUNG TƯ THẾ ("keys") theo thời gian "t" (giây, tính từ đầu hành động); Studio tự nội suy mượt giữa các khung. Khung sau chỉ ghi phần THAY ĐỔI, phần không ghi giữ như khung trước. Khung đầu thường là "pose": "idle" (đứng thường) hoặc tư thế mở đầu. Dùng 2–6 khung; muốn có cú đánh / giật thì đặt hai khung gần nhau (cách ~0,15–0,3 giây).
-- "dur" 0.5–8 giây (thường 1–3). "loop": true cho hành động lặp (thở, vẫy tay, đi bộ). "repeat": N = lặp N chu kỳ trong "dur" (khi đó "t" chỉ nằm trong MỘT chu kỳ = dur/N, cuối chu kỳ tự quay về khung đầu). "ease": smooth (mặc định) | linear | hold.
-- Hướng nhìn: nhân vật nhìn về phía trước; "left"/"right" là bên TRÁI/PHẢI của nhân vật.
-- TAY & CHÂN — ghi HƯỚNG đoạn xương chỉ về đâu (đơn giản hơn góc xoay): chữ up, down, fwd, back, left, right, out (ra xa thân), in (vào phía thân), ghép bằng dấu cách, có thể kèm trọng số "up out:0.5". Hoặc mảng [x,y,z] (x = trái, y = lên, z = trước). Tên: lArm / rArm = cánh tay (vai→khuỷu), lFore / rFore = cẳng tay (khuỷu→cổ tay), lUp / rUp = đùi, lLeg / rLeg = cẳng chân. Khuỷu và gối tự gập đúng chiều giải phẫu nên đừng yêu cầu gập ngược; cẳng không ghi = thẳng theo cánh tay / đùi.
-- THÂN / ĐẦU / HÔNG — ghi GÓC (độ): "torso": {"bend": cúi(+) / ngửa(−), "turn": xoay sang trái(+), "lean": nghiêng sang trái(+)}; "head": {"nod": gật xuống(+), "turn": xoay sang trái(+), "tilt": nghiêng sang trái(+)}; "hips": {"bend", "turn", "lean", "y": hạ(−) / nâng(+) hông tính bằng MÉT}. Giới hạn: bend ±100, turn ±120, lean/tilt ±60.
-- Hông tự hạ / nâng để bàn chân thấp hơn vẫn chạm sàn (ngồi, quỳ, bước dài tự đúng). Nhảy / bay: thêm "ground": false và dùng "hips": {"y": …}.
-- Ví dụ (đây là hành động hợp lệ, chỉ để học cách viết):
-${PG.EXAMPLES.map(e => '  ' + JSON.stringify(e)).join('\n')}
-`;
 
 /** Lọc clip theo từ khóa (không phân biệt hoa-thường / dấu; khớp tên hoặc id).
  *  Dấu phẩy / chấm phẩy / xuống dòng = HOẶC; trong một cụm, các từ cách nhau bằng dấu cách = VÀ.
@@ -217,13 +184,18 @@ CẤU TRÚC BẮT BUỘC — thiếu một mục là kịch bản bị loại:
 
 /** Prompt gửi cho AI (dán vào Claude / ChatGPT, hoặc gửi qua API).
  *  mode 'film' → kịch bản PHIM HOÀN CHỈNH (hook, mâu thuẫn, xung đột, hài, kết bất ngờ, thông điệp); mặc định 'scenes' như cũ. */
-export function buildPrompt(brief, cat, { scenes = 3, total = 0, lang = 'vi', maxAnims = 250, maxAudio = 60, maxBgs = 120, animFilter = '', mode = 'scenes', genre = '', humor = 3, theme = '', gen = true } = {}) {
+const EXPR_RULE = `- BIỂU CẢM ("expressions"): các nhân vật có trong DANH SÁCH BIỂU CẢM bên dưới có nhiều nét mặt. Hãy đổi nét mặt theo cảm xúc từng đoạn thoại / tình huống chứ đừng để mặt đơ một biểu cảm cả cảnh: mỗi nhân vật có thoại nên có 1–3 khối biểu cảm trong cảnh, mỗi khối thường 1–4 giây (giữ lâu hơn nếu cảm xúc kéo dài), bắt đầu gần lúc câu thoại / sự kiện gây ra cảm xúc đó. Chọn đúng id hoặc tên trong danh sách CỦA NHÂN VẬT ĐÓ (ref "who" như ở actions). Các khối của cùng một nhân vật không chồng giờ; sau khối cuối biểu cảm được giữ nguyên tới khối kế tiếp. Nhép miệng theo giọng đọc và nháy mắt do Studio tự làm — không cần ghi. Nhân vật không có trong danh sách biểu cảm thì không viết khối biểu cảm cho nó.`;
+
+export function buildPrompt(brief, cat, { scenes = 3, total = 0, lang = 'vi', maxAnims = 250, maxAudio = 60, maxBgs = 120, animFilter = '', mode = 'scenes', genre = '', humor = 3, theme = '', creative = 'off' } = {}) {
   const L = (arr, f) => arr.length ? arr.map(f).join('\n') : '(trống)';
-  const exprNames = ((cat.exprs || []).length ? cat.exprs : PRESET_EXPRS).slice(0, 60);
-  const filtered = filterClips(cat.anims, animFilter), anims = filtered.slice(0, maxAnims), audio = cat.audio.slice(0, maxAudio), bgs = (cat.bgs || []).slice(0, maxBgs);
+  const cre = AK.CREATIVE.includes(creative) ? creative : 'off';
+  /* Chế độ tự sáng tạo toàn bộ: chỉ đưa các hành động tự tạo trước đó (để dùng lại), không đưa clip thư viện. */
+  const pool = cre === 'full' ? cat.anims.filter(a => a.gen) : cat.anims;
+  const filtered = filterClips(pool, animFilter), anims = filtered.slice(0, maxAnims), audio = cat.audio.slice(0, maxAudio), bgs = (cat.bgs || []).slice(0, maxBgs);
   /* Có thẻ @nhân vật → chỉ đưa những nhân vật đó cho AI (prompt ngắn hơn, AI không chọn lung tung). Không có thẻ → đưa cả thư viện như cũ. */
   const tagged = findMentions(brief, cat), chars = tagged.length ? tagged : cat.chars;
   brief = tagged.length ? stripMentions(brief, cat) : brief;
+  const withEx = chars.filter(c => c.exprs && c.exprs.length), hasEx = withEx.length > 0;
   const film = mode === 'film', plan = filmPlan(scenes), hum = Math.min(8, Math.max(1, Math.round(+humor) || 3));
   const head = film
     ? 'Bạn là biên kịch kiêm đạo diễn phim hoạt hình 3D. Hãy phát triển ý tưởng dưới đây thành MỘT BỘ PHIM HOÀN CHỈNH (có mở đầu, diễn biến, kết thúc) dưới dạng KỊCH BẢN JSON để nạp vào phần mềm Film Studio.'
@@ -236,7 +208,7 @@ ${String(brief).trim()}
 
 YÊU CẦU:
 ${first}
-- Chỉ dùng id / tên có trong các DANH SÁCH bên dưới. Không bịa${gen ? ' (ngoại lệ duy nhất: hành động tự tạo trong "newActions", xem phần HÀNH ĐỘNG TỰ SÁNG TẠO)' : ''}.${tagged.length ? '\n- Chỉ dùng nhân vật được gắn thẻ @ trong ý tưởng, không thêm nhân vật khác.' : ''} Nếu không có mục phù hợp thì bỏ mục đó, đừng đặt tên khác.
+- Chỉ dùng id / tên có trong các DANH SÁCH bên dưới. Không bịa.${cre !== 'off' ? ' (Riêng "clip" của hành động có thể là id của một mục bạn tự định nghĩa trong "customActions".)' : ''}${tagged.length ? '\n- Chỉ dùng nhân vật được gắn thẻ @ trong ý tưởng, không thêm nhân vật khác.' : ''} Nếu không có mục phù hợp thì bỏ mục đó, đừng đặt tên khác.
 - "ref" là nhãn ngắn do bạn đặt (A, B, C…) để nối nhân vật với hành động, camera, lời thoại trong CÙNG một cảnh.
 - Thời gian (start, dur) tính bằng giây, bắt đầu từ 0 trong từng cảnh. x, z là vị trí trên sàn (mét, khoảng −3…3); nhân vật nhìn về phía +z; rot là độ xoay quanh trục dọc (độ).
 - Nền cảnh: nếu có mục trong DANH SÁCH NỀN hợp với bối cảnh của cảnh thì điền id của nó vào "bgm" (mỗi cảnh tối đa một nền; các cảnh cùng địa điểm thì dùng lại cùng id). Không có nền phù hợp thì bỏ "bgm" và chỉ đặt màu "bg". Loại "video" là nền chuyển động, "pano" là ảnh 360°.
@@ -246,18 +218,17 @@ ${first}
   • "amount" (0–2) — độ mạnh của "move".
   Gợi ý: thoại hai người → xen kẽ quarterL / quarterR (cảnh – phản cảnh); nhân vật mạnh / đe dọa → low; nhỏ bé / bị đè nén → high; bỏ đi, hồi hộp, bí ẩn → back hoặc backL / backR; tâm sự → profile; hỗn loạn / hành động → fov rộng + handheld; khoảnh khắc cảm xúc → xclose + fov nhỏ + push; mở cảnh → wide + move chậm (orbL / pull / up).
 - Lời thoại viết bằng ngôn ngữ "${lang}", ngắn gọn; mỗi câu một khối speech, các câu cách nhau đủ thời gian đọc (~0,08 giây mỗi ký tự).
-- BIỂU CẢM khuôn mặt ("expressions" và "expr" trong speech): nhân vật phải ĐỔI BIỂU CẢM theo cảm xúc từng khoảnh khắc (vui, buồn, giận, ngạc nhiên, sợ…), không để một mặt suốt cảnh. Mỗi nhân vật có thoại nên đổi biểu cảm ít nhất 1–2 lần mỗi cảnh. Chỉ dùng TÊN trong DANH SÁCH BIỂU CẢM (không bịa tên khác). "start" / "dur" tính bằng giây trong cảnh; biểu cảm của một nhân vật không chồng giờ nhau, hết khối thì mặt giữ biểu cảm cuối cho tới khối kế tiếp. Muốn mặt đổi đúng lúc nói thì ghi "expr" ngay trong khối speech (biểu cảm kéo dài suốt câu thoại); đổi biểu cảm khi nhân vật im lặng / phản ứng thì dùng "expressions".
-- PHỤ ĐỀ: mỗi khối speech TỰ ĐỘNG có phụ đề (tên người nói + lời thoại) khớp giờ đọc, không cần viết lại; muốn một câu thoại không hiện phụ đề thì thêm "sub": false. Dùng "subtitles" chỉ cho chữ KHÔNG có giọng đọc: lời dẫn, chú thích địa điểm / thời gian, tiếng động ("[sấm]")… mỗi khối {"who": tên người nói hoặc để trống, "text", "start", "dur" (bỏ trống = tự tính theo độ dài chữ)}. Phụ đề ngắn (tối đa ~70 ký tự), không chồng giờ nhau.
-- Chỉ trả về MỘT khối JSON hợp lệ theo mẫu, không giải thích thêm.${gen ? '\n' + genRules() : ''}
+- PHỤ ĐỀ: mỗi câu trong "speech" Studio tự hiện thành phụ đề (tên người nói + lời thoại) nên KHÔNG chép lại vào "subtitles". Chỉ dùng "subtitles" cho chú thích / lời dẫn truyện / địa điểm – thời gian không có giọng đọc: ngắn (≤ 60 ký tự), không chồng giờ với nhau.${hasEx ? '\n' + EXPR_RULE : ''}
+- Chỉ trả về MỘT khối JSON hợp lệ theo mẫu, không giải thích thêm.
 
-MẪU JSON:
-${gen ? genSchema(film ? FILM_SCHEMA : SCHEMA) : film ? FILM_SCHEMA : SCHEMA}
+${cre !== 'off' ? AK.actionGuide(cre) + '\n\n' : ''}MẪU JSON:
+${(film ? FILM_SCHEMA : SCHEMA).replace('<id hoặc tên trong DANH SÁCH CLIP>', cre === 'off' ? '<id hoặc tên trong DANH SÁCH CLIP>' : '<id trong DANH SÁCH CLIP hoặc id trong customActions>').replace(hasEx ? /$^/ : EXPR_LINE, '')}
 
 DANH SÁCH NHÂN VẬT${tagged.length ? ' ĐƯỢC CHỈ ĐỊNH' : ''} (id | tên):
 ${L(chars, c => c.id + ' | ' + c.name)}
 
-DANH SÁCH CLIP ANIMATION (id | tên | giây):
-${L(anims, a => a.id + ' | ' + a.name + ' | ' + a.dur)}${parseClipFilter(animFilter).length ? `\n(Đã lọc theo từ khóa “${String(animFilter).trim().replace(/\s*\n\s*/g, ', ')}”: ${filtered.length}/${cat.anims.length} clip${filtered.length > anims.length ? `, còn ${filtered.length - anims.length} clip nữa không liệt kê` : ''})` : cat.anims.length > anims.length ? `\n(… còn ${cat.anims.length - anims.length} clip nữa, không liệt kê)` : ''}
+${hasEx ? `DANH SÁCH BIỂU CẢM — theo từng nhân vật (id | tên); chỉ dùng biểu cảm của ĐÚNG nhân vật đó:\n${withEx.map(c => '• ' + c.id + ' (' + c.name + '): ' + c.exprs.map(e => e.id + ' | ' + e.name).join(' ; ')).join('\n')}\n\n` : ''}DANH SÁCH CLIP ANIMATION${cre === 'full' ? ' ĐÃ TỰ TẠO TRƯỚC ĐÓ (dùng lại được)' : ''} (id | tên | giây):
+${L(anims, a => a.id + ' | ' + a.name + ' | ' + a.dur)}${parseClipFilter(animFilter).length ? `\n(Đã lọc theo từ khóa “${String(animFilter).trim().replace(/\s*\n\s*/g, ', ')}”: ${filtered.length}/${pool.length} clip${filtered.length > anims.length ? `, còn ${filtered.length - anims.length} clip nữa không liệt kê` : ''})` : pool.length > anims.length ? `\n(… còn ${pool.length - anims.length} clip nữa, không liệt kê)` : ''}
 
 DANH SÁCH HIỆU ỨNG (id | tên | loại):
 ${L(cat.fx, f => f.id + ' | ' + f.name + ' | ' + f.kind)}
@@ -266,10 +237,7 @@ DANH SÁCH NỀN (id | tên | loại):
 ${L(bgs, b => b.id + ' | ' + b.name + ' | ' + b.kind)}${(cat.bgs || []).length > bgs.length ? `\n(… còn ${cat.bgs.length - bgs.length} nền nữa, không liệt kê)` : ''}
 
 DANH SÁCH ÂM THANH (id | tên | giây):
-${L(audio, a => a.id + ' | ' + a.name + ' | ' + a.dur)}
-
-DANH SÁCH BIỂU CẢM (tên):
-${exprNames.join(' | ')}${(cat.exprs || []).length ? '' : '\n(Thư viện chưa có skin biểu cảm nào — đây là bộ tên chuẩn; nhân vật nào không có biểu cảm đó thì Studio bỏ qua.)'}`;
+${L(audio, a => a.id + ' | ' + a.name + ' | ' + a.dur)}`;
 }
 
 /** Lấy JSON từ câu trả lời của AI (có thể kèm ```json … ``` hoặc chữ thừa). */
@@ -324,24 +292,40 @@ export function checkFilm(raw, { humor = 3 } = {}) {
 
 /**
  * Chuẩn hóa kịch bản AI thành cảnh Studio.
- * ctx: { uid, CAMD, fxDefaults(id), fxDur(id, sceneDur, start), estDur(text, rate), lang, spacing, dlgDefaults?(), subOpts? }
- * Trả { title, scenes, warnings, stats: {expr, subs} }.
- * Biểu cảm ra khối 'expr' có exprName (tên AI ghi) và expr = '' — Studio tra id theo skin của nhân vật khi dựng cảnh (matchExpr).
+ * ctx: { uid, CAMD, fxDefaults(id), fxDur(id, sceneDur, start), estDur(text, rate), lang, spacing, subs (false = không tạo phụ đề), subOpts() → {nm, anim}, dlgDefaults() }
+ * Trả { title, scenes, warnings, film, genClips, exprCount, subCount }.
  */
 export function normalize(raw, cat, ctx) {
   const W = [], { uid } = ctx;
+  const exprOf = new Map();   // id nhân vật trong cảnh → biểu cảm của nó
+  let exprCount = 0, subCount = 0;
   const list = Array.isArray(raw) ? raw : Array.isArray(raw && raw.scenes) ? raw.scenes : null;
   if (!list || !list.length) throw new Error('Kịch bản không có mảng "scenes".');
-  const scenes = [], stats = { expr: 0, subs: 0 };
+  const scenes = [];
 
-  /* ✨ Hành động tự sáng tạo: gom newActions (cấp ngoài cùng hoặc trong từng cảnh), chuẩn hóa; chỉ giữ cái được dùng. */
-  const genOn = ctx.gen !== false, genList = [], genUsed = new Map(), rawDefs = [];
-  const collect = o => { if (o && typeof o === 'object') for (const k of ['newActions', 'customActions', 'newClips', 'customClips']) if (Array.isArray(o[k])) rawDefs.push(...o[k]); };
-  if (!Array.isArray(raw)) collect(raw);
-  list.forEach(collect);
-  if (rawDefs.length && !genOn) W.push('JSON có ' + rawDefs.length + ' hành động tự tạo (newActions) nhưng chế độ “tự sáng tạo hành động” đang tắt — đã bỏ qua.');
-  else for (const rd of rawDefs) { const def = PG.normalizeDef(rd, W); if (def) genList.push({ id: String(rd.id ?? rd.name ?? def.id), name: def.name, def }); }
-  const useGen = def => { genUsed.set(def.id, def); return { id: def.id, dur: def.dur, loop: def.loop }; };
+  /* ✨ Hành động tự sáng tạo: customActions (cùng cấp với scenes, hoặc trong từng cảnh, hoặc viết thẳng trong action.custom).
+     Mỗi mục được chuẩn hóa (kẹp góc, bỏ tham số lạ) và nhận id cuối 'gen:<slug>' không đụng clip thư viện / hành động đã có trong dự án. */
+  const gen = { defs: [], byId: new Map(), alias: new Map() };
+  const sig = d => JSON.stringify({ ...d, id: '' }), existing = ctx.genExisting || {};
+  const addGen = (rd, idx) => {
+    let r;
+    try { r = AK.sanitizeAction(rd, idx); } catch (e) { W.push('Hành động tự tạo: ' + e.message); return null; }
+    W.push(...r.warnings);
+    const def = r.def, base = def.id;
+    let id = 'gen:' + base, n = 1;
+    while ((existing[id] && sig(existing[id]) !== sig(def)) || (gen.byId.has(id) && sig(gen.byId.get(id).def) !== sig(def)) || cat.anims.some(x => x.id === id)) id = 'gen:' + base + '-' + (++n);
+    def.id = id;
+    let e = gen.byId.get(id);
+    if (!e) { e = { id, name: def.name, dur: def.dur, loop: def.loop, gen: true, def }; gen.byId.set(id, e); gen.defs.push(def); }
+    for (const k of [rd && rd.id, base, id, fold(def.name)]) if (k !== undefined && k !== null && k !== '') gen.alias.set(String(k), id);
+    return e;
+  };
+  const rawTop = raw && !Array.isArray(raw) ? (raw.customActions || raw.newActions || raw.custom_actions) : null;
+  if (Array.isArray(rawTop)) {
+    if (rawTop.length > AK.MAX_ACTIONS) W.push('customActions: chỉ nhận ' + AK.MAX_ACTIONS + ' hành động đầu (có ' + rawTop.length + ').');
+    rawTop.slice(0, AK.MAX_ACTIONS).forEach(addGen);
+  }
+  const genEntry = key => { const id = gen.alias.get(String(key ?? '')) || gen.alias.get(fold(key)); return id ? gen.byId.get(id) : null; };
 
   list.forEach((rs, i) => {
     const nm = (rs && rs.name) || 'Cảnh ' + (i + 1), tag = '“' + nm + '”: ';
@@ -370,21 +354,17 @@ export function normalize(raw, cat, ctx) {
         rot: r2(num(rc.rot, 0)), scale: Math.max(.1, num(rc.scale, 1)), opacity: 1, rx: 0, rz: 0, sx: 1, sy: 1, sz: 1, lock: true, fixed: true, clips: [],
       };
       ch.sx = ch.sy = ch.sz = ch.scale;
-      s.chars.push(ch); refs.set(String(rc.ref ?? k), ch);
+      s.chars.push(ch); exprOf.set(ch.id, m.exprs || []); refs.set(String(rc.ref ?? k), ch);
       if (rc.ref === undefined) refs.set(String(m.name), ch);
     });
     const ch = r => refs.get(String(r)) || (typeof r === 'string' ? [...refs.values()].find(c => fold(c.name) === fold(r)) : null) || (refs.size === 1 ? s.chars[0] : null);
     let end = 0;
     const bump = (st, dur) => { end = Math.max(end, st + dur); };
 
+    if (Array.isArray(rs.customActions)) rs.customActions.slice(0, AK.MAX_ACTIONS).forEach(addGen);
     for (const a of rs.actions || []) {
       const c = ch(a.who);
-      let an = null;
-      if (genOn && Array.isArray(a.keys)) { const d = PG.normalizeDef({ name: a.name || a.clip || 'Hành động', ...a }, W); if (d) an = useGen(d); }   // định nghĩa ngay trong hành động
-      else {
-        const q = a.clip, g0 = genList.find(x => x.id === String(q)) || genList.find(x => fold(x.name) === fold(q));
-        an = g0 ? useGen(g0.def) : findBy(cat.anims, q) || (g => g ? useGen(g.def) : null)(findBy(genList, q));
-      }
+      const an = a.custom && typeof a.custom === 'object' ? addGen({ name: a.clip, ...a.custom }) : (genEntry(a.clip) || findBy(cat.anims, a.clip));
       if (!c) { W.push(tag + 'hành động trỏ tới nhân vật không có: “' + a.who + '”.'); continue; }
       if (!an) { W.push(tag + 'không tìm thấy clip “' + a.clip + '” — đã bỏ.'); continue; }
       const st = Math.max(0, r2(num(a.start, 0))), dur = Math.max(.2, r2(num(a.dur, an.dur)));
@@ -414,66 +394,54 @@ export function normalize(raw, cat, ctx) {
       track([it]); bump(st, dur);
     }
 
-    /* Thoại → khối Giọng đọc (tts) + PHỤ ĐỀ (dlg gắn from = id tts, khớp “Tự tạo / cập nhật phụ đề” của Studio) + BIỂU CẢM (expr) */
-    const dlgBase = () => ({ nm: true, anim: 'none', animd: .35, lang: 'vi', voice: '', rate: 1, pitch: 1, vol: 1, who: '', font: 'Be Vietnam Pro', text: '', size: 34, color: '#ffffff', x: 50, y: 88, rot: 0, opacity: 1, dur: 3 });
-    const mkSub = o => ({ id: uid(), type: 'dlg', ...(ctx.dlgDefaults ? ctx.dlgDefaults() : dlgBase()), rx: 0, ry: 0, zi: 0, sx: 1, sy: 1, lock: true, ...(ctx.subOpts ? { nm: ctx.subOpts.nm !== false, anim: ctx.subOpts.anim || 'none' } : {}), lang: ctx.lang || 'vi', ...o });
-    let ttsEnd = 0; const tts = [], subs = [], exprs = [];
+    /* 💬 Phụ đề (khối 'dlg'): mỗi lời thoại tự thành một phụ đề gắn với giọng đọc (from = id khối tts, giống nút “Tự tạo / cập nhật phụ đề”),
+       cộng thêm mảng "subtitles" cho chú thích / lời dẫn không có giọng. Đặt ctx.subs = false để tắt. Mỗi track phụ đề (subs: true) không chồng giờ. */
+    const subsOn = ctx.subs !== false, SO = ctx.subOpts ? ctx.subOpts() : {}, subTracks = [];
+    const mkSub = (c, text, st, dur, from) => ({ id: uid(), type: 'dlg', ...(ctx.dlgDefaults ? ctx.dlgDefaults() : DLG_DEF), rx: 0, ry: 0, zi: 0, sx: 1, sy: 1, lock: true,
+      who: c ? c.name : '', nm: SO.nm !== false, anim: SO.anim || 'none', animd: .35, text, lang: ctx.lang || 'vi', voice: '', start: st, dur, ...(from ? { from } : {}) });
+    const putSub = it => {
+      let tr = subTracks.find(t => t.items.every(x => x.start >= it.start + it.dur - 1e-6 || x.start + x.dur <= it.start + 1e-6));
+      if (!tr) { tr = { id: uid(), subs: true, items: [] }; subTracks.push(tr); s.tracks.push(tr); }
+      tr.items.push(it); subCount++;
+    };
+
+    let ttsEnd = 0; const tts = [], subs = [];
     for (const sp of [...(rs.speech || [])].sort((p, q) => num(p.start, 0) - num(q.start, 0))) {
       const text = String(sp.text ?? '').trim();
       if (!text) continue;
       const c = ch(sp.who), st = Math.max(ttsEnd, r2(num(sp.start, 0))), dur = ctx.estDur(text, 1);
-      const t = { id: uid(), type: 'tts', text, lang: ctx.lang || 'vi', voice: '', ch: c ? c.id : '', rate: 1, pitch: 1, vol: 1, start: st, dur };
-      tts.push(t);
-      if (sp.sub !== false && sp.subtitle !== false) subs.push(mkSub({ text, who: c ? c.name : String(sp.who ?? '').trim(), start: st, dur, from: t.id }));
-      const ex = sp.expr ?? sp.expression ?? sp.emotion;
-      if (ex !== undefined && ex !== null && String(ex).trim()) {
-        if (c) exprs.push({ c, name: String(ex).trim(), start: st, dur: r2(dur + .2) });
-        else W.push(tag + 'biểu cảm “' + ex + '” trong thoại không gắn được nhân vật — đã bỏ.');
-      }
+      const v = { id: uid(), type: 'tts', text, lang: ctx.lang || 'vi', voice: '', ch: c ? c.id : '', rate: 1, pitch: 1, vol: 1, start: st, dur };
+      tts.push(v); if (subsOn) subs.push(mkSub(c, text, st, dur, v.id));
       ttsEnd = st + dur + (ctx.spacing ?? .3); bump(st, dur);
     }
     if (tts.length) track(tts);
+    for (const it of subs) putSub(it);
 
-    /* Biểu cảm đứng riêng (nhân vật im lặng / phản ứng) */
-    for (const ex of rs.expressions || rs.emotions || []) {
-      const c = ch(ex.who ?? ex.target), name = ex.expr ?? ex.expression ?? ex.emotion ?? ex.name;
-      if (!c) { W.push(tag + 'biểu cảm trỏ tới nhân vật không có: “' + (ex.who ?? ex.target) + '”.'); continue; }
-      if (name === undefined || name === null || !String(name).trim()) continue;
-      exprs.push({ c, name: String(name).trim(), start: Math.max(0, r2(num(ex.start, 0))), dur: Math.max(.3, r2(num(ex.dur, 2))), amt: ex.amount ?? ex.amt });
-    }
-    {
-      const byCh = new Map();
-      for (const e of exprs) (byCh.get(e.c.id) || byCh.set(e.c.id, []).get(e.c.id)).push(e);
-      const exTracks = [];
-      for (const list of byCh.values()) {
-        list.sort((p, q) => p.start - q.start);
-        list.forEach((e, i) => { const nx = list[i + 1]; if (nx && nx.start < e.start + e.dur) e.dur = Math.max(.3, r2(nx.start - e.start)); });   // khối sau cắt đuôi khối trước → không chồng giờ
-        for (const e of list) {
-          const it = { id: uid(), type: 'expr', ch: e.c.id, expr: '', exprName: e.name.slice(0, 40), amt: clampN(num(e.amt, 1), 0, 1), sync: true, rest: 0, mamp: .5, blink: true, start: e.start, dur: e.dur };
-          let tr = exTracks.find(t => t.ch === e.c.id && t.items.every(x => x.start + x.dur <= it.start + 1e-6 || x.start >= it.start + it.dur - 1e-6));
-          if (!tr) { tr = { id: uid(), ch: e.c.id, items: [] }; exTracks.push(tr); }
-          tr.items.push(it); bump(it.start, it.dur);
-        }
-      }
-      for (const t of exTracks) s.tracks.push({ id: t.id, items: t.items });
-    }
-
-    /* Phụ đề đứng riêng: chữ không có giọng đọc (lời dẫn, chú thích). solo = Studio không ghi đè khi cập nhật phụ đề từ giọng đọc */
-    for (const sb of [...(rs.subtitles || rs.captions || [])].sort((p, q) => num(p.start, 0) - num(q.start, 0))) {
+    if (subsOn) for (const sb of [...(rs.subtitles || rs.captions || [])].sort((p, q) => num(p.start, 0) - num(q.start, 0))) {
       const text = String(sb.text ?? '').trim();
       if (!text) continue;
-      const who = String(sb.who ?? '').trim(), c = who ? (refs.get(who) || [...refs.values()].find(k => fold(k.name) === fold(who))) : null, nmv = c ? c.name : who;
-      const st = Math.max(0, r2(num(sb.start, 0))), dur = Math.max(.5, r2(num(sb.dur, Math.max(1.5, ctx.estDur(text, 1)))));
-      subs.push(mkSub({ text, who: nmv, nm: !!nmv, start: st, dur, solo: true })); bump(st, dur);
+      const c = sb.who !== undefined && sb.who !== null && sb.who !== '' ? ch(sb.who) : null;
+      const st = Math.max(0, r2(num(sb.start, 0))), dur = Math.max(.5, r2(num(sb.dur, Math.max(1.5, text.length * .07))));
+      putSub(mkSub(c, text, st, dur)); bump(st, dur);
     }
-    subs.sort((p, q) => p.start - q.start);
-    const subTracks = [];
-    for (const d of subs) {
-      let tr = subTracks.find(t => t.items.every(x => x.start >= d.start + d.dur - 1e-6 || x.start + x.dur <= d.start + 1e-6));
-      if (!tr) { tr = { id: uid(), subs: true, items: [] }; subTracks.push(tr); s.tracks.push(tr); }
-      tr.items.push(d); bump(d.start, d.dur);
+
+    /* 😀 Biểu cảm: mỗi nhân vật một track, các khối nối tiếp không chồng giờ (giống tab Biểu cảm của Studio). */
+    {
+      const by = new Map();
+      for (const ex of [...(rs.expressions || rs.emotions || [])].sort((p, q) => num(p.start, 0) - num(q.start, 0))) {
+        const c = ch(ex.who), q = ex.expr ?? ex.expression ?? ex.id ?? ex.name;
+        if (!c) { W.push(tag + 'biểu cảm trỏ tới nhân vật không có: “' + ex.who + '”.'); continue; }
+        const opts = exprOf.get(c.id) || [];
+        if (!opts.length) { W.push(tag + c.name + ' chưa có skin / biểu cảm — đã bỏ biểu cảm “' + q + '”.'); continue; }
+        const m = findBy(opts, q);
+        if (!m) { W.push(tag + 'không tìm thấy biểu cảm “' + q + '” của ' + c.name + ' — đã bỏ.'); continue; }
+        const L = by.get(c.id) || by.set(c.id, { prev: 0, items: [] }).get(c.id);
+        const st = Math.max(L.prev, r2(num(ex.start, 0))), dur = Math.max(.3, r2(num(ex.dur, 2)));
+        L.items.push({ id: uid(), type: 'expr', ch: c.id, expr: m.id, amt: r2(clampN(num(ex.amount ?? ex.amt, 1), 0, 1)), sync: true, rest: 0, mamp: .5, blink: true, start: st, dur });
+        L.prev = st + dur; bump(st, dur); exprCount++;
+      }
+      for (const L of by.values()) track(L.items);
     }
-    stats.expr += exprs.length; stats.subs += subs.length;
 
     for (const au of rs.audio || []) {
       const m = findBy(cat.audio, au.id || au.name);
@@ -497,5 +465,5 @@ export function normalize(raw, cat, ctx) {
     film = { logline: S(raw.logline, 300), genre: S(raw.genre, 60), hook: S(raw.hook, 300), conflict: S(raw.conflict, 300), twist: S(raw.twist, 300), theme: S(raw.theme, 300) };
     W.push(...checkFilm(raw, { humor: ctx.humor ?? 3 }));
   }
-  return { title: String((raw && raw.title) || '').slice(0, 80), scenes, warnings: W, film, stats, genClips: Object.fromEntries(genUsed) };
+  return { title: String((raw && raw.title) || '').slice(0, 80), scenes, warnings: W, film, genClips: gen.defs, exprCount, subCount };
 }

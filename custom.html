@@ -236,7 +236,7 @@ function setupScene() {
   (function tick() {
     requestAnimationFrame(tick);
     const dt = Math.min(clock.getDelta(), 0.06);
-    if (S.mixer && S.playing) { S.mixer.update(dt);  }
+    if (S.mixer && S.playing) { S.mixer.update(dt); }
     if ($('auto').checked) { S.spin = (S.spin + dt * 36) % 360; syncSpin(); }
     spinG.rotation.y = S.spin * D2R;
     followCheck();       // đồ bật "co giãn theo cơ thể" hoặc có tỉ lệ xương riêng vừa gắn / dời / xoay → áp lại

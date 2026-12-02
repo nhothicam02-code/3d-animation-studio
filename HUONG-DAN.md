@@ -296,55 +296,10 @@ Sau khi tạo cảnh:
 - Gọi API trực tiếp dùng `max_tokens` 16000 cho phim (phim dài hơn cảnh rời).
 File thay đổi: js/script-kit.js (`filmPlan`, `checkFilm`, `buildPrompt` thêm `mode/genre/humor/theme`, `normalize` trả thêm `film`), studio.html (đổi `?v=ai5`), tests/script-kit.test.mjs.
 
-### ✨ Hành động tự sáng tạo (AI tự viết tư thế trong JSON)
-Ô **✨ Cho AI tự sáng tạo hành động khi thư viện chưa có clip phù hợp** (tab Kịch bản AI, mặc định bật). Prompt dặn AI: **có clip sẵn hợp thì dùng; chỉ khi không clip nào diễn đạt đúng hành động mới tự tạo**, khai báo trong mảng `newActions` rồi gọi bằng `"clip": "<id>"` trong `actions`. Studio đọc JSON, dựng clip ngay và chạy cho **mọi nhân vật** (cùng đường retarget với clip Mixamo). Cần thêm gì ở bước nạp: không — vẫn “Sao chép prompt → dán JSON → Tạo cảnh”. Bật chế độ này prompt dài thêm ~3.700 ký tự; tắt ô tick là về prompt cũ (JSON có `newActions` khi đang tắt sẽ bị bỏ kèm cảnh báo).
-
-**Cách AI mô tả một hành động** — vài *khung tư thế* (`keys`) theo thời gian `t` (giây); Studio nội suy mượt giữa các khung, khung sau chỉ ghi phần thay đổi:
-```json
-{ "id": "chi-tay", "name": "Chỉ tay ra cửa", "dur": 2,
-  "keys": [ { "t": 0, "pose": "idle" },
-            { "t": 0.6, "pose": { "rArm": "fwd out:0.3", "rFore": "fwd out:0.3", "head": { "turn": -25 } } } ] }
-```
-- **Tay / chân = hướng** (dễ hơn góc xoay): chữ `up down fwd back left right out in` ghép bằng dấu cách, kèm trọng số `up out:0.5`, hoặc mảng `[x,y,z]` (x = trái nhân vật, y = lên, z = phía trước). Tên: `lArm rArm` (cánh tay) · `lFore rFore` (cẳng tay) · `lUp rUp` (đùi) · `lLeg rLeg` (cẳng chân). `out` / `in` tự đảo theo bên trái / phải. Cẳng không ghi = thẳng theo cánh tay / đùi.
-- **Thân / đầu / hông = góc (độ):** `torso {bend, turn, lean}` · `head {nod, turn, tilt}` · `hips {bend, turn, lean, y, x, z}` (`y`, `x`, `z` tính bằng **mét**). Bí danh hay gặp (`spine`, `neck`, `yaw`, `pitch`…) cũng được nhận.
-- `dur` 0,3–30 giây · `loop` · `repeat: N` (lặp N chu kỳ trong `dur`; `t` chỉ nằm trong **một** chu kỳ, cuối chu kỳ tự khép về khung đầu) · `ease`: `smooth` / `linear` / `hold` · `from`: `idle` / `tpose`. Mỗi hành động tối đa 24 khung. Có thể ghi định nghĩa ngay trong một mục `actions` (có `keys`) hoặc đặt `newActions` trong từng cảnh.
-- **Khuỷu và gối luôn gập đúng chiều giải phẫu** — Studio tự tính độ xoay cánh tay / đùi để bản lề đúng mặt phẳng; yêu cầu gập ngược sẽ bị giảm / duỗi thẳng thay vì bẻ sai. Góc xoay vai kẹp ±120°, đùi ±50°, gập tối đa 150°.
-- **Hông tự hạ / nâng để bàn chân thấp hơn chạm sàn** (ngồi, quỳ, bước dài tự đúng độ cao). Nhảy / bay: `"ground": false` + `hips.y`.
-- Clip tự sáng tạo chạy đúng như AI mô tả (không có bước đẩy tay / chân ra khỏi thân): tay quắp ngang ngực hay chân bắt chéo có thể xuyên thân, hãy nhờ AI chỉnh hướng tay / chân nếu thấy.
-
-Hành động tạo ra xuất hiện trong danh sách clip với dấu **✨** (nhóm “AI tự tạo”), chọn lại được cho cảnh khác. **Lưu theo dự án:** định nghĩa gọn (vài trăm byte, dạng số) nằm trong `P.genClips`; clip đầy đủ được dựng lại mỗi lần mở dự án / làm mới thư viện. Id có dạng `ai-<tên>-<mã nội dung>` nên nhập lại cùng kịch bản không tạo bản trùng. Nạp kịch bản có hành động mới sẽ in dòng “✨ Tự sáng tạo N hành động: …”.
-
-Hạn chế: chưa có ngón tay, vai, bàn tay, mắt (giữ tư thế nghỉ; bàn chân phẳng theo sàn trừ khi ghi `lFoot` / `rFoot` là số độ); không IK bàn chân nên đi bộ tại chỗ sẽ “trượt” như clip tại chỗ; không biết đồ vật / ghế trong cảnh (ngồi xuống ghế thì AI phải tự khớp độ cao bằng `hips.y`). AI đoán hướng tay có thể chưa trúng chỗ cần chạm (gãi đầu, chạm cằm) — xem lại rồi nhờ AI chỉnh “rArm …” hoặc chỉnh khối clip trên timeline.
-File thay đổi: js/pose-gen.js (MỚI), js/script-kit.js (`genRules`, `buildPrompt` thêm `gen`, `normalize` nhận `newActions` và trả `genClips`), studio.html (ô tick, `genReg` / `genRegAll`, đổi `?v=ai7`), tests/pose-gen.test.mjs (MỚI), tests/script-kit.test.mjs. Kiểm thử không cần trình duyệt: `node tests/pose-gen.test.mjs` và `node tests/script-kit.test.mjs`.
-
 ### Giới hạn
-- AI sắp đặt bằng những gì bạn có (nhân vật, clip, FX, âm thanh); chuyển động mới chỉ có khi bật **✨ tự sáng tạo hành động** (mục trên) và chỉ ở mức tư thế thân / tay / chân / đầu.
+- AI chỉ **sắp đặt** bằng những gì bạn có (nhân vật, clip, FX, âm thanh); nó không tự tạo chuyển động mới.
 - Camera chỉ nhắm vào nhân vật (clip camera hiện có).
 - Logic nằm ở `js/script-kit.js`, có test: `node tests/script-kit.test.mjs`.
-
-## 😀 Biểu cảm & 💬 Phụ đề trong kịch bản AI (JSON)
-
-Mỗi cảnh trong JSON nhận thêm 3 thứ (đều tùy chọn, kịch bản cũ không đổi):
-
-```json
-"speech": [ { "who": "A", "text": "Xin chào!", "start": 0.2, "expr": "Vui" },
-            { "who": "B", "text": "Ồn quá…",  "start": 3,   "sub": false } ],
-"expressions": [ { "who": "B", "expr": "Giận", "start": 0.5, "dur": 2 } ],
-"subtitles":   [ { "who": "", "text": "Sáng hôm sau…", "start": 6, "dur": 2 } ]
-```
-- **`speech[].expr`** — biểu cảm của người nói, bắt đầu cùng câu thoại và kéo dài hết câu (+0,2 giây).
-- **`expressions`** — đổi biểu cảm khi nhân vật im lặng / phản ứng: `who` (ref nhân vật), `expr` (tên biểu cảm), `start`, `dur` (mặc định 2 giây). Hai khối của cùng một nhân vật mà chồng giờ thì khối sau cắt đuôi khối trước; hết khối, mặt giữ biểu cảm cuối cho tới khối kế (như clip biểu cảm thường). Chấp nhận thêm khóa `emotions`, `expression`, `emotion`.
-- **Phụ đề tự động cho mọi `speech`** — Studio tạo sẵn khối 💬 Phụ đề (tên người nói + lời thoại, đúng kiểu chữ / hiệu ứng đang chọn ở tab Nguồn) gắn với khối Giọng đọc, nên “💬 Tự tạo / cập nhật phụ đề” sau này chỉ cập nhật chứ không tạo trùng. Muốn một câu không hiện phụ đề: `"sub": false`.
-- **`subtitles`** — chữ KHÔNG có giọng đọc (lời dẫn, chú thích thời gian / địa điểm, tiếng động). `who` để trống = không hiện tên. Không ghi `dur` thì tự tính theo độ dài chữ (tối thiểu 1,5 giây). Loại này được đánh dấu `solo` nên nút cập nhật phụ đề không ghi đè.
-
-**Tên biểu cảm tra thế nào.** Prompt có thêm mục **DANH SÁCH BIỂU CẢM** (tên biểu cảm của mọi skin trong Kho skin, bỏ trùng; chưa có skin nào thì dùng bộ chuẩn Bình thường · Vui · Buồn · Giận · Ngạc nhiên · Cười lớn · Khóc · Nhắm mắt). Id biểu cảm riêng từng skin nên Studio chỉ ghi **tên** lúc nạp JSON, rồi tra id trong skin của đúng nhân vật khi cảnh dựng xong: khớp theo id → tên đúng → tên chứa → từ đồng nghĩa không dấu (`happy`, `cười` → Vui; `angry` → Giận; `surprised` → Ngạc nhiên…). Skin không có biểu cảm đó → báo “⚠ Skin không có biểu cảm …”, khối giữ trống để bạn chọn lại ở tab 😀 Biểu cảm; nhân vật chưa gắn skin thì khối chưa có tác dụng.
-
-Lưu ý: phụ đề tự tạo dùng độ dài ước lượng theo số chữ. Sau khi “🎙 Tạo giọng & căn lại”, bấm “💬 Tự tạo / cập nhật phụ đề” để phụ đề khớp độ dài giọng thật (phụ đề `subtitles` đứng riêng thì giữ nguyên giờ).
-File thay đổi: js/script-kit.js (`SCHEMA`, `FILM_SCHEMA`, `buildCatalog` thêm `exprs`, `matchExpr`, `normalize` trả thêm `stats`), studio.html (`aiCat` / `aiExprWarm`, `exprFix`, `autoSubs` bỏ qua phụ đề `solo`, đổi `?v=ai8`), tests/script-kit.test.mjs, vi-du-kich-ban-tu-sang-tao.json (ví dụ có biểu cảm + phụ đề).
-
-## Đã bỏ: Chống xuyên thịt
-
-Tính năng “Chống xuyên thịt” (`js/pose-guard.js`) đã bị gỡ hoàn toàn: không còn đẩy tay / chân ra khỏi thân sau mỗi khung hình, không còn ô tick ở tab Phim (Studio) và cạnh nút Lặp (Custom), file `js/pose-guard.js` và `tests/pose-guard.test.mjs` đã xóa. Clip chạy nguyên bản như dữ liệu xương. Va chạm vải / tóc với thân (js/cloth-physics.js, js/strand-core.js) là phần khác và giữ nguyên.
 
 ## Chế độ 2D nét vẽ (Studio)
 
@@ -374,3 +329,33 @@ Trong Studio, nhân vật dùng tư thế này khi chưa có clip hành động 
 
 Thư mục `library/animations/` có 6 clip tạo sẵn (danh mục Idle, xương Mixamo nên retarget cho mọi nhân vật như clip Mixamo thường): *Đứng thở · tay thả tự nhiên*, *dồn trọng tâm*, *chắp tay trước bụng*, *Nói chuyện · nhẹ nhàng (một tay)*, *sôi nổi (hai tay)*, *Đứng nghe · gật đầu nhẹ*. Danh sách nằm ở `library/sample-animations.json`; Custom nhân vật và Studio tự gộp vào danh sách clip (không cần sửa `manifest.json`, id trùng thì bỏ qua). Muốn dùng làm tư thế mặc định: Custom nhân vật → chọn clip → 🔁 Lặp clip đang chọn. Clip chạy lặp mượt (khung cuối = khung đầu), chưa có chuyển động ngón tay.
 
+## 💬😀 Kịch bản AI: phụ đề và biểu cảm trong JSON
+
+Mỗi cảnh trong JSON có thêm:
+- `"speech": [{ "who": "A", "text": "...", "start": 1 }]` → Studio tạo **khối giọng đọc** và **tự tạo luôn một khối phụ đề** (tên người nói + lời thoại, kiểu chữ lấy từ cài đặt phụ đề của Studio). Phụ đề gắn với giọng (`from`), nên sau khi bấm “🎙 Tạo giọng & căn lại” hãy bấm “💬 Tự tạo / cập nhật phụ đề” ở tab Nguồn để phụ đề khớp giờ giọng thật.
+- `"subtitles": [{ "who": "A", "text": "Sáng hôm sau…", "start": 0, "dur": 3 }]` → chú thích / lời dẫn không có giọng đọc (`who` bỏ trống = không hiện tên). Các dòng chồng giờ tự xếp sang track phụ đề khác.
+- `"expressions": [{ "who": "A", "expr": "<id hoặc tên biểu cảm>", "start": 0, "dur": 3 }]` → đổi nét mặt theo cảm xúc. Chỉ có khi nhân vật Custom đã gắn skin có biểu cảm (danh sách biểu cảm được đưa vào prompt cho đúng nhân vật); nhân vật chưa có skin thì AI không viết mục này.
+- Tắt phụ đề tự động: truyền `subs: false` cho `SKIT.normalize` (ctx).
+- Test: `node tests/script-kit.test.mjs`.
+
+## ✨ Kịch bản AI: tự sáng tạo hành động (xương cả cơ thể)
+
+Tab **Kịch bản AI** có ô **“Hành động của nhân vật”**:
+
+| Chế độ | AI làm gì |
+|---|---|
+| 📚 Chỉ dùng clip có sẵn | Như cũ: chỉ chọn clip trong thư viện. |
+| ✨ Ưu tiên clip có sẵn · thiếu thì tự sáng tạo (mặc định) | AI phân tích nội dung → có clip thật sự khớp thì dùng, **không có thì tự thiết kế** chuyển động. |
+| 🎨 AI tự sáng tạo toàn bộ | Không gửi danh sách clip thư viện (prompt nhẹ hơn); mọi hành động do AI thiết kế. Hành động đã tạo trước đó trong phim vẫn được liệt kê để dùng lại. |
+
+**AI viết gì.** Ngoài `scenes`, JSON có thêm khối `customActions`. Mỗi hành động là các **key** (tư thế) theo thời gian; mỗi key ghi **góc (độ)** của các khớp: `hips`, `spine`, `spine1`, `spine2`, `neck`, `head`, `lSho`/`rSho`, `lArm`/`rArm`, `lFore`/`rFore`, `lHand`/`rHand`, `lUp`/`rUp`, `lLeg`/`rLeg`, `lFoot`/`rFoot` (20 xương), cộng `root` (`x`, `z`, `lift`). Trong cảnh, `actions[].clip` trỏ tới `id` của hành động đó (hoặc viết thẳng `"custom": {…}` trong action). Quy ước góc chi tiết nằm sẵn trong prompt (hàm `actionGuide` ở `js/action-kit.js`): VD tay `elev` 0 = buông, 90 = ngang, 180 = giơ trời; `az` 0 = ra trước, 90 = dạng ra bên; gối `bend` 90 = gập vuông; `hips.bend −90` = nằm ngửa.
+
+**Studio chạy thẳng.** Bấm “Tạo cảnh từ JSON” → Studio kiểm tra từng hành động (kẹp góc theo giới hạn cơ thể người, bỏ xương / tham số lạ và báo cảnh báo), lưu **định nghĩa gọn** vào dự án (`P.genClips`, vài KB mỗi hành động) rồi dựng clip xương khi phát / xuất video. Hành động hiện chung danh sách clip với dấu ✨ — chọn, thay thế, kéo dài, lặp như clip thường, và dùng lại cho nhân vật khác (retarget như clip thư viện). Nhập lại cùng kịch bản thì dùng lại hành động cũ; cùng `id` nhưng nội dung khác thì thêm `-2`, `-3`… không ghi đè.
+
+**Tự chạm sàn.** Mỗi khung, Studio dựng khung xương theo tỉ lệ Mixamo, tìm điểm thấp nhất (chân, mông, lưng, tay…) rồi tịnh tiến hông cho vừa chạm sàn: ngồi, quỳ, ngồi xổm, nằm, chống tay đều đúng độ cao, không bay / không lún. Muốn nhảy thì khai `root.lift` (mét). Đặt `"ground": false` trong hành động để tắt tự chạm sàn.
+
+**Nội suy.** Mặc định `flow` (mượt liên tục, không vọt qua giá trị key); mỗi key có thể đặt `ease`: `smooth` · `linear` · `in` · `out` · `back` (vọt nhẹ) · `hold` (giữ dáng rồi bật). `loop: true` tự khép vòng cho liền mạch. Tham số không ghi bắt đầu từ dáng đứng thả lỏng.
+
+**Giới hạn.** Chưa có ngón tay, mặt (biểu cảm vẫn dùng tab Skin & biểu cảm) và không có chạm vật thể (cầm đồ, ngồi lên ghế bằng mô hình): chân vẫn chạm **sàn**, nên ngồi ghế cao thì đặt ghế khớp độ cao hông hoặc chỉnh `root.lift`. Tối đa 24 hành động / kịch bản, 48 key / hành động, 30 giây / hành động. Chất lượng chuyển động phụ thuộc AI: nếu dáng lạ, xem cảnh báo sau khi tạo rồi nhờ AI sửa key tương ứng.
+
+Test: `node tests/action-kit.test.mjs` (quy ước trục, đối chiếu với clip thư viện, chạm sàn, nội suy, nối vào kịch bản).
