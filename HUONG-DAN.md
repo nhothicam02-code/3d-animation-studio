@@ -89,6 +89,9 @@ File: js/skin-kit.js (MỚI), skins.html (MỚI), custom.html, studio.html, libr
 - **Độ bóng** −100…+100: > 0 giảm roughness + tăng phản chiếu môi trường (bóng hơn); < 0 tăng roughness và giảm phản chiếu môi trường / metalness / clearcoat / specular (lì hơn; −100 = hết bóng). 0 = như model gốc.
 - **Kim loại** −100…+100: −100 = không kim loại (metalness 0), 0 = như model gốc, +100 = kim loại hoàn toàn (metalness 1). Three.js giới hạn 0–1 nên model gốc đã =1 chỉ giảm xuống được.
 - **IOR (chiết suất)** 1.00…2.33: 1.50 = như model gốc. Quyết định độ phản xạ bề mặt của vật liệu không kim loại (F0 = ((IOR−1)/(IOR+1))²: 1.5 → 4%, 2.0 → 11%, 2.33 → 16%; 1.0 → không phản xạ). Vật liệu kim loại gần như không đổi. Material có sẵn `ior` (MeshPhysicalMaterial) thì đặt thẳng, còn MeshStandardMaterial thì thay hằng F0 trong shader bằng uniform (kéo mượt, không biên dịch lại). Về 1.50 là trả lại giá trị gốc của model.
+- **Riêng từng món đồ**: chọn món (hoặc bấm vào món trên màn hình) → mục “✨ Độ bóng · kim loại · IOR · độ đục” trong bảng *Chỉnh mảnh đã chọn*. Áp dụng cả bộ, lưu vào `items[].finish` = `{gloss, metal, alpha, ior}`; bấm “↺ Về mặc định” để trả về như model gốc. Studio dùng lại đúng thông số.
+- **Riêng skin**: chọn skin ở mục Skin → “✨ … của skin”. Chỉ áp lên material mà skin gắn vào (ghi đè phần chỉnh chung của thân), lưu vào `skin.finish`. Đổi sang skin khác thì thông số riêng này được đặt lại.
+- Thứ tự áp: thân gốc (chung) → skin (đè lên material của skin) → từng món đồ (chỉ vật liệu của món đó). Code dùng chung nằm ở `js/finish-kit.js`.
 - **Độ đục (alpha)** 0…100%: 100 = như model gốc, giảm dần là trong suốt dần (nhân với opacity gốc, tự bật transparent). Vật trong suốt chồng nhau có thể sắp xếp lớp chưa hoàn hảo.
 - **Độ tương phản** −100…+100: kéo giãn / co màu albedo (texture × màu) quanh xám trung bình (×3 ở +100, ×⅓ ở −100). Chạy trên GPU qua uniform nên kéo thanh trượt mượt, không biên dịch lại shader.
 - **Áp lên material**: mặc định mọi material của thân; hoặc chọn một material riêng (ví dụ chỉ áo / chỉ da).
@@ -297,3 +300,21 @@ File thay đổi: js/script-kit.js (`filmPlan`, `checkFilm`, `buildPrompt` thêm
 - AI chỉ **sắp đặt** bằng những gì bạn có (nhân vật, clip, FX, âm thanh); nó không tự tạo chuyển động mới.
 - Camera chỉ nhắm vào nhân vật (clip camera hiện có).
 - Logic nằm ở `js/script-kit.js`, có test: `node tests/script-kit.test.mjs`.
+
+## Chế độ 2D nét vẽ (Studio)
+
+Biến cả khung hình (nền + nhân vật) thành tranh vẽ tay 2D: tô màu phẳng theo mức sáng, viền mực quanh vật thể, nét run nhẹ và hạt giấy.
+
+- Thêm: Studio › Hiệu ứng › nhóm “Màn hình (điện ảnh)” › **✏️ 2D nét vẽ (hoạt hình tay)**, hoặc nút “✏️ 2D nét vẽ” trong phần hiệu ứng ống kính của clip camera. Là một khối trên timeline: kéo dài / ngắn để chọn đoạn video muốn thành 2D; “Hiện dần / Tắt dần” để chuyển mượt 3D ↔ 2D.
+- **Cường độ** = mức pha giữa 3D và 2D (1 = hoàn toàn 2D). Các thanh: độ đậm và độ dày nét viền (px ở 1080p), số mức tô màu (2–10; ít mức = giống tranh cắt giấy), độ phẳng màu (0 giữ bóng 3D), độ mềm mép giữa các mức, độ rực màu, hạt giấy / nét bút chì, run nét vẽ tay, nhịp vẽ lại nét (khung/giây; 12 = kiểu hoạt hình vẽ tay, 0 = đứng yên). Màu nét chọn được (mặc định nâu đen).
+- Chạy chung đường hậu kỳ với “Mờ ảo” và “Biến dạng không khí” trong `js/env-kit.js` nên áp cho cả xem trước, chụp ảnh và xuất video; viền đen / nhiễu hạt / tối viền vẫn chạy sau cùng. Nét viền tính từ khác biệt màu giữa các điểm ảnh lân cận (không dùng depth), nên chỗ hai vùng cùng màu và cùng độ sáng sẽ không có nét. Dùng nhiều khối 2D chồng nhau thì khối đậm nhất thắng.
+- Mẹo: model sáng đều + màu tương phản rõ cho nét viền sạch nhất; nền ảnh nhiều chi tiết nhỏ sẽ ra nhiều nét, giảm “Độ đậm nét viền” hoặc tăng “Hạt giấy” nếu thấy rối.
+
+## Kịch bản AI: góc quay đa dạng
+
+Mỗi khối `camera` trong JSON AI ngoài `shot` (wide / medium / close / xclose) còn nhận: `angle` (eye, low, high, quarterL, quarterR, profileL, profileR, backL, backR, back) hoặc số `yaw` (−180…180) và `height` (−1…1); `fov` (15–90); `amount` (0–2, độ mạnh của `move`). Các trường này khớp với “Góc ngang / Độ cao camera / FOV” của clip camera trong Studio. Camera vẫn bám vào nhân vật (`target`) nên AI không cần đưa tọa độ. Prompt yêu cầu 2–4 khối camera mỗi cảnh, hai khối liền nhau phải khác cỡ cảnh hoặc góc. “Góc tự do” (`free`) cố ý không đưa cho AI vì cần tọa độ thế giới tuyệt đối; muốn dùng thì chỉnh tay trong Studio.
+
+## Camera Đặc tả ghim vào mắt
+
+Clip camera cỡ **Đặc tả** giờ nhắm và tiến vào (push / vertigo / orbit…) quanh **mắt** thay vì đỉnh đầu. Điểm mắt lấy từ xương mắt của model (tên có “eye”, bỏ qua lông mày / mi / target) và lấy trung bình hai mắt; model không có xương mắt (vd. Mixamo) thì ước lượng = xương đầu + 38% chiều cao đầu (`EYEK` trong `studio.html`, tăng / giảm nếu mắt hay lệch). Các cỡ cảnh khác giữ nguyên. Thanh mới **“Dời khung (− xuống, + lên)”** (`pin`) đẩy cả điểm nhắm lên / xuống theo chiều cao khung hình, dùng để tinh chỉnh khi ước lượng chưa trúng mắt; khác “Độ cao camera” (`hgt`) chỉ nâng / hạ máy quay.
+

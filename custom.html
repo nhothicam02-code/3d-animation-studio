@@ -130,6 +130,7 @@ details.pc[open]>summary{border-bottom:1px solid var(--line)}
  <h2>Skin <small id="skinCount"></small> <button id="skinReload" class="quiet" style="float:right;padding:3px 8px;font-size:11px;text-transform:none" title="Tải lại danh sách skin từ kho">↻ Tải lại</button></h2>
  <div class="field"><label>Skin (ảnh trong Kho › Skin &amp; biểu cảm)</label><select id="skinSel"></select></div>
  <div class="field" id="skinMatRow"><label>Áp lên material</label><select id="skinMat"></select></div>
+ <details class="field hide" id="skinFinRow"><summary style="cursor:pointer;font-weight:700;font-size:13px">✨ Độ bóng · kim loại · IOR · độ đục của skin <small id="skinFinTag" style="color:var(--muted,#9aa0b4);font-weight:400"></small></summary><div id="skinFinHost" style="margin-top:8px"></div><div class="note">Chỉ áp lên material mà skin gắn vào, ghi đè phần chỉnh chung của thân. Mặc định = dùng thông số thân.</div></details>
  <div class="field" id="skinPrevRow"><label>Xem thử biểu cảm (chỉ để xem, không lưu)</label><select id="skinPrev"></select></div>
  <div class="note" id="skinNote">Chọn “Mặc định” để dùng texture gốc của model. Biểu cảm của skin được gắn lên timeline ở Studio.</div>
  <div class="row"><a href="./skins.html" target="_blank" style="font-size:12px">🎨 Quản lý skin &amp; biểu cảm →</a></div>
@@ -147,6 +148,7 @@ details.pc[open]>summary{border-bottom:1px solid var(--line)}
   <div class="grid3"><div><div class="axis">X</div><input type="number" id="rx" step="0.5" value="0"></div><div><div class="axis">Y</div><input type="number" id="ry" step="0.5" value="0"></div><div><div class="axis">Z</div><input type="number" id="rz" step="0.5" value="0"></div></div>
   <div class="row" style="margin-top:10px"><div><label>Tỉ lệ</label><input type="number" id="sc" step="0.01" min="0.01" value="1"></div><div><label>Màu chính</label><input type="color" id="col1"></div><div><label>Màu phụ</label><input type="color" id="col2"></div></div>
   <div class="row" style="margin-top:10px"><div style="flex:2"><label>Blend màu (đồ thư viện / nhập) <span id="blendVal">0%</span></label><input type="range" id="blend" min="0" max="100" step="1" value="0"></div><div><label>Kiểu</label><select id="blendMode"><option value="mix">Pha trộn</option><option value="multiply">Nhân màu</option></select></div></div>
+  <details class="field" style="margin-top:10px"><summary style="cursor:pointer;font-weight:700;font-size:13px">✨ Độ bóng · kim loại · IOR · độ đục <small id="itemFinTag" style="color:var(--muted,#9aa0b4);font-weight:400"></small></summary><div id="itemFinHost" style="margin-top:8px"></div><div class="note">Riêng món / bộ đang chọn (áp dụng cả bộ). Về mặc định = như model gốc. Lưu cùng nhân vật, Studio dùng lại đúng thông số này.</div></details>
   <div class="row" style="margin-top:10px"><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="vP" checked> Hiện mảnh</label><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="vG" checked> Hiện cả bộ</label></div>
   <div class="field" style="margin-top:10px"><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="followBody"> 📐 Co giãn theo cơ thể gốc (áp dụng cả bộ)</label><div id="followNote" style="font-size:11px;color:var(--muted,#9aa0b4);margin-top:4px"></div>
     <div id="ownShapeBox" class="hide" style="margin-top:8px"><details open><summary style="cursor:pointer;font-weight:700;font-size:13px;margin:4px 0 8px">🧬 Tỉ lệ xương riêng của món này <small id="ownCount" style="color:var(--muted,#9aa0b4);font-weight:400"></small></summary><div id="ownShapeHost"></div></details></div></div>
@@ -178,7 +180,7 @@ import * as THREE from 'three';
 import * as M from './js/model-loader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mapClip} from './js/retarget.js';
-import * as K from './js/character-kit.js';
+import * as K from './js/character-kit.js?v=fin5';
 import * as SK from './js/skin-kit.js?v=fin5';
 import * as BS from './js/body-shape.js?v=shape2';
 
@@ -363,6 +365,22 @@ function deleteGroup(id) {
 }
 
 /* ---------------- Bộ chỉnh ---------------- */
+
+/* ---------------- Bảng thông số riêng (item / skin): độ bóng · kim loại · IOR · độ đục ---------------- */
+function mountFinishPanel(host, tagEl, get, set, onChange) {
+  const defs = [['gloss', 'Độ bóng', -100, 100, 0, v => (v > 0 ? '+' : '') + v], ['metal', 'Kim loại', -100, 100, 0, v => (v > 0 ? '+' : '') + v],
+    ['ior', 'IOR (chiết suất)', 100, 233, 150, v => (v / 100).toFixed(2)], ['alpha', 'Độ đục', 0, 100, 100, v => v + '%']];
+  host.innerHTML = defs.map(d => '<div class="row"><div style="flex:1"><label>' + d[1] + ' <span data-v="' + d[0] + '"></span></label><input type="range" data-k="' + d[0] + '" min="' + d[2] + '" max="' + d[3] + '" step="1" value="' + d[4] + '"></div></div>').join('') +
+    '<div class="row"><button type="button" data-reset style="flex:1">↺ Về mặc định (như gốc)</button></div>';
+  const inp = k => host.querySelector('[data-k="' + k + '"]'), lab = k => host.querySelector('[data-v="' + k + '"]');
+  const paint = () => { for (const d of defs) lab(d[0]).textContent = d[5](+inp(d[0]).value); if (tagEl) tagEl.textContent = SK.cleanItemFinish(get()) ? '· đã chỉnh' : ''; };
+  const sync = () => { const f = SK.cleanItemFinish(get()) || SK.defaultItemFinish(); for (const d of defs) inp(d[0]).value = Math.round(f[d[0]] * 100); paint(); };
+  const read = () => ({gloss: inp('gloss').value / 100, metal: inp('metal').value / 100, ior: inp('ior').value / 100, alpha: inp('alpha').value / 100});
+  host.oninput = e => { if (!e.target.dataset.k) return; set(read()); paint(); onChange(); };
+  host.querySelector('[data-reset]').onclick = () => { set(null); sync(); onChange(); };
+  return {sync};
+}
+let itemFin = null;
 function fillEditor() {
   const {g, p} = curSel(), bodySel = isBodySel();
   $('bodyEditor').classList.toggle('hide', !bodySel); $('itemEditor').classList.toggle('hide', bodySel);
@@ -385,6 +403,8 @@ function fillEditor() {
     'Bỏ tick: đồ không theo thân gốc, chỉ co giãn các xương / vùng bạn chỉnh riêng ở bảng bên dưới; thân và đồ khác không đổi.';
   mountOwn(g, canFollow);
   fillPhys(g);
+  if (!itemFin) itemFin = mountFinishPanel($('itemFinHost'), $('itemFinTag'), () => curSel().g && curSel().g.finish, v => { const gg = curSel().g; if (gg) { if (v) gg.finish = v; else delete gg.finish; } }, () => { const gg = curSel().g; if (gg) gg.pieces.forEach(q => K.applyPiece(gg, q)); dirty(); });
+  itemFin.sync();
 }
 /* ---------------- Tỉ lệ xương RIÊNG của món (group.shape) — dùng khi KHÔNG tick "Co giãn theo cơ thể" ---------------- */
 let ownUi = null;
@@ -409,7 +429,7 @@ const TONES = [['#ffe3d0', 'Rất sáng'], ['#f6d0b8', 'Sáng'], ['#e8b894', 'T�
 function applyToneNow() {
   if (!S.model) return;
   try { SK.applyTone(S.model, S.tone); } catch (e) { console.warn('Màu da:', e); }
-  try { SK.applyFinish(S.model, S.finish); } catch (e) { console.warn('Độ bóng / tương phản:', e); }
+  try { SK.applyFinish(S.model, S.finish, S.skin); } catch (e) { console.warn('Độ bóng / tương phản:', e); }
 }
 function fillBodyEditor() {
   $('bodyLabel').value = 'Cơ thể gốc' + (S.base ? ' · ' + M.stripExt(S.base) : '');
@@ -735,7 +755,7 @@ async function loadSaved(id) {
   if (!doc || !Array.isArray(doc.items)) throw Error('Không đọc được dữ liệu nhân vật.');
   // dọn đồ cũ
   S.groups.forEach(g => g.pieces.forEach(K.unmountPiece));
-  S.groups = doc.items; S.sel = {g: BODY}; S.charId = doc.id || id; S.skin = {id: (doc.skin && doc.skin.id) || '', mat: (doc.skin && doc.skin.mat) || ''}; S.skinPrev = ''; S.hiddenMeshes = new Set(Array.isArray(doc.hiddenMeshes) ? doc.hiddenMeshes : []);
+  S.groups = doc.items; S.sel = {g: BODY}; S.charId = doc.id || id; S.skin = {id: (doc.skin && doc.skin.id) || '', mat: (doc.skin && doc.skin.mat) || '', finish: (doc.skin && doc.skin.finish) || null}; S.skinPrev = ''; S.hiddenMeshes = new Set(Array.isArray(doc.hiddenMeshes) ? doc.hiddenMeshes : []);
   S.body = JSON.parse(JSON.stringify(BS.cleanShape(doc.body || {})));   // tỉ lệ cơ thể đã lưu
   S.finish = {...SK.defaultFinish(), ...(SK.cleanFinish(doc.finish) || {})};
   S.tone = {...SK.defaultTone(), ...(SK.cleanTone(doc.tone) || {})};   // màu da đã lưu
@@ -781,6 +801,7 @@ $('charName').oninput = dirty;
 
 
 /* ---------------- Skin: ảnh texture + biểu cảm lấy từ Kho › Skin & biểu cảm ---------------- */
+let skinFin = null;
 function skinUI() {
   const sk = S.skins.find(x => x.id === S.skin.id);
   $('skinCount').textContent = S.skins.length ? '(' + S.skins.length + ')' : '';
@@ -793,7 +814,9 @@ function skinUI() {
   $('skinPrev').innerHTML = '<option value="">— Chỉ skin nền —</option>' + (sk ? sk.expressions.map(e => '<option value="' + esc(e.id) + '">' + esc(e.name) + '</option>').join('') : '');
   $('skinPrev').value = sk && sk.expressions.some(e => e.id === S.skinPrev) ? S.skinPrev : '';
   const on = !!sk;
-  $('skinMatRow').classList.toggle('hide', !on); $('skinPrevRow').classList.toggle('hide', !on);
+  $('skinMatRow').classList.toggle('hide', !on); $('skinPrevRow').classList.toggle('hide', !on); $('skinFinRow').classList.toggle('hide', !on);
+  if (!skinFin) skinFin = mountFinishPanel($('skinFinHost'), $('skinFinTag'), () => S.skin.finish, v => { if (v) S.skin.finish = v; else delete S.skin.finish; }, () => { applyToneNow(); dirty(); });
+  skinFin.sync();
   $('skinNote').textContent = !S.skins.length ? 'Kho chưa có skin nào — thêm ở trang “Skin & biểu cảm”, rồi bấm “↻ Tải lại”.' :
     S.skin.id && !sk ? 'Skin này đã bị xóa khỏi kho — chọn skin khác hoặc “Mặc định”.' :
     on ? (sk.base ? 'Ảnh nền của skin được ghép vào material đã chọn. Biểu cảm gắn ở Studio.' : 'Skin này chưa có ảnh nền — thêm ở trang Skin & biểu cảm.') : 'Chọn “Mặc định” để dùng texture gốc của model. Biểu cảm của skin được gắn lên timeline ở Studio.';
@@ -808,11 +831,11 @@ function applySkin() {
   );
 }
 $('skinSel').onchange = e => {
-  S.skin.id = e.target.value; S.skinPrev = '';
+  S.skin.id = e.target.value; S.skinPrev = ''; delete S.skin.finish;   // thông số riêng thuộc về skin cũ → skin mới bắt đầu từ mặc định
   if (S.skin.id && !S.skin.mat) S.skin.mat = SK.guessMaterial(S.mats);
-  skinUI(); applySkin(); dirty();
+  skinUI(); applySkin(); applyToneNow(); dirty();
 };
-$('skinMat').onchange = e => { S.skin.mat = e.target.value; applySkin(); dirty(); };
+$('skinMat').onchange = e => { S.skin.mat = e.target.value; applySkin(); applyToneNow(); dirty(); };
 $('skinPrev').onchange = e => { S.skinPrev = e.target.value; applySkin(); };
 $('skinReload').onclick = async () => {
   try { S.skins = await SK.loadSkins(); } catch (e) { S.skins = []; }

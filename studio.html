@@ -64,12 +64,12 @@ import * as M from './js/model-loader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {clone as skClone} from 'three/addons/utils/SkeletonUtils.js';
 import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
-import * as K from './js/character-kit.js?v=phys13';
-import * as FX from './js/fx-kit.js';
-import * as SKIT from './js/script-kit.js?v=ai5';
+import * as K from './js/character-kit.js?v=phys14';
+import * as FX from './js/fx-kit.js?v=toon1';
+import * as SKIT from './js/script-kit.js?v=ai6';
 import * as SK from './js/skin-kit.js?v=fin5';
 import * as BS from './js/body-shape.js?v=shape2';
-import * as ENVK from './js/env-kit.js?v=pzoom3';
+import * as ENVK from './js/env-kit.js?v=toon1';
 const $=id=>document.getElementById(id),KEY='3dis.projects',LW=130,esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').toLowerCase().replace(/^.*:/,'').replace(/^mixamorig/,'').replace(/[^a-z0-9]/g,'');
 const groups={hips:['pelvis','hip'],spine:['spine0','spine01'],spine1:['spine02','chest'],spine2:['spine03','upperchest'],neck:['neck1'],headTop:['headtopend'],lSho:['leftshoulder','leftclavicle','lshoulder','lclavicle'],rSho:['rightshoulder','rightclavicle','rshoulder','rclavicle'],lArm:['leftarm','leftupperarm','lupperarm','larm'],rArm:['rightarm','rightupperarm','rupperarm','rarm'],lFore:['leftforearm','leftlowerarm','lforearm','llowerarm'],rFore:['rightforearm','rightlowerarm','rforearm','rlowerarm'],lHand:['lefthand','lhand'],rHand:['righthand','rhand'],lUp:['leftupleg','leftthigh','leftupperleg','lthigh','lupleg','lupperleg'],rUp:['rightupleg','rightthigh','rightupperleg','rthigh','rupleg','rupperleg'],lLeg:['leftleg','leftlowerleg','leftcalf','leftshin','lcalf','lshin','llowerleg'],rLeg:['rightleg','rightlowerleg','rightcalf','rightshin','rcalf','rshin','rlowerleg'],lFoot:['leftfoot','lfoot'],rFoot:['rightfoot','rfoot']};
@@ -257,7 +257,7 @@ async function dressCustom(o,ch,mats,my){
  const rig=K.buildRig(o),groups=JSON.parse(JSON.stringify(doc.items)),res={wrap,warn,ver:doc.updatedAt||''};
  BS.bindBodyFrame(o,rig);{const sh=doc.body;if(sh&&!BS.isShapeEmpty(sh)){try{BS.applyBodyShape(o,rig,sh)}catch(e){warn.push('Tỉ lệ cơ thể: '+e.message)}}}   // chỉnh tỉ lệ thân TRƯỚC khi gắn đồ: chỉ thân gốc bị biến dạng, đồ mặc giữ nguyên
  try{SK.applyTone(o,doc.tone)}catch(e){warn.push('Màu da: '+e.message)}   // màu da đã lưu ở Custom: áp trước skin và trước khi gắn đồ (chỉ thấy material thân gốc)
- try{SK.applyFinish(o,doc.finish)}catch(e){warn.push('Độ bóng / tương phản: '+e.message)}   // độ bóng + tương phản đã lưu ở Custom (cũng chỉ thấy material thân gốc)
+ try{SK.applyFinish(o,doc.finish,doc.skin)}catch(e){warn.push('Độ bóng / tương phản: '+e.message)}   // độ bóng + tương phản đã lưu ở Custom (cũng chỉ thấy material thân gốc)
  if(doc.skin&&doc.skin.id){try{res.skin=SK.createSkinRuntime(o,doc.skin,await ldTimed('danh sách skin',getSkins))}catch(e){warn.push('Skin: '+e.message)}}   // trước khi gắn đồ: chỉ thấy material model gốc
  for(const g of groups)for(const p of g.pieces||[]){
   p.pos=p.pos||[0,0,0];p.rot=p.rot||[0,0,0];p.scale=p.scale||1;
@@ -599,14 +599,14 @@ function addFx(id,over,st0){const s=sc(),d=FX.FX[id];if(!d)return;const st=snap(
 const CAMSH=[['wide','Toàn cảnh','🧍'],['medium','Trung cảnh','🙂'],['close','Cận cảnh','😀'],['xclose','Đặc tả','👁'],['free','Tự do','🖐']],
  CAMMV=[['none','Đứng yên'],['push','Tiến vào (push in)'],['pull','Lùi ra (pull out)'],['orbL','Quay quanh sang trái'],['orbR','Quay quanh sang phải'],['up','Cẩu lên (crane up)'],['down','Hạ xuống (crane down)'],['truckL','Trượt ngang sang trái'],['truckR','Trượt ngang sang phải'],['vertigo','Dolly zoom (Vertigo)']],
  CAMFX=[['none','Không rung'],['handheld','Cầm tay (nhẹ)'],['shake','Rung mạnh'],['sway','Đung đưa'],['pulse','Nhịp tim (zoom nhấp)'],['drift','Trôi chậm']],
- CAMLENS=[['letterbox','▬ Viền đen điện ảnh'],['vignette','◉ Tối viền'],['grain','▒ Nhiễu hạt phim'],['tint','🎨 Phủ màu']];
+ CAMLENS=[['letterbox','▬ Viền đen điện ảnh'],['vignette','◉ Tối viền'],['grain','▒ Nhiễu hạt phim'],['tint','🎨 Phủ màu'],['toon','✏️ 2D nét vẽ']];
 const camObjs=s=>[...s.chars.map(c=>({id:c.id,name:c.name||c.file||'Nhân vật',ic:'🧍'})),...(s.props||[]).map(c=>({id:c.id,name:c.name||'Mô hình',ic:'📦'}))];
 const camDefTarget=()=>{const o=camObjs(sc());return sel&&o.some(x=>x.id===sel.id)?sel.id:(o[0]||{}).id||''};
-const CAMD={target:'',shot:'close',fp:null,fa:null,ffov:35,yaw:0,hgt:0,fov:35,mv:'none',mva:1,fxk:'none',fxi:1,tin:0,tout:0};
+const CAMD={target:'',shot:'close',fp:null,fa:null,ffov:35,yaw:0,hgt:0,pin:0,fov:35,mv:'none',mva:1,fxk:'none',fxi:1,tin:0,tout:0};
 DEFS.cam=()=>({...CAMD,target:camDefTarget(),dur:3});
 const camLabel=it=>{if(it.shot==='free')return 'Góc tự do';const s=sc(),o=camObjs(s).find(x=>x.id===it.target),sh=CAMSH.find(x=>x[0]===it.shot);return (sh?sh[1]:'Camera')+' · '+(o?o.name:'(mất đối tượng)')};
 const camCur=()=>{const c=cur();return c&&c.type==='cam'?c:null};
-const _cBox=new THREE.Box3(),_cSz=new THREE.Vector3(),_cCt=new THREE.Vector3(),_cHd=new THREE.Vector3(),_cQt=new THREE.Quaternion(),_cFw=new THREE.Vector3();
+const _cBox=new THREE.Box3(),_cSz=new THREE.Vector3(),_cCt=new THREE.Vector3(),_cHd=new THREE.Vector3(),_cQt=new THREE.Quaternion(),_cFw=new THREE.Vector3(),_cEy=new THREE.Vector3(),EYEK=.38;   // EYEK: không có xương mắt thì mắt ≈ xương đầu + 38% chiều cao đầu
 /* Số đo đối tượng: tâm, đỉnh, vị trí khuôn mặt, hướng nhìn (mặt trước = +Z của mô hình) */
 function camSubject(id){
  const r=R[id];if(!r||!r.g||r.lt)return null;   /* đối tượng hợp lệ cho camera */const g=r.g;g.updateMatrixWorld(true);
@@ -620,6 +620,9 @@ function camSubject(id){
  const S={id,prop:!!r.prop,cx:_cCt.x,cy:_cCt.y,cz:_cCt.z,h:r.cs.h,w:r.cs.w,m:r.cs.m,hx:_cCt.x,hy:_cCt.y,hz:_cCt.z,ht:_cBox.max.y,fx:0,fz:1};
  if(!S.prop){S.hy=_cBox.max.y-S.h*.07;S.hx=_cCt.x;S.hz=_cCt.z;
   if(r.hd){r.hd.getWorldPosition(_cHd);S.hx=_cHd.x;S.hz=_cHd.z;S.hy=_cHd.y+(+r.hh||.22)*g.scale.y*.45;
+   /* Điểm ghim cho Đặc tả = MẮT: trung bình các xương mắt (chính xác), không có thì ước lượng từ xương đầu */
+   if(r.eyes&&r.eyes.length){let ex=0,ey=0,ez=0;for(const b of r.eyes){b.getWorldPosition(_cEy);ex+=_cEy.x;ey+=_cEy.y;ez+=_cEy.z}const n=r.eyes.length;S.ex=ex/n;S.ey=ey/n;S.ez=ez/n}
+   else{S.ex=S.hx;S.ez=S.hz;S.ey=_cHd.y+(+r.hh||.22)*g.scale.y*EYEK}
    /* Tâm thân = nửa chiều cao đo theo xương đầu (không dùng tâm bbox skinned mesh: bbox cache sai khi nhân vật chưa có clip → cảnh “Toàn cảnh” ngắm lệch, không thấy người) */
    S.cy=g.getWorldPosition(_cHd).y+S.h*.5;S.ht=g.getWorldPosition(_cHd).y+S.h}}   /* ht = đỉnh đầu (m) — dùng để không cắt đầu khi camera tiến vào */
  g.getWorldQuaternion(_cQt);_cFw.set(0,0,1).applyQuaternion(_cQt);const L=Math.hypot(_cFw.x,_cFw.z);if(L>1e-3){S.fx=_cFw.x/L;S.fz=_cFw.z/L}
@@ -641,7 +644,8 @@ function camPose(c,tt,o){
  let V,ay,hv=0,hy3=0;
  if(free){hv=Math.hypot(c.fp[0]-c.fa[0],c.fp[2]-c.fa[2]);hy3=c.fp[1]-c.fa[1];V=2*Math.max(.1,Math.hypot(hv,hy3))*th;ay=+c.fa[1];if(hv>1e-3){S.fx=(c.fp[0]-c.fa[0])/hv;S.fz=(c.fp[2]-c.fa[2])/hv}}
  else if(S.prop){V=S.m*({wide:2.1,medium:1.4,close:.9,xclose:.5}[sh]||1.4);ay=S.cy}
- else{V=S.h*({wide:1.5,medium:.62,close:.27,xclose:.14}[sh]||.27);ay=sh==='wide'?S.cy:S.hy-V*({medium:.28,close:.06,xclose:0}[sh]||0)}
+ else{V=S.h*({wide:1.5,medium:.62,close:.27,xclose:.14}[sh]||.27);ay=sh==='wide'?S.cy:(sh==='xclose'&&S.ey!==undefined?S.ey:S.hy-V*({medium:.28,close:.06,xclose:0}[sh]||0))}
+ if(!free)ay+=FX.nz(c.pin,0)*V*.5;   // “Dời khung”: đẩy cả điểm nhắm lên / xuống (khác “Độ cao camera” chỉ hạ / nâng máy)
  let d=V/2/th;if(!free&&(sh==='wide'||S.prop))d=Math.max(d,S.w*.65/(th*asp));d=Math.max(d,.12);if(free)d=Math.max(hv,.05);
  let dist=d,az=free?0:FX.nz(c.yaw,0)*D2R,vy=0,lat=0,fov=fv,roll=0,jx=0,jy=0;
  const hOff=free?hy3:FX.nz(c.hgt,0)*V*.5+(sh==='wide'&&!S.prop?(S.hy-ay)*.5:0);
@@ -658,12 +662,13 @@ function camPose(c,tt,o){
  dist=Math.max(dist,d*.15);
  /* Giữ đầu luôn trong khung: khi camera tiến vào (push / vertigo / nhịp tim) khung dọc co lại; nếu đỉnh đầu sắp chạm mép trên thì nâng điểm nhắm lên vừa đủ, để không bị chiếu ngực/bụng mà cắt mất đầu. Không áp cho Đặc tả (cố tình cắt sát mắt). */
  if(!free&&!S.prop&&S.ht!==undefined&&sh!=='xclose'){const Vd=2*dist*Math.tan(fov*D2R/2),ymin=S.ht+.06*Vd-Vd/2;if(ay<ymin)ay=ymin}
+ const P0=!free&&!S.prop&&sh==='xclose'&&S.ex!==undefined?{...S,hx:S.ex,hz:S.ez}:S;   // Đặc tả: tâm xoay / tiến vào = mắt
  if(!free&&!S.prop&&S.id){const B=camBlockers(S);if(B.length){const base=az,hh=ay+hOff+vy;let best=null;
-   for(let i=0;i<=15&&best===null;i++){for(const sg of(i?[1,-1]:[1])){const t=base+sg*i*.2094;if(camClear(S,t,dist,hh,0,lat,B)){best=t;break}}}
+   for(let i=0;i<=15&&best===null;i++){for(const sg of(i?[1,-1]:[1])){const t=base+sg*i*.2094;if(camClear(P0,t,dist,hh,0,lat,B)){best=t;break}}}
    if(best!==null)az=best}}
- const ca=Math.cos(az),sa=Math.sin(az),dx=S.fx*ca+S.fz*sa,dz=-S.fx*sa+S.fz*ca,rx=dz,rz=-dx;   // dx,dz: hướng từ mặt ra camera · rx,rz: phải màn hình
- o.a.set(S.hx+rx*(lat+jx),ay+jy,S.hz+rz*(lat+jx));
- o.p.set(S.hx+dx*dist+rx*(lat+jx*.5),ay+hOff+vy+jy*.5,S.hz+dz*dist+rz*(lat+jx*.5));
+ const ca=Math.cos(az),sa=Math.sin(az),dx=P0.fx*ca+P0.fz*sa,dz=-P0.fx*sa+P0.fz*ca,rx=dz,rz=-dx;   // dx,dz: hướng từ mặt ra camera · rx,rz: phải màn hình
+ o.a.set(P0.hx+rx*(lat+jx),ay+jy,P0.hz+rz*(lat+jx));
+ o.p.set(P0.hx+dx*dist+rx*(lat+jx*.5),ay+hOff+vy+jy*.5,P0.hz+dz*dist+rz*(lat+jx*.5));
  o.fov=fov;o.roll=roll;return true}
 const _cP=[0,1,2].map(()=>({p:new THREE.Vector3(),a:new THREE.Vector3(),fov:35,roll:0})),_cS={p:new THREE.Vector3(),q:new THREE.Quaternion(),f:35,on:false};
 const camMix=(a,b,w)=>{b.p.lerpVectors(a.p,b.p,w);b.a.lerpVectors(a.a,b.a,w);b.fov=a.fov+(b.fov-a.fov)*w;b.roll=a.roll+(b.roll-a.roll)*w};
@@ -747,7 +752,7 @@ function camPanel(s){
  if(!fr_)h+='<label>Đối tượng camera nhắm tới</label>'+(objs.length?objs.map(x=>'<div class="li'+(x.id===o.target?' on':'')+'" data-camt="'+x.id+'"><span>'+x.ic+' '+esc(x.name)+'</span>'+(x.id===o.target?'<span>🎯</span>':'')+'</div>').join(''):'<div class="hint">Chưa có nhân vật / mô hình trong cảnh.</div>');
  if(c&&!fr_&&!objs.some(x=>x.id===c.target))h+='<div class="hint" style="color:var(--red)">Đối tượng của clip này không còn trong cảnh — hãy chọn lại.</div>';
  h+='<label>Cỡ cảnh</label><div class="chips" style="grid-template-columns:repeat(5,1fr)">'+CAMSH.map(x=>'<button class="chip'+(o.shot===x[0]?' on':'')+'" data-cams="'+x[0]+'" title="'+x[1]+'">'+x[2]+'<br>'+x[1]+'</button>').join('')+'</div>';
- h+=fr_?'<div class="hint">🖐 <b>Góc tự do</b>: kéo chuột trong khung để xoay, giữ chuột phải để dời, cuộn để zoom — góc nhìn bắt đầu từ khung bạn đang thấy; với clip đã đặt thì bấm “💾 Lưu góc đang xem” để ghi lại. Chuyển động và rung bên dưới vẫn cộng thêm khi tua / phát.</div>'+rng('ffov','Ống kính — FOV (độ, nhỏ = tele)',15,90,1):rng('yaw','Góc ngang (độ) — 0 = thẳng vào mặt, + = sang phải khung hình',-180,180,1)+rng('hgt','Độ cao camera (− thấp, + cao)',-1,1,.05)+rng('fov','Ống kính — FOV (độ, nhỏ = tele)',15,90,1);
+ h+=fr_?'<div class="hint">🖐 <b>Góc tự do</b>: kéo chuột trong khung để xoay, giữ chuột phải để dời, cuộn để zoom — góc nhìn bắt đầu từ khung bạn đang thấy; với clip đã đặt thì bấm “💾 Lưu góc đang xem” để ghi lại. Chuyển động và rung bên dưới vẫn cộng thêm khi tua / phát.</div>'+rng('ffov','Ống kính — FOV (độ, nhỏ = tele)',15,90,1):rng('yaw','Góc ngang (độ) — 0 = thẳng vào mặt, + = sang phải khung hình',-180,180,1)+rng('hgt','Độ cao camera (− thấp, + cao)',-1,1,.05)+(o.shot==='xclose'?'<div class="hint">👁 <b>Đặc tả ghim vào mắt</b>: dùng xương mắt của model nếu có, không thì ước lượng từ xương đầu. Khung còn lệch (thấy trán / mũi nhiều) thì chỉnh “Dời khung”.</div>':'')+rng('pin','Dời khung (− xuống, + lên)',-1,1,.05)+rng('fov','Ống kính — FOV (độ, nhỏ = tele)',15,90,1);
  h+='<label>Chuyển động camera trong clip</label>'+sel_('mv',CAMMV)+rng('mva','Mức độ chuyển động',0,2,.05);
  h+='<label>Hiệu ứng rung / nhịp</label>'+sel_('fxk',CAMFX)+rng('fxi','Cường độ hiệu ứng',0,3,.05);
  h+=rng('tin','Chuyển mượt vào từ góc trước (giây, 0 = cắt thẳng)',0,3,.1)+rng('tout','Chuyển mượt ra về góc thường (giây)',0,3,.1);
@@ -1606,7 +1611,7 @@ function mouthOpen(s,ch,tt,rest=0,amp=.3){let best=null;
   best=best==null?v:Math.max(best,v)}
  return best==null?rest:best}
 /* Tìm xương đầu để camera biết chỗ khung mặt */
-function headInit(r){const bs=[];r.o.traverse(n=>{if(n.isBone)bs.push(n)});r.hd=bs.find(b=>norm(b.name)==='head');if(!r.hd)return;r.g.updateMatrixWorld(true);
+function headInit(r){const bs=[];r.o.traverse(n=>{if(n.isBone)bs.push(n)});r.hd=bs.find(b=>norm(b.name)==='head');if(!r.hd)return;r.eyes=bs.filter(b=>/eye/i.test(b.name)&&!/brow|lash|lid|target|look|\bik\b/i.test(b.name)).slice(0,6);   // xương mắt (RPM / VRM / ARKit…) nếu cór.g.updateMatrixWorld(true);
  const he=bs.find(b=>/^head(top)?end$/.test(norm(b.name))),W=n=>r.g.worldToLocal(n.getWorldPosition(new THREE.Vector3()));r.hh=he?Math.max(.05,W(he).distanceTo(W(r.hd))):.22}
 
 /* ---------- Nhiều nguồn sáng: điểm / rọi / hướng / bán cầu / môi trường (kéo thả, màu, cường độ, bóng đổ) ---------- */
