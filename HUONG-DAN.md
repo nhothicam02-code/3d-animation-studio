@@ -296,29 +296,8 @@ Sau khi tạo cảnh:
 - Gọi API trực tiếp dùng `max_tokens` 16000 cho phim (phim dài hơn cảnh rời).
 File thay đổi: js/script-kit.js (`filmPlan`, `checkFilm`, `buildPrompt` thêm `mode/genre/humor/theme`, `normalize` trả thêm `film`), studio.html (đổi `?v=ai5`), tests/script-kit.test.mjs.
 
-### ✨ Hành động tự sáng tạo (AI tự viết tư thế trong JSON)
-Ô **✨ Cho AI tự sáng tạo hành động khi thư viện chưa có clip phù hợp** (tab Kịch bản AI, mặc định bật). Prompt dặn AI: **có clip sẵn hợp thì dùng; chỉ khi không clip nào diễn đạt đúng hành động mới tự tạo**, khai báo trong mảng `newActions` rồi gọi bằng `"clip": "<id>"` trong `actions`. Studio đọc JSON, dựng clip ngay và chạy cho **mọi nhân vật** (cùng đường retarget với clip Mixamo). Cần thêm gì ở bước nạp: không — vẫn “Sao chép prompt → dán JSON → Tạo cảnh”. Bật chế độ này prompt dài thêm ~3.700 ký tự; tắt ô tick là về prompt cũ (JSON có `newActions` khi đang tắt sẽ bị bỏ kèm cảnh báo).
-
-**Cách AI mô tả một hành động** — vài *khung tư thế* (`keys`) theo thời gian `t` (giây); Studio nội suy mượt giữa các khung, khung sau chỉ ghi phần thay đổi:
-```json
-{ "id": "chi-tay", "name": "Chỉ tay ra cửa", "dur": 2,
-  "keys": [ { "t": 0, "pose": "idle" },
-            { "t": 0.6, "pose": { "rArm": "fwd out:0.3", "rFore": "fwd out:0.3", "head": { "turn": -25 } } } ] }
-```
-- **Tay / chân = hướng** (dễ hơn góc xoay): chữ `up down fwd back left right out in` ghép bằng dấu cách, kèm trọng số `up out:0.5`, hoặc mảng `[x,y,z]` (x = trái nhân vật, y = lên, z = phía trước). Tên: `lArm rArm` (cánh tay) · `lFore rFore` (cẳng tay) · `lUp rUp` (đùi) · `lLeg rLeg` (cẳng chân). `out` / `in` tự đảo theo bên trái / phải. Cẳng không ghi = thẳng theo cánh tay / đùi.
-- **Thân / đầu / hông = góc (độ):** `torso {bend, turn, lean}` · `head {nod, turn, tilt}` · `hips {bend, turn, lean, y, x, z}` (`y`, `x`, `z` tính bằng **mét**). Bí danh hay gặp (`spine`, `neck`, `yaw`, `pitch`…) cũng được nhận.
-- `dur` 0,3–30 giây · `loop` · `repeat: N` (lặp N chu kỳ trong `dur`; `t` chỉ nằm trong **một** chu kỳ, cuối chu kỳ tự khép về khung đầu) · `ease`: `smooth` / `linear` / `hold` · `from`: `idle` / `tpose`. Mỗi hành động tối đa 24 khung. Có thể ghi định nghĩa ngay trong một mục `actions` (có `keys`) hoặc đặt `newActions` trong từng cảnh.
-- **Khuỷu và gối luôn gập đúng chiều giải phẫu** — Studio tự tính độ xoay cánh tay / đùi để bản lề đúng mặt phẳng; yêu cầu gập ngược sẽ bị giảm / duỗi thẳng thay vì bẻ sai. Góc xoay vai kẹp ±120°, đùi ±50°, gập tối đa 150°.
-- **Hông tự hạ / nâng để bàn chân thấp hơn chạm sàn** (ngồi, quỳ, bước dài tự đúng độ cao). Nhảy / bay: `"ground": false` + `hips.y`.
-- Chống xuyên thịt (`pose-guard`) vẫn chạy trên các clip này như clip thường.
-
-Hành động tạo ra xuất hiện trong danh sách clip với dấu **✨** (nhóm “AI tự tạo”), chọn lại được cho cảnh khác. **Lưu theo dự án:** định nghĩa gọn (vài trăm byte, dạng số) nằm trong `P.genClips`; clip đầy đủ được dựng lại mỗi lần mở dự án / làm mới thư viện. Id có dạng `ai-<tên>-<mã nội dung>` nên nhập lại cùng kịch bản không tạo bản trùng. Nạp kịch bản có hành động mới sẽ in dòng “✨ Tự sáng tạo N hành động: …”.
-
-Hạn chế: chưa có ngón tay, vai, bàn tay, mắt (giữ tư thế nghỉ; bàn chân phẳng theo sàn trừ khi ghi `lFoot` / `rFoot` là số độ); không IK bàn chân nên đi bộ tại chỗ sẽ “trượt” như clip tại chỗ; không biết đồ vật / ghế trong cảnh (ngồi xuống ghế thì AI phải tự khớp độ cao bằng `hips.y`). AI đoán hướng tay có thể chưa trúng chỗ cần chạm (gãi đầu, chạm cằm) — xem lại rồi nhờ AI chỉnh “rArm …” hoặc chỉnh khối clip trên timeline.
-File thay đổi: js/pose-gen.js (MỚI), js/script-kit.js (`genRules`, `buildPrompt` thêm `gen`, `normalize` nhận `newActions` và trả `genClips`), studio.html (ô tick, `genReg` / `genRegAll`, đổi `?v=ai7`), tests/pose-gen.test.mjs (MỚI), tests/script-kit.test.mjs. Kiểm thử không cần trình duyệt: `node tests/pose-gen.test.mjs` và `node tests/script-kit.test.mjs`.
-
 ### Giới hạn
-- AI sắp đặt bằng những gì bạn có (nhân vật, clip, FX, âm thanh); chuyển động mới chỉ có khi bật **✨ tự sáng tạo hành động** (mục trên) và chỉ ở mức tư thế thân / tay / chân / đầu.
+- AI chỉ **sắp đặt** bằng những gì bạn có (nhân vật, clip, FX, âm thanh); nó không tự tạo chuyển động mới.
 - Camera chỉ nhắm vào nhân vật (clip camera hiện có).
 - Logic nằm ở `js/script-kit.js`, có test: `node tests/script-kit.test.mjs`.
 
@@ -362,3 +341,25 @@ Thư mục `library/animations/` có 6 clip tạo sẵn (danh mục Idle, xươn
 - Giới hạn: chỉ xét tay ↔ thân và chân ↔ chân (không xét tay ↔ tay, tay ↔ đầu; đồ mặc / tóc đã có mô phỏng va chạm riêng và chưa tính vào thân). Chỉ sửa lún nông (vài cm); cánh tay xuyên ngang cả ngực thì không gỡ hết. Cần xương tên kiểu Mixamo / VRM / Blender.
 - Chỉnh tay: `guardPose(root, {k: 1.1})` nhân độ dày thân; `{mesh: false}` ép dùng hình elip.
 - Test: `node --import ./tests/_stubs/register.mjs tests/pose-guard.test.mjs`.
+
+## ✨ Kịch bản AI: tự sáng tạo hành động (xương cả cơ thể)
+
+Tab **Kịch bản AI** có ô **“Hành động của nhân vật”**:
+
+| Chế độ | AI làm gì |
+|---|---|
+| 📚 Chỉ dùng clip có sẵn | Như cũ: chỉ chọn clip trong thư viện. |
+| ✨ Ưu tiên clip có sẵn · thiếu thì tự sáng tạo (mặc định) | AI phân tích nội dung → có clip thật sự khớp thì dùng, **không có thì tự thiết kế** chuyển động. |
+| 🎨 AI tự sáng tạo toàn bộ | Không gửi danh sách clip thư viện (prompt nhẹ hơn); mọi hành động do AI thiết kế. Hành động đã tạo trước đó trong phim vẫn được liệt kê để dùng lại. |
+
+**AI viết gì.** Ngoài `scenes`, JSON có thêm khối `customActions`. Mỗi hành động là các **key** (tư thế) theo thời gian; mỗi key ghi **góc (độ)** của các khớp: `hips`, `spine`, `spine1`, `spine2`, `neck`, `head`, `lSho`/`rSho`, `lArm`/`rArm`, `lFore`/`rFore`, `lHand`/`rHand`, `lUp`/`rUp`, `lLeg`/`rLeg`, `lFoot`/`rFoot` (20 xương), cộng `root` (`x`, `z`, `lift`). Trong cảnh, `actions[].clip` trỏ tới `id` của hành động đó (hoặc viết thẳng `"custom": {…}` trong action). Quy ước góc chi tiết nằm sẵn trong prompt (hàm `actionGuide` ở `js/action-kit.js`): VD tay `elev` 0 = buông, 90 = ngang, 180 = giơ trời; `az` 0 = ra trước, 90 = dạng ra bên; gối `bend` 90 = gập vuông; `hips.bend −90` = nằm ngửa.
+
+**Studio chạy thẳng.** Bấm “Tạo cảnh từ JSON” → Studio kiểm tra từng hành động (kẹp góc theo giới hạn cơ thể người, bỏ xương / tham số lạ và báo cảnh báo), lưu **định nghĩa gọn** vào dự án (`P.genClips`, vài KB mỗi hành động) rồi dựng clip xương khi phát / xuất video. Hành động hiện chung danh sách clip với dấu ✨ — chọn, thay thế, kéo dài, lặp như clip thường, và dùng lại cho nhân vật khác (retarget như clip thư viện). Nhập lại cùng kịch bản thì dùng lại hành động cũ; cùng `id` nhưng nội dung khác thì thêm `-2`, `-3`… không ghi đè.
+
+**Tự chạm sàn.** Mỗi khung, Studio dựng khung xương theo tỉ lệ Mixamo, tìm điểm thấp nhất (chân, mông, lưng, tay…) rồi tịnh tiến hông cho vừa chạm sàn: ngồi, quỳ, ngồi xổm, nằm, chống tay đều đúng độ cao, không bay / không lún. Muốn nhảy thì khai `root.lift` (mét). Chống xuyên thịt (`js/pose-guard.js`) vẫn chạy sau cùng. Đặt `"ground": false` trong hành động để tắt tự chạm sàn.
+
+**Nội suy.** Mặc định `flow` (mượt liên tục, không vọt qua giá trị key); mỗi key có thể đặt `ease`: `smooth` · `linear` · `in` · `out` · `back` (vọt nhẹ) · `hold` (giữ dáng rồi bật). `loop: true` tự khép vòng cho liền mạch. Tham số không ghi bắt đầu từ dáng đứng thả lỏng.
+
+**Giới hạn.** Chưa có ngón tay, mặt (biểu cảm vẫn dùng tab Skin & biểu cảm) và không có chạm vật thể (cầm đồ, ngồi lên ghế bằng mô hình): chân vẫn chạm **sàn**, nên ngồi ghế cao thì đặt ghế khớp độ cao hông hoặc chỉnh `root.lift`. Tối đa 24 hành động / kịch bản, 48 key / hành động, 30 giây / hành động. Chất lượng chuyển động phụ thuộc AI: nếu dáng lạ, xem cảnh báo sau khi tạo rồi nhờ AI sửa key tương ứng.
+
+Test: `node tests/action-kit.test.mjs` (quy ước trục, đối chiếu với clip thư viện, chạm sàn, nội suy, nối vào kịch bản).
