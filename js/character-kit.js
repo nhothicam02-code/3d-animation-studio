@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {applyItemFinish, cleanItemFinish} from './finish-kit.js?v=fin5';
+import {applyItemFinish, cleanItemFinish} from './finish-kit.js?v=fin6';
 import {norm} from './retarget.js';
 import {CHAR_EXTS, extRegex} from './model-loader.js';
 import {PACK_RE, bindSkinnedItem} from './character-pack.js';

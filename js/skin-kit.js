@@ -4,7 +4,7 @@
    Dùng chung cho trang Kho skin (skins.html), Custom (chọn skin + material) và Studio (clip biểu cảm trên timeline). */
 import * as THREE from 'three';
 import * as K from './character-kit.js';
-import {IOR0, defaultFinish, cleanFinish, defaultItemFinish, cleanItemFinish, applyItemFinish, applyFinishMat} from './finish-kit.js?v=fin5';
+import {IOR0, defaultFinish, cleanFinish, defaultItemFinish, cleanItemFinish, applyItemFinish, applyFinishMat} from './finish-kit.js?v=fin6';
 
 export const SKINS_PATH = 'library/skins.json';
 export const PRESET_EXPRS = ['Bình thường', 'Vui', 'Buồn', 'Giận', 'Ngạc nhiên', 'Cười lớn', 'Khóc', 'Nhắm mắt'];
