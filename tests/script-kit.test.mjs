@@ -153,4 +153,54 @@ assert.ok(SKIT.normalize({ scenes: [{ name: 'X', chars: [] }] }, cat, { ...ctx, 
 
 // 5) lỗi cấu trúc
 assert.throws(() => SKIT.normalize({}, cat, ctx), /scenes/);
+// 6) ✨ Hành động tự sáng tạo (newActions)
+{
+  const pg = SKIT.buildPrompt('Cô Mai chào', cat, { scenes: 2 });
+  assert.ok(pg.includes('"newActions"') && pg.includes('HÀNH ĐỘNG TỰ SÁNG TẠO') && pg.includes('"id":"vay-tay"'), 'prompt mặc định có phần tự sáng tạo + ví dụ');
+  const off = SKIT.buildPrompt('Cô Mai chào', cat, { scenes: 2, gen: false });
+  assert.ok(!off.includes('newActions') && !off.includes('HÀNH ĐỘNG TỰ SÁNG TẠO'), 'gen:false → prompt như cũ');
+  assert.ok(pg.includes('ưu tiên') || pg.includes('ƯU TIÊN'), 'dặn ưu tiên clip có sẵn');
+
+  const mk = extra => ({ newActions: [{ id: 'chi-tay', name: 'Chỉ tay ra cửa', dur: 2, keys: [{ t: 0, pose: 'idle' }, { t: .6, pose: { rArm: 'fwd out:0.3', rFore: 'fwd out:0.3', head: { turn: -25 } } }] }],
+    scenes: [{ name: 'S', duration: 6, chars: [{ ref: 'A', character: 'Hero' }], actions: [{ who: 'A', clip: 'Đi bộ', start: 0, dur: 2 }, { who: 'A', clip: 'chi-tay', start: 2 }, { who: 'A', clip: 'chi-tay', start: 4, dur: 1 }, ...(extra || [])] }] });
+
+  // a) tham chiếu theo id → clip 'ai-…' ; clip thư viện vẫn nhận; một định nghĩa dùng 2 lần chỉ đăng ký 1 lần
+  const r1 = SKIT.normalize(mk(), cat, ctx), cl = r1.scenes[0].chars[0].clips;
+  assert.equal(cl.length, 3); assert.equal(cl[0].clip, 'walk');
+  assert.ok(/^ai-chi-tay-/.test(cl[1].clip) && cl[1].clip === cl[2].clip, cl.map(x => x.clip).join());
+  assert.equal(cl[1].dur, 2, 'dur mặc định = dur của hành động'); assert.equal(cl[2].dur, 1, 'dur ghi đè'); assert.equal(cl[1].loop, false);
+  assert.deepEqual(Object.keys(r1.genClips), [cl[1].clip]); assert.deepEqual(r1.warnings, []);
+  assert.ok(r1.genClips[cl[1].clip].keys.length === 2 && Array.isArray(r1.genClips[cl[1].clip].keys[1].pose.rArm), 'genClips lưu dạng số gọn, lưu được vào dự án');
+  assert.deepEqual(JSON.parse(JSON.stringify(r1.genClips)), r1.genClips, 'genClips là JSON thuần');
+
+  // b) tham chiếu theo tên (không dấu), nhập lại cùng nội dung → cùng id (idempotent)
+  const r2 = SKIT.normalize({ ...mk(), scenes: [{ ...mk().scenes[0], actions: [{ who: 'A', clip: 'chi tay ra cua', start: 0 }] }] }, cat, ctx);
+  assert.equal(r2.scenes[0].chars[0].clips[0].clip, cl[1].clip);
+
+  // c) clip thư viện khớp đúng id → dùng thư viện, không tạo mới (định nghĩa không dùng đến không đăng ký)
+  const r3 = SKIT.normalize({ newActions: mk().newActions, scenes: [{ name: 'S', chars: [{ ref: 'A', character: 'Hero' }], actions: [{ who: 'A', clip: 'wave', start: 0 }] }] }, cat, ctx);
+  assert.equal(r3.scenes[0].chars[0].clips[0].clip, 'wave'); assert.deepEqual(r3.genClips, {});
+
+  // d) định nghĩa ngay trong hành động (keys inline) và newActions đặt trong cảnh
+  const r4 = SKIT.normalize({ scenes: [{ name: 'S', chars: [{ ref: 'A', character: 'Hero' }], newActions: [{ id: 'gat', name: 'Gật đầu', dur: 1, keys: [{ t: 0, pose: { head: { nod: 0 } } }, { t: .4, pose: { head: { nod: 18 } } }, { t: 1, pose: { head: { nod: 0 } } }] }],
+    actions: [{ who: 'A', clip: 'gat', start: 0 }, { who: 'A', name: 'Giơ tay', dur: 1.5, keys: [{ t: 0, pose: 'idle' }, { t: .7, pose: { lArm: 'up', lFore: 'up' } }], start: 1 }] }] }, cat, ctx);
+  assert.equal(r4.scenes[0].chars[0].clips.length, 2); assert.equal(Object.keys(r4.genClips).length, 2); assert.deepEqual(r4.warnings, []);
+  assert.equal(r4.scenes[0].chars[0].clips[1].dur, 1.5);
+
+  // e) cảnh báo: khóa xương lạ, hướng không hiểu, định nghĩa rỗng, clip không tồn tại
+  const r5 = SKIT.normalize({ newActions: [{ id: 'xau', name: 'Xấu', keys: [{ t: 0, pose: { tailWag: 'up', rArm: 'upwards-ish' } }] }, { id: 'rong', name: 'Rỗng', keys: [] }],
+    scenes: [{ name: 'S', chars: [{ ref: 'A', character: 'Hero' }], actions: [{ who: 'A', clip: 'xau', start: 0 }, { who: 'A', clip: 'rong', start: 1 }, { who: 'A', clip: 'khong-co-that', start: 2 }] }] }, cat, ctx);
+  const w5 = r5.warnings.join('\n');
+  assert.ok(w5.includes('tailWag') && w5.includes('upwards-ish') && w5.includes('không có khung tư thế') && w5.includes('khong-co-that'), w5);
+  assert.equal(r5.scenes[0].chars[0].clips.length, 1, 'chỉ hành động "xấu" (còn dùng được) được giữ; "rỗng" và clip không có bị bỏ');
+
+  // f) tắt chế độ: bỏ qua newActions + cảnh báo rõ ràng; hành động trỏ vào đó bị bỏ
+  const r6 = SKIT.normalize(mk(), cat, { ...ctx, gen: false });
+  assert.deepEqual(r6.genClips, {}); assert.ok(r6.warnings.some(w => w.includes('đang tắt')) && r6.warnings.some(w => w.includes('chi-tay')), r6.warnings.join('|'));
+  assert.equal(r6.scenes[0].chars[0].clips.length, 1);
+
+  // g) kịch bản dạng mảng cảnh / không newActions: không đổi hành vi
+  assert.deepEqual(SKIT.normalize([{ name: 'X', chars: [{ character: 'Hero' }], actions: [{ clip: 'walk' }] }], cat, ctx).genClips, {});
+}
+
 console.log('script-kit: OK (' + r.warnings.length + ' cảnh báo như mong đợi)');
