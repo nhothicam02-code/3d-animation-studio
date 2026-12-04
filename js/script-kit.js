@@ -19,12 +19,30 @@ export const ACTS = { open: 'Mở đầu', develop: 'Diễn biến', end: 'Kết
 export const BEATS = { hook: '🎣', setup: '🎬', incite: '⚡', conflict: '⚔️', comedy: '😂', escalate: '🔥', crisis: '💥', climax: '🏔️', twist: '🌀', resolve: '🌅' };
 export const FILM_GENRES = [['', 'AI tự chọn (hài + cảm động)'], ['hài hước', 'Hài hước'], ['chính kịch cảm động', 'Chính kịch / cảm động'], ['phiêu lưu', 'Phiêu lưu'], ['trinh thám bí ẩn', 'Trinh thám / bí ẩn'], ['kỳ ảo', 'Kỳ ảo'], ['khoa học viễn tưởng', 'Khoa học viễn tưởng'], ['kinh dị pha hài', 'Kinh dị pha hài'], ['gia đình học đường', 'Gia đình / học đường']];
 export const FILM_MIN = 5, FILM_MAX = 30;
+/* Chế độ TỰ ĐỘNG (ô số cảnh / giây / tình huống để 0 hoặc trống): trần cao hơn vì số cảnh do độ dài kịch bản quyết định. */
+export const AUTO_MAX_SCENES = 200, AUTO_MAX_HUMOR = 40;
 
 /** Chia số cảnh theo 3 hồi: mở đầu ~17%, kết thúc ~25% (cao trào + cú ngoặt + dư âm), còn lại là diễn biến. */
-export function filmPlan(n) {
-  n = Math.min(FILM_MAX, Math.max(FILM_MIN, Math.round(+n) || FILM_MIN));
+export function filmPlan(n, max = FILM_MAX) {
+  n = Math.min(max, Math.max(FILM_MIN, Math.round(+n) || FILM_MIN));
   const open = Math.max(1, Math.round(n * .17)), end = Math.max(2, Math.round(n * .25));
   return { n, open, end, dev: Math.max(1, n - open - end) };
+}
+
+/** Tự tính cỡ phim theo độ dài kịch bản (thuần). Chỉ điền những giá trị người dùng để 0 / trống (cột 'đã nhập' > 0 thì giữ nguyên).
+ *  Công thức: giây ≈ số từ × 0,5 (≈ 2,5 từ/giây đọc thoại + ~25% giây hành động không thoại); cảnh ≈ giây ÷ 9; hài ≈ cảnh ÷ 4.
+ *  Trả { words, scenes, total, humor, auto: { scenes, total, humor } } — auto.x = true nếu giá trị đó do hàm tự tính. */
+export function autoPlan(brief, { mode = 'scenes', scenes = 0, total = 0, humor = 0 } = {}) {
+  const words = (String(brief ?? '').match(/\S+/g) || []).length, film = mode === 'film';
+  const pos = v => (Math.round(+v) > 0 ? Math.round(+v) : 0);
+  const aS = !pos(scenes), aT = !pos(total), aH = !pos(humor);
+  const minTotal = film ? 60 : 10, minScenes = film ? FILM_MIN : 1;
+  let T = pos(total), S = pos(scenes);
+  if (aT) T = S && !aS ? Math.round(S * 9) : Math.max(minTotal, Math.round(words * 0.5));   // đã nhập số cảnh mà để giây = tự động → suy giây từ số cảnh
+  if (aS) S = Math.max(minScenes, Math.round(T / 9));
+  S = Math.min(AUTO_MAX_SCENES, Math.max(minScenes, S));
+  const H = aH ? Math.min(AUTO_MAX_HUMOR, Math.max(1, Math.round(S / 4))) : Math.min(AUTO_MAX_HUMOR, pos(humor));
+  return { words, scenes: S, total: T, humor: H, auto: { scenes: aS, total: aT, humor: aH } };
 }
 
 /* Mặc định khối phụ đề (type 'dlg') — khớp DEFS.dlg của studio.html; studio có thể truyền ctx.dlgDefaults() để dùng đúng kiểu của dự án. */
@@ -184,6 +202,13 @@ CẤU TRÚC BẮT BUỘC — thiếu một mục là kịch bản bị loại:
 
 /** Prompt gửi cho AI (dán vào Claude / ChatGPT, hoặc gửi qua API).
  *  mode 'film' → kịch bản PHIM HOÀN CHỈNH (hook, mâu thuẫn, xung đột, hài, kết bất ngờ, thông điệp); mặc định 'scenes' như cũ. */
+/* Dàn cảnh: khung hình "ăn gian" khi thiếu clip · vị trí + hướng nhìn · không để T-pose. Khung hình theo Studio: medium ≈ từ đầu tới thắt lưng, close ≈ từ vai trở lên, xclose ≈ riêng khuôn mặt. rot theo three.js: hướng nhìn = (sin rot, cos rot) trên mặt (x, z). */
+const STAGE_RULE = `- DÀN CẢNH — làm đủ cả khi thư viện thiếu clip:
+  • KHUNG HÌNH ĂN GIAN. Nếu kịch bản cần tư thế / hành động mà thư viện không có (ngồi, nằm, ngồi xe, đứng sau quầy, cúi xuống…) và bạn cũng không tự thiết kế được, ĐỪNG chọn clip gần đúng nhưng sai nghĩa (vd clip đi bộ để thay cho ngồi). Hãy giấu phần cơ thể bằng camera: medium (từ đầu tới thắt lưng) hoặc close / xclose vào người đó, TUYỆT ĐỐI không để wide trong lúc đó; cho nhân vật giữ clip đứng thở. Tư thế được "nói" ra bằng lời thoại, phụ đề hoặc "note" (vd "Mai ngồi xuống ghế"). Có thể thay cho người ấy lên hình bằng cảnh của người khác: đặc tả người đang nói; cắt sang người nghe / người đang nhìn hoặc đang mô tả (target là họ, cận hoặc trung cảnh, góc quarter hoặc back kiểu qua vai); cắt sang vật hoặc chi tiết. Chỉ dùng wide khi mọi nhân vật trong khung đang làm điều mà clip làm được.
+  • VỊ TRÍ & HƯỚNG NHÌN. rot: 0 = nhìn +z, 90 = nhìn +x, −90 = nhìn −x, 180 = nhìn −z; để A nhìn về B thì rot(A) = atan2(xB − xA, zB − zA) tính bằng độ. Hai người đang nói chuyện / đối đầu phải ĐỐI DIỆN nhau (cách 1–1,8 m), không đứng ngang hàng cùng quay một hướng; vd A (x −0.7, z 0, rot 90) và B (x 0.7, z 0, rot −90), có thể lệch chéo nhẹ ±10–20° cho tự nhiên. Nhóm 3 người trở lên xếp vòng cung quay vào nhau hoặc vào người đang nói. Người nghe luôn quay về người nói. Nhân vật đi về hướng nào thì rot theo hướng đó. Đừng để hai nhân vật chồng lên nhau (cách tối thiểu 0,6 m).
+  • KHÔNG T-POSE. MỖI nhân vật trong cảnh (kể cả người chỉ đứng nghe) phải có một clip nền đứng yên / thở / chờ (tìm trong DANH SÁCH CLIP theo tên đứng, thở, idle, nghỉ, chờ, stand): start 0, loop true, dur bằng cả cảnh; sau mỗi hành động không lặp thì nối lại clip nền đó, đừng để nhân vật đơ ở tư thế cuối. Nếu thư viện không có clip đứng yên: tự thiết kế một clip thở nhẹ (lặp) nếu được phép tự tạo hành động, còn không thì dùng clip tĩnh nhất và ghi "THIẾU clip đứng yên" vào "note" của cảnh đầu tiên.
+  • CẢM XÚC khi nhân vật không có biểu cảm trong danh sách: thể hiện bằng clip phù hợp + cỡ cảnh (xclose + fov nhỏ + push khi xúc động, low khi uy quyền…) + giọng thoại, thay vì để mọi cảnh quay giống nhau.`;
+
 const EXPR_RULE = `- BIỂU CẢM ("expressions"): các nhân vật có trong DANH SÁCH BIỂU CẢM bên dưới có nhiều nét mặt. Hãy đổi nét mặt theo cảm xúc từng đoạn thoại / tình huống chứ đừng để mặt đơ một biểu cảm cả cảnh: mỗi nhân vật có thoại nên có 1–3 khối biểu cảm trong cảnh, mỗi khối thường 1–4 giây (giữ lâu hơn nếu cảm xúc kéo dài), bắt đầu gần lúc câu thoại / sự kiện gây ra cảm xúc đó. Chọn đúng id hoặc tên trong danh sách CỦA NHÂN VẬT ĐÓ (ref "who" như ở actions). Các khối của cùng một nhân vật không chồng giờ; sau khối cuối biểu cảm được giữ nguyên tới khối kế tiếp. Nhép miệng theo giọng đọc và nháy mắt do Studio tự làm — không cần ghi. Nhân vật không có trong danh sách biểu cảm thì không viết khối biểu cảm cho nó.`;
 
 export function buildPrompt(brief, cat, { scenes = 3, total = 0, lang = 'vi', maxAnims = 250, maxAudio = 60, maxBgs = 120, animFilter = '', mode = 'scenes', genre = '', humor = 3, theme = '', creative = 'off' } = {}) {
@@ -196,7 +221,7 @@ export function buildPrompt(brief, cat, { scenes = 3, total = 0, lang = 'vi', ma
   const tagged = findMentions(brief, cat), chars = tagged.length ? tagged : cat.chars;
   brief = tagged.length ? stripMentions(brief, cat) : brief;
   const withEx = chars.filter(c => c.exprs && c.exprs.length), hasEx = withEx.length > 0;
-  const film = mode === 'film', plan = filmPlan(scenes), hum = Math.min(8, Math.max(1, Math.round(+humor) || 3));
+  const film = mode === 'film', plan = filmPlan(scenes, AUTO_MAX_SCENES), hum = Math.min(AUTO_MAX_HUMOR, Math.max(1, Math.round(+humor) || 3));
   const head = film
     ? 'Bạn là biên kịch kiêm đạo diễn phim hoạt hình 3D. Hãy phát triển ý tưởng dưới đây thành MỘT BỘ PHIM HOÀN CHỈNH (có mở đầu, diễn biến, kết thúc) dưới dạng KỊCH BẢN JSON để nạp vào phần mềm Film Studio.'
     : 'Bạn là đạo diễn phim hoạt hình 3D. Hãy chuyển ý tưởng dưới đây thành KỊCH BẢN JSON để nạp vào phần mềm Film Studio.';
@@ -217,6 +242,7 @@ ${first}
   • "fov" — ống kính 15–90 (mặc định 35): 20–28 = tele, nén cảnh, thân mật; 60–80 = góc rộng, méo, kịch tính / hỗn loạn.
   • "amount" (0–2) — độ mạnh của "move".
   Gợi ý: thoại hai người → xen kẽ quarterL / quarterR (cảnh – phản cảnh); nhân vật mạnh / đe dọa → low; nhỏ bé / bị đè nén → high; bỏ đi, hồi hộp, bí ẩn → back hoặc backL / backR; tâm sự → profile; hỗn loạn / hành động → fov rộng + handheld; khoảnh khắc cảm xúc → xclose + fov nhỏ + push; mở cảnh → wide + move chậm (orbL / pull / up).
+${STAGE_RULE}
 - Lời thoại viết bằng ngôn ngữ "${lang}", ngắn gọn; mỗi câu một khối speech, các câu cách nhau đủ thời gian đọc (~0,08 giây mỗi ký tự).
 - PHỤ ĐỀ: mỗi câu trong "speech" Studio tự hiện thành phụ đề (tên người nói + lời thoại) nên KHÔNG chép lại vào "subtitles". Chỉ dùng "subtitles" cho chú thích / lời dẫn truyện / địa điểm – thời gian không có giọng đọc: ngắn (≤ 60 ký tự), không chồng giờ với nhau.${hasEx ? '\n' + EXPR_RULE : ''}
 - Chỉ trả về MỘT khối JSON hợp lệ theo mẫu, không giải thích thêm.
