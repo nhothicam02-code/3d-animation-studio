@@ -202,6 +202,10 @@ CẤU TRÚC BẮT BUỘC — thiếu một mục là kịch bản bị loại:
 
 /** Prompt gửi cho AI (dán vào Claude / ChatGPT, hoặc gửi qua API).
  *  mode 'film' → kịch bản PHIM HOÀN CHỈNH (hook, mâu thuẫn, xung đột, hài, kết bất ngờ, thông điệp); mặc định 'scenes' như cũ. */
+/* Phân vai: truyện có bao nhiêu nhân vật có tên / có thoại thì phải có bấy nhiêu vai khác nhau trong JSON (lấy từ thư viện). */
+const CAST_RULE = `- PHÂN VAI: đọc kỹ toàn bộ ý tưởng, liệt kê MỌI nhân vật có tên hoặc có thoại / hành động riêng, rồi tự chọn cho mỗi người MỘT nhân vật khác nhau trong DANH SÁCH NHÂN VẬT (ưu tiên hợp tên, giới tính, tuổi, vẻ ngoài, tính cách; không cho một nhân vật thư viện đóng hai vai khác nhau, và giữ nguyên phân vai đó ở mọi cảnh). Mỗi nhân vật của truyện phải xuất hiện trong ít nhất một cảnh. Ghi bảng phân vai vào "note" của cảnh đầu tiên (vd "Mai → Cô Mai; Hùng → Hero"). Chỉ khi thư viện có ít nhân vật hơn truyện mới được gộp các vai phụ nhỏ nhất vào nhau hoặc bỏ vai quần chúng, và phải ghi rõ vào "note" đó vai nào bị gộp / bỏ.
+`;
+
 /* Dàn cảnh: khung hình "ăn gian" khi thiếu clip · vị trí + hướng nhìn · không để T-pose. Khung hình theo Studio: medium ≈ từ đầu tới thắt lưng, close ≈ từ vai trở lên, xclose ≈ riêng khuôn mặt. rot theo three.js: hướng nhìn = (sin rot, cos rot) trên mặt (x, z). */
 const STAGE_RULE = `- DÀN CẢNH — làm đủ cả khi thư viện thiếu clip:
   • KHUNG HÌNH ĂN GIAN. Nếu kịch bản cần tư thế / hành động mà thư viện không có (ngồi, nằm, ngồi xe, đứng sau quầy, cúi xuống…) và bạn cũng không tự thiết kế được, ĐỪNG chọn clip gần đúng nhưng sai nghĩa (vd clip đi bộ để thay cho ngồi). Hãy giấu phần cơ thể bằng camera: medium (từ đầu tới thắt lưng) hoặc close / xclose vào người đó, TUYỆT ĐỐI không để wide trong lúc đó; cho nhân vật giữ clip đứng thở. Tư thế được "nói" ra bằng lời thoại, phụ đề hoặc "note" (vd "Mai ngồi xuống ghế"). Có thể thay cho người ấy lên hình bằng cảnh của người khác: đặc tả người đang nói; cắt sang người nghe / người đang nhìn hoặc đang mô tả (target là họ, cận hoặc trung cảnh, góc quarter hoặc back kiểu qua vai); cắt sang vật hoặc chi tiết. Chỉ dùng wide khi mọi nhân vật trong khung đang làm điều mà clip làm được.
@@ -242,7 +246,7 @@ ${first}
   • "fov" — ống kính 15–90 (mặc định 35): 20–28 = tele, nén cảnh, thân mật; 60–80 = góc rộng, méo, kịch tính / hỗn loạn.
   • "amount" (0–2) — độ mạnh của "move".
   Gợi ý: thoại hai người → xen kẽ quarterL / quarterR (cảnh – phản cảnh); nhân vật mạnh / đe dọa → low; nhỏ bé / bị đè nén → high; bỏ đi, hồi hộp, bí ẩn → back hoặc backL / backR; tâm sự → profile; hỗn loạn / hành động → fov rộng + handheld; khoảnh khắc cảm xúc → xclose + fov nhỏ + push; mở cảnh → wide + move chậm (orbL / pull / up).
-${STAGE_RULE}
+${CAST_RULE}${STAGE_RULE}
 - Lời thoại viết bằng ngôn ngữ "${lang}", ngắn gọn; mỗi câu một khối speech, các câu cách nhau đủ thời gian đọc (~0,08 giây mỗi ký tự).
 - PHỤ ĐỀ: mỗi câu trong "speech" Studio tự hiện thành phụ đề (tên người nói + lời thoại) nên KHÔNG chép lại vào "subtitles". Chỉ dùng "subtitles" cho chú thích / lời dẫn truyện / địa điểm – thời gian không có giọng đọc: ngắn (≤ 60 ký tự), không chồng giờ với nhau.${hasEx ? '\n' + EXPR_RULE : ''}
 - Chỉ trả về MỘT khối JSON hợp lệ theo mẫu, không giải thích thêm.
