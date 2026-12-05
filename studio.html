@@ -66,7 +66,7 @@ import {clone as skClone} from 'three/addons/utils/SkeletonUtils.js';
 import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
 import * as K from './js/character-kit.js?v=phys14';
 import * as FX from './js/fx-kit.js?v=toon1';
-import * as SKIT from './js/script-kit.js?v=ai9';
+import * as SKIT from './js/script-kit.js?v=ai10';
 import * as AK from './js/action-kit.js?v=ak1';
 import * as SK from './js/skin-kit.js?v=fin6';
 import * as BS from './js/body-shape.js?v=shape2';
@@ -1103,7 +1103,7 @@ function envClick(el,s){
 const TABS=[['src','Nguồn'],['ai','🪄 Kịch bản AI'],['audio','Âm thanh'],['chars','Nhân vật'],['env','Bối cảnh'],['light','Ánh sáng'],['fx','✨ Hiệu ứng'],['cam','🎥 Camera'],['clip','Clip'],['expr','😀 Biểu cảm'],['props','Thuộc tính'],['scene','Cảnh'],['film','Phim']];
 
 /* ---------- 🪄 Kịch bản AI: ý tưởng → JSON → cảnh (logic thuần ở js/script-kit.js) ---------- */
-const AI=(()=>{let key='',model='';try{key=localStorage.getItem('3dis.ai.key')||'';model=localStorage.getItem('3dis.ai.model')||''}catch{}return{creative:'auto',mode:'scenes',genre:'',humor:'0',theme:'',brief:'',animQ:'',n:'0',total:'0',json:'',briefAppend:true,replace:false,auto:true,key,model:model||'claude-sonnet-5-5',msg:'',busy:false}})();
+const AI=(()=>{let key='',model='';try{key=localStorage.getItem('3dis.ai.key')||'';model=localStorage.getItem('3dis.ai.model')||''}catch{}return{mode:'scenes',genre:'',humor:'0',theme:'',brief:'',animQ:'',n:'0',total:'0',json:'',briefAppend:true,replace:false,auto:true,key,model:model||'claude-sonnet-5-5',msg:'',busy:false}})();
 /* 😀 Biểu cảm cho kịch bản AI: nhân vật Custom → dữ liệu Custom (doc.skin.id) → skin → danh sách biểu cảm. Nhân vật gốc / chưa gắn skin = không có. */
 const AIX={};let AIXL=false;
 async function aiExprLoad(only){try{const skins=await getSkins(),list=only||custom.map(c=>({id:'custom:'+c.id,custom:c}));
@@ -1112,9 +1112,9 @@ async function aiExprLoad(only){try{const skins=await getSkins(),list=only||cust
 function aiExprInfo(){if(!AIXL)return '😀 Đang đọc biểu cảm của các nhân vật…';const w=custom.filter(c=>(AIX['custom:'+c.id]||[]).length);
  return w.length?'😀 AI sẽ tự đổi nét mặt theo cảm xúc cho <b>'+w.length+'</b> nhân vật có skin: '+esc(w.slice(0,6).map(c=>c.name+' ('+AIX['custom:'+c.id].length+')').join(', '))+(w.length>6?'…':'')+'.':'😀 Chưa nhân vật Custom nào có skin / biểu cảm nên AI chưa đổi được nét mặt — gắn skin ở trang Custom (biểu cảm thêm ở Kho skin) rồi bấm ↻ Làm mới thư viện.'}
 const aiExprRefresh=()=>{const e=$('aiExprInfo');if(e)e.innerHTML=aiExprInfo()};
-const aiCat=()=>SKIT.buildCatalog({exprs:AIX,characters:manifest.characters,custom,animations:allAnims(),fx:FX.FX,audio:media.filter(m=>m.lib&&m.type==='aud'),backgrounds:media.filter(m=>m.lib&&(m.cat==='bgimage'||m.cat==='bgvideo')&&(m.type==='img'||m.type==='vid'))});
+const aiCat=()=>SKIT.buildCatalog({exprs:AIX,characters:manifest.characters,custom,animations:manifest.animations,fx:FX.FX,audio:media.filter(m=>m.lib&&m.type==='aud'),backgrounds:media.filter(m=>m.lib&&(m.cat==='bgimage'||m.cat==='bgvideo')&&(m.type==='img'||m.type==='vid'))});
 const aiFilm=()=>AI.mode==='film';
-const aiOpts=()=>({creative:SKIT.CREATIVE.includes(AI.creative)?AI.creative:'off',...aiOpts0()});
+const aiOpts=()=>aiOpts0();
 const aiSize=()=>SKIT.autoPlan(AI.brief,{mode:AI.mode,scenes:parseInt(AI.n)||0,total:parseInt(AI.total)||0,humor:parseInt(AI.humor)||0});   // 0 / trống = tự động theo độ dài kịch bản
 const aiOpts0=()=>{const z=aiSize();return aiFilm()?({mode:'film',scenes:SKIT.filmPlan(z.scenes,SKIT.AUTO_MAX_SCENES).n,total:z.total,lang:'vi',animFilter:AI.animQ,genre:AI.genre,humor:z.humor,theme:AI.theme.trim()}):({scenes:z.scenes,total:z.total,lang:'vi',animFilter:AI.animQ})};
 const aiSizeInfo=()=>{const z=aiSize(),a=z.auto,t=z.total;return '📏 Kịch bản <b>'+z.words.toLocaleString('vi-VN')+'</b> từ → <b>'+z.scenes+'</b> cảnh'+(a.scenes?' (tự động)':'')+' · ~<b>'+t+'</b> giây (~'+Math.floor(t/60)+' phút '+(t%60)+' giây)'+(a.total?' (tự động)':'')+(aiFilm()?' · ≥ <b>'+z.humor+'</b> tình huống hài'+(a.humor?' (tự động)':''):'')};
@@ -1153,7 +1153,6 @@ function aiPanel(){const F=aiFilm();aiExprLoad().then(aiExprRefresh);return '<di
  +'<label>Ý tưởng / cốt truyện <span style="color:var(--muted);font-weight:400">· gõ <b>@</b> để gắn nhân vật · hoặc kéo thả file .txt/.docx vào ô</span></label><div class="mn"><textarea data-ai="brief" rows="5" style="width:100%" placeholder="'+(F?'VD: @Cô Mai là đầu bếp hậu đậu, chỉ có một đêm để nấu bữa tiệc cho @Hero — người phê bình ẩm thực khó tính nhất thành phố…':'VD: @Cô Mai đi dưới mưa, gặp @Hero, hai người chào nhau rồi cùng bước đi…')+'">'+esc(AI.brief)+'</textarea><div id="aiMn"></div></div><div class="r" style="margin-top:6px"><button type="button" data-mnins="1" class="pri" title="Chèn @ tại con trỏ rồi chọn nhân vật (hữu ích trên điện thoại)">@ Gắn nhân vật</button><button type="button" data-act="aibriefpick" class="pri" title="Chọn một hoặc nhiều file nội dung: .txt .md .docx .rtf .html .srt .vtt .csv (cũng có thể kéo thả file vào ô ý tưởng)">📂 Nhập ý tưởng từ file…</button></div><input type="file" id="aiBriefFile" accept=".txt,.md,.markdown,.docx,.rtf,.html,.htm,.srt,.vtt,.csv,text/plain" multiple hidden><label class="chk" style="margin-top:6px"><input type="checkbox" data-ai="briefAppend"'+(AI.briefAppend?' checked':'')+'> Thêm vào cuối ý tưởng đang có (bỏ chọn = thay thế)</label><div class="aic" id="aiChips">'+aiChips()+'</div>'
  +'<label>Lọc clip theo từ khóa <span style="color:var(--muted);font-weight:400">· giúp prompt nhẹ hơn</span></label><input type="text" data-ai="animQ" autocomplete="off" placeholder="VD: đi, chạy, vẫy tay, ngồi (cách nhau bằng dấu phẩy; để trống = gửi hết)" value="'+esc(AI.animQ)+'"><div class="hint" id="aiClipInfo" style="margin-top:4px">'+aiClipInfo()+'</div>'
  +'<div class="hint" id="aiExprInfo" style="margin-top:8px">'+aiExprInfo()+'</div>'
- +'<label>Hành động của nhân vật</label><select data-ai="creative">'+SKIT.CREATIVE.map(k=>'<option value="'+k+'"'+(AI.creative===k?' selected':'')+'>'+esc(SKIT.CREATIVE_LABELS[k])+'</option>').join('')+'</select><div class="hint" style="margin-top:4px">'+(AI.creative==='off'?'AI chỉ được chọn clip trong thư viện.':'AI phân tích nội dung, '+(AI.creative==='full'?'<b>tự thiết kế toàn bộ</b> chuyển động':'dùng clip thư viện khi khớp, <b>không có thì tự thiết kế</b> chuyển động')+' bằng góc từng khớp xương (cả cơ thể: thân, tay, chân, đầu…) ngay trong kịch bản. Studio chạy thẳng, tự chạm sàn và chống xuyên thịt; hành động tạo ra nằm ở danh sách clip với dấu ✨ ('+genAnims().length+' hành động đã có trong phim này).')+'</div>'
  +'<div class="r"><div><label>Số cảnh (0 = tự động)</label><input type="text" inputmode="numeric" data-ai="n" value="'+esc(AI.n)+'"></div><div><label>Tổng giây (0 = tự động)</label><input type="text" inputmode="numeric" data-ai="total" value="'+esc(AI.total)+'"></div></div><div class="hint" id="aiSizeInfo" style="margin-top:4px">'+aiSizeInfo()+'</div>'
  +'<label class="chk" style="margin-top:6px"><input type="checkbox" data-ai="replace"'+(AI.replace?' checked':'')+'> Thay toàn bộ cảnh hiện có (bỏ chọn = thêm vào cuối)</label>'
  +'<label>Dùng chatbot bất kỳ (Claude, ChatGPT, Gemini… — không cần API key)</label><div class="r"><button data-act="aicopy" class="pri">📋 Sao chép prompt</button><button data-act="aitxt" class="pri" title="Tải prompt thành file .txt khi sao chép bị cắt vì quá dài">⬇ Tải prompt (.txt)</button></div>'
@@ -1164,12 +1163,11 @@ function aiPanel(){const F=aiFilm();aiExprLoad().then(aiExprRefresh);return '<di
 async function aiBuild(text){
  const raw=SKIT.extractJSON(text);
  {const c0=aiCat(),used=[];for(const rs of(Array.isArray(raw)?raw:raw&&raw.scenes)||[])for(const rc of(rs&&rs.chars)||[]){const m=SKIT.findBy(c0.chars,rc&&(rc.character||rc.name||rc.id));if(m&&m.custom&&!used.includes(m))used.push(m)}if(used.length)await aiExprLoad(used)}
- const res=SKIT.normalize(raw,aiCat(),{uid,CAMD,fxDefaults:FX.fxDefaults,fxDur:FX.defaultDur,estDur,lang:'vi',subOpts:subO,dlgDefaults:()=>DEFS.dlg(),film:aiFilm(),genExisting:P.genClips||{},humor:aiSize().humor});
+ const res=SKIT.normalize(raw,aiCat(),{uid,CAMD,fxDefaults:FX.fxDefaults,fxDur:FX.defaultDur,estDur,lang:'vi',subOpts:subO,dlgDefaults:()=>DEFS.dlg(),film:aiFilm(),humor:aiSize().humor});
  if(AI.replace&&!confirm('Thay toàn bộ '+P.scenes.length+' cảnh hiện có bằng '+res.scenes.length+' cảnh mới? (Có thể hoàn tác bằng Ctrl+Z)'))return aiMsg('Đã huỷ.');
  pause();const first=AI.replace?0:P.scenes.length;if(AI.replace)P.scenes=[];P.scenes.push(...res.scenes);
- P.genClips=P.genClips||{};for(const g of res.genClips){P.genClips[g.id]=g}   // hành động AI tự tạo → lưu trong dự án (clip dựng lại khi cần, không cache chung giữa các dự án)
  ensure(P);si=first;sel=null;touch();renderAll();await loadScene();
- const nb=res.scenes.filter(x=>x.bgm).length;aiMsg('✓ Đã tạo '+res.scenes.length+' cảnh'+(res.exprCount?' · 😀 '+res.exprCount+' khối biểu cảm':'')+(res.subCount?' · 💬 '+res.subCount+' phụ đề':'')+(res.genClips.length?' · ✨ '+res.genClips.length+' hành động AI tự sáng tạo ('+res.genClips.map(g=>g.name).join(', ')+')':'')+(res.title?(res.film?' — phim “':' cho “')+res.title+'”':'')+(nb?' (đặt nền ảnh/video cho '+nb+' cảnh)':'')+'.'+(res.film?aiFilmSummary(res.film):'')+(res.warnings.length?'\n⚠ '+res.warnings.join('\n⚠ '):'')+'\nBước tiếp: bấm “🎙 Tạo giọng & căn lại” (thanh timeline), rồi “💬 Tự tạo / cập nhật phụ đề” ở tab Nguồn để phụ đề khớp giờ giọng thật.')}
+ const nb=res.scenes.filter(x=>x.bgm).length;aiMsg('✓ Đã tạo '+res.scenes.length+' cảnh'+(res.exprCount?' · 😀 '+res.exprCount+' khối biểu cảm':'')+(res.subCount?' · 💬 '+res.subCount+' phụ đề':'')+(res.title?(res.film?' — phim “':' cho “')+res.title+'”':'')+(nb?' (đặt nền ảnh/video cho '+nb+' cảnh)':'')+'.'+(res.film?aiFilmSummary(res.film):'')+(res.warnings.length?'\n⚠ '+res.warnings.join('\n⚠ '):'')+'\nBước tiếp: bấm “🎙 Tạo giọng & căn lại” (thanh timeline), rồi “💬 Tự tạo / cập nhật phụ đề” ở tab Nguồn để phụ đề khớp giờ giọng thật.')}
 function aiFilmSummary(f){const L=[['🎣 Hook',f.hook],['⚔️ Mâu thuẫn',f.conflict],['🌀 Cú ngoặt kết',f.twist],['🌅 Thông điệp',f.theme]].filter(x=>x[1]);
  return (f.logline?'\n📖 '+f.logline:'')+(L.length?'\n'+L.map(x=>x[0]+': '+x[1]).join('\n'):'')}
 /* 📂 Nhập ý tưởng / cốt truyện từ file (txt, md, docx, rtf, html, srt, vtt, csv) → ô "Ý tưởng". Không cần thư viện: .docx giải nén bằng DecompressionStream. */
@@ -1365,7 +1363,6 @@ $('panel').oninput=e=>{const el=e.target,d=el.dataset,s=sc();
  if(el.id==='aiFile'){const fs=[...el.files];el.value='';aiLoadFiles(fs);return}
  if(el.id==='aiBriefFile'){const fs=[...el.files];el.value='';aiBriefFiles(fs);return}
  if(d.ai!==undefined){AI[d.ai]=el.type==='checkbox'?el.checked:el.value;if(d.ai==='brief'){aiMnUpdate(el);aiChipsRefresh()}if(d.ai==='mode'){if(AI.mode==='film'&&parseInt(AI.n)>0&&parseInt(AI.n)<SKIT.FILM_MIN)AI.n=String(SKIT.FILM_MIN);renderPanel();return}
-  if(d.ai==='creative'){renderPanel();return}
   if(d.ai==='brief'||d.ai==='animQ'||d.ai==='n'||d.ai==='total'||d.ai==='genre'||d.ai==='humor'||d.ai==='theme')aiClipRefresh();return}
  if(el.id==='fi'){importFiles([...el.files]);el.value='';return}
  if(el.id==='fm'){importModels([...el.files]);el.value='';return}
