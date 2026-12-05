@@ -2,10 +2,7 @@
    Phần thuần (không đụng DOM / three) để kiểm thử bằng node: tests/script-kit.test.mjs.
    Luồng: buildPrompt() → AI trả JSON → extractJSON() → normalize() → mảng cảnh đúng định dạng Studio. */
 
-import * as AK from './action-kit.js';
-export { CREATIVE, CREATIVE_LABELS } from './action-kit.js';
-
-export const SHOTS = ['wide', 'medium', 'close', 'xclose'];
+export const SHOTS = ['medium', 'close', 'xclose'];   // không có toàn cảnh (wide): AI lỡ ghi wide → rơi về medium
 export const MOVES = ['none', 'push', 'pull', 'orbL', 'orbR', 'up', 'down', 'truckL', 'truckR', 'vertigo'];
 export const CAMSHAKE = ['none', 'handheld', 'shake', 'sway', 'pulse', 'drift'];
 /* Góc nhìn quanh đối tượng (camera vẫn bám theo nó, không cần tọa độ): yaw = độ quanh mặt (0 = thẳng mặt), hgt = độ cao (−1 thấp … +1 cao). Trùng tên với trường yaw / hgt của clip camera Studio. */
@@ -72,7 +69,7 @@ export function buildCatalog({ characters = {}, custom = [], animations = [], fx
   ];
   return {
     chars,
-    anims: animations.map(a => ({ id: a.id, name: a.name, dur: r2(a.duration || 2), loop: a.loop !== false, ...(a.gen ? { gen: true } : {}) })),
+    anims: animations.map(a => ({ id: a.id, name: a.name, dur: r2(a.duration || 2), loop: a.loop !== false })),
     fx: Object.keys(fx).filter(k => !fx[k].hidden).map(k => ({ id: k, name: fx[k].name, kind: fx[k].cam ? 'camera' : fx[k].screen ? 'screen' : 'scene' })),
     audio: audio.map(a => ({ id: a.id, name: a.name, dur: r2(a.dur || 0), cat: a.cat || '' })),
     bgs: backgrounds.filter(b => b && b.id && (b.type === 'img' || b.type === 'vid')).map(bgEntry),
@@ -127,7 +124,7 @@ const SCHEMA = `{
       "bgm": "<id trong DANH SÁCH NỀN, hoặc bỏ trống>",
       "chars": [ { "ref": "A", "character": "<id hoặc tên trong DANH SÁCH NHÂN VẬT>", "x": -1, "z": 0, "rot": 0, "scale": 1 } ],
       "actions": [ { "who": "A", "clip": "<id hoặc tên trong DANH SÁCH CLIP>", "start": 0, "dur": 3, "loop": true } ],
-      "camera": [ { "target": "A", "shot": "wide|medium|close|xclose", "angle": "eye|low|high|quarterL|quarterR|profileL|profileR|backL|backR|back", "fov": 35, "move": "none|push|pull|orbL|orbR|up|down|truckL|truckR|vertigo", "shake": "none|handheld|shake|sway|pulse|drift", "start": 0, "dur": 4 } ],
+      "camera": [ { "target": "A", "shot": "medium|close|xclose", "fov": 35, "move": "none|push|pull|up|down|truckL|truckR|vertigo", "shake": "none|handheld|shake|sway|pulse|drift", "start": 0, "dur": 4 } ],
       "fx": [ { "fx": "<id trong DANH SÁCH HIỆU ỨNG>", "start": 0, "dur": 8, "intensity": 1 } ],
       "speech": [ { "who": "A", "text": "lời thoại", "start": 1 } ],
       "subtitles": [ { "who": "A", "text": "chú thích / lời dẫn không có giọng đọc (tùy chọn)", "start": 0, "dur": 3 } ],
@@ -161,7 +158,7 @@ const FILM_SCHEMA = `{
       "bgm": "<id trong DANH SÁCH NỀN, hoặc bỏ trống>",
       "chars": [ { "ref": "A", "character": "<id hoặc tên trong DANH SÁCH NHÂN VẬT>", "x": -1, "z": 0, "rot": 0, "scale": 1 } ],
       "actions": [ { "who": "A", "clip": "<id hoặc tên trong DANH SÁCH CLIP>", "start": 0, "dur": 3, "loop": true } ],
-      "camera": [ { "target": "A", "shot": "wide|medium|close|xclose", "angle": "eye|low|high|quarterL|quarterR|profileL|profileR|backL|backR|back", "fov": 35, "move": "none|push|pull|orbL|orbR|up|down|truckL|truckR|vertigo", "shake": "none|handheld|shake|sway|pulse|drift", "start": 0, "dur": 4 } ],
+      "camera": [ { "target": "A", "shot": "medium|close|xclose", "fov": 35, "move": "none|push|pull|up|down|truckL|truckR|vertigo", "shake": "none|handheld|shake|sway|pulse|drift", "start": 0, "dur": 4 } ],
       "fx": [ { "fx": "<id trong DANH SÁCH HIỆU ỨNG>", "start": 0, "dur": 8, "intensity": 1 } ],
       "speech": [ { "who": "A", "text": "lời thoại", "start": 1 } ],
       "subtitles": [ { "who": "A", "text": "chú thích / lời dẫn không có giọng đọc (tùy chọn)", "start": 0, "dur": 3 } ],
@@ -183,102 +180,120 @@ export function filterClips(anims, q) {
   return anims.filter(a => { const h = fold(a.name) + ' ' + fold(a.id); return groups.some(g => g.every(w => h.includes(w))); });
 }
 
+/* ---------- PROMPT (viết lại) ----------
+   Bố cục: VAI TRÒ → Ý TƯỞNG → LUẬT CHUNG → 1 Chuyển thể · 2 Phân vai · 3 Dàn cảnh & clip · 4 Camera · 5 Biểu cảm · 6 Nền / hiệu ứng / âm thanh
+           → (chế độ phim) cấu trúc phim → MẪU JSON → DANH SÁCH tài nguyên thư viện.
+   AI chỉ CHỌN tài nguyên có sẵn trong thư viện; KHÔNG tự tạo hành động / clip / biểu cảm mới (đã bỏ chế độ “tự sáng tạo động tác”). */
+
 /** Phần yêu cầu riêng của chế độ PHIM HOÀN CHỈNH (hook · mâu thuẫn · xung đột · hài · kết bất ngờ · ý nghĩa). */
 function filmRules({ plan, humor, genre, theme, total }) {
   const g = String(genre || '').trim(), th = String(theme || '').trim();
-  return `- Đây là MỘT BỘ PHIM HOÀN CHỈNH, không phải các cảnh rời rạc. Viết khoảng ${plan.n} cảnh (${plan.open} cảnh MỞ ĐẦU · ${plan.dev} cảnh DIỄN BIẾN · ${plan.end} cảnh KẾT THÚC)${total ? `, tổng thời lượng khoảng ${total} giây` : ''}. Mỗi cảnh 6–25 giây, mỗi cảnh phải đẩy câu chuyện đi tiếp và có thoại (ghi mục đích vào "note"). Nếu ý tưởng dài hơn số cảnh gợi ý thì TĂNG số cảnh để không bỏ sót đoạn truyện nào; số cảnh chỉ là gợi ý, độ phủ cốt truyện mới là bắt buộc.
+  return `- Đây là MỘT BỘ PHIM HOÀN CHỈNH, không phải các cảnh rời rạc: khoảng ${plan.n} cảnh (${plan.open} MỞ ĐẦU · ${plan.dev} DIỄN BIẾN · ${plan.end} KẾT THÚC)${total ? `, tổng khoảng ${total} giây` : ''}, mỗi cảnh 6–25 giây. Số cảnh chỉ là gợi ý — nếu ý tưởng dài hơn thì TĂNG số cảnh; độ phủ cốt truyện mới là bắt buộc.
 - Thể loại: ${g || 'AI tự chọn, ưu tiên hài hước pha cảm động'}.${th ? `\n- Thông điệp người dùng muốn gửi gắm: ${th}.` : ''}
-- Mọi cảnh đều phải có "act" (open | develop | end) và "beat" (hook | setup | incite | conflict | comedy | escalate | crisis | climax | twist | resolve).
+- Mọi cảnh có "act" (open | develop | end) và "beat" (hook | setup | incite | conflict | comedy | escalate | crisis | climax | twist | resolve); mục đích của cảnh ghi vào "note".
 
-CẤU TRÚC BẮT BUỘC — thiếu một mục là kịch bản bị loại:
-1) HOOK Ở ĐẦU (bắt buộc). Cảnh đầu tiên (beat "hook") phải túm lấy người xem trong 5 giây đầu bằng một hình ảnh, sự cố hoặc câu thoại gây tò mò / sốc / buồn cười và đặt ra một câu hỏi lớn. KHÔNG mở bằng chào hỏi, giới thiệu dài dòng hay cảnh đi bộ vô nghĩa. Hành động hoặc lời thoại đầu tiên phải bắt đầu ở giây 0–2; camera mở bằng close hoặc move "push". Ghi mô tả hook vào trường "hook" của phim.
-2) MỞ ĐẦU (act "open"). Cho thấy nhân vật chính là ai, họ MUỐN gì và vì sao điều đó quan trọng với họ. Gài sẵn 1–2 chi tiết nhỏ, vô hại (một vật, một câu nói, một thói quen) để làm nền cho cú ngoặt ở cuối — ghi vào "foreshadow". Kết phần mở đầu bằng một sự kiện khởi động (beat "incite") ép nhân vật phải hành động.
-3) MÂU THUẪN & XUNG ĐỘT (act "develop"):
-   • MÂU THUẪN: nhân vật muốn X nhưng bị cản bởi chính niềm tin / nỗi sợ / điểm yếu của mình (mâu thuẫn bên trong) VÀ bởi một người hoặc hoàn cảnh đối lập (mâu thuẫn bên ngoài). Tóm tắt vào trường "conflict".
-   • XUNG ĐỘT LEO THANG: mỗi cảnh diễn biến phải khó hơn, rủi ro cao hơn cảnh trước; giữa phim có một cú đảo chiều; trước cao trào có khoảnh khắc tồi tệ nhất (beat "crisis") khi tưởng như hết hy vọng. Không lặp lại cùng một kiểu cảnh.
-   • Cho các nhân vật đối đầu thật sự: mong muốn trái nhau, thoại có sức nặng, camera cắt qua lại giữa họ.
-4) HÀI HƯỚC: ít nhất ${humor} tình huống gây cười rõ rệt, rải đều suốt phim (không dồn một chỗ). Dùng nhiều kiểu: hài hình thể (tận dụng clip chuyển động của thư viện), hài đối thoại (hiểu lầm, đáp lạc đề, cãi nhau vô lý), hài tình huống (kết quả ngược kỳ vọng), hài lặp lại rồi phá vỡ (running gag). Gag phải bắt nguồn từ tính cách nhân vật và KHÔNG được làm mất căng thẳng của xung đột. Liệt kê từng gag ngắn gọn vào mảng "gags" của cảnh đó (cảnh hài chính dùng beat "comedy").
-5) KẾT THÚC (act "end"): cao trào (beat "climax") giải quyết xung đột bằng LỰA CHỌN của nhân vật, không phải may mắn. Sau đó là CÚ NGOẶT KẾT (beat "twist") THẬT SỰ BẤT NGỜ — người xem không đoán nổi, nhưng nhìn lại thì hợp lý vì đã được gài từ đầu (ghi "foreshadow" ở cảnh gài và "payoff" ở cảnh bật lên). Nếu truyện gốc đã có kết / cú ngoặt riêng thì giữ và gài nó cho hợp lý, chỉ tự nghĩ cú ngoặt mới khi truyện chưa có. Cấm các cú ngoặt sáo mòn ("tất cả chỉ là giấc mơ", "hóa ra là tưởng tượng", nhân vật bỗng có phép thuật vô cớ). Ghi cú ngoặt vào trường "twist". Cuối cùng là một hình ảnh hoặc câu thoại cuối (beat "resolve") để lại dư âm.
-6) Ý NGHĨA & GIÁ TRỊ: phim phải có một thông điệp nhân văn rõ ràng (1 câu, ghi vào "theme"), thể hiện qua hành động và lựa chọn của nhân vật chứ không giảng đạo bằng thoại. Nhân vật chính phải thay đổi từ đầu đến cuối. Câu thoại / hình ảnh cuối phim phải chạm cảm xúc và khiến người xem nghĩ lại về cả câu chuyện.
-7) TỰ KIỂM TRA trước khi trả lời: có hook ở giây 0–5? có mâu thuẫn và xung đột leo thang? có ≥ ${humor} gag? cú ngoặt có bất ngờ mà vẫn có gài từ trước? thông điệp có rõ? Nếu thiếu mục nào, sửa lại rồi mới trả.
-- Nhạc / âm thanh: nhạc căng ở xung đột, nhẹ hoặc ấm ở phần kết; dùng hiệu ứng để nhấn các khoảnh khắc hook, crisis, twist (chỉ dùng mục có trong danh sách).`;
+CẤU TRÚC PHIM — thiếu một mục là kịch bản bị loại:
+a) HOOK (act "open", beat "hook"): cảnh đầu giữ chân người xem trong 5 giây đầu bằng một hình ảnh, sự cố hoặc câu thoại gây tò mò / sốc / buồn cười, đặt ra một câu hỏi lớn. Không mở bằng chào hỏi hay đi bộ vô nghĩa. Thoại / hành động đầu tiên bắt đầu ở giây 0–2; camera mở bằng "close" hoặc move "push". Ghi vào "hook" của phim.
+b) MỞ ĐẦU: nhân vật chính là ai, MUỐN gì, vì sao điều đó quan trọng. Gài 1–2 chi tiết nhỏ vô hại (một vật, một câu nói, một thói quen) làm nền cho cú ngoặt kết — ghi vào "foreshadow". Kết phần mở đầu bằng sự kiện khởi động (beat "incite") ép nhân vật hành động.
+c) MÂU THUẪN & XUNG ĐỘT (act "develop"): nhân vật muốn X nhưng bị cản bởi nỗi sợ / niềm tin / điểm yếu của chính mình VÀ bởi một người hoặc hoàn cảnh đối lập; tóm tắt vào "conflict". Mỗi cảnh sau khó hơn, rủi ro cao hơn cảnh trước; giữa phim có một cú đảo chiều; ngay trước cao trào là khoảnh khắc tồi tệ nhất (beat "crisis"). Các nhân vật đối đầu phải có mong muốn trái nhau và thoại có sức nặng.
+d) HÀI HƯỚC: ít nhất ${humor} tình huống gây cười rõ rệt, rải đều suốt phim, bắt nguồn từ tính cách nhân vật và không làm mất căng thẳng của xung đột (hài hình thể tận dụng clip thư viện, hài đối thoại, hài tình huống ngược kỳ vọng, gag lặp lại rồi phá vỡ). Ghi từng gag vào mảng "gags" của cảnh đó (cảnh hài chính dùng beat "comedy").
+e) KẾT THÚC (act "end"): cao trào (beat "climax") được giải quyết bằng LỰA CHỌN của nhân vật, không phải may mắn. Sau đó là CÚ NGOẶT KẾT (beat "twist") thật sự bất ngờ nhưng hợp lý vì đã được gài từ đầu ("foreshadow" ở cảnh gài, "payoff" ở cảnh bật lên). Truyện gốc đã có kết / cú ngoặt riêng thì giữ và gài cho hợp lý; chỉ tự nghĩ cú ngoặt khi truyện chưa có. Cấm các cú ngoặt sáo mòn ("chỉ là giấc mơ", "hóa ra là tưởng tượng", phép thuật vô cớ). Ghi vào "twist". Kết bằng một hình ảnh hoặc câu thoại cuối (beat "resolve") để lại dư âm.
+f) Ý NGHĨA: một thông điệp nhân văn rõ ràng (1 câu, ghi vào "theme"), thể hiện qua hành động và lựa chọn chứ không giảng đạo bằng thoại; nhân vật chính phải thay đổi từ đầu đến cuối.
+g) NHẠC & ÂM THANH: nhạc căng ở xung đột, nhẹ / ấm ở phần kết; dùng hiệu ứng và âm thanh (chỉ mục có trong danh sách) để nhấn hook, crisis, twist.`;
 }
 
+/* 1 · CHUYỂN THỂ — làm việc như biên kịch, không phải người chỉ lia máy. */
+const ADAPT_RULE = `1) CHUYỂN THỂ — bạn là BIÊN KỊCH chuyển thể truyện thành phim có thoại, nội dung và biểu cảm; người chưa đọc truyện vẫn phải hiểu ai đang làm gì và vì sao.
+  • PHỦ KÍN CỐT TRUYỆN: trước khi viết, tự liệt kê MỌI sự kiện, thông tin, mối quan hệ, mốc thời gian, chi tiết quan trọng trong Ý TƯỞNG theo đúng thứ tự; mỗi mục phải xuất hiện trong phim (thoại, hành động hoặc hình ảnh). Không bỏ, không nén thành một câu, không nhảy cóc chỉ vì đoạn đó khó dựng.
+  • ĐOẠN KỂ / MIÊU TẢ / TÓM TẮT phải thành cảnh thật, bằng một hoặc nhiều cách: (1) thoại để nhân vật tự nói ra điều đó; (2) độc thoại / lời kể (voice-over) trong "speech" với "who" là người kể, kèm biểu cảm; (3) hồi tưởng hoặc kể lại cho người khác, có người nghe phản ứng bằng lời; (4) hành động có chủ đích kèm một câu thoại nói rõ ý nghĩa. "subtitles" chỉ dành cho mốc thời gian / địa điểm, không thay cho cả đoạn truyện.
+  • BỔ SUNG PHẦN KHUẤT: truyện nói kết quả mà thiếu quá trình thì sáng tạo quá trình — cuộc trò chuyện dẫn tới quyết định, lý do ẩn sau hành động, suy nghĩ nhân vật, chuyện xảy ra ngoài khung hình, phản ứng người xung quanh. Chi tiết thêm phải khớp nhân vật, bối cảnh, không mâu thuẫn và không đổi kết cục truyện gốc; mọi diễn biến phải có nguyên nhân – kết quả rõ ràng.
+  • MẬT ĐỘ THOẠI: mỗi cảnh có 2–4 câu thoại / lời kể trở lên (cảnh nhiều thông tin thì nhiều hơn); mỗi câu mang thông tin, cảm xúc hoặc đẩy mâu thuẫn (khoảng 8–25 từ, kể chuyện được dài hơn); mỗi nhân vật nói giọng riêng. Cảnh ≥ 8 giây không có lời nào là KHÔNG ĐẠT. Khoảng lặng chỉ ≤ 2–3 giây ở khoảnh khắc cảm xúc then chốt, gắn với nét mặt / hành động có nghĩa; cấm cảnh chỉ lia máy qua lại mà không ai nói và không có chuyện gì xảy ra.
+  • KIỂM TRA NHƯ NGƯỜI CHƯA ĐỌC TRUYỆN: mỗi cảnh trả lời được ai đang ở đâu, muốn gì, vừa xảy ra chuyện gì, vì sao cảnh này nằm ở đây — ghi câu trả lời vào "note".
+`;
+
+/* 2 · PHÂN VAI */
+const CAST_RULE = `2) PHÂN VAI (truyện có nhiều nhân vật): liệt kê MỌI tên / vai trong truyện, kể cả vai phụ — MỖI TÊN LÀ MỘT NHÂN VẬT RIÊNG. Với mỗi tên chọn MỘT nhân vật khác nhau trong DANH SÁCH NHÂN VẬT: ưu tiên nhân vật CÓ trong DANH SÁCH BIỂU CẢM (diễn được nhiều nét mặt), rồi mới hợp tên / giới tính (suy từ đại từ như "cô ấy", "anh ấy"; từ xưng hô viết hoa như "Anh", "Chị", "Em" có thể là TÊN RIÊNG). Giữ nguyên phân vai ở mọi cảnh: không gộp hai tên, không đổi vai giữa chừng, không bỏ vai nào vì cảnh đông; mỗi nhân vật xuất hiện ít nhất một cảnh và có việc làm (thoại, phản ứng, hành động). Ghi bảng phân vai vào "note" của cảnh đầu (vd "Mai → Cô Mai; Hùng → Hero"). Chỉ khi thư viện có ÍT nhân vật hơn số tên mới được cho một nhân vật đóng hai tên, và chỉ với những vai không bao giờ chung cảnh; ghi rõ các cặp dùng chung vào "note" cảnh đầu.
+`;
+
+/* 3 · DÀN CẢNH & CLIP — chỉ dùng clip thư viện; thiếu clip thì xử lý bằng khung hình, vị trí, thoại, biểu cảm.
+   Khung hình theo Studio: medium ≈ đầu tới thắt lưng, close ≈ vai trở lên, xclose ≈ riêng khuôn mặt. rot theo three.js: hướng nhìn = (sin rot, cos rot) trên mặt (x, z). */
+const STAGE_RULE = `3) DÀN CẢNH & CHỌN CLIP — chỉ dùng clip trong DANH SÁCH CLIP:
+  • CHỌN CLIP: đọc tên cả danh sách, chọn clip GẦN NGHĨA NHẤT với việc nhân vật làm; một clip dùng lại được cho nhiều việc cùng loại. Không có clip khớp thì KHÔNG bịa id và KHÔNG tự thiết kế hành động mới — xử lý bằng các cách bên dưới.
+  • KHÔNG T-POSE: MỖI nhân vật trong cảnh (kể cả người chỉ nghe) có một clip nền đứng yên / thở / chờ (tìm theo tên: đứng, thở, idle, nghỉ, chờ, stand) với start 0, loop true, dur bằng cả cảnh; sau mỗi hành động không lặp thì nối lại clip nền đó. Thư viện không có clip đứng yên thì dùng clip tĩnh nhất và ghi "THIẾU clip đứng yên" vào "note" cảnh đầu.
+  • THIẾU CLIP TƯ THẾ (ngồi, nằm, ngồi xe, đứng sau quầy, cúi xuống…): đừng "đóng giả" bằng clip đứng / đi. Hãy ĐẶT SÁT NHAU (~0,6–0,9 m, vai kề vai hoặc chéo nhẹ như chung bàn / chung ghế), chỉ quay phần trên cơ thể: ai nói thì camera nhắm đúng người đó (medium, chính diện), người kia là phản ứng (medium, biểu cảm); xclose cho khoảnh khắc cảm xúc. Không để lộ chân / sàn trong lúc tư thế đó diễn ra. Nhân vật giữ clip nền (được khung hình che). Tư thế được "nói" ra bằng nền, lời thoại và "note" (vd "Mai và Hùng ngồi cùng bàn cuối lớp").
+  • THIẾU CLIP CẢM XÚC / HÀNH ĐỘNG KHÁC: diễn đạt bằng clip gần nghĩa nhất + biểu cảm + lời thoại + cỡ cảnh (xclose + fov nhỏ + push khi xúc động, low khi uy quyền…) + hiệu ứng, để các cảnh không quay giống nhau.
+  • VỊ TRÍ & HƯỚNG NHÌN: x, z là mét trên sàn (−3…3). rot: 0 = nhìn +z, 90 = nhìn +x, −90 = nhìn −x, 180 = nhìn −z; để A nhìn về B thì rot(A) = atan2(xB − xA, zB − zA) tính bằng độ. Hai người nói chuyện / đối đầu phải ĐỐI DIỆN nhau (cách 1–1,8 m), có thể lệch chéo ±10–20° cho tự nhiên — vd A (x −0.7, z 0, rot 90), B (x 0.7, z 0, rot −90). Nhóm ≥ 3 người xếp vòng cung quay vào nhau hoặc vào người đang nói; người nghe luôn quay về người nói; nhân vật đi hướng nào thì rot theo hướng đó; không để hai nhân vật cách nhau dưới 0,6 m (trừ cảnh ngồi chung ở trên).
+`;
+
+/* 4 · CAMERA */
+const CAMERA_RULE = `4) CAMERA — phục vụ nội dung và dễ nhìn. Camera bám vào "target" nên không cần tọa độ.
+  • AI NÓI THÌ CAMERA Ở NGƯỜI ĐÓ: mỗi khi người nói đổi, khối camera chuyển "target" sang người vừa nói, luôn chính diện và mặc định "medium"; chèn khối ngắn 1–2 giây vào người nghe khi họ có phản ứng. Một người nói liên tục thì KHÔNG cắt — dùng "move". Mỗi khối ≥ 2 giây và bao trọn câu thoại.
+  • KHÔNG DÙNG TOÀN CẢNH: cấm "wide". ≥ 80% khối camera là "medium" vào người đang nói; "close" / "xclose" rất ít, đúng khoảnh khắc cảm xúc cao nhất. Giới thiệu địa điểm bằng nền, hiệu ứng và lời thoại / phụ đề, không bằng cảnh rộng.
+  • CHUYỂN ĐỘNG: hầu như khối nào cũng có "move" (push khi căng thẳng / xúc động, pull khi lộ thông tin hoặc bỏ đi, truckL / truckR khi hai người nói chuyện, up / down khi uy quyền hay nhỏ bé, vertigo cho cú sốc) và "shake" hợp tâm trạng (handheld khi hồi hộp / hành động, drift hoặc sway khi mơ màng); "amount" 0.4–0.8 cho cảnh nhẹ, 1–1.5 cho cảnh mạnh. Hai khối liền nhau phải khác cỡ cảnh HOẶC fov; cả phim đừng lặp mãi một kiểu.
+  • GÓC MÁY: CHỈ DÙNG GÓC CHÍNH DIỆN CỦA NHÂN VẬT — máy đặt thẳng trước mặt nhân vật ĐANG NÓI (người đó nói thì quay chính diện người đó), ngang tầm mắt. KHÔNG dùng góc chéo, nghiêng mặt, từ phía sau, góc thấp / cao và KHÔNG ghi "angle", "yaw", "height". "fov" 15–90 (mặc định 35): 20–28 tele, thân mật; 60–80 góc rộng, kịch tính / hỗn loạn.
+  • Gợi ý (vẫn chính diện): thoại hai người → cắt qua lại đúng người đang nói; xúc động → xclose + fov nhỏ + push; hỗn loạn / hành động → fov rộng + handheld; mở cảnh → medium vào người nói đầu tiên + move chậm.
+`;
+
+/* 5 · BIỂU CẢM (chỉ chèn khi có nhân vật có biểu cảm) */
+const EXPR_RULE = `5) BIỂU CẢM ("expressions") — nhân vật nào có trong DANH SÁCH BIỂU CẢM thì DÙNG NHIỀU, đừng để mặt đơ:
+  • Mỗi câu thoại quan trọng: một biểu cảm cho NGƯỜI NÓI hợp cảm xúc câu đó và một biểu cảm PHẢN ỨNG cho người nghe ngay khi họ nghe xong. Cảnh ≥ 8 giây thì mỗi nhân vật có thoại có từ 3 khối biểu cảm, đổi nét mặt theo diễn biến (bình thường → bối rối → bật khóc); không giữ mặt trung tính quá ~3 giây khi đang trò chuyện; người đang được camera cận / xclose càng phải có biểu cảm rõ.
+  • Mỗi khối 1–3 giây (lâu hơn khi cảm xúc kéo dài), bắt đầu gần lúc câu thoại / sự kiện gây ra cảm xúc; các khối của cùng một nhân vật không chồng giờ.
+  • CHỈ chọn biểu cảm CÓ SẴN trong danh sách CỦA ĐÚNG NHÂN VẬT ĐÓ (id hoặc tên; "who" ref như ở actions). Với mỗi cảm xúc, đọc cả danh sách và chọn biểu cảm GẦN NGHĨA NHẤT; không có mục gần nghĩa thì dùng "Bình thường" hoặc bỏ trống khối đó — tuyệt đối không bịa tên biểu cảm mới. Nhân vật không có trong danh sách biểu cảm thì không viết khối biểu cảm.
+  • Nhép miệng theo giọng đọc và nháy mắt do Studio tự làm — không cần ghi.`;
+
+/* 6 · NỀN · HIỆU ỨNG · ÂM THANH · LỜI THOẠI */
+const WORLD_RULE = (lang) => `6) NỀN · HIỆU ỨNG · ÂM THANH · LỜI THOẠI:
+  • NỀN: ƯU TIÊN TUYỆT ĐỐI nền loại "pano" (ảnh 360°) trong DANH SÁCH NỀN — điền id vào "bgm" của MỌI cảnh có pano hợp bối cảnh (cùng địa điểm dùng lại cùng id; địa điểm khác chọn pano khác hợp hơn). Chỉ khi không có pano nào hợp mới dùng nền "image" / "video"; không có gì hợp thì bỏ "bgm" và đặt màu "bg". Độ thu phóng nền 360° do Studio tự đặt — không cần ghi; muốn chuyển động hãy dùng camera (move, orb, fov) thay vì đổi nền.
+  • HIỆU ỨNG (fx): mỗi cảnh có ít nhất một hiệu ứng trong DANH SÁCH HIỆU ỨNG hợp không khí (ánh sáng, bụi, mờ viền, rung, chuyển cảnh…), đặt đúng lúc cảm xúc lên cao; hiệu ứng mạnh thì đừng phủ kín cả cảnh.
+  • ÂM THANH: chọn trong DANH SÁCH ÂM THANH theo tên cho hợp không khí; không có mục hợp thì bỏ.
+  • LỜI THOẠI viết bằng ngôn ngữ "${lang}", tự nhiên, đủ ý; mỗi câu một khối "speech", các câu cách nhau đủ thời gian đọc (~0,08 giây mỗi ký tự).
+  • PHỤ ĐỀ: mỗi "speech" Studio tự hiện thành phụ đề (tên người nói + lời thoại) nên KHÔNG chép lại vào "subtitles"; "subtitles" chỉ cho chú thích / lời dẫn / địa điểm – thời gian không có giọng đọc: ngắn (≤ 60 ký tự), không chồng giờ.`;
+
 /** Prompt gửi cho AI (dán vào Claude / ChatGPT, hoặc gửi qua API).
- *  mode 'film' → kịch bản PHIM HOÀN CHỈNH (hook, mâu thuẫn, xung đột, hài, kết bất ngờ, thông điệp); mặc định 'scenes' như cũ. */
-/* Phân vai: truyện có bao nhiêu nhân vật có tên / có thoại thì phải có bấy nhiêu vai khác nhau trong JSON (lấy từ thư viện). */
-const CAST_RULE = `- PHÂN VAI (truyện có NHIỀU nhân vật): đọc kỹ toàn bộ ý tưởng và liệt kê MỌI cái tên / vai trong truyện — MỖI TÊN LÀ MỘT NHÂN VẬT RIÊNG, kể cả vai phụ, vai ít thoại. Với mỗi tên, chọn MỘT nhân vật khác nhau trong DANH SÁCH NHÂN VẬT (danh sách chỉ có id và tên, nên ưu tiên nhân vật CÓ trong DANH SÁCH BIỂU CẢM vì diễn xuất được nhiều nét mặt, rồi mới hợp tên / giới tính; giới tính suy từ đại từ trong truyện như "cô ấy", "anh ấy"; một từ xưng hô viết hoa như "Anh", "Chị", "Em" có thể là TÊN RIÊNG của một nhân vật, đừng hiểu nhầm là đại từ) và giữ nguyên phân vai đó ở mọi cảnh. KHÔNG gộp hai tên thành một, KHÔNG đổi vai giữa chừng, KHÔNG bỏ vai nào chỉ vì cảnh đông người; mỗi nhân vật của truyện phải xuất hiện trong ít nhất một cảnh và có việc để làm (thoại, phản ứng, hành động). Cảnh đông người thì xếp vòng cung quay vào người đang nói, camera chuyển theo từng người nói. Ghi bảng phân vai đầy đủ vào "note" của cảnh đầu tiên (vd "Mai → Cô Mai; Hùng → Hero; Lan → …"). Chỉ khi thư viện có ÍT nhân vật hơn số tên trong truyện mới được cho một nhân vật thư viện đóng hai tên, và chỉ cho những vai không bao giờ xuất hiện chung một cảnh; phải ghi rõ vào "note" cảnh đầu những cặp tên dùng chung.
-`;
-
-/* Chuyển thể: AI phải làm việc như biên kịch chuyển thể truyện → phim có thoại, không phải đạo diễn chỉ lia máy. */
-const ADAPT_RULE = `- CHUYỂN THỂ — bạn là BIÊN KỊCH đang chuyển thể một câu chuyện thành phim, KHÔNG phải người chỉ chọn góc máy. Phim phải có THOẠI, NỘI DUNG và BIỂU CẢM; người xem chưa đọc truyện vẫn hiểu ai đang làm gì và vì sao.
-  • PHỦ KÍN CỐT TRUYỆN. Trước khi viết, tự liệt kê MỌI sự kiện, thông tin, mối quan hệ, mốc thời gian và chi tiết quan trọng trong Ý TƯỞNG theo đúng thứ tự. Mỗi mục đó phải xuất hiện trong phim (thoại, hành động hoặc hình ảnh). KHÔNG được bỏ qua, nén thành một câu, hay nhảy cóc qua đoạn nào chỉ vì nó khó dựng. Đoạn càng khó dựng càng cần biên kịch nghĩ cách.
-  • ĐOẠN KỂ / MIÊU TẢ / TÓM TẮT (không có thoại trong nguyên tác) PHẢI được dựng lại thành cảnh thật bằng một hoặc nhiều cách: (1) viết thoại giữa các nhân vật để họ tự nói ra điều đó; (2) độc thoại hoặc lời kể (voice-over) do một nhân vật đọc — đặt trong "speech" với "who" là người kể, kèm biểu cảm; (3) cảnh hồi tưởng / kể lại cho người khác nghe, có cả người nghe phản ứng bằng lời; (4) hành động có chủ đích kèm một câu thoại nói rõ ý nghĩa. Chỉ dùng "subtitles" cho mốc thời gian / địa điểm, không dùng để thay cho cả đoạn truyện.
-  • ĐẮP THỊT, BỔ SUNG PHẦN KHUẤT. Truyện nói kết quả mà không nói quá trình thì hãy sáng tạo quá trình: cuộc trò chuyện dẫn tới quyết định, lý do ẩn sau hành động, suy nghĩ của nhân vật, chuyện xảy ra ngoài khung hình giữa hai sự kiện, phản ứng của người xung quanh. Chi tiết thêm vào phải KHỚP với nhân vật, bối cảnh và không mâu thuẫn hay thay đổi kết cục của truyện gốc; mục đích là để mọi diễn biến có nguyên nhân – kết quả rõ ràng, không còn chỗ khiến người xem phải hỏi "họ đang làm gì, tại sao lại như vậy?".
-  • MẬT ĐỘ THOẠI. Mỗi cảnh phải CÓ NỘI DUNG: ít nhất 2–4 câu thoại hoặc lời kể có ý nghĩa (cảnh nhiều thông tin thì nhiều hơn); cảnh dài ≥ 8 giây mà không có lời nào là KHÔNG ĐẠT. Thoại phải mang thông tin, cảm xúc hoặc đẩy mâu thuẫn, không phải chào hỏi vòng vo, và mỗi nhân vật nói theo giọng riêng. Thoại đủ để diễn đạt trọn ý (khoảng 8–25 từ mỗi câu, được phép dài hơn khi kể chuyện).
-  • CẢNH CÂM CHỈ LÀ GIA VỊ. Khoảng lặng chỉ được dùng ngắn (≤ 2–3 giây) ở khoảnh khắc cảm xúc then chốt, và phải gắn với nét mặt / hành động có nghĩa. Cấm các cảnh chỉ để lia máy qua lại, cận rồi trung rồi cận giữa các nhân vật mà không ai nói gì và không có sự kiện nào xảy ra.
-  • KIỂM TRA NHƯ NGƯỜI CHƯA ĐỌC TRUYỆN. Mỗi cảnh phải trả lời được: ai đang ở đâu, đang muốn gì, vừa xảy ra chuyện gì, vì sao cảnh này nằm ở đây. Ghi câu trả lời đó vào "note".
-`;
-
-/* Dàn cảnh: khung hình "ăn gian" khi thiếu clip · vị trí + hướng nhìn · không để T-pose. Khung hình theo Studio: medium ≈ từ đầu tới thắt lưng, close ≈ từ vai trở lên, xclose ≈ riêng khuôn mặt. rot theo three.js: hướng nhìn = (sin rot, cos rot) trên mặt (x, z). */
-const STAGE_RULE = `- DÀN CẢNH — làm đủ cả khi thư viện thiếu clip:
-  • THIẾU CLIP TƯ THẾ (ngồi, nằm, ngồi xe, đứng sau quầy, cúi xuống…) — KHÔNG ĐƯỢC "đóng giả" bằng clip đứng / đi bộ rồi quay toàn cảnh: người xem nhìn là thấy nhân vật đứng giữa lớp trong khi truyện nói đang ngồi cùng bàn. Cách làm đúng: ĐẶT HAI NGƯỜI SÁT NHAU (cách ~0,6–0,9 m, vai kề vai hoặc chéo nhẹ như đang ngồi chung bàn / chung ghế) và chỉ quay phần trên cơ thể: ai nói thì camera nhắm vào đúng người đó (medium, góc quarterL / quarterR hoặc profile), người kia là phản ứng (medium, biểu cảm) hoặc nằm một phần trong khung kiểu qua vai (back). TUYỆT ĐỐI KHÔNG dùng wide, không để thấy chân hay sàn trong lúc tư thế đó đang diễn ra; xclose cho khoảnh khắc cảm xúc. Nhân vật giữ clip thở / đứng yên (được che bởi khung hình). Tư thế được "nói" ra bằng bối cảnh (nền lớp học), lời thoại hoặc "note" (vd "Mai và Hùng ngồi cùng bàn cuối lớp"). Chỉ cho phép wide ở đúng cảnh nhân vật làm một hành động mà clip thư viện thể hiện được.
-  • VỊ TRÍ & HƯỚNG NHÌN. rot: 0 = nhìn +z, 90 = nhìn +x, −90 = nhìn −x, 180 = nhìn −z; để A nhìn về B thì rot(A) = atan2(xB − xA, zB − zA) tính bằng độ. Hai người đang nói chuyện / đối đầu phải ĐỐI DIỆN nhau (cách 1–1,8 m), không đứng ngang hàng cùng quay một hướng; vd A (x −0.7, z 0, rot 90) và B (x 0.7, z 0, rot −90), có thể lệch chéo nhẹ ±10–20° cho tự nhiên. Nhóm 3 người trở lên xếp vòng cung quay vào nhau hoặc vào người đang nói. Người nghe luôn quay về người nói. Nhân vật đi về hướng nào thì rot theo hướng đó. Đừng để hai nhân vật chồng lên nhau (cách tối thiểu 0,6 m).
-  • KHÔNG T-POSE. MỖI nhân vật trong cảnh (kể cả người chỉ đứng nghe) phải có một clip nền đứng yên / thở / chờ (tìm trong DANH SÁCH CLIP theo tên đứng, thở, idle, nghỉ, chờ, stand): start 0, loop true, dur bằng cả cảnh; sau mỗi hành động không lặp thì nối lại clip nền đó, đừng để nhân vật đơ ở tư thế cuối. Nếu thư viện không có clip đứng yên: tự thiết kế một clip thở nhẹ (lặp) nếu được phép tự tạo hành động, còn không thì dùng clip tĩnh nhất và ghi "THIẾU clip đứng yên" vào "note" của cảnh đầu tiên.
-  • CẢM XÚC khi nhân vật không có biểu cảm trong danh sách: thể hiện bằng clip phù hợp + cỡ cảnh (xclose + fov nhỏ + push khi xúc động, low khi uy quyền…) + giọng thoại, thay vì để mọi cảnh quay giống nhau.`;
-
-const EXPR_RULE = `- BIỂU CẢM ("expressions"): các nhân vật có trong DANH SÁCH BIỂU CẢM bên dưới có nhiều nét mặt — hãy DÙNG NHIỀU, đừng để mặt đơ. Mỗi câu thoại quan trọng: một biểu cảm cho NGƯỜI NÓI hợp cảm xúc câu đó, và một biểu cảm PHẢN ỨNG cho người nghe (ngạc nhiên, nghi ngờ, buồn, bật cười…) ngay khi họ nghe xong. Mỗi nhân vật có thoại nên có từ 3 khối biểu cảm trở lên trong cảnh dài ≥ 8 giây, đổi nét mặt theo diễn biến cảm xúc (vd bình thường → bối rối → bật khóc); không để một nhân vật giữ mặt trung tính quá ~3 giây khi đang trong cuộc trò chuyện. Mỗi khối thường 1–3 giây (giữ lâu hơn khi cảm xúc kéo dài), bắt đầu gần lúc câu thoại / sự kiện gây ra cảm xúc. Khi camera đang cận / xclose vào ai thì người đó càng phải có biểu cảm rõ. CHỈ ĐƯỢC CHỌN biểu cảm CÓ SẴN trong danh sách CỦA NHÂN VẬT ĐÓ (đúng id hoặc đúng tên, ref "who" như ở actions); TUYỆT ĐỐI KHÔNG tự đặt tên hay sáng tạo biểu cảm mới. Với mỗi cảm xúc cần diễn, đọc tên cả danh sách rồi chọn biểu cảm GẦN NGHĨA NHẤT (vd lo lắng → biểu cảm có chữ lo lắng / buồn; ngạc nhiên → biểu cảm ngạc nhiên; bật cười → cười / vui). Không có mục nào gần nghĩa thì dùng "Bình thường" hoặc bỏ trống khối đó, đừng bịa. Các khối của cùng một nhân vật không chồng giờ; sau khối cuối biểu cảm được giữ nguyên tới khối kế tiếp. Nhép miệng theo giọng đọc và nháy mắt do Studio tự làm — không cần ghi. Nhân vật không có trong danh sách biểu cảm thì không viết khối biểu cảm cho nó.`;
-
-export function buildPrompt(brief, cat, { scenes = 3, total = 0, lang = 'vi', maxAnims = 250, maxAudio = 60, maxBgs = 120, animFilter = '', mode = 'scenes', genre = '', humor = 3, theme = '', creative = 'off' } = {}) {
+ *  mode 'film' → kịch bản PHIM HOÀN CHỈNH (hook, mâu thuẫn, xung đột, hài, kết bất ngờ, thông điệp); mặc định 'scenes'.
+ *  Tài nguyên (nhân vật, biểu cảm, clip, hiệu ứng, nền, âm thanh) chỉ lấy từ thư viện trong `cat`. */
+export function buildPrompt(brief, cat, { scenes = 3, total = 0, lang = 'vi', maxAnims = 250, maxAudio = 60, maxBgs = 120, animFilter = '', mode = 'scenes', genre = '', humor = 3, theme = '' } = {}) {
   const L = (arr, f) => arr.length ? arr.map(f).join('\n') : '(trống)';
-  const cre = AK.CREATIVE.includes(creative) ? creative : 'off';
-  /* Chế độ tự sáng tạo toàn bộ: chỉ đưa các hành động tự tạo trước đó (để dùng lại), không đưa clip thư viện. */
-  const pool = cre === 'full' ? cat.anims.filter(a => a.gen) : cat.anims;
-  const filtered = filterClips(pool, animFilter), anims = filtered.slice(0, maxAnims), audio = cat.audio.slice(0, maxAudio), bgs = [...(cat.bgs || [])].sort((p, q) => (q.kind === 'pano') - (p.kind === 'pano')).slice(0, maxBgs);
-  /* Có thẻ @nhân vật → chỉ đưa những nhân vật đó cho AI (prompt ngắn hơn, AI không chọn lung tung). Không có thẻ → đưa cả thư viện như cũ. */
+  const filtered = filterClips(cat.anims, animFilter), anims = filtered.slice(0, maxAnims), audio = cat.audio.slice(0, maxAudio), bgs = [...(cat.bgs || [])].sort((p, q) => (q.kind === 'pano') - (p.kind === 'pano')).slice(0, maxBgs);
+  /* Có thẻ @nhân vật → chỉ đưa những nhân vật đó cho AI (prompt ngắn hơn, AI không chọn lung tung). Không có thẻ → đưa cả thư viện. */
   const tagged = findMentions(brief, cat), chars = tagged.length ? tagged : cat.chars;
   brief = tagged.length ? stripMentions(brief, cat) : brief;
   const withEx = chars.filter(c => c.exprs && c.exprs.length), hasEx = withEx.length > 0;
   const film = mode === 'film', plan = filmPlan(scenes, AUTO_MAX_SCENES), hum = Math.min(AUTO_MAX_HUMOR, Math.max(1, Math.round(+humor) || 3));
   const head = film
-    ? 'Bạn là biên kịch kiêm đạo diễn phim hoạt hình 3D. Hãy chuyển thể và phát triển ý tưởng dưới đây thành MỘT BỘ PHIM HOÀN CHỈNH (có mở đầu, diễn biến, kết thúc), TÔN TRỌNG cốt truyện, nhân vật và kết cục có sẵn dưới dạng KỊCH BẢN JSON để nạp vào phần mềm Film Studio.'
-    : 'Bạn là đạo diễn phim hoạt hình 3D. Hãy chuyển ý tưởng dưới đây thành KỊCH BẢN JSON để nạp vào phần mềm Film Studio.';
-  const first = film ? filmRules({ plan, humor: hum, genre, theme, total }) : `- Tạo khoảng ${scenes} cảnh${total ? `, tổng thời lượng khoảng ${total} giây` : ''}. Mỗi cảnh 3–20 giây.`;
+    ? 'Bạn là biên kịch kiêm đạo diễn phim hoạt hình 3D. Hãy chuyển thể và phát triển ý tưởng dưới đây thành MỘT BỘ PHIM HOÀN CHỈNH (mở đầu, diễn biến, kết thúc), TÔN TRỌNG cốt truyện, nhân vật và kết cục có sẵn, dưới dạng KỊCH BẢN JSON để nạp vào phần mềm Film Studio.'
+    : 'Bạn là biên kịch kiêm đạo diễn phim hoạt hình 3D. Hãy chuyển ý tưởng dưới đây thành KỊCH BẢN JSON để nạp vào phần mềm Film Studio.';
+  const first = film ? filmRules({ plan, humor: hum, genre, theme, total }) : `- Tạo khoảng ${scenes} cảnh${total ? `, tổng thời lượng khoảng ${total} giây` : ''}; mỗi cảnh 3–20 giây. Nếu ý tưởng dài hơn thì tăng số cảnh để không bỏ sót đoạn nào.`;
+  const clipNote = parseClipFilter(animFilter).length
+    ? `\n(Đã lọc theo từ khóa “${String(animFilter).trim().replace(/\s*\n\s*/g, ', ')}”: ${filtered.length}/${cat.anims.length} clip${filtered.length > anims.length ? `, còn ${filtered.length - anims.length} clip nữa không liệt kê` : ''})`
+    : cat.anims.length > anims.length ? `\n(… còn ${cat.anims.length - anims.length} clip nữa, không liệt kê)` : '';
   return `${head}
 
 Ý TƯỞNG:
 ${String(brief).trim()}
 
-YÊU CẦU:
+LUẬT CHUNG:
 ${first}
-- Chỉ dùng id / tên có trong các DANH SÁCH bên dưới. Không bịa.${cre !== 'off' ? ' (Riêng "clip" của hành động có thể là id của một mục bạn tự định nghĩa trong "customActions".)' : ''}${tagged.length ? '\n- Chỉ dùng nhân vật được gắn thẻ @ trong ý tưởng, không thêm nhân vật khác.' : ''} Nếu không có mục phù hợp thì bỏ mục đó, đừng đặt tên khác.
-- "ref" là nhãn ngắn do bạn đặt (A, B, C…) để nối nhân vật với hành động, camera, lời thoại trong CÙNG một cảnh.
-- Thời gian (start, dur) tính bằng giây, bắt đầu từ 0 trong từng cảnh. x, z là vị trí trên sàn (mét, khoảng −3…3); nhân vật nhìn về phía +z; rot là độ xoay quanh trục dọc (độ).
-- TÊN LÀ MANH MỐI DUY NHẤT: bạn không nhìn thấy nhân vật, nền, clip hay hiệu ứng, nên hãy SUY LUẬN ngữ cảnh và nội dung của từng mục từ chính TÊN của nó. Tên có thể viết dính liền không dấu cách hoặc không dấu (vd "lophocbanngayngapnanganime" = lớp học ban ngày ngập nắng, anime; "phongngumauhong" = phòng ngủ màu hồng) — hãy tách từ để hiểu rồi chọn mục khớp nhất với bối cảnh, thời điểm, không khí của cảnh.
-- Nền cảnh: ƯU TIÊN TUYỆT ĐỐI nền loại "pano" (ảnh 360°) trong DANH SÁCH NỀN — điền id vào "bgm" của MỌI cảnh có pano phù hợp bối cảnh (cùng địa điểm thì dùng lại cùng id; địa điểm khác thì chọn pano khác hợp hơn). Chỉ khi KHÔNG có pano nào hợp bối cảnh mới dùng nền "img" / "video", và chỉ khi không có gì phù hợp mới bỏ "bgm" và đặt màu "bg". Độ thu phóng của nền 360° do Studio tự đặt cố định, KHÔNG cần ghi; hãy tạo chuyển động bằng camera (move, orb, fov) thay vì đổi nền.
-- CAMERA — phục vụ NỘI DUNG và phải dễ nhìn:
-  • AI NÓI THÌ CAMERA Ở NGƯỜI ĐÓ. Mỗi khi người nói đổi, khối camera chuyển "target" sang người vừa nói và LUÔN dùng TRUNG CẢNH ("shot": "medium", từ hông / ngực trở lên); chèn khối ngắn 1–2 giây cũng bằng trung cảnh vào người nghe khi họ có phản ứng. Cùng một người nói liên tục thì KHÔNG cắt, hãy dùng "move" để máy có chuyển động. Mỗi cảnh có bao nhiêu khối camera tuỳ số lượt nói, mỗi khối ≥ 2 giây và bao trọn câu thoại.
-  • HẠN CHẾ TOÀN CẢNH. Cỡ cảnh MẶC ĐỊNH và chủ đạo (≥ 80% số khối camera) là "medium" vào người đang nói; "close" / "xclose" chỉ dùng rất ít, ở đúng khoảnh khắc cảm xúc cao nhất. "wide" chỉ dùng tối đa một lần cho mỗi ~5 cảnh, chỉ để giới thiệu địa điểm hoặc khi MỌI nhân vật đang làm đúng hành động mà clip thư viện thể hiện được; wide lộ ngay các tư thế giả (đứng thay cho ngồi, đi bộ thay cho chạy).
-  • CHUYỂN ĐỘNG CHỐNG NHÀM: hầu như khối nào cũng có "move" (push khi căng thẳng / xúc động, pull khi lộ thông tin hoặc bỏ đi, orbL / orbR khi đối đầu hoặc bí mật, truckL / truckR khi hai người nói chuyện, up / down khi uy quyền hay nhỏ bé, vertigo cho cú sốc) và "shake" hợp tâm trạng (handheld khi hồi hộp / hành động, drift hoặc sway khi mơ màng). "amount" nhỏ (0.4–0.8) cho cảnh nhẹ, lớn (1–1.5) cho cảnh mạnh. Hai khối liền nhau nên khác cỡ cảnh HOẶC góc, cả phim đừng lặp mãi một kiểu.
-  • HIỆU ỨNG (fx): mỗi cảnh nên có ít nhất một hiệu ứng trong DANH SÁCH HIỆU ỨNG hợp không khí (ánh sáng, bụi, mờ viền, rung, chuyển cảnh…), đặt đúng lúc cảm xúc lên cao; đừng phủ kín suốt cảnh nếu hiệu ứng mạnh.
-  Camera luôn bám vào "target" nên KHÔNG cần tọa độ. Ngoài "shot" (cỡ cảnh) còn có:
-  • "angle" — góc nhìn quanh nhân vật: eye (ngang mắt, thẳng mặt), low (thấp nhìn lên), high (cao nhìn xuống), quarterL / quarterR (chéo 3/4), profileL / profileR (nhìn ngang, nghiêng mặt), backL / backR (từ sau lưng chếch), back (sau lưng). Có thể thay bằng số: "yaw" (−180…180, 0 = thẳng mặt), "height" (−1 thấp … +1 cao).
-  • "fov" — ống kính 15–90 (mặc định 35): 20–28 = tele, nén cảnh, thân mật; 60–80 = góc rộng, méo, kịch tính / hỗn loạn.
-  • "amount" (0–2) — độ mạnh của "move".
-  Gợi ý: thoại hai người → xen kẽ quarterL / quarterR (cảnh – phản cảnh); nhân vật mạnh / đe dọa → low; nhỏ bé / bị đè nén → high; bỏ đi, hồi hộp, bí ẩn → back hoặc backL / backR; tâm sự → profile; hỗn loạn / hành động → fov rộng + handheld; khoảnh khắc cảm xúc → xclose + fov nhỏ + push; mở cảnh → wide + move chậm (orbL / pull / up).
-${ADAPT_RULE}${CAST_RULE}${STAGE_RULE}
-- Lời thoại viết bằng ngôn ngữ "${lang}", tự nhiên, đủ ý; mỗi câu một khối speech, các câu cách nhau đủ thời gian đọc (~0,08 giây mỗi ký tự).
-- PHỤ ĐỀ: mỗi câu trong "speech" Studio tự hiện thành phụ đề (tên người nói + lời thoại) nên KHÔNG chép lại vào "subtitles". Chỉ dùng "subtitles" cho chú thích / lời dẫn truyện / địa điểm – thời gian không có giọng đọc: ngắn (≤ 60 ký tự), không chồng giờ với nhau.${hasEx ? '\n' + EXPR_RULE : ''}
-- Chỉ trả về MỘT khối JSON hợp lệ theo mẫu, không giải thích thêm.
+- CHỈ DÙNG TÀI NGUYÊN CÓ TRONG CÁC DANH SÁCH Ở CUỐI (nhân vật, biểu cảm, clip, hiệu ứng, nền, âm thanh), đúng id hoặc đúng tên. Không bịa, không tự tạo hành động / clip / biểu cảm mới. Không có mục phù hợp thì bỏ mục đó, đừng đặt tên khác.${tagged.length ? '\n- Chỉ dùng nhân vật được gắn thẻ @ trong ý tưởng, không thêm nhân vật khác.' : ''}
+- TÊN LÀ MANH MỐI DUY NHẤT: bạn không nhìn thấy nhân vật, nền, clip hay hiệu ứng, nên hãy SUY LUẬN nội dung từng mục từ chính TÊN của nó. Tên có thể viết dính liền hoặc không dấu (vd "lophocbanngayngapnanganime" = lớp học ban ngày ngập nắng, anime; "phongngumauhong" = phòng ngủ màu hồng) — tách từ để hiểu, rồi chọn mục khớp nhất với bối cảnh, thời điểm, không khí.
+- "ref" là nhãn ngắn do bạn đặt (A, B, C…) nối nhân vật với hành động, camera, thoại, biểu cảm trong CÙNG một cảnh.
+- Thời gian (start, dur) tính bằng giây, bắt đầu từ 0 trong từng cảnh.
 
-${cre !== 'off' ? AK.actionGuide(cre) + '\n\n' : ''}MẪU JSON:
-${(film ? FILM_SCHEMA : SCHEMA).replace('<id hoặc tên trong DANH SÁCH CLIP>', cre === 'off' ? '<id hoặc tên trong DANH SÁCH CLIP>' : '<id trong DANH SÁCH CLIP hoặc id trong customActions>').replace(hasEx ? /$^/ : EXPR_LINE, '')}
+${ADAPT_RULE}${CAST_RULE}${STAGE_RULE}${CAMERA_RULE}${hasEx ? EXPR_RULE + '\n' : ''}${WORLD_RULE(lang)}
+
+TỰ KIỂM TRA TRƯỚC KHI TRẢ LỜI: (1) mọi sự kiện của Ý TƯỞNG đều đã có trong phim? (2) mỗi cảnh có thoại / lời kể, không có cảnh câm lia máy? (3) camera đang chính diện người nói, không có wide? (4) mọi id đều lấy đúng từ DANH SÁCH? Thiếu mục nào thì sửa rồi mới trả.
+Chỉ trả về MỘT khối JSON hợp lệ theo mẫu, không giải thích thêm.
+
+MẪU JSON:
+${(film ? FILM_SCHEMA : SCHEMA).replace(hasEx ? /$^/ : EXPR_LINE, '')}
+
+—— TÀI NGUYÊN THƯ VIỆN ——
 
 DANH SÁCH NHÂN VẬT${tagged.length ? ' ĐƯỢC CHỈ ĐỊNH' : ''} (id | tên):
 ${L(chars, c => c.id + ' | ' + c.name)}
 
-${hasEx ? `DANH SÁCH BIỂU CẢM — theo từng nhân vật (id | tên); chỉ dùng biểu cảm của ĐÚNG nhân vật đó:\n${withEx.map(c => '• ' + c.id + ' (' + c.name + '): ' + c.exprs.map(e => e.id + ' | ' + e.name).join(' ; ')).join('\n')}\n\n` : ''}DANH SÁCH CLIP ANIMATION${cre === 'full' ? ' ĐÃ TỰ TẠO TRƯỚC ĐÓ (dùng lại được)' : ''} (id | tên | giây):
-${L(anims, a => a.id + ' | ' + a.name + ' | ' + a.dur)}${parseClipFilter(animFilter).length ? `\n(Đã lọc theo từ khóa “${String(animFilter).trim().replace(/\s*\n\s*/g, ', ')}”: ${filtered.length}/${pool.length} clip${filtered.length > anims.length ? `, còn ${filtered.length - anims.length} clip nữa không liệt kê` : ''})` : pool.length > anims.length ? `\n(… còn ${pool.length - anims.length} clip nữa, không liệt kê)` : ''}
+${hasEx ? `DANH SÁCH BIỂU CẢM — theo từng nhân vật (id | tên); chỉ dùng biểu cảm của ĐÚNG nhân vật đó:\n${withEx.map(c => '• ' + c.id + ' (' + c.name + '): ' + c.exprs.map(e => e.id + ' | ' + e.name).join(' ; ')).join('\n')}\n\n` : ''}DANH SÁCH CLIP ANIMATION (id | tên | giây):
+${L(anims, a => a.id + ' | ' + a.name + ' | ' + a.dur)}${clipNote}
 
 DANH SÁCH HIỆU ỨNG (id | tên | loại):
 ${L(cat.fx, f => f.id + ' | ' + f.name + ' | ' + f.kind)}
@@ -343,7 +358,7 @@ export function checkFilm(raw, { humor = 3 } = {}) {
 /**
  * Chuẩn hóa kịch bản AI thành cảnh Studio.
  * ctx: { uid, CAMD, fxDefaults(id), fxDur(id, sceneDur, start), estDur(text, rate), lang, spacing, subs (false = không tạo phụ đề), subOpts() → {nm, anim}, dlgDefaults() }
- * Trả { title, scenes, warnings, film, genClips, exprCount, subCount }.
+ * Trả { title, scenes, warnings, film, exprCount, subCount }.
  */
 export function normalize(raw, cat, ctx) {
   const W = [], { uid } = ctx;
@@ -352,30 +367,6 @@ export function normalize(raw, cat, ctx) {
   const list = Array.isArray(raw) ? raw : Array.isArray(raw && raw.scenes) ? raw.scenes : null;
   if (!list || !list.length) throw new Error('Kịch bản không có mảng "scenes".');
   const scenes = [];
-
-  /* ✨ Hành động tự sáng tạo: customActions (cùng cấp với scenes, hoặc trong từng cảnh, hoặc viết thẳng trong action.custom).
-     Mỗi mục được chuẩn hóa (kẹp góc, bỏ tham số lạ) và nhận id cuối 'gen:<slug>' không đụng clip thư viện / hành động đã có trong dự án. */
-  const gen = { defs: [], byId: new Map(), alias: new Map() };
-  const sig = d => JSON.stringify({ ...d, id: '' }), existing = ctx.genExisting || {};
-  const addGen = (rd, idx) => {
-    let r;
-    try { r = AK.sanitizeAction(rd, idx); } catch (e) { W.push('Hành động tự tạo: ' + e.message); return null; }
-    W.push(...r.warnings);
-    const def = r.def, base = def.id;
-    let id = 'gen:' + base, n = 1;
-    while ((existing[id] && sig(existing[id]) !== sig(def)) || (gen.byId.has(id) && sig(gen.byId.get(id).def) !== sig(def)) || cat.anims.some(x => x.id === id)) id = 'gen:' + base + '-' + (++n);
-    def.id = id;
-    let e = gen.byId.get(id);
-    if (!e) { e = { id, name: def.name, dur: def.dur, loop: def.loop, gen: true, def }; gen.byId.set(id, e); gen.defs.push(def); }
-    for (const k of [rd && rd.id, base, id, fold(def.name)]) if (k !== undefined && k !== null && k !== '') gen.alias.set(String(k), id);
-    return e;
-  };
-  const rawTop = raw && !Array.isArray(raw) ? (raw.customActions || raw.newActions || raw.custom_actions) : null;
-  if (Array.isArray(rawTop)) {
-    if (rawTop.length > AK.MAX_ACTIONS) W.push('customActions: chỉ nhận ' + AK.MAX_ACTIONS + ' hành động đầu (có ' + rawTop.length + ').');
-    rawTop.slice(0, AK.MAX_ACTIONS).forEach(addGen);
-  }
-  const genEntry = key => { const id = gen.alias.get(String(key ?? '')) || gen.alias.get(fold(key)); return id ? gen.byId.get(id) : null; };
 
   list.forEach((rs, i) => {
     const nm = (rs && rs.name) || 'Cảnh ' + (i + 1), tag = '“' + nm + '”: ';
@@ -414,10 +405,9 @@ export function normalize(raw, cat, ctx) {
     let end = 0;
     const bump = (st, dur) => { end = Math.max(end, st + dur); };
 
-    if (Array.isArray(rs.customActions)) rs.customActions.slice(0, AK.MAX_ACTIONS).forEach(addGen);
     for (const a of rs.actions || []) {
       const c = ch(a.who);
-      const an = a.custom && typeof a.custom === 'object' ? addGen({ name: a.clip, ...a.custom }) : (genEntry(a.clip) || findBy(cat.anims, a.clip));
+      const an = findBy(cat.anims, a.clip);
       if (!c) { W.push(tag + 'hành động trỏ tới nhân vật không có: “' + a.who + '”.'); continue; }
       if (!an) { W.push(tag + 'không tìm thấy clip “' + a.clip + '” — đã bỏ.'); continue; }
       const st = Math.max(0, r2(num(a.start, 0))), dur = Math.max(.2, r2(num(a.dur, an.dur)));
@@ -431,9 +421,9 @@ export function normalize(raw, cat, ctx) {
       const c = ch(cm.target);
       if (!c) { W.push(tag + 'camera nhắm vào nhân vật không có: “' + cm.target + '”.'); continue; }
       const st = Math.max(prevEnd, r2(num(cm.start, 0))), dur = Math.max(.5, r2(num(cm.dur, 3)));
-      const pre = ANGLES[cm.angle] || {};   // góc có tên → yaw / hgt; số yaw / height ghi đè nếu có
-      camItems.push({ id: uid(), type: 'cam', ...ctx.CAMD, target: c.id, shot: SHOTS.includes(cm.shot) ? cm.shot : 'medium', mv: MOVES.includes(cm.move) ? cm.move : 'none', fxk: CAMSHAKE.includes(cm.shake) ? cm.shake : 'none', start: st, dur,
-        yaw: r2(clampN(num(cm.yaw, pre.yaw ?? 0), -180, 180)), hgt: r2(clampN(num(cm.height ?? cm.hgt, pre.hgt ?? 0), -1, 1)), fov: r2(clampN(num(cm.fov, (ctx.CAMD && ctx.CAMD.fov) || 35), 15, 90)), mva: r2(clampN(num(cm.amount, (ctx.CAMD && ctx.CAMD.mva) ?? 1), 0, 2)) });
+            camItems.push({ id: uid(), type: 'cam', ...ctx.CAMD, target: c.id, shot: SHOTS.includes(cm.shot) ? cm.shot : 'medium', mv: MOVES.includes(cm.move) && !/^orb/.test(cm.move) ? cm.move : 'none', fxk: CAMSHAKE.includes(cm.shake) ? cm.shake : 'none', start: st, dur,
+        yaw: 0, hgt: 0,   // luôn góc chính diện, bỏ qua angle / yaw / height AI ghi
+        fov: r2(clampN(num(cm.fov, (ctx.CAMD && ctx.CAMD.fov) || 35), 15, 90)), mva: r2(clampN(num(cm.amount, (ctx.CAMD && ctx.CAMD.mva) ?? 1), 0, 2)) });
       prevEnd = st + dur; bump(st, dur);
     }
     if (camItems.length) track(camItems);
@@ -523,5 +513,5 @@ export function normalize(raw, cat, ctx) {
     film = { logline: S(raw.logline, 300), genre: S(raw.genre, 60), hook: S(raw.hook, 300), conflict: S(raw.conflict, 300), twist: S(raw.twist, 300), theme: S(raw.theme, 300) };
     W.push(...checkFilm(raw, { humor: ctx.humor ?? 3 }));
   }
-  return { title: String((raw && raw.title) || '').slice(0, 80), scenes, warnings: W, film, genClips: gen.defs, exprCount, subCount };
+  return { title: String((raw && raw.title) || '').slice(0, 80), scenes, warnings: W, film, exprCount, subCount };
 }
