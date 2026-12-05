@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-11-30T16:08:58.214Z",
+ "updatedAt": "2026-12-05T04:51:49.166Z",
  "skins": [
   {
    "id": "skin-mx1cstzikjr",
@@ -437,7 +437,16 @@
      "id": "ex-mx3gdzp4fzj",
      "name": "Tạo biểu cảm ngông cuồng cho gương mặt",
      "file": "library/skins/skin-mx1dca4akos/ex-mx3gdzp4fzj-mx3gdzp4.png",
-     "thumb": "library/skins/skin-mx1dca4akos/ex-mx3gdzp4fzj-mx3gdzp4.thumb.webp"
+     "thumb": "library/skins/skin-mx1dca4akos/ex-mx3gdzp4fzj-mx3gdzp4.thumb.webp",
+     "mouth": {
+      "x": 0.3288,
+      "y": 0.7241,
+      "w": 0.3419,
+      "h": 0.2215,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mx3ge6siz77",
@@ -452,7 +461,7 @@
      "thumb": "library/skins/skin-mx1dca4akos/ex-mx3gedadqgt-mx3gedad.thumb.webp"
     }
    ],
-   "updatedAt": "2026-11-30T16:08:58.214Z",
+   "updatedAt": "2026-12-05T04:51:49.166Z",
    "baseThumb": "library/skins/skin-mx1dca4akos/base-mx3gb9p4.thumb.webp",
    "mouth": {
     "x": 0.3989,
