@@ -1,0 +1,501 @@
+{
+ "format": "3DiS-CharacterPack-1.0",
+ "name": "Chu_tho",
+ "source": "chutho.glb",
+ "folder": "Chu_tho",
+ "createdAt": "2026-12-07T14:19:07.591Z",
+ "armatureMatrix": [
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0,
+  0,
+  -1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1
+ ],
+ "bones": [
+  {
+   "name": "mixamorigHips",
+   "parent": -1,
+   "pos": [
+    0,
+    0.148437,
+    -0.482422
+   ],
+   "quat": [
+    -0.727571,
+    -0.000001,
+    0.000001,
+    0.686033
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftUpLeg",
+   "parent": 0,
+   "pos": [
+    0.252811,
+    -0.067553,
+    0.010895
+   ],
+   "quat": [
+    0.008446,
+    -0.029181,
+    0.976752,
+    0.212211
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftLeg",
+   "parent": 1,
+   "pos": [
+    0,
+    0.195785,
+    0
+   ],
+   "quat": [
+    -0.004779,
+    0.012399,
+    0.491685,
+    0.870672
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftFoot",
+   "parent": 2,
+   "pos": [
+    0,
+    0.143891,
+    0
+   ],
+   "quat": [
+    0.348747,
+    -0.24075,
+    -0.020218,
+    0.905542
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftToeBase",
+   "parent": 3,
+   "pos": [
+    0,
+    0.172786,
+    0
+   ],
+   "quat": [
+    0,
+    -0.155615,
+    0,
+    0.987818
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightUpLeg",
+   "parent": 0,
+   "pos": [
+    -0.252811,
+    -0.067553,
+    0.010897
+   ],
+   "quat": [
+    0.011145,
+    0.010385,
+    -0.977127,
+    0.21211
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightLeg",
+   "parent": 5,
+   "pos": [
+    0,
+    0.195926,
+    0
+   ],
+   "quat": [
+    -0.047023,
+    -0.012567,
+    -0.490989,
+    0.869805
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightFoot",
+   "parent": 6,
+   "pos": [
+    0,
+    0.144083,
+    0
+   ],
+   "quat": [
+    0.357182,
+    0.246249,
+    0.018866,
+    0.900792
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightToeBase",
+   "parent": 7,
+   "pos": [
+    0,
+    0.168101,
+    0
+   ],
+   "quat": [
+    0,
+    0.162019,
+    0,
+    0.986788
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigSpine",
+   "parent": 0,
+   "pos": [
+    0,
+    0.12639,
+    0
+   ],
+   "quat": [
+    -0.02046,
+    -0.000006,
+    0,
+    0.999791
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigSpine1",
+   "parent": 9,
+   "pos": [
+    0,
+    0.149178,
+    0
+   ],
+   "quat": [
+    0.006471,
+    0,
+    0,
+    0.999979
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigSpine2",
+   "parent": 10,
+   "pos": [
+    0,
+    0.171347,
+    0
+   ],
+   "quat": [
+    0.028486,
+    0.000007,
+    0,
+    0.999594
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftShoulder",
+   "parent": 11,
+   "pos": [
+    0.180579,
+    0.156012,
+    -0.002782
+   ],
+   "quat": [
+    0.581547,
+    0.427078,
+    -0.545287,
+    0.426696
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftArm",
+   "parent": 12,
+   "pos": [
+    0,
+    0.384779,
+    0
+   ],
+   "quat": [
+    0.000704,
+    0.048995,
+    0.12016,
+    0.991544
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftForeArm",
+   "parent": 13,
+   "pos": [
+    0,
+    0.107828,
+    0
+   ],
+   "quat": [
+    -0.169257,
+    -0.014568,
+    -0.097992,
+    0.98058
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftHand",
+   "parent": 14,
+   "pos": [
+    0,
+    0.218341,
+    0
+   ],
+   "quat": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigNeck",
+   "parent": 11,
+   "pos": [
+    0,
+    0.256295,
+    0.000202
+   ],
+   "quat": [
+    -0.061409,
+    0,
+    0,
+    0.998113
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigHead",
+   "parent": 16,
+   "pos": [
+    0,
+    0.09762,
+    0
+   ],
+   "quat": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightShoulder",
+   "parent": 11,
+   "pos": [
+    -0.180579,
+    0.156012,
+    -0.002782
+   ],
+   "quat": [
+    0.581545,
+    -0.427076,
+    0.545289,
+    0.426698
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightArm",
+   "parent": 18,
+   "pos": [
+    0,
+    0.384779,
+    0
+   ],
+   "quat": [
+    -0.00324,
+    -0.060615,
+    -0.152184,
+    0.986486
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightForeArm",
+   "parent": 19,
+   "pos": [
+    0,
+    0.110103,
+    0
+   ],
+   "quat": [
+    -0.164171,
+    0.018891,
+    0.131913,
+    0.977389
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightHand",
+   "parent": 20,
+   "pos": [
+    0,
+    0.218341,
+    0
+   ],
+   "quat": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  }
+ ],
+ "meshes": [
+  {
+   "name": "Mesh0",
+   "label": "Mesh0",
+   "file": "Mesh0.glb",
+   "skinned": true,
+   "matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "morphTargets": [],
+   "materials": [
+    "Material.002"
+   ],
+   "triangles": 19880,
+   "size": 6533100,
+   "visible": true
+  }
+ ],
+ "animations": "animations.json"
+}
