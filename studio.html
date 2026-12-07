@@ -1392,7 +1392,7 @@ const LANGS=[['vi','Tiếng Việt'],['en','English'],['zh','中文'],['ja','日
 const vlang=id=>id.split(':')[1].slice(0,2),langOf=it=>it.lang||vlang(vkey(it.voice)),voiceOf=it=>{const L=langOf(it),v=vkey(it.voice);return vlang(v)===L?v:DEFV[L]||DEFV.vi};
 const vkey=v=>v==='2'?'edge:vi-VN-NamMinhNeural':!v?'edge:vi-VN-HoaiMyNeural':v;
 const PIPER='https://cdn.jsdelivr.net/npm/@diffusionstudio/vits-web@1.0.3/+esm';
-const EDGE_TOKEN='6A5AA1D4EAFF4E9FB37E23D68491D6F4',EDGE_VER='2-143.0.3650.96';
+const EDGE_TOKEN='6A5AA1D4EAFF4E9FB37E23D68491D6F4',EDGE_VER='2-158.0.4370.61';
 const G2C='Copyright (C) Microsoft Corporation. All rights reserved.',G2S1=[0xEF0569FB,0x76F50F34,0xC3EFEA97],G2S2=[0xC31713DB,0x1881CE3C,0x35BD1EC9],G2M1=[0xCF98B111,0x87085B9F,0x12CEB96D,0x257E1D83],G2M2=[0xA27416F5,0xD38396FF,0x7C932B89,0xBFA49F69];
 const g2h=v=>((v<<16)|(v>>>16))>>>0,g2hex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();
 const g2t=(w,k,m)=>{const s=Math.imul(w,k)+Math.imul(g2h(w),m[0]),p=Math.imul(g2h(s),m[1])>>>0;return (Math.imul(g2h(p),m[2])+p)>>>0};
@@ -1404,14 +1404,14 @@ function g2cs64(msg,dg){
  const out=new Uint8Array(8),ov=new DataView(out.buffer);ov.setUint32(0,(ls^mx)>>>0,true);ov.setUint32(4,(ss^ms)>>>0,true);return out;
 }
 // Sec-MS-GEC v2 (bắt buộc từ 10/2026): <CS64>-<SHA256 của dòng bản quyền Edge + ticks + token>
-async function edgeGec(){
- let t=Math.floor(Date.now()/1000)+11644473600;t-=t%300;
+async function edgeGec(sk){
+ let t=Math.floor(Date.now()/1000)+(sk||0)+11644473600;t-=t%300;
  const msg=new TextEncoder().encode(G2C+(BigInt(t)*10000000n).toString()+EDGE_TOKEN),dg=new Uint8Array(await crypto.subtle.digest('SHA-256',msg));
  return g2hex(g2cs64(msg,dg))+'-'+g2hex(dg);
 }
 function edgeDate(){return new Date().toUTCString().replace(/^(\w+), (\d+) (\w+) (\d+)/,'$1 $3 $2 $4').replace('GMT','GMT+0000 (Coordinated Universal Time)')}
-async function edgeTTS(text,voice,rate,pitch){const sg=n=>(n>=0?'+':'')+n;
- const gec=await edgeGec(),id=crypto.randomUUID().replace(/-/g,'');
+async function edgeTTS(text,voice,rate,pitch,sk){const sg=n=>(n>=0?'+':'')+n;
+ const gec=await edgeGec(sk),id=crypto.randomUUID().replace(/-/g,'');
  const url='wss://api.msedgeservices.com/tts/cognitiveservices/websocket/v1?Ocp-Apim-Subscription-Key='+EDGE_TOKEN+'&ConnectionId='+id+'&Sec-MS-GEC='+gec+'&Sec-MS-GEC-Version='+EDGE_VER;
  const x=s=>s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
  return new Promise((res,rej)=>{const parts=[];let done=false,ended=false;const ws=new WebSocket(url);ws.binaryType='arraybuffer';
@@ -1428,7 +1428,10 @@ async function edgeTTS(text,voice,rate,pitch){const sg=n=>(n>=0?'+':'')+n;
 const VOLD=new Map(),noteOld=it=>{if(it&&!VOLD.has(it.id))VOLD.set(it.id,{s:+it.start||0,d:+it.dur||0})};
 async function genVoice(it){if(!it)return;noteOld(it);const txt=String(it.text||'').trim();if(!txt)return say('Chưa có nội dung để đọc.');const[eng,vid]=voiceOf(it).split(':');
  const add=async(b,ext,en,bk)=>{const rec=(await importFiles([new File([b],'giong-'+it.id+ext,{type:b.type||'audio/mpeg'})]))[0];it.media=rec.id;it.off=0;it.baked=bk;it.dur=r2(rec.dur/eff(it));touch();renderTL();renderPanel();say('✓ Đã tạo giọng bằng '+en+' ('+rec.dur.toFixed(1)+'s).')};
- if(eng==='edge'){say('Đang tạo giọng bằng Edge…');try{await add(await edgeTTS(txt,vid,it.rate,it.pitch),'.mp3','Edge',{rate:+it.rate||1,pitch:+it.pitch||1,eng:'edge',text:txt,voice:eng+':'+vid});return}catch(e){say('Edge không được ('+e.message+') — chuyển sang Piper…')}}
+ if(eng==='edge'){say('Đang tạo giọng bằng Edge…');let blob=null,le=null;for(const sk of[0,-300,300]){try{blob=await edgeTTS(txt,vid,it.rate,it.pitch,sk);break}catch(e){le=e;if(!/bắt tay|đóng sớm/.test(e.message))break}}
+  if(blob){await add(blob,'.mp3','Edge',{rate:+it.rate||1,pitch:+it.pitch||1,eng:'edge',text:txt,voice:eng+':'+vid});return}
+  const notEdge=!/\bEdg(e|A|iOS)?\//.test(navigator.userAgent),pz=(+it.pitch||1)!==1;
+  say('Edge không được ('+le.message+')'+(notEdge?' — trình duyệt này KHÔNG phải Microsoft Edge: máy chủ Microsoft từ chối UA khác (403), hãy mở studio bằng Microsoft Edge ≥ 137':' — kiểm tra đồng hồ máy (lệch >5 phút sẽ bị 403) và cập nhật Edge')+' — chuyển sang Piper'+(pz?' (Piper KHÔNG chỉnh được cao độ nên cao độ sẽ bị bỏ qua)':'')+'…')}
  const pid=eng==='piper'?vid:vid.startsWith('vi')?(/NamMinh/.test(vid)?'vi_VN-25hours_single-low':'vi_VN-vais1000-medium'):vid.startsWith('en')?'en_US-hfc_female-medium':null;
  if(!pid)return say('Edge lỗi và Piper chưa có giọng cho ngôn ngữ này. Chọn giọng Piper hoặc dùng “Tải wav/mp3”.');
  try{const T=await import(PIPER),w=await T.predict({text:txt,voiceId:pid},p=>{if(p&&p.total)say('Tải model Piper… '+Math.round(p.loaded*100/p.total)+'%')});await add(w,'.wav','Piper',{rate:1,pitch:1,eng:'piper',text:txt,voice:eng+':'+vid})}
