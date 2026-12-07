@@ -3,7 +3,7 @@
   "id": "iu-mxc7p69a",
   "name": "iu",
   "base": "thieu_nu_anime.character.json",
-  "updatedAt": "2026-12-06T19:05:53.880Z",
+  "updatedAt": "2026-12-07T12:31:06.710Z",
   "items": [
     {
       "id": "gnsf2vq3",
@@ -46,6 +46,19 @@
         "metal": -1,
         "alpha": 1,
         "ior": 1
+      },
+      "phys": {
+        "on": true,
+        "stiff": 0,
+        "weight": 1,
+        "drag": 0.06,
+        "reach": 0.5,
+        "collide": true,
+        "sway": 0.02,
+        "flip": false,
+        "rootFree": 1,
+        "bounce": 0.1,
+        "body": 1.5
       }
     },
     {
