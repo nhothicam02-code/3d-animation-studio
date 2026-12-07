@@ -61,6 +61,7 @@ dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);bo
 <script type="module">
 import * as THREE from 'three';
 import * as M from './js/model-loader.js';
+import {mapClip, norm} from './js/retarget.js?v=1';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {clone as skClone} from 'three/addons/utils/SkeletonUtils.js';
 import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
@@ -72,34 +73,6 @@ import * as SK from './js/skin-kit.js?v=fin6';
 import * as BS from './js/body-shape.js?v=shape2';
 import * as ENVK from './js/env-kit.js?v=toon1';
 const $=id=>document.getElementById(id),KEY='3dis.projects',LW=130,esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const norm=s=>String(s||'').toLowerCase().replace(/^.*:/,'').replace(/^mixamorig/,'').replace(/[^a-z0-9]/g,'');
-const groups={hips:['pelvis','hip'],spine:['spine0','spine01'],spine1:['spine02','chest'],spine2:['spine03','upperchest'],neck:['neck1'],headTop:['headtopend'],lSho:['leftshoulder','leftclavicle','lshoulder','lclavicle'],rSho:['rightshoulder','rightclavicle','rshoulder','rclavicle'],lArm:['leftarm','leftupperarm','lupperarm','larm'],rArm:['rightarm','rightupperarm','rupperarm','rarm'],lFore:['leftforearm','leftlowerarm','lforearm','llowerarm'],rFore:['rightforearm','rightlowerarm','rforearm','rlowerarm'],lHand:['lefthand','lhand'],rHand:['righthand','rhand'],lUp:['leftupleg','leftthigh','leftupperleg','lthigh','lupleg','lupperleg'],rUp:['rightupleg','rightthigh','rightupperleg','rthigh','rupleg','rupperleg'],lLeg:['leftleg','leftlowerleg','leftcalf','leftshin','lcalf','lshin','llowerleg'],rLeg:['rightleg','rightlowerleg','rightcalf','rightshin','rcalf','rshin','rlowerleg'],lFoot:['leftfoot','lfoot'],rFoot:['rightfoot','rfoot']};
-const aliases=new Map();for(const [k,arr] of Object.entries(groups)){aliases.set(norm(k),k);for(const n of arr)aliases.set(norm(n),k)}const keyOf=n=>aliases.get(norm(n))||norm(n);
-const MIXAMO_REST={"hips":[0.00646,0,0,0.99998,0,0,0,1],"spine":[-0.07372,0,0,0.99728,0.00646,0,0,0.99998],"spine1":[-0.07372,0,0,0.99728,-0.07372,0,0,0.99728],"spine2":[-0.06086,0,0,0.99815,-0.07372,0,0,0.99728],"neck":[-0.06086,0,0,0.99815,-0.06086,0,0,0.99815],"head":[-0.06086,0,0,0.99815,-0.06086,0,0,0.99815],"headtopend":[-0.06086,0,0,0.99815,-0.06086,0,0,0.99815],"rightshoulder":[0.459,-0.53788,0.55994,0.43182,-0.06086,0,0,0.99815],"rightarm":[0.5,-0.5,0.5,0.5,0.459,-0.53788,0.55994,0.43182],"rightforearm":[0.5,-0.5,0.5,0.5,0.5,-0.5,0.5,0.5],"righthand":[0.5,-0.5,0.5,0.5,0.5,-0.5,0.5,0.5],"righthandthumb1":[0.67897,-0.19748,0.51238,0.48731,0.5,-0.5,0.5,0.5],"righthandthumb2":[0.67657,-0.20554,0.51564,0.48386,0.67897,-0.19748,0.51238,0.48731],"righthandthumb3":[0.67475,-0.21147,0.51808,0.48124,0.67657,-0.20554,0.51564,0.48386],"righthandthumb4":[0.74322,-0.23041,0.41234,0.47383,0.67475,-0.21147,0.51808,0.48124],"righthandindex1":[0.50008,-0.49992,0.49992,0.50008,0.5,-0.5,0.5,0.5],"righthandindex2":[-0.49995,0.50005,-0.50005,-0.49995,0.50008,-0.49992,0.49992,0.50008],"righthandindex3":[-0.5,0.5,-0.5,-0.5,-0.49995,0.50005,-0.50005,-0.49995],"righthandindex4":[0.49945,-0.49954,0.50055,0.50046,-0.5,0.5,-0.5,-0.5],"righthandmiddle1":[0.50025,-0.49975,0.49975,0.50025,0.5,-0.5,0.5,0.5],"righthandmiddle2":[-0.49983,0.50017,-0.50017,-0.49983,0.50025,-0.49975,0.49975,0.50025],"righthandmiddle3":[-0.49999,0.50001,-0.50001,-0.49999,-0.49983,0.50017,-0.50017,-0.49983],"righthandmiddle4":[0.49944,-0.49963,0.50056,0.50037,-0.49999,0.50001,-0.50001,-0.49999],"righthandring1":[-0.49992,0.50008,-0.50008,-0.49992,0.5,-0.5,0.5,0.5],"righthandring2":[0.50003,-0.49997,0.49997,0.50003,-0.49992,0.50008,-0.50008,-0.49992],"righthandring3":[0.50009,-0.49991,0.49991,0.50009,0.50003,-0.49997,0.49997,0.50003],"righthandring4":[0.50042,-0.49944,0.49958,0.50056,0.50009,-0.49991,0.49991,0.50009],"righthandpinky1":[0.49974,-0.50026,0.50026,0.49974,0.5,-0.5,0.5,0.5],"righthandpinky2":[0.49932,-0.50068,0.50068,0.49931,0.49974,-0.50026,0.50026,0.49974],"righthandpinky3":[0.49957,-0.50043,0.50044,0.49956,0.49932,-0.50068,0.50068,0.49931],"righthandpinky4":[0.4988,-0.49963,0.5012,0.50037,0.49957,-0.50043,0.50044,0.49956],"leftshoulder":[-0.45899,-0.53789,0.55994,-0.43182,-0.06086,0,0,0.99815],"leftarm":[0.5,0.5,-0.5,0.5,-0.45899,-0.53789,0.55994,-0.43182],"leftforearm":[0.5,0.5,-0.5,0.5,0.5,0.5,-0.5,0.5],"lefthand":[0.5,0.5,-0.5,0.5,0.5,0.5,-0.5,0.5],"lefthandthumb1":[0.67874,0.19829,-0.51271,0.48696,0.5,0.5,-0.5,0.5],"lefthandthumb2":[0.67661,0.20542,-0.51557,0.48393,0.67874,0.19829,-0.51271,0.48696],"lefthandthumb3":[0.67499,0.21068,-0.51768,0.48167,0.67661,0.20542,-0.51557,0.48393],"lefthandthumb4":[0.74406,0.23721,-0.41152,0.46984,0.67499,0.21068,-0.51768,0.48167],"lefthandindex1":[-0.49998,-0.50002,0.50002,-0.49998,0.5,0.5,-0.5,0.5],"lefthandindex2":[0.50003,0.49997,-0.49997,0.50003,-0.49998,-0.50002,0.50002,-0.49998],"lefthandindex3":[-0.5,-0.5,0.5,-0.5,0.50003,0.49997,-0.49997,0.50003],"lefthandindex4":[0.4998,0.49982,-0.5002,0.50018,-0.5,-0.5,0.5,-0.5],"lefthandmiddle1":[-0.49999,-0.50002,0.50002,-0.49998,0.5,0.5,-0.5,0.5],"lefthandmiddle2":[-0.5,-0.5,0.50001,-0.49999,-0.49999,-0.50002,0.50002,-0.49998],"lefthandmiddle3":[0.50001,0.49999,-0.49999,0.5,-0.5,-0.5,0.50001,-0.49999],"lefthandmiddle4":[0.49951,0.49947,-0.50049,0.50053,0.50001,0.49999,-0.49999,0.5],"lefthandring1":[0.5,0.5,-0.5,0.5,0.5,0.5,-0.5,0.5],"lefthandring2":[0.5,0.5,-0.5,0.5,0.5,0.5,-0.5,0.5],"lefthandring3":[0.5,0.5,-0.5,0.5,0.5,0.5,-0.5,0.5],"lefthandring4":[0.50026,0.50023,-0.49974,0.49976,0.5,0.5,-0.5,0.5],"lefthandpinky1":[0.50102,0.49898,-0.49897,0.50102,0.5,0.5,-0.5,0.5],"lefthandpinky2":[0.50091,0.49908,-0.49908,0.50092,0.50102,0.49898,-0.49897,0.50102],"lefthandpinky3":[0.50088,0.49912,-0.49911,0.50088,0.50091,0.49908,-0.49908,0.50092],"lefthandpinky4":[0.50034,0.49887,-0.49965,0.50113,0.50088,0.49912,-0.49911,0.50088],"rightupleg":[0,0.0039,0.99999,0,0.00646,0,0,0.99998],"rightleg":[0,-0.0342,0.99942,0,0,0.0039,0.99999,0],"rightfoot":[0,0.4291,0.90326,0,0,-0.0342,0.99942,0],"righttoebase":[0,0.70708,0.70713,0,0,0.4291,0.90326,0],"righttoeend":[-0.00821,0.70703,0.70709,-0.00821,0,0.70708,0.70713,0],"leftupleg":[0,0.00391,0.99999,0,0.00646,0,0,0.99998],"leftleg":[0,-0.03421,0.99941,0,0,0.00391,0.99999,0],"leftfoot":[0,0.4291,0.90326,0,0,-0.03421,0.99941,0],"lefttoebase":[0,0.70708,0.70713,0,0,0.4291,0.90326,0],"lefttoeend":[0.00839,0.70703,0.70708,0.00839,0,0.70708,0.70713,0]},MIXAMO_HIPS_H=104.27;
-function mapClip(source,target){target.updateMatrixWorld(true);const bones=[];target.traverse(o=>{if(o.isBone)bones.push(o)});const exact=new Map(),canon=new Map();for(const b of bones){if(!exact.has(norm(b.name)))exact.set(norm(b.name),b);const k=keyOf(b.name);if(!canon.has(k))canon.set(k,b)}
-const qa=new THREE.Quaternion(),qb=new THREE.Quaternion(),va=new THREE.Vector3(),box=new THREE.Box3().setFromObject(target);let ratio=1;const hb=exact.get('hips')||canon.get('hips');if(hb){hb.getWorldPosition(va);ratio=Math.max(va.y-box.min.y,.01)/MIXAMO_HIPS_H}
-const alignQ=new Map();
-{/* Tay nhân vật không ở T-pose (A-pose, tay chéo xuống): clip Mixamo xoay tay theo dáng T nên tay bị xoay thừa → chui vào người.
-    Với mỗi xương tay, xoay "dáng gốc ảo" của nó về hướng ngang của Mixamo (±X) rồi mới retarget. Tay đã ở T-pose (lệch < 7°) thì không đổi gì. */
- const DIR={lArm:1,lFore:1,lHand:1,rArm:-1,rFore:-1,rHand:-1},NEXT={lArm:'lFore',lFore:'lHand',rArm:'rFore',rFore:'rHand'},PREV={lHand:'lFore',rHand:'rFore'};
- const p1=new THREE.Vector3(),p2=new THREE.Vector3(),dv=new THREE.Vector3(),want=new THREE.Vector3();
- for(const k of ['lArm','lFore','lHand','rArm','rFore','rHand']){const b=canon.get(k);if(!b)continue;
-  let c=NEXT[k]?canon.get(NEXT[k]):b.children.find(x=>x.isBone&&/middle1$/.test(norm(x.name)))||b.children.find(x=>x.isBone&&/(index|ring)1$/.test(norm(x.name)));
-  if(!c){if(PREV[k]&&alignQ.has(canon.get(PREV[k])))alignQ.set(b,alignQ.get(canon.get(PREV[k])));continue}
-  b.getWorldPosition(p1);c.getWorldPosition(p2);dv.subVectors(p2,p1);if(dv.lengthSq()<1e-12)continue;dv.normalize();want.set(DIR[k],0,0);
-  if(dv.angleTo(want)>0.12)alignQ.set(b,new THREE.Quaternion().setFromUnitVectors(dv,want))}
-}
-const qaOf=b=>{for(let o=b;o;o=o.parent)if(alignQ.has(o))return alignQ.get(o);return null};
-const tracks=[];let mapped=0,retargeted=0;
-for(const tr of source.tracks){let p;try{p=THREE.PropertyBinding.parseTrackName(tr.name)}catch{continue}const dest=exact.get(norm(p.nodeName||''))||canon.get(keyOf(p.nodeName||''));if(!dest)continue;const t=tr.clone();t.name=dest.name+'.'+p.propertyName+(p.propertyIndex!==undefined?'['+p.propertyIndex+']':'');
- const rs=MIXAMO_REST[norm(p.nodeName||'')];
- if(rs){const Rs=new THREE.Quaternion().fromArray(rs,0),Ps=new THREE.Quaternion().fromArray(rs,4),Rt=new THREE.Quaternion(),Pt=new THREE.Quaternion();dest.getWorldQuaternion(Rt);if(dest.parent)dest.parent.getWorldQuaternion(Pt);{const qc=alignQ.size?qaOf(dest):null,qp=alignQ.size&&dest.parent?qaOf(dest.parent):null;if(qc)Rt.premultiply(qc);if(qp)Pt.premultiply(qp)}
-  const left=Pt.clone().invert().multiply(Ps),right=Rs.clone().invert().multiply(Rt);
-  if(p.propertyName==='quaternion'){for(let i=0;i<t.values.length;i+=4){qa.fromArray(t.values,i).premultiply(left).multiply(right).normalize().toArray(t.values,i)}retargeted++}
-  else if(p.propertyName==='position'){const x0=t.values[0],y0=t.values[1],z0=t.values[2];let sy=0;for(let i=1;i<t.values.length;i+=3)sy+=Math.abs(t.values[i]);const small=sy/(t.values.length/3)<5,k=small?100:1;for(let i=0;i<t.values.length;i+=3){va.set((t.values[i]-x0)*k,small?MIXAMO_HIPS_H+(t.values[i+1]-y0)*k:t.values[i+1],(t.values[i+2]-z0)*k).multiplyScalar(ratio).applyQuaternion(left).toArray(t.values,i)}retargeted++}
- }
- tracks.push(t);mapped++}
-return {clip:new THREE.AnimationClip(source.name,source.duration,tracks),mapped,retargeted,total:source.tracks.length}}
 const uid=()=>Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-3),fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'),r2=v=>Math.round(v*100)/100;
 const FONTS=['Be Vietnam Pro','Roboto','Montserrat','Playfair Display','Pacifico','Lobster','Dancing Script','Oswald','Arial','Georgia','Courier New','Impact'],V2=['txt','dlg','img','vid'],ICON={clip:'🎞',txt:'T',dlg:'💬',img:'🖼',vid:'🎬',aud:'🎵',tts:'🗣',expr:'😀',bg:'■',fx:'',cam:'🎥'};
 let projects=[];try{projects=JSON.parse(localStorage.getItem(KEY)||'[]')}catch{}
@@ -685,7 +658,7 @@ const CAMD={target:'',shot:'close',fp:null,fa:null,ffov:35,yaw:0,hgt:0,pin:0,fov
 DEFS.cam=()=>({...CAMD,target:camDefTarget(),dur:3});
 const camLabel=it=>{if(it.shot==='free')return 'Góc tự do';const s=sc(),o=camObjs(s).find(x=>x.id===it.target),sh=CAMSH.find(x=>x[0]===it.shot);return (sh?sh[1]:'Camera')+' · '+(o?o.name:'(mất đối tượng)')};
 const camCur=()=>{const c=cur();return c&&c.type==='cam'?c:null};
-const _cBox=new THREE.Box3(),_cSz=new THREE.Vector3(),_cCt=new THREE.Vector3(),_cHd=new THREE.Vector3(),_cQt=new THREE.Quaternion(),_cFw=new THREE.Vector3(),_cEy=new THREE.Vector3(),EYEK=.38;   // EYEK: không có xương mắt thì mắt ≈ xương đầu + 38% chiều cao đầu
+const _cBox=new THREE.Box3(),_cSz=new THREE.Vector3(),_cCt=new THREE.Vector3(),_cHd=new THREE.Vector3(),_cQt=new THREE.Quaternion(),_cFw=new THREE.Vector3(),_cEy=new THREE.Vector3(),EYEK=.38,HEAD0=.11;   // EYEK: không có xương mắt thì mắt ≈ xương đầu + 38% chiều cao đầu
 /* Số đo đối tượng: tâm, đỉnh, vị trí khuôn mặt, hướng nhìn (mặt trước = +Z của mô hình) */
 function camSubject(id){
  const r=R[id];if(!r||!r.g||r.lt)return null;   /* đối tượng hợp lệ cho camera */const g=r.g;g.updateMatrixWorld(true);
@@ -693,15 +666,16 @@ function camSubject(id){
  const k=g.scale.y.toFixed(4)+(r.hd?'h':'b');
  if(!r.cs||r.cs.k!==k){
   /* Nhân vật: đo chiều cao theo xương đầu (ổn định, không phụ thuộc bounding box skinned mesh / tư thế lúc đo). Không có xương đầu mới dùng bbox. */
-  if(!r.prop&&r.hd){r.hd.getWorldPosition(_cHd);const base=g.getWorldPosition(new THREE.Vector3()).y,h=Math.max(.3,_cHd.y-base+(+r.hh||.22)*g.scale.y);
-   r.cs={k,h,w:h*.4,m:h}}
+  if(!r.prop&&r.hd&&r.m0){const sy=Math.abs(g.scale.y),h=Math.max(.3,r.m0.h*sy);r.cs={k,h,w:h*.4,m:h,hh:r.m0.hh*sy}}
+  else if(!r.prop&&r.hd){r.hd.getWorldPosition(_cHd);const base=g.getWorldPosition(new THREE.Vector3()).y,hhw=(+r.hh||.22)*g.scale.y,h=Math.max(.3,_cHd.y-base+hhw);
+   r.cs={k,h,w:h*.4,m:h,hh:hhw}}
   else r.cs={k,h:Math.max(.05,_cSz.y),w:Math.max(.05,Math.max(_cSz.x,_cSz.z)),m:Math.max(.05,_cSz.x,_cSz.y,_cSz.z)}}
- const S={id,prop:!!r.prop,cx:_cCt.x,cy:_cCt.y,cz:_cCt.z,h:r.cs.h,w:r.cs.w,m:r.cs.m,hx:_cCt.x,hy:_cCt.y,hz:_cCt.z,ht:_cBox.max.y,fx:0,fz:1};
+ const S={id,prop:!!r.prop,cx:_cCt.x,cy:_cCt.y,cz:_cCt.z,h:r.cs.h,w:r.cs.w,m:r.cs.m,hh:r.cs.hh,hx:_cCt.x,hy:_cCt.y,hz:_cCt.z,ht:_cBox.max.y,fx:0,fz:1};
  if(!S.prop){S.hy=_cBox.max.y-S.h*.07;S.hx=_cCt.x;S.hz=_cCt.z;
-  if(r.hd){r.hd.getWorldPosition(_cHd);S.hx=_cHd.x;S.hz=_cHd.z;S.hy=_cHd.y+(+r.hh||.22)*g.scale.y*.45;
+  if(r.hd){r.hd.getWorldPosition(_cHd);S.hx=_cHd.x;S.hz=_cHd.z;S.hy=_cHd.y+r.cs.hh*.45;
    /* Điểm ghim cho Đặc tả = MẮT: trung bình các xương mắt (chính xác), không có thì ước lượng từ xương đầu */
    if(r.eyes&&r.eyes.length){let ex=0,ey=0,ez=0;for(const b of r.eyes){b.getWorldPosition(_cEy);ex+=_cEy.x;ey+=_cEy.y;ez+=_cEy.z}const n=r.eyes.length;S.ex=ex/n;S.ey=ey/n;S.ez=ez/n}
-   else{S.ex=S.hx;S.ez=S.hz;S.ey=_cHd.y+(+r.hh||.22)*g.scale.y*EYEK}
+   else{S.ex=S.hx;S.ez=S.hz;S.ey=_cHd.y+r.cs.hh*EYEK}
    /* Tâm thân = nửa chiều cao đo theo xương đầu (không dùng tâm bbox skinned mesh: bbox cache sai khi nhân vật chưa có clip → cảnh “Toàn cảnh” ngắm lệch, không thấy người) */
    S.cy=g.getWorldPosition(_cHd).y+S.h*.5;S.ht=g.getWorldPosition(_cHd).y+S.h}}   /* ht = đỉnh đầu (m) — dùng để không cắt đầu khi camera tiến vào */
  g.getWorldQuaternion(_cQt);_cFw.set(0,0,1).applyQuaternion(_cQt);const L=Math.hypot(_cFw.x,_cFw.z);if(L>1e-3){S.fx=_cFw.x/L;S.fz=_cFw.z/L}
@@ -723,7 +697,7 @@ function camPose(c,tt,o){
  let V,ay,hv=0,hy3=0;
  if(free){hv=Math.hypot(c.fp[0]-c.fa[0],c.fp[2]-c.fa[2]);hy3=c.fp[1]-c.fa[1];V=2*Math.max(.1,Math.hypot(hv,hy3))*th;ay=+c.fa[1];if(hv>1e-3){S.fx=(c.fp[0]-c.fa[0])/hv;S.fz=(c.fp[2]-c.fa[2])/hv}}
  else if(S.prop){V=S.m*({wide:2.1,medium:1.4,close:.9,xclose:.5}[sh]||1.4);ay=S.cy}
- else{V=S.h*({wide:1.5,medium:.62,close:.27,xclose:.14}[sh]||.27);ay=sh==='wide'?S.cy:((sh==='xclose'||sh==='close')&&S.ey!==undefined?S.ey:S.hy-V*({medium:.28,close:.06,xclose:0}[sh]||0))}
+ else{const hf=S.hh>0?Math.min(1.8,Math.max(.75,S.hh/S.h/HEAD0)):1;V=S.h*({wide:1.5,medium:.62,close:.27*hf,xclose:.14*hf}[sh]||.27);ay=sh==='wide'?S.cy:((sh==='xclose'||sh==='close')&&S.ey!==undefined?S.ey:S.hy-V*({medium:.28,close:.06,xclose:0}[sh]||0))}
  if(!free)ay+=FX.nz(c.pin,0)*V*.5;   // “Dời khung”: đẩy cả điểm nhắm lên / xuống (khác “Độ cao camera” chỉ hạ / nâng máy)
  let d=V/2/th;if(!free&&(sh==='wide'||S.prop))d=Math.max(d,S.w*.65/(th*asp));d=Math.max(d,.12);if(free)d=Math.max(hv,.05);
  let dist=d,az=free?0:FX.nz(c.yaw,0)*D2R,vy=0,lat=0,fov=fv,roll=0,jx=0,jy=0;
@@ -1756,8 +1730,9 @@ function mouthOpen(s,ch,tt,rest=0,amp=.3){let best=null;
   best=best==null?v:Math.max(best,v)}
  return best==null?rest:best}
 /* Tìm xương đầu để camera biết chỗ khung mặt */
-function headInit(r){const bs=[];r.o.traverse(n=>{if(n.isBone)bs.push(n)});r.hd=bs.find(b=>norm(b.name)==='head');if(!r.hd)return;r.eyes=bs.filter(b=>/eye/i.test(b.name)&&!/brow|lash|lid|target|look|\bik\b/i.test(b.name)).slice(0,6);   // xương mắt (RPM / VRM / ARKit…) nếu cór.g.updateMatrixWorld(true);
- const he=bs.find(b=>/^head(top)?end$/.test(norm(b.name))),W=n=>r.g.worldToLocal(n.getWorldPosition(new THREE.Vector3()));r.hh=he?Math.max(.05,W(he).distanceTo(W(r.hd))):.22}
+function headInit(r){const bs=[];r.o.traverse(n=>{if(n.isBone)bs.push(n)});r.hd=bs.find(b=>norm(b.name)==='head');if(!r.hd)return;r.eyes=bs.filter(b=>/eye/i.test(b.name)&&!/brow|lash|lid|target|look|\bik\b/i.test(b.name)).slice(0,6);   // xương mắt (RPM / VRM / ARKit…) nếu có
+ r.g.updateMatrixWorld(true);
+ const he=bs.find(b=>/^head(top)?end$/.test(norm(b.name))),W=n=>r.g.worldToLocal(n.getWorldPosition(new THREE.Vector3()));const wh=W(r.hd),hh0=he?Math.max(.05,W(he).distanceTo(wh)):Math.max(.05,Math.abs(wh.y)*.13);r.hh=hh0;r.m0={h:Math.abs(wh.y)+hh0,hh:hh0}}   /* m0 = số đo lúc vừa nạp (tư thế gốc), tính theo đơn vị cục bộ của g → không phụ thuộc clip đang chạy / đơn vị cm-m của model */
 
 /* ---------- Nhiều nguồn sáng: điểm / rọi / hướng / bán cầu / môi trường (kéo thả, màu, cường độ, bóng đổ) ---------- */
 const BL=[],LT=s=>s.lights||(s.lights=[]),LTY=[['point','Điểm (bóng đèn)'],['spot','Đèn rọi (spot)'],['dir','Hướng (mặt trời)'],['hemi','Bán cầu (trời / đất)'],['amb','Môi trường (đều)']],LIC={point:'💡',spot:'🔦',dir:'☀️',hemi:'🌗',amb:'🌫'},
