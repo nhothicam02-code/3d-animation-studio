@@ -26,11 +26,11 @@
 </section>
 <section id="characters" class="view">
  <div class="hero"><div><h1>Nhân vật</h1><p>Model (FBX, GLB, glTF, VRM, DAE) trong repository và các nhân vật đã lưu ở trang Custom (tóc, mũ, trang phục, màu blend…).</p></div><button id="refreshModels">↻ Quét lại GitHub</button></div>
- <div class="toolbar"><input id="characterSearch" placeholder="Tìm nhân vật..."><select id="characterFilter"><option value="">Tất cả nhân vật</option><option value="custom">✦ Custom</option><option value="base">Model gốc</option></select><span class="muted" id="characterCount"></span></div><div class="grid" id="characterGrid"></div><div class="pager" id="characterPager"></div>
+ <div class="toolbar"><input id="characterSearch" autocomplete="off" name="characterSearch-nofill" placeholder="Tìm nhân vật..."><select id="characterFilter"><option value="">Tất cả nhân vật</option><option value="custom">✦ Custom</option><option value="base">Model gốc</option></select><span class="muted" id="characterCount"></span></div><div class="grid" id="characterGrid"></div><div class="pager" id="characterPager"></div>
 </section>
 <section id="animations" class="view">
  <div class="hero"><div><h1>Animation Library</h1><p>Clip độc lập với model nguồn, có thumbnail và thiết lập loop.</p></div><button class="primary" id="addClip">＋ Thêm clip</button></div>
- <div class="toolbar"><input id="animationSearch" placeholder="Tìm animation..."><select id="categoryFilter"><option value="">Tất cả danh mục</option><option>Locomotion</option><option>Action</option><option>Emotion</option><option>Idle</option><option>Custom</option></select><span class="muted" id="animationCount"></span></div>
+ <div class="toolbar"><input id="animationSearch" autocomplete="off" name="animationSearch-nofill" placeholder="Tìm animation..."><select id="categoryFilter"><option value="">Tất cả danh mục</option><option>Locomotion</option><option>Action</option><option>Emotion</option><option>Idle</option><option>Custom</option></select><span class="muted" id="animationCount"></span></div>
  <div class="grid" id="animationGrid"></div><div class="pager" id="animationPager"></div>
 </section>
 </main>
