@@ -403,3 +403,5 @@ File thay đổi: js/sheet-kit.js (MỚI), skins.html.
 - **Nhớ phép căn + lưới** sau mỗi lần nhập (cùng cỡ ảnh nền): ảnh gộp tiếp theo mở ra là căn sẵn; nút “Đặt lại căn” để về mặc định.
 - Tên trùng với biểu cảm đã có (hoặc trùng nhau trong danh sách) sẽ được hỏi xác nhận trước khi nhập.
 - Ảnh gần vuông tự lấy lưới 3 × 3.
+- Căn ô trên điện thoại: **1 ngón** dời · **2 ngón** chụm / xoè để phóng, xoay hai ngón để xoay, kéo hai ngón để dời. Máy tính: kéo dời, lăn chuột phóng, Shift + kéo xoay. Có thêm thanh “Xoay” (±180°), lưu cùng phép căn.
+- **Che ảnh nền quanh mặt** (mặc định 90): nếu ảnh nền của skin đã vẽ sẵn mắt / mày / miệng / má, ảnh biểu cảm trong suốt sẽ để chúng lọt qua → bị chồng hai lớp mắt. Mục này phủ màu nền của ô lên vùng quanh mặt (viền mờ) để che chúng. Ảnh nền đã xóa sạch mặt (chỉ còn da) thì đặt 0 để tránh lộ vệt elip khi màu nền hai ảnh lệch nhau. Cách gốc rễ: dùng 🖌 Vẽ xóa mắt / mày / miệng trên ảnh nền.
