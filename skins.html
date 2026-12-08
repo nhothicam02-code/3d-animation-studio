@@ -295,7 +295,7 @@ function sheetOpen(s) {
   pick($('fileEx'), async ([f]) => {
     try {
       say('Đang nạp ảnh…'); const [sheet, base] = await Promise.all([createImageBitmap(f), loadBitmap(s.base)]); say('');
-      SH.openSheetImporter({base, sheet, title: '🧩 Nhập ảnh gộp · ' + s.name,
+      SH.openSheetImporter({base, sheet, title: '🧩 Nhập ảnh gộp · ' + s.name, existing: cur().expressions.map(e => e.name),
         onImport: async items => { const ok = await addExprs(items); if (!ok) throw Error(St.err || 'Chưa nhập được.'); }});
     } catch (e) { say('Không mở được ảnh: ' + e.message, 'bad'); }
   });

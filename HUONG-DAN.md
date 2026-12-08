@@ -396,3 +396,10 @@ File thay đổi: js/paint-kit.js (MỚI, độc lập, không phụ thuộc thr
 - Cần đúng bố cục: các ô trong ảnh gộp phải cùng một bố cục khuôn mặt (mắt, miệng cùng chỗ giữa các ô), nếu không từng ô phải nhập riêng.
 
 File thay đổi: js/sheet-kit.js (MỚI), skins.html.
+
+### Nhiều ảnh gộp (Atlas 36 biểu cảm)
+- Mục 3 có **Bộ tên**: Atlas 01–04 theo prompt “36 biểu cảm” (thứ tự trái → phải, trên → dưới, 9 ô mỗi Atlas). Tự chọn Atlas đầu tiên chưa có trong skin, nên nhập lần lượt 4 ảnh là tên tự khớp. Vẫn sửa được từng tên.
+- Tên "Bình thường" (Atlas 01, ô 1) được Studio dùng làm biểu cảm mặc định; AI viết kịch bản cũng chọn biểu cảm theo tên → nên để tên đúng, không trùng.
+- **Nhớ phép căn + lưới** sau mỗi lần nhập (cùng cỡ ảnh nền): ảnh gộp tiếp theo mở ra là căn sẵn; nút “Đặt lại căn” để về mặc định.
+- Tên trùng với biểu cảm đã có (hoặc trùng nhau trong danh sách) sẽ được hỏi xác nhận trước khi nhập.
+- Ảnh gần vuông tự lấy lưới 3 × 3.
