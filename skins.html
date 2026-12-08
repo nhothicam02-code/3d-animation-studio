@@ -23,7 +23,7 @@ h1,h2{margin:0 0 10px}h1{font-size:20px}h2{font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
 .ex{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:6px}
 .ex img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:8px;background:repeating-conic-gradient(#1b1d27 0 25%,#232634 0 50%) 0 0/16px 16px}
-.ex input{padding:6px 8px}.ex .bt{display:flex;gap:6px}.ex .bt button{flex:1;padding:6px 4px;font-size:12px}
+.ex input{padding:6px 8px}.ex .bt{display:flex;gap:6px;flex-wrap:wrap}.ex .bt button{flex:1 1 40%;padding:6px 4px;font-size:12px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chip{padding:5px 10px;border-radius:20px;font-size:12px}
 .status{margin-top:8px;font-size:12px;color:var(--muted);min-height:16px}.status.good{color:var(--green)}.status.bad{color:var(--red)}
 .empty{color:var(--muted);padding:30px;text-align:center}
@@ -46,6 +46,7 @@ h1,h2{margin:0 0 10px}h1{font-size:20px}h2{font-size:15px}
 <script type="module">
 import * as K from './js/character-kit.js';
 import * as SK from './js/skin-kit.js?v=uv2';
+import * as PK from './js/paint-kit.js?v=pk1';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const MAX_BYTES = 20 * 1048576;
@@ -74,12 +75,12 @@ function renderDetail() {
     '<div class="card"><h2>Thông tin skin</h2><div class="row"><input type="text" id="skName" value="' + esc(s.name) + '" maxlength="40" placeholder="Tên skin"><button id="skRename">Đổi tên</button><button class="danger" id="skDel">Xóa skin</button></div></div>' +
     '<div class="card"><h2>Ảnh texture nền <span class="muted" style="font-weight:400">(skin mặc định, nằm dưới cùng)</span></h2><div class="base">' +
     (s.base ? '<img ' + imgAttr(s.baseThumb || s.base) + ' alt="">' : '<div class="muted">Chưa có ảnh nền</div>') +
-    '<div><button id="skBase">' + (s.base ? '↻ Thay ảnh nền' : '＋ Chọn ảnh nền') + '</button><div class="muted" style="margin-top:8px;max-width:360px">Ảnh này thay cho texture gốc của material được chọn trên nhân vật. Các biểu cảm phải cùng kích thước / khung UV với ảnh này.</div></div></div></div>' +
+    '<div><button id="skBase">' + (s.base ? '↻ Thay ảnh nền' : '＋ Chọn ảnh nền') + '</button>' + (s.base ? ' <button id="skPaint" class="primary" title="Mở trình vẽ: cọ, tẩy, chọn màu, đổ màu… rồi ghi đè lên ảnh nền cũ">🖌 Vẽ lên ảnh nền</button>' : '') + '<div class="muted" style="margin-top:8px;max-width:360px">Ảnh này thay cho texture gốc của material được chọn trên nhân vật. Các biểu cảm phải cùng kích thước / khung UV với ảnh này.</div></div></div></div>' +
     '<div class="card"><h2>Biểu cảm <span class="muted" style="font-weight:400">(' + s.expressions.length + ')</span></h2>' +
     '<div class="muted">Thêm nhanh theo tên rồi chọn ảnh, hoặc chọn nhiều ảnh một lần (tên file thành tên biểu cảm).</div>' +
     '<div class="chips">' + SK.PRESET_EXPRS.map(n => '<button class="chip" data-add="' + esc(n) + '"' + (have.has(n.toLowerCase()) ? ' disabled title="Đã có"' : '') + '>＋ ' + esc(n) + '</button>').join('') + '</div>' +
     '<div class="row"><input type="text" id="exName" maxlength="40" placeholder="Tên biểu cảm khác…"><button id="exAdd">＋ Thêm</button><button id="exMulti">🖼 Chọn nhiều ảnh</button>' + (missingThumbs(s) ? '<button id="skThumbs">⚡ Tạo thumbnail (' + missingThumbs(s) + ' ảnh)</button>' : '') + '</div><div class="status" id="status"></div></div>' +
-    (s.expressions.length ? '<div class="grid">' + s.expressions.map(e => '<div class="ex" data-ex="' + esc(e.id) + '"><img ' + imgAttr(e.thumb || e.file) + ' alt=""><input type="text" data-rn="' + esc(e.id) + '" value="' + esc(e.name) + '" maxlength="40"><div class="bt"><button data-mouth="' + esc(e.id) + '" title="Khoanh vùng miệng để nhép theo thoại">🗣 Miệng' + (e.mouth ? ' ✓' : '') + '</button><button data-eye="' + esc(e.id) + '" title="Khoanh vùng mắt để tự nháy mắt (không ảnh hưởng miệng)">👁 Mắt' + (e.eye ? ' ✓' : '') + '</button><button data-rep="' + esc(e.id) + '">Thay ảnh</button><button class="danger" data-rm="' + esc(e.id) + '">Xóa</button></div></div>').join('') + '</div>'
+    (s.expressions.length ? '<div class="grid">' + s.expressions.map(e => '<div class="ex" data-ex="' + esc(e.id) + '"><img ' + imgAttr(e.thumb || e.file) + ' alt=""><input type="text" data-rn="' + esc(e.id) + '" value="' + esc(e.name) + '" maxlength="40"><div class="bt"><button data-paint="' + esc(e.id) + '" title="Vẽ lên ảnh biểu cảm này rồi ghi đè bản cũ">🖌 Vẽ</button><button data-mouth="' + esc(e.id) + '" title="Khoanh vùng miệng để nhép theo thoại">🗣 Miệng' + (e.mouth ? ' ✓' : '') + '</button><button data-eye="' + esc(e.id) + '" title="Khoanh vùng mắt để tự nháy mắt (không ảnh hưởng miệng)">👁 Mắt' + (e.eye ? ' ✓' : '') + '</button><button data-rep="' + esc(e.id) + '">Thay ảnh</button><button class="danger" data-rm="' + esc(e.id) + '">Xóa</button></div></div>').join('') + '</div>'
       : '<div class="empty">Skin này chưa có biểu cảm nào.</div>');
   hydrate(d);
   mountMouth();
@@ -169,7 +170,7 @@ async function mouthAction(id) {
 }
 
 /* ---------------- Ghi lên GitHub ---------------- */
-const needToken = () => { if (!K.auth().token) { say('Chưa có GitHub token — nhập ở trang Cài đặt (index.html) để thêm / sửa / xóa.', 'bad'); return true; } return false; };
+const needToken = () => { if (!K.auth().token) { St.err = 'Chưa có GitHub token — nhập ở trang Cài đặt (index.html) để thêm / sửa / xóa.'; say(St.err, 'bad'); return true; } return false; };
 async function mutate(fn, msg) {
    // đọc bản mới nhất rồi sửa, tránh ghi đè thay đổi từ tab khác
   const list = await SK.loadSkins(); const r = fn(list); await SK.saveSkins(list, msg); St.skins = list; return r;
@@ -179,11 +180,13 @@ async function putFile(path, file) {
   await K.ghPutBytes(path, new Uint8Array(await file.arrayBuffer()), 'Skin image ' + path);
   fresh.set(path, URL.createObjectURL(file));
 }
-async function run(task, okMsg) {
-  if (St.busy || needToken()) return;
+async function run(task, okMsg) {   // trả true nếu xong, false nếu lỗi / đang bận (lý do ở St.err)
+  St.err = '';
+  if (St.busy) { St.err = 'Đang xử lý việc khác, hãy thử lại sau giây lát.'; return false; }
+  if (needToken()) return false;
   St.busy = true; document.querySelectorAll('button').forEach(b => b.disabled = true);
-  try { await task(); renderAll(); if (okMsg) say(okMsg, 'good'); }
-  catch (e) { renderAll(); say('Lỗi: ' + e.message, 'bad'); }
+  try { await task(); renderAll(); if (okMsg) say(okMsg, 'good'); return true; }
+  catch (e) { renderAll(); St.err = e.message; say('Lỗi: ' + e.message, 'bad'); return false; }
   finally { St.busy = false; document.querySelectorAll('button').forEach(b => b.disabled = false); }
 }
 const stamp = () => Date.now().toString(36);
@@ -242,6 +245,8 @@ $('detail').onclick = async e => {
   if (t.dataset.mouth) { St.me = t.dataset.mouth; St.mk = 'mouth'; ME.k = 1; return renderDetail(); }
   if (t.dataset.eye) { St.me = t.dataset.eye; St.mk = 'eye'; ME.k = 1; return renderDetail(); }
   if (['meSave', 'meAll', 'meClr', 'meClose'].includes(t.id)) return mouthAction(t.id);
+  if (t.id === 'skPaint') return paintOpen('');
+  if (t.dataset.paint) return paintOpen(t.dataset.paint);
   if (t.id === 'skThumbs') return backfill(s);
   if (t.id === 'skRename') { const name = $('skName').value.trim(); if (!name) return; return run(() => mutate(l => { l.find(x => x.id === s.id).name = name; }, 'Rename skin'), 'Đã đổi tên.'); }
   if (t.id === 'skDel') {
@@ -281,6 +286,45 @@ $('detail').onchange = e => {   // đổi tên biểu cảm ngay trong ô
   const i = e.target.closest('[data-rn]'); if (!i) return; const s = cur(), name = i.value.trim(); if (!s || !name) return renderDetail();
   run(() => mutate(l => { const x = l.find(k => k.id === s.id).expressions.find(y => y.id === i.dataset.rn); if (x) x.name = name; }, 'Rename expression'), 'Đã đổi tên biểu cảm.');
 };
+
+/* ---------------- Vẽ lên texture (js/paint-kit.js) ---------------- */
+async function loadBitmap(path) {
+  const url = fresh.get(path), buf = url ? await (await fetch(url)).arrayBuffer() : await K.fetchRepoBytes(path), blob = new Blob([buf]);
+  try { return await createImageBitmap(blob, {colorSpaceConversion: 'none'}); } catch (e) { return createImageBitmap(blob); }
+}
+/** exId = '' → vẽ ảnh nền của skin; ngược lại vẽ ảnh biểu cảm đó (ảnh nền hiện mờ bên dưới để căn). Lưu = tải PNG mới, trỏ skin sang file mới rồi xóa file cũ (đường dẫn mới nên không dính cache). */
+async function paintOpen(exId) {
+  const s = cur(); if (!s || St.painter) return;
+  const ex = exId ? s.expressions.find(x => x.id === exId) : null, path = ex ? ex.file : s.base, sid = s.id;
+  if (!path) return say('Chưa có ảnh để vẽ.', 'bad');
+  say('Đang nạp ảnh…');
+  let img, ref = null;
+  try { img = await loadBitmap(path); if (ex && s.base) ref = await loadBitmap(s.base).catch(() => null); }
+  catch (e) { return say('Không nạp được ảnh: ' + e.message, 'bad'); }
+  say('');
+  St.painter = PK.openPainter({
+    title: '🖌 ' + s.name + ' · ' + (ex ? ex.name : 'Ảnh nền'), image: img, ref, refLabel: 'Hiện ảnh nền bên dưới', fileName: s.name + '-' + (ex ? ex.name : 'nen'),
+    saveLabel: '💾 Ghi đè bản cũ',
+    onClose: () => { St.painter = null; },
+    onSave: async blob => {
+      const f = new File([blob], 'paint.png', {type: 'image/png'});
+      const ok = await run(async () => {
+        const k0 = St.skins.find(x => x.id === sid); if (!k0) throw Error('Skin đã bị xóa.');
+        const x0 = exId ? k0.expressions.find(y => y.id === exId) : null; if (exId && !x0) throw Error('Biểu cảm đã bị xóa.');
+        const old = x0 ? x0.file : k0.base, oldTh = x0 ? x0.thumb : k0.baseThumb, np = 'library/skins/' + sid + '/' + (exId || 'base') + '-' + stamp() + '.png';
+        say('Đang tải ảnh đã vẽ lên GitHub…'); await putFile(np, f); const thumb = await putThumb(np, f);
+        await mutate(l => {
+          const k = l.find(z => z.id === sid); if (!k) throw Error('Skin đã bị xóa.');
+          if (exId) { const x = k.expressions.find(y => y.id === exId); if (!x) throw Error('Biểu cảm đã bị xóa.'); x.file = np; x.thumb = thumb; } else { k.base = np; k.baseThumb = thumb; }
+          k.updatedAt = new Date().toISOString();
+        }, 'Paint skin texture ' + k0.name);
+        if (old) await K.ghDelete(old, 'Remove old texture').catch(() => {});
+        await dropFile(oldTh);
+      }, 'Đã ghi đè ' + (ex ? 'biểu cảm “' + ex.name + '”' : 'ảnh nền') + ' bằng bản vẽ mới.');
+      if (!ok) throw Error(St.err || 'Chưa lưu được.');
+    }
+  });
+}
 
 (async function init() {
   const a = K.auth(); $('gitState').textContent = a.token ? 'GitHub kết nối' : 'GitHub chưa kết nối'; $('gitState').className = 'pill' + (a.token ? '' : ' off');

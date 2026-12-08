@@ -372,3 +372,17 @@ Test: `node tests/action-kit.test.mjs` (quy ước trục, đối chiếu với 
 Ghi chú: vị trí/phóng tính theo khung UV (1 = cả ô 0–1), trục Y hướng xuống như ảnh. “Ngoài ảnh” chọn *kẹp mép* (kéo dãn viền ảnh) hoặc *lặp lại*. Mesh nhiều material: biểu cảm phủ lên mọi material của mesh đó.
 
 **UV riêng cho từng biểu cảm + cảm ứng hai ngón.** Khi ô “Ảnh tham chiếu” đang để *Chỉ skin nền*, bạn chỉnh **UV chung** của mesh. Chọn một biểu cảm rồi chỉnh thì UV được lưu **riêng cho biểu cảm đó** (`skin.exprUv`); biểu cảm nào chưa chỉnh riêng sẽ dùng UV chung. Nút “↺ Về UV chung” xoá UV riêng của biểu cảm đang chọn. Studio tự đổi UV khi biểu cảm trên timeline đổi. Trên điện thoại: 1 ngón kéo để dời; 2 ngón chụm/xoè để phóng, xoay hai ngón để xoay, kéo hai ngón để dời.
+
+## Vẽ lên texture (cọ, chọn màu, tẩy, đổ màu)
+**Kho skin** (`skins.html`) → mở một skin → nút **🖌 Vẽ lên ảnh nền** (ở mục Ảnh texture nền) hoặc **🖌 Vẽ** dưới từng biểu cảm. Trình vẽ mở toàn màn hình; bấm **💾 Ghi đè bản cũ** để thay ảnh trong skin bằng bản vừa vẽ.
+- **Công cụ**: Cọ (B) · Tẩy (E) · Chọn màu / pipette (I, hoặc giữ Alt khi đang dùng cọ) · Đổ màu (G, có dung sai) · Kéo (H, hoặc giữ Space / chuột giữa).
+- **Loại cọ**: Tròn (chỉnh độ cứng) · Vuông pixel · Bút dẹt (chỉnh góc) · Phun sơn · Phấn / cọ khô · Bọt biển. Tẩy dùng chung các loại cọ này.
+- **Thông số**: Độ to 1–600 px (phím [ ]) · Độ đậm (opacity) · Độ cứng · Làm mượt nét · Đối xứng trái–phải · Cảm ứng lực bút (kích thước theo lực nhấn).
+- **Màu**: ô chọn màu + nhập mã hex, bảng màu có sẵn (kèm tông da), 18 màu dùng gần nhất, nút 🎯 lấy màu bất kỳ trên màn hình (trình duyệt hỗ trợ EyeDropper).
+- **Độ đậm tính theo từng nét**: một nét tự đè lên chính nó không bị đậm dần; chỉ khi bạn nhấc bút rồi vẽ nét mới thì mới chồng màu.
+- Hoàn tác / làm lại (Ctrl+Z / Ctrl+Shift+Z), zoom (lăn chuột, nút −/＋, 0 = vừa khung, 1 = 100%, hai ngón tay trên điện thoại), **↺ Hoàn nguyên** về bản đã lưu gần nhất, **⬇ Tải PNG** để lấy bản sao về máy.
+- Vẽ biểu cảm: ảnh nền hiện bên dưới để căn vị trí (tắt được bằng ô “Hiện ảnh nền bên dưới”). Ảnh biểu cảm PNG nền trong suốt vẫn giữ trong suốt; dùng Tẩy để xoá về trong suốt.
+- **Cách ghi đè**: tải PNG mới (kích thước giữ nguyên) → skin trỏ sang file mới → xóa file cũ, giống nút “Thay ảnh”, nên không bị cache bản cũ. Ảnh lưu luôn là PNG (tối đa 20 MB). Cần GitHub token như các thao tác sửa khác.
+- Phạm vi: vẽ trực tiếp trên ảnh texture 2D (UV). Texture “Mặc định” nằm trong file GLB của nhân vật chưa vẽ được — muốn vẽ, xuất ảnh texture đó thành ảnh rồi thêm làm ảnh nền của một skin.
+
+File thay đổi: js/paint-kit.js (MỚI, độc lập, không phụ thuộc three / GitHub), skins.html.
