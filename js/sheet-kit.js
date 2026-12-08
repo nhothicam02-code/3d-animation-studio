@@ -7,6 +7,18 @@
    }) → {close(), el}
    Mọi ô dùng chung một phép căn (vị trí + cỡ) vì chúng chung bố cục khuôn mặt. Xóa nền: chỉ xóa phần nền NỐI LIỀN với viền ô (tròng trắng, bên trong miệng… nằm trong nét viền nên được giữ), phần chuyển màu mềm (má hồng) giữ lại dạng bán trong suốt. */
 
+/** Bộ tên theo prompt “36 biểu cảm”: mỗi Atlas 9 ô, thứ tự trái → phải, trên → dưới. Tên "Bình thường" được Studio dùng làm biểu cảm mặc định. */
+export const NAME_SETS = [
+  ['Bình thường', 'Mỉm cười', 'Cười lớn', 'Cười nhắm mắt', 'Vui phấn khích', 'Tinh nghịch', 'Tự mãn', 'Xấu hổ', 'Cười gian'],
+  ['Buồn bã', 'Tủi thân', 'Thất vọng', 'Khóc', 'Khóc nức nở', 'Lo lắng', 'Sợ hãi', 'Hoảng loạn', 'Tuyệt vọng'],
+  ['Giận dữ', 'Nổi điên', 'Cau có', 'Khó chịu', 'Chán ghét', 'Khinh thường', 'Nghi ngờ', 'Ghen tị', 'Nham hiểm'],
+  ['Ngạc nhiên', 'Bối rối', 'Ngơ ngác', 'Suy nghĩ', 'Nghi hoặc', 'Buồn ngủ', 'Mệt mỏi', 'Nhắm mắt thư giãn', 'Lạnh lùng']
+];
+const LS_KEY = 'sheetkit.v1';
+const store = {
+  get() { try { return JSON.parse(localStorage.getItem(LS_KEY) || '{}') || {}; } catch (e) { return {}; } },
+  set(o) { try { localStorage.setItem(LS_KEY, JSON.stringify(o)); } catch (e) { /* không lưu được thì thôi */ } }
+};
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const mk = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, w); c.height = Math.max(1, h); return c; };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -24,7 +36,7 @@ const CSS = `
 .sh-side h4{margin:14px 0 6px;font-size:12px;color:var(--muted,#9da3b4);text-transform:uppercase;letter-spacing:.04em}.sh-side h4:first-child{margin-top:0}
 .sh-row{display:flex;gap:8px;align-items:center}.sh-row label{color:var(--muted,#9da3b4);font-size:12px}
 .sh-root input[type=number],.sh-root input[type=text]{background:var(--panel2,#222531);color:inherit;border:1px solid var(--line,#303442);border-radius:8px;padding:6px 8px;font:inherit;width:100%;outline:none}
-.sh-root input[type=number]{width:64px}
+.sh-root input[type=number]{width:64px}.sh-root select{background:var(--panel2,#222531);color:inherit;border:1px solid var(--line,#303442);border-radius:8px;padding:6px 8px;font:inherit;min-width:0}
 .sh-sl{margin:8px 0}.sh-sl label{display:flex;justify-content:space-between;color:var(--muted,#9da3b4);font-size:12px;margin-bottom:3px}.sh-sl label b{color:var(--text,#f4f5f8);font-variant-numeric:tabular-nums}.sh-sl input{width:100%;margin:0;padding:0;accent-color:var(--accent,#9a83ff)}
 .sh-ck{display:flex;gap:8px;align-items:center;margin:8px 0;cursor:pointer}.sh-ck input{width:auto;margin:0;accent-color:var(--accent,#9a83ff)}
 .sh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
@@ -77,13 +89,19 @@ export function openSheetImporter(opts) {
   ensureStyle();
   const base = opts.base, sheet = opts.sheet, W = base.width, H = base.height;
   if (!W || !H || !sheet.width || !sheet.height) throw Error('Ảnh nền hoặc ảnh gộp rỗng.');
+  const ratio = sheet.width / sheet.height;
   const guess = () => {   // đoán lưới: ô có tỉ lệ rộng/cao gần ô khuôn mặt thường gặp (~0,72), ưu tiên ít ô
     let best = {c: 1, r: 1, e: 1e9};
     for (let r = 1; r <= 6; r++) for (let c = 1; c <= 8; c++) { const e = Math.abs((sheet.width / c) / (sheet.height / r) - 0.72) / 0.72 + 0.004 * c * r; if (e < best.e) best = {c, r, e}; }
     return best;
   };
-  const g0 = guess();
+  const g0 = Math.abs(ratio - 1) < 0.25 ? {c: 3, r: 3} : guess();   // ảnh gần vuông → lưới 3 × 3 như prompt mẫu
   const S = {cols: g0.c, rows: g0.r, sel: 0, on: new Set(), names: [], sc: 0.71, ox: 0.145, oy: 0.15, key: 30, ghost: false};
+  const DEF = {sc: S.sc, ox: S.ox, oy: S.oy, key: S.key};
+  const mem = store.get(), existing = new Set((opts.existing || []).map(n => String(n).trim().toLowerCase())); let remembered = false;
+  if (mem.W === W && mem.H === H && mem.sc > 0) {   // cùng cỡ ảnh nền → dùng lại phép căn lần trước (các Atlas cùng hệ tọa độ khuôn mặt)
+    Object.assign(S, {cols: clamp(mem.cols | 0 || S.cols, 1, 12), rows: clamp(mem.rows | 0 || S.rows, 1, 12), sc: +mem.sc, ox: +mem.ox, oy: +mem.oy, key: clamp(+mem.key || 0, 0, 100)}); remembered = true;
+  }
   const root = document.createElement('div'); root.className = 'sh-root';
   root.innerHTML =
     '<div class="sh-top"><b id="shTtl"></b><button id="shClose">✕ Đóng</button></div>' +
@@ -95,8 +113,9 @@ export function openSheetImporter(opts) {
     '<div class="sh-sl"><label>Vị trí ngang <b id="vX"></b></label><input type="range" id="shX" min="-50" max="100" step="0.1"></div>' +
     '<div class="sh-sl"><label>Vị trí dọc <b id="vY"></b></label><input type="range" id="shY" min="-50" max="100" step="0.1"></div>' +
     '<label class="sh-ck"><input type="checkbox" id="shGhost"> Chồng mờ 50% để căn khớp mắt / miệng</label>' +
-    '<div class="sh-note">Kéo trực tiếp trên ảnh để dời, lăn chuột để đổi cỡ. Căn bằng ô đang chọn (viền tím); mọi ô dùng chung phép căn này.</div>' +
+    '<div class="sh-row"><button id="shReset">↺ Đặt lại căn</button></div><div class="sh-note" id="shMem"></div><div class="sh-note">Kéo trực tiếp trên ảnh để dời, lăn chuột để đổi cỡ. Căn bằng ô đang chọn (viền tím); mọi ô dùng chung phép căn này.</div>' +
     '<h4>3 · Chọn biểu cảm cần nhập <span id="shCount" style="text-transform:none"></span></h4>' +
+    '<div class="sh-row" style="margin-bottom:8px"><label>Bộ tên</label><select id="shSet" style="flex:1"></select></div>' +
     '<div class="sh-row" style="margin-bottom:8px"><button id="shAll">Chọn hết</button><button id="shNone">Bỏ hết</button></div><div class="sh-grid" id="shGrid"></div>' +
     '</div></div>' +
     '<div class="sh-st"><span id="shMsg"></span><button class="pri" id="shGo">Nhập vào skin</button></div>';
@@ -154,6 +173,13 @@ export function openSheetImporter(opts) {
   function selectCell(i) { S.sel = i; root.querySelectorAll('.sh-cell').forEach(e => e.classList.toggle('on', +e.dataset.i === i)); render(); }
 
   /* ---- sự kiện ---- */
+  const setNames = k => {   // k = 0..3: bộ tên Atlas 01–04; -1: tự đặt
+    const set = NAME_SETS[k] || []; for (let i = 0; i < 12 * 12; i++) S.names[i] = set[i] || 'Biểu cảm ' + (i + 1);
+    root.querySelectorAll('[data-nm]').forEach(inp => { inp.value = S.names[+inp.dataset.nm]; });
+  };
+  $('shSet').innerHTML = NAME_SETS.map((n, k) => '<option value="' + k + '">Atlas 0' + (k + 1) + ' · ' + esc(n[0]) + ' … ' + esc(n[8]) + '</option>').join('') + '<option value="-1">Tự đặt (Biểu cảm 1, 2, 3…)</option>';
+  $('shSet').onchange = e => setNames(+e.target.value);
+  $('shReset').onclick = () => { Object.assign(S, DEF); syncSliders(); $('shKey').onchange(); render(); };
   const relayout = () => { cache = new Map(); buildGrid(); render(); };
   $('shCols').onchange = e => { S.cols = clamp(Math.round(+e.target.value) || 1, 1, 12); e.target.value = S.cols; relayout(); };
   $('shRows').onchange = e => { S.rows = clamp(Math.round(+e.target.value) || 1, 1, 12); e.target.value = S.rows; relayout(); };
@@ -183,7 +209,11 @@ export function openSheetImporter(opts) {
   document.addEventListener('keydown', onKey);
   $('shClose').onclick = () => { if (!busy) close(); };
   $('shGo').onclick = async () => {
-    if (busy || !S.on.size) return; busy = true; updCount();
+    if (busy || !S.on.size) return;
+    const chosen = [...S.on].sort((a, b) => a - b).map(i => (S.names[i] || '').trim() || 'Biểu cảm ' + (i + 1)), low = chosen.map(n => n.toLowerCase());
+    const dupSkin = chosen.filter(n => existing.has(n.toLowerCase())), dupSelf = chosen.filter((n, j) => low.indexOf(n.toLowerCase()) !== j);
+    if ((dupSkin.length || dupSelf.length) && !confirm('Có tên trùng' + (dupSkin.length ? ' với biểu cảm đã có trong skin: ' + dupSkin.slice(0, 4).join(', ') + (dupSkin.length > 4 ? '…' : '') : '') + (dupSelf.length ? ' · trùng trong danh sách: ' + dupSelf.slice(0, 4).join(', ') : '') + '.\nTên trùng làm Studio / AI khó chọn đúng biểu cảm. Vẫn nhập?')) return;
+    busy = true; updCount();
     try {
       const items = [], list = [...S.on].sort((a, b) => a - b);
       for (let k = 0; k < list.length; k++) {
@@ -193,7 +223,8 @@ export function openSheetImporter(opts) {
         const name = (S.names[i] || '').trim() || 'Biểu cảm ' + (i + 1);
         items.push({name, file: new File([blob], name.replace(/[^\p{L}\p{N} ._-]/gu, '') + '.png', {type: 'image/png'})});
       }
-      msg('Đang tải ' + items.length + ' ảnh lên…'); await opts.onImport(items); close(); return;
+      msg('Đang tải ' + items.length + ' ảnh lên…'); await opts.onImport(items);
+      store.set({W, H, cols: S.cols, rows: S.rows, sc: S.sc, ox: S.ox, oy: S.oy, key: S.key}); close(); return;
     } catch (e) { msg('Lỗi: ' + ((e && e.message) || e), 'bad'); }
     busy = false; updCount();
   };
@@ -201,6 +232,9 @@ export function openSheetImporter(opts) {
   $('shCols').value = S.cols; $('shRows').value = S.rows;
   // mặc định: tất cả được chọn, ô đầu tiên là ô căn
   S.on = new Set(Array.from({length: S.cols * S.rows}, (_, i) => i));
+  let k0 = NAME_SETS.findIndex(n => !existing.has(n[0].toLowerCase())); if (k0 < 0) k0 = -1;   // Atlas đầu tiên chưa có trong skin
+  $('shSet').value = String(k0); setNames(k0);
+  $('shMem').textContent = remembered ? 'Đã dùng lại phép căn và lưới của lần nhập trước (cùng cỡ ảnh nền). Cần căn lại thì kéo / chỉnh thanh; “Đặt lại căn” về mặc định.' : '';
   buildGrid(); syncSliders(); render(); msg('Chỉnh lưới cho khớp ảnh gộp, căn ô đầu tiên lên khuôn mặt, rồi bấm nhập.');
   return {el: root, close, state: S, canvas: cv};
 }
