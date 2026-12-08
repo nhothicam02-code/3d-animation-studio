@@ -55,10 +55,10 @@ function ensureStyle() {
 }
 
 /** Xóa nền một ô: nền = màu trung bình của khung viền; chỉ bỏ vùng nối liền với viền và gần màu nền (khoảng cách màu < hi). key = 0 → giữ nguyên. */
-export function keyCell(src, key) {
+export function keyCell(src, key, cover = 0) {
   const w = src.width, h = src.height, out = mk(w, h), x = out.getContext('2d'); x.drawImage(src, 0, 0);
   if (key <= 0) return out;
-  const id = x.getImageData(0, 0, w, h), d = id.data;
+  const id = x.getImageData(0, 0, w, h), d = id.data, raw = new Uint8ClampedArray(d);
   let sr = 0, sg = 0, sb = 0, n = 0; const m = Math.max(1, Math.min(3, w >> 3, h >> 3));
   for (let yy = 0; yy < h; yy++) for (let xx = 0; xx < w; xx++) {
     if (xx >= m && xx < w - m && yy >= m && yy < h - m) { xx = w - m - 1; continue; }
@@ -82,6 +82,15 @@ export function keyCell(src, key) {
     // tách màu nền ra khỏi pixel bán trong suốt để khi chồng lên ảnh nền không bị viền hồng
     d[o] = clamp(sr + (d[o] - sr) / a, 0, 255); d[o + 1] = clamp(sg + (d[o + 1] - sg) / a, 0, 255); d[o + 2] = clamp(sb + (d[o + 2] - sb) / a, 0, 255); d[o + 3] = d[o + 3] * a;
   }
+  if (cover > 0) {   // Che ảnh nền: vùng elip quanh mặt giữ nguyên màu nền của ô (đục) để mắt / mày / miệng vẽ sẵn trong ảnh nền không lọt qua; viền elip mờ dần
+    const cx = (w - 1) / 2, cy = (h - 1) / 2, rx = w / 2 * cover / 100, ry = h / 2 * cover / 100, f = 0.3;
+    for (let yy = 0; yy < h; yy++) for (let xx = 0; xx < w; xx++) {
+      const e = Math.hypot((xx - cx) / rx, (yy - cy) / ry); if (e >= 1) continue;
+      const m = e <= 1 - f ? 1 : (() => { const t = (1 - e) / f; return t * t * (3 - 2 * t); })(), o = (yy * w + xx) * 4, a = d[o + 3] / 255;
+      if (m <= a) continue;
+      d[o] = (d[o] * a + raw[o] * (m - a)) / m; d[o + 1] = (d[o + 1] * a + raw[o + 1] * (m - a)) / m; d[o + 2] = (d[o + 2] * a + raw[o + 2] * (m - a)) / m; d[o + 3] = m * 255;
+    }
+  }
   x.putImageData(id, 0, 0); return out;
 }
 
@@ -96,11 +105,11 @@ export function openSheetImporter(opts) {
     return best;
   };
   const g0 = Math.abs(ratio - 1) < 0.25 ? {c: 3, r: 3} : guess();   // ảnh gần vuông → lưới 3 × 3 như prompt mẫu
-  const S = {cols: g0.c, rows: g0.r, sel: 0, on: new Set(), names: [], sc: 0.71, ox: 0.145, oy: 0.15, key: 30, ghost: false};
-  const DEF = {sc: S.sc, ox: S.ox, oy: S.oy, key: S.key};
+  const S = {cols: g0.c, rows: g0.r, sel: 0, on: new Set(), names: [], sc: 0.71, ox: 0.145, oy: 0.15, rot: 0, key: 30, cover: 90, ghost: false};
+  const DEF = {sc: S.sc, ox: S.ox, oy: S.oy, rot: 0, key: S.key, cover: S.cover};
   const mem = store.get(), existing = new Set((opts.existing || []).map(n => String(n).trim().toLowerCase())); let remembered = false;
   if (mem.W === W && mem.H === H && mem.sc > 0) {   // cùng cỡ ảnh nền → dùng lại phép căn lần trước (các Atlas cùng hệ tọa độ khuôn mặt)
-    Object.assign(S, {cols: clamp(mem.cols | 0 || S.cols, 1, 12), rows: clamp(mem.rows | 0 || S.rows, 1, 12), sc: +mem.sc, ox: +mem.ox, oy: +mem.oy, key: clamp(+mem.key || 0, 0, 100)}); remembered = true;
+    Object.assign(S, {cols: clamp(mem.cols | 0 || S.cols, 1, 12), rows: clamp(mem.rows | 0 || S.rows, 1, 12), sc: +mem.sc, ox: +mem.ox, oy: +mem.oy, rot: clamp(+mem.rot || 0, -180, 180), key: clamp(+mem.key || 0, 0, 100), cover: mem.cover == null ? 90 : clamp(+mem.cover, 0, 100)}); remembered = true;
   }
   const root = document.createElement('div'); root.className = 'sh-root';
   root.innerHTML =
@@ -109,11 +118,14 @@ export function openSheetImporter(opts) {
     '<h4>1 · Cắt lưới</h4><div class="sh-row"><label>Cột</label><input type="number" id="shCols" min="1" max="12"><label>Hàng</label><input type="number" id="shRows" min="1" max="12"><span class="sh-note" id="shCellInfo" style="margin:0"></span></div>' +
     '<h4>2 · Xóa nền &amp; căn vào khuôn mặt</h4>' +
     '<div class="sh-sl"><label>Xóa nền (độ nhạy; 0 = giữ nền) <b id="vKey"></b></label><input type="range" id="shKey" min="0" max="100"></div>' +
+    '<div class="sh-sl"><label>Che ảnh nền quanh mặt (0 = tắt) <b id="vCov"></b></label><input type="range" id="shCov" min="0" max="100"></div>' +
+    '<div class="sh-note" style="margin:-4px 0 6px">Ảnh nền có sẵn mắt / mày / miệng thì BẬT mục này (khoảng 80–95) để che chúng; ảnh nền đã xóa sạch mặt thì đặt 0.</div>' +
     '<div class="sh-sl"><label>Cỡ (% bề rộng ảnh nền) <b id="vSc"></b></label><input type="range" id="shSc" min="10" max="200" step="0.1"></div>' +
     '<div class="sh-sl"><label>Vị trí ngang <b id="vX"></b></label><input type="range" id="shX" min="-50" max="100" step="0.1"></div>' +
     '<div class="sh-sl"><label>Vị trí dọc <b id="vY"></b></label><input type="range" id="shY" min="-50" max="100" step="0.1"></div>' +
+    '<div class="sh-sl"><label>Xoay <b id="vRot"></b></label><input type="range" id="shRot" min="-180" max="180" step="0.1"></div>' +
     '<label class="sh-ck"><input type="checkbox" id="shGhost"> Chồng mờ 50% để căn khớp mắt / miệng</label>' +
-    '<div class="sh-row"><button id="shReset">↺ Đặt lại căn</button></div><div class="sh-note" id="shMem"></div><div class="sh-note">Kéo trực tiếp trên ảnh để dời, lăn chuột để đổi cỡ. Căn bằng ô đang chọn (viền tím); mọi ô dùng chung phép căn này.</div>' +
+    '<div class="sh-row"><button id="shReset">↺ Đặt lại căn</button></div><div class="sh-note" id="shMem"></div><div class="sh-note">Máy tính: kéo để dời · lăn chuột phóng · Shift + kéo xoay. Điện thoại: 1 ngón dời · 2 ngón chụm / xoè để phóng, xoay hai ngón để xoay. Căn bằng ô đang chọn (viền tím); mọi ô dùng chung phép căn này.</div>' +
     '<h4>3 · Chọn biểu cảm cần nhập <span id="shCount" style="text-transform:none"></span></h4>' +
     '<div class="sh-row" style="margin-bottom:8px"><label>Bộ tên</label><select id="shSet" style="flex:1"></select></div>' +
     '<div class="sh-row" style="margin-bottom:8px"><button id="shAll">Chọn hết</button><button id="shNone">Bỏ hết</button></div><div class="sh-grid" id="shGrid"></div>' +
@@ -132,26 +144,29 @@ export function openSheetImporter(opts) {
     return {x: x0, y: y0, w: x1 - x0, h: y1 - y0};
   };
   function cellCanvas(i) {
-    const k = i + '|' + S.key + '|' + S.cols + 'x' + S.rows; if (cache.has(k)) return cache.get(k);
+    const k = i + '|' + S.key + '|' + S.cover + '|' + S.cols + 'x' + S.rows; if (cache.has(k)) return cache.get(k);
     const b = cellBox(i), raw = mk(b.w, b.h); raw.getContext('2d').drawImage(sheet, b.x, b.y, b.w, b.h, 0, 0, b.w, b.h);
-    const out = keyCell(raw, S.key); cache.set(k, out); if (cache.size > 40) cache.delete(cache.keys().next().value); return out;
+    const out = keyCell(raw, S.key, S.cover); cache.set(k, out); if (cache.size > 40) cache.delete(cache.keys().next().value); return out;
   }
   /** vẽ ô i lên ctx đích kích thước W × H theo phép căn hiện tại */
   function drawCell(c2, i, alpha) {
     const cc = cellCanvas(i), dw = S.sc * W, dh = cc.height * dw / cc.width;
-    c2.save(); c2.globalAlpha = alpha; c2.imageSmoothingQuality = 'high'; c2.drawImage(cc, S.ox * W, S.oy * H, dw, dh); c2.restore(); return {dw, dh};
+    c2.save(); c2.globalAlpha = alpha; c2.imageSmoothingQuality = 'high';
+    c2.translate(S.ox * W + dw / 2, S.oy * H + dh / 2); c2.rotate(S.rot * Math.PI / 180); c2.drawImage(cc, -dw / 2, -dh / 2, dw, dh); c2.restore(); return {dw, dh};
   }
   function render() {
     ctx.clearRect(0, 0, W, H); ctx.drawImage(base, 0, 0, W, H);
     if (S.sel < S.cols * S.rows) {
       const {dw, dh} = drawCell(ctx, S.sel, S.ghost ? 0.5 : 1);
-      ctx.save(); ctx.lineWidth = Math.max(2, W / 500); ctx.strokeStyle = '#9a83ff'; ctx.setLineDash([W / 100, W / 160]); ctx.strokeRect(S.ox * W, S.oy * H, dw, dh); ctx.restore();
+      ctx.save(); ctx.lineWidth = Math.max(2, W / 500); ctx.strokeStyle = '#9a83ff'; ctx.setLineDash([W / 100, W / 160]); ctx.translate(S.ox * W + dw / 2, S.oy * H + dh / 2); ctx.rotate(S.rot * Math.PI / 180); ctx.strokeRect(-dw / 2, -dh / 2, dw, dh); ctx.restore();
     }
   }
   function syncSliders() {
     $('shKey').value = S.key; $('vKey').textContent = S.key ? S.key : 'tắt';
     $('shSc').value = S.sc * 100; $('vSc').textContent = (S.sc * 100).toFixed(1) + '%';
     $('shX').value = S.ox * 100; $('vX').textContent = (S.ox * 100).toFixed(1) + '%';
+    $('shCov').value = S.cover; $('vCov').textContent = S.cover ? S.cover + '%' : 'tắt';
+    $('shRot').value = S.rot; $('vRot').textContent = S.rot.toFixed(1) + '°';
     $('shY').value = S.oy * 100; $('vY').textContent = (S.oy * 100).toFixed(1) + '%';
   }
   function drawThumb(i) {
@@ -188,6 +203,9 @@ export function openSheetImporter(opts) {
   $('shSc').oninput = e => { S.sc = +e.target.value / 100; syncSliders(); render(); };
   $('shX').oninput = e => { S.ox = +e.target.value / 100; syncSliders(); render(); };
   $('shY').oninput = e => { S.oy = +e.target.value / 100; syncSliders(); render(); };
+  $('shCov').oninput = e => { S.cover = +e.target.value; syncSliders(); render(); };
+  $('shCov').onchange = () => { for (let i = 0; i < S.cols * S.rows; i++) drawThumb(i); };
+  $('shRot').oninput = e => { S.rot = +e.target.value; syncSliders(); render(); };
   $('shGhost').onchange = e => { S.ghost = e.target.checked; render(); };
   $('shAll').onclick = () => { S.on = new Set(Array.from({length: S.cols * S.rows}, (_, i) => i)); root.querySelectorAll('[data-ck]').forEach(c => c.checked = true); updCount(); };
   $('shNone').onclick = () => { S.on.clear(); root.querySelectorAll('[data-ck]').forEach(c => c.checked = false); updCount(); };
@@ -196,13 +214,38 @@ export function openSheetImporter(opts) {
     if (e.target.closest('input')) return; const c = e.target.closest('[data-i]'); if (c) selectCell(+c.dataset.i);
   };
   $('shGrid').oninput = e => { const n = e.target.closest('[data-nm]'); if (n) S.names[+n.dataset.nm] = n.value; };
-  let drag = null;
-  cv.onpointerdown = e => { try { cv.setPointerCapture(e.pointerId); } catch (x) { /* bỏ qua */ } drag = {x: e.clientX, y: e.clientY, ox: S.ox, oy: S.oy}; e.preventDefault(); };
-  cv.onpointermove = e => { if (!drag) return; const r = cv.getBoundingClientRect(); S.ox = drag.ox + (e.clientX - drag.x) / r.width; S.oy = drag.oy + (e.clientY - drag.y) / r.height; syncSliders(); render(); };
-  cv.onpointerup = cv.onpointercancel = () => { drag = null; };
+  /* Kéo: 1 ngón / chuột = dời (Shift + kéo = xoay quanh tâm ô) · 2 ngón: chụm / xoè = phóng, xoay hai ngón = xoay, kéo hai ngón = dời · lăn chuột = phóng */
+  const ptrs = new Map(); let gest = null;
+  const aspectHW = () => { const b = cellBox(S.sel); return b.h / b.w; };
+  const centerPx = () => ({x: S.ox * W + S.sc * W / 2, y: S.oy * H + S.sc * W * aspectHW() / 2});
+  const setCenter = (x, y) => { S.ox = (x - S.sc * W / 2) / W; S.oy = (y - S.sc * W * aspectHW() / 2) / H; };
+  const posPx = e => { const r = cv.getBoundingClientRect(); return {x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H}; };
+  const wrapRot = r => ((r + 180) % 360 + 360) % 360 - 180;
+  function baseGesture(shift) {
+    const pts = [...ptrs.values()], c = centerPx();
+    if (pts.length === 1) gest = {n: 1, p: pts[0], c, ox: S.ox, oy: S.oy, rot0: S.rot, shift};
+    else if (pts.length >= 2) { const [a, b] = pts; gest = {n: 2, d: Math.hypot(b.x - a.x, b.y - a.y) || 1, ang: Math.atan2(b.y - a.y, b.x - a.x), m: {x: (a.x + b.x) / 2, y: (a.y + b.y) / 2}, c, sc: S.sc, rot0: S.rot}; }
+    else gest = null;
+  }
+  cv.onpointerdown = e => { try { cv.setPointerCapture(e.pointerId); } catch (x) { /* bỏ qua */ } ptrs.set(e.pointerId, posPx(e)); baseGesture(e.shiftKey); e.preventDefault(); };
+  cv.onpointermove = e => {
+    if (!ptrs.has(e.pointerId) || !gest) return; ptrs.set(e.pointerId, posPx(e)); const pts = [...ptrs.values()], g = gest;
+    if (g.n >= 2 && pts.length >= 2) {
+      const [a, b] = pts, f = (Math.hypot(b.x - a.x, b.y - a.y) || 1) / g.d, dA = Math.atan2(b.y - a.y, b.x - a.x) - g.ang, m = {x: (a.x + b.x) / 2, y: (a.y + b.y) / 2};
+      const vx = g.c.x - g.m.x, vy = g.c.y - g.m.y, cs = Math.cos(dA), sn = Math.sin(dA);   // tâm ô quay + phóng quanh điểm giữa hai ngón rồi đi theo điểm giữa
+      S.sc = clamp(g.sc * f, 0.1, 2); const k = S.sc / g.sc;
+      S.rot = wrapRot(g.rot0 + dA * 180 / Math.PI); setCenter(m.x + (vx * cs - vy * sn) * k, m.y + (vx * sn + vy * cs) * k);
+    } else if (g.n === 1) {
+      const p = pts[0];
+      if (g.shift) S.rot = wrapRot(g.rot0 + (Math.atan2(p.y - g.c.y, p.x - g.c.x) - Math.atan2(g.p.y - g.c.y, g.p.x - g.c.x)) * 180 / Math.PI);
+      else { S.ox = g.ox + (p.x - g.p.x) / W; S.oy = g.oy + (p.y - g.p.y) / H; }
+    } else return;
+    S.rot = Math.round(S.rot * 10) / 10; syncSliders(); render();
+  };
+  cv.onpointerup = cv.onpointercancel = e => { ptrs.delete(e.pointerId); baseGesture(false); };
   cv.addEventListener('wheel', e => {   // đổi cỡ quanh con trỏ
-    e.preventDefault(); const r = cv.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height, ns = clamp(S.sc * Math.exp(-e.deltaY * 0.0012), 0.1, 2), k = ns / S.sc;
-    S.ox = px - (px - S.ox) * k; S.oy = py - (py - S.oy) * k; S.sc = ns; syncSliders(); render();
+    e.preventDefault(); const p = posPx(e), c = centerPx(), ns = clamp(S.sc * Math.exp(-e.deltaY * 0.0012), 0.1, 2), k = ns / S.sc;
+    S.sc = ns; setCenter(p.x + (c.x - p.x) * k, p.y + (c.y - p.y) * k); syncSliders(); render();
   }, {passive: false});
   function close() { if (closed) return; closed = true; document.removeEventListener('keydown', onKey); document.body.style.overflow = prevOv; root.remove(); }
   const onKey = e => { if (e.key === 'Escape' && !busy) close(); };
@@ -224,7 +267,7 @@ export function openSheetImporter(opts) {
         items.push({name, file: new File([blob], name.replace(/[^\p{L}\p{N} ._-]/gu, '') + '.png', {type: 'image/png'})});
       }
       msg('Đang tải ' + items.length + ' ảnh lên…'); await opts.onImport(items);
-      store.set({W, H, cols: S.cols, rows: S.rows, sc: S.sc, ox: S.ox, oy: S.oy, key: S.key}); close(); return;
+      store.set({W, H, cols: S.cols, rows: S.rows, sc: S.sc, ox: S.ox, oy: S.oy, rot: S.rot, key: S.key, cover: S.cover}); close(); return;
     } catch (e) { msg('Lỗi: ' + ((e && e.message) || e), 'bad'); }
     busy = false; updCount();
   };
