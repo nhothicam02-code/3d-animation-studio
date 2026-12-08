@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-08T18:04:46.004Z",
+ "updatedAt": "2026-12-08T18:06:24.772Z",
  "skins": [
   {
    "id": "skin-mx1cstzikjr",
@@ -1128,8 +1128,63 @@
    "id": "skin-mxf0c01hb0i",
    "name": "skin gộp 3",
    "base": "library/skins/skin-mxf0c01hb0i/base-mxf0e3ew.png",
-   "expressions": [],
-   "updatedAt": "2026-12-08T18:04:46.004Z",
+   "expressions": [
+    {
+     "id": "ex-mxf0f233nih",
+     "name": "Bình thường",
+     "file": "library/skins/skin-mxf0c01hb0i/ex-mxf0f233nih-mxf0f233.png",
+     "thumb": "library/skins/skin-mxf0c01hb0i/ex-mxf0f233nih-mxf0f233.thumb.webp"
+    },
+    {
+     "id": "ex-mxf0f83t7ja",
+     "name": "Mỉm cười",
+     "file": "library/skins/skin-mxf0c01hb0i/ex-mxf0f83t7ja-mxf0f83t.png",
+     "thumb": "library/skins/skin-mxf0c01hb0i/ex-mxf0f83t7ja-mxf0f83t.thumb.webp"
+    },
+    {
+     "id": "ex-mxf0fef9sdx",
+     "name": "Cười lớn",
+     "file": "library/skins/skin-mxf0c01hb0i/ex-mxf0fef9sdx-mxf0fef9.png",
+     "thumb": "library/skins/skin-mxf0c01hb0i/ex-mxf0fef9sdx-mxf0fef9.thumb.webp"
+    },
+    {
+     "id": "ex-mxf0fk9r0hy",
+     "name": "Cười nhắm mắt",
+     "file": "library/skins/skin-mxf0c01hb0i/ex-mxf0fk9r0hy-mxf0fk9r.png",
+     "thumb": "library/skins/skin-mxf0c01hb0i/ex-mxf0fk9r0hy-mxf0fk9r.thumb.webp"
+    },
+    {
+     "id": "ex-mxf0fp4jpya",
+     "name": "Vui phấn khích",
+     "file": "library/skins/skin-mxf0c01hb0i/ex-mxf0fp4jpya-mxf0fp4j.png",
+     "thumb": "library/skins/skin-mxf0c01hb0i/ex-mxf0fp4jpya-mxf0fp4j.thumb.webp"
+    },
+    {
+     "id": "ex-mxf0fto9b1g",
+     "name": "Tinh nghịch",
+     "file": "library/skins/skin-mxf0c01hb0i/ex-mxf0fto9b1g-mxf0fto9.png",
+     "thumb": "library/skins/skin-mxf0c01hb0i/ex-mxf0fto9b1g-mxf0fto9.thumb.webp"
+    },
+    {
+     "id": "ex-mxf0fz2m3d9",
+     "name": "Tự mãn",
+     "file": "library/skins/skin-mxf0c01hb0i/ex-mxf0fz2m3d9-mxf0fz2m.png",
+     "thumb": "library/skins/skin-mxf0c01hb0i/ex-mxf0fz2m3d9-mxf0fz2m.thumb.webp"
+    },
+    {
+     "id": "ex-mxf0g40w8si",
+     "name": "Xấu hổ",
+     "file": "library/skins/skin-mxf0c01hb0i/ex-mxf0g40w8si-mxf0g40w.png",
+     "thumb": "library/skins/skin-mxf0c01hb0i/ex-mxf0g40w8si-mxf0g40w.thumb.webp"
+    },
+    {
+     "id": "ex-mxf0g8rkseq",
+     "name": "Cười gian",
+     "file": "library/skins/skin-mxf0c01hb0i/ex-mxf0g8rkseq-mxf0g8rk.png",
+     "thumb": "library/skins/skin-mxf0c01hb0i/ex-mxf0g8rkseq-mxf0g8rk.thumb.webp"
+    }
+   ],
+   "updatedAt": "2026-12-08T18:06:24.772Z",
    "baseThumb": "library/skins/skin-mxf0c01hb0i/base-mxf0e3ew.thumb.webp"
   }
  ]
