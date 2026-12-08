@@ -1,0 +1,1402 @@
+{
+ "format": "3DiS-CharacterPack-1.0",
+ "name": "Co_gai_anime_tach_face",
+ "source": "mesh_rep_0_ori_repair_quad_tachface.glb",
+ "folder": "Co_gai_anime_tach_face",
+ "createdAt": "2026-12-08T00:52:09.512Z",
+ "armatureMatrix": [
+  1,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0,
+  0,
+  0,
+  0,
+  1
+ ],
+ "bones": [
+  {
+   "name": "mixamorigHips",
+   "parent": -1,
+   "pos": [
+    0.002142,
+    0.526986,
+    0.004333
+   ],
+   "quat": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftUpLeg",
+   "parent": 0,
+   "pos": [
+    0.037895,
+    -0.019892,
+    -0.001856
+   ],
+   "quat": [
+    0.000231,
+    -0.009973,
+    0.999681,
+    0.023191
+   ],
+   "scale": [
+    1.000001,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftLeg",
+   "parent": 1,
+   "pos": [
+    0,
+    0.224458,
+    0
+   ],
+   "quat": [
+    -0.010691,
+    -0.000224,
+    0.020914,
+    0.999724
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftFoot",
+   "parent": 2,
+   "pos": [
+    0,
+    0.233515,
+    0
+   ],
+   "quat": [
+    0.450849,
+    0.09514,
+    -0.048402,
+    0.886195
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftToeBase",
+   "parent": 3,
+   "pos": [
+    0,
+    0.067419,
+    0
+   ],
+   "quat": [
+    0.245479,
+    -0.048259,
+    0.012237,
+    0.968123
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftToe_End",
+   "parent": 4,
+   "pos": [
+    0,
+    0.025563,
+    0
+   ],
+   "quat": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightUpLeg",
+   "parent": 0,
+   "pos": [
+    -0.037895,
+    -0.019892,
+    -0.0016
+   ],
+   "quat": [
+    0.000205,
+    0.008854,
+    -0.999692,
+    0.023192
+   ],
+   "scale": [
+    1.000001,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightLeg",
+   "parent": 6,
+   "pos": [
+    0,
+    0.224449,
+    0
+   ],
+   "quat": [
+    -0.011216,
+    0.000235,
+    -0.020914,
+    0.999718
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightFoot",
+   "parent": 7,
+   "pos": [
+    0,
+    0.233504,
+    0
+   ],
+   "quat": [
+    0.448005,
+    -0.096355,
+    0.048639,
+    0.887492
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightToeBase",
+   "parent": 8,
+   "pos": [
+    0,
+    0.066989,
+    0
+   ],
+   "quat": [
+    0.249071,
+    0.051924,
+    -0.013374,
+    0.967
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightToe_End",
+   "parent": 9,
+   "pos": [
+    0,
+    0.025865,
+    0
+   ],
+   "quat": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigSpine",
+   "parent": 0,
+   "pos": [
+    0,
+    0.035886,
+    -0.00302
+   ],
+   "quat": [
+    -0.041968,
+    0,
+    0,
+    0.999119
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigSpine1",
+   "parent": 11,
+   "pos": [
+    0,
+    0.042015,
+    0
+   ],
+   "quat": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigSpine2",
+   "parent": 12,
+   "pos": [
+    0,
+    0.048017,
+    0
+   ],
+   "quat": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftShoulder",
+   "parent": 13,
+   "pos": [
+    0.019382,
+    0.04751,
+    -0.000596
+   ],
+   "quat": [
+    0.564404,
+    0.420249,
+    -0.581855,
+    0.407779
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftArm",
+   "parent": 14,
+   "pos": [
+    0,
+    0.041469,
+    0
+   ],
+   "quat": [
+    0.170386,
+    -0.001083,
+    -0.006261,
+    0.985357
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftForeArm",
+   "parent": 15,
+   "pos": [
+    0,
+    0.097038,
+    0
+   ],
+   "quat": [
+    -0.038723,
+    -0.000607,
+    0.015656,
+    0.999127
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftHand",
+   "parent": 16,
+   "pos": [
+    0,
+    0.098613,
+    0
+   ],
+   "quat": [
+    -0.010698,
+    0.078104,
+    -0.034492,
+    0.996291
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftHandIndex1",
+   "parent": 17,
+   "pos": [
+    -0.01378,
+    0.041787,
+    0.001625
+   ],
+   "quat": [
+    -0.080536,
+    -0.012514,
+    0.153036,
+    0.984854
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftHandIndex2",
+   "parent": 18,
+   "pos": [
+    -0.000027,
+    0.010297,
+    0
+   ],
+   "quat": [
+    0.004334,
+    0,
+    0,
+    0.999991
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftHandIndex3",
+   "parent": 19,
+   "pos": [
+    0.000005,
+    0.009937,
+    0
+   ],
+   "quat": [
+    0.005391,
+    0,
+    0,
+    0.999985
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftHandIndex4",
+   "parent": 20,
+   "pos": [
+    0.000022,
+    0.007609,
+    0
+   ],
+   "quat": [
+    0.000004,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftHandMiddle1",
+   "parent": 17,
+   "pos": [
+    -0.004501,
+    0.048239,
+    -0.000301
+   ],
+   "quat": [
+    -0.079333,
+    -0.000877,
+    0.011022,
+    0.996787
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftHandMiddle2",
+   "parent": 22,
+   "pos": [
+    -0.000001,
+    0.009022,
+    0
+   ],
+   "quat": [
+    -0.022303,
+    0,
+    0,
+    0.999751
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftHandMiddle3",
+   "parent": 23,
+   "pos": [
+    0.000009,
+    0.008549,
+    0
+   ],
+   "quat": [
+    0.059568,
+    0,
+    0,
+    0.998224
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftHandMiddle4",
+   "parent": 24,
+   "pos": [
+    -0.000008,
+    0.005893,
+    0
+   ],
+   "quat": [
+    -0.000006,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftHandPinky1",
+   "parent": 17,
+   "pos": [
+    0.01269,
+    0.046187,
+    0.001121
+   ],
+   "quat": [
+    -0.041228,
+    0.007769,
+    -0.185009,
+    0.981841
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftHandPinky2",
+   "parent": 26,
+   "pos": [
+    0.000003,
+    0.005976,
+    0
+   ],
+   "quat": [
+    -0.050843,
+    -0.000001,
+    -0.000001,
+    0.998707
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftHandPinky3",
+   "parent": 27,
+   "pos": [
+    0.000032,
+    0.005024,
+    0
+   ],
+   "quat": [
+    0.062683,
+    0,
+    0,
+    0.998034
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftHandPinky4",
+   "parent": 28,
+   "pos": [
+    -0.000035,
+    0.003454,
+    0
+   ],
+   "quat": [
+    0.000001,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftHandRing1",
+   "parent": 17,
+   "pos": [
+    0.005592,
+    0.048317,
+    0.000042
+   ],
+   "quat": [
+    -0.05786,
+    0.00067,
+    -0.01156,
+    0.998258
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftHandRing2",
+   "parent": 30,
+   "pos": [
+    0.000036,
+    0.006641,
+    0
+   ],
+   "quat": [
+    -0.013257,
+    0,
+    0,
+    0.999912
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftHandRing3",
+   "parent": 31,
+   "pos": [
+    0.000053,
+    0.007411,
+    0
+   ],
+   "quat": [
+    0.25007,
+    0,
+    0,
+    0.968228
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftHandRing4",
+   "parent": 32,
+   "pos": [
+    -0.000089,
+    0.003069,
+    0
+   ],
+   "quat": [
+    -0.000002,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftHandThumb1",
+   "parent": 17,
+   "pos": [
+    -0.009973,
+    0.01407,
+    0.005328
+   ],
+   "quat": [
+    0.142346,
+    0.044879,
+    0.297323,
+    0.943039
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftHandThumb2",
+   "parent": 34,
+   "pos": [
+    -0.00008,
+    0.01444,
+    0
+   ],
+   "quat": [
+    -0.020996,
+    0,
+    0,
+    0.99978
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftHandThumb3",
+   "parent": 35,
+   "pos": [
+    -0.00116,
+    0.014764,
+    0
+   ],
+   "quat": [
+    -0.020406,
+    0.000001,
+    0,
+    0.999792
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigLeftHandThumb4",
+   "parent": 36,
+   "pos": [
+    0.00124,
+    0.013275,
+    0
+   ],
+   "quat": [
+    -0.000001,
+    0,
+    -0.000001,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigNeck",
+   "parent": 13,
+   "pos": [
+    0,
+    0.054019,
+    0
+   ],
+   "quat": [
+    0.041968,
+    0,
+    0,
+    0.999119
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigHead",
+   "parent": 38,
+   "pos": [
+    0,
+    0.039104,
+    0.002319
+   ],
+   "quat": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigHeadTop_End",
+   "parent": 39,
+   "pos": [
+    0,
+    0.122451,
+    0.007263
+   ],
+   "quat": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightShoulder",
+   "parent": 13,
+   "pos": [
+    -0.019382,
+    0.047502,
+    -0.000501
+   ],
+   "quat": [
+    0.565893,
+    -0.419155,
+    0.580573,
+    0.408668
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightArm",
+   "parent": 41,
+   "pos": [
+    0,
+    0.041469,
+    0
+   ],
+   "quat": [
+    0.170047,
+    0.001722,
+    0.009979,
+    0.985384
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightForeArm",
+   "parent": 42,
+   "pos": [
+    0,
+    0.097033,
+    0
+   ],
+   "quat": [
+    -0.038542,
+    0.000684,
+    -0.017726,
+    0.9991
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightHand",
+   "parent": 43,
+   "pos": [
+    0,
+    0.098617,
+    0
+   ],
+   "quat": [
+    -0.009718,
+    -0.061797,
+    0.039057,
+    0.997277
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightHandIndex1",
+   "parent": 44,
+   "pos": [
+    0.013729,
+    0.040334,
+    0.001191
+   ],
+   "quat": [
+    -0.0348,
+    0.00612,
+    -0.173082,
+    0.984273
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightHandIndex2",
+   "parent": 45,
+   "pos": [
+    -0.000077,
+    0.010882,
+    0
+   ],
+   "quat": [
+    -0.039245,
+    0,
+    0,
+    0.99923
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightHandIndex3",
+   "parent": 46,
+   "pos": [
+    0.000004,
+    0.010475,
+    0
+   ],
+   "quat": [
+    -0.034111,
+    0,
+    0,
+    0.999418
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightHandIndex4",
+   "parent": 47,
+   "pos": [
+    0.000073,
+    0.008755,
+    0
+   ],
+   "quat": [
+    -0.000004,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightHandMiddle1",
+   "parent": 44,
+   "pos": [
+    0.004496,
+    0.045567,
+    -0.000003
+   ],
+   "quat": [
+    -0.06629,
+    0.001567,
+    -0.023581,
+    0.99752
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightHandMiddle2",
+   "parent": 49,
+   "pos": [
+    -0.000005,
+    0.009615,
+    0
+   ],
+   "quat": [
+    -0.050123,
+    0,
+    0,
+    0.998743
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightHandMiddle3",
+   "parent": 50,
+   "pos": [
+    0.000016,
+    0.009505,
+    0
+   ],
+   "quat": [
+    0.054706,
+    0,
+    0,
+    0.998503
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightHandMiddle4",
+   "parent": 51,
+   "pos": [
+    -0.000011,
+    0.007559,
+    0
+   ],
+   "quat": [
+    0.000004,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightHandPinky1",
+   "parent": 44,
+   "pos": [
+    -0.013479,
+    0.044062,
+    0.001184
+   ],
+   "quat": [
+    -0.036079,
+    -0.00383,
+    0.10549,
+    0.993758
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightHandPinky2",
+   "parent": 53,
+   "pos": [
+    -0.000082,
+    0.006022,
+    0
+   ],
+   "quat": [
+    -0.001782,
+    0,
+    -0.000001,
+    0.999998
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightHandPinky3",
+   "parent": 54,
+   "pos": [
+    -0.000028,
+    0.005633,
+    0
+   ],
+   "quat": [
+    0.248096,
+    0.000001,
+    0,
+    0.968735
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightHandPinky4",
+   "parent": 55,
+   "pos": [
+    0.000111,
+    0.002206,
+    0
+   ],
+   "quat": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightHandRing1",
+   "parent": 44,
+   "pos": [
+    -0.004746,
+    0.047366,
+    -0.000389
+   ],
+   "quat": [
+    -0.050139,
+    -0.002505,
+    0.049836,
+    0.997495
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightHandRing2",
+   "parent": 57,
+   "pos": [
+    -0.000016,
+    0.007153,
+    0
+   ],
+   "quat": [
+    -0.049721,
+    0,
+    0,
+    0.998763
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightHandRing3",
+   "parent": 58,
+   "pos": [
+    -0.000008,
+    0.007548,
+    0
+   ],
+   "quat": [
+    0.04004,
+    0,
+    0.000001,
+    0.999198
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightHandRing4",
+   "parent": 59,
+   "pos": [
+    0.000024,
+    0.005018,
+    0
+   ],
+   "quat": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightHandThumb1",
+   "parent": 44,
+   "pos": [
+    0.01099,
+    0.014741,
+    0.006183
+   ],
+   "quat": [
+    0.153934,
+    -0.048982,
+    -0.299239,
+    0.940405
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightHandThumb2",
+   "parent": 61,
+   "pos": [
+    0.00036,
+    0.015515,
+    0
+   ],
+   "quat": [
+    -0.057622,
+    -0.000001,
+    0,
+    0.998339
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightHandThumb3",
+   "parent": 62,
+   "pos": [
+    0.000227,
+    0.01429,
+    0
+   ],
+   "quat": [
+    -0.038728,
+    0,
+    0,
+    0.99925
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixamorigRightHandThumb4",
+   "parent": 63,
+   "pos": [
+    -0.000587,
+    0.012195,
+    0
+   ],
+   "quat": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  }
+ ],
+ "meshes": [
+  {
+   "name": "face",
+   "label": "face",
+   "file": "face.glb",
+   "skinned": true,
+   "matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "morphTargets": [
+    "eye_blink_left1",
+    "eye_blink_right1",
+    "eye_blink_left",
+    "eye_blink_right"
+   ],
+   "materials": [
+    "face"
+   ],
+   "triangles": 504,
+   "size": 1696036,
+   "visible": true
+  },
+  {
+   "name": "mesh_rep_0_ori_repair_quad",
+   "label": "mesh_rep_0_ori_repair_quad",
+   "file": "mesh_rep_0_ori_repair_quad.glb",
+   "skinned": true,
+   "matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "morphTargets": [
+    "eye_blink_left1",
+    "eye_blink_right1",
+    "eye_blink_left",
+    "eye_blink_right"
+   ],
+   "materials": [
+    "character"
+   ],
+   "triangles": 6324,
+   "size": 2161804,
+   "visible": true
+  }
+ ],
+ "animations": null
+}
