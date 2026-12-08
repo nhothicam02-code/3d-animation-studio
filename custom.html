@@ -60,6 +60,11 @@ details.pc[open]>summary{border-bottom:1px solid var(--line)}
 .ck{display:flex;gap:6px;align-items:center;margin:0}
 .pbar{position:relative;height:16px;border-radius:8px;background:#151720;border:1px solid var(--line);overflow:hidden;margin-top:7px}.pbar i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--accent),var(--green));transition:width .15s}.pbar span{position:relative;display:block;text-align:center;font-size:10px;line-height:14px;color:#fff;text-shadow:0 0 3px #000}
 .crinfo{font-size:11px;color:var(--gold);margin:4px 0}.cropbox{margin:8px 0;padding:8px;border:1px solid var(--line);border-radius:8px;background:#151720}
+.mrow{display:flex;align-items:center;gap:7px;padding:6px 8px;border-top:1px solid #2a2e3b;cursor:pointer;font-size:12px}.mrow:first-child{border-top:0}.mrow.sel{background:#2d2750}.mrow span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mrow small{max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mrow input{flex:none}
+#uvMeshList{border:1px solid var(--line);border-radius:9px;background:var(--panel2);max-height:176px;overflow:auto;margin:8px 0}
+#uvCv{width:100%;aspect-ratio:1;display:block;border-radius:10px;border:1px solid var(--line);touch-action:none;cursor:grab;margin:8px 0 6px}#uvCv:active{cursor:grabbing}
+.uvp{display:grid;grid-template-columns:74px minmax(0,1fr) 62px;gap:6px;align-items:center;margin-bottom:6px}.uvp label{margin:0}.uvp input[type=number]{padding:6px 5px}
+.uvbtn{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.uvbtn button{padding:6px 4px;font-size:12px}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head><body>
@@ -134,6 +139,22 @@ details.pc[open]>summary{border-bottom:1px solid var(--line)}
  <details class="field hide" id="skinFinRow"><summary style="cursor:pointer;font-weight:700;font-size:13px">✨ Độ bóng · kim loại · IOR · độ đục của skin <small id="skinFinTag" style="color:var(--muted,#9aa0b4);font-weight:400"></small></summary><div id="skinFinHost" style="margin-top:8px"></div><div class="note">Chỉ áp lên material mà skin gắn vào, ghi đè phần chỉnh chung của thân. Mặc định = dùng thông số thân.</div></details>
  <div class="field" id="skinPrevRow"><label>Xem thử biểu cảm (chỉ để xem, không lưu)</label><select id="skinPrev"></select></div>
  <div class="note" id="skinNote">Chọn “Mặc định” để dùng texture gốc của model. Biểu cảm của skin được gắn lên timeline ở Studio.</div>
+<details class="field hide" id="uvBox" open><summary style="cursor:pointer;font-weight:700;font-size:13px;margin:6px 0 4px">🎭 Biểu cảm theo mesh · chỉnh UV <small id="uvTag" style="color:var(--muted,#9aa0b4);font-weight:400"></small></summary>
+ <div class="note">Tick mesh muốn phủ biểu cảm (không tick mesh nào = phủ cả material như cũ). Bấm tên mesh hoặc bấm thẳng lên mô hình để chọn rồi chỉnh UV; kết quả hiện trực tiếp trên mô hình.</div>
+ <div class="field"><label>Ảnh tham chiếu (skin nền + biểu cảm)</label><select id="uvRef"></select></div>
+ <div id="uvMeshList"></div>
+ <div id="uvEd" class="hide">
+  <canvas id="uvCv" class="chk" width="640" height="640"></canvas>
+  <div class="note" style="margin:0 0 8px">Khung tím = lưới UV của mesh · khung vàng = ảnh. <b>Kéo</b> để dời · <b>lăn chuột</b> để thu phóng · <b>giữ Shift + kéo</b> để xoay.</div>
+  <div class="uvp"><label>Vị trí X →</label><input type="range" id="uvX" min="-1" max="1" step="0.001"><input type="number" id="uvXn" step="0.005"></div>
+  <div class="uvp"><label>Vị trí Y ↓</label><input type="range" id="uvY" min="-1" max="1" step="0.001"><input type="number" id="uvYn" step="0.005"></div>
+  <div class="uvp"><label>Phóng X</label><input type="range" id="uvSx" min="0.05" max="4" step="0.005"><input type="number" id="uvSxn" step="0.01" min="0.01"></div>
+  <div class="uvp"><label>Phóng Y</label><input type="range" id="uvSy" min="0.05" max="4" step="0.005"><input type="number" id="uvSyn" step="0.01" min="0.01"></div>
+  <div class="uvp"><label>Xoay °</label><input type="range" id="uvR" min="-180" max="180" step="0.1"><input type="number" id="uvRn" step="0.5"></div>
+  <div class="row" style="margin-bottom:6px"><label class="ck" style="flex:1"><input type="checkbox" id="uvLink" checked> 🔗 Phóng đều X = Y</label><div style="flex:1"><select id="uvWrap"><option value="clamp">Ngoài ảnh: kẹp mép</option><option value="repeat">Ngoài ảnh: lặp lại</option></select></div></div>
+  <div class="uvbtn"><button id="uvFx">⇋ Lật ngang</button><button id="uvFy">⇅ Lật dọc</button><button id="uvCenter">◎ Về giữa</button><button id="uvReset">↺ Đặt lại mesh</button></div>
+ </div>
+</details>
  <div class="row"><a href="./skins.html" target="_blank" style="font-size:12px">🎨 Quản lý skin &amp; biểu cảm →</a></div>
  <details id="bodyDet" class="field" open><summary style="cursor:pointer;font-weight:700;font-size:13px;margin:6px 0 8px">🧬 Tỉ lệ cơ thể <small id="bodyCount" style="color:var(--muted,#9aa0b4);font-weight:400"></small></summary><div id="bodyBox"></div></details>
  <details class="field" id="partsBox" style="display:none"><summary style="cursor:pointer;color:var(--muted,#9aa0b4)">Phần cơ thể · ẩn phần bị áo/quần che <span id="partsCount"></span></summary><div id="partsList" style="display:grid;gap:4px;margin-top:8px;max-height:200px;overflow:auto"></div></details>
@@ -182,7 +203,7 @@ import * as M from './js/model-loader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mapClip} from './js/retarget.js';
 import * as K from './js/character-kit.js?v=fin6';
-import * as SK from './js/skin-kit.js?v=fin6';
+import * as SK from './js/skin-kit.js?v=uv1';
 import * as BS from './js/body-shape.js?v=shape2';
 
 const $ = id => document.getElementById(id);
@@ -231,7 +252,7 @@ function setupScene() {
     for (const g of S.groups) for (const p of g.pieces) if (p._rt && p._rt.holder.visible) p._rt.content.traverse(o => { if (o.isMesh) meshes.push(o); });
     if (S.model) S.model.traverse(o => { if (o.isMesh && o.visible && isBodyMesh(o)) meshes.push(o); });   // bấm vào thân → chọn "Cơ thể gốc"
     const hit = ray.intersectObjects(meshes, false)[0];
-    if (hit) { const uid = hit.object.userData.pieceUid; if (!uid) select(BODY); else for (const g of S.groups) { const p = g.pieces.find(x => x.uid === uid); if (p) { select(g.id, p.uid); break; } } }
+    if (hit) { const uid = hit.object.userData.pieceUid; if (!uid) { select(BODY); pickMesh(hit.object); } else for (const g of S.groups) { const p = g.pieces.find(x => x.uid === uid); if (p) { select(g.id, p.uid); break; } } }
   });
   (function tick() {
     requestAnimationFrame(tick);
@@ -708,7 +729,7 @@ function buildDoc() {
   const name = $('charName').value.trim();
   const items = K.serializeOutfit(S.groups);
   for (const g of items) if (g.shape) { const c = BS.cleanShape(g.shape); if (Object.keys(c).length) g.shape = c; else delete g.shape; }   // tỉ lệ xương riêng: bỏ vùng = 100%
-  return {format: '3DiS-Character-1.0', id: S.charId, name, base: S.base, updatedAt: new Date().toISOString(), items, body: BS.cleanShape(S.body), tone: SK.cleanTone(S.tone), finish: SK.cleanFinish(S.finish), skin: S.skin.id ? {...S.skin} : null, idle: S.idle ? {...S.idle} : undefined, hiddenMeshes: [...S.hiddenMeshes]};
+  return {format: '3DiS-Character-1.0', id: S.charId, name, base: S.base, updatedAt: new Date().toISOString(), items, body: BS.cleanShape(S.body), tone: SK.cleanTone(S.tone), finish: SK.cleanFinish(S.finish), skin: S.skin.id ? {...S.skin, meshes: SK.cleanMeshes(S.skin.meshes) || undefined} : null, idle: S.idle ? {...S.idle} : undefined, hiddenMeshes: [...S.hiddenMeshes]};
 }
 function thumbData() {
   const wasSel = selBox.visible; selBox.visible = false;
@@ -771,7 +792,7 @@ async function loadSaved(id) {
   if (!doc || !Array.isArray(doc.items)) throw Error('Không đọc được dữ liệu nhân vật.');
   // dọn đồ cũ
   S.groups.forEach(g => g.pieces.forEach(K.unmountPiece));
-  S.groups = doc.items; S.sel = {g: BODY}; S.charId = doc.id || id; S.idle = doc.idle && doc.idle.clip ? {clip: String(doc.idle.clip), time: +doc.idle.time || 0, loop: !!doc.idle.loop} : null; idleShow(); S.skin = {id: (doc.skin && doc.skin.id) || '', mat: (doc.skin && doc.skin.mat) || '', finish: (doc.skin && doc.skin.finish) || null}; S.skinPrev = ''; S.hiddenMeshes = new Set(Array.isArray(doc.hiddenMeshes) ? doc.hiddenMeshes : []);
+  S.groups = doc.items; S.sel = {g: BODY}; S.charId = doc.id || id; S.idle = doc.idle && doc.idle.clip ? {clip: String(doc.idle.clip), time: +doc.idle.time || 0, loop: !!doc.idle.loop} : null; idleShow(); S.skin = {id: (doc.skin && doc.skin.id) || '', mat: (doc.skin && doc.skin.mat) || '', finish: (doc.skin && doc.skin.finish) || null, meshes: SK.cleanMeshes(doc.skin && doc.skin.meshes) || {}}; S.skinPrev = ''; S.hiddenMeshes = new Set(Array.isArray(doc.hiddenMeshes) ? doc.hiddenMeshes : []);
   S.body = JSON.parse(JSON.stringify(BS.cleanShape(doc.body || {})));   // tỉ lệ cơ thể đã lưu
   S.finish = {...SK.defaultFinish(), ...(SK.cleanFinish(doc.finish) || {})};
   S.tone = {...SK.defaultTone(), ...(SK.cleanTone(doc.tone) || {})};   // màu da đã lưu
@@ -829,6 +850,7 @@ function skinUI() {
   $('skinMat').value = S.skin.mat;
   $('skinPrev').innerHTML = '<option value="">— Chỉ skin nền —</option>' + (sk ? sk.expressions.map(e => '<option value="' + esc(e.id) + '">' + esc(e.name) + '</option>').join('') : '');
   $('skinPrev').value = sk && sk.expressions.some(e => e.id === S.skinPrev) ? S.skinPrev : '';
+  $('uvRef').innerHTML = $('skinPrev').innerHTML; $('uvRef').value = $('skinPrev').value;
   const on = !!sk;
   $('skinMatRow').classList.toggle('hide', !on); $('skinPrevRow').classList.toggle('hide', !on); $('skinFinRow').classList.toggle('hide', !on);
   if (!skinFin) skinFin = mountFinishPanel($('skinFinHost'), $('skinFinTag'), () => S.skin.finish, v => { if (v) S.skin.finish = v; else delete S.skin.finish; }, () => { applyToneNow(); dirty(); });
@@ -837,14 +859,22 @@ function skinUI() {
     S.skin.id && !sk ? 'Skin này đã bị xóa khỏi kho — chọn skin khác hoặc “Mặc định”.' :
     on ? (sk.base ? 'Ảnh nền của skin được ghép vào material đã chọn. Biểu cảm gắn ở Studio.' : 'Skin này chưa có ảnh nền — thêm ở trang Skin & biểu cảm.') : 'Chọn “Mặc định” để dùng texture gốc của model. Biểu cảm của skin được gắn lên timeline ở Studio.';
 }
+function runApply() {
+  const rt = S.skinRt; if (!rt) return;
+  const act = S.skinPrev ? [{id: S.skinPrev}] : [];
+  rt.apply(act, () => { if (S.skinRt === rt) { rt.apply(act); uvDraw(); } });   // ảnh chưa tải xong: tải rồi vẽ lại
+  uvDraw();
+}
 function applySkin() {
   if (S.skinRt) { S.skinRt.dispose(); S.skinRt = null; }
-  if (!S.model || !S.skin.id) return;
-  const sk = S.skins.find(x => x.id === S.skin.id);
-  if (!sk || !sk.base) return;
-  try { S.skinRt = SK.createSkinRuntime(S.model, S.skin, S.skins); } catch (e) { console.warn(e); }
-  if (S.skinRt) S.skinRt.apply(S.skinPrev ? [{id: S.skinPrev}] : [], () => { if (S.skinRt) S.skinRt.apply(S.skinPrev ? [{id: S.skinPrev}] : []); }
-  );
+  if (S.model && S.skin.id) {
+    const sk = S.skins.find(x => x.id === S.skin.id);
+    if (sk && sk.base) {
+      try { S.skinRt = SK.createSkinRuntime(S.model, S.skin, S.skins); } catch (e) { console.warn(e); }
+      runApply();
+    }
+  }
+  uvUI();
 }
 $('skinSel').onchange = e => {
   S.skin.id = e.target.value; S.skinPrev = ''; delete S.skin.finish;   // thông số riêng thuộc về skin cũ → skin mới bắt đầu từ mặc định
@@ -852,10 +882,153 @@ $('skinSel').onchange = e => {
   skinUI(); applySkin(); applyToneNow(); dirty();
 };
 $('skinMat').onchange = e => { S.skin.mat = e.target.value; applySkin(); applyToneNow(); dirty(); };
-$('skinPrev').onchange = e => { S.skinPrev = e.target.value; applySkin(); };
+$('skinPrev').onchange = e => { S.skinPrev = e.target.value; $('uvRef').value = S.skinPrev; if (S.skinRt) runApply(); else applySkin(); };
 $('skinReload').onclick = async () => {
   try { S.skins = await SK.loadSkins(); } catch (e) { S.skins = []; }
   skinUI(); applySkin(); tag('Đã tải lại ' + S.skins.length + ' skin.');
+};
+
+/* ---------------- Biểu cảm theo mesh: chọn mesh + chỉnh UV (dời / phóng / xoay) với ảnh tham chiếu trực tiếp ---------------- */
+const UV_MIN = -0.25, UV_MAX = 1.25;   // vùng nhìn của khung UV (chừa viền để thấy ảnh khi dời ra ngoài)
+const uvCv = $('uvCv'), uvCtx = uvCv.getContext('2d'), wireCache = new Map();
+const uvEntry = () => S.skinRt && S.skinRt.meshes.find(e => e.key === S.meshSel);
+const uvCfg = () => SK.cleanUv((S.skin.meshes || {})[S.meshSel] || {on: false});
+function uvSet(patch, structural) {   // ghi cấu hình mesh đang chọn; chỉnh bất kỳ thông số nào cũng tự bật mesh
+  const e = uvEntry(); if (!e || !e.hasUv) return;
+  const meshes = S.skin.meshes = S.skin.meshes || {};
+  const was = !!(meshes[e.key] && meshes[e.key].on), c = SK.cleanUv({...uvCfg(), ...patch, on: patch.on ?? true});
+  meshes[e.key] = c;
+  uvCommit(structural || was !== c.on);
+}
+function uvCommit(structural) {
+  const rt = S.skinRt; if (!rt) return;
+  if (rt.setMeshes(SK.cleanMeshes(S.skin.meshes) || {}) || structural) { runApply(); applyToneNow(); }   // đổi chế độ / thêm bớt mesh → áp lại tone + độ bóng cho material mới
+  dirty(); uvSync(); uvDraw(); uvList(); uvTag();
+}
+function uvTag() { const n = Object.values(S.skin.meshes || {}).filter(c => c && c.on).length; $('uvTag').textContent = n ? '· ' + n + ' mesh' : ''; }
+function uvList() {
+  const rt = S.skinRt; if (!rt) { $('uvMeshList').innerHTML = ''; return; }
+  const m = S.skin.meshes || {};
+  $('uvMeshList').innerHTML = rt.meshes.map(e => '<div class="mrow' + (e.key === S.meshSel ? ' sel' : '') + '" data-k="' + esc(e.key) + '"><input type="checkbox" data-on' + (m[e.key] && m[e.key].on ? ' checked' : '') + (e.hasUv ? '' : ' disabled') + ' title="Phủ biểu cảm lên mesh này"><span title="' + esc(e.name) + '">' + esc(e.name) + (e.hasUv ? '' : ' · không có UV') + '</span><small>' + esc(e.mats.join(', ')) + '</small></div>').join('');
+}
+function uvHilite() {
+  const e = uvEntry();
+  if (e && e.objs[0]) { try { selBox.setFromObject(e.objs[0]); selBox.visible = true; } catch (_) { selBox.visible = false; } } else updateSelBox();
+}
+function uvSelect(key, noHilite) {
+  S.meshSel = key; uvList(); uvSync(); uvDraw();
+  const e = uvEntry(); $('uvEd').classList.toggle('hide', !e || !e.hasUv);
+  if (!noHilite) uvHilite();
+}
+function pickMesh(obj) {   // bấm lên mô hình → chọn mesh tương ứng nếu bảng UV đang mở
+  const rt = S.skinRt; if (!rt || $('uvBox').classList.contains('hide') || !$('uvBox').open) return;
+  const e = rt.meshes.find(x => x.objs.includes(obj)); if (e) uvSelect(e.key);
+}
+function uvUI() {
+  const rt = S.skinRt, box = $('uvBox');
+  box.classList.toggle('hide', !rt);
+  wireCache.clear();
+  if (!rt) { S.meshSel = ''; uvCtx.clearRect(0, 0, uvCv.width, uvCv.height); uvTag(); return; }
+  if (!rt.meshes.some(e => e.key === S.meshSel)) {
+    const pick = rt.meshes.find(e => e.hasUv && /face|head|mặt|mat|eye|mouth|expr/i.test(e.name)) || rt.meshes.find(e => e.hasUv) || rt.meshes[0];
+    S.meshSel = pick ? pick.key : '';
+  }
+  uvList(); uvTag(); uvSelect(S.meshSel, true);
+}
+const UVIN = [['uvX', 'uvXn', 'x'], ['uvY', 'uvYn', 'y'], ['uvSx', 'uvSxn', 'sx'], ['uvSy', 'uvSyn', 'sy'], ['uvR', 'uvRn', 'rot']];
+function uvSync() {
+  const c = uvCfg(), r = (v, d) => String(+v.toFixed(d));
+  for (const [rg, nb, k] of UVIN) { const v = c[k], d = k === 'rot' ? 1 : 3; $(nb).value = r(v, d); $(rg).value = v; }
+  $('uvWrap').value = c.wrap;
+}
+function uvWire(entry, k) {   // khung UV của mesh vẽ sẵn vào canvas đệm → kéo ảnh mượt kể cả mesh nhiều tam giác
+  const flip = S.skinRt.flipY, key = entry.key + '|' + flip + '|' + uvCv.width;
+  let c = wireCache.get(key);
+  if (!c) {
+    c = document.createElement('canvas'); c.width = c.height = uvCv.width;
+    const g = c.getContext('2d'), E = SK.uvEdges(entry);
+    g.strokeStyle = 'rgba(154,131,255,.85)'; g.lineWidth = Math.max(1, uvCv.width / 640); g.globalAlpha = E.length > 60000 ? 0.45 : 0.8;
+    g.beginPath();
+    for (let i = 0; i < E.length; i += 4) {
+      g.moveTo((E[i] - UV_MIN) * k, ((flip ? 1 - E[i + 1] : E[i + 1]) - UV_MIN) * k);
+      g.lineTo((E[i + 2] - UV_MIN) * k, ((flip ? 1 - E[i + 3] : E[i + 3]) - UV_MIN) * k);
+    }
+    g.stroke(); wireCache.set(key, c);
+  }
+  return c;
+}
+function uvDraw() {
+  const rt = S.skinRt, W = uvCv.width, k = W / (UV_MAX - UV_MIN), ctx = uvCtx;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, W);
+  const e = uvEntry(); if (!rt || !e) return;
+  const c = uvCfg(), P = SK.uvPlacement(c);
+  if (rt.canvas.width > 8) {   // ảnh tham chiếu đặt đúng chỗ như đang phủ trên mô hình
+    ctx.save(); ctx.globalAlpha = c.on ? 0.9 : 0.55;
+    ctx.setTransform(k * P[0], k * P[1], k * P[2], k * P[3], k * (P[4] - UV_MIN), k * (P[5] - UV_MIN));
+    ctx.drawImage(rt.canvas, 0, 0, 1, 1); ctx.restore();
+  }
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  if (e.hasUv) ctx.drawImage(uvWire(e, k), 0, 0);
+  ctx.lineWidth = Math.max(1, W / 480);
+  ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.setLineDash([]); ctx.strokeRect((0 - UV_MIN) * k, (0 - UV_MIN) * k, k, k);   // ô UV 0–1
+  const q = (x, y) => [(P[0] * x + P[2] * y + P[4] - UV_MIN) * k, (P[1] * x + P[3] * y + P[5] - UV_MIN) * k];
+  ctx.strokeStyle = '#ffd166'; ctx.setLineDash([8, 5]); ctx.beginPath();   // viền ảnh sau khi dời / phóng / xoay
+  [[0, 0], [1, 0], [1, 1], [0, 1]].forEach(([x, y], i) => { const [a, b] = q(x, y); i ? ctx.lineTo(a, b) : ctx.moveTo(a, b); });
+  ctx.closePath(); ctx.stroke(); ctx.setLineDash([]);
+  const [cx, cy] = q(0.5, 0.5); ctx.fillStyle = '#ffd166'; ctx.beginPath(); ctx.arc(cx, cy, W / 90, 0, 7); ctx.fill();   // tâm ảnh (điểm xoay)
+  const [tx, ty] = q(0.5, 0); ctx.beginPath(); ctx.arc(tx, ty, W / 130, 0, 7); ctx.fill();   // mép trên của ảnh: biết ảnh đang xoay / lật thế nào
+}
+// kéo = dời · Shift + kéo = xoay · lăn = thu phóng
+let uvDrag = null;
+const uvPos = ev => { const r = uvCv.getBoundingClientRect(), k = uvCv.width / (UV_MAX - UV_MIN); return {px: (ev.clientX - r.left) / r.width * uvCv.width, py: (ev.clientY - r.top) / r.height * uvCv.height, k}; };
+uvCv.onpointerdown = ev => {
+  if (!uvEntry() || !uvEntry().hasUv) return;
+  uvCv.setPointerCapture(ev.pointerId);
+  const {px, py} = uvPos(ev), c = uvCfg();
+  uvDrag = {px, py, c, rot: ev.shiftKey};
+};
+uvCv.onpointermove = ev => {
+  if (!uvDrag) return;
+  const {px, py, k} = uvPos(ev), d = uvDrag, c = d.c;
+  if (d.rot) {
+    const cx = (0.5 + c.x - UV_MIN) * k, cy = (0.5 + c.y - UV_MIN) * k;   // tâm ảnh trên canvas
+    const a0 = Math.atan2(d.py - cy, d.px - cx), a1 = Math.atan2(py - cy, px - cx);
+    let r = c.rot + (a1 - a0) * 180 / Math.PI; r = ((r + 180) % 360 + 360) % 360 - 180;
+    uvSet({rot: Math.round(r * 10) / 10});
+  } else uvSet({x: Math.round((c.x + (px - d.px) / k) * 1000) / 1000, y: Math.round((c.y + (py - d.py) / k) * 1000) / 1000});
+};
+uvCv.onpointerup = uvCv.onpointercancel = () => { uvDrag = null; };
+uvCv.addEventListener('wheel', ev => {
+  if (!uvEntry() || !uvEntry().hasUv) return;
+  ev.preventDefault();
+  const c = uvCfg(), f = Math.exp(-ev.deltaY * 0.0015);
+  uvSet({sx: Math.min(50, Math.max(0.01, c.sx * f)), sy: Math.min(50, Math.max(0.01, c.sy * f))});
+}, {passive: false});
+for (const [rg, nb, k] of UVIN) {
+  const on = v => {
+    v = parseFloat(v); if (!Number.isFinite(v)) return;
+    const patch = {[k]: v};
+    if ((k === 'sx' || k === 'sy') && $('uvLink').checked) patch.sx = patch.sy = Math.max(0.01, v);
+    uvSet(patch);
+  };
+  $(rg).oninput = e => on(e.target.value);
+  $(nb).onchange = e => on(e.target.value);
+}
+$('uvLink').onchange = () => { if ($('uvLink').checked) { const c = uvCfg(); uvSet({sy: c.sx}); } };
+$('uvWrap').onchange = e => uvSet({wrap: e.target.value});
+$('uvFx').onclick = () => uvSet({fx: !uvCfg().fx});
+$('uvFy').onclick = () => uvSet({fy: !uvCfg().fy});
+$('uvCenter').onclick = () => uvSet({x: 0, y: 0});
+$('uvReset').onclick = () => { const e = uvEntry(); if (!e || !S.skin.meshes) return; delete S.skin.meshes[e.key]; uvCommit(true); };
+$('uvRef').onchange = e => { $('skinPrev').value = e.target.value; $('skinPrev').onchange({target: $('skinPrev')}); };
+$('uvMeshList').onclick = ev => {
+  const row = ev.target.closest('[data-k]'); if (!row) return;
+  const key = row.dataset.k;
+  if (ev.target.matches('[data-on]')) {
+    S.meshSel = key; const meshes = S.skin.meshes = S.skin.meshes || {};
+    meshes[key] = SK.cleanUv({...(meshes[key] || {}), on: ev.target.checked});
+    uvSelect(key); uvCommit(true);
+  } else uvSelect(key);
 };
 
 /* ---------------- Khởi động ---------------- */
