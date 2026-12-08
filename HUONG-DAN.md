@@ -386,3 +386,13 @@ Ghi chú: vị trí/phóng tính theo khung UV (1 = cả ô 0–1), trục Y hư
 - Phạm vi: vẽ trực tiếp trên ảnh texture 2D (UV). Texture “Mặc định” nằm trong file GLB của nhân vật chưa vẽ được — muốn vẽ, xuất ảnh texture đó thành ảnh rồi thêm làm ảnh nền của một skin.
 
 File thay đổi: js/paint-kit.js (MỚI, độc lập, không phụ thuộc three / GitHub), skins.html.
+
+## Nhập ảnh gộp biểu cảm (1 ảnh chứa nhiều biểu cảm)
+**Kho skin** → mở skin (cần có ảnh nền) → mục Biểu cảm → **🧩 Nhập ảnh gộp** → chọn ảnh gộp. Cửa sổ nhập mở ra:
+1. **Cắt lưới**: tự đoán số cột × hàng (ví dụ 4 × 3), sửa lại nếu sai.
+2. **Xóa nền & căn**: nền của ô được xóa (chỉ phần nền nối liền với viền ô; tròng trắng, trong miệng… được giữ; má hồng giữ dạng mờ). Kéo trên ảnh để dời, lăn chuột / thanh “Cỡ” để phóng, bật “Chồng mờ 50%” để căn mắt – miệng khớp ảnh nền. Phép căn dùng chung cho mọi ô.
+3. **Chọn biểu cảm**: tick ô cần nhập, đặt tên từng biểu cảm, bấm **Nhập … biểu cảm vào skin**. Mỗi ô thành một ảnh PNG trong suốt cùng cỡ ảnh nền (đúng khung UV) và tải lên như biểu cảm thường.
+- Sau khi nhập, mỗi biểu cảm vẫn dùng được 🗣 Miệng / 👁 Mắt để khoanh vùng nhép / nháy; 🖌 Vẽ để chỉnh lại từng ảnh.
+- Cần đúng bố cục: các ô trong ảnh gộp phải cùng một bố cục khuôn mặt (mắt, miệng cùng chỗ giữa các ô), nếu không từng ô phải nhập riêng.
+
+File thay đổi: js/sheet-kit.js (MỚI), skins.html.

@@ -47,6 +47,7 @@ h1,h2{margin:0 0 10px}h1{font-size:20px}h2{font-size:15px}
 import * as K from './js/character-kit.js';
 import * as SK from './js/skin-kit.js?v=uv2';
 import * as PK from './js/paint-kit.js?v=pk1';
+import * as SH from './js/sheet-kit.js?v=sh1';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const MAX_BYTES = 20 * 1048576;
@@ -79,7 +80,7 @@ function renderDetail() {
     '<div class="card"><h2>Biểu cảm <span class="muted" style="font-weight:400">(' + s.expressions.length + ')</span></h2>' +
     '<div class="muted">Thêm nhanh theo tên rồi chọn ảnh, hoặc chọn nhiều ảnh một lần (tên file thành tên biểu cảm).</div>' +
     '<div class="chips">' + SK.PRESET_EXPRS.map(n => '<button class="chip" data-add="' + esc(n) + '"' + (have.has(n.toLowerCase()) ? ' disabled title="Đã có"' : '') + '>＋ ' + esc(n) + '</button>').join('') + '</div>' +
-    '<div class="row"><input type="text" id="exName" maxlength="40" placeholder="Tên biểu cảm khác…"><button id="exAdd">＋ Thêm</button><button id="exMulti">🖼 Chọn nhiều ảnh</button>' + (missingThumbs(s) ? '<button id="skThumbs">⚡ Tạo thumbnail (' + missingThumbs(s) + ' ảnh)</button>' : '') + '</div><div class="status" id="status"></div></div>' +
+    '<div class="row"><input type="text" id="exName" maxlength="40" placeholder="Tên biểu cảm khác…"><button id="exAdd">＋ Thêm</button><button id="exMulti">🖼 Chọn nhiều ảnh</button><button id="exSheet" class="primary" title="Một ảnh chứa nhiều biểu cảm xếp lưới → tự cắt, xóa nền, căn vào khuôn mặt">🧩 Nhập ảnh gộp</button>' + (missingThumbs(s) ? '<button id="skThumbs">⚡ Tạo thumbnail (' + missingThumbs(s) + ' ảnh)</button>' : '') + '</div><div class="status" id="status"></div></div>' +
     (s.expressions.length ? '<div class="grid">' + s.expressions.map(e => '<div class="ex" data-ex="' + esc(e.id) + '"><img ' + imgAttr(e.thumb || e.file) + ' alt=""><input type="text" data-rn="' + esc(e.id) + '" value="' + esc(e.name) + '" maxlength="40"><div class="bt"><button data-paint="' + esc(e.id) + '" title="Vẽ lên ảnh biểu cảm này rồi ghi đè bản cũ">🖌 Vẽ</button><button data-mouth="' + esc(e.id) + '" title="Khoanh vùng miệng để nhép theo thoại">🗣 Miệng' + (e.mouth ? ' ✓' : '') + '</button><button data-eye="' + esc(e.id) + '" title="Khoanh vùng mắt để tự nháy mắt (không ảnh hưởng miệng)">👁 Mắt' + (e.eye ? ' ✓' : '') + '</button><button data-rep="' + esc(e.id) + '">Thay ảnh</button><button class="danger" data-rm="' + esc(e.id) + '">Xóa</button></div></div>').join('') + '</div>'
       : '<div class="empty">Skin này chưa có biểu cảm nào.</div>');
   hydrate(d);
@@ -231,7 +232,7 @@ $('skins').onclick = e => { const b = e.target.closest('[data-id]'); if (b) { St
 const pick = (input, cb) => { input.value = ''; input.onchange = () => { if (input.files.length) cb([...input.files]); }; input.click(); };
 async function addExprs(items) {   // items: [{name, file}]
   const s = cur(); const sid = s.id;
-  await run(async () => {
+  return run(async () => {
     const made = [];
     for (const it of items) {
       const id = SK.newId('ex'), path = 'library/skins/' + sid + '/' + id + '-' + stamp() + '.' + extOf(it.file);
@@ -265,6 +266,7 @@ $('detail').onclick = async e => {
   }, 'Đã cập nhật ảnh nền.'));
   if (t.dataset.add) return pick($('fileEx'), files => addExprs([{name: t.dataset.add, file: files[0]}]));
   if (t.id === 'exAdd') { const name = $('exName').value.trim(); if (!name) return say('Hãy nhập tên biểu cảm.', 'bad'); return pick($('fileEx'), files => addExprs([{name, file: files[0]}])); }
+  if (t.id === 'exSheet') return sheetOpen(s);
   if (t.id === 'exMulti') return pick($('fileEx'), files => addExprs(files.map(f => ({name: nameOf(f) || 'Biểu cảm', file: f}))));
   if (t.dataset.rep) return pick($('fileRep'), ([f]) => run(async () => {
     const ex = s.expressions.find(x => x.id === t.dataset.rep), old = ex.file, oldTh = ex.thumb, path = 'library/skins/' + s.id + '/' + ex.id + '-' + stamp() + '.' + extOf(f);
@@ -286,6 +288,18 @@ $('detail').onchange = e => {   // đổi tên biểu cảm ngay trong ô
   const i = e.target.closest('[data-rn]'); if (!i) return; const s = cur(), name = i.value.trim(); if (!s || !name) return renderDetail();
   run(() => mutate(l => { const x = l.find(k => k.id === s.id).expressions.find(y => y.id === i.dataset.rn); if (x) x.name = name; }, 'Rename expression'), 'Đã đổi tên biểu cảm.');
 };
+
+/* ---------------- Nhập ảnh gộp biểu cảm (js/sheet-kit.js) ---------------- */
+function sheetOpen(s) {
+  if (!s.base) return say('Skin cần có ảnh nền trước (ảnh biểu cảm tạo ra cùng cỡ ảnh nền).', 'bad');
+  pick($('fileEx'), async ([f]) => {
+    try {
+      say('Đang nạp ảnh…'); const [sheet, base] = await Promise.all([createImageBitmap(f), loadBitmap(s.base)]); say('');
+      SH.openSheetImporter({base, sheet, title: '🧩 Nhập ảnh gộp · ' + s.name,
+        onImport: async items => { const ok = await addExprs(items); if (!ok) throw Error(St.err || 'Chưa nhập được.'); }});
+    } catch (e) { say('Không mở được ảnh: ' + e.message, 'bad'); }
+  });
+}
 
 /* ---------------- Vẽ lên texture (js/paint-kit.js) ---------------- */
 async function loadBitmap(path) {
