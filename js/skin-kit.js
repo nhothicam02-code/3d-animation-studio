@@ -136,6 +136,68 @@ export function applySkinFinish(model, skinCfg, list) {
   return e.mats.length;
 }
 
+/* ---------------- Mesh & UV (biểu cảm theo từng mesh) ----------------
+   cfg.meshes = {<tên mesh>: {on, x, y, sx, sy, rot, fx, fy, wrap}}  (mọi số đo trong KHÔNG GIAN ẢNH: x → phải, y ↓ xuống, 0–1 = cả khung UV)
+   x, y = dời ảnh · sx, sy = phóng (1 = vừa khung UV) · rot = xoay độ quanh tâm ảnh · fx, fy = lật · wrap = 'clamp' | 'repeat' (phần ngoài ảnh).
+   Có ít nhất một mesh bật → biểu cảm CHỈ phủ lên các mesh đó (mỗi mesh một bản material + texture riêng); không có → như cũ, phủ cả material. */
+const isItemNode = o => { for (let n = o; n; n = n.parent) if (n.name && n.name.startsWith('holder_')) return true; return false; };
+/** Mesh của model gốc (bỏ đồ đã mặc): [{key, name, objs:[mesh], mats:[tên material], hasUv, tris}]. Mesh trùng tên gộp chung một mục. */
+export function listMeshes(model) {
+  const byKey = new Map(); let n = 0;
+  model.traverse(o => {
+    if (!o.isMesh || o.userData.pieceUid || isItemNode(o)) return;
+    const idx = n++, key = o.name || ('mesh#' + idx);
+    let e = byKey.get(key);
+    if (!e) { e = {key, name: o.name || '(không tên · #' + idx + ')', objs: [], mats: [], hasUv: false, tris: 0}; byKey.set(key, e); }
+    e.objs.push(o);
+    const g = o.geometry;
+    if (g && g.attributes && g.attributes.uv) e.hasUv = true;
+    if (g && g.attributes && g.attributes.position) e.tris += g.index ? g.index.count / 3 : g.attributes.position.count / 3;
+    for (const m of [].concat(o.material)) if (m) { const nm = m.name || '(không tên)'; if (!e.mats.includes(nm)) e.mats.push(nm); }
+  });
+  return [...byKey.values()];
+}
+/** Các cạnh tam giác trong không gian UV: Float32Array [u0,v0,u1,v1, …] (để vẽ khung UV; tối đa ~max cạnh). */
+export function uvEdges(entry, max = 90000) {
+  const o = entry && entry.objs[0], g = o && o.geometry, uv = g && g.attributes && g.attributes.uv;
+  if (!uv) return new Float32Array(0);
+  const idx = g.index, nTri = Math.floor(idx ? idx.count / 3 : uv.count / 3), step = Math.max(1, Math.ceil(nTri * 3 / max));
+  const out = new Float32Array(Math.ceil(nTri / step) * 12); let k = 0;
+  for (let t = 0; t < nTri; t += step) {
+    const a = idx ? idx.getX(t * 3) : t * 3, b = idx ? idx.getX(t * 3 + 1) : t * 3 + 1, c = idx ? idx.getX(t * 3 + 2) : t * 3 + 2;
+    for (const [i, j] of [[a, b], [b, c], [c, a]]) { out[k++] = uv.getX(i); out[k++] = uv.getY(i); out[k++] = uv.getX(j); out[k++] = uv.getY(j); }
+  }
+  return out.subarray(0, k);
+}
+export const defaultUv = () => ({on: true, x: 0, y: 0, sx: 1, sy: 1, rot: 0, fx: false, fy: false, wrap: 'clamp'});
+const num = (v, d, lo, hi) => { v = +v; return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
+export function cleanUv(c) {
+  c = c || {};
+  return {on: c.on !== false, x: num(c.x, 0, -10, 10), y: num(c.y, 0, -10, 10), sx: num(c.sx, 1, 0.01, 50), sy: num(c.sy, 1, 0.01, 50),
+    rot: num(c.rot, 0, -3600, 3600), fx: !!c.fx, fy: !!c.fy, wrap: c.wrap === 'repeat' ? 'repeat' : 'clamp'};
+}
+/** Chuẩn hoá cấu hình mesh; trả null nếu trống. */
+export function cleanMeshes(m) {
+  if (!m || typeof m !== 'object') return null;
+  const out = {};
+  for (const k of Object.keys(m)) if (m[k] && typeof m[k] === 'object') out[k] = cleanUv(m[k]);
+  return Object.keys(out).length ? out : null;
+}
+/** Phép đặt ảnh lên khung UV (không gian ảnh): ảnh đơn vị 0–1 → UV. Trả [a,b,c,d,e,f] đúng thứ tự ctx.setTransform(a,b,c,d,e,f). */
+export function uvPlacement(c) {
+  c = cleanUv(c);
+  const th = c.rot * Math.PI / 180, cs = Math.cos(th), sn = Math.sin(th), sx = c.sx * (c.fx ? -1 : 1), sy = c.sy * (c.fy ? -1 : 1);
+  const l11 = cs * sx, l12 = -sn * sy, l21 = sn * sx, l22 = cs * sy;   // L = R(θ)·diag(sx, sy)
+  return [l11, l21, l12, l22, 0.5 - (l11 * 0.5 + l12 * 0.5) + c.x, 0.5 - (l21 * 0.5 + l22 * 0.5) + c.y];
+}
+/** Ma trận uvTransform của texture (UV mesh → toạ độ lấy mẫu ảnh) cho cấu hình c. flipY = texture.flipY. */
+export function uvMatrix(c, flipY, out) {
+  const [a, b, cc, d, e, f] = uvPlacement(c);
+  const P = new THREE.Matrix3().set(a, cc, e, b, d, f, 0, 0, 1).invert();   // UV → ảnh
+  const F = flipY ? new THREE.Matrix3().set(1, 0, 0, 0, -1, 1, 0, 0, 1) : new THREE.Matrix3();
+  return (out || new THREE.Matrix3()).multiplyMatrices(F, P).multiply(F);
+}
+
 /* ---------------- Bộ ghép texture ---------------- */
 /** cfg = {id: id skin, mat: key material}. Trả null nếu không có skin / material. */
 export function createSkinRuntime(model, cfg, skins) {
@@ -157,7 +219,49 @@ export function createSkinRuntime(model, cfg, skins) {
   const comp = document.createElement('canvas'), cctx = comp.getContext('2d'), mcv = document.createElement('canvas');   // comp = ảnh ghép chưa co miệng
   const bad = new Set(), bmps = new Map(), byId = new Map(skin.expressions.map(e => [e.id, e]));
   const fileOf = id => byId.get(id).file;
-  const use = () => { if (applied) return; applied = true; for (const o of orig) { o.m.map = tex; o.m.needsUpdate = true; } };
+  // ---- phủ theo từng mesh (cfg.meshes) ----
+  const meshList = listMeshes(model), ov = new Map();   // ov: tên mesh → {tex, wrap, objs:[{o, orig}]}
+  let mcfg = cleanMeshes(cfg && cfg.meshes) || {}, legacyOn = false;
+  const perMesh = () => Object.values(mcfg).some(c => c.on);
+  const touch = () => { tex.needsUpdate = true; for (const v of ov.values()) v.tex.needsUpdate = true; };   // canvas vừa vẽ lại → mọi texture dùng chung canvas phải nạp lại
+  const wrapOf = c => c.wrap === 'repeat' ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping;
+  const dropOv = v => {
+    for (const {o, orig} of v.objs) { for (const m of [].concat(o.material)) if (m && !([].concat(orig)).includes(m)) m.dispose(); o.material = orig; }
+    v.tex.dispose();
+  };
+  const syncMeshes = () => {
+    if (!applied) return;
+    for (const [k, v] of [...ov]) if (!(mcfg[k] && mcfg[k].on)) { dropOv(v); ov.delete(k); }
+    for (const k of Object.keys(mcfg)) {
+      const c = mcfg[k], entry = meshList.find(e => e.key === k);
+      if (!c.on || !entry) continue;
+      let v = ov.get(k);
+      if (!v) {
+        const t = new THREE.CanvasTexture(cv);
+        t.colorSpace = THREE.SRGBColorSpace; t.flipY = tex.flipY; t.anisotropy = 4;
+        t.wrapS = t.wrapT = wrapOf(c); t.matrixAutoUpdate = false;
+        v = {tex: t, wrap: c.wrap, objs: []};
+        for (const o of entry.objs) {
+          const orig = o.material;
+          const swap = m => { if (!m) return m; const n = m.clone(); n.userData = m.userData; n.map = t; n.needsUpdate = true; return n; };   // userData dùng chung: màu da / độ bóng gốc không bị nhân đôi
+          o.material = Array.isArray(orig) ? orig.map(swap) : swap(orig);
+          v.objs.push({o, orig});
+        }
+        ov.set(k, v);
+      } else if (v.wrap !== c.wrap) { v.wrap = c.wrap; v.tex.wrapS = v.tex.wrapT = wrapOf(c); v.tex.needsUpdate = true; }
+      uvMatrix(c, v.tex.flipY, v.tex.matrix);
+    }
+  };
+  const use = () => {
+    if (applied) return; applied = true;
+    if (!perMesh()) { legacyOn = true; for (const o of orig) { o.m.map = tex; o.m.needsUpdate = true; } }
+    syncMeshes();
+  };
+  const unuse = () => {
+    if (legacyOn) { for (const o of orig) { o.m.map = o.map; o.m.needsUpdate = true; } legacyOn = false; }
+    for (const v of ov.values()) dropOv(v);
+    ov.clear(); applied = false;
+  };
   const rt = {
     skin, list: skin.expressions, material: target.key,
     get hasMouth() { return !!(skin.mouth || skin.expressions.some(e => e.mouth)); },
@@ -202,9 +306,21 @@ export function createSkinRuntime(model, cfg, skins) {
       else { if (mreg) restoreMouth(ctx, comp, mreg); if (breg) restoreMouth(ctx, comp, breg); }   // chỉ đổi độ mở miệng / mắt → vẽ lại đúng vùng đó
       if (want >= 0) { squashMouth(ctx, comp, bmps.get(skin.base), reg, want / MOUTH_LV, mcv); mreg = reg; } else mreg = null;
       if (bwant >= 0) { squashMouth(ctx, comp, bmps.get(skin.base), ereg, bwant / BLINK_LV, mcv, true); breg = ereg; } else breg = null;
-      msig = want; bsig = bwant; tex.needsUpdate = true;
+      msig = want; bsig = bwant; touch();
     },
-    dispose() { disposed = true; if (applied) for (const o of orig) { o.m.map = o.map; o.m.needsUpdate = true; } tex.dispose(); }
+    /** Ảnh ghép hiện tại (nền + biểu cảm) — để vẽ khung tham chiếu UV. */
+    get canvas() { return cv; },
+    get flipY() { return tex.flipY; },
+    meshes: meshList,
+    get perMesh() { return perMesh(); },
+    /** Đổi cấu hình mesh khi đang chạy. Trả true nếu vừa đổi chế độ (phủ cả material ↔ theo mesh): gọi lại apply() để áp ngay. */
+    setMeshes(m) {
+      const was = perMesh(); mcfg = cleanMeshes(m) || {};
+      if (!applied) return false;
+      if (was !== perMesh()) { unuse(); sig = null; return true; }
+      syncMeshes(); return false;
+    },
+    dispose() { disposed = true; unuse(); tex.dispose(); }
   };
   return rt;
 }
