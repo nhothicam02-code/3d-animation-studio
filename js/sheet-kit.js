@@ -1,0 +1,206 @@
+/* Nhập ảnh gộp biểu cảm (sprite sheet): cắt lưới cols × rows → xóa nền → căn lên ảnh nền của skin → tạo mỗi ô thành một ảnh biểu cảm PNG trong suốt cùng cỡ ảnh nền.
+   openSheetImporter({
+     base,        // ImageBitmap | canvas: ảnh nền của skin (cỡ ảnh biểu cảm tạo ra = cỡ ảnh này)
+     sheet,       // ImageBitmap | canvas: ảnh gộp
+     title,
+     onImport: async items => {}   // items = [{name, file: File(PNG)}]; ném lỗi nếu thất bại (đóng cửa sổ khi xong)
+   }) → {close(), el}
+   Mọi ô dùng chung một phép căn (vị trí + cỡ) vì chúng chung bố cục khuôn mặt. Xóa nền: chỉ xóa phần nền NỐI LIỀN với viền ô (tròng trắng, bên trong miệng… nằm trong nét viền nên được giữ), phần chuyển màu mềm (má hồng) giữ lại dạng bán trong suốt. */
+
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const mk = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, w); c.height = Math.max(1, h); return c; };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const CSS = `
+.sh-root{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;background:var(--bg,#101116);color:var(--text,#f4f5f8);font:13px Inter,system-ui,Segoe UI,sans-serif}
+.sh-root *{box-sizing:border-box}
+.sh-root button{font:inherit;border:1px solid var(--line,#303442);border-radius:9px;padding:7px 11px;background:var(--panel2,#222531);color:inherit;cursor:pointer;font-weight:650;width:auto}
+.sh-root button:hover:not(:disabled){border-color:var(--accent,#9a83ff)}.sh-root button:disabled{opacity:.45;cursor:not-allowed}
+.sh-root button.pri{background:var(--accent,#9a83ff);border-color:var(--accent,#9a83ff);color:#171322}
+.sh-top{display:flex;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line,#303442);background:#14151c}.sh-top b{flex:1;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sh-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 380px}
+.sh-stage{display:flex;align-items:center;justify-content:center;padding:14px;min-width:0;min-height:0;background:#0b0c10;overflow:hidden}
+.sh-stage canvas{max-width:100%;max-height:100%;touch-action:none;cursor:move;background:repeating-conic-gradient(#2a2d3a 0 25%,#1c1e28 0 50%) 0 0/16px 16px;box-shadow:0 0 0 1px #000}
+.sh-side{border-left:1px solid var(--line,#303442);background:var(--panel,#191b24);overflow:auto;padding:12px}
+.sh-side h4{margin:14px 0 6px;font-size:12px;color:var(--muted,#9da3b4);text-transform:uppercase;letter-spacing:.04em}.sh-side h4:first-child{margin-top:0}
+.sh-row{display:flex;gap:8px;align-items:center}.sh-row label{color:var(--muted,#9da3b4);font-size:12px}
+.sh-root input[type=number],.sh-root input[type=text]{background:var(--panel2,#222531);color:inherit;border:1px solid var(--line,#303442);border-radius:8px;padding:6px 8px;font:inherit;width:100%;outline:none}
+.sh-root input[type=number]{width:64px}
+.sh-sl{margin:8px 0}.sh-sl label{display:flex;justify-content:space-between;color:var(--muted,#9da3b4);font-size:12px;margin-bottom:3px}.sh-sl label b{color:var(--text,#f4f5f8);font-variant-numeric:tabular-nums}.sh-sl input{width:100%;margin:0;padding:0;accent-color:var(--accent,#9a83ff)}
+.sh-ck{display:flex;gap:8px;align-items:center;margin:8px 0;cursor:pointer}.sh-ck input{width:auto;margin:0;accent-color:var(--accent,#9a83ff)}
+.sh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.sh-cell{border:1px solid var(--line,#303442);border-radius:10px;background:var(--panel2,#222531);padding:5px;display:grid;gap:4px}.sh-cell.on{border-color:var(--accent,#9a83ff);background:#2a2740}
+.sh-cell canvas{width:100%;aspect-ratio:1;object-fit:contain;border-radius:6px;cursor:pointer;background:repeating-conic-gradient(#1b1d27 0 25%,#232634 0 50%) 0 0/12px 12px}
+.sh-cell label{display:flex;gap:5px;align-items:center;font-size:11px;color:var(--muted,#9da3b4)}.sh-cell label input{width:auto;margin:0}
+.sh-cell input[type=text]{padding:4px 6px;font-size:12px}
+.sh-st{padding:8px 12px;border-top:1px solid var(--line,#303442);background:#14151c;color:var(--muted,#9da3b4);min-height:34px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.sh-st .good{color:var(--green,#66d6a3)}.sh-st .bad{color:var(--red,#ff8585)}
+.sh-note{color:var(--muted,#9da3b4);font-size:11px;line-height:1.5;margin-top:8px}
+@media(max-width:860px){.sh-body{grid-template-columns:1fr;grid-template-rows:minmax(0,42%) minmax(0,1fr)}.sh-side{border-left:0;border-top:1px solid var(--line,#303442)}}`;
+
+function ensureStyle() {
+  if (document.getElementById('sh-style')) return;
+  const s = document.createElement('style'); s.id = 'sh-style'; s.textContent = CSS; document.head.appendChild(s);
+}
+
+/** Xóa nền một ô: nền = màu trung bình của khung viền; chỉ bỏ vùng nối liền với viền và gần màu nền (khoảng cách màu < hi). key = 0 → giữ nguyên. */
+export function keyCell(src, key) {
+  const w = src.width, h = src.height, out = mk(w, h), x = out.getContext('2d'); x.drawImage(src, 0, 0);
+  if (key <= 0) return out;
+  const id = x.getImageData(0, 0, w, h), d = id.data;
+  let sr = 0, sg = 0, sb = 0, n = 0; const m = Math.max(1, Math.min(3, w >> 3, h >> 3));
+  for (let yy = 0; yy < h; yy++) for (let xx = 0; xx < w; xx++) {
+    if (xx >= m && xx < w - m && yy >= m && yy < h - m) { xx = w - m - 1; continue; }
+    const i = (yy * w + xx) * 4; sr += d[i]; sg += d[i + 1]; sb += d[i + 2]; n++;
+  }
+  sr /= n; sg /= n; sb /= n;
+  const hi = key * 1.2, lo = hi * 0.35, dist = new Float32Array(w * h);
+  for (let i = 0; i < w * h; i++) { const o = i * 4; dist[i] = Math.hypot(d[o] - sr, d[o + 1] - sg, d[o + 2] - sb); }
+  const seen = new Uint8Array(w * h), stack = [];
+  const push = i => { if (!seen[i] && dist[i] < hi) { seen[i] = 1; stack.push(i); } };
+  for (let xx = 0; xx < w; xx++) { push(xx); push((h - 1) * w + xx); }
+  for (let yy = 0; yy < h; yy++) { push(yy * w); push(yy * w + w - 1); }
+  while (stack.length) {
+    const i = stack.pop(), xx = i % w, yy = (i - xx) / w;
+    if (xx > 0) push(i - 1); if (xx < w - 1) push(i + 1); if (yy > 0) push(i - w); if (yy < h - 1) push(i + w);
+  }
+  for (let i = 0; i < w * h; i++) {
+    if (!seen[i]) continue;
+    const o = i * 4, t = clamp((dist[i] - lo) / (hi - lo), 0, 1), a = t * t * (3 - 2 * t);   // smoothstep
+    if (a < 0.02) { d[o + 3] = 0; continue; }
+    // tách màu nền ra khỏi pixel bán trong suốt để khi chồng lên ảnh nền không bị viền hồng
+    d[o] = clamp(sr + (d[o] - sr) / a, 0, 255); d[o + 1] = clamp(sg + (d[o + 1] - sg) / a, 0, 255); d[o + 2] = clamp(sb + (d[o + 2] - sb) / a, 0, 255); d[o + 3] = d[o + 3] * a;
+  }
+  x.putImageData(id, 0, 0); return out;
+}
+
+export function openSheetImporter(opts) {
+  ensureStyle();
+  const base = opts.base, sheet = opts.sheet, W = base.width, H = base.height;
+  if (!W || !H || !sheet.width || !sheet.height) throw Error('Ảnh nền hoặc ảnh gộp rỗng.');
+  const guess = () => {   // đoán lưới: ô có tỉ lệ rộng/cao gần ô khuôn mặt thường gặp (~0,72), ưu tiên ít ô
+    let best = {c: 1, r: 1, e: 1e9};
+    for (let r = 1; r <= 6; r++) for (let c = 1; c <= 8; c++) { const e = Math.abs((sheet.width / c) / (sheet.height / r) - 0.72) / 0.72 + 0.004 * c * r; if (e < best.e) best = {c, r, e}; }
+    return best;
+  };
+  const g0 = guess();
+  const S = {cols: g0.c, rows: g0.r, sel: 0, on: new Set(), names: [], sc: 0.71, ox: 0.145, oy: 0.15, key: 30, ghost: false};
+  const root = document.createElement('div'); root.className = 'sh-root';
+  root.innerHTML =
+    '<div class="sh-top"><b id="shTtl"></b><button id="shClose">✕ Đóng</button></div>' +
+    '<div class="sh-body"><div class="sh-stage"><canvas id="shCv"></canvas></div><div class="sh-side">' +
+    '<h4>1 · Cắt lưới</h4><div class="sh-row"><label>Cột</label><input type="number" id="shCols" min="1" max="12"><label>Hàng</label><input type="number" id="shRows" min="1" max="12"><span class="sh-note" id="shCellInfo" style="margin:0"></span></div>' +
+    '<h4>2 · Xóa nền &amp; căn vào khuôn mặt</h4>' +
+    '<div class="sh-sl"><label>Xóa nền (độ nhạy; 0 = giữ nền) <b id="vKey"></b></label><input type="range" id="shKey" min="0" max="100"></div>' +
+    '<div class="sh-sl"><label>Cỡ (% bề rộng ảnh nền) <b id="vSc"></b></label><input type="range" id="shSc" min="10" max="200" step="0.1"></div>' +
+    '<div class="sh-sl"><label>Vị trí ngang <b id="vX"></b></label><input type="range" id="shX" min="-50" max="100" step="0.1"></div>' +
+    '<div class="sh-sl"><label>Vị trí dọc <b id="vY"></b></label><input type="range" id="shY" min="-50" max="100" step="0.1"></div>' +
+    '<label class="sh-ck"><input type="checkbox" id="shGhost"> Chồng mờ 50% để căn khớp mắt / miệng</label>' +
+    '<div class="sh-note">Kéo trực tiếp trên ảnh để dời, lăn chuột để đổi cỡ. Căn bằng ô đang chọn (viền tím); mọi ô dùng chung phép căn này.</div>' +
+    '<h4>3 · Chọn biểu cảm cần nhập <span id="shCount" style="text-transform:none"></span></h4>' +
+    '<div class="sh-row" style="margin-bottom:8px"><button id="shAll">Chọn hết</button><button id="shNone">Bỏ hết</button></div><div class="sh-grid" id="shGrid"></div>' +
+    '</div></div>' +
+    '<div class="sh-st"><span id="shMsg"></span><button class="pri" id="shGo">Nhập vào skin</button></div>';
+  document.body.appendChild(root);
+  const prevOv = document.body.style.overflow; document.body.style.overflow = 'hidden';
+  const $ = id => root.querySelector('#' + id);
+  $('shTtl').textContent = opts.title || 'Nhập ảnh gộp biểu cảm';
+  const cv = $('shCv'); cv.width = W; cv.height = H; const ctx = cv.getContext('2d');
+  let cache = new Map(), busy = false, closed = false;
+  const msg = (t, c) => { const m = $('shMsg'); m.textContent = t || ''; m.className = c || ''; };
+
+  const cellBox = i => {   // ô i → hình chữ nhật nguồn (làm tròn theo biên lưới)
+    const c = i % S.cols, r = Math.floor(i / S.cols), x0 = Math.round(c * sheet.width / S.cols), x1 = Math.round((c + 1) * sheet.width / S.cols), y0 = Math.round(r * sheet.height / S.rows), y1 = Math.round((r + 1) * sheet.height / S.rows);
+    return {x: x0, y: y0, w: x1 - x0, h: y1 - y0};
+  };
+  function cellCanvas(i) {
+    const k = i + '|' + S.key + '|' + S.cols + 'x' + S.rows; if (cache.has(k)) return cache.get(k);
+    const b = cellBox(i), raw = mk(b.w, b.h); raw.getContext('2d').drawImage(sheet, b.x, b.y, b.w, b.h, 0, 0, b.w, b.h);
+    const out = keyCell(raw, S.key); cache.set(k, out); if (cache.size > 40) cache.delete(cache.keys().next().value); return out;
+  }
+  /** vẽ ô i lên ctx đích kích thước W × H theo phép căn hiện tại */
+  function drawCell(c2, i, alpha) {
+    const cc = cellCanvas(i), dw = S.sc * W, dh = cc.height * dw / cc.width;
+    c2.save(); c2.globalAlpha = alpha; c2.imageSmoothingQuality = 'high'; c2.drawImage(cc, S.ox * W, S.oy * H, dw, dh); c2.restore(); return {dw, dh};
+  }
+  function render() {
+    ctx.clearRect(0, 0, W, H); ctx.drawImage(base, 0, 0, W, H);
+    if (S.sel < S.cols * S.rows) {
+      const {dw, dh} = drawCell(ctx, S.sel, S.ghost ? 0.5 : 1);
+      ctx.save(); ctx.lineWidth = Math.max(2, W / 500); ctx.strokeStyle = '#9a83ff'; ctx.setLineDash([W / 100, W / 160]); ctx.strokeRect(S.ox * W, S.oy * H, dw, dh); ctx.restore();
+    }
+  }
+  function syncSliders() {
+    $('shKey').value = S.key; $('vKey').textContent = S.key ? S.key : 'tắt';
+    $('shSc').value = S.sc * 100; $('vSc').textContent = (S.sc * 100).toFixed(1) + '%';
+    $('shX').value = S.ox * 100; $('vX').textContent = (S.ox * 100).toFixed(1) + '%';
+    $('shY').value = S.oy * 100; $('vY').textContent = (S.oy * 100).toFixed(1) + '%';
+  }
+  function drawThumb(i) {
+    const t = root.querySelector('canvas[data-t="' + i + '"]'); if (!t) return;
+    const cc = cellCanvas(i), sc = 160 / Math.max(cc.width, cc.height); t.width = Math.max(1, Math.round(cc.width * sc)); t.height = Math.max(1, Math.round(cc.height * sc));
+    const x = t.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(cc, 0, 0, t.width, t.height);
+  }
+  function buildGrid() {
+    const n = S.cols * S.rows; S.sel = Math.min(S.sel, n - 1); S.on = new Set([...S.on].filter(i => i < n));
+    $('shGrid').innerHTML = Array.from({length: n}, (_, i) => {
+      if (S.names[i] == null) S.names[i] = 'Biểu cảm ' + (i + 1);
+      return '<div class="sh-cell' + (i === S.sel ? ' on' : '') + '" data-i="' + i + '"><canvas data-t="' + i + '" title="Bấm để xem / căn bằng ô này"></canvas>' +
+        '<label><input type="checkbox" data-ck="' + i + '"' + (S.on.has(i) ? ' checked' : '') + '> Nhập</label><input type="text" data-nm="' + i + '" maxlength="40" value="' + esc(S.names[i]) + '"></div>';
+    }).join('');
+    for (let i = 0; i < n; i++) drawThumb(i);
+    const b = cellBox(0); $('shCellInfo').textContent = 'Mỗi ô ≈ ' + b.w + '×' + b.h + ' px'; updCount();
+  }
+  function updCount() { $('shCount').textContent = '(' + S.on.size + '/' + S.cols * S.rows + ')'; $('shGo').disabled = busy || !S.on.size; $('shGo').textContent = S.on.size ? 'Nhập ' + S.on.size + ' biểu cảm vào skin' : 'Chọn ít nhất 1 biểu cảm'; }
+  function selectCell(i) { S.sel = i; root.querySelectorAll('.sh-cell').forEach(e => e.classList.toggle('on', +e.dataset.i === i)); render(); }
+
+  /* ---- sự kiện ---- */
+  const relayout = () => { cache = new Map(); buildGrid(); render(); };
+  $('shCols').onchange = e => { S.cols = clamp(Math.round(+e.target.value) || 1, 1, 12); e.target.value = S.cols; relayout(); };
+  $('shRows').onchange = e => { S.rows = clamp(Math.round(+e.target.value) || 1, 1, 12); e.target.value = S.rows; relayout(); };
+  $('shKey').oninput = e => { S.key = +e.target.value; syncSliders(); render(); };
+  $('shKey').onchange = () => { for (let i = 0; i < S.cols * S.rows; i++) drawThumb(i); };
+  $('shSc').oninput = e => { S.sc = +e.target.value / 100; syncSliders(); render(); };
+  $('shX').oninput = e => { S.ox = +e.target.value / 100; syncSliders(); render(); };
+  $('shY').oninput = e => { S.oy = +e.target.value / 100; syncSliders(); render(); };
+  $('shGhost').onchange = e => { S.ghost = e.target.checked; render(); };
+  $('shAll').onclick = () => { S.on = new Set(Array.from({length: S.cols * S.rows}, (_, i) => i)); root.querySelectorAll('[data-ck]').forEach(c => c.checked = true); updCount(); };
+  $('shNone').onclick = () => { S.on.clear(); root.querySelectorAll('[data-ck]').forEach(c => c.checked = false); updCount(); };
+  $('shGrid').onclick = e => {
+    const ck = e.target.closest('[data-ck]'); if (ck) { const i = +ck.dataset.ck; ck.checked ? S.on.add(i) : S.on.delete(i); return updCount(); }
+    if (e.target.closest('input')) return; const c = e.target.closest('[data-i]'); if (c) selectCell(+c.dataset.i);
+  };
+  $('shGrid').oninput = e => { const n = e.target.closest('[data-nm]'); if (n) S.names[+n.dataset.nm] = n.value; };
+  let drag = null;
+  cv.onpointerdown = e => { try { cv.setPointerCapture(e.pointerId); } catch (x) { /* bỏ qua */ } drag = {x: e.clientX, y: e.clientY, ox: S.ox, oy: S.oy}; e.preventDefault(); };
+  cv.onpointermove = e => { if (!drag) return; const r = cv.getBoundingClientRect(); S.ox = drag.ox + (e.clientX - drag.x) / r.width; S.oy = drag.oy + (e.clientY - drag.y) / r.height; syncSliders(); render(); };
+  cv.onpointerup = cv.onpointercancel = () => { drag = null; };
+  cv.addEventListener('wheel', e => {   // đổi cỡ quanh con trỏ
+    e.preventDefault(); const r = cv.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height, ns = clamp(S.sc * Math.exp(-e.deltaY * 0.0012), 0.1, 2), k = ns / S.sc;
+    S.ox = px - (px - S.ox) * k; S.oy = py - (py - S.oy) * k; S.sc = ns; syncSliders(); render();
+  }, {passive: false});
+  function close() { if (closed) return; closed = true; document.removeEventListener('keydown', onKey); document.body.style.overflow = prevOv; root.remove(); }
+  const onKey = e => { if (e.key === 'Escape' && !busy) close(); };
+  document.addEventListener('keydown', onKey);
+  $('shClose').onclick = () => { if (!busy) close(); };
+  $('shGo').onclick = async () => {
+    if (busy || !S.on.size) return; busy = true; updCount();
+    try {
+      const items = [], list = [...S.on].sort((a, b) => a - b);
+      for (let k = 0; k < list.length; k++) {
+        const i = list[k]; msg('Đang tạo ảnh ' + (k + 1) + '/' + list.length + '…');
+        const out = mk(W, H); drawCell(out.getContext('2d'), i, 1);
+        const blob = await new Promise((res, rej) => out.toBlob(b => b ? res(b) : rej(Error('Không xuất được PNG.')), 'image/png'));
+        const name = (S.names[i] || '').trim() || 'Biểu cảm ' + (i + 1);
+        items.push({name, file: new File([blob], name.replace(/[^\p{L}\p{N} ._-]/gu, '') + '.png', {type: 'image/png'})});
+      }
+      msg('Đang tải ' + items.length + ' ảnh lên…'); await opts.onImport(items); close(); return;
+    } catch (e) { msg('Lỗi: ' + ((e && e.message) || e), 'bad'); }
+    busy = false; updCount();
+  };
+
+  $('shCols').value = S.cols; $('shRows').value = S.rows;
+  // mặc định: tất cả được chọn, ô đầu tiên là ô căn
+  S.on = new Set(Array.from({length: S.cols * S.rows}, (_, i) => i));
+  buildGrid(); syncSliders(); render(); msg('Chỉnh lưới cho khớp ảnh gộp, căn ô đầu tiên lên khuôn mặt, rồi bấm nhập.');
+  return {el: root, close, state: S, canvas: cv};
+}
