@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-08T03:12:12.195Z",
+ "updatedAt": "2026-12-08T03:21:54.569Z",
  "skins": [
   {
    "id": "skin-mx1cstzikjr",
@@ -615,8 +615,57 @@
    "id": "skin-mxe4cujz4ia",
    "name": "Skin 18",
    "base": "library/skins/skin-mxe4cujz4ia/base-mxe4i0ur.png",
-   "expressions": [],
-   "updatedAt": "2026-12-08T03:12:12.195Z",
+   "expressions": [
+    {
+     "id": "ex-mxe4tsyrgpq",
+     "name": "Bình thường",
+     "file": "library/skins/skin-mxe4cujz4ia/ex-mxe4tsyrgpq-mxe4tsyr.png",
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxe4tsyrgpq-mxe4tsyr.thumb.webp"
+    },
+    {
+     "id": "ex-mxe4ty23528",
+     "name": "Cười lớn",
+     "file": "library/skins/skin-mxe4cujz4ia/ex-mxe4ty23528-mxe4ty23.png",
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxe4ty23528-mxe4ty23.thumb.webp"
+    },
+    {
+     "id": "ex-mxe4u2sp5qf",
+     "name": "Cười nhắm mắt",
+     "file": "library/skins/skin-mxe4cujz4ia/ex-mxe4u2sp5qf-mxe4u2sp.png",
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxe4u2sp5qf-mxe4u2sp.thumb.webp"
+    },
+    {
+     "id": "ex-mxe4u7uojlm",
+     "name": "Vui phấn khích",
+     "file": "library/skins/skin-mxe4cujz4ia/ex-mxe4u7uojlm-mxe4u7uo.png",
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxe4u7uojlm-mxe4u7uo.thumb.webp"
+    },
+    {
+     "id": "ex-mxe4ucfr4en",
+     "name": "Tinh nghịch",
+     "file": "library/skins/skin-mxe4cujz4ia/ex-mxe4ucfr4en-mxe4ucfr.png",
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxe4ucfr4en-mxe4ucfr.thumb.webp"
+    },
+    {
+     "id": "ex-mxe4uhhpp13",
+     "name": "Tự mãn",
+     "file": "library/skins/skin-mxe4cujz4ia/ex-mxe4uhhpp13-mxe4uhhp.png",
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxe4uhhpp13-mxe4uhhp.thumb.webp"
+    },
+    {
+     "id": "ex-mxe4um5tk1q",
+     "name": "Xấu hổ",
+     "file": "library/skins/skin-mxe4cujz4ia/ex-mxe4um5tk1q-mxe4um5t.png",
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxe4um5tk1q-mxe4um5t.thumb.webp"
+    },
+    {
+     "id": "ex-mxe4ur4tpuc",
+     "name": "Cười gian",
+     "file": "library/skins/skin-mxe4cujz4ia/ex-mxe4ur4tpuc-mxe4ur4u.png",
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxe4ur4tpuc-mxe4ur4u.thumb.webp"
+    }
+   ],
+   "updatedAt": "2026-12-08T03:21:54.568Z",
    "baseThumb": "library/skins/skin-mxe4cujz4ia/base-mxe4i0ur.thumb.webp"
   }
  ]
