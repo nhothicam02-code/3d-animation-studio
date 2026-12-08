@@ -1,0 +1,48 @@
+{
+  "format": "3DiS-Character-1.0",
+  "id": "gau-truc-cute-mxf6r32y",
+  "name": "gấu trúc cute",
+  "base": "Gau_truc.character.json",
+  "updatedAt": "2026-12-08T21:02:41.242Z",
+  "items": [],
+  "body": {},
+  "tone": {
+    "color": "#b49d8e",
+    "amt": 0.2,
+    "mat": ""
+  },
+  "finish": null,
+  "skin": {
+    "id": "skin-mxf1540ca5t",
+    "mat": "face",
+    "meshes": {
+      "face": {
+        "on": true,
+        "x": 0,
+        "y": 0,
+        "sx": 1,
+        "sy": 1,
+        "rot": 0,
+        "fx": false,
+        "fy": false,
+        "wrap": "clamp"
+      }
+    },
+    "exprUv": {
+      "ex-mxf17rcigzd": {
+        "face": {
+          "on": true,
+          "x": 0,
+          "y": 0,
+          "sx": 0.9999999999999998,
+          "sy": 0.9999999999999998,
+          "rot": 0,
+          "fx": false,
+          "fy": false,
+          "wrap": "clamp"
+        }
+      }
+    }
+  },
+  "hiddenMeshes": []
+}
