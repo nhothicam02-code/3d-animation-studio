@@ -359,3 +359,16 @@ Tab **Kịch bản AI** có ô **“Hành động của nhân vật”**:
 **Giới hạn.** Chưa có ngón tay, mặt (biểu cảm vẫn dùng tab Skin & biểu cảm) và không có chạm vật thể (cầm đồ, ngồi lên ghế bằng mô hình): chân vẫn chạm **sàn**, nên ngồi ghế cao thì đặt ghế khớp độ cao hông hoặc chỉnh `root.lift`. Tối đa 24 hành động / kịch bản, 48 key / hành động, 30 giây / hành động. Chất lượng chuyển động phụ thuộc AI: nếu dáng lạ, xem cảnh báo sau khi tạo rồi nhờ AI sửa key tương ứng.
 
 Test: `node tests/action-kit.test.mjs` (quy ước trục, đối chiếu với clip thư viện, chạm sàn, nội suy, nối vào kịch bản).
+
+## 🎭 Biểu cảm theo mesh · chỉnh UV (trang Custom)
+
+Ở Custom › cột phải › **Cơ thể gốc** › mục **Skin**: chọn skin (có ảnh nền) thì hiện hộp **“Biểu cảm theo mesh · chỉnh UV”**.
+
+1. **Chọn mesh**: tick mesh muốn phủ biểu cảm. Bấm tên mesh trong danh sách, hoặc bấm thẳng lên mô hình, để chọn mesh cần chỉnh (mesh được viền vàng). Không tick mesh nào = phủ cả material như trước.
+2. **Ảnh tham chiếu**: khung vuông hiện ảnh skin nền + biểu cảm đang xem thử (đổi ở ô “Ảnh tham chiếu”), đặt đè lên **lưới UV màu tím** của mesh. Khung vàng đứt = viền ảnh sau khi chỉnh, chấm vàng lớn = tâm xoay, chấm nhỏ = mép trên của ảnh.
+3. **Chỉnh**: kéo trong khung để dời · lăn chuột để thu phóng · giữ Shift + kéo để xoay; hoặc dùng thanh trượt / ô số (Vị trí X, Y · Phóng X, Y · Xoay°), nút Lật ngang / dọc, Về giữa, Đặt lại mesh. Mọi thay đổi hiện **ngay trên mô hình**.
+4. **Lưu**: bấm Lưu nhân vật như thường; cấu hình nằm ở `skin.meshes` trong file nhân vật. Studio dùng chung `skin-kit.js` nên tự đọc lại cấu hình này.
+
+Ghi chú: vị trí/phóng tính theo khung UV (1 = cả ô 0–1), trục Y hướng xuống như ảnh. “Ngoài ảnh” chọn *kẹp mép* (kéo dãn viền ảnh) hoặc *lặp lại*. Mesh nhiều material: biểu cảm phủ lên mọi material của mesh đó.
+
+**UV riêng cho từng biểu cảm + cảm ứng hai ngón.** Khi ô “Ảnh tham chiếu” đang để *Chỉ skin nền*, bạn chỉnh **UV chung** của mesh. Chọn một biểu cảm rồi chỉnh thì UV được lưu **riêng cho biểu cảm đó** (`skin.exprUv`); biểu cảm nào chưa chỉnh riêng sẽ dùng UV chung. Nút “↺ Về UV chung” xoá UV riêng của biểu cảm đang chọn. Studio tự đổi UV khi biểu cảm trên timeline đổi. Trên điện thoại: 1 ngón kéo để dời; 2 ngón chụm/xoè để phóng, xoay hai ngón để xoay, kéo hai ngón để dời.
