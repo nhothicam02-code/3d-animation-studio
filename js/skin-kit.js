@@ -183,6 +183,22 @@ export function cleanMeshes(m) {
   for (const k of Object.keys(m)) if (m[k] && typeof m[k] === 'object') out[k] = cleanUv(m[k]);
   return Object.keys(out).length ? out : null;
 }
+/** UV riêng theo biểu cảm: cfg.exprUv = {<id biểu cảm>: {<tên mesh>: {x, y, sx, sy, rot, fx, fy, wrap}}}. Biểu cảm nào chưa chỉnh riêng thì dùng thông số chung của mesh (cfg.meshes). */
+export function cleanExprUv(m) {
+  if (!m || typeof m !== 'object') return null;
+  const out = {};
+  for (const id of Object.keys(m)) {
+    const mm = m[id]; if (!mm || typeof mm !== 'object') continue;
+    const o = {}; for (const k of Object.keys(mm)) if (mm[k] && typeof mm[k] === 'object') o[k] = cleanUv(mm[k]);
+    if (Object.keys(o).length) out[id] = o;
+  }
+  return Object.keys(out).length ? out : null;
+}
+/** Thông số UV thực dùng cho mesh `key` khi biểu cảm `exprId` đang hiện (on lấy từ mesh, phần còn lại ưu tiên bản riêng của biểu cảm). */
+export function effectiveUv(meshes, exprUv, key, exprId) {
+  const base = (meshes && meshes[key]) || {on: false}, ov = exprId && exprUv && exprUv[exprId] && exprUv[exprId][key];
+  return cleanUv({...base, ...(ov || {}), on: base.on});
+}
 /** Phép đặt ảnh lên khung UV (không gian ảnh): ảnh đơn vị 0–1 → UV. Trả [a,b,c,d,e,f] đúng thứ tự ctx.setTransform(a,b,c,d,e,f). */
 export function uvPlacement(c) {
   c = cleanUv(c);
@@ -221,7 +237,7 @@ export function createSkinRuntime(model, cfg, skins) {
   const fileOf = id => byId.get(id).file;
   // ---- phủ theo từng mesh (cfg.meshes) ----
   const meshList = listMeshes(model), ov = new Map();   // ov: tên mesh → {tex, wrap, objs:[{o, orig}]}
-  let mcfg = cleanMeshes(cfg && cfg.meshes) || {}, legacyOn = false;
+  let mcfg = cleanMeshes(cfg && cfg.meshes) || {}, xcfg = cleanExprUv(cfg && cfg.exprUv) || {}, curExpr = '', legacyOn = false;
   const perMesh = () => Object.values(mcfg).some(c => c.on);
   const touch = () => { tex.needsUpdate = true; for (const v of ov.values()) v.tex.needsUpdate = true; };   // canvas vừa vẽ lại → mọi texture dùng chung canvas phải nạp lại
   const wrapOf = c => c.wrap === 'repeat' ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping;
@@ -231,9 +247,9 @@ export function createSkinRuntime(model, cfg, skins) {
   };
   const syncMeshes = () => {
     if (!applied) return;
-    for (const [k, v] of [...ov]) if (!(mcfg[k] && mcfg[k].on)) { dropOv(v); ov.delete(k); }
+    for (const [k, v] of [...ov]) if (!(mcfg[k] && mcfg[k].on)) { dropOv(v); ov.delete(k); }   // UV lấy theo biểu cảm đang hiện (curExpr)
     for (const k of Object.keys(mcfg)) {
-      const c = mcfg[k], entry = meshList.find(e => e.key === k);
+      const c = effectiveUv(mcfg, xcfg, k, curExpr), entry = meshList.find(e => e.key === k);
       if (!c.on || !entry) continue;
       let v = ov.get(k);
       if (!v) {
@@ -281,6 +297,8 @@ export function createSkinRuntime(model, cfg, skins) {
     apply(active, onReady, open, blink) {
       if (bad.has(skin.base)) return;   // skin không có ảnh nền dùng được → giữ texture gốc
       const act = (active || []).filter(a => byId.has(a.id) && !bad.has(fileOf(a.id)));   // biểu cảm không tồn tại / ảnh lỗi → bỏ qua
+      const topId = act.length ? act[act.length - 1].id : '';
+      if (topId !== curExpr) { curExpr = topId; syncMeshes(); }   // đổi biểu cảm → đổi luôn UV riêng của biểu cảm đó
       const s = act.map(a => a.id + ':' + (a.amt ?? 1)).join('|');
       const top = act[act.length - 1], reg = top && top.sync !== false ? (byId.get(top.id).mouth || skin.mouth || null) : null;
       const mq = reg && open != null ? Math.round(clamp01(+open) * MOUTH_LV) : MOUTH_LV, want = mq < MOUTH_LV ? mq : -1;
@@ -314,8 +332,8 @@ export function createSkinRuntime(model, cfg, skins) {
     meshes: meshList,
     get perMesh() { return perMesh(); },
     /** Đổi cấu hình mesh khi đang chạy. Trả true nếu vừa đổi chế độ (phủ cả material ↔ theo mesh): gọi lại apply() để áp ngay. */
-    setMeshes(m) {
-      const was = perMesh(); mcfg = cleanMeshes(m) || {};
+    setMeshes(m, x) {
+      const was = perMesh(); mcfg = cleanMeshes(m) || {}; if (x !== undefined) xcfg = cleanExprUv(x) || {};
       if (!applied) return false;
       if (was !== perMesh()) { unuse(); sig = null; return true; }
       syncMeshes(); return false;
