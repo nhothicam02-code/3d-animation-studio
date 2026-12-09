@@ -2,7 +2,7 @@
  "id": "fi0zv0fju",
  "name": "N5_ chào hỏi",
  "created": 1796799282618,
- "updated": 1796801940678,
+ "updated": 1796802998426,
  "scenes": [
   {
    "id": "iuevgcfju",
@@ -379,6 +379,268 @@
     "isCam": true
    },
    "bgm": "lib:nga-tu-thanh-pho-hoat-hinh-3d-tuoi-sang-mx91435201z"
+  },
+  {
+   "id": "vm6egqrxs",
+   "name": "Cảnh 2",
+   "duration": 8.033333333333333,
+   "bg": "#171923",
+   "cam": null,
+   "chars": [
+    {
+     "id": "0uz8vjyea",
+     "file": "Soi_xam.character.json",
+     "name": "Sói xám cute",
+     "custom": {
+      "id": "soi-xam-cute-mxf6k1cw",
+      "dataPath": "characters/custom/soi-xam-cute-mxf6k1cw.json",
+      "name": "Sói xám cute"
+     },
+     "x": 0,
+     "z": 0,
+     "rot": 0,
+     "scale": 1,
+     "opacity": 1,
+     "y": 0,
+     "rx": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "clips": [
+      {
+       "id": "nt88it64t",
+       "clip": "noi-chuyen-soi-noi",
+       "start": 0,
+       "dur": 8.0333,
+       "loop": true
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "tracks": [
+    {
+     "id": "uw3mkno2k",
+     "items": [
+      {
+       "id": "g4ozgko2j",
+       "type": "cam",
+       "start": 0,
+       "target": "0uz8vjyea",
+       "shot": "free",
+       "fp": [
+        -0.83662,
+        1.0278,
+        3.34985
+       ],
+       "fa": [
+        0.77798,
+        0.89263,
+        0.53818
+       ],
+       "ffov": 35,
+       "yaw": 0,
+       "hgt": 0,
+       "pin": 0,
+       "fov": 35,
+       "mv": "none",
+       "mva": 1,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "dur": 3.0333
+      }
+     ]
+    },
+    {
+     "id": "1ypymch6v",
+     "items": [
+      {
+       "id": "iyeisdh6u",
+       "type": "dlg",
+       "start": 0,
+       "rx": 0,
+       "ry": 0,
+       "zi": 0,
+       "sx": 1,
+       "sy": 1,
+       "lock": true,
+       "nm": false,
+       "anim": "type",
+       "animd": 0.35,
+       "lang": "ja",
+       "voice": "edge:ja-JP-NanamiNeural",
+       "rate": 1,
+       "pitch": 1,
+       "vol": 1,
+       "who": "Nhân vật",
+       "font": "Be Vietnam Pro",
+       "text": "こんにちは",
+       "size": 116,
+       "color": "#ffff00",
+       "x": 66.68,
+       "y": 46.63,
+       "rot": 0,
+       "opacity": 1,
+       "dur": 1.9333,
+       "bold": true
+      }
+     ]
+    },
+    {
+     "id": "6pyxr27zi",
+     "items": [
+      {
+       "id": "122rng7zi",
+       "type": "expr",
+       "start": 0.03333333333333333,
+       "ch": "0uz8vjyea",
+       "expr": "ex-mxf0f83t7ja",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2.0333
+      }
+     ]
+    },
+    {
+     "id": "ln2j2lqfv",
+     "items": [
+      {
+       "id": "2d75czqfv",
+       "type": "tts",
+       "start": 0,
+       "text": "こんにちは",
+       "lang": "ja",
+       "voice": "edge:ja-JP-NanamiNeural",
+       "ch": "0uz8vjyea",
+       "rate": 1,
+       "pitch": 1,
+       "vol": 1,
+       "dur": 1.9,
+       "media": "hvpm1uj96",
+       "off": 0,
+       "baked": {
+        "rate": 1,
+        "pitch": 1,
+        "eng": "edge",
+        "text": "こんにちは",
+        "voice": "edge:ja-JP-NanamiNeural"
+       }
+      }
+     ]
+    },
+    {
+     "id": "c06o8qg7a",
+     "items": [
+      {
+       "id": "cq11v2g79",
+       "type": "dlg",
+       "start": 0,
+       "rx": 0,
+       "ry": 0,
+       "zi": 0,
+       "sx": 1,
+       "sy": 1,
+       "lock": true,
+       "nm": false,
+       "anim": "none",
+       "animd": 0.35,
+       "lang": "ja",
+       "voice": "edge:ja-JP-NanamiNeural",
+       "rate": 1,
+       "pitch": 1,
+       "vol": 1,
+       "who": "Nhân vật",
+       "font": "Be Vietnam Pro",
+       "text": "Konnichiwa",
+       "size": 51,
+       "color": "#ffffff",
+       "x": 62.44,
+       "y": 66.61,
+       "rot": 0,
+       "opacity": 1,
+       "dur": 1.9333,
+       "bold": true
+      }
+     ]
+    },
+    {
+     "id": "buk6de2oq",
+     "items": [
+      {
+       "id": "7c0fr12op",
+       "type": "dlg",
+       "start": 0,
+       "rx": 0,
+       "ry": 0,
+       "zi": 0,
+       "sx": 1,
+       "sy": 1,
+       "lock": true,
+       "nm": false,
+       "anim": "none",
+       "animd": 0.35,
+       "lang": "ja",
+       "voice": "edge:ja-JP-NanamiNeural",
+       "rate": 1,
+       "pitch": 1,
+       "vol": 1,
+       "who": "Nhân vật",
+       "font": "Be Vietnam Pro",
+       "text": "Konnichiwa",
+       "size": 51,
+       "color": "#ffffff",
+       "x": 65.44,
+       "y": 69.61,
+       "rot": 0,
+       "opacity": 1,
+       "dur": 1.9333,
+       "bold": true
+      }
+     ]
+    }
+   ],
+   "camk": {
+    "id": "uq46murxx",
+    "name": "Camera",
+    "isCam": true
+   },
+   "lights": [
+    {
+     "id": "sq2yxok65",
+     "name": "Bán cầu 1",
+     "lt": "hemi",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": -2.4,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 3.95,
+     "color2": "#666070",
+     "y": 3
+    }
+   ],
+   "bgt": "pano",
+   "bgm": "lib:1000075890-mx15wezzbo6-mx1ga3kq58j",
+   "bg2": "#5b3fa8",
+   "bga": 135,
+   "bgfit": "cover",
+   "bgz": 100,
+   "bgx": 0,
+   "bgy": 0
   }
  ],
  "fmt": {
