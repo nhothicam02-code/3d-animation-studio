@@ -35,10 +35,11 @@ export function autoPlan(brief, { mode = 'scenes', scenes = 0, total = 0, humor 
   const words = (String(brief ?? '').match(/\S+/g) || []).length, film = mode === 'film';
   const pos = v => (Math.round(+v) > 0 ? Math.round(+v) : 0);
   const aS = !pos(scenes), aT = !pos(total), aH = !pos(humor);
-  const minTotal = film ? 60 : 10, minScenes = film ? FILM_MIN : 1;
+  const learn = mode === 'lang', per = learn ? 30 : 9;   // học ngôn ngữ: mỗi cảnh = 3–5 câu, mỗi câu đọc 2 lần + khoảng nhắc lại ≈ 30 giây
+  const minTotal = film ? 60 : learn ? 90 : 10, minScenes = film ? FILM_MIN : learn ? 3 : 1;
   let T = pos(total), S = pos(scenes);
-  if (aT) T = S && !aS ? Math.round(S * 9) : Math.max(minTotal, Math.round(words * 0.5));   // đã nhập số cảnh mà để giây = tự động → suy giây từ số cảnh
-  if (aS) S = Math.max(minScenes, Math.round(T / 9));
+  if (aT) T = S && !aS ? Math.round(S * per) : Math.max(minTotal, Math.round(words * 0.5));   // đã nhập số cảnh mà để giây = tự động → suy giây từ số cảnh
+  if (aS) S = Math.max(minScenes, Math.round(T / per));
   S = Math.min(AUTO_MAX_SCENES, Math.max(minScenes, S));
   const H = aH ? Math.min(AUTO_MAX_HUMOR, Math.max(1, Math.round(S / 4))) : Math.min(AUTO_MAX_HUMOR, pos(humor));
   return { words, scenes: S, total: T, humor: H, auto: { scenes: aS, total: aT, humor: aH } };
@@ -168,6 +169,130 @@ const FILM_SCHEMA = `{
   ]
 }`;
 
+/* ---------- 📚 THỂ LOẠI: HỌC NGÔN NGỮ ----------
+   Mỗi câu thoại được dựng thành một "khung học" nhiều lớp, mỗi lớp một màu + một vị trí cố định (dễ phân biệt, dễ tập trung):
+     dưới màn hình : câu gốc (trắng, to) → cách đọc (vàng) → phiên âm romaji (xanh lơ) → nghĩa tiếng Anh (xanh lá) → nghĩa tiếng Việt (tím, tuỳ chọn)
+     bảng phải     : 📐 cấu trúc câu (công thức + từng từ / trợ từ + vai trò)
+     bảng trái     : 🔤 các loại chữ (kanji / hiragana / katakana) + chữ Hán mới
+     huy hiệu giữa : 🔊 bình thường → 🐢 chậm → 🗣 nhắc lại (khoảng lặng cho người học đọc theo)
+   Giọng đọc: mỗi câu đọc 2 lần (bình thường, rồi chậm). Mỗi cảnh mở bằng thẻ mục tiêu và kết bằng bảng từ vựng.
+   Thêm ngôn ngữ mới = thêm một mục vào LEARN (name, label, native, secPerChar, script, scripts, levels, level{}, culture, tipsText, voices). */
+export const KINDS = [['story', '🎬 Kịch bản / phim'], ['lang', '📚 Học ngôn ngữ']];
+export const LEARN = {
+  ja: {
+    name: 'tiếng Nhật', label: '🇯🇵 Tiếng Nhật', native: '日本語', secPerChar: .14, script: /[\u3040-\u30ff\u4e00-\u9fff]/,
+    scripts: [['kanji', '漢字 Kanji', /[\u4e00-\u9fff々]/], ['hira', 'ひらがな Hiragana', /[\u3041-\u309f]/], ['kata', 'カタカナ Katakana', /[\u30a0-\u30ff]/]],
+    levels: [['N5', 'N5 — mới bắt đầu'], ['N4', 'N4 — sơ cấp'], ['N3', 'N3 — trung cấp'], ['N2', 'N2 — trung cao cấp'], ['N1', 'N1 — cao cấp']],
+    level: {
+      N5: 'JLPT N5 (~800 từ cơ bản): chỉ thể lịch sự です・ます; mẫu câu: は / が / を / に / で / の / も / と / へ, ～です, ～ます, ～ません, ～ましょう, ～ませんか, ～てください, ～たいです, ～がほしいです, ～が好きです, tính từ い / な, số đếm, giờ giấc, ngày tháng. Mỗi câu MỘT ý, ≤ ~15 ký tự. Chỉ dùng kanji N5 quen thuộc (私, 人, 日, 水, 学生, 先生, 今, 何…), còn lại viết hiragana. KHÔNG dùng kính ngữ phức tạp, thể điều kiện, bị động, sai khiến.',
+      N4: 'JLPT N4 (~1500 từ): thể lịch sự là chính; thể て (～ている, ～てから, ～てもいいです, ～てはいけません), thể ない, thể từ điển (～ことができる, ～つもり), ～たら, ～ので, ～でしょう, so sánh, ～ようにする; thể thân mật chỉ giữa bạn bè. Câu ≤ ~25 ký tự; kanji N4 trở xuống.',
+      N3: 'JLPT N3 (~3700 từ): thể thân mật và lịch sự đúng ngữ cảnh; bị động, sai khiến, ～ようだ / ～そうだ / ～らしい, ～ば, ～ても, ～ために, ～わけ, ～ことになる, kính ngữ cơ bản (いらっしゃる, 召し上がる, お～ください). Câu có thể có 2 mệnh đề.',
+      N2: 'JLPT N2 (~6000 từ): văn nói tự nhiên của người bản xứ (ngắn gọn, rút gọn, ～ちゃう, ～んだ), kính ngữ / khiêm nhường đầy đủ trong tình huống công việc, từ ghép Hán Nhật, ～につき, ～に違いない, ～わけにはいかない.',
+      N1: 'JLPT N1 (~10000 từ): tiếng Nhật tự nhiên không hạn chế ngữ pháp — thành ngữ, từ trang trọng, sắc thái ngầm, ～ざるを得ない, ～ともなると, cả văn nói đời thường lẫn công sở / báo chí.',
+    },
+    culture: 'Văn hóa: cúi chào (お辞儀) khi chào hỏi / cảm ơn / xin lỗi nếu có clip phù hợp; gọi nhau bằng họ + さん (trẻ em ちゃん / くん); ưu tiên tình huống thật như quán ăn, cửa hàng tiện lợi, ga tàu, văn phòng, trường học.',
+    check: 'mọi từ / ngữ pháp đều nằm trong phạm vi trình độ?',
+    tipsText: 'dùng dấu 、。？ để giọng đọc ngắt nhịp, kanji đúng chuẩn; KHÔNG viết romaji, tiếng Anh / Việt, ngoặc chú thích hay emoji vào "text"',
+    voices: ['', 'edge:ja-JP-KeitaNeural'],   // '' = giọng mặc định của Studio cho ja (Nanami, nữ); luân phiên theo nhân vật
+  },
+};
+export const LEARN_TOPICS = [['', 'AI tự chọn theo ý tưởng'], ['chào hỏi và giới thiệu bản thân', 'Chào hỏi · giới thiệu bản thân'], ['mua sắm và hỏi giá', 'Mua sắm · hỏi giá'], ['gọi món ở nhà hàng, quán cà phê', 'Nhà hàng · quán cà phê'], ['hỏi đường và đi tàu điện', 'Hỏi đường · đi tàu'], ['trường học và bạn bè', 'Trường học · bạn bè'], ['công việc và văn phòng', 'Công việc · văn phòng'], ['gia đình và sinh hoạt hằng ngày', 'Gia đình · sinh hoạt'], ['du lịch, khách sạn, sân bay', 'Du lịch · khách sạn'], ['sức khỏe, đi bệnh viện', 'Sức khỏe · bệnh viện'], ['hẹn gặp, gọi điện thoại, nhắn tin', 'Hẹn gặp · điện thoại']];
+export const learnCfg = l => LEARN[l && l.lang] || null;
+export const LEARN_SLOW_RATES = ['0.5', '0.6', '0.7', '0.8'];
+
+/* Bố cục các lớp của khung học (x, y theo % khung hình; size theo quy ước của khối phụ đề Studio). */
+export const LAYER = {
+  jp: { x: 50, y: 67, size: 46, color: '#ffffff', bold: true },
+  reading: { x: 50, y: 74.5, size: 25, color: '#ffd54f' },
+  romaji: { x: 50, y: 80.5, size: 23, color: '#4dd0e1' },
+  en: { x: 50, y: 87, size: 27, color: '#a5d6a7' },
+  vi: { x: 50, y: 93, size: 22, color: '#ce93d8' },
+  struct: { x: 83, y: 36, size: 19, color: '#ffcc80' },
+  letters: { x: 17, y: 36, size: 19, color: '#f48fb1' },
+  badge: { x: 50, y: 6, size: 22, color: '#ffffff', bold: true },
+  intro: { x: 50, y: 45, size: 40, color: '#ffffff', bold: true },
+  recap: { x: 50, y: 50, size: 28, color: '#fff59d' },
+};
+export const BADGE = { normal: ['🔊 Bình thường', '#ffffff'], slow: ['🐢 Chậm', '#ffb74d'], repeat: ['🗣 Nhắc lại theo', '#69f0ae'] };
+
+const S_ = v => String(v ?? '').replace(/\s*\n\s*/g, ' ').trim();
+
+/* Các lớp chữ phía dưới của một câu thoại (chỉ những lớp người dùng bật và AI có trả về), theo thứ tự trên → dưới. */
+export function learnLines(sp, learn) {
+  const t = S_(sp && sp.text), r = S_(sp && (sp.reading ?? sp.kana)), ro = S_(sp && sp.romaji), en = S_(sp && (sp.en ?? sp.english)), vi = S_(sp && (sp.vi ?? sp.vietnamese ?? sp.meaning));
+  const out = [];
+  if (learn.reading !== false && r && r !== t) out.push(['reading', r]);
+  if (learn.romaji && ro) out.push(['romaji', ro]);
+  if (learn.en !== false && en) out.push(['en', en]);
+  if (learn.vi && vi) out.push(['vi', vi]);
+  return out;
+}
+export function learnParts(sp) {
+  return (Array.isArray(sp && sp.parts) ? sp.parts : []).map(p => ({ w: S_(p && (p.w ?? p.word ?? p.text)), role: S_(p && p.role) })).filter(p => p.w);
+}
+/* 📐 Bảng cấu trúc câu (bên phải). */
+export function structBoard(sp, parts) {
+  const pat = S_(sp && sp.pattern), pe = S_(sp && (sp.pattern_en ?? sp.patternEn));
+  if (!pat && !parts.length) return '';
+  const L = ['📐 CẤU TRÚC CÂU'];
+  if (pat) L.push(pat); if (pe) L.push('= ' + pe);
+  if (parts.length) { if (pat || pe) L.push('────────'); for (const p of parts.slice(0, 7)) L.push(p.w + (p.role ? ' — ' + p.role : '')); }
+  return L.join('\n');
+}
+/* 🔤 Bảng các loại chữ (bên trái): nhóm theo loại chữ (tự phân tích từ câu gốc, ưu tiên theo từng từ AI đã tách) + chữ Hán mới. */
+export function lettersBoard(sp, parts, C) {
+  if (!C || !C.scripts) return '';
+  const text = S_(sp && sp.text), words = parts.length ? parts.map(p => p.w) : (text.match(/[\u4e00-\u9fff々]+|[\u3041-\u309f]+|[\u30a0-\u30ff]+/g) || []);
+  const g = new Map(C.scripts.map(s => [s[0], []]));
+  for (const w of words) { const s = C.scripts.find(x => x[2].test(w)); if (s && !g.get(s[0]).includes(w)) g.get(s[0]).push(w); }   // từ lẫn chữ Hán + kana (食べる) tính vào chữ Hán
+  const L = ['🔤 CÁC LOẠI CHỮ'];
+  for (const s of C.scripts) { const a = g.get(s[0]); if (a.length) L.push(s[1] + ': ' + a.join(' · ')); }
+  const kj = (Array.isArray(sp && sp.kanji) ? sp.kanji : []).map(k => ({ k: S_(k && k.k), r: S_(k && k.r), en: S_(k && k.en) })).filter(k => k.k).slice(0, 3);
+  if (kj.length) { L.push('────────'); for (const k of kj) L.push(k.k + (k.r ? ' (' + k.r + ')' : '') + (k.en ? ' = ' + k.en : '')); }
+  return L.length > 1 ? L.join('\n') : '';
+}
+
+function learnRule(learn, C) {
+  const lvl = learn.level || C.levels[0][0], topic = String(learn.topic || '').trim(), slow = learn.slow !== false;
+  const fl = [];
+  if (learn.reading !== false) fl.push('  • "reading": cách đọc của cả câu bằng hiragana (phần không phải kanji giữ nguyên) — bắt buộc cho MỌI câu có kanji.');
+  if (learn.romaji) fl.push('  • "romaji": phiên âm Hepburn của cả câu.');
+  if (learn.en !== false) fl.push('  • "en": nghĩa TIẾNG ANH tự nhiên của câu (dịch ý, không dịch từng từ; đúng sắc thái lịch sự / thân mật).');
+  if (learn.vi) fl.push('  • "vi": nghĩa tiếng Việt tự nhiên của câu.');
+  if (learn.struct !== false) fl.push('  • CẤU TRÚC CÂU: "pattern" = công thức câu bằng ký hiệu ngắn (N = danh từ, V = động từ, Adj = tính từ; vd "N1 は N2 です"); "pattern_en" = nghĩa công thức bằng tiếng Anh (vd "N1 is N2"); "parts" = tách câu thành TỪNG TỪ / TRỢ TỪ theo đúng thứ tự trong câu, mỗi mục { "w": từ, "role": một trong topic | subject | object | verb | adjective | noun | pronoun | particle | adverb | copula | auxiliary | other } (tối đa 7 mục; ghép lại phải đúng bằng câu gốc).');
+  if (learn.letters !== false) fl.push('  • "kanji": tối đa 3 chữ Hán MỚI / quan trọng trong câu, mỗi chữ { "k": chữ, "r": âm đọc (on / kun phù hợp trong câu), "en": nghĩa tiếng Anh }; câu không có kanji thì bỏ trống [].');
+  return `1) BÀI HỌC ${C.name.toUpperCase()} — bạn là GIÁO VIÊN ${C.name} kiêm biên kịch: mỗi cảnh là một mẩu hội thoại đời thường dạy đúng những gì người học trình độ ${lvl} cần. Người xem là người học, chưa chắc đã biết ${C.name}; video phải DỄ NHÌN, DỄ PHÂN BIỆT, DỄ TẬP TRUNG và DỄ NHỚ.
+  • TRÌNH ĐỘ ${lvl} — ${C.level[lvl] || ''} Thoại vượt trình độ (từ khó, ngữ pháp cao hơn) là KHÔNG ĐẠT; dễ hơn một chút thì được.
+  • Ý TƯỞNG bên dưới là CHỦ ĐỀ / TÌNH HUỐNG để dạy, không phải cốt truyện phải chuyển thể: tự dựng bối cảnh và hội thoại ngắn, tự nhiên, có thể xảy ra ngoài đời.${topic ? ` Chủ đề bắt buộc: ${topic}.` : ''}
+  • MỖI CẢNH = MỘT BÀI NHỎ: (a) một tình huống rõ ràng (ai, ở đâu, cần gì); (b) 3–5 câu thoại luân phiên giữa các nhân vật để người học nghe được cả hai phía — Studio đọc MỖI câu ${slow ? 'hai lần (bình thường rồi chậm) ' : ''}và hiện khung học, nên câu phải NGẮN, mỗi câu MỘT ý; (c) 2–4 CỤM TRỌNG TÂM (từ mới / mẫu câu) nằm trong thoại — ghi vào "vocab"; (d) "goal": mục tiêu của bài bằng tiếng Anh, ≤ 60 ký tự (vd "Ordering with ～をください"); (e) "grammar": giải thích mẫu ngữ pháp chính bằng tiếng Anh, 1–2 câu kèm ví dụ.
+  • LẶP LẠI ĐỂ NHỚ: mỗi cảnh có ≥ 1 cụm trọng tâm xuất hiện ≥ 2 lần (người khác nhắc lại hoặc dùng ở câu sau); cảnh sau dùng lại cụm đã học ở cảnh trước. Cảnh đầu dễ nhất, các cảnh sau khó dần (từ mới, độ dài câu).
+  • LỜI THOẠI ("speech[].text") viết 100% bằng ${C.name} (${C.native}), như người bản xứ nói; ${C.tipsText}. Giọng đọc (TTS) đọc NGUYÊN chuỗi "text" nên không được lẫn gì khác vào đó. Giữ nhất quán mức lịch sự giữa cùng một cặp nhân vật.
+  • MỖI CÂU THOẠI kèm các trường sau để Studio dựng khung học (đừng bỏ trường nào được yêu cầu):
+${fl.join('\n')}
+  • "vocab": 2–4 mục { "word", "reading", "en"${learn.vi ? ', "vi"' : ''} } đúng các cụm trọng tâm của cảnh đó (không đưa từ không xuất hiện trong thoại).
+  • ${C.culture}
+  • Đặt cho mỗi vai một tên ${C.name} ngắn dùng trong thoại; ghi bảng "tên trong thoại → nhân vật thư viện" vào "note" cảnh đầu (vd "田中 → Cô Mai; ケン → Hero").
+`;
+}
+const LEARN_CAST = `2) PHÂN VAI: chọn các nhân vật KHÁC NHAU trong DANH SÁCH NHÂN VẬT (ưu tiên nhân vật CÓ trong DANH SÁCH BIỂU CẢM, rồi mới hợp giới tính / tuổi của vai). Mỗi cảnh 2–3 nhân vật; giữ nguyên vai của từng nhân vật ở mọi cảnh. Người nghe luôn có phản ứng (gật đầu, nét mặt) khi người kia nói.
+`;
+function learnWorld(learn, C) {
+  return `  • LỜI THOẠI: ${C.name} (${C.native}); mỗi câu một khối "speech" (Studio tự đặt giờ, không cần "start"; ước lượng ~${String(C.secPerChar).replace('0.', '0,')} giây mỗi ký tự khi đọc bình thường).
+  • PHỤ ĐỀ & KHUNG HỌC: Studio tự hiện câu gốc, cách đọc, phiên âm, nghĩa, cấu trúc câu, loại chữ và bảng từ vựng cuối cảnh từ các trường của "speech" và "vocab", nên KHÔNG chép lại vào "subtitles"; "subtitles" chỉ cho chú thích địa điểm / thời gian, ngắn (≤ 60 ký tự).`;
+}
+function learnSchema(learn, C) {
+  const f = [];
+  if (learn.reading !== false) f.push('"reading": "<cách đọc hiragana>"');
+  if (learn.romaji) f.push('"romaji": "<phiên âm>"');
+  if (learn.en !== false) f.push('"en": "<English meaning>"');
+  if (learn.vi) f.push('"vi": "<nghĩa tiếng Việt>"');
+  if (learn.struct !== false) f.push('"pattern": "<vd N1 は N2 です>"', '"pattern_en": "<vd N1 is N2>"', '"parts": [ { "w": "<từ>", "role": "<topic|subject|object|verb|adjective|noun|pronoun|particle|adverb|copula|auxiliary|other>" } ]');
+  if (learn.letters !== false) f.push('"kanji": [ { "k": "<chữ Hán>", "r": "<âm đọc>", "en": "<nghĩa>" } ]');
+  const sp = `"speech": [ { "who": "A", "text": "<câu ${C.name}>", ${f.length ? f.join(', ') + ', ' : ''}"dummy": 0 } ],`.replace(', "dummy": 0', '');
+  return SCHEMA.replace('"title": "tên phim"', '"title": "tên bài học"').replace('"name": "tên cảnh"', '"name": "tên tình huống"')
+    .replace(/"speech": \[.*\],/, `${sp}\n      "vocab": [ { "word": "<từ / cụm ${C.name}>", "reading": "<cách đọc>", "en": "<English>"${learn.vi ? ', "vi": "<nghĩa>"' : ''} } ],\n      "goal": "<mục tiêu bài, tiếng Anh, ≤ 60 ký tự>",\n      "grammar": "<mẫu ngữ pháp chính, tiếng Anh, kèm ví dụ>",`);
+}
+
 /** Lọc clip theo từ khóa (không phân biệt hoa-thường / dấu; khớp tên hoặc id).
  *  Dấu phẩy / chấm phẩy / xuống dòng = HOẶC; trong một cụm, các từ cách nhau bằng dấu cách = VÀ.
  *  VD: "đi, chạy" → clip có “đi” hoặc “chạy”; "vẫy tay" → clip có cả “vẫy” và “tay”. Rỗng → giữ nguyên tất cả. */
@@ -242,28 +367,30 @@ const EXPR_RULE = `5) BIỂU CẢM ("expressions") — nhân vật nào có tron
   • Nhép miệng theo giọng đọc và nháy mắt do Studio tự làm — không cần ghi.`;
 
 /* 6 · NỀN · HIỆU ỨNG · ÂM THANH · LỜI THOẠI */
-const WORLD_RULE = (lang) => `6) NỀN · HIỆU ỨNG · ÂM THANH · LỜI THOẠI:
+const WORLD_RULE = (lang, learn, C) => `6) NỀN · HIỆU ỨNG · ÂM THANH · LỜI THOẠI:
   • NỀN: ƯU TIÊN TUYỆT ĐỐI nền loại "pano" (ảnh 360°) trong DANH SÁCH NỀN — điền id vào "bgm" của MỌI cảnh có pano hợp bối cảnh (cùng địa điểm dùng lại cùng id; địa điểm khác chọn pano khác hợp hơn). Chỉ khi không có pano nào hợp mới dùng nền "image" / "video"; không có gì hợp thì bỏ "bgm" và đặt màu "bg". Độ thu phóng nền 360° do Studio tự đặt — không cần ghi; muốn chuyển động hãy dùng camera (move, orb, fov) thay vì đổi nền.
   • HIỆU ỨNG (fx): mỗi cảnh có ít nhất một hiệu ứng trong DANH SÁCH HIỆU ỨNG hợp không khí (ánh sáng, bụi, mờ viền, rung, chuyển cảnh…), đặt đúng lúc cảm xúc lên cao; hiệu ứng mạnh thì đừng phủ kín cả cảnh.
   • ÂM THANH: chọn trong DANH SÁCH ÂM THANH theo tên cho hợp không khí; không có mục hợp thì bỏ.
-  • LỜI THOẠI viết bằng ngôn ngữ "${lang}", tự nhiên, đủ ý; mỗi câu một khối "speech", các câu cách nhau đủ thời gian đọc (~0,08 giây mỗi ký tự).
-  • PHỤ ĐỀ: mỗi "speech" Studio tự hiện thành phụ đề (tên người nói + lời thoại) nên KHÔNG chép lại vào "subtitles"; "subtitles" chỉ cho chú thích / lời dẫn / địa điểm – thời gian không có giọng đọc: ngắn (≤ 60 ký tự), không chồng giờ.`;
+${learn ? learnWorld(learn, C) : `  • LỜI THOẠI viết bằng ngôn ngữ "${lang}", tự nhiên, đủ ý; mỗi câu một khối "speech", các câu cách nhau đủ thời gian đọc (~0,08 giây mỗi ký tự).
+  • PHỤ ĐỀ: mỗi "speech" Studio tự hiện thành phụ đề (tên người nói + lời thoại) nên KHÔNG chép lại vào "subtitles"; "subtitles" chỉ cho chú thích / lời dẫn / địa điểm – thời gian không có giọng đọc: ngắn (≤ 60 ký tự), không chồng giờ.`}`;
 
 /** Prompt gửi cho AI (dán vào Claude / ChatGPT, hoặc gửi qua API).
  *  mode 'film' → kịch bản PHIM HOÀN CHỈNH (hook, mâu thuẫn, xung đột, hài, kết bất ngờ, thông điệp); mặc định 'scenes'.
  *  Tài nguyên (nhân vật, biểu cảm, clip, hiệu ứng, nền, âm thanh) chỉ lấy từ thư viện trong `cat`. */
-export function buildPrompt(brief, cat, { scenes = 3, total = 0, lang = 'vi', maxAnims = 250, maxAudio = 60, maxBgs = 120, animFilter = '', mode = 'scenes', genre = '', humor = 3, theme = '' } = {}) {
+export function buildPrompt(brief, cat, { scenes = 3, total = 0, lang = 'vi', maxAnims = 250, maxAudio = 60, maxBgs = 120, animFilter = '', mode = 'scenes', genre = '', humor = 3, theme = '', kind = 'story', learn = null } = {}) {
   const L = (arr, f) => arr.length ? arr.map(f).join('\n') : '(trống)';
   const filtered = filterClips(cat.anims, animFilter), anims = filtered.slice(0, maxAnims), audio = cat.audio.slice(0, maxAudio), bgs = [...(cat.bgs || [])].sort((p, q) => (q.kind === 'pano') - (p.kind === 'pano')).slice(0, maxBgs);
   /* Có thẻ @nhân vật → chỉ đưa những nhân vật đó cho AI (prompt ngắn hơn, AI không chọn lung tung). Không có thẻ → đưa cả thư viện. */
   const tagged = findMentions(brief, cat), chars = tagged.length ? tagged : cat.chars;
   brief = tagged.length ? stripMentions(brief, cat) : brief;
   const withEx = chars.filter(c => c.exprs && c.exprs.length), hasEx = withEx.length > 0;
-  const film = mode === 'film', plan = filmPlan(scenes, AUTO_MAX_SCENES), hum = Math.min(AUTO_MAX_HUMOR, Math.max(1, Math.round(+humor) || 3));
-  const head = film
+  const LN = kind === 'lang' && learn ? learnCfg(learn) : null, film = mode === 'film' && !LN, plan = filmPlan(scenes, AUTO_MAX_SCENES), hum = Math.min(AUTO_MAX_HUMOR, Math.max(1, Math.round(+humor) || 3));
+  const head = LN
+    ? `Bạn là giáo viên ${LN.name} kiêm biên kịch và đạo diễn phim hoạt hình 3D. Hãy biến ý tưởng / chủ đề dưới đây thành KỊCH BẢN JSON gồm các mẩu hội thoại dạy ${LN.name} cho người Việt ở trình độ ${learn.level || LN.levels[0][0]}, để nạp vào phần mềm Film Studio.`
+    : film
     ? 'Bạn là biên kịch kiêm đạo diễn phim hoạt hình 3D. Hãy chuyển thể và phát triển ý tưởng dưới đây thành MỘT BỘ PHIM HOÀN CHỈNH (mở đầu, diễn biến, kết thúc), TÔN TRỌNG cốt truyện, nhân vật và kết cục có sẵn, dưới dạng KỊCH BẢN JSON để nạp vào phần mềm Film Studio.'
     : 'Bạn là biên kịch kiêm đạo diễn phim hoạt hình 3D. Hãy chuyển ý tưởng dưới đây thành KỊCH BẢN JSON để nạp vào phần mềm Film Studio.';
-  const first = film ? filmRules({ plan, humor: hum, genre, theme, total }) : `- Tạo khoảng ${scenes} cảnh${total ? `, tổng thời lượng khoảng ${total} giây` : ''}; mỗi cảnh 3–20 giây. Nếu ý tưởng dài hơn thì tăng số cảnh để không bỏ sót đoạn nào.`;
+  const first = LN ? `- Tạo khoảng ${scenes} cảnh${total ? `, tổng thời lượng khoảng ${total} giây` : ''}; mỗi cảnh 25–45 giây là một mẩu hội thoại 3–5 câu (đã gồm đọc chậm và khoảng nhắc lại). Nếu ý tưởng có nhiều ý / tình huống thì tăng số cảnh để không bỏ sót.` : film ? filmRules({ plan, humor: hum, genre, theme, total }) : `- Tạo khoảng ${scenes} cảnh${total ? `, tổng thời lượng khoảng ${total} giây` : ''}; mỗi cảnh 3–20 giây. Nếu ý tưởng dài hơn thì tăng số cảnh để không bỏ sót đoạn nào.`;
   const clipNote = parseClipFilter(animFilter).length
     ? `\n(Đã lọc theo từ khóa “${String(animFilter).trim().replace(/\s*\n\s*/g, ', ')}”: ${filtered.length}/${cat.anims.length} clip${filtered.length > anims.length ? `, còn ${filtered.length - anims.length} clip nữa không liệt kê` : ''})`
     : cat.anims.length > anims.length ? `\n(… còn ${cat.anims.length - anims.length} clip nữa, không liệt kê)` : '';
@@ -279,13 +406,13 @@ ${first}
 - "ref" là nhãn ngắn do bạn đặt (A, B, C…) nối nhân vật với hành động, camera, thoại, biểu cảm trong CÙNG một cảnh.
 - Thời gian (start, dur) tính bằng giây, bắt đầu từ 0 trong từng cảnh.
 
-${ADAPT_RULE}${CAST_RULE}${STAGE_RULE}${CAMERA_RULE}${hasEx ? EXPR_RULE + '\n' : ''}${WORLD_RULE(lang)}
+${LN ? learnRule(learn, LN) + LEARN_CAST : ADAPT_RULE + CAST_RULE}${STAGE_RULE}${CAMERA_RULE}${hasEx ? EXPR_RULE + '\n' : ''}${WORLD_RULE(lang, LN && learn, LN)}
 
-TỰ KIỂM TRA TRƯỚC KHI TRẢ LỜI: (1) mọi sự kiện của Ý TƯỞNG đều đã có trong phim? (2) mỗi cảnh có thoại / lời kể, không có cảnh câm lia máy? (3) camera đang chính diện người nói, không có wide? (4) mọi id đều lấy đúng từ DANH SÁCH? Thiếu mục nào thì sửa rồi mới trả.
+TỰ KIỂM TRA TRƯỚC KHI TRẢ LỜI: ${LN ? `(1) ${LN.check} (2) mỗi cảnh có 3–5 câu thoại ngắn và có cụm trọng tâm lặp ≥ 2 lần? (3) mọi câu thoại có đủ các trường đã yêu cầu (${['text', learn.reading !== false && 'reading', learn.romaji && 'romaji', learn.en !== false && 'en', learn.vi && 'vi', learn.struct !== false && 'pattern / pattern_en / parts', learn.letters !== false && 'kanji'].filter(Boolean).join(', ')}) và mỗi cảnh có "vocab", "goal", "grammar"? (4) camera chính diện người nói, không có wide? (5) mọi id đều lấy đúng từ DANH SÁCH?` : `(1) mọi sự kiện của Ý TƯỞNG đều đã có trong phim? (2) mỗi cảnh có thoại / lời kể, không có cảnh câm lia máy? (3) camera đang chính diện người nói, không có wide? (4) mọi id đều lấy đúng từ DANH SÁCH?`} Thiếu mục nào thì sửa rồi mới trả.
 Chỉ trả về MỘT khối JSON hợp lệ theo mẫu, không giải thích thêm.
 
 MẪU JSON:
-${(film ? FILM_SCHEMA : SCHEMA).replace(hasEx ? /$^/ : EXPR_LINE, '')}
+${(LN ? learnSchema(learn, LN) : film ? FILM_SCHEMA : SCHEMA).replace(hasEx ? /$^/ : EXPR_LINE, '')}
 
 —— TÀI NGUYÊN THƯ VIỆN ——
 
@@ -363,7 +490,8 @@ export function checkFilm(raw, { humor = 3 } = {}) {
 export function normalize(raw, cat, ctx) {
   const W = [], { uid } = ctx;
   const exprOf = new Map();   // id nhân vật trong cảnh → biểu cảm của nó
-  let exprCount = 0, subCount = 0;
+  let exprCount = 0, subCount = 0, vocabCount = 0;
+  const LN = ctx.learn ? learnCfg(ctx.learn) : null, voiceOfName = new Map();   // học ngôn ngữ: mỗi nhân vật giữ một giọng xuyên suốt
   const list = Array.isArray(raw) ? raw : Array.isArray(raw && raw.scenes) ? raw.scenes : null;
   if (!list || !list.length) throw new Error('Kịch bản không có mảng "scenes".');
   const scenes = [];
@@ -440,15 +568,53 @@ export function normalize(raw, cat, ctx) {
     /* 💬 Phụ đề (khối 'dlg'): mỗi lời thoại tự thành một phụ đề gắn với giọng đọc (from = id khối tts, giống nút “Tự tạo / cập nhật phụ đề”),
        cộng thêm mảng "subtitles" cho chú thích / lời dẫn không có giọng. Đặt ctx.subs = false để tắt. Mỗi track phụ đề (subs: true) không chồng giờ. */
     const subsOn = ctx.subs !== false, SO = ctx.subOpts ? ctx.subOpts() : {}, subTracks = [];
-    const mkSub = (c, text, st, dur, from) => ({ id: uid(), type: 'dlg', ...(ctx.dlgDefaults ? ctx.dlgDefaults() : DLG_DEF), rx: 0, ry: 0, zi: 0, sx: 1, sy: 1, lock: true,
-      who: c ? c.name : '', nm: SO.nm !== false, anim: SO.anim || 'none', animd: .35, text, lang: ctx.lang || 'vi', voice: '', start: st, dur, ...(from ? { from } : {}) });
+    const mkSub = (c, text, st, dur, from, extra) => ({ id: uid(), type: 'dlg', ...(ctx.dlgDefaults ? ctx.dlgDefaults() : DLG_DEF), rx: 0, ry: 0, zi: 0, sx: 1, sy: 1, lock: true,
+      who: c ? c.name : '', nm: SO.nm !== false, anim: SO.anim || 'none', animd: .35, text, lang: ctx.lang || 'vi', voice: '', start: st, dur, ...(from ? { from } : {}), ...(extra || {}) });
     const putSub = it => {
       let tr = subTracks.find(t => t.items.every(x => x.start >= it.start + it.dur - 1e-6 || x.start + x.dur <= it.start + 1e-6));
       if (!tr) { tr = { id: uid(), subs: true, items: [] }; subTracks.push(tr); s.tracks.push(tr); }
       tr.items.push(it); subCount++;
     };
 
-    let ttsEnd = 0; const tts = [], subs = [];
+    let ttsEnd = 0, badScript = 0, noEn = 0, noStruct = 0; const tts = [], subs = [];
+    if (LN) {
+      /* 📚 Khung học: mỗi câu = đọc bình thường → đọc chậm → khoảng lặng nhắc lại; các lớp chữ đứng yên suốt câu (cùng \"grp\", không gắn \"from\" nên nút “Tự tạo phụ đề” không đụng tới). */
+      const L = ctx.learn, slow = L.slow !== false, rep = L.repeat !== false, sr = clampN(num(L.slowRate, .6), .3, 1);
+      let cur = 0;
+      if (L.intro !== false) {
+        const goal = String(rs.goal ?? '').trim(), gr = String(rs.grammar ?? '').trim(), txt = ['📚 ' + String(nm).slice(0, 60), (goal || gr) && '🎯 ' + (goal || gr).slice(0, 90)].filter(Boolean).join('\n');
+        putSub(mkSub(null, txt, 0, 3, null, { ...LAYER.intro, grp: 'intro' })); bump(0, 3); cur = 3.3;
+      }
+      for (const sp of rs.speech || []) {
+        const text = String(sp.text ?? '').trim();
+        if (!text) continue;
+        const c = ch(sp.who), gid = uid();
+        let voice = '';
+        if (c && LN.voices && LN.voices.length) { if (!voiceOfName.has(c.name)) voiceOfName.set(c.name, LN.voices[voiceOfName.size % LN.voices.length]); voice = voiceOfName.get(c.name); }
+        if (LN.script && !LN.script.test(text)) badScript++;
+        const lines = learnLines(sp, L), parts = L.struct !== false ? learnParts(sp) : [];
+        if (L.en !== false && !lines.some(x => x[0] === 'en')) noEn++;
+        if (L.struct !== false && !parts.length && !S_(sp.pattern)) noStruct++;
+        const d1 = ctx.estDur(text, 1), t1 = cur, t2 = t1 + d1 + (slow ? .4 : 0), d2 = slow ? ctx.estDur(text, sr) : 0;
+        const endV = slow ? t2 + d2 : t1 + d1, gap = rep ? Math.max(1.5, r2((slow ? d2 : d1) * .8)) : 0, end = r2(endV + gap), base = { type: 'tts', text, lang: ctx.lang || 'vi', voice, ch: c ? c.id : '', pitch: 1, vol: 1, grp: gid };
+        tts.push({ id: uid(), ...base, rate: 1, start: r2(t1), dur: d1 });
+        if (slow) tts.push({ id: uid(), ...base, rate: sr, start: r2(t2), dur: d2, slow: true });
+        bump(t1, d1); if (slow) bump(t2, d2);
+        if (subsOn) {
+          const span = r2(end - t1), put = (txt, o) => { if (txt) putSub(mkSub(null, txt, r2(t1), span, null, { ...o, grp: gid })); };
+          put(text, LAYER.jp);
+          for (const [k, v] of lines) put(v, LAYER[k]);
+          if (L.struct !== false) put(structBoard(sp, parts), LAYER.struct);
+          if (L.letters !== false) put(lettersBoard(sp, parts, LN), LAYER.letters);
+          if (slow || rep) {   // huy hiệu tốc độ: 🔊 → 🐢 → 🗣
+            const bd = (k, a, b) => { if (b - a > .2) putSub(mkSub(null, BADGE[k][0], r2(a), r2(b - a), null, { ...LAYER.badge, color: BADGE[k][1], grp: gid })); };
+            bd('normal', t1, t1 + d1 + (slow ? .4 : 0)); if (slow) bd('slow', t2, t2 + d2); if (rep) bd('repeat', endV, end);
+          }
+          bump(t1, span);
+        }
+        cur = end + .3; ttsEnd = cur;
+      }
+    } else
     for (const sp of [...(rs.speech || [])].sort((p, q) => num(p.start, 0) - num(q.start, 0))) {
       const text = String(sp.text ?? '').trim();
       if (!text) continue;
@@ -457,6 +623,9 @@ export function normalize(raw, cat, ctx) {
       tts.push(v); if (subsOn) subs.push(mkSub(c, text, st, dur, v.id));
       ttsEnd = st + dur + (ctx.spacing ?? .3); bump(st, dur);
     }
+    if (LN && badScript) W.push(tag + badScript + ' câu thoại không phải ' + LN.name + ' (không có ký tự ' + LN.native + ') — nên yêu cầu AI viết lại.');
+    if (LN && noEn) W.push(tag + noEn + ' câu thoại thiếu nghĩa tiếng Anh (\"en\").');
+    if (LN && noStruct) W.push(tag + noStruct + ' câu thoại thiếu cấu trúc câu (\"pattern\" / \"parts\").');
     if (tts.length) track(tts);
     for (const it of subs) putSub(it);
     {
@@ -471,6 +640,18 @@ export function normalize(raw, cat, ctx) {
       const c = sb.who !== undefined && sb.who !== null && sb.who !== '' ? ch(sb.who) : null;
       const st = Math.max(0, r2(num(sb.start, 0))), dur = Math.max(.5, r2(num(sb.dur, Math.max(1.5, text.length * .07))));
       putSub(mkSub(c, text, st, dur)); bump(st, dur);
+    }
+
+    /* 📚 Học ngôn ngữ: bảng từ vựng cuối cảnh (phụ đề không có người nói) + lưu \"vocab\" vào cảnh. */
+    if (LN) {
+      const vocab = (Array.isArray(rs.vocab) ? rs.vocab : []).map(v => ({ w: S_(v && (v.word ?? v.term ?? v.text)), r: S_(v && v.reading), en: S_(v && (v.en ?? v.english)), vi: S_(v && (v.vi ?? v.meaning)) })).filter(v => v.w);
+      vocabCount += vocab.length;
+      if (vocab.length) s.vocab = vocab.slice(0, 12);
+      if (ctx.learn.recap !== false && subsOn && vocab.length) {
+        const lines = ['📚 VOCABULARY', ...vocab.slice(0, 6).map(v => v.w + (v.r && v.r !== v.w ? ' (' + v.r + ')' : '') + ((ctx.learn.en !== false && v.en) ? ' — ' + v.en : '') + ((ctx.learn.vi && v.vi) ? ' — ' + v.vi : ''))];
+        const st = r2(ttsEnd), dur = Math.min(12, 2.5 + vocab.length * 1.6);
+        putSub(mkSub(null, lines.join('\n'), st, dur, null, { ...LAYER.recap, nm: false, grp: 'recap' })); bump(st, dur);
+      }
     }
 
     /* 😀 Biểu cảm: mỗi nhân vật một track, các khối nối tiếp không chồng giờ (giống tab Biểu cảm của Studio). */
@@ -503,6 +684,7 @@ export function normalize(raw, cat, ctx) {
     if (BEATS[beat]) s.beat = beat;
     if (ACTS[act]) s.act = act;
     if (rs.note) s.note = String(rs.note).slice(0, 300);
+    if (LN) { const g = String(rs.grammar ?? '').trim(); if (g) s.note = ((s.note ? s.note + '\n' : '') + '📐 ' + g).slice(0, 600); }
     if (Array.isArray(rs.gags) && rs.gags.length) s.gags = rs.gags.map(g => String(g).slice(0, 200)).filter(Boolean);
     scenes.push(s);
   });
@@ -513,5 +695,5 @@ export function normalize(raw, cat, ctx) {
     film = { logline: S(raw.logline, 300), genre: S(raw.genre, 60), hook: S(raw.hook, 300), conflict: S(raw.conflict, 300), twist: S(raw.twist, 300), theme: S(raw.theme, 300) };
     W.push(...checkFilm(raw, { humor: ctx.humor ?? 3 }));
   }
-  return { title: String((raw && raw.title) || '').slice(0, 80), scenes, warnings: W, film, exprCount, subCount };
+  return { title: String((raw && raw.title) || '').slice(0, 80), scenes, warnings: W, film, exprCount, subCount, vocabCount, learn: !!LN };
 }
