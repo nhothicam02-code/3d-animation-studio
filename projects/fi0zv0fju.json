@@ -1,0 +1,289 @@
+{
+ "id": "fi0zv0fju",
+ "name": "N5_ chào hỏi",
+ "created": 1796799282618,
+ "updated": 1796801163049,
+ "scenes": [
+  {
+   "id": "iuevgcfju",
+   "name": "Cảnh 1",
+   "duration": 13,
+   "bg": "#171923",
+   "cam": null,
+   "chars": [],
+   "props": [],
+   "tracks": [
+    {
+     "id": "p2omdnvg2",
+     "items": [
+      {
+       "id": "4nshppvg2",
+       "type": "tts",
+       "start": 0,
+       "text": "日本語のあいさつ",
+       "lang": "ja",
+       "voice": "edge:ja-JP-NanamiNeural",
+       "ch": "",
+       "rate": 1,
+       "pitch": 1,
+       "vol": 1,
+       "dur": 2.35,
+       "media": "t4oc41w6z",
+       "off": 0,
+       "baked": {
+        "rate": 1,
+        "pitch": 1,
+        "eng": "edge",
+        "text": "日本語のあいさつ",
+        "voice": "edge:ja-JP-NanamiNeural"
+       }
+      }
+     ]
+    },
+    {
+     "id": "arqqoe9rq",
+     "items": [
+      {
+       "id": "1n899f9rp",
+       "type": "tts",
+       "start": 2.3666666666666667,
+       "text": "にほんごのあいさつ",
+       "lang": "ja",
+       "voice": "edge:ja-JP-NanamiNeural",
+       "ch": "",
+       "rate": 1,
+       "pitch": 1,
+       "vol": 1,
+       "dur": 2.38,
+       "media": "o2hm01ady",
+       "off": 0,
+       "baked": {
+        "rate": 1,
+        "pitch": 1,
+        "eng": "edge",
+        "text": "にほんごのあいさつ",
+        "voice": "edge:ja-JP-NanamiNeural"
+       }
+      }
+     ]
+    },
+    {
+     "id": "owe7jkkzo",
+     "items": [
+      {
+       "id": "3so9uekzn",
+       "type": "tts",
+       "start": 4.7,
+       "text": "ニホンゴノアイサツ",
+       "lang": "ja",
+       "voice": "edge:ja-JP-NanamiNeural",
+       "ch": "",
+       "rate": 1,
+       "pitch": 1,
+       "vol": 1,
+       "dur": 2.47,
+       "media": "5f4yfilo1",
+       "off": 0,
+       "baked": {
+        "rate": 1,
+        "pitch": 1,
+        "eng": "edge",
+        "text": "ニホンゴノアイサツ",
+        "voice": "edge:ja-JP-NanamiNeural"
+       }
+      }
+     ]
+    },
+    {
+     "id": "wigua579q",
+     "items": [
+      {
+       "id": "g9kjrh79p",
+       "type": "tts",
+       "start": 7.2,
+       "text": "Nihongo no aisatsu",
+       "lang": "ja",
+       "voice": "edge:ja-JP-NanamiNeural",
+       "ch": "",
+       "rate": 1,
+       "pitch": 1,
+       "vol": 1,
+       "dur": 2.57,
+       "media": "k2gabq82n",
+       "off": 0,
+       "baked": {
+        "rate": 1,
+        "pitch": 1,
+        "eng": "edge",
+        "text": "Nihongo no aisatsu",
+        "voice": "edge:ja-JP-NanamiNeural"
+       }
+      }
+     ]
+    },
+    {
+     "id": "qst93yx74",
+     "items": [
+      {
+       "id": "saaewpx74",
+       "type": "dlg",
+       "start": 0.06666666666666667,
+       "rx": 0,
+       "ry": 0,
+       "zi": 0,
+       "sx": 1,
+       "sy": 1,
+       "lock": true,
+       "nm": true,
+       "anim": "none",
+       "animd": 0.35,
+       "lang": "ja",
+       "voice": "edge:ja-JP-NanamiNeural",
+       "rate": 1,
+       "pitch": 1,
+       "vol": 1,
+       "who": "Kanji + Hiragana",
+       "font": "Arial",
+       "text": "日本語のあいさつ",
+       "size": 75,
+       "color": "#ffff00",
+       "x": 51.58,
+       "y": 50.61,
+       "rot": 0,
+       "opacity": 1,
+       "dur": 10.5,
+       "bold": true
+      }
+     ]
+    },
+    {
+     "id": "xlb1blvya",
+     "items": [
+      {
+       "id": "93ysdvvya",
+       "type": "dlg",
+       "start": 2.433333333333333,
+       "rx": 0,
+       "ry": 0,
+       "zi": 0,
+       "sx": 1,
+       "sy": 1,
+       "lock": true,
+       "nm": true,
+       "anim": "none",
+       "animd": 0.35,
+       "lang": "ja",
+       "voice": "edge:ja-JP-NanamiNeural",
+       "rate": 1,
+       "pitch": 1,
+       "vol": 1,
+       "who": "Hiragana",
+       "font": "Arial",
+       "text": "にほんごのあいさつ",
+       "size": 52,
+       "color": "#ffffff",
+       "x": 38.06,
+       "y": 65.7,
+       "rot": 0,
+       "opacity": 1,
+       "dur": 8.1,
+       "bold": true
+      }
+     ]
+    },
+    {
+     "id": "h5ahtskin",
+     "items": [
+      {
+       "id": "m86ktab48",
+       "type": "dlg",
+       "start": 4.733333333333333,
+       "rx": 0,
+       "ry": 0,
+       "zi": 0,
+       "sx": 1,
+       "sy": 1,
+       "lock": true,
+       "nm": true,
+       "anim": "none",
+       "animd": 0.35,
+       "lang": "ja",
+       "voice": "edge:ja-JP-NanamiNeural",
+       "rate": 1,
+       "pitch": 1,
+       "vol": 1,
+       "who": "Katakana",
+       "font": "Arial",
+       "text": "ニホンゴノアイサツ",
+       "size": 55,
+       "color": "#ffffff",
+       "x": 38.98,
+       "y": 79.02,
+       "rot": 0,
+       "opacity": 1,
+       "dur": 5.8,
+       "bold": true
+      }
+     ]
+    },
+    {
+     "id": "h0njp3dlh",
+     "items": [
+      {
+       "id": "5mqmy2dlg",
+       "type": "dlg",
+       "start": 7.2,
+       "rx": 0,
+       "ry": 0,
+       "zi": 0,
+       "sx": 1,
+       "sy": 1,
+       "lock": true,
+       "nm": true,
+       "anim": "none",
+       "animd": 0.35,
+       "lang": "ja",
+       "voice": "edge:ja-JP-NanamiNeural",
+       "rate": 1,
+       "pitch": 1,
+       "vol": 1,
+       "who": "Romaji",
+       "font": "Arial",
+       "text": "Nihongo no aisatsu",
+       "size": 55,
+       "color": "#ffffff",
+       "x": 37.24,
+       "y": 92.59,
+       "rot": 0,
+       "opacity": 1,
+       "dur": 3.3,
+       "bold": true
+      }
+     ]
+    }
+   ],
+   "lights": [],
+   "bgt": "pano",
+   "bg2": "#5b3fa8",
+   "bga": 135,
+   "bgfit": "cover",
+   "bgz": 100,
+   "bgx": 0,
+   "bgy": 0,
+   "camk": {
+    "id": "66f8vxfq6",
+    "name": "Camera",
+    "isCam": true
+   },
+   "bgm": "lib:nga-tu-thanh-pho-hoat-hinh-3d-tuoi-sang-mx91435201z"
+  }
+ ],
+ "fmt": {
+  "aspect": "16:9",
+  "res": 1080,
+  "fps": 30,
+  "w": 1920,
+  "h": 1080
+ },
+ "genClips": {}
+}
