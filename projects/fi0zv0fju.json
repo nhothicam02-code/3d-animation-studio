@@ -2,7 +2,7 @@
  "id": "fi0zv0fju",
  "name": "N5_ chào hỏi",
  "created": 1796799282618,
- "updated": 1796806346227,
+ "updated": 1796806489637,
  "scenes": [
   {
    "id": "iuevgcfju",
@@ -385,7 +385,7 @@
      "rz": 0,
      "distance": 0,
      "decay": 2,
-     "intensity": 2.95,
+     "intensity": 4.8,
      "color2": "#666070",
      "y": 3
     }
@@ -438,7 +438,14 @@
        "id": "nt88it64t",
        "clip": "noi-chuyen-soi-noi",
        "start": 0,
-       "dur": 2.3333,
+       "dur": 2.27,
+       "loop": true
+      },
+      {
+       "id": "pol2yx2v8",
+       "clip": "dung-tho-don-trong-tam",
+       "start": 2.5,
+       "dur": 5.1,
        "loop": true
       }
      ]
