@@ -1,0 +1,784 @@
+{
+  "topic_number": 5,
+  "topic": "Số đếm và số lượng",
+  "topic_slug": "so_dem_so_luong",
+  "jlpt_level": "N4",
+  "vocabulary_count": 25,
+  "vocabulary": [
+    {
+      "id": "N4-05-001",
+      "japanese": "数量",
+      "romaji": "suuryou",
+      "hiragana": "すうりょう",
+      "katakana": "スウリョウ",
+      "kanji": "数量",
+      "english": "quantity",
+      "vietnamese": "số lượng",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "数量を確認する nghĩa là kiểm tra số lượng.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この箱の数量を確認してください。",
+          "hiragana": "このはこのすうりょうをかくにんしてください。",
+          "romaji": "Kono hako no suuryou o kakunin shite kudasai.",
+          "english": "Please check the quantity in this box.",
+          "vietnamese": "Hãy kiểm tra số lượng trong chiếc hộp này."
+        },
+        {
+          "speaker": "B",
+          "japanese": "全部で二十個あります。",
+          "hiragana": "ぜんぶでにじゅっこあります。",
+          "romaji": "Zenbu de nijukko arimasu.",
+          "english": "There are twenty in total.",
+          "vietnamese": "Tổng cộng có hai mươi cái."
+        }
+      ]
+    },
+    {
+      "id": "N4-05-002",
+      "japanese": "数値",
+      "romaji": "suuchi",
+      "hiragana": "すうち",
+      "katakana": "スウチ",
+      "kanji": "数値",
+      "english": "numerical value",
+      "vietnamese": "giá trị số",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "数値を入力してください.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この数値を入力しましたか。",
+          "hiragana": "このすうちをにゅうりょくしましたか。",
+          "romaji": "Kono suuchi o nyuuryoku shimashita ka.",
+          "english": "Did you enter this numerical value?",
+          "vietnamese": "Bạn đã nhập giá trị số này chưa?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、もう入力しました。",
+          "hiragana": "はい、もうにゅうりょくしました。",
+          "romaji": "Hai, mou nyuuryoku shimashita.",
+          "english": "Yes, I already entered it.",
+          "vietnamese": "Rồi, tôi đã nhập rồi."
+        }
+      ]
+    },
+    {
+      "id": "N4-05-003",
+      "japanese": "整数",
+      "romaji": "seisuu",
+      "hiragana": "せいすう",
+      "katakana": "セイスウ",
+      "kanji": "整数",
+      "english": "integer",
+      "vietnamese": "số nguyên",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "整数だけを使います.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "答えは整数で書きますか。",
+          "hiragana": "こたえはせいすうでかきますか。",
+          "romaji": "Kotae wa seisuu de kakimasu ka.",
+          "english": "Should I write the answer as an integer?",
+          "vietnamese": "Tôi viết đáp án bằng số nguyên nhé?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、小数は使わないでください。",
+          "hiragana": "はい、しょうすうはつかわないでください。",
+          "romaji": "Hai, shousuu wa tsukawanaide kudasai.",
+          "english": "Yes, please don't use decimals.",
+          "vietnamese": "Đúng, đừng dùng số thập phân."
+        }
+      ]
+    },
+    {
+      "id": "N4-05-004",
+      "japanese": "小数",
+      "romaji": "shousuu",
+      "hiragana": "しょうすう",
+      "katakana": "ショウスウ",
+      "kanji": "小数",
+      "english": "decimal",
+      "vietnamese": "số thập phân",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "小数で答えてもいいです.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "答えに小数を使ってもいいですか。",
+          "hiragana": "こたえにしょうすうをつかってもいいですか。",
+          "romaji": "Kotae ni shousuu o tsukattemo ii desu ka.",
+          "english": "May I use a decimal in the answer?",
+          "vietnamese": "Tôi dùng số thập phân trong đáp án được không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、そのままで大丈夫です。",
+          "hiragana": "はい、そのままでだいじょうぶです。",
+          "romaji": "Hai, sono mama de daijoubu desu.",
+          "english": "Yes, that's fine as it is.",
+          "vietnamese": "Được, cứ để như vậy cũng ổn."
+        }
+      ]
+    },
+    {
+      "id": "N4-05-005",
+      "japanese": "分数",
+      "romaji": "bunsuu",
+      "hiragana": "ぶんすう",
+      "katakana": "ブンスウ",
+      "kanji": "分数",
+      "english": "fraction",
+      "vietnamese": "phân số",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "分数を小数に直します.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この分数をどう読みますか。",
+          "hiragana": "このぶんすうをどうよみますか。",
+          "romaji": "Kono bunsuu o dou yomimasu ka.",
+          "english": "How do you read this fraction?",
+          "vietnamese": "Phân số này đọc thế nào?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "二分の一と読みます。",
+          "hiragana": "にぶんのいちとよみます。",
+          "romaji": "Nibun no ichi to yomimasu.",
+          "english": "It's read as one half.",
+          "vietnamese": "Đọc là một phần hai."
+        }
+      ]
+    },
+    {
+      "id": "N4-05-006",
+      "japanese": "割合",
+      "romaji": "wariai",
+      "hiragana": "わりあい",
+      "katakana": "ワリアイ",
+      "kanji": "割合",
+      "english": "ratio; proportion",
+      "vietnamese": "tỉ lệ",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "割合を計算します.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "参加者の割合はどのくらいですか。",
+          "hiragana": "さんかしゃのわりあいはどのくらいですか。",
+          "romaji": "Sankasha no wariai wa dono kurai desu ka.",
+          "english": "What is the proportion of participants?",
+          "vietnamese": "Tỉ lệ người tham gia là bao nhiêu?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "全体の半分ぐらいです。",
+          "hiragana": "ぜんたいのはんぶんぐらいです。",
+          "romaji": "Zentai no hanbun gurai desu.",
+          "english": "About half of the total.",
+          "vietnamese": "Khoảng một nửa tổng số."
+        }
+      ]
+    },
+    {
+      "id": "N4-05-007",
+      "japanese": "百分率",
+      "romaji": "hyakubunritsu",
+      "hiragana": "ひゃくぶんりつ",
+      "katakana": "ヒャクブンリツ",
+      "kanji": "百分率",
+      "english": "percentage",
+      "vietnamese": "phần trăm",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "百分率で表示します.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "割引の百分率はいくつですか。",
+          "hiragana": "わりびきのひゃくぶんりつはいくつですか。",
+          "romaji": "Waribiki no hyakubunritsu wa ikutsu desu ka.",
+          "english": "What is the discount percentage?",
+          "vietnamese": "Phần trăm giảm giá là bao nhiêu?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "二十パーセントです。",
+          "hiragana": "にじゅっぱーせんとです。",
+          "romaji": "Nijuppaasento desu.",
+          "english": "It's twenty percent.",
+          "vietnamese": "Là hai mươi phần trăm."
+        }
+      ]
+    },
+    {
+      "id": "N4-05-008",
+      "japanese": "平均",
+      "romaji": "heikin",
+      "hiragana": "へいきん",
+      "katakana": "ヘイキン",
+      "kanji": "平均",
+      "english": "average",
+      "vietnamese": "trung bình",
+      "word_type": "noun; suru-verb",
+      "jlpt_level": "N4",
+      "usage_note": "平均を出してください.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "クラスの平均点は何点でしたか。",
+          "hiragana": "くらすのへいきんてんはなんてんでしたか。",
+          "romaji": "Kurasu no heikinten wa nan-ten deshita ka.",
+          "english": "What was the class average score?",
+          "vietnamese": "Điểm trung bình của lớp là bao nhiêu?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "七十五点でした。",
+          "hiragana": "ななじゅうごてんでした。",
+          "romaji": "Nanajuu go-ten deshita.",
+          "english": "It was 75 points.",
+          "vietnamese": "Là 75 điểm."
+        }
+      ]
+    },
+    {
+      "id": "N4-05-009",
+      "japanese": "合計",
+      "romaji": "goukei",
+      "hiragana": "ごうけい",
+      "katakana": "ゴウケイ",
+      "kanji": "合計",
+      "english": "total; sum",
+      "vietnamese": "tổng cộng",
+      "word_type": "noun; suru-verb",
+      "jlpt_level": "N4",
+      "usage_note": "合計金額を確認します.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "合計はいくらになりますか。",
+          "hiragana": "ごうけいはいくらになりますか。",
+          "romaji": "Goukei wa ikura ni narimasu ka.",
+          "english": "How much will the total be?",
+          "vietnamese": "Tổng cộng sẽ là bao nhiêu?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "三千円になります。",
+          "hiragana": "さんぜんえんになります。",
+          "romaji": "Sanzen-en ni narimasu.",
+          "english": "It will be 3,000 yen.",
+          "vietnamese": "Sẽ là 3.000 yên."
+        }
+      ]
+    },
+    {
+      "id": "N4-05-010",
+      "japanese": "差",
+      "romaji": "sa",
+      "hiragana": "さ",
+      "katakana": "サ",
+      "kanji": "差",
+      "english": "difference",
+      "vietnamese": "hiệu; độ chênh lệch",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "二つの数の差を求めます.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "二つの数字の差はいくつですか。",
+          "hiragana": "ふたつのすうじのさはいくつですか。",
+          "romaji": "Futatsu no suuji no sa wa ikutsu desu ka.",
+          "english": "What is the difference between the two numbers?",
+          "vietnamese": "Hiệu của hai con số là bao nhiêu?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "五です。",
+          "hiragana": "ごです。",
+          "romaji": "Go desu.",
+          "english": "It's five.",
+          "vietnamese": "Là năm."
+        }
+      ]
+    },
+    {
+      "id": "N4-05-011",
+      "japanese": "倍",
+      "romaji": "bai",
+      "hiragana": "ばい",
+      "katakana": "バイ",
+      "kanji": "倍",
+      "english": "times; fold",
+      "vietnamese": "lần; gấp",
+      "word_type": "counter; noun",
+      "jlpt_level": "N4",
+      "usage_note": "二倍になりました.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "去年の二倍売れました。",
+          "hiragana": "きょねんのにばいうれました。",
+          "romaji": "Kyonen no nibai uremashita.",
+          "english": "We sold twice as much as last year.",
+          "vietnamese": "Đã bán được gấp đôi năm ngoái."
+        },
+        {
+          "speaker": "B",
+          "japanese": "すごいですね。",
+          "hiragana": "すごいですね。",
+          "romaji": "Sugoi desu ne.",
+          "english": "That's amazing.",
+          "vietnamese": "Tuyệt thật nhỉ."
+        }
+      ]
+    },
+    {
+      "id": "N4-05-012",
+      "japanese": "半分",
+      "romaji": "hanbun",
+      "hiragana": "はんぶん",
+      "katakana": "ハンブン",
+      "kanji": "半分",
+      "english": "half",
+      "vietnamese": "một nửa",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "ケーキを半分にします.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "ケーキを半分に切ってください。",
+          "hiragana": "けーきをはんぶんにきってください。",
+          "romaji": "Keeki o hanbun ni kitte kudasai.",
+          "english": "Please cut the cake in half.",
+          "vietnamese": "Hãy cắt chiếc bánh làm đôi."
+        },
+        {
+          "speaker": "B",
+          "japanese": "わかりました。",
+          "hiragana": "わかりました。",
+          "romaji": "Wakarimashita.",
+          "english": "Certainly.",
+          "vietnamese": "Tôi hiểu rồi."
+        }
+      ]
+    },
+    {
+      "id": "N4-05-013",
+      "japanese": "少量",
+      "romaji": "shouryou",
+      "hiragana": "しょうりょう",
+      "katakana": "ショウリョウ",
+      "kanji": "少量",
+      "english": "small amount",
+      "vietnamese": "lượng nhỏ",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "少量の水を加えます.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "塩を少量入れてください。",
+          "hiragana": "しおをしょうりょういれてください。",
+          "romaji": "Shio o shouryou irete kudasai.",
+          "english": "Please add a small amount of salt.",
+          "vietnamese": "Hãy cho một lượng nhỏ muối vào."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、少しだけ入れます。",
+          "hiragana": "はい、すこしだけいれます。",
+          "romaji": "Hai, sukoshi dake iremasu.",
+          "english": "Okay, I'll add just a little.",
+          "vietnamese": "Vâng, tôi chỉ cho một chút thôi."
+        }
+      ]
+    },
+    {
+      "id": "N4-05-014",
+      "japanese": "大量",
+      "romaji": "tairyou",
+      "hiragana": "たいりょう",
+      "katakana": "タイリョウ",
+      "kanji": "大量",
+      "english": "large quantity",
+      "vietnamese": "số lượng lớn",
+      "word_type": "noun; na-adjective",
+      "jlpt_level": "N4",
+      "usage_note": "大量の商品が届きました.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "倉庫に商品が大量に届きました。",
+          "hiragana": "そうこにしょうひんがたいりょうにとどきました。",
+          "romaji": "Souko ni shouhin ga tairyou ni todokimashita.",
+          "english": "A large quantity of goods arrived at the warehouse.",
+          "vietnamese": "Một lượng lớn hàng hóa đã được chuyển đến kho."
+        },
+        {
+          "speaker": "B",
+          "japanese": "早く整理しましょう。",
+          "hiragana": "はやくせいりしましょう。",
+          "romaji": "Hayaku seiri shimashou.",
+          "english": "Let's organize them quickly.",
+          "vietnamese": "Chúng ta sắp xếp nhanh thôi."
+        }
+      ]
+    },
+    {
+      "id": "N4-05-015",
+      "japanese": "数える",
+      "romaji": "kazoeru",
+      "hiragana": "かぞえる",
+      "katakana": "カゾエル",
+      "kanji": "数える",
+      "english": "to count",
+      "vietnamese": "đếm",
+      "word_type": "verb",
+      "jlpt_level": "N4",
+      "usage_note": "一つずつ数えてください.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この箱の中身を数えてください。",
+          "hiragana": "このはこのなかみをかぞえてください。",
+          "romaji": "Kono hako no nakami o kazoete kudasai.",
+          "english": "Please count what's inside this box.",
+          "vietnamese": "Hãy đếm đồ bên trong chiếc hộp này."
+        },
+        {
+          "speaker": "B",
+          "japanese": "一つずつ数えます。",
+          "hiragana": "ひとつずつかぞえます。",
+          "romaji": "Hitotsu zutsu kazoemasu.",
+          "english": "I'll count them one by one.",
+          "vietnamese": "Tôi sẽ đếm từng cái một."
+        }
+      ]
+    },
+    {
+      "id": "N4-05-016",
+      "japanese": "数え方",
+      "romaji": "kazoekata",
+      "hiragana": "かぞえかた",
+      "katakana": "カゾエカタ",
+      "kanji": "数え方",
+      "english": "way of counting",
+      "vietnamese": "cách đếm",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "物によって数え方が違います.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "日本語の数え方は難しいですか。",
+          "hiragana": "にほんごのかぞえかたはむずかしいですか。",
+          "romaji": "Nihongo no kazoekata wa muzukashii desu ka.",
+          "english": "Is counting in Japanese difficult?",
+          "vietnamese": "Cách đếm trong tiếng Nhật có khó không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "物によって変わるので少し難しいです。",
+          "hiragana": "ものによってかわるのですこしむずかしいです。",
+          "romaji": "Mono ni yotte kawaru node sukoshi muzukashii desu.",
+          "english": "It's a little difficult because it changes depending on the object.",
+          "vietnamese": "Hơi khó vì thay đổi tùy theo đồ vật."
+        }
+      ]
+    },
+    {
+      "id": "N4-05-017",
+      "japanese": "何個",
+      "romaji": "nanko",
+      "hiragana": "なんこ",
+      "katakana": "ナンコ",
+      "kanji": "何個",
+      "english": "how many (small objects)",
+      "vietnamese": "bao nhiêu cái",
+      "word_type": "counter expression",
+      "jlpt_level": "N4",
+      "usage_note": "りんごは何個ありますか.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "りんごは何個ありますか。",
+          "hiragana": "りんごはなんこありますか。",
+          "romaji": "Ringo wa nanko arimasu ka.",
+          "english": "How many apples are there?",
+          "vietnamese": "Có bao nhiêu quả táo?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "六個あります。",
+          "hiragana": "ろっこあります。",
+          "romaji": "Rokko arimasu.",
+          "english": "There are six.",
+          "vietnamese": "Có sáu quả."
+        }
+      ]
+    },
+    {
+      "id": "N4-05-018",
+      "japanese": "何枚",
+      "romaji": "nanmai",
+      "hiragana": "なんまい",
+      "katakana": "ナンマイ",
+      "kanji": "何枚",
+      "english": "how many (flat objects)",
+      "vietnamese": "bao nhiêu tờ; bao nhiêu chiếc",
+      "word_type": "counter expression",
+      "jlpt_level": "N4",
+      "usage_note": "紙は何枚必要ですか.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "コピー用紙は何枚必要ですか。",
+          "hiragana": "こぴーようしはなんまいひつようですか。",
+          "romaji": "Kopii youshi wa nanmai hitsuyou desu ka.",
+          "english": "How many sheets of copy paper do we need?",
+          "vietnamese": "Chúng ta cần bao nhiêu tờ giấy in?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "三十枚お願いします。",
+          "hiragana": "さんじゅうまいおねがいします。",
+          "romaji": "Sanjuu-mai onegaishimasu.",
+          "english": "Thirty sheets, please.",
+          "vietnamese": "Làm ơn cho ba mươi tờ."
+        }
+      ]
+    },
+    {
+      "id": "N4-05-019",
+      "japanese": "何本",
+      "romaji": "nanbon",
+      "hiragana": "なんぼん",
+      "katakana": "ナンボン",
+      "kanji": "何本",
+      "english": "how many (long objects)",
+      "vietnamese": "bao nhiêu cây; bao nhiêu chai",
+      "word_type": "counter expression",
+      "jlpt_level": "N4",
+      "usage_note": "ペンを何本買いますか.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "ペンを何本買いますか。",
+          "hiragana": "ぺんをなんぼんかいますか。",
+          "romaji": "Pen o nanbon kaimasu ka.",
+          "english": "How many pens will you buy?",
+          "vietnamese": "Bạn sẽ mua bao nhiêu cây bút?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "五本買います。",
+          "hiragana": "ごほんかいます。",
+          "romaji": "Gohon kaimasu.",
+          "english": "I'll buy five.",
+          "vietnamese": "Tôi sẽ mua năm cây."
+        }
+      ]
+    },
+    {
+      "id": "N4-05-020",
+      "japanese": "何冊",
+      "romaji": "nansatsu",
+      "hiragana": "なんさつ",
+      "katakana": "ナンサツ",
+      "kanji": "何冊",
+      "english": "how many (books)",
+      "vietnamese": "bao nhiêu quyển",
+      "word_type": "counter expression",
+      "jlpt_level": "N4",
+      "usage_note": "本を何冊読みましたか.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今月は本を何冊読みましたか。",
+          "hiragana": "こんげつはほんをなんさつよみましたか。",
+          "romaji": "Kongetsu wa hon o nansatsu yomimashita ka.",
+          "english": "How many books did you read this month?",
+          "vietnamese": "Tháng này bạn đã đọc bao nhiêu quyển sách?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "三冊読みました。",
+          "hiragana": "さんさつよみました。",
+          "romaji": "Sansatsu yomimashita.",
+          "english": "I read three books.",
+          "vietnamese": "Tôi đã đọc ba quyển."
+        }
+      ]
+    },
+    {
+      "id": "N4-05-021",
+      "japanese": "何匹",
+      "romaji": "nanbiki",
+      "hiragana": "なんびき",
+      "katakana": "ナンビキ",
+      "kanji": "何匹",
+      "english": "how many (small animals)",
+      "vietnamese": "bao nhiêu con",
+      "word_type": "counter expression",
+      "jlpt_level": "N4",
+      "usage_note": "猫を何匹飼っていますか.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "家で猫を何匹飼っていますか。",
+          "hiragana": "いえでねこをなんびきかっていますか。",
+          "romaji": "Ie de neko o nanbiki katte imasu ka.",
+          "english": "How many cats do you keep at home?",
+          "vietnamese": "Bạn nuôi bao nhiêu con mèo ở nhà?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "二匹飼っています。",
+          "hiragana": "にひきかっています。",
+          "romaji": "Nihiki katte imasu.",
+          "english": "I have two cats.",
+          "vietnamese": "Tôi nuôi hai con."
+        }
+      ]
+    },
+    {
+      "id": "N4-05-022",
+      "japanese": "何台",
+      "romaji": "nandai",
+      "hiragana": "なんだい",
+      "katakana": "ナンダイ",
+      "kanji": "何台",
+      "english": "how many (machines or vehicles)",
+      "vietnamese": "bao nhiêu chiếc máy; xe",
+      "word_type": "counter expression",
+      "jlpt_level": "N4",
+      "usage_note": "車は何台ありますか.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "駐車場に車は何台ありますか。",
+          "hiragana": "ちゅうしゃじょうにくるまはなんだいありますか。",
+          "romaji": "Chuushajou ni kuruma wa nandai arimasu ka.",
+          "english": "How many cars are in the parking lot?",
+          "vietnamese": "Có bao nhiêu chiếc xe trong bãi đỗ?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "十台あります。",
+          "hiragana": "じゅうだいあります。",
+          "romaji": "Juudai arimasu.",
+          "english": "There are ten cars.",
+          "vietnamese": "Có mười chiếc."
+        }
+      ]
+    },
+    {
+      "id": "N4-05-023",
+      "japanese": "何人",
+      "romaji": "nannin",
+      "hiragana": "なんにん",
+      "katakana": "ナンニン",
+      "kanji": "何人",
+      "english": "how many people",
+      "vietnamese": "bao nhiêu người",
+      "word_type": "counter expression",
+      "jlpt_level": "N4",
+      "usage_note": "会議に何人来ますか.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "会議に何人来ますか。",
+          "hiragana": "かいぎになんにんきますか。",
+          "romaji": "Kaigi ni nannin kimasu ka.",
+          "english": "How many people will come to the meeting?",
+          "vietnamese": "Có bao nhiêu người đến cuộc họp?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "八人来る予定です。",
+          "hiragana": "はちにんくるよていです。",
+          "romaji": "Hachinin kuru yotei desu.",
+          "english": "Eight people are expected.",
+          "vietnamese": "Dự kiến có tám người."
+        }
+      ]
+    },
+    {
+      "id": "N4-05-024",
+      "japanese": "何回",
+      "romaji": "nankai",
+      "hiragana": "なんかい",
+      "katakana": "ナンカイ",
+      "kanji": "何回",
+      "english": "how many times",
+      "vietnamese": "bao nhiêu lần",
+      "word_type": "counter expression",
+      "jlpt_level": "N4",
+      "usage_note": "この映画を何回見ましたか.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この映画を何回見ましたか。",
+          "hiragana": "このえいがをなんかいみましたか。",
+          "romaji": "Kono eiga o nankai mimashita ka.",
+          "english": "How many times have you watched this movie?",
+          "vietnamese": "Bạn đã xem bộ phim này bao nhiêu lần?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "三回見ました。",
+          "hiragana": "さんかいみました。",
+          "romaji": "Sankai mimashita.",
+          "english": "I've watched it three times.",
+          "vietnamese": "Tôi đã xem ba lần."
+        }
+      ]
+    },
+    {
+      "id": "N4-05-025",
+      "japanese": "数十",
+      "romaji": "suujuu",
+      "hiragana": "すうじゅう",
+      "katakana": "スウジュウ",
+      "kanji": "数十",
+      "english": "several tens",
+      "vietnamese": "vài chục",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "数十人が参加しました.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "参加者は数十人いました。",
+          "hiragana": "さんかしゃはすうじゅうにんいました。",
+          "romaji": "Sankasha wa suujuunin imashita.",
+          "english": "There were several dozen participants.",
+          "vietnamese": "Có vài chục người tham gia."
+        },
+        {
+          "speaker": "B",
+          "japanese": "思ったより多いですね。",
+          "hiragana": "おもったよりおおいですね。",
+          "romaji": "Omotta yori ooi desu ne.",
+          "english": "That's more than I expected.",
+          "vietnamese": "Nhiều hơn tôi nghĩ nhỉ."
+        }
+      ]
+    }
+  ]
+}

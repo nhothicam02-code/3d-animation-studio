@@ -1,0 +1,784 @@
+{
+  "topic_number": 12,
+  "topic": "Quần áo và phụ kiện",
+  "topic_slug": "quan_ao_phu_kien",
+  "jlpt_level": "N4",
+  "vocabulary_count": 25,
+  "vocabulary": [
+    {
+      "id": "N4-12-001",
+      "japanese": "衣類",
+      "romaji": "irui",
+      "hiragana": "いるい",
+      "katakana": "イルイ",
+      "kanji": "衣類",
+      "english": "clothing; garments",
+      "vietnamese": "quần áo; trang phục",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "季節に合った衣類を選びます。",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "季節に合った衣類を選びます。",
+          "romaji": "Kisetsu ni atta irui o erabimasu.",
+          "hiragana": "きせつにあったいるいをえらびます。",
+          "english": "I choose clothes suitable for the season.",
+          "vietnamese": "Tôi chọn trang phục phù hợp với mùa."
+        },
+        {
+          "speaker": "客",
+          "japanese": "季節に合った衣類を選びます。",
+          "romaji": "irui",
+          "hiragana": "いるい",
+          "english": "clothing; garments",
+          "vietnamese": "quần áo; trang phục"
+        }
+      ]
+    },
+    {
+      "id": "N4-12-002",
+      "japanese": "上着",
+      "romaji": "uwagi",
+      "hiragana": "うわぎ",
+      "katakana": "ウワギ",
+      "kanji": "上着",
+      "english": "jacket; outerwear",
+      "vietnamese": "áo khoác ngoài",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "寒いので上着を着てください。",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "寒いので上着を着てください。",
+          "romaji": "さむいのでうわぎをきてください。",
+          "hiragana": "さむいのでうわぎをきてください。",
+          "english": "Please put on a jacket because it's cold.",
+          "vietnamese": "Trời lạnh nên hãy mặc áo khoác."
+        },
+        {
+          "speaker": "客",
+          "japanese": "寒いので上着を着てください。",
+          "romaji": "uwagi",
+          "hiragana": "うわぎ",
+          "english": "jacket; outerwear",
+          "vietnamese": "áo khoác ngoài"
+        }
+      ]
+    },
+    {
+      "id": "N4-12-003",
+      "japanese": "下着",
+      "romaji": "shitagi",
+      "hiragana": "したぎ",
+      "katakana": "シタギ",
+      "kanji": "下着",
+      "english": "underwear",
+      "vietnamese": "đồ lót",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "旅行の前に下着を準備しました。",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "旅行の前に下着を準備しました。",
+          "romaji": "りょこうのまえにしたぎをじゅんびしました。",
+          "hiragana": "りょこうのまえにしたぎをじゅんびしました。",
+          "english": "I prepared underwear before the trip.",
+          "vietnamese": "Tôi đã chuẩn bị đồ lót trước chuyến đi."
+        },
+        {
+          "speaker": "客",
+          "japanese": "旅行の前に下着を準備しました。",
+          "romaji": "shitagi",
+          "hiragana": "したぎ",
+          "english": "underwear",
+          "vietnamese": "đồ lót"
+        }
+      ]
+    },
+    {
+      "id": "N4-12-004",
+      "japanese": "袖",
+      "romaji": "sode",
+      "hiragana": "そで",
+      "katakana": "ソデ",
+      "kanji": "袖",
+      "english": "sleeve",
+      "vietnamese": "tay áo",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "このシャツは袖が長いです。",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "このシャツは袖が長いです。",
+          "romaji": "このしゃつはそでがながいです。",
+          "hiragana": "このしゃつはそでがながいです。",
+          "english": "The sleeves of this shirt are long.",
+          "vietnamese": "Tay áo sơ mi này dài."
+        },
+        {
+          "speaker": "客",
+          "japanese": "このシャツは袖が長いです。",
+          "romaji": "sode",
+          "hiragana": "そで",
+          "english": "sleeve",
+          "vietnamese": "tay áo"
+        }
+      ]
+    },
+    {
+      "id": "N4-12-005",
+      "japanese": "襟",
+      "romaji": "eri",
+      "hiragana": "えり",
+      "katakana": "エリ",
+      "kanji": "襟",
+      "english": "collar",
+      "vietnamese": "cổ áo",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "襟に汚れが付いています。",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "襟に汚れが付いています。",
+          "romaji": "えりによごれがついています。",
+          "hiragana": "えりによごれがついています。",
+          "english": "There is a stain on the collar.",
+          "vietnamese": "Cổ áo bị dính bẩn."
+        },
+        {
+          "speaker": "客",
+          "japanese": "襟に汚れが付いています。",
+          "romaji": "eri",
+          "hiragana": "えり",
+          "english": "collar",
+          "vietnamese": "cổ áo"
+        }
+      ]
+    },
+    {
+      "id": "N4-12-006",
+      "japanese": "模様",
+      "romaji": "moyou",
+      "hiragana": "もよう",
+      "katakana": "モヨウ",
+      "kanji": "模様",
+      "english": "pattern; design",
+      "vietnamese": "hoa văn; họa tiết",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "花の模様が気に入りました。",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "花の模様が気に入りました。",
+          "romaji": "はなのもようがきにいりました。",
+          "hiragana": "はなのもようがきにいりました。",
+          "english": "I like the floral pattern.",
+          "vietnamese": "Tôi thích họa tiết hoa."
+        },
+        {
+          "speaker": "客",
+          "japanese": "花の模様が気に入りました。",
+          "romaji": "moyou",
+          "hiragana": "もよう",
+          "english": "pattern; design",
+          "vietnamese": "hoa văn; họa tiết"
+        }
+      ]
+    },
+    {
+      "id": "N4-12-007",
+      "japanese": "無地",
+      "romaji": "muji",
+      "hiragana": "むじ",
+      "katakana": "ムジ",
+      "kanji": "無地",
+      "english": "plain; solid-colored",
+      "vietnamese": "trơn; không họa tiết",
+      "word_type": "名詞・な形容詞",
+      "jlpt_level": "N4",
+      "usage_note": "無地のシャツを探しています。",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "無地のシャツを探しています。",
+          "romaji": "むじのしゃつをさがしています。",
+          "hiragana": "むじのしゃつをさがしています。",
+          "english": "I'm looking for a plain shirt.",
+          "vietnamese": "Tôi đang tìm một chiếc áo sơ mi trơn."
+        },
+        {
+          "speaker": "客",
+          "japanese": "無地のシャツを探しています。",
+          "romaji": "muji",
+          "hiragana": "むじ",
+          "english": "plain; solid-colored",
+          "vietnamese": "trơn; không họa tiết"
+        }
+      ]
+    },
+    {
+      "id": "N4-12-008",
+      "japanese": "柄",
+      "romaji": "gara",
+      "hiragana": "がら",
+      "katakana": "ガラ",
+      "kanji": "柄",
+      "english": "pattern; print",
+      "vietnamese": "kiểu hoa văn",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "この柄は若い人に人気です。",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "この柄は若い人に人気です。",
+          "romaji": "このがらはわかいひとににんきです。",
+          "hiragana": "このがらはわかいひとににんきです。",
+          "english": "This pattern is popular with young people.",
+          "vietnamese": "Kiểu hoa văn này được giới trẻ ưa chuộng."
+        },
+        {
+          "speaker": "客",
+          "japanese": "この柄は若い人に人気です。",
+          "romaji": "gara",
+          "hiragana": "がら",
+          "english": "pattern; print",
+          "vietnamese": "kiểu hoa văn"
+        }
+      ]
+    },
+    {
+      "id": "N4-12-009",
+      "japanese": "綿",
+      "romaji": "men",
+      "hiragana": "めん",
+      "katakana": "メン",
+      "kanji": "綿",
+      "english": "cotton",
+      "vietnamese": "vải cotton; bông",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "綿の服は肌にやさしいです。",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "綿の服は肌にやさしいです。",
+          "romaji": "めんのふくははだにやさしいです。",
+          "hiragana": "めんのふくははだにやさしいです。",
+          "english": "Cotton clothes are gentle on the skin.",
+          "vietnamese": "Quần áo cotton dịu nhẹ với da."
+        },
+        {
+          "speaker": "客",
+          "japanese": "綿の服は肌にやさしいです。",
+          "romaji": "men",
+          "hiragana": "めん",
+          "english": "cotton",
+          "vietnamese": "vải cotton; bông"
+        }
+      ]
+    },
+    {
+      "id": "N4-12-010",
+      "japanese": "毛",
+      "romaji": "ke",
+      "hiragana": "け",
+      "katakana": "ケ",
+      "kanji": "毛",
+      "english": "wool; hair; fur",
+      "vietnamese": "len; lông",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "このセーターは毛でできています。",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "このセーターは毛でできています。",
+          "romaji": "このせーたーはけでできています。",
+          "hiragana": "このせーたーはけでできています。",
+          "english": "This sweater is made of wool.",
+          "vietnamese": "Chiếc áo len này được làm từ len."
+        },
+        {
+          "speaker": "客",
+          "japanese": "このセーターは毛でできています。",
+          "romaji": "ke",
+          "hiragana": "け",
+          "english": "wool; hair; fur",
+          "vietnamese": "len; lông"
+        }
+      ]
+    },
+    {
+      "id": "N4-12-011",
+      "japanese": "革",
+      "romaji": "kawa",
+      "hiragana": "かわ",
+      "katakana": "カワ",
+      "kanji": "革",
+      "english": "leather",
+      "vietnamese": "da thuộc",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "革のかばんは長く使えます。",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "革のかばんは長く使えます。",
+          "romaji": "かわのかばんはながくつかえます。",
+          "hiragana": "かわのかばんはながくつかえます。",
+          "english": "A leather bag can be used for a long time.",
+          "vietnamese": "Túi da có thể sử dụng lâu dài."
+        },
+        {
+          "speaker": "客",
+          "japanese": "革のかばんは長く使えます。",
+          "romaji": "kawa",
+          "hiragana": "かわ",
+          "english": "leather",
+          "vietnamese": "da thuộc"
+        }
+      ]
+    },
+    {
+      "id": "N4-12-012",
+      "japanese": "靴下",
+      "romaji": "kutsushita",
+      "hiragana": "くつした",
+      "katakana": "クツシタ",
+      "kanji": "靴下",
+      "english": "socks",
+      "vietnamese": "tất; vớ",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "新しい靴下を三足買いました。",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "新しい靴下を三足買いました。",
+          "romaji": "あたらしいくつしたをさんぞくかいました。",
+          "hiragana": "あたらしいくつしたをさんぞくかいました。",
+          "english": "I bought three pairs of new socks.",
+          "vietnamese": "Tôi đã mua ba đôi tất mới."
+        },
+        {
+          "speaker": "客",
+          "japanese": "新しい靴下を三足買いました。",
+          "romaji": "kutsushita",
+          "hiragana": "くつした",
+          "english": "socks",
+          "vietnamese": "tất; vớ"
+        }
+      ]
+    },
+    {
+      "id": "N4-12-013",
+      "japanese": "手袋",
+      "romaji": "tebukuro",
+      "hiragana": "てぶくろ",
+      "katakana": "テブクロ",
+      "kanji": "手袋",
+      "english": "gloves",
+      "vietnamese": "găng tay",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "外は寒いので手袋をします。",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "外は寒いので手袋をします。",
+          "romaji": "そとはさむいのでてぶくろをします。",
+          "hiragana": "そとはさむいのでてぶくろをします。",
+          "english": "I'll wear gloves because it's cold outside.",
+          "vietnamese": "Bên ngoài lạnh nên tôi sẽ đeo găng tay."
+        },
+        {
+          "speaker": "客",
+          "japanese": "外は寒いので手袋をします。",
+          "romaji": "tebukuro",
+          "hiragana": "てぶくろ",
+          "english": "gloves",
+          "vietnamese": "găng tay"
+        }
+      ]
+    },
+    {
+      "id": "N4-12-014",
+      "japanese": "帽子",
+      "romaji": "boushi",
+      "hiragana": "ぼうし",
+      "katakana": "ボウシ",
+      "kanji": "帽子",
+      "english": "hat; cap",
+      "vietnamese": "mũ; nón",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "日差しが強いので帽子をかぶります。",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "日差しが強いので帽子をかぶります。",
+          "romaji": "ひざしがつよいのでぼうしをかぶります。",
+          "hiragana": "ひざしがつよいのでぼうしをかぶります。",
+          "english": "I'll wear a hat because the sun is strong.",
+          "vietnamese": "Nắng gắt nên tôi sẽ đội mũ."
+        },
+        {
+          "speaker": "客",
+          "japanese": "日差しが強いので帽子をかぶります。",
+          "romaji": "boushi",
+          "hiragana": "ぼうし",
+          "english": "hat; cap",
+          "vietnamese": "mũ; nón"
+        }
+      ]
+    },
+    {
+      "id": "N4-12-015",
+      "japanese": "ベルト",
+      "romaji": "beruto",
+      "hiragana": "べると",
+      "katakana": "ベルト",
+      "kanji": "ベルト",
+      "english": "belt",
+      "vietnamese": "thắt lưng",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "ズボンに合うベルトを選びました。",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "ズボンに合うベルトを選びました。",
+          "romaji": "ずぼんにあうべるとをえらびました。",
+          "hiragana": "ずぼんにあうべるとをえらびました。",
+          "english": "I chose a belt that matches my trousers.",
+          "vietnamese": "Tôi đã chọn thắt lưng hợp với quần."
+        },
+        {
+          "speaker": "客",
+          "japanese": "ズボンに合うベルトを選びました。",
+          "romaji": "beruto",
+          "hiragana": "べると",
+          "english": "belt",
+          "vietnamese": "thắt lưng"
+        }
+      ]
+    },
+    {
+      "id": "N4-12-016",
+      "japanese": "ネクタイ",
+      "romaji": "nekタイ",
+      "hiragana": "ねくたい",
+      "katakana": "ネクタイ",
+      "kanji": "ネクタイ",
+      "english": "necktie",
+      "vietnamese": "cà vạt",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "面接にはネクタイをして行きます。",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "面接にはネクタイをして行きます。",
+          "romaji": "めんせつにはねくたいをしていきます。",
+          "hiragana": "めんせつにはねくたいをしていきます。",
+          "english": "I'll wear a tie to the interview.",
+          "vietnamese": "Tôi sẽ đeo cà vạt khi đi phỏng vấn."
+        },
+        {
+          "speaker": "客",
+          "japanese": "面接にはネクタイをして行きます。",
+          "romaji": "nekタイ",
+          "hiragana": "ねくたい",
+          "english": "necktie",
+          "vietnamese": "cà vạt"
+        }
+      ]
+    },
+    {
+      "id": "N4-12-017",
+      "japanese": "スカーフ",
+      "romaji": "sukaafu",
+      "hiragana": "すかーふ",
+      "katakana": "スカーフ",
+      "kanji": "スカーフ",
+      "english": "scarf",
+      "vietnamese": "khăn quàng cổ",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "母に赤いスカーフを贈りました。",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "母に赤いスカーフを贈りました。",
+          "romaji": "ははにあかいすかーふをおくりました。",
+          "hiragana": "ははにあかいすかーふをおくりました。",
+          "english": "I gave my mother a red scarf.",
+          "vietnamese": "Tôi đã tặng mẹ một chiếc khăn quàng đỏ."
+        },
+        {
+          "speaker": "客",
+          "japanese": "母に赤いスカーフを贈りました。",
+          "romaji": "sukaafu",
+          "hiragana": "すかーふ",
+          "english": "scarf",
+          "vietnamese": "khăn quàng cổ"
+        }
+      ]
+    },
+    {
+      "id": "N4-12-018",
+      "japanese": "アクセサリー",
+      "romaji": "akusesarii",
+      "hiragana": "あくせさりー",
+      "katakana": "アクセサリー",
+      "kanji": "アクセサリー",
+      "english": "accessories",
+      "vietnamese": "phụ kiện",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "アクセサリーは別の棚にあります。",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "アクセサリーは別の棚にあります。",
+          "romaji": "あくせさりーはべつのたなにあります。",
+          "hiragana": "あくせさりーはべつのたなにあります。",
+          "english": "The accessories are on a different shelf.",
+          "vietnamese": "Phụ kiện nằm ở kệ khác."
+        },
+        {
+          "speaker": "客",
+          "japanese": "アクセサリーは別の棚にあります。",
+          "romaji": "akusesarii",
+          "hiragana": "あくせさりー",
+          "english": "accessories",
+          "vietnamese": "phụ kiện"
+        }
+      ]
+    },
+    {
+      "id": "N4-12-019",
+      "japanese": "指輪",
+      "romaji": "yubiwa",
+      "hiragana": "ゆびわ",
+      "katakana": "ユビワ",
+      "kanji": "指輪",
+      "english": "ring",
+      "vietnamese": "nhẫn",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "誕生日に指輪をもらいました。",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "誕生日に指輪をもらいました。",
+          "romaji": "たんじょうびにゆびわをもらいました。",
+          "hiragana": "たんじょうびにゆびわをもらいました。",
+          "english": "I received a ring for my birthday.",
+          "vietnamese": "Tôi được tặng một chiếc nhẫn vào sinh nhật."
+        },
+        {
+          "speaker": "客",
+          "japanese": "誕生日に指輪をもらいました。",
+          "romaji": "yubiwa",
+          "hiragana": "ゆびわ",
+          "english": "ring",
+          "vietnamese": "nhẫn"
+        }
+      ]
+    },
+    {
+      "id": "N4-12-020",
+      "japanese": "腕時計",
+      "romaji": "udedokei",
+      "hiragana": "うでどけい",
+      "katakana": "ウデドケイ",
+      "kanji": "腕時計",
+      "english": "wristwatch",
+      "vietnamese": "đồng hồ đeo tay",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "この腕時計は父のものです。",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "この腕時計は父のものです。",
+          "romaji": "このうでどけいはちちのものです。",
+          "hiragana": "このうでどけいはちちのものです。",
+          "english": "This wristwatch belongs to my father.",
+          "vietnamese": "Chiếc đồng hồ này là của bố tôi."
+        },
+        {
+          "speaker": "客",
+          "japanese": "この腕時計は父のものです。",
+          "romaji": "udedokei",
+          "hiragana": "うでどけい",
+          "english": "wristwatch",
+          "vietnamese": "đồng hồ đeo tay"
+        }
+      ]
+    },
+    {
+      "id": "N4-12-021",
+      "japanese": "ピアス",
+      "romaji": "piasu",
+      "hiragana": "ぴあす",
+      "katakana": "ピアス",
+      "kanji": "ピアス",
+      "english": "piercing earrings",
+      "vietnamese": "khuyên tai xỏ lỗ",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "小さなピアスを買いました。",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "小さなピアスを買いました。",
+          "romaji": "ちいさなぴあすをかいました。",
+          "hiragana": "ちいさなぴあすをかいました。",
+          "english": "I bought small earrings.",
+          "vietnamese": "Tôi đã mua đôi khuyên tai nhỏ."
+        },
+        {
+          "speaker": "客",
+          "japanese": "小さなピアスを買いました。",
+          "romaji": "piasu",
+          "hiragana": "ぴあす",
+          "english": "piercing earrings",
+          "vietnamese": "khuyên tai xỏ lỗ"
+        }
+      ]
+    },
+    {
+      "id": "N4-12-022",
+      "japanese": "長袖",
+      "romaji": "nagasode",
+      "hiragana": "ながそで",
+      "katakana": "ナガソデ",
+      "kanji": "長袖",
+      "english": "long sleeves; long-sleeved",
+      "vietnamese": "tay dài; áo dài tay",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "今日は長袖の服がいいです。",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "今日は長袖の服がいいです。",
+          "romaji": "きょうはながそでのふくがいいです。",
+          "hiragana": "きょうはながそでのふくがいいです。",
+          "english": "Long-sleeved clothes are best today.",
+          "vietnamese": "Hôm nay mặc đồ dài tay thì hợp."
+        },
+        {
+          "speaker": "客",
+          "japanese": "今日は長袖の服がいいです。",
+          "romaji": "nagasode",
+          "hiragana": "ながそで",
+          "english": "long sleeves; long-sleeved",
+          "vietnamese": "tay dài; áo dài tay"
+        }
+      ]
+    },
+    {
+      "id": "N4-12-023",
+      "japanese": "半袖",
+      "romaji": "hansode",
+      "hiragana": "はんそで",
+      "katakana": "ハンソデ",
+      "kanji": "半袖",
+      "english": "short sleeves; short-sleeved",
+      "vietnamese": "tay ngắn; áo ngắn tay",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "夏は半袖をよく着ます。",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "夏は半袖をよく着ます。",
+          "romaji": "なつははんそでをよくきます。",
+          "hiragana": "なつははんそでをよくきます。",
+          "english": "I often wear short sleeves in summer.",
+          "vietnamese": "Mùa hè tôi thường mặc áo ngắn tay."
+        },
+        {
+          "speaker": "客",
+          "japanese": "夏は半袖をよく着ます。",
+          "romaji": "hansode",
+          "hiragana": "はんそで",
+          "english": "short sleeves; short-sleeved",
+          "vietnamese": "tay ngắn; áo ngắn tay"
+        }
+      ]
+    },
+    {
+      "id": "N4-12-024",
+      "japanese": "着替える",
+      "romaji": "kigaeru",
+      "hiragana": "きがえる",
+      "katakana": "キガエル",
+      "kanji": "着替える",
+      "english": "to change clothes",
+      "vietnamese": "thay quần áo",
+      "word_type": "一段動詞",
+      "jlpt_level": "N4",
+      "usage_note": "家に帰ったらすぐ着替えます。",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "家に帰ったらすぐ着替えます。",
+          "romaji": "いえにかえったらすぐきがえます。",
+          "hiragana": "いえにかえったらすぐきがえます。",
+          "english": "I'll change clothes as soon as I get home.",
+          "vietnamese": "Về nhà là tôi thay quần áo ngay."
+        },
+        {
+          "speaker": "客",
+          "japanese": "家に帰ったらすぐ着替えます。",
+          "romaji": "kigaeru",
+          "hiragana": "きがえる",
+          "english": "to change clothes",
+          "vietnamese": "thay quần áo"
+        }
+      ]
+    },
+    {
+      "id": "N4-12-025",
+      "japanese": "似合う",
+      "romaji": "niau",
+      "hiragana": "にあう",
+      "katakana": "ニアウ",
+      "kanji": "似合う",
+      "english": "to suit; to look good on",
+      "vietnamese": "hợp; vừa với",
+      "word_type": "五段動詞",
+      "jlpt_level": "N4",
+      "usage_note": "その色はあなたによく似合います。",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "その色はあなたによく似合います。",
+          "romaji": "そのいろはあなたによくにあいます。",
+          "hiragana": "そのいろはあなたによくにあいます。",
+          "english": "That color looks good on you.",
+          "vietnamese": "Màu đó rất hợp với bạn."
+        },
+        {
+          "speaker": "客",
+          "japanese": "その色はあなたによく似合います。",
+          "romaji": "niau",
+          "hiragana": "にあう",
+          "english": "to suit; to look good on",
+          "vietnamese": "hợp; vừa với"
+        }
+      ]
+    }
+  ]
+}

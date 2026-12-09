@@ -1,0 +1,784 @@
+{
+  "topic_number": 7,
+  "topic": "Hoạt động hằng ngày",
+  "topic_slug": "hoat_dong_hang_ngay",
+  "jlpt_level": "N4",
+  "vocabulary_count": 25,
+  "vocabulary": [
+    {
+      "id": "N4-07-001",
+      "japanese": "日課",
+      "romaji": "nikka",
+      "hiragana": "にっか",
+      "katakana": "ニッカ",
+      "kanji": "日課",
+      "english": "daily routine",
+      "vietnamese": "việc làm hằng ngày",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "毎朝の散歩は私の日課です。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "毎朝、何をするのが日課ですか。",
+          "hiragana": "まいあさ、なにをするのがにっかですか。",
+          "romaji": "Maiasa, nani o suru no ga nikka desu ka.",
+          "english": "What is part of your daily routine every morning?",
+          "vietnamese": "Mỗi sáng bạn thường làm việc gì?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "三十分ぐらい歩くことです。",
+          "hiragana": "さんじゅっぷんぐらいあるくことです。",
+          "romaji": "Sanjuppun gurai aruku koto desu.",
+          "english": "Walking for about thirty minutes.",
+          "vietnamese": "Đi bộ khoảng ba mươi phút."
+        }
+      ]
+    },
+    {
+      "id": "N4-07-002",
+      "japanese": "家事",
+      "romaji": "kaji",
+      "hiragana": "かじ",
+      "katakana": "カジ",
+      "kanji": "家事",
+      "english": "housework",
+      "vietnamese": "việc nhà",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "週末に家事をまとめてします。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "家事は誰が担当していますか。",
+          "hiragana": "かじはだれがたんとうしていますか。",
+          "romaji": "Kaji wa dare ga tantou shite imasu ka.",
+          "english": "Who is responsible for the housework?",
+          "vietnamese": "Ai phụ trách việc nhà?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "家族で分担しています。",
+          "hiragana": "かぞくでぶんたんしています。",
+          "romaji": "Kazoku de buntan shite imasu.",
+          "english": "We share the tasks as a family.",
+          "vietnamese": "Cả gia đình chia nhau làm."
+        }
+      ]
+    },
+    {
+      "id": "N4-07-003",
+      "japanese": "掃除",
+      "romaji": "souji",
+      "hiragana": "そうじ",
+      "katakana": "ソウジ",
+      "kanji": "掃除",
+      "english": "cleaning",
+      "vietnamese": "việc dọn dẹp",
+      "word_type": "noun; suru-verb",
+      "jlpt_level": "N4",
+      "usage_note": "部屋の掃除を手伝ってください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "週末に一緒に掃除しませんか。",
+          "hiragana": "しゅうまつにいっしょにそうじしませんか。",
+          "romaji": "Shuumatsu ni issho ni souji shimasen ka.",
+          "english": "Shall we clean together this weekend?",
+          "vietnamese": "Cuối tuần chúng ta cùng dọn dẹp nhé?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "いいですね。午前中なら大丈夫です。",
+          "hiragana": "いいですね。ごぜんちゅうならだいじょうぶです。",
+          "romaji": "Ii desu ne. Gozenchuu nara daijoubu desu.",
+          "english": "Sounds good. The morning works for me.",
+          "vietnamese": "Được đấy. Buổi sáng thì tôi rảnh."
+        }
+      ]
+    },
+    {
+      "id": "N4-07-004",
+      "japanese": "洗濯",
+      "romaji": "sentaku",
+      "hiragana": "せんたく",
+      "katakana": "センタク",
+      "kanji": "洗濯",
+      "english": "laundry",
+      "vietnamese": "việc giặt giũ",
+      "word_type": "noun; suru-verb",
+      "jlpt_level": "N4",
+      "usage_note": "洗濯物を外に干します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "洗濯はもう終わりましたか。",
+          "hiragana": "せんたくはもうおわりましたか。",
+          "romaji": "Sentaku wa mou owarimashita ka.",
+          "english": "Is the laundry finished yet?",
+          "vietnamese": "Việc giặt giũ xong chưa?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、今干しているところです。",
+          "hiragana": "はい、いまほしているところです。",
+          "romaji": "Hai, ima hoshite iru tokoro desu.",
+          "english": "Yes, I'm hanging it out now.",
+          "vietnamese": "Rồi, tôi đang phơi đây."
+        }
+      ]
+    },
+    {
+      "id": "N4-07-005",
+      "japanese": "片付ける",
+      "romaji": "katazukeru",
+      "hiragana": "かたづける",
+      "katakana": "カタヅケル",
+      "kanji": "片付ける",
+      "english": "to tidy up; put away",
+      "vietnamese": "dọn dẹp; cất gọn",
+      "word_type": "verb",
+      "jlpt_level": "N4",
+      "usage_note": "食事の後でテーブルを片付けます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "食事の後でテーブルを片付けてくれますか。",
+          "hiragana": "しょくじのあとでてーぶるをかたづけてくれますか。",
+          "romaji": "Shokuji no ato de teeburu o katazukete kuremasu ka.",
+          "english": "Could you clear the table after the meal?",
+          "vietnamese": "Sau bữa ăn bạn dọn bàn giúp tôi nhé?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "もちろんです。お皿も洗います。",
+          "hiragana": "もちろんです。おさらもあらいます。",
+          "romaji": "Mochiron desu. Osara mo araimasu.",
+          "english": "Of course. I'll wash the dishes too.",
+          "vietnamese": "Tất nhiên. Tôi cũng sẽ rửa bát."
+        }
+      ]
+    },
+    {
+      "id": "N4-07-006",
+      "japanese": "整理する",
+      "romaji": "seiri suru",
+      "hiragana": "せいりする",
+      "katakana": "セイリスル",
+      "kanji": "整理する",
+      "english": "to organize; sort out",
+      "vietnamese": "sắp xếp; phân loại",
+      "word_type": "verb",
+      "jlpt_level": "N4",
+      "usage_note": "机の上を整理しました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "書類を整理する時間がありますか。",
+          "hiragana": "しょるいをせいりするじかんがありますか。",
+          "romaji": "Shorui o seiri suru jikan ga arimasu ka.",
+          "english": "Do you have time to organize the documents?",
+          "vietnamese": "Bạn có thời gian sắp xếp tài liệu không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "午後にまとめて整理します。",
+          "hiragana": "ごごにまとめてせいりします。",
+          "romaji": "Gogo ni matomete seiri shimasu.",
+          "english": "I'll organize them all this afternoon.",
+          "vietnamese": "Chiều nay tôi sẽ sắp xếp một lượt."
+        }
+      ]
+    },
+    {
+      "id": "N4-07-007",
+      "japanese": "準備する",
+      "romaji": "junbi suru",
+      "hiragana": "じゅんびする",
+      "katakana": "ジュンビスル",
+      "kanji": "準備する",
+      "english": "to prepare",
+      "vietnamese": "chuẩn bị",
+      "word_type": "verb",
+      "jlpt_level": "N4",
+      "usage_note": "出かける前に準備します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "旅行の準備はできましたか。",
+          "hiragana": "りょこうのじゅんびはできましたか。",
+          "romaji": "Ryokou no junbi wa dekimashita ka.",
+          "english": "Are you ready for the trip?",
+          "vietnamese": "Bạn chuẩn bị cho chuyến đi xong chưa?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "あとで荷物を確認します。",
+          "hiragana": "あとでにもつをかくにんします。",
+          "romaji": "Ato de nimotsu o kakunin shimasu.",
+          "english": "I'll check my luggage later.",
+          "vietnamese": "Lát nữa tôi sẽ kiểm tra hành lý."
+        }
+      ]
+    },
+    {
+      "id": "N4-07-008",
+      "japanese": "出かける",
+      "romaji": "dekakeru",
+      "hiragana": "でかける",
+      "katakana": "デカケル",
+      "kanji": "出かける",
+      "english": "to go out",
+      "vietnamese": "ra ngoài",
+      "word_type": "verb",
+      "jlpt_level": "N4",
+      "usage_note": "八時に出かけます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "もう出かけますか。",
+          "hiragana": "もうでかけますか。",
+          "romaji": "Mou dekakemasu ka.",
+          "english": "Are you going out now?",
+          "vietnamese": "Bạn ra ngoài bây giờ à?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、駅まで歩きます。",
+          "hiragana": "はい、えきまであるきます。",
+          "romaji": "Hai, eki made arukimasu.",
+          "english": "Yes, I'll walk to the station.",
+          "vietnamese": "Ừ, tôi sẽ đi bộ đến nhà ga."
+        }
+      ]
+    },
+    {
+      "id": "N4-07-009",
+      "japanese": "帰宅する",
+      "romaji": "kitaku suru",
+      "hiragana": "きたくする",
+      "katakana": "キタクスル",
+      "kanji": "帰宅する",
+      "english": "to return home",
+      "vietnamese": "về nhà",
+      "word_type": "verb",
+      "jlpt_level": "N4",
+      "usage_note": "毎日七時ごろ帰宅します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今日は何時ごろ帰宅しますか。",
+          "hiragana": "きょうはなんじごろきたくしますか。",
+          "romaji": "Kyou wa nanji goro kitaku shimasu ka.",
+          "english": "Around what time will you get home today?",
+          "vietnamese": "Hôm nay khoảng mấy giờ bạn về nhà?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "仕事が終われば、六時ごろです。",
+          "hiragana": "しごとがおわれば、ろくじごろです。",
+          "romaji": "Shigoto ga owareba, roku-ji goro desu.",
+          "english": "If work finishes, around six.",
+          "vietnamese": "Nếu xong việc thì khoảng sáu giờ."
+        }
+      ]
+    },
+    {
+      "id": "N4-07-010",
+      "japanese": "通勤する",
+      "romaji": "tsuukin suru",
+      "hiragana": "つうきんする",
+      "katakana": "ツウキンスル",
+      "kanji": "通勤する",
+      "english": "to commute to work",
+      "vietnamese": "đi làm; đi làm hằng ngày",
+      "word_type": "verb",
+      "jlpt_level": "N4",
+      "usage_note": "電車で会社に通勤しています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "毎日どうやって通勤していますか。",
+          "hiragana": "まいにちどうやってつうきんしていますか。",
+          "romaji": "Mainichi douyatte tsuukin shite imasu ka.",
+          "english": "How do you commute to work every day?",
+          "vietnamese": "Hằng ngày bạn đi làm bằng cách nào?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "地下鉄を利用しています。",
+          "hiragana": "ちかてつをりようしています。",
+          "romaji": "Chikatetsu o riyou shite imasu.",
+          "english": "I use the subway.",
+          "vietnamese": "Tôi đi tàu điện ngầm."
+        }
+      ]
+    },
+    {
+      "id": "N4-07-011",
+      "japanese": "通学する",
+      "romaji": "tsuugaku suru",
+      "hiragana": "つうがくする",
+      "katakana": "ツウガクスル",
+      "kanji": "通学する",
+      "english": "to commute to school",
+      "vietnamese": "đi học hằng ngày",
+      "word_type": "verb",
+      "jlpt_level": "N4",
+      "usage_note": "自転車で大学に通学します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "大学までどうやって通学しますか。",
+          "hiragana": "だいがくまでどうやってつうがくしますか。",
+          "romaji": "Daigaku made douyatte tsuugaku shimasu ka.",
+          "english": "How do you commute to university?",
+          "vietnamese": "Bạn đến trường đại học bằng cách nào?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "バスで四十分かかります。",
+          "hiragana": "ばすでよんじゅっぷんかかります。",
+          "romaji": "Basu de yonjuppun kakarimasu.",
+          "english": "It takes forty minutes by bus.",
+          "vietnamese": "Đi xe buýt mất bốn mươi phút."
+        }
+      ]
+    },
+    {
+      "id": "N4-07-012",
+      "japanese": "着替える",
+      "romaji": "kigaeru",
+      "hiragana": "きがえる",
+      "katakana": "キガエル",
+      "kanji": "着替える",
+      "english": "to change clothes",
+      "vietnamese": "thay quần áo",
+      "word_type": "verb",
+      "jlpt_level": "N4",
+      "usage_note": "帰ったら部屋着に着替えます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "帰ったらすぐ着替えますか。",
+          "hiragana": "かえったらすぐきがえますか。",
+          "romaji": "Kaettara sugu kigaemasu ka.",
+          "english": "Do you change clothes as soon as you get home?",
+          "vietnamese": "Về nhà bạn có thay quần áo ngay không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、楽な服に着替えます。",
+          "hiragana": "はい、らくなふくにきがえます。",
+          "romaji": "Hai, raku na fuku ni kigaemasu.",
+          "english": "Yes, I change into comfortable clothes.",
+          "vietnamese": "Có, tôi thay đồ thoải mái."
+        }
+      ]
+    },
+    {
+      "id": "N4-07-013",
+      "japanese": "沸かす",
+      "romaji": "wakasu",
+      "hiragana": "わかす",
+      "katakana": "ワカス",
+      "kanji": "沸かす",
+      "english": "to boil (water)",
+      "vietnamese": "đun sôi",
+      "word_type": "verb",
+      "jlpt_level": "N4",
+      "usage_note": "朝、お湯を沸かします。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "お茶を飲みたいので、お湯を沸かしてください。",
+          "hiragana": "おちゃをのみたいので、おゆをわかしてください。",
+          "romaji": "Ocha o nomitai node, oyu o wakashite kudasai.",
+          "english": "I'd like tea, so please boil some water.",
+          "vietnamese": "Tôi muốn uống trà nên hãy đun nước giúp tôi."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、すぐに沸かします。",
+          "hiragana": "はい、すぐにわかします。",
+          "romaji": "Hai, sugu ni wakashimasu.",
+          "english": "Sure, I'll boil it right away.",
+          "vietnamese": "Vâng, tôi đun ngay."
+        }
+      ]
+    },
+    {
+      "id": "N4-07-014",
+      "japanese": "冷ます",
+      "romaji": "samasu",
+      "hiragana": "さます",
+      "katakana": "サマス",
+      "kanji": "冷ます",
+      "english": "to let cool",
+      "vietnamese": "để nguội",
+      "word_type": "verb",
+      "jlpt_level": "N4",
+      "usage_note": "熱いお茶を少し冷まします。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "このスープは熱すぎますね。",
+          "hiragana": "このすーぷはあつすぎますね。",
+          "romaji": "Kono suupu wa atsusugimasu ne.",
+          "english": "This soup is too hot, isn't it?",
+          "vietnamese": "Món súp này nóng quá nhỉ?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "少し冷ましてから飲みましょう。",
+          "hiragana": "すこしさましてからのみましょう。",
+          "romaji": "Sukoshi samashite kara nomimashou.",
+          "english": "Let's let it cool a little before drinking.",
+          "vietnamese": "Để nguội một chút rồi uống nhé."
+        }
+      ]
+    },
+    {
+      "id": "N4-07-015",
+      "japanese": "磨く",
+      "romaji": "migaku",
+      "hiragana": "みがく",
+      "katakana": "ミガク",
+      "kanji": "磨く",
+      "english": "to brush; polish",
+      "vietnamese": "đánh; chải; đánh bóng",
+      "word_type": "verb",
+      "jlpt_level": "N4",
+      "usage_note": "寝る前に歯を磨きます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "寝る前に何を磨きますか。",
+          "hiragana": "ねるまえになにをみがきますか。",
+          "romaji": "Neru mae ni nani o migakimasu ka.",
+          "english": "What do you brush before going to bed?",
+          "vietnamese": "Trước khi ngủ bạn đánh gì?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "歯を磨いてから寝ます。",
+          "hiragana": "はをみがいてからねます。",
+          "romaji": "Ha o migaite kara nemasu.",
+          "english": "I brush my teeth before sleeping.",
+          "vietnamese": "Tôi đánh răng rồi mới ngủ."
+        }
+      ]
+    },
+    {
+      "id": "N4-07-016",
+      "japanese": "乾かす",
+      "romaji": "kawakasu",
+      "hiragana": "かわかす",
+      "katakana": "カワカス",
+      "kanji": "乾かす",
+      "english": "to dry something",
+      "vietnamese": "làm khô",
+      "word_type": "verb",
+      "jlpt_level": "N4",
+      "usage_note": "洗った皿を乾かします。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "洗った皿をどうしますか。",
+          "hiragana": "あらったさらをどうしますか。",
+          "romaji": "Aratta sara o dou shimasu ka.",
+          "english": "What should we do with the washed dishes?",
+          "vietnamese": "Chúng ta làm gì với bát đĩa đã rửa?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "棚に入れる前に乾かします。",
+          "hiragana": "たなにいれるまえにかわかします。",
+          "romaji": "Tana ni ireru mae ni kawakashimasu.",
+          "english": "I'll dry them before putting them on the shelf.",
+          "vietnamese": "Tôi sẽ làm khô trước khi cất lên kệ."
+        }
+      ]
+    },
+    {
+      "id": "N4-07-017",
+      "japanese": "干す",
+      "romaji": "hosu",
+      "hiragana": "ほす",
+      "katakana": "ホス",
+      "kanji": "干す",
+      "english": "to hang out to dry",
+      "vietnamese": "phơi",
+      "word_type": "verb",
+      "jlpt_level": "N4",
+      "usage_note": "晴れた日に布団を干します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今日は天気がいいですね。",
+          "hiragana": "きょうはてんきがいいですね。",
+          "romaji": "Kyou wa tenki ga ii desu ne.",
+          "english": "The weather is nice today.",
+          "vietnamese": "Hôm nay thời tiết đẹp nhỉ?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "布団を外に干しましょう。",
+          "hiragana": "ふとんをそとにほしましょう。",
+          "romaji": "Futon o soto ni hoshimashou.",
+          "english": "Let's air the futons outside.",
+          "vietnamese": "Chúng ta đem chăn đệm ra phơi nhé."
+        }
+      ]
+    },
+    {
+      "id": "N4-07-018",
+      "japanese": "取り込む",
+      "romaji": "torikomu",
+      "hiragana": "とりこむ",
+      "katakana": "トリコム",
+      "kanji": "取り込む",
+      "english": "to bring in; take inside",
+      "vietnamese": "mang vào; thu vào",
+      "word_type": "verb",
+      "jlpt_level": "N4",
+      "usage_note": "雨が降る前に洗濯物を取り込みます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "雨が降りそうですよ。",
+          "hiragana": "あめがふりそうですよ。",
+          "romaji": "Ame ga furisou desu yo.",
+          "english": "It looks like it's going to rain.",
+          "vietnamese": "Có vẻ sắp mưa đấy."
+        },
+        {
+          "speaker": "B",
+          "japanese": "洗濯物を早く取り込みましょう。",
+          "hiragana": "せんたくものをはやくとりこみましょう。",
+          "romaji": "Sentakumono o hayaku torikomimashou.",
+          "english": "Let's bring the laundry in quickly.",
+          "vietnamese": "Mau mang quần áo vào thôi."
+        }
+      ]
+    },
+    {
+      "id": "N4-07-019",
+      "japanese": "留守番",
+      "romaji": "rusuban",
+      "hiragana": "るすばん",
+      "katakana": "ルスバン",
+      "kanji": "留守番",
+      "english": "staying home while others are away",
+      "vietnamese": "trông nhà",
+      "word_type": "noun; suru-verb",
+      "jlpt_level": "N4",
+      "usage_note": "今日は私が留守番をします。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "明日は家族が出かけるので、留守番をします。",
+          "hiragana": "あしたはかぞくがでかけるので、るすばんをします。",
+          "romaji": "Ashita wa kazoku ga dekakeru node, rusuban o shimasu.",
+          "english": "My family is going out tomorrow, so I'll stay home.",
+          "vietnamese": "Ngày mai gia đình đi ra ngoài nên tôi sẽ ở nhà trông nhà."
+        },
+        {
+          "speaker": "B",
+          "japanese": "よろしくお願いします。",
+          "hiragana": "よろしくおねがいします。",
+          "romaji": "Yoroshiku onegaishimasu.",
+          "english": "Thanks for taking care of things.",
+          "vietnamese": "Nhờ bạn nhé."
+        }
+      ]
+    },
+    {
+      "id": "N4-07-020",
+      "japanese": "昼寝",
+      "romaji": "hirune",
+      "hiragana": "ひるね",
+      "katakana": "ヒルネ",
+      "kanji": "昼寝",
+      "english": "nap",
+      "vietnamese": "giấc ngủ trưa",
+      "word_type": "noun; suru-verb",
+      "jlpt_level": "N4",
+      "usage_note": "昼食の後で少し昼寝をしました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "昼食の後で昼寝をしましたか。",
+          "hiragana": "ちゅうしょくのあとでひるねをしましたか。",
+          "romaji": "Chuushoku no ato de hirune o shimashita ka.",
+          "english": "Did you take a nap after lunch?",
+          "vietnamese": "Bạn đã ngủ trưa sau bữa ăn chưa?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、二十分だけ寝ました。",
+          "hiragana": "はい、にじゅっぷんだけねました。",
+          "romaji": "Hai, nijuppun dake nemashita.",
+          "english": "Yes, I slept for just twenty minutes.",
+          "vietnamese": "Có, tôi chỉ ngủ hai mươi phút."
+        }
+      ]
+    },
+    {
+      "id": "N4-07-021",
+      "japanese": "休憩",
+      "romaji": "kyuukei",
+      "hiragana": "きゅうけい",
+      "katakana": "キュウケイ",
+      "kanji": "休憩",
+      "english": "break; rest",
+      "vietnamese": "giờ nghỉ; nghỉ ngơi",
+      "word_type": "noun; suru-verb",
+      "jlpt_level": "N4",
+      "usage_note": "一時間ごとに休憩を取ります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "少し休憩しませんか。",
+          "hiragana": "すこしきゅうけいしませんか。",
+          "romaji": "Sukoshi kyuukei shimasen ka.",
+          "english": "Shall we take a short break?",
+          "vietnamese": "Chúng ta nghỉ một chút nhé?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "そうですね。お茶を入れます。",
+          "hiragana": "そうですね。おちゃをいれます。",
+          "romaji": "Sou desu ne. Ocha o iremasu.",
+          "english": "Sure. I'll make some tea.",
+          "vietnamese": "Ừ nhỉ. Tôi sẽ pha trà."
+        }
+      ]
+    },
+    {
+      "id": "N4-07-022",
+      "japanese": "買い出し",
+      "romaji": "kaidashi",
+      "hiragana": "かいだし",
+      "katakana": "カイダシ",
+      "kanji": "買い出し",
+      "english": "shopping for supplies",
+      "vietnamese": "đi mua đồ dự trữ",
+      "word_type": "noun; suru-verb",
+      "jlpt_level": "N4",
+      "usage_note": "夕方、食料品の買い出しに行きます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "買い出しに行く前に、必要な物を書きましょう。",
+          "hiragana": "かいだしにいくまえに、ひつようなものをかきましょう。",
+          "romaji": "Kaidashi ni iku mae ni, hitsuyou na mono o kakimashou.",
+          "english": "Let's write down what we need before shopping for supplies.",
+          "vietnamese": "Trước khi đi mua đồ, hãy ghi những thứ cần thiết nhé."
+        },
+        {
+          "speaker": "B",
+          "japanese": "牛乳と野菜をお願いします。",
+          "hiragana": "ぎゅうにゅうとやさいをおねがいします。",
+          "romaji": "Gyuunyuu to yasai o onegaishimasu.",
+          "english": "Milk and vegetables, please.",
+          "vietnamese": "Làm ơn mua sữa và rau."
+        }
+      ]
+    },
+    {
+      "id": "N4-07-023",
+      "japanese": "水やり",
+      "romaji": "mizuyari",
+      "hiragana": "みずやり",
+      "katakana": "ミズヤリ",
+      "kanji": "水やり",
+      "english": "watering plants",
+      "vietnamese": "tưới cây",
+      "word_type": "noun; suru-verb",
+      "jlpt_level": "N4",
+      "usage_note": "毎朝、庭の花に水やりをします。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "庭の花に水やりをしましたか。",
+          "hiragana": "にわのはなにみずやりをしましたか。",
+          "romaji": "Niwa no hana ni mizuyari o shimashita ka.",
+          "english": "Did you water the flowers in the garden?",
+          "vietnamese": "Bạn đã tưới hoa trong vườn chưa?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "朝、たっぷり水をあげました。",
+          "hiragana": "あさ、たっぷりみずをあげました。",
+          "romaji": "Asa, tappuri mizu o agemashita.",
+          "english": "I gave them plenty of water this morning.",
+          "vietnamese": "Sáng nay tôi đã tưới thật nhiều nước."
+        }
+      ]
+    },
+    {
+      "id": "N4-07-024",
+      "japanese": "ごみ出し",
+      "romaji": "gomidashi",
+      "hiragana": "ごみだし",
+      "katakana": "ゴミダシ",
+      "kanji": "ごみ出し",
+      "english": "taking out the garbage",
+      "vietnamese": "đổ rác",
+      "word_type": "noun; suru-verb",
+      "jlpt_level": "N4",
+      "usage_note": "ごみ出しは火曜日と金曜日です。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今日はごみ出しの日ですか。",
+          "hiragana": "きょうはごみだしのひですか。",
+          "romaji": "Kyou wa gomidashi no hi desu ka.",
+          "english": "Is today garbage collection day?",
+          "vietnamese": "Hôm nay là ngày đổ rác à?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、朝八時までに出してください。",
+          "hiragana": "はい、あさはちじまでにだしてください。",
+          "romaji": "Hai, asa hachi-ji made ni dashite kudasai.",
+          "english": "Yes, please put it out by 8 a.m.",
+          "vietnamese": "Đúng, hãy mang ra trước 8 giờ sáng."
+        }
+      ]
+    },
+    {
+      "id": "N4-07-025",
+      "japanese": "戸締まり",
+      "romaji": "tojimari",
+      "hiragana": "とじまり",
+      "katakana": "トジマリ",
+      "kanji": "戸締まり",
+      "english": "locking up; securing doors",
+      "vietnamese": "khóa cửa; kiểm tra cửa nẻo",
+      "word_type": "noun; suru-verb",
+      "jlpt_level": "N4",
+      "usage_note": "寝る前に戸締まりを確認します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "出かける前に戸締まりを確認しましたか。",
+          "hiragana": "でかけるまえにとじまりをかくにんしましたか。",
+          "romaji": "Dekakeru mae ni tojimari o kakunin shimashita ka.",
+          "english": "Did you check that everything was locked before leaving?",
+          "vietnamese": "Bạn đã kiểm tra khóa cửa trước khi ra ngoài chưa?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、窓も全部閉めました。",
+          "hiragana": "はい、まどもぜんぶしめました。",
+          "romaji": "Hai, mado mo zenbu shimemashita.",
+          "english": "Yes, I closed all the windows too.",
+          "vietnamese": "Rồi, tôi cũng đóng hết cửa sổ."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,784 @@
+{
+  "topic_number": 13,
+  "topic": "Cơ thể và sức khỏe",
+  "topic_slug": "co_the_suc_khoe",
+  "jlpt_level": "N4",
+  "vocabulary_count": 25,
+  "vocabulary": [
+    {
+      "id": "N4-13-001",
+      "japanese": "筋肉",
+      "romaji": "kinniku",
+      "hiragana": "きんにく",
+      "katakana": "キンニク",
+      "kanji": "筋肉",
+      "english": "muscle",
+      "vietnamese": "cơ bắp",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "運動して筋肉を強くします。",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "運動して筋肉を強くします。",
+          "romaji": "うんどうしてきんにくをつよくします。",
+          "hiragana": "うんどうしてきんにくをつよくします。",
+          "english": "Undou shite kinniku o tsuyoku shimasu.",
+          "vietnamese": "I exercise to strengthen my muscles."
+        },
+        {
+          "speaker": "医師",
+          "japanese": "運動して筋肉を強くします。",
+          "romaji": "kinniku",
+          "hiragana": "きんにく",
+          "english": "muscle",
+          "vietnamese": "cơ bắp"
+        }
+      ]
+    },
+    {
+      "id": "N4-13-002",
+      "japanese": "骨",
+      "romaji": "hone",
+      "hiragana": "ほね",
+      "katakana": "ホネ",
+      "kanji": "骨",
+      "english": "bone",
+      "vietnamese": "xương",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "魚の骨に気をつけてください。",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "魚の骨に気をつけてください。",
+          "romaji": "さかなのほねにきをつけてください。",
+          "hiragana": "さかなのほねにきをつけてください。",
+          "english": "Sakana no hone ni ki o tsukete kudasai.",
+          "vietnamese": "Be careful of fish bones."
+        },
+        {
+          "speaker": "医師",
+          "japanese": "魚の骨に気をつけてください。",
+          "romaji": "hone",
+          "hiragana": "ほね",
+          "english": "bone",
+          "vietnamese": "xương"
+        }
+      ]
+    },
+    {
+      "id": "N4-13-003",
+      "japanese": "血",
+      "romaji": "chi",
+      "hiragana": "ち",
+      "katakana": "チ",
+      "kanji": "血",
+      "english": "blood",
+      "vietnamese": "máu",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "けがをして血が出ました。",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "けがをして血が出ました。",
+          "romaji": "けがをしてちがでました。",
+          "hiragana": "けがをしてちがでました。",
+          "english": "Kega o shite chi ga demashita.",
+          "vietnamese": "I was injured and started bleeding."
+        },
+        {
+          "speaker": "医師",
+          "japanese": "けがをして血が出ました。",
+          "romaji": "chi",
+          "hiragana": "ち",
+          "english": "blood",
+          "vietnamese": "máu"
+        }
+      ]
+    },
+    {
+      "id": "N4-13-004",
+      "japanese": "血圧",
+      "romaji": "ketsuatsu",
+      "hiragana": "けつあつ",
+      "katakana": "ケツアツ",
+      "kanji": "血圧",
+      "english": "blood pressure",
+      "vietnamese": "huyết áp",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "病院で血圧を測りました。",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "病院で血圧を測りました。",
+          "romaji": "びょういんでけつあつをはかりました。",
+          "hiragana": "びょういんでけつあつをはかりました。",
+          "english": "Byouin de ketsuatsu o hakarimashita.",
+          "vietnamese": "I had my blood pressure measured at the hospital."
+        },
+        {
+          "speaker": "医師",
+          "japanese": "病院で血圧を測りました。",
+          "romaji": "ketsuatsu",
+          "hiragana": "けつあつ",
+          "english": "blood pressure",
+          "vietnamese": "huyết áp"
+        }
+      ]
+    },
+    {
+      "id": "N4-13-005",
+      "japanese": "体温",
+      "romaji": "taion",
+      "hiragana": "たいおん",
+      "katakana": "タイオン",
+      "kanji": "体温",
+      "english": "body temperature",
+      "vietnamese": "thân nhiệt",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "体温を毎朝測っています。",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "体温を毎朝測っています。",
+          "romaji": "たいおんをまいあさはかっています。",
+          "hiragana": "たいおんをまいあさはかっています。",
+          "english": "Taion o maiasa hakatte imasu.",
+          "vietnamese": "I measure my body temperature every morning."
+        },
+        {
+          "speaker": "医師",
+          "japanese": "体温を毎朝測っています。",
+          "romaji": "taion",
+          "hiragana": "たいおん",
+          "english": "body temperature",
+          "vietnamese": "thân nhiệt"
+        }
+      ]
+    },
+    {
+      "id": "N4-13-006",
+      "japanese": "熱",
+      "romaji": "netsu",
+      "hiragana": "ねつ",
+      "katakana": "ネツ",
+      "kanji": "熱",
+      "english": "fever; heat",
+      "vietnamese": "cơn sốt; nhiệt",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "昨日から熱があります。",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "昨日から熱があります。",
+          "romaji": "きのうからねつがあります。",
+          "hiragana": "きのうからねつがあります。",
+          "english": "Kinou kara netsu ga arimasu.",
+          "vietnamese": "I've had a fever since yesterday."
+        },
+        {
+          "speaker": "医師",
+          "japanese": "昨日から熱があります。",
+          "romaji": "netsu",
+          "hiragana": "ねつ",
+          "english": "fever; heat",
+          "vietnamese": "cơn sốt; nhiệt"
+        }
+      ]
+    },
+    {
+      "id": "N4-13-007",
+      "japanese": "咳",
+      "romaji": "seki",
+      "hiragana": "せき",
+      "katakana": "セキ",
+      "kanji": "咳",
+      "english": "cough",
+      "vietnamese": "ho",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "夜になると咳が出ます。",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "夜になると咳が出ます。",
+          "romaji": "よるになるとせきがでます。",
+          "hiragana": "よるになるとせきがでます。",
+          "english": "Yoru ni naru to seki ga demasu.",
+          "vietnamese": "I start coughing at night."
+        },
+        {
+          "speaker": "医師",
+          "japanese": "夜になると咳が出ます。",
+          "romaji": "seki",
+          "hiragana": "せき",
+          "english": "cough",
+          "vietnamese": "ho"
+        }
+      ]
+    },
+    {
+      "id": "N4-13-008",
+      "japanese": "鼻水",
+      "romaji": "hanamizu",
+      "hiragana": "はなみず",
+      "katakana": "ハナミズ",
+      "kanji": "鼻水",
+      "english": "runny nose",
+      "vietnamese": "nước mũi",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "風邪で鼻水が止まりません。",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "風邪で鼻水が止まりません。",
+          "romaji": "かぜではなみずがとまりません。",
+          "hiragana": "かぜではなみずがとまりません。",
+          "english": "Kaze de hanamizu ga tomarimasen.",
+          "vietnamese": "My runny nose won't stop because of a cold."
+        },
+        {
+          "speaker": "医師",
+          "japanese": "風邪で鼻水が止まりません。",
+          "romaji": "hanamizu",
+          "hiragana": "はなみず",
+          "english": "runny nose",
+          "vietnamese": "nước mũi"
+        }
+      ]
+    },
+    {
+      "id": "N4-13-009",
+      "japanese": "喉",
+      "romaji": "nodo",
+      "hiragana": "のど",
+      "katakana": "ノド",
+      "kanji": "喉",
+      "english": "throat",
+      "vietnamese": "cổ họng",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "喉が痛いので水を飲みます。",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "喉が痛いので水を飲みます。",
+          "romaji": "のどがいたいのでみずをのみます。",
+          "hiragana": "のどがいたいのでみずをのみます。",
+          "english": "Nodo ga itai node mizu o nomimasu.",
+          "vietnamese": "My throat hurts, so I'll drink water."
+        },
+        {
+          "speaker": "医師",
+          "japanese": "喉が痛いので水を飲みます。",
+          "romaji": "nodo",
+          "hiragana": "のど",
+          "english": "throat",
+          "vietnamese": "cổ họng"
+        }
+      ]
+    },
+    {
+      "id": "N4-13-010",
+      "japanese": "薬局",
+      "romaji": "yakkyoku",
+      "hiragana": "やっきょく",
+      "katakana": "ヤッキョク",
+      "kanji": "薬局",
+      "english": "pharmacy",
+      "vietnamese": "hiệu thuốc",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "帰りに薬局へ寄ります。",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "帰りに薬局へ寄ります。",
+          "romaji": "かえりにやっきょくへよります。",
+          "hiragana": "かえりにやっきょくへよります。",
+          "english": "Kaeri ni yakkyoku e yorimasu.",
+          "vietnamese": "I'll stop by the pharmacy on my way home."
+        },
+        {
+          "speaker": "医師",
+          "japanese": "帰りに薬局へ寄ります。",
+          "romaji": "yakkyoku",
+          "hiragana": "やっきょく",
+          "english": "pharmacy",
+          "vietnamese": "hiệu thuốc"
+        }
+      ]
+    },
+    {
+      "id": "N4-13-011",
+      "japanese": "診察",
+      "romaji": "shinsatsu",
+      "hiragana": "しんさつ",
+      "katakana": "シンサツ",
+      "kanji": "診察",
+      "english": "medical examination",
+      "vietnamese": "khám bệnh",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "午後に医師の診察を受けます。",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "午後に医師の診察を受けます。",
+          "romaji": "ごごにいしのしんさつをうけます。",
+          "hiragana": "ごごにいしのしんさつをうけます。",
+          "english": "Gogo ni ishi no shinsatsu o ukemasu.",
+          "vietnamese": "I'll have a medical examination this afternoon."
+        },
+        {
+          "speaker": "医師",
+          "japanese": "午後に医師の診察を受けます。",
+          "romaji": "shinsatsu",
+          "hiragana": "しんさつ",
+          "english": "medical examination",
+          "vietnamese": "khám bệnh"
+        }
+      ]
+    },
+    {
+      "id": "N4-13-012",
+      "japanese": "診断",
+      "romaji": "shindan",
+      "hiragana": "しんだん",
+      "katakana": "シンダン",
+      "kanji": "診断",
+      "english": "diagnosis",
+      "vietnamese": "chẩn đoán",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "医師から診断を聞きました。",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "医師から診断を聞きました。",
+          "romaji": "いしからしんだんをききました。",
+          "hiragana": "いしからしんだんをききました。",
+          "english": "Ishi kara shindan o kikimashita.",
+          "vietnamese": "I heard the diagnosis from the doctor."
+        },
+        {
+          "speaker": "医師",
+          "japanese": "医師から診断を聞きました。",
+          "romaji": "shindan",
+          "hiragana": "しんだん",
+          "english": "diagnosis",
+          "vietnamese": "chẩn đoán"
+        }
+      ]
+    },
+    {
+      "id": "N4-13-013",
+      "japanese": "治療",
+      "romaji": "chiryou",
+      "hiragana": "ちりょう",
+      "katakana": "チリョウ",
+      "kanji": "治療",
+      "english": "treatment",
+      "vietnamese": "điều trị",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "しばらく治療が必要です。",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "しばらく治療が必要です。",
+          "romaji": "しばらくちりょうがひつようです。",
+          "hiragana": "しばらくちりょうがひつようです。",
+          "english": "Shibaraku chiryou ga hitsuyou desu.",
+          "vietnamese": "Treatment is needed for a while."
+        },
+        {
+          "speaker": "医師",
+          "japanese": "しばらく治療が必要です。",
+          "romaji": "chiryou",
+          "hiragana": "ちりょう",
+          "english": "treatment",
+          "vietnamese": "điều trị"
+        }
+      ]
+    },
+    {
+      "id": "N4-13-014",
+      "japanese": "手術",
+      "romaji": "shujutsu",
+      "hiragana": "しゅじゅつ",
+      "katakana": "シュジュツ",
+      "kanji": "手術",
+      "english": "surgery; operation",
+      "vietnamese": "phẫu thuật",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "来月、手術を受ける予定です。",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "来月、手術を受ける予定です。",
+          "romaji": "らいげつ、しゅじゅつをうけるよていです。",
+          "hiragana": "らいげつ、しゅじゅつをうけるよていです。",
+          "english": "Raigetsu, shujutsu o ukeru yotei desu.",
+          "vietnamese": "I'm scheduled to have surgery next month."
+        },
+        {
+          "speaker": "医師",
+          "japanese": "来月、手術を受ける予定です。",
+          "romaji": "shujutsu",
+          "hiragana": "しゅじゅつ",
+          "english": "surgery; operation",
+          "vietnamese": "phẫu thuật"
+        }
+      ]
+    },
+    {
+      "id": "N4-13-015",
+      "japanese": "入院",
+      "romaji": "nyuuin",
+      "hiragana": "にゅういん",
+      "katakana": "ニュウイン",
+      "kanji": "入院",
+      "english": "hospitalization",
+      "vietnamese": "nhập viện",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "父は一週間入院しました。",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "父は一週間入院しました。",
+          "romaji": "ちちはいっしゅうかんにゅういんしました。",
+          "hiragana": "ちちはいっしゅうかんにゅういんしました。",
+          "english": "Chichi wa isshuukan nyuuin shimashita.",
+          "vietnamese": "My father was hospitalized for a week."
+        },
+        {
+          "speaker": "医師",
+          "japanese": "父は一週間入院しました。",
+          "romaji": "nyuuin",
+          "hiragana": "にゅういん",
+          "english": "hospitalization",
+          "vietnamese": "nhập viện"
+        }
+      ]
+    },
+    {
+      "id": "N4-13-016",
+      "japanese": "退院",
+      "romaji": "taiin",
+      "hiragana": "たいいん",
+      "katakana": "タイイン",
+      "kanji": "退院",
+      "english": "discharge from hospital",
+      "vietnamese": "xuất viện",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "母は明日退院します。",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "母は明日退院します。",
+          "romaji": "はははあしたたいいんします。",
+          "hiragana": "はははあしたたいいんします。",
+          "english": "Haha wa ashita taiin shimasu.",
+          "vietnamese": "My mother will be discharged tomorrow."
+        },
+        {
+          "speaker": "医師",
+          "japanese": "母は明日退院します。",
+          "romaji": "taiin",
+          "hiragana": "たいいん",
+          "english": "discharge from hospital",
+          "vietnamese": "xuất viện"
+        }
+      ]
+    },
+    {
+      "id": "N4-13-017",
+      "japanese": "保険証",
+      "romaji": "hokenshou",
+      "hiragana": "ほけんしょう",
+      "katakana": "ホケンショウ",
+      "kanji": "保険証",
+      "english": "health insurance card",
+      "vietnamese": "thẻ bảo hiểm y tế",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "受付で保険証を見せてください。",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "受付で保険証を見せてください。",
+          "romaji": "うけつけでほけんしょうをみせてください。",
+          "hiragana": "うけつけでほけんしょうをみせてください。",
+          "english": "Uketsuke de hokenshou o misete kudasai.",
+          "vietnamese": "Please show your health insurance card at reception."
+        },
+        {
+          "speaker": "医師",
+          "japanese": "受付で保険証を見せてください。",
+          "romaji": "hokenshou",
+          "hiragana": "ほけんしょう",
+          "english": "health insurance card",
+          "vietnamese": "thẻ bảo hiểm y tế"
+        }
+      ]
+    },
+    {
+      "id": "N4-13-018",
+      "japanese": "健康診断",
+      "romaji": "kenkou shindan",
+      "hiragana": "けんこうしんだん",
+      "katakana": "ケンコウシンダン",
+      "kanji": "健康診断",
+      "english": "health checkup",
+      "vietnamese": "khám sức khỏe",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "会社で健康診断を受けました。",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "会社で健康診断を受けました。",
+          "romaji": "かいしゃでけんこうしんだんをうけました。",
+          "hiragana": "かいしゃでけんこうしんだんをうけました。",
+          "english": "Kaisha de kenkou shindan o ukemashita.",
+          "vietnamese": "I had a health checkup at work."
+        },
+        {
+          "speaker": "医師",
+          "japanese": "会社で健康診断を受けました。",
+          "romaji": "kenkou shindan",
+          "hiragana": "けんこうしんだん",
+          "english": "health checkup",
+          "vietnamese": "khám sức khỏe"
+        }
+      ]
+    },
+    {
+      "id": "N4-13-019",
+      "japanese": "予防",
+      "romaji": "yobou",
+      "hiragana": "よぼう",
+      "katakana": "ヨボウ",
+      "kanji": "予防",
+      "english": "prevention",
+      "vietnamese": "phòng ngừa",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "病気の予防には手洗いが大切です。",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "病気の予防には手洗いが大切です。",
+          "romaji": "びょうきのよぼうにはてあらいがたいせつです。",
+          "hiragana": "びょうきのよぼうにはてあらいがたいせつです。",
+          "english": "Byouki no yobou ni wa tearai ga taisetsu desu.",
+          "vietnamese": "Handwashing is important for disease prevention."
+        },
+        {
+          "speaker": "医師",
+          "japanese": "病気の予防には手洗いが大切です。",
+          "romaji": "yobou",
+          "hiragana": "よぼう",
+          "english": "prevention",
+          "vietnamese": "phòng ngừa"
+        }
+      ]
+    },
+    {
+      "id": "N4-13-020",
+      "japanese": "症状",
+      "romaji": "shoujou",
+      "hiragana": "しょうじょう",
+      "katakana": "ショウジョウ",
+      "kanji": "症状",
+      "english": "symptom",
+      "vietnamese": "triệu chứng",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "症状を医師に説明しました。",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "症状を医師に説明しました。",
+          "romaji": "しょうじょうをいしにせつめいしました。",
+          "hiragana": "しょうじょうをいしにせつめいしました。",
+          "english": "Shoujou o ishi ni setsumei shimashita.",
+          "vietnamese": "I explained my symptoms to the doctor."
+        },
+        {
+          "speaker": "医師",
+          "japanese": "症状を医師に説明しました。",
+          "romaji": "shoujou",
+          "hiragana": "しょうじょう",
+          "english": "symptom",
+          "vietnamese": "triệu chứng"
+        }
+      ]
+    },
+    {
+      "id": "N4-13-021",
+      "japanese": "痛み",
+      "romaji": "itami",
+      "hiragana": "いたみ",
+      "katakana": "イタミ",
+      "kanji": "痛み",
+      "english": "pain; ache",
+      "vietnamese": "cơn đau",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "腰の痛みが続いています。",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "腰の痛みが続いています。",
+          "romaji": "こしのいたみがつづいています。",
+          "hiragana": "こしのいたみがつづいています。",
+          "english": "Koshi no itami ga tsuzuite imasu.",
+          "vietnamese": "The pain in my lower back continues."
+        },
+        {
+          "speaker": "医師",
+          "japanese": "腰の痛みが続いています。",
+          "romaji": "itami",
+          "hiragana": "いたみ",
+          "english": "pain; ache",
+          "vietnamese": "cơn đau"
+        }
+      ]
+    },
+    {
+      "id": "N4-13-022",
+      "japanese": "疲れ",
+      "romaji": "tsukare",
+      "hiragana": "つかれ",
+      "katakana": "ツカレ",
+      "kanji": "疲れ",
+      "english": "fatigue; tiredness",
+      "vietnamese": "sự mệt mỏi",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "十分寝て疲れを取りましょう。",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "十分寝て疲れを取りましょう。",
+          "romaji": "じゅうぶんねてつかれをとりましょう。",
+          "hiragana": "じゅうぶんねてつかれをとりましょう。",
+          "english": "Juubun nete tsukare o torimashou.",
+          "vietnamese": "Let's get enough sleep and recover from fatigue."
+        },
+        {
+          "speaker": "医師",
+          "japanese": "十分寝て疲れを取りましょう。",
+          "romaji": "tsukare",
+          "hiragana": "つかれ",
+          "english": "fatigue; tiredness",
+          "vietnamese": "sự mệt mỏi"
+        }
+      ]
+    },
+    {
+      "id": "N4-13-023",
+      "japanese": "回復",
+      "romaji": "kaifuku",
+      "hiragana": "かいふく",
+      "katakana": "カイフク",
+      "kanji": "回復",
+      "english": "recovery",
+      "vietnamese": "sự hồi phục",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "少しずつ体力が回復しています。",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "少しずつ体力が回復しています。",
+          "romaji": "すこしずつたいりょくがかいふくしています。",
+          "hiragana": "すこしずつたいりょくがかいふくしています。",
+          "english": "Sukoshi zutsu tairyoku ga kaifuku shite imasu.",
+          "vietnamese": "My strength is gradually recovering."
+        },
+        {
+          "speaker": "医師",
+          "japanese": "少しずつ体力が回復しています。",
+          "romaji": "kaifuku",
+          "hiragana": "かいふく",
+          "english": "recovery",
+          "vietnamese": "sự hồi phục"
+        }
+      ]
+    },
+    {
+      "id": "N4-13-024",
+      "japanese": "健康",
+      "romaji": "kenkou",
+      "hiragana": "けんこう",
+      "katakana": "ケンコウ",
+      "kanji": "健康",
+      "english": "health; healthy",
+      "vietnamese": "sức khỏe; khỏe mạnh",
+      "word_type": "名詞・な形容詞",
+      "jlpt_level": "N4",
+      "usage_note": "健康のために毎日歩きます。",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "健康のために毎日歩きます。",
+          "romaji": "けんこうのためにまいにちあるきます。",
+          "hiragana": "けんこうのためにまいにちあるきます。",
+          "english": "Kenkou no tame ni mainichi arukimasu.",
+          "vietnamese": "I walk every day for my health."
+        },
+        {
+          "speaker": "医師",
+          "japanese": "健康のために毎日歩きます。",
+          "romaji": "kenkou",
+          "hiragana": "けんこう",
+          "english": "health; healthy",
+          "vietnamese": "sức khỏe; khỏe mạnh"
+        }
+      ]
+    },
+    {
+      "id": "N4-13-025",
+      "japanese": "看護師",
+      "romaji": "kangoshi",
+      "hiragana": "かんごし",
+      "katakana": "カンゴシ",
+      "kanji": "看護師",
+      "english": "nurse",
+      "vietnamese": "y tá; điều dưỡng",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "看護師が薬を持ってきました。",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "看護師が薬を持ってきました。",
+          "romaji": "かんごしがくすりをもってきました。",
+          "hiragana": "かんごしがくすりをもってきました。",
+          "english": "Kangoshi ga kusuri o motte kimashita.",
+          "vietnamese": "The nurse brought the medicine."
+        },
+        {
+          "speaker": "医師",
+          "japanese": "看護師が薬を持ってきました。",
+          "romaji": "kangoshi",
+          "hiragana": "かんごし",
+          "english": "nurse",
+          "vietnamese": "y tá; điều dưỡng"
+        }
+      ]
+    }
+  ]
+}

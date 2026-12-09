@@ -1,0 +1,784 @@
+{
+  "topic_number": 22,
+  "topic": "Sở thích và giải trí",
+  "topic_slug": "so_thich_giai_tri",
+  "jlpt_level": "N4",
+  "vocabulary_count": 25,
+  "vocabulary": [
+    {
+      "id": "N4-22-001",
+      "japanese": "趣味",
+      "romaji": "shumi",
+      "hiragana": "",
+      "katakana": "シュミ",
+      "kanji": "趣味",
+      "english": "hobby",
+      "vietnamese": "sở thích",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "私の趣味は写真を撮ることです。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "私の趣味は写真を撮ることです。",
+          "hiragana": "わたしのしゅみはしゃしんをとることです。",
+          "romaji": "Watashi no shumi wa shashin o toru koto desu.",
+          "english": "My hobby is taking photographs.",
+          "vietnamese": "Sở thích của tôi là chụp ảnh."
+        },
+        {
+          "speaker": "B",
+          "japanese": "どんな写真を撮りますか。",
+          "hiragana": "どんなしゃしんをとりますか。",
+          "romaji": "Donna shashin o torimasu ka.",
+          "english": "What kind of photos do you take?",
+          "vietnamese": "Bạn chụp ảnh thể loại nào?"
+        }
+      ]
+    },
+    {
+      "id": "N4-22-002",
+      "japanese": "音楽",
+      "romaji": "ongaku",
+      "hiragana": "",
+      "katakana": "オンガク",
+      "kanji": "音楽",
+      "english": "music",
+      "vietnamese": "âm nhạc",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "毎晩、音楽を聞いています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "毎晩、音楽を聞いています。",
+          "hiragana": "まいばん、おんがくをきいています。",
+          "romaji": "Maiban, ongaku o kiite imasu.",
+          "english": "I listen to music every night.",
+          "vietnamese": "Tối nào tôi cũng nghe nhạc."
+        },
+        {
+          "speaker": "B",
+          "japanese": "どんな音楽が好きですか。",
+          "hiragana": "どんなおんがくがすきですか。",
+          "romaji": "Donna ongaku ga suki desu ka.",
+          "english": "What kind of music do you like?",
+          "vietnamese": "Bạn thích loại nhạc nào?"
+        }
+      ]
+    },
+    {
+      "id": "N4-22-003",
+      "japanese": "歌",
+      "romaji": "uta",
+      "hiragana": "",
+      "katakana": "ウタ",
+      "kanji": "歌",
+      "english": "song",
+      "vietnamese": "bài hát",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "この歌を知っていますか。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この歌を知っていますか。",
+          "hiragana": "このうたをしっていますか。",
+          "romaji": "Kono uta o shitte imasu ka.",
+          "english": "Do you know this song?",
+          "vietnamese": "Bạn có biết bài hát này không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、とても有名な歌ですね。",
+          "hiragana": "はい、とてもゆうめいなうたですね。",
+          "romaji": "Hai, totemo yuumei na uta desu ne.",
+          "english": "Yes, it's a very famous song.",
+          "vietnamese": "Có, đây là bài hát rất nổi tiếng."
+        }
+      ]
+    },
+    {
+      "id": "N4-22-004",
+      "japanese": "歌手",
+      "romaji": "kashu",
+      "hiragana": "",
+      "katakana": "カシュ",
+      "kanji": "歌手",
+      "english": "singer",
+      "vietnamese": "ca sĩ",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "好きな歌手の新しいアルバムを買いました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "好きな歌手の新しいアルバムを買いました。",
+          "hiragana": "すきなかしゅのあたらしいあるばむをかいました。",
+          "romaji": "Suki na kashu no atarashii arubamu o kaimashita.",
+          "english": "I bought a new album by my favorite singer.",
+          "vietnamese": "Tôi đã mua album mới của ca sĩ yêu thích."
+        },
+        {
+          "speaker": "B",
+          "japanese": "コンサートにも行くんですか。",
+          "hiragana": "こんさーとにもいくんですか。",
+          "romaji": "Konsaato ni mo ikun desu ka.",
+          "english": "Do you go to concerts too?",
+          "vietnamese": "Bạn cũng đi xem hòa nhạc à?"
+        }
+      ]
+    },
+    {
+      "id": "N4-22-005",
+      "japanese": "楽器",
+      "romaji": "gakki",
+      "hiragana": "",
+      "katakana": "ガッキ",
+      "kanji": "楽器",
+      "english": "musical instrument",
+      "vietnamese": "nhạc cụ",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "妹は楽器を習っています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "妹は楽器を習っています。",
+          "hiragana": "いもうとはがっきをならっています。",
+          "romaji": "Imouto wa gakki o naratte imasu.",
+          "english": "My younger sister is learning an instrument.",
+          "vietnamese": "Em gái tôi đang học chơi nhạc cụ."
+        },
+        {
+          "speaker": "B",
+          "japanese": "何を習っているんですか。",
+          "hiragana": "なにをならっているんですか。",
+          "romaji": "Nani o naratte iru n desu ka.",
+          "english": "What is she learning?",
+          "vietnamese": "Em ấy đang học nhạc cụ gì?"
+        }
+      ]
+    },
+    {
+      "id": "N4-22-006",
+      "japanese": "演奏",
+      "romaji": "ensou",
+      "hiragana": "",
+      "katakana": "エンソウ",
+      "kanji": "演奏",
+      "english": "performance; playing music",
+      "vietnamese": "biểu diễn; chơi nhạc",
+      "word_type": "名詞・サ変",
+      "jlpt_level": "N4",
+      "usage_note": "友達がピアノを演奏しました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "友達がピアノを演奏しました。",
+          "hiragana": "ともだちがぴあのをえんそうしました。",
+          "romaji": "Tomodachi ga piano o ensou shimashita.",
+          "english": "My friend played the piano.",
+          "vietnamese": "Bạn tôi đã chơi đàn piano."
+        },
+        {
+          "speaker": "B",
+          "japanese": "とても上手でしたよ。",
+          "hiragana": "とてもじょうずでしたよ。",
+          "romaji": "Totemo jouzu deshita yo.",
+          "english": "They were very good.",
+          "vietnamese": "Bạn ấy chơi rất giỏi."
+        }
+      ]
+    },
+    {
+      "id": "N4-22-007",
+      "japanese": "映画",
+      "romaji": "eiga",
+      "hiragana": "",
+      "katakana": "エイガ",
+      "kanji": "映画",
+      "english": "movie; film",
+      "vietnamese": "phim điện ảnh",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "週末に新しい映画を見ました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "週末に新しい映画を見ました。",
+          "hiragana": "しゅうまつにあたらしいえいがをみました。",
+          "romaji": "Shuumatsu ni atarashii eiga o mimashita.",
+          "english": "I watched a new movie on the weekend.",
+          "vietnamese": "Cuối tuần tôi đã xem một bộ phim mới."
+        },
+        {
+          "speaker": "B",
+          "japanese": "面白かったですか。",
+          "hiragana": "おもしろかったですか。",
+          "romaji": "Omoshirokatta desu ka.",
+          "english": "Was it interesting?",
+          "vietnamese": "Phim có thú vị không?"
+        }
+      ]
+    },
+    {
+      "id": "N4-22-008",
+      "japanese": "小説",
+      "romaji": "shousetsu",
+      "hiragana": "",
+      "katakana": "ショウセツ",
+      "kanji": "小説",
+      "english": "novel",
+      "vietnamese": "tiểu thuyết",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "電車の中で小説を読んでいます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "電車の中で小説を読んでいます。",
+          "hiragana": "でんしゃのなかでしょうせつをよんでいます。",
+          "romaji": "Densha no naka de shousetsu o yonde imasu.",
+          "english": "I read novels on the train.",
+          "vietnamese": "Tôi đọc tiểu thuyết trên tàu điện."
+        },
+        {
+          "speaker": "B",
+          "japanese": "どんな作家が好きですか。",
+          "hiragana": "どんなさっかがすきですか。",
+          "romaji": "Donna sakka ga suki desu ka.",
+          "english": "What kind of authors do you like?",
+          "vietnamese": "Bạn thích nhà văn nào?"
+        }
+      ]
+    },
+    {
+      "id": "N4-22-009",
+      "japanese": "漫画",
+      "romaji": "manga",
+      "hiragana": "",
+      "katakana": "マンガ",
+      "kanji": "漫画",
+      "english": "comic; manga",
+      "vietnamese": "truyện tranh; manga",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "弟は漫画を集めています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "弟は漫画を集めています。",
+          "hiragana": "おとうとはまんがをあつめています。",
+          "romaji": "Otouto wa manga o atsumete imasu.",
+          "english": "My younger brother collects manga.",
+          "vietnamese": "Em trai tôi sưu tầm truyện tranh."
+        },
+        {
+          "speaker": "B",
+          "japanese": "何冊ぐらい持っていますか。",
+          "hiragana": "なんさつぐらいもっていますか。",
+          "romaji": "Nansatsu gurai motte imasu ka.",
+          "english": "About how many volumes does he have?",
+          "vietnamese": "Em ấy có khoảng bao nhiêu cuốn?"
+        }
+      ]
+    },
+    {
+      "id": "N4-22-010",
+      "japanese": "読書",
+      "romaji": "dokusho",
+      "hiragana": "",
+      "katakana": "ドクショ",
+      "kanji": "読書",
+      "english": "reading",
+      "vietnamese": "việc đọc sách",
+      "word_type": "名詞・サ変",
+      "jlpt_level": "N4",
+      "usage_note": "寝る前に読書をするのが好きです。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "寝る前に読書をするのが好きです。",
+          "hiragana": "ねるまえにどくしょをするのがすきです。",
+          "romaji": "Neru mae ni dokusho o suru no ga suki desu.",
+          "english": "I like reading before bed.",
+          "vietnamese": "Tôi thích đọc sách trước khi ngủ."
+        },
+        {
+          "speaker": "B",
+          "japanese": "どんな本を読むんですか。",
+          "hiragana": "どんなほんをよむんですか。",
+          "romaji": "Donna hon o yomu n desu ka.",
+          "english": "What kind of books do you read?",
+          "vietnamese": "Bạn đọc loại sách nào?"
+        }
+      ]
+    },
+    {
+      "id": "N4-22-011",
+      "japanese": "旅行",
+      "romaji": "ryokou",
+      "hiragana": "",
+      "katakana": "リョコウ",
+      "kanji": "旅行",
+      "english": "travel; trip",
+      "vietnamese": "du lịch; chuyến đi",
+      "word_type": "名詞・サ変",
+      "jlpt_level": "N4",
+      "usage_note": "休みの日は旅行に行きたいです。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "休みの日は旅行に行きたいです。",
+          "hiragana": "やすみのひはりょこうにいきたいです。",
+          "romaji": "Yasumi no hi wa ryokou ni ikitai desu.",
+          "english": "I want to travel on my days off.",
+          "vietnamese": "Ngày nghỉ tôi muốn đi du lịch."
+        },
+        {
+          "speaker": "B",
+          "japanese": "次はどこへ行きますか。",
+          "hiragana": "つぎはどこへいきますか。",
+          "romaji": "Tsugi wa doko e ikimasu ka.",
+          "english": "Where will you go next?",
+          "vietnamese": "Lần tới bạn sẽ đi đâu?"
+        }
+      ]
+    },
+    {
+      "id": "N4-22-012",
+      "japanese": "散歩",
+      "romaji": "sanpo",
+      "hiragana": "",
+      "katakana": "サンポ",
+      "kanji": "散歩",
+      "english": "walk; stroll",
+      "vietnamese": "đi dạo",
+      "word_type": "名詞・サ変",
+      "jlpt_level": "N4",
+      "usage_note": "毎朝、公園を散歩します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "毎朝、公園を散歩します。",
+          "hiragana": "まいあさ、こうえんをさんぽします。",
+          "romaji": "Maiasa, kouen o sanpo shimasu.",
+          "english": "I take a walk in the park every morning.",
+          "vietnamese": "Sáng nào tôi cũng đi dạo trong công viên."
+        },
+        {
+          "speaker": "B",
+          "japanese": "気持ちがいいですね。",
+          "hiragana": "きもちがいいですね。",
+          "romaji": "Kimochi ga ii desu ne.",
+          "english": "That feels nice.",
+          "vietnamese": "Cảm giác dễ chịu nhỉ."
+        }
+      ]
+    },
+    {
+      "id": "N4-22-013",
+      "japanese": "釣り",
+      "romaji": "tsuri",
+      "hiragana": "り",
+      "katakana": "ツリ",
+      "kanji": "釣り",
+      "english": "fishing",
+      "vietnamese": "câu cá",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "父は海で釣りをするのが好きです。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "父は海で釣りをするのが好きです。",
+          "hiragana": "ちちはうみでつりをするのがすきです。",
+          "romaji": "Chichi wa umi de tsuri o suru no ga suki desu.",
+          "english": "My father likes fishing in the sea.",
+          "vietnamese": "Bố tôi thích câu cá ở biển."
+        },
+        {
+          "speaker": "B",
+          "japanese": "よく魚が釣れますか。",
+          "hiragana": "よくさかながつれますか。",
+          "romaji": "Yoku sakana ga tsuremasu ka.",
+          "english": "Do you often catch fish?",
+          "vietnamese": "Bố bạn thường câu được cá không?"
+        }
+      ]
+    },
+    {
+      "id": "N4-22-014",
+      "japanese": "登山",
+      "romaji": "tozan",
+      "hiragana": "",
+      "katakana": "トザン",
+      "kanji": "登山",
+      "english": "mountain climbing",
+      "vietnamese": "leo núi",
+      "word_type": "名詞・サ変",
+      "jlpt_level": "N4",
+      "usage_note": "来月、友達と登山をする予定です。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "来月、友達と登山をする予定です。",
+          "hiragana": "らいげつ、ともだちととざんをするよていです。",
+          "romaji": "Raigetsu, tomodachi to tozan o suru yotei desu.",
+          "english": "I plan to go mountain climbing with a friend next month.",
+          "vietnamese": "Tháng sau tôi dự định leo núi cùng bạn."
+        },
+        {
+          "speaker": "B",
+          "japanese": "どの山に登るんですか。",
+          "hiragana": "どのやまにのぼるんですか。",
+          "romaji": "Dono yama ni noboru n desu ka.",
+          "english": "Which mountain will you climb?",
+          "vietnamese": "Bạn sẽ leo ngọn núi nào?"
+        }
+      ]
+    },
+    {
+      "id": "N4-22-015",
+      "japanese": "写真",
+      "romaji": "shashin",
+      "hiragana": "",
+      "katakana": "シャシン",
+      "kanji": "写真",
+      "english": "photograph; photo",
+      "vietnamese": "ảnh; bức ảnh",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "旅行の写真を見せてください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "旅行の写真を見せてください。",
+          "hiragana": "りょこうのしゃしんをみせてください。",
+          "romaji": "Ryokou no shashin o misete kudasai.",
+          "english": "Please show me your travel photos.",
+          "vietnamese": "Hãy cho tôi xem ảnh du lịch nhé."
+        },
+        {
+          "speaker": "B",
+          "japanese": "もちろんです。後で送ります。",
+          "hiragana": "もちろんです。あとでおくります。",
+          "romaji": "Mochiron desu. Ato de okurimasu.",
+          "english": "Of course. I'll send them later.",
+          "vietnamese": "Tất nhiên rồi. Lát nữa tôi gửi."
+        }
+      ]
+    },
+    {
+      "id": "N4-22-016",
+      "japanese": "絵",
+      "romaji": "e",
+      "hiragana": "",
+      "katakana": "エ",
+      "kanji": "絵",
+      "english": "picture; drawing",
+      "vietnamese": "tranh; bức vẽ",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "休みの日に絵を描きます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "休みの日に絵を描きます。",
+          "hiragana": "やすみのひにえをかきます。",
+          "romaji": "Yasumi no hi ni e o kakimasu.",
+          "english": "I draw pictures on my days off.",
+          "vietnamese": "Ngày nghỉ tôi vẽ tranh."
+        },
+        {
+          "speaker": "B",
+          "japanese": "どんな絵を描くんですか。",
+          "hiragana": "どんなえをかくんですか。",
+          "romaji": "Donna e o kaku n desu ka.",
+          "english": "What kind of pictures do you draw?",
+          "vietnamese": "Bạn vẽ tranh gì?"
+        }
+      ]
+    },
+    {
+      "id": "N4-22-017",
+      "japanese": "美術館",
+      "romaji": "bijutsukan",
+      "hiragana": "",
+      "katakana": "ビジュツカン",
+      "kanji": "美術館",
+      "english": "art museum",
+      "vietnamese": "bảo tàng mỹ thuật",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "日曜日に美術館へ行きました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "日曜日に美術館へ行きました。",
+          "hiragana": "にちようびにびじゅつかんへいきました。",
+          "romaji": "Nichiyoubi ni bijutsukan e ikimashita.",
+          "english": "I went to an art museum on Sunday.",
+          "vietnamese": "Chủ nhật tôi đã đến bảo tàng mỹ thuật."
+        },
+        {
+          "speaker": "B",
+          "japanese": "何か面白い作品がありましたか。",
+          "hiragana": "なにかおもしろいさくひんがありましたか。",
+          "romaji": "Nanika omoshiroi sakuhin ga arimashita ka.",
+          "english": "Were there any interesting works?",
+          "vietnamese": "Có tác phẩm nào thú vị không?"
+        }
+      ]
+    },
+    {
+      "id": "N4-22-018",
+      "japanese": "ゲーム",
+      "romaji": "geemu",
+      "hiragana": "げーむ",
+      "katakana": "ゲーム",
+      "kanji": "",
+      "english": "game",
+      "vietnamese": "trò chơi; game",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "友達とオンラインゲームをします。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "友達とオンラインゲームをします。",
+          "hiragana": "ともだちとおんらいんげーむをします。",
+          "romaji": "Tomodachi to onrain geemu o shimasu.",
+          "english": "I play online games with friends.",
+          "vietnamese": "Tôi chơi game trực tuyến với bạn bè."
+        },
+        {
+          "speaker": "B",
+          "japanese": "どんなゲームが好きですか。",
+          "hiragana": "どんなげーむがすきですか。",
+          "romaji": "Donna geemu ga suki desu ka.",
+          "english": "What kind of games do you like?",
+          "vietnamese": "Bạn thích thể loại game nào?"
+        }
+      ]
+    },
+    {
+      "id": "N4-22-019",
+      "japanese": "運動",
+      "romaji": "undou",
+      "hiragana": "",
+      "katakana": "ウンドウ",
+      "kanji": "運動",
+      "english": "exercise; physical activity",
+      "vietnamese": "vận động; tập thể dục",
+      "word_type": "名詞・サ変",
+      "jlpt_level": "N4",
+      "usage_note": "健康のために毎日運動しています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "健康のために毎日運動しています。",
+          "hiragana": "けんこうのためにまいにちうんどうしています。",
+          "romaji": "Kenkou no tame ni mainichi undou shite imasu.",
+          "english": "I exercise every day for my health.",
+          "vietnamese": "Tôi tập thể dục mỗi ngày vì sức khỏe."
+        },
+        {
+          "speaker": "B",
+          "japanese": "どんな運動をしていますか。",
+          "hiragana": "どんなうんどうをしていますか。",
+          "romaji": "Donna undou o shite imasu ka.",
+          "english": "What kind of exercise do you do?",
+          "vietnamese": "Bạn tập môn gì?"
+        }
+      ]
+    },
+    {
+      "id": "N4-22-020",
+      "japanese": "水泳",
+      "romaji": "suiei",
+      "hiragana": "",
+      "katakana": "スイエイ",
+      "kanji": "水泳",
+      "english": "swimming",
+      "vietnamese": "bơi lội",
+      "word_type": "名詞・サ変",
+      "jlpt_level": "N4",
+      "usage_note": "夏はプールで水泳をします。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "夏はプールで水泳をします。",
+          "hiragana": "なつはぷーるですいえいをします。",
+          "romaji": "Natsu wa puuru de suiei o shimasu.",
+          "english": "I swim in the pool in summer.",
+          "vietnamese": "Mùa hè tôi bơi ở hồ bơi."
+        },
+        {
+          "speaker": "B",
+          "japanese": "泳ぐのが得意ですか。",
+          "hiragana": "およぐのがとくいですか。",
+          "romaji": "Oyogu no ga tokui desu ka.",
+          "english": "Are you good at swimming?",
+          "vietnamese": "Bạn có giỏi bơi không?"
+        }
+      ]
+    },
+    {
+      "id": "N4-22-021",
+      "japanese": "試合",
+      "romaji": "shiai",
+      "hiragana": "",
+      "katakana": "シアイ",
+      "kanji": "試合",
+      "english": "match; game",
+      "vietnamese": "trận đấu",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "明日はサッカーの試合があります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "明日はサッカーの試合があります。",
+          "hiragana": "あしたはさっかーのしあいがあります。",
+          "romaji": "Ashita wa sakkaa no shiai ga arimasu.",
+          "english": "There is a soccer match tomorrow.",
+          "vietnamese": "Ngày mai có trận bóng đá."
+        },
+        {
+          "speaker": "B",
+          "japanese": "どこのチームを応援しますか。",
+          "hiragana": "どこのちーむをおうえんしますか。",
+          "romaji": "Doko no chiimu o ouen shimasu ka.",
+          "english": "Which team will you support?",
+          "vietnamese": "Bạn sẽ cổ vũ đội nào?"
+        }
+      ]
+    },
+    {
+      "id": "N4-22-022",
+      "japanese": "応援",
+      "romaji": "ouen",
+      "hiragana": "",
+      "katakana": "オウエン",
+      "kanji": "応援",
+      "english": "support; cheering",
+      "vietnamese": "cổ vũ; ủng hộ",
+      "word_type": "名詞・サ変",
+      "jlpt_level": "N4",
+      "usage_note": "友達のチームを応援しに行きます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "友達のチームを応援しに行きます。",
+          "hiragana": "ともだちのちーむをおうえんしにいきます。",
+          "romaji": "Tomodachi no chiimu o ouen shi ni ikimasu.",
+          "english": "I'm going to cheer for my friend's team.",
+          "vietnamese": "Tôi sẽ đi cổ vũ đội của bạn."
+        },
+        {
+          "speaker": "B",
+          "japanese": "きっと喜びますよ。",
+          "hiragana": "きっとよろこびますよ。",
+          "romaji": "Kitto yorokobimasu yo.",
+          "english": "They'll surely be happy.",
+          "vietnamese": "Chắc chắn họ sẽ vui lắm."
+        }
+      ]
+    },
+    {
+      "id": "N4-22-023",
+      "japanese": "趣味仲間",
+      "romaji": "shumi nakama",
+      "hiragana": "",
+      "katakana": "シュミナカマ",
+      "kanji": "趣味仲間",
+      "english": "hobby friend; fellow hobbyist",
+      "vietnamese": "bạn cùng sở thích",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "趣味仲間と写真展を見に行きました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "趣味仲間と写真展を見に行きました。",
+          "hiragana": "しゅみなかまとしゃしんてんをみにいきました。",
+          "romaji": "Shumi nakama to shashinten o mi ni ikimashita.",
+          "english": "I went to a photo exhibition with fellow hobbyists.",
+          "vietnamese": "Tôi đã đi xem triển lãm ảnh với những người cùng sở thích."
+        },
+        {
+          "speaker": "B",
+          "japanese": "同じ趣味の人がいると楽しいですね。",
+          "hiragana": "おなじしゅみのひとがいるとたのしいですね。",
+          "romaji": "Onaji shumi no hito ga iru to tanoshii desu ne.",
+          "english": "It's fun to have people with the same hobby.",
+          "vietnamese": "Có người cùng sở thích thì vui nhỉ."
+        }
+      ]
+    },
+    {
+      "id": "N4-22-024",
+      "japanese": "休日",
+      "romaji": "kyuujitsu",
+      "hiragana": "",
+      "katakana": "キュウジツ",
+      "kanji": "休日",
+      "english": "day off; holiday",
+      "vietnamese": "ngày nghỉ",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "休日は家でゆっくり過ごします。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "休日は家でゆっくり過ごします。",
+          "hiragana": "きゅうじつはいえでゆっくりすごします。",
+          "romaji": "Kyuujitsu wa ie de yukkuri sugoshimasu.",
+          "english": "I relax at home on my days off.",
+          "vietnamese": "Ngày nghỉ tôi thư giãn ở nhà."
+        },
+        {
+          "speaker": "B",
+          "japanese": "外へ出かけないんですか。",
+          "hiragana": "そとへでかけないんですか。",
+          "romaji": "Soto e dekakenai n desu ka.",
+          "english": "Don't you go out?",
+          "vietnamese": "Bạn không ra ngoài à?"
+        }
+      ]
+    },
+    {
+      "id": "N4-22-025",
+      "japanese": "楽しみ",
+      "romaji": "tanoshimi",
+      "hiragana": "しみ",
+      "katakana": "タノシミ",
+      "kanji": "楽しみ",
+      "english": "pleasure; something to look forward to",
+      "vietnamese": "niềm vui; điều mong đợi",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "週末のコンサートが楽しみです。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "週末のコンサートが楽しみです。",
+          "hiragana": "しゅうまつのこんさーとがたのしみです。",
+          "romaji": "Shuumatsu no konsaato ga tanoshimi desu.",
+          "english": "I'm looking forward to the weekend concert.",
+          "vietnamese": "Tôi rất mong chờ buổi hòa nhạc cuối tuần."
+        },
+        {
+          "speaker": "B",
+          "japanese": "誰と行く予定ですか。",
+          "hiragana": "だれといくよていですか。",
+          "romaji": "Dare to iku yotei desu ka.",
+          "english": "Who are you planning to go with?",
+          "vietnamese": "Bạn định đi cùng ai?"
+        }
+      ]
+    }
+  ]
+}

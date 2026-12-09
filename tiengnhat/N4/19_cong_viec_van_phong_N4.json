@@ -1,0 +1,784 @@
+{
+  "topic_number": 19,
+  "topic": "Công việc và văn phòng",
+  "topic_slug": "cong_viec_van_phong",
+  "jlpt_level": "N4",
+  "vocabulary_count": 25,
+  "vocabulary": [
+    {
+      "id": "N4-19-001",
+      "japanese": "仕事",
+      "romaji": "shigoto",
+      "hiragana": "しごと",
+      "katakana": "シゴト",
+      "kanji": "仕事",
+      "english": "work; job",
+      "vietnamese": "công việc",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "毎日八時に仕事を始めます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "毎日八時に仕事を始めます。",
+          "hiragana": "まいにちはちじにしごとをはじめます。",
+          "romaji": "Mainichi hachiji ni shigoto o hajimemasu.",
+          "english": "I start work at eight every day.",
+          "vietnamese": "Mỗi ngày tôi bắt đầu làm việc lúc tám giờ."
+        },
+        {
+          "speaker": "B",
+          "japanese": "何時に終わりますか。",
+          "hiragana": "なんじにおわりますか。",
+          "romaji": "Nanji ni owarimasu ka.",
+          "english": "What time do you finish?",
+          "vietnamese": "Bạn kết thúc lúc mấy giờ?"
+        }
+      ]
+    },
+    {
+      "id": "N4-19-002",
+      "japanese": "会社",
+      "romaji": "kaisha",
+      "hiragana": "かいしゃ",
+      "katakana": "カイシャ",
+      "kanji": "会社",
+      "english": "company",
+      "vietnamese": "công ty",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "父は駅の近くの会社で働いています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "父は駅の近くの会社で働いています。",
+          "hiragana": "ちちはえきのちかくのかいしゃではたらいています。",
+          "romaji": "Chichi wa eki no chikaku no kaisha de hataraite imasu.",
+          "english": "My father works at a company near the station.",
+          "vietnamese": "Bố tôi làm việc tại một công ty gần nhà ga."
+        },
+        {
+          "speaker": "B",
+          "japanese": "どんな会社ですか。",
+          "hiragana": "どんなかいしゃですか。",
+          "romaji": "Donna kaisha desu ka.",
+          "english": "What kind of company is it?",
+          "vietnamese": "Đó là công ty như thế nào?"
+        }
+      ]
+    },
+    {
+      "id": "N4-19-003",
+      "japanese": "事務所",
+      "romaji": "jimusho",
+      "hiragana": "じむしょ",
+      "katakana": "ジムショ",
+      "kanji": "事務所",
+      "english": "office",
+      "vietnamese": "văn phòng",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "事務所はこのビルの三階にあります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "事務所はこのビルの三階にあります。",
+          "hiragana": "じむしょはこのびるのさんがいにあります。",
+          "romaji": "Jimusho wa kono biru no sangai ni arimasu.",
+          "english": "The office is on the third floor of this building.",
+          "vietnamese": "Văn phòng ở tầng ba của tòa nhà này."
+        },
+        {
+          "speaker": "B",
+          "japanese": "エレベーターで行けますか。",
+          "hiragana": "えれべーたーでいけますか。",
+          "romaji": "Erebeetaa de ikemasu ka.",
+          "english": "Can I get there by elevator?",
+          "vietnamese": "Có thể đi thang máy lên đó không?"
+        }
+      ]
+    },
+    {
+      "id": "N4-19-004",
+      "japanese": "職場",
+      "romaji": "shokuba",
+      "hiragana": "しょくば",
+      "katakana": "ショクバ",
+      "kanji": "職場",
+      "english": "workplace",
+      "vietnamese": "nơi làm việc",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "新しい職場にはもう慣れました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "新しい職場にはもう慣れました。",
+          "hiragana": "あたらしいしょくばにはもうなれました。",
+          "romaji": "Atarashii shokuba ni wa mou naremashita.",
+          "english": "I've already gotten used to my new workplace.",
+          "vietnamese": "Tôi đã quen với nơi làm việc mới rồi."
+        },
+        {
+          "speaker": "B",
+          "japanese": "同僚は親切ですか。",
+          "hiragana": "どうりょうはしんせつですか。",
+          "romaji": "Douryou wa shinsetsu desu ka.",
+          "english": "Are your colleagues kind?",
+          "vietnamese": "Đồng nghiệp có tốt bụng không?"
+        }
+      ]
+    },
+    {
+      "id": "N4-19-005",
+      "japanese": "社員",
+      "romaji": "shain",
+      "hiragana": "しゃいん",
+      "katakana": "シャイン",
+      "kanji": "社員",
+      "english": "company employee",
+      "vietnamese": "nhân viên công ty",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "この会社には社員が百人います。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この会社には社員が百人います。",
+          "hiragana": "このかいしゃにはしゃいんがひゃくにんいます。",
+          "romaji": "Kono kaisha ni wa shain ga hyakunin imasu.",
+          "english": "There are one hundred employees in this company.",
+          "vietnamese": "Công ty này có một trăm nhân viên."
+        },
+        {
+          "speaker": "B",
+          "japanese": "大きな会社ですね。",
+          "hiragana": "おおきなかいしゃですね。",
+          "romaji": "Ookina kaisha desu ne.",
+          "english": "That's a large company.",
+          "vietnamese": "Đúng là công ty lớn nhỉ."
+        }
+      ]
+    },
+    {
+      "id": "N4-19-006",
+      "japanese": "同僚",
+      "romaji": "douryou",
+      "hiragana": "どうりょう",
+      "katakana": "ドウリョウ",
+      "kanji": "同僚",
+      "english": "colleague",
+      "vietnamese": "đồng nghiệp",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "同僚と昼ご飯を食べに行きました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "同僚と昼ご飯を食べに行きました。",
+          "hiragana": "どうりょうとひるごはんをたべにいきました。",
+          "romaji": "Douryou to hirugohan o tabe ni ikimashita.",
+          "english": "I went to lunch with a colleague.",
+          "vietnamese": "Tôi đã đi ăn trưa với đồng nghiệp."
+        },
+        {
+          "speaker": "B",
+          "japanese": "何を食べましたか。",
+          "hiragana": "なにをたべましたか。",
+          "romaji": "Nani o tabemashita ka.",
+          "english": "What did you eat?",
+          "vietnamese": "Bạn đã ăn món gì?"
+        }
+      ]
+    },
+    {
+      "id": "N4-19-007",
+      "japanese": "上司",
+      "romaji": "joushi",
+      "hiragana": "じょうし",
+      "katakana": "ジョウシ",
+      "kanji": "上司",
+      "english": "boss; supervisor",
+      "vietnamese": "cấp trên; sếp",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "会議の前に上司へ資料を渡しました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "会議の前に上司へ資料を渡しました。",
+          "hiragana": "かいぎのまえにじょうしへしりょうをわたしました。",
+          "romaji": "Kaigi no mae ni joushi e shiryou o watashimashita.",
+          "english": "I handed the documents to my boss before the meeting.",
+          "vietnamese": "Tôi đã đưa tài liệu cho sếp trước cuộc họp."
+        },
+        {
+          "speaker": "B",
+          "japanese": "もう確認してもらいましたか。",
+          "hiragana": "もうかくにんしてもらいましたか。",
+          "romaji": "Mou kakunin shite moraimashita ka.",
+          "english": "Have they checked them yet?",
+          "vietnamese": "Sếp đã kiểm tra chưa?"
+        }
+      ]
+    },
+    {
+      "id": "N4-19-008",
+      "japanese": "部下",
+      "romaji": "buka",
+      "hiragana": "ぶか",
+      "katakana": "ブカ",
+      "kanji": "部下",
+      "english": "subordinate",
+      "vietnamese": "cấp dưới",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "部下に仕事の進め方を説明しました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "部下に仕事の進め方を説明しました。",
+          "hiragana": "ぶかにしごとのすすめかたをせつめいしました。",
+          "romaji": "Buka ni shigoto no susumekata o setsumei shimashita.",
+          "english": "I explained how to proceed with the work to my subordinate.",
+          "vietnamese": "Tôi đã giải thích cách tiến hành công việc cho cấp dưới."
+        },
+        {
+          "speaker": "B",
+          "japanese": "分かりやすく説明できましたか。",
+          "hiragana": "わかりやすくせつめいできましたか。",
+          "romaji": "Wakariyasuku setsumei dekimashita ka.",
+          "english": "Were you able to explain it clearly?",
+          "vietnamese": "Bạn giải thích rõ ràng chứ?"
+        }
+      ]
+    },
+    {
+      "id": "N4-19-009",
+      "japanese": "会議",
+      "romaji": "kaigi",
+      "hiragana": "かいぎ",
+      "katakana": "カイギ",
+      "kanji": "会議",
+      "english": "meeting",
+      "vietnamese": "cuộc họp",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "午後二時から大切な会議があります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "午後二時から大切な会議があります。",
+          "hiragana": "ごごにじからたいせつなかいぎがあります。",
+          "romaji": "Gogo niji kara taisetsu na kaigi ga arimasu.",
+          "english": "There's an important meeting from two p.m.",
+          "vietnamese": "Có cuộc họp quan trọng từ hai giờ chiều."
+        },
+        {
+          "speaker": "B",
+          "japanese": "資料は準備できていますか。",
+          "hiragana": "しりょうはじゅんびできていますか。",
+          "romaji": "Shiryou wa junbi dekite imasu ka.",
+          "english": "Are the materials ready?",
+          "vietnamese": "Tài liệu đã chuẩn bị xong chưa?"
+        }
+      ]
+    },
+    {
+      "id": "N4-19-010",
+      "japanese": "打ち合わせ",
+      "romaji": "uchiawase",
+      "hiragana": "うちあわせ",
+      "katakana": "ウチアワセ",
+      "kanji": "打ち合わせ",
+      "english": "meeting; discussion",
+      "vietnamese": "buổi trao đổi; họp bàn",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "新しい計画について打ち合わせをしました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "新しい計画について打ち合わせをしました。",
+          "hiragana": "あたらしいけいかくについてうちあわせをしました。",
+          "romaji": "Atarashii keikaku ni tsuite uchiawase o shimashita.",
+          "english": "We had a meeting about the new plan.",
+          "vietnamese": "Chúng tôi đã họp bàn về kế hoạch mới."
+        },
+        {
+          "speaker": "B",
+          "japanese": "話はまとまりましたか。",
+          "hiragana": "はなしはまとまりましたか。",
+          "romaji": "Hanashi wa matomarimashita ka.",
+          "english": "Did you reach an agreement?",
+          "vietnamese": "Mọi người đã thống nhất được chưa?"
+        }
+      ]
+    },
+    {
+      "id": "N4-19-011",
+      "japanese": "資料",
+      "romaji": "shiryou",
+      "hiragana": "しりょう",
+      "katakana": "シリョウ",
+      "kanji": "資料",
+      "english": "materials; documents",
+      "vietnamese": "tài liệu",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "会議で使う資料を印刷してください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "会議で使う資料を印刷してください。",
+          "hiragana": "かいぎでつかうしりょうをいんさつしてください。",
+          "romaji": "Kaigi de tsukau shiryou o insatsu shite kudasai.",
+          "english": "Please print the materials for the meeting.",
+          "vietnamese": "Vui lòng in tài liệu dùng trong cuộc họp."
+        },
+        {
+          "speaker": "B",
+          "japanese": "何部必要ですか。",
+          "hiragana": "なんぶひつようですか。",
+          "romaji": "Nanbu hitsuyou desu ka.",
+          "english": "How many copies are needed?",
+          "vietnamese": "Cần bao nhiêu bản?"
+        }
+      ]
+    },
+    {
+      "id": "N4-19-012",
+      "japanese": "書類",
+      "romaji": "shorui",
+      "hiragana": "しょるい",
+      "katakana": "ショルイ",
+      "kanji": "書類",
+      "english": "documents; paperwork",
+      "vietnamese": "giấy tờ; hồ sơ",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "必要な書類を机の上に置きました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "必要な書類を机の上に置きました。",
+          "hiragana": "ひつようなしょるいをつくえのうえにおきました。",
+          "romaji": "Hitsuyou na shorui o tsukue no ue ni okimashita.",
+          "english": "I put the necessary documents on the desk.",
+          "vietnamese": "Tôi đã đặt giấy tờ cần thiết lên bàn."
+        },
+        {
+          "speaker": "B",
+          "japanese": "後で内容を確認します。",
+          "hiragana": "あとでないようをかくにんします。",
+          "romaji": "Ato de naiyou o kakunin shimasu.",
+          "english": "I'll check the contents later.",
+          "vietnamese": "Lát nữa tôi sẽ kiểm tra nội dung."
+        }
+      ]
+    },
+    {
+      "id": "N4-19-013",
+      "japanese": "報告",
+      "romaji": "houkoku",
+      "hiragana": "ほうこく",
+      "katakana": "ホウコク",
+      "kanji": "報告",
+      "english": "report; reporting",
+      "vietnamese": "báo cáo",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "仕事の結果を部長に報告しました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "仕事の結果を部長に報告しました。",
+          "hiragana": "しごとのけっかをぶちょうにほうこくしました。",
+          "romaji": "Shigoto no kekka o buchou ni houkoku shimashita.",
+          "english": "I reported the work results to the department head.",
+          "vietnamese": "Tôi đã báo cáo kết quả công việc với trưởng phòng."
+        },
+        {
+          "speaker": "B",
+          "japanese": "何か問題はありましたか。",
+          "hiragana": "なにかもんだいはありましたか。",
+          "romaji": "Nanika mondai wa arimashita ka.",
+          "english": "Were there any problems?",
+          "vietnamese": "Có vấn đề gì không?"
+        }
+      ]
+    },
+    {
+      "id": "N4-19-014",
+      "japanese": "連絡",
+      "romaji": "renraku",
+      "hiragana": "れんらく",
+      "katakana": "レンラク",
+      "kanji": "連絡",
+      "english": "contact; communication",
+      "vietnamese": "liên lạc; thông báo",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "変更があったらすぐに連絡してください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "変更があったらすぐに連絡してください。",
+          "hiragana": "へんこうがあったらすぐにれんらくしてください。",
+          "romaji": "Henkou ga attara sugu ni renraku shite kudasai.",
+          "english": "Please contact me immediately if there are any changes.",
+          "vietnamese": "Nếu có thay đổi, hãy liên lạc ngay nhé."
+        },
+        {
+          "speaker": "B",
+          "japanese": "分かりました。",
+          "hiragana": "わかりました。",
+          "romaji": "Wakarimashita.",
+          "english": "Understood.",
+          "vietnamese": "Tôi hiểu rồi."
+        }
+      ]
+    },
+    {
+      "id": "N4-19-015",
+      "japanese": "予定",
+      "romaji": "yotei",
+      "hiragana": "よてい",
+      "katakana": "ヨテイ",
+      "kanji": "予定",
+      "english": "schedule; plan",
+      "vietnamese": "lịch trình; dự định",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "来週の予定をカレンダーに書きました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "来週の予定をカレンダーに書きました。",
+          "hiragana": "らいしゅうのよていをかれんだーにかきました。",
+          "romaji": "Raishuu no yotei o karendaa ni kakimashita.",
+          "english": "I wrote next week's schedule on the calendar.",
+          "vietnamese": "Tôi đã ghi lịch tuần sau vào lịch."
+        },
+        {
+          "speaker": "B",
+          "japanese": "金曜日は空いていますか。",
+          "hiragana": "きんようびはあいていますか。",
+          "romaji": "Kinyoubi wa aite imasu ka.",
+          "english": "Are you free on Friday?",
+          "vietnamese": "Thứ Sáu bạn có rảnh không?"
+        }
+      ]
+    },
+    {
+      "id": "N4-19-016",
+      "japanese": "締め切り",
+      "romaji": "shimekiri",
+      "hiragana": "しめきり",
+      "katakana": "シメキリ",
+      "kanji": "締め切り",
+      "english": "deadline",
+      "vietnamese": "hạn chót",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "この書類の締め切りは明日です。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この書類の締め切りは明日です。",
+          "hiragana": "このしょるいのしめきりはあしたです。",
+          "romaji": "Kono shorui no shimekiri wa ashita desu.",
+          "english": "The deadline for these documents is tomorrow.",
+          "vietnamese": "Hạn chót của giấy tờ này là ngày mai."
+        },
+        {
+          "speaker": "B",
+          "japanese": "今日中に提出します。",
+          "hiragana": "きょうじゅうにていしゅつします。",
+          "romaji": "Kyoujuu ni teishutsu shimasu.",
+          "english": "I'll submit them by the end of today.",
+          "vietnamese": "Tôi sẽ nộp trong hôm nay."
+        }
+      ]
+    },
+    {
+      "id": "N4-19-017",
+      "japanese": "残業",
+      "romaji": "zangyou",
+      "hiragana": "ざんぎょう",
+      "katakana": "ザンギョウ",
+      "kanji": "残業",
+      "english": "overtime work",
+      "vietnamese": "làm thêm giờ",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "今日は仕事が多いので残業します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今日は仕事が多いので残業します。",
+          "hiragana": "きょうはしごとがおおいのでざんぎょうします。",
+          "romaji": "Kyou wa shigoto ga ooi node zangyou shimasu.",
+          "english": "I have a lot of work today, so I'll work overtime.",
+          "vietnamese": "Hôm nay nhiều việc nên tôi sẽ làm thêm giờ."
+        },
+        {
+          "speaker": "B",
+          "japanese": "何時ごろ帰れそうですか。",
+          "hiragana": "なんじごろかえれそうですか。",
+          "romaji": "Nanji goro kaeresou desu ka.",
+          "english": "About what time do you think you'll get home?",
+          "vietnamese": "Khoảng mấy giờ bạn có thể về?"
+        }
+      ]
+    },
+    {
+      "id": "N4-19-018",
+      "japanese": "出張",
+      "romaji": "shucchou",
+      "hiragana": "しゅっちょう",
+      "katakana": "シュッチョウ",
+      "kanji": "出張",
+      "english": "business trip",
+      "vietnamese": "chuyến công tác",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "来月、大阪へ出張する予定です。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "来月、大阪へ出張する予定です。",
+          "hiragana": "らいげつ、おおさかへしゅっちょうするよていです。",
+          "romaji": "Raigetsu, Oosaka e shucchou suru yotei desu.",
+          "english": "I'm planning a business trip to Osaka next month.",
+          "vietnamese": "Tháng sau tôi dự định đi công tác Osaka."
+        },
+        {
+          "speaker": "B",
+          "japanese": "何日間の出張ですか。",
+          "hiragana": "なんにちかんのしゅっちょうですか。",
+          "romaji": "Nannichikan no shucchou desu ka.",
+          "english": "How many days is the business trip?",
+          "vietnamese": "Chuyến công tác kéo dài mấy ngày?"
+        }
+      ]
+    },
+    {
+      "id": "N4-19-019",
+      "japanese": "給料",
+      "romaji": "kyuuryou",
+      "hiragana": "きゅうりょう",
+      "katakana": "キュウリョウ",
+      "kanji": "給料",
+      "english": "salary; pay",
+      "vietnamese": "tiền lương",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "給料は毎月二十五日に振り込まれます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "給料は毎月二十五日に振り込まれます。",
+          "hiragana": "きゅうりょうはまいつきにじゅうごにちにふりこまれます。",
+          "romaji": "Kyuuryou wa maitsuki nijuugonichi ni furikomaremasu.",
+          "english": "My salary is deposited on the twenty-fifth of every month.",
+          "vietnamese": "Lương được chuyển vào ngày 25 hằng tháng."
+        },
+        {
+          "speaker": "B",
+          "japanese": "銀行の口座に入るんですね。",
+          "hiragana": "ぎんこうのこうざにはいるんですね。",
+          "romaji": "Ginkou no kouza ni hairu n desu ne.",
+          "english": "It goes into your bank account, right?",
+          "vietnamese": "Lương được chuyển vào tài khoản ngân hàng nhỉ?"
+        }
+      ]
+    },
+    {
+      "id": "N4-19-020",
+      "japanese": "休憩",
+      "romaji": "kyuukei",
+      "hiragana": "きゅうけい",
+      "katakana": "キュウケイ",
+      "kanji": "休憩",
+      "english": "break; rest",
+      "vietnamese": "giờ nghỉ; nghỉ giải lao",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "疲れたので少し休憩しましょう。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "疲れたので少し休憩しましょう。",
+          "hiragana": "つかれたのですこしきゅうけいしましょう。",
+          "romaji": "Tsukareta node sukoshi kyuukei shimashou.",
+          "english": "I'm tired, so let's take a short break.",
+          "vietnamese": "Tôi mệt rồi, nghỉ một chút nhé."
+        },
+        {
+          "speaker": "B",
+          "japanese": "コーヒーを買ってきます。",
+          "hiragana": "こーひーをかってきます。",
+          "romaji": "Koohii o katte kimasu.",
+          "english": "I'll go buy some coffee.",
+          "vietnamese": "Tôi đi mua cà phê nhé."
+        }
+      ]
+    },
+    {
+      "id": "N4-19-021",
+      "japanese": "受付",
+      "romaji": "uketsuke",
+      "hiragana": "うけつけ",
+      "katakana": "ウケツケ",
+      "kanji": "受付",
+      "english": "reception; reception desk",
+      "vietnamese": "quầy tiếp nhận; lễ tân",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "お客様は受付で名前を書いてください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "お客様は受付で名前を書いてください。",
+          "hiragana": "おきゃくさまはうけつけでなまえをかいてください。",
+          "romaji": "Okyakusama wa uketsuke de namae o kaite kudasai.",
+          "english": "Visitors should write their names at reception.",
+          "vietnamese": "Khách vui lòng ghi tên tại quầy tiếp nhận."
+        },
+        {
+          "speaker": "B",
+          "japanese": "ペンをお借りできますか。",
+          "hiragana": "ぺんをおかりできますか。",
+          "romaji": "Pen o okari dekimasu ka.",
+          "english": "May I borrow a pen?",
+          "vietnamese": "Tôi mượn bút được không?"
+        }
+      ]
+    },
+    {
+      "id": "N4-19-022",
+      "japanese": "電話",
+      "romaji": "denwa",
+      "hiragana": "でんわ",
+      "katakana": "デンワ",
+      "kanji": "電話",
+      "english": "telephone; phone call",
+      "vietnamese": "điện thoại; cuộc gọi",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "取引先から電話がありました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "取引先から電話がありました。",
+          "hiragana": "とりひきさきからでんわがありました。",
+          "romaji": "Torihikisaki kara denwa ga arimashita.",
+          "english": "There was a phone call from a business partner.",
+          "vietnamese": "Có điện thoại từ đối tác kinh doanh."
+        },
+        {
+          "speaker": "B",
+          "japanese": "担当者に伝えておきます。",
+          "hiragana": "たんとうしゃにつたえておきます。",
+          "romaji": "Tantousha ni tsutaete okimasu.",
+          "english": "I'll let the person in charge know.",
+          "vietnamese": "Tôi sẽ báo lại cho người phụ trách."
+        }
+      ]
+    },
+    {
+      "id": "N4-19-023",
+      "japanese": "コピー",
+      "romaji": "kopii",
+      "hiragana": "こぴー",
+      "katakana": "コピー",
+      "kanji": "コピー",
+      "english": "copy; photocopy",
+      "vietnamese": "bản sao; bản photocopy",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "この書類を三枚コピーしてください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この書類を三枚コピーしてください。",
+          "hiragana": "このしょるいをさんまいこぴーしてください。",
+          "romaji": "Kono shorui o sanmai kopii shite kudasai.",
+          "english": "Please make three copies of this document.",
+          "vietnamese": "Vui lòng photocopy tài liệu này thành ba bản."
+        },
+        {
+          "speaker": "B",
+          "japanese": "すぐにコピーします。",
+          "hiragana": "すぐにこぴーします。",
+          "romaji": "Sugu ni kopii shimasu.",
+          "english": "I'll copy it right away.",
+          "vietnamese": "Tôi sẽ photocopy ngay."
+        }
+      ]
+    },
+    {
+      "id": "N4-19-024",
+      "japanese": "印刷",
+      "romaji": "insatsu",
+      "hiragana": "いんさつ",
+      "katakana": "インサツ",
+      "kanji": "印刷",
+      "english": "printing; print",
+      "vietnamese": "in ấn; việc in",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "会議の前に資料を印刷しました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "会議の前に資料を印刷しました。",
+          "hiragana": "かいぎのまえにしりょうをいんさつしました。",
+          "romaji": "Kaigi no mae ni shiryou o insatsu shimashita.",
+          "english": "I printed the materials before the meeting.",
+          "vietnamese": "Tôi đã in tài liệu trước cuộc họp."
+        },
+        {
+          "speaker": "B",
+          "japanese": "全部で何ページありますか。",
+          "hiragana": "ぜんぶでなんぺーじありますか。",
+          "romaji": "Zenbu de nan peeji arimasu ka.",
+          "english": "How many pages are there in total?",
+          "vietnamese": "Tổng cộng có bao nhiêu trang?"
+        }
+      ]
+    },
+    {
+      "id": "N4-19-025",
+      "japanese": "提出",
+      "romaji": "teishutsu",
+      "hiragana": "ていしゅつ",
+      "katakana": "テイシュツ",
+      "kanji": "提出",
+      "english": "submission; turning in",
+      "vietnamese": "việc nộp; đệ trình",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "申込書を金曜日までに提出してください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "申込書を金曜日までに提出してください。",
+          "hiragana": "もうしこみしょをきんようびまでにていしゅつしてください。",
+          "romaji": "Moushikomisho o kinyoubi made ni teishutsu shite kudasai.",
+          "english": "Please submit the application form by Friday.",
+          "vietnamese": "Vui lòng nộp đơn đăng ký trước thứ Sáu."
+        },
+        {
+          "speaker": "B",
+          "japanese": "メールで送ってもいいですか。",
+          "hiragana": "めーるでおくってもいいですか。",
+          "romaji": "Meeru de okutte mo ii desu ka.",
+          "english": "May I send it by email?",
+          "vietnamese": "Tôi gửi qua email được không?"
+        }
+      ]
+    }
+  ]
+}

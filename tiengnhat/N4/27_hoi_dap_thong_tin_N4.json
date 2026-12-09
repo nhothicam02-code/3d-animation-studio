@@ -1,0 +1,784 @@
+{
+  "topic_number": 27,
+  "topic": "Hỏi đáp thông tin",
+  "topic_slug": "hoi_dap_thong_tin",
+  "jlpt_level": "N4",
+  "vocabulary_count": 25,
+  "vocabulary": [
+    {
+      "id": "N4-27-001",
+      "japanese": "情報",
+      "romaji": "jouhou",
+      "hiragana": "じょうほう",
+      "katakana": "ジョウホウ",
+      "kanji": "情報",
+      "english": "information",
+      "vietnamese": "thông tin",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "情報を集める／確認する。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "旅行の情報を集めています。",
+          "romaji": "ryokou no jouhou o atsumete imasu.",
+          "hiragana": "りょこうのじょうほうをあつめています。",
+          "english": "I'm collecting travel information.",
+          "vietnamese": "Tôi đang thu thập thông tin du lịch."
+        },
+        {
+          "speaker": "B",
+          "japanese": "分かりました。後で詳しく説明します。",
+          "romaji": "wakarimashita. ato de kuwashiku setsumei shimasu.",
+          "hiragana": "わかりました。あとでくわしくせつめいします。",
+          "english": "Understood. I'll explain in detail later.",
+          "vietnamese": "Tôi hiểu rồi. Lát nữa tôi sẽ giải thích chi tiết."
+        }
+      ]
+    },
+    {
+      "id": "N4-27-002",
+      "japanese": "案内",
+      "romaji": "annai",
+      "hiragana": "あんない",
+      "katakana": "アンナイ",
+      "kanji": "案内",
+      "english": "guidance; information",
+      "vietnamese": "sự hướng dẫn; chỉ dẫn",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "案内する là hướng dẫn; ご案内します là cách nói lịch sự。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "駅まで案内してもらえますか。",
+          "romaji": "eki made annai shite moraemasu ka.",
+          "hiragana": "えきまであんないしてもらえますか。",
+          "english": "Could you show me the way to the station?",
+          "vietnamese": "Bạn có thể chỉ đường đến nhà ga cho tôi không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "ありがとうございます。とても助かります。",
+          "romaji": "arigatou gozaimasu. totemo tasukarimasu.",
+          "hiragana": "ありがとうございます。とてもたすかります。",
+          "english": "Thank you. That would help a lot.",
+          "vietnamese": "Cảm ơn bạn. Như vậy sẽ giúp tôi rất nhiều."
+        }
+      ]
+    },
+    {
+      "id": "N4-27-003",
+      "japanese": "説明",
+      "romaji": "setsumei",
+      "hiragana": "せつめい",
+      "katakana": "セツメイ",
+      "kanji": "説明",
+      "english": "explanation",
+      "vietnamese": "sự giải thích",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "説明する／説明を聞く; làm rõ nội dung hoặc cách làm。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "使い方を説明してください。",
+          "romaji": "tsukaikata o setsumei shite kudasai.",
+          "hiragana": "つかいかたをせつめいしてください。",
+          "english": "Please explain how to use it.",
+          "vietnamese": "Xin hãy giải thích cách sử dụng."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、今確認してお伝えします。",
+          "romaji": "hai, ima kakunin shite otsutae shimasu.",
+          "hiragana": "はい、いまかくにんしておつたえします。",
+          "english": "Yes, I'll check now and let you know.",
+          "vietnamese": "Vâng, tôi sẽ kiểm tra ngay và báo lại."
+        }
+      ]
+    },
+    {
+      "id": "N4-27-004",
+      "japanese": "詳しい",
+      "romaji": "kuwashii",
+      "hiragana": "くわしい",
+      "katakana": "クワシイ",
+      "kanji": "詳",
+      "english": "detailed; knowledgeable",
+      "vietnamese": "chi tiết; am hiểu",
+      "word_type": "い-adjective",
+      "jlpt_level": "N4",
+      "usage_note": "詳しい人／詳しく説明する。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この町に詳しいですか。",
+          "romaji": "kono machi ni kuwashii desu ka.",
+          "hiragana": "このまちにくわしいですか。",
+          "english": "Are you familiar with this town?",
+          "vietnamese": "Bạn có am hiểu thị trấn này không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "なるほど、よく分かりました。",
+          "romaji": "naruhodo, yoku wakarimashita.",
+          "hiragana": "なるほど、よくわかりました。",
+          "english": "I see. I understand now.",
+          "vietnamese": "Ra là vậy, tôi đã hiểu rõ rồi."
+        }
+      ]
+    },
+    {
+      "id": "N4-27-005",
+      "japanese": "確か",
+      "romaji": "tashika",
+      "hiragana": "たしか",
+      "katakana": "タシカ",
+      "kanji": "確",
+      "english": "certain; if I remember correctly",
+      "vietnamese": "chắc chắn; nếu nhớ không nhầm",
+      "word_type": "な-adjective",
+      "jlpt_level": "N4",
+      "usage_note": "確か、 dùng khi nhớ nhưng chưa hoàn toàn chắc chắn。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "確か、会議は三時からでしたね。",
+          "romaji": "tashika, kaigi wa sanji kara deshita ne.",
+          "hiragana": "たしか、かいぎはさんじからでしたね。",
+          "english": "If I remember correctly, the meeting starts at three, right?",
+          "vietnamese": "Nếu tôi nhớ không nhầm thì cuộc họp bắt đầu lúc ba giờ nhỉ?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "ほかにも知りたいことがあれば聞いてください。",
+          "romaji": "hoka ni mo shiritai koto ga areba kiite kudasai.",
+          "hiragana": "ほかにもしりたいことがあればきいてください。",
+          "english": "Please ask if there's anything else you'd like to know.",
+          "vietnamese": "Nếu còn điều gì muốn biết, cứ hỏi nhé."
+        }
+      ]
+    },
+    {
+      "id": "N4-27-006",
+      "japanese": "確かめる",
+      "romaji": "tashikameru",
+      "hiragana": "たしかめる",
+      "katakana": "タシカメル",
+      "kanji": "確",
+      "english": "to make sure; to check",
+      "vietnamese": "xác nhận; kiểm tra lại",
+      "word_type": "verb",
+      "jlpt_level": "N4",
+      "usage_note": "Kiểm tra để chắc chắn sự thật。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "時間をもう一度確かめます。",
+          "romaji": "jikan o mou ichido tashikamemasu.",
+          "hiragana": "じかんをもういちどたしかめます。",
+          "english": "I'll check the time once more.",
+          "vietnamese": "Tôi sẽ kiểm tra lại thời gian một lần nữa."
+        },
+        {
+          "speaker": "B",
+          "japanese": "分かりました。後で詳しく説明します。",
+          "romaji": "wakarimashita. ato de kuwashiku setsumei shimasu.",
+          "hiragana": "わかりました。あとでくわしくせつめいします。",
+          "english": "Understood. I'll explain in detail later.",
+          "vietnamese": "Tôi hiểu rồi. Lát nữa tôi sẽ giải thích chi tiết."
+        }
+      ]
+    },
+    {
+      "id": "N4-27-007",
+      "japanese": "調べる",
+      "romaji": "shiraberu",
+      "hiragana": "しらべる",
+      "katakana": "シラベル",
+      "kanji": "調",
+      "english": "to investigate; to look up",
+      "vietnamese": "tra cứu; tìm hiểu; điều tra",
+      "word_type": "verb",
+      "jlpt_level": "N4",
+      "usage_note": "辞書で調べる／原因を調べる。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "住所をインターネットで調べました。",
+          "romaji": "juusho o intaanetto de shirabemashita.",
+          "hiragana": "じゅうしょをいんたーねっとでしらべました。",
+          "english": "I looked up the address on the internet.",
+          "vietnamese": "Tôi đã tra địa chỉ trên Internet."
+        },
+        {
+          "speaker": "B",
+          "japanese": "ありがとうございます。とても助かります。",
+          "romaji": "arigatou gozaimasu. totemo tasukarimasu.",
+          "hiragana": "ありがとうございます。とてもたすかります。",
+          "english": "Thank you. That would help a lot.",
+          "vietnamese": "Cảm ơn bạn. Như vậy sẽ giúp tôi rất nhiều."
+        }
+      ]
+    },
+    {
+      "id": "N4-27-008",
+      "japanese": "質問",
+      "romaji": "shitsumon",
+      "hiragana": "しつもん",
+      "katakana": "シツモン",
+      "kanji": "質問",
+      "english": "question",
+      "vietnamese": "câu hỏi",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "質問する／質問に答える。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "何か質問がありますか。",
+          "romaji": "nanika shitsumon ga arimasu ka.",
+          "hiragana": "なにかしつもんがありますか。",
+          "english": "Do you have any questions?",
+          "vietnamese": "Bạn có câu hỏi nào không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、今確認してお伝えします。",
+          "romaji": "hai, ima kakunin shite otsutae shimasu.",
+          "hiragana": "はい、いまかくにんしておつたえします。",
+          "english": "Yes, I'll check now and let you know.",
+          "vietnamese": "Vâng, tôi sẽ kiểm tra ngay và báo lại."
+        }
+      ]
+    },
+    {
+      "id": "N4-27-009",
+      "japanese": "答え",
+      "romaji": "kotae",
+      "hiragana": "こたえ",
+      "katakana": "コタエ",
+      "kanji": "答",
+      "english": "answer; response",
+      "vietnamese": "câu trả lời; đáp án",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "答えを出す／答えが分かる。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この問題の答えが分かりません。",
+          "romaji": "kono mondai no kotae ga wakarimasen.",
+          "hiragana": "このもんだいのこたえがわかりません。",
+          "english": "I don't know the answer to this question.",
+          "vietnamese": "Tôi không biết đáp án của câu hỏi này."
+        },
+        {
+          "speaker": "B",
+          "japanese": "なるほど、よく分かりました。",
+          "romaji": "naruhodo, yoku wakarimashita.",
+          "hiragana": "なるほど、よくわかりました。",
+          "english": "I see. I understand now.",
+          "vietnamese": "Ra là vậy, tôi đã hiểu rõ rồi."
+        }
+      ]
+    },
+    {
+      "id": "N4-27-010",
+      "japanese": "答える",
+      "romaji": "kotaeru",
+      "hiragana": "こたえる",
+      "katakana": "コタエル",
+      "kanji": "答",
+      "english": "to answer; to respond",
+      "vietnamese": "trả lời; hồi đáp",
+      "word_type": "verb",
+      "jlpt_level": "N4",
+      "usage_note": "質問に答える; trợ từ に chỉ câu hỏi được trả lời。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "質問に日本語で答えてください。",
+          "romaji": "shitsumon ni nihongo de kotaete kudasai.",
+          "hiragana": "しつもんににほんごでこたえてください。",
+          "english": "Please answer the question in Japanese.",
+          "vietnamese": "Xin hãy trả lời câu hỏi bằng tiếng Nhật."
+        },
+        {
+          "speaker": "B",
+          "japanese": "ほかにも知りたいことがあれば聞いてください。",
+          "romaji": "hoka ni mo shiritai koto ga areba kiite kudasai.",
+          "hiragana": "ほかにもしりたいことがあればきいてください。",
+          "english": "Please ask if there's anything else you'd like to know.",
+          "vietnamese": "Nếu còn điều gì muốn biết, cứ hỏi nhé."
+        }
+      ]
+    },
+    {
+      "id": "N4-27-011",
+      "japanese": "尋ねる",
+      "romaji": "tazuneru",
+      "hiragana": "たずねる",
+      "katakana": "タズネル",
+      "kanji": "尋",
+      "english": "to ask; to inquire",
+      "vietnamese": "hỏi; hỏi thăm",
+      "word_type": "verb",
+      "jlpt_level": "N4",
+      "usage_note": "人に道を尋ねる; trong vài ngữ cảnh lịch sự hơn 聞く。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "受付で場所を尋ねました。",
+          "romaji": "uketsuke de basho o tazunemashita.",
+          "hiragana": "うけつけでばしょをたずねました。",
+          "english": "I asked at the reception where the place was.",
+          "vietnamese": "Tôi đã hỏi địa điểm ở quầy tiếp tân."
+        },
+        {
+          "speaker": "B",
+          "japanese": "分かりました。後で詳しく説明します。",
+          "romaji": "wakarimashita. ato de kuwashiku setsumei shimasu.",
+          "hiragana": "わかりました。あとでくわしくせつめいします。",
+          "english": "Understood. I'll explain in detail later.",
+          "vietnamese": "Tôi hiểu rồi. Lát nữa tôi sẽ giải thích chi tiết."
+        }
+      ]
+    },
+    {
+      "id": "N4-27-012",
+      "japanese": "聞き返す",
+      "romaji": "kikikaesu",
+      "hiragana": "ききかえす",
+      "katakana": "キキカエス",
+      "kanji": "聞",
+      "english": "to ask someone to repeat",
+      "vietnamese": "hỏi lại; yêu cầu nhắc lại",
+      "word_type": "verb",
+      "jlpt_level": "N4",
+      "usage_note": "Dùng khi nghe không rõ; có thể nói もう一度お願いします。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "名前が聞こえなくて、聞き返しました。",
+          "romaji": "namae ga kikoenakute, kikikaeshimashita.",
+          "hiragana": "なまえがきこえなくて、ききかえしました。",
+          "english": "I couldn't hear the name, so I asked them to repeat it.",
+          "vietnamese": "Tôi không nghe rõ tên nên đã hỏi lại."
+        },
+        {
+          "speaker": "B",
+          "japanese": "ありがとうございます。とても助かります。",
+          "romaji": "arigatou gozaimasu. totemo tasukarimasu.",
+          "hiragana": "ありがとうございます。とてもたすかります。",
+          "english": "Thank you. That would help a lot.",
+          "vietnamese": "Cảm ơn bạn. Như vậy sẽ giúp tôi rất nhiều."
+        }
+      ]
+    },
+    {
+      "id": "N4-27-013",
+      "japanese": "意味",
+      "romaji": "imi",
+      "hiragana": "いみ",
+      "katakana": "イミ",
+      "kanji": "意味",
+      "english": "meaning",
+      "vietnamese": "ý nghĩa",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "意味が分かる／意味を説明する。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この言葉の意味を教えてください。",
+          "romaji": "kono kotoba no imi o oshiete kudasai.",
+          "hiragana": "このことばのいみをおしえてください。",
+          "english": "Please tell me the meaning of this word.",
+          "vietnamese": "Xin hãy cho tôi biết nghĩa của từ này."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、今確認してお伝えします。",
+          "romaji": "hai, ima kakunin shite otsutae shimasu.",
+          "hiragana": "はい、いまかくにんしておつたえします。",
+          "english": "Yes, I'll check now and let you know.",
+          "vietnamese": "Vâng, tôi sẽ kiểm tra ngay và báo lại."
+        }
+      ]
+    },
+    {
+      "id": "N4-27-014",
+      "japanese": "例えば",
+      "romaji": "tatoeba",
+      "hiragana": "たとえば",
+      "katakana": "タトエバ",
+      "kanji": "例",
+      "english": "for example",
+      "vietnamese": "ví dụ",
+      "word_type": "adverb",
+      "jlpt_level": "N4",
+      "usage_note": "Dùng để đưa ví dụ minh họa; thường đứng đầu mệnh đề。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "例えば、どんなスポーツが好きですか。",
+          "romaji": "tatoeba, donna supootsu ga suki desu ka.",
+          "hiragana": "たとえば、どんなすぽーつがすきですか。",
+          "english": "For example, what kind of sports do you like?",
+          "vietnamese": "Ví dụ, bạn thích môn thể thao nào?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "なるほど、よく分かりました。",
+          "romaji": "naruhodo, yoku wakarimashita.",
+          "hiragana": "なるほど、よくわかりました。",
+          "english": "I see. I understand now.",
+          "vietnamese": "Ra là vậy, tôi đã hiểu rõ rồi."
+        }
+      ]
+    },
+    {
+      "id": "N4-27-015",
+      "japanese": "場合",
+      "romaji": "baai",
+      "hiragana": "ばあい",
+      "katakana": "バアイ",
+      "kanji": "場合",
+      "english": "case; situation",
+      "vietnamese": "trường hợp; tình huống",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "～の場合は; nêu điều kiện hoặc trường hợp cụ thể。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "雨の場合は、イベントを中止します。",
+          "romaji": "ame no baai wa, ibento o chuushi shimasu.",
+          "hiragana": "あめのばあいは、いべんとをちゅうしします。",
+          "english": "In case of rain, the event will be canceled.",
+          "vietnamese": "Trong trường hợp trời mưa, sự kiện sẽ bị hủy."
+        },
+        {
+          "speaker": "B",
+          "japanese": "ほかにも知りたいことがあれば聞いてください。",
+          "romaji": "hoka ni mo shiritai koto ga areba kiite kudasai.",
+          "hiragana": "ほかにもしりたいことがあればきいてください。",
+          "english": "Please ask if there's anything else you'd like to know.",
+          "vietnamese": "Nếu còn điều gì muốn biết, cứ hỏi nhé."
+        }
+      ]
+    },
+    {
+      "id": "N4-27-016",
+      "japanese": "理由",
+      "romaji": "riyuu",
+      "hiragana": "りゆう",
+      "katakana": "リユウ",
+      "kanji": "理由",
+      "english": "reason",
+      "vietnamese": "lý do",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "理由を説明する／理由がある。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "休んだ理由を教えてください。",
+          "romaji": "yasunda riyuu o oshiete kudasai.",
+          "hiragana": "やすんだりゆうをおしえてください。",
+          "english": "Please tell me the reason you were absent.",
+          "vietnamese": "Xin hãy cho tôi biết lý do bạn nghỉ."
+        },
+        {
+          "speaker": "B",
+          "japanese": "分かりました。後で詳しく説明します。",
+          "romaji": "wakarimashita. ato de kuwashiku setsumei shimasu.",
+          "hiragana": "わかりました。あとでくわしくせつめいします。",
+          "english": "Understood. I'll explain in detail later.",
+          "vietnamese": "Tôi hiểu rồi. Lát nữa tôi sẽ giải thích chi tiết."
+        }
+      ]
+    },
+    {
+      "id": "N4-27-017",
+      "japanese": "目的",
+      "romaji": "mokuteki",
+      "hiragana": "もくてき",
+      "katakana": "モクテキ",
+      "kanji": "目的",
+      "english": "purpose; objective",
+      "vietnamese": "mục đích",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "目的は～です／目的で; nêu mục tiêu hành động。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "日本へ来た目的は何ですか。",
+          "romaji": "nihon e kita mokuteki wa nan desu ka.",
+          "hiragana": "にほんへきたもくてきはなんですか。",
+          "english": "What is the purpose of your visit to Japan?",
+          "vietnamese": "Mục đích bạn đến Nhật là gì?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "ありがとうございます。とても助かります。",
+          "romaji": "arigatou gozaimasu. totemo tasukarimasu.",
+          "hiragana": "ありがとうございます。とてもたすかります。",
+          "english": "Thank you. That would help a lot.",
+          "vietnamese": "Cảm ơn bạn. Như vậy sẽ giúp tôi rất nhiều."
+        }
+      ]
+    },
+    {
+      "id": "N4-27-018",
+      "japanese": "内容",
+      "romaji": "naiyou",
+      "hiragana": "ないよう",
+      "katakana": "ナイヨウ",
+      "kanji": "内容",
+      "english": "contents; details",
+      "vietnamese": "nội dung; chi tiết",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "内容を確認する／内容について話す。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "メールの内容を確認しました。",
+          "romaji": "meeru no naiyou o kakunin shimashita.",
+          "hiragana": "めーるのないようをかくにんしました。",
+          "english": "I checked the contents of the email.",
+          "vietnamese": "Tôi đã kiểm tra nội dung email."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、今確認してお伝えします。",
+          "romaji": "hai, ima kakunin shite otsutae shimasu.",
+          "hiragana": "はい、いまかくにんしておつたえします。",
+          "english": "Yes, I'll check now and let you know.",
+          "vietnamese": "Vâng, tôi sẽ kiểm tra ngay và báo lại."
+        }
+      ]
+    },
+    {
+      "id": "N4-27-019",
+      "japanese": "予定",
+      "romaji": "yotei",
+      "hiragana": "よてい",
+      "katakana": "ヨテイ",
+      "kanji": "予定",
+      "english": "plan; schedule",
+      "vietnamese": "dự định; lịch trình",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "予定がある／予定を変更する。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "明日の予定を教えてください。",
+          "romaji": "ashita no yotei o oshiete kudasai.",
+          "english": "Please tell me your plans for tomorrow.",
+          "vietnamese": "Xin hãy cho tôi biết kế hoạch ngày mai.",
+          "hiragana": "あしたのよていをおしえてください。"
+        },
+        {
+          "speaker": "B",
+          "japanese": "なるほど、よく分かりました。",
+          "romaji": "naruhodo, yoku wakarimashita.",
+          "hiragana": "なるほど、よくわかりました。",
+          "english": "I see. I understand now.",
+          "vietnamese": "Ra là vậy, tôi đã hiểu rõ rồi."
+        }
+      ]
+    },
+    {
+      "id": "N4-27-020",
+      "japanese": "場所",
+      "romaji": "basho",
+      "hiragana": "ばしょ",
+      "katakana": "バショ",
+      "kanji": "場所",
+      "english": "place; location",
+      "vietnamese": "địa điểm; nơi chốn",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "場所を教える／場所を確認する。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "待ち合わせの場所はどこですか。",
+          "romaji": "machiawase no basho wa doko desu ka.",
+          "english": "Where is the meeting place?",
+          "vietnamese": "Địa điểm hẹn gặp ở đâu?",
+          "hiragana": "まちあわせのばしょはどこですか。"
+        },
+        {
+          "speaker": "B",
+          "japanese": "ほかにも知りたいことがあれば聞いてください。",
+          "romaji": "hoka ni mo shiritai koto ga areba kiite kudasai.",
+          "hiragana": "ほかにもしりたいことがあればきいてください。",
+          "english": "Please ask if there's anything else you'd like to know.",
+          "vietnamese": "Nếu còn điều gì muốn biết, cứ hỏi nhé."
+        }
+      ]
+    },
+    {
+      "id": "N4-27-021",
+      "japanese": "方法",
+      "romaji": "houhou",
+      "hiragana": "ほうほう",
+      "katakana": "ホウホウ",
+      "kanji": "方法",
+      "english": "method; way",
+      "vietnamese": "phương pháp; cách thức",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "方法を説明する／別の方法。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "申し込みの方法を教えてください。",
+          "romaji": "moushikomi no houhou o oshiete kudasai.",
+          "english": "Please tell me how to apply.",
+          "vietnamese": "Xin hãy cho tôi biết cách đăng ký.",
+          "hiragana": "もうしこみのほうほうをおしえてください。"
+        },
+        {
+          "speaker": "B",
+          "japanese": "分かりました。後で詳しく説明します。",
+          "romaji": "wakarimashita. ato de kuwashiku setsumei shimasu.",
+          "hiragana": "わかりました。あとでくわしくせつめいします。",
+          "english": "Understood. I'll explain in detail later.",
+          "vietnamese": "Tôi hiểu rồi. Lát nữa tôi sẽ giải thích chi tiết."
+        }
+      ]
+    },
+    {
+      "id": "N4-27-022",
+      "japanese": "必要",
+      "romaji": "hitsuyou",
+      "hiragana": "ひつよう",
+      "katakana": "ヒツヨウ",
+      "kanji": "必要",
+      "english": "necessary; need",
+      "vietnamese": "cần thiết; sự cần thiết",
+      "word_type": "な-adjective/noun",
+      "jlpt_level": "N4",
+      "usage_note": "～が必要です／必要がある。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "予約する必要がありますか。",
+          "romaji": "yoyaku suru hitsuyou ga arimasu ka.",
+          "english": "Is it necessary to make a reservation?",
+          "vietnamese": "Có cần đặt chỗ trước không?",
+          "hiragana": "よやくするひつようがありますか。"
+        },
+        {
+          "speaker": "B",
+          "japanese": "ありがとうございます。とても助かります。",
+          "romaji": "arigatou gozaimasu. totemo tasukarimasu.",
+          "hiragana": "ありがとうございます。とてもたすかります。",
+          "english": "Thank you. That would help a lot.",
+          "vietnamese": "Cảm ơn bạn. Như vậy sẽ giúp tôi rất nhiều."
+        }
+      ]
+    },
+    {
+      "id": "N4-27-023",
+      "japanese": "正しい",
+      "romaji": "tadashii",
+      "hiragana": "ただしい",
+      "katakana": "タダシイ",
+      "kanji": "正",
+      "english": "correct; right",
+      "vietnamese": "đúng; chính xác",
+      "word_type": "い-adjective",
+      "jlpt_level": "N4",
+      "usage_note": "正しい答え／正しく書く。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この住所は正しいですか。",
+          "romaji": "kono juusho wa tadashii desu ka.",
+          "english": "Is this address correct?",
+          "vietnamese": "Địa chỉ này có chính xác không?",
+          "hiragana": "このじゅうしょはただしいですか。"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、今確認してお伝えします。",
+          "romaji": "hai, ima kakunin shite otsutae shimasu.",
+          "hiragana": "はい、いまかくにんしておつたえします。",
+          "english": "Yes, I'll check now and let you know.",
+          "vietnamese": "Vâng, tôi sẽ kiểm tra ngay và báo lại."
+        }
+      ]
+    },
+    {
+      "id": "N4-27-024",
+      "japanese": "間違い",
+      "romaji": "machigai",
+      "hiragana": "まちがい",
+      "katakana": "マチガイ",
+      "kanji": "違",
+      "english": "mistake; error",
+      "vietnamese": "lỗi; sự nhầm lẫn",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "間違いがある／間違いを直す; danh từ của 間違える。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "名前に間違いがありませんか。",
+          "romaji": "namae ni machigai ga arimasen ka.",
+          "english": "Is there any mistake in the name?",
+          "vietnamese": "Tên có chỗ nào sai không?",
+          "hiragana": "なまえにまちがいがありませんか。"
+        },
+        {
+          "speaker": "B",
+          "japanese": "なるほど、よく分かりました。",
+          "romaji": "naruhodo, yoku wakarimashita.",
+          "hiragana": "なるほど、よくわかりました。",
+          "english": "I see. I understand now.",
+          "vietnamese": "Ra là vậy, tôi đã hiểu rõ rồi."
+        }
+      ]
+    },
+    {
+      "id": "N4-27-025",
+      "japanese": "確実",
+      "romaji": "kakujitsu",
+      "hiragana": "かくじつ",
+      "katakana": "カクジツ",
+      "kanji": "確実",
+      "english": "certain; reliable",
+      "vietnamese": "chắc chắn; đáng tin cậy",
+      "word_type": "な-adjective/noun",
+      "jlpt_level": "N4",
+      "usage_note": "確実な方法／確実に届く; sắc thái hơi trang trọng。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "確実な情報を確認してから連絡します。",
+          "romaji": "kakujitsu na jouhou o kakunin shite kara renraku shimasu.",
+          "hiragana": "かくじつなじょうほうをかくにんしてかられんらくします。",
+          "english": "I'll contact you after checking reliable information.",
+          "vietnamese": "Tôi sẽ liên lạc sau khi xác nhận thông tin đáng tin cậy."
+        },
+        {
+          "speaker": "B",
+          "japanese": "ほかにも知りたいことがあれば聞いてください。",
+          "romaji": "hoka ni mo shiritai koto ga areba kiite kudasai.",
+          "hiragana": "ほかにもしりたいことがあればきいてください。",
+          "english": "Please ask if there's anything else you'd like to know.",
+          "vietnamese": "Nếu còn điều gì muốn biết, cứ hỏi nhé."
+        }
+      ]
+    }
+  ]
+}

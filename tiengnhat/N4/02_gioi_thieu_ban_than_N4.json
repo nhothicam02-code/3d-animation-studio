@@ -1,0 +1,784 @@
+{
+  "topic_number": 2,
+  "topic": "Giới thiệu bản thân",
+  "topic_slug": "gioi_thieu_ban_than",
+  "jlpt_level": "N4",
+  "vocabulary_count": 25,
+  "vocabulary": [
+    {
+      "id": "N4-02-001",
+      "japanese": "自己紹介",
+      "romaji": "jikoshoukai",
+      "hiragana": "じこしょうかい",
+      "katakana": "ジコショウカイ",
+      "kanji": "自己紹介",
+      "english": "self-introduction",
+      "vietnamese": "tự giới thiệu",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "自己紹介をする nghĩa là tự giới thiệu.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "はじめまして。自己紹介をします。",
+          "hiragana": "はじめまして。じこしょうかいをします。",
+          "romaji": "Hajimemashite. Jikoshoukai o shimasu.",
+          "english": "Nice to meet you. I'll introduce myself.",
+          "vietnamese": "Rất vui được gặp bạn. Tôi xin tự giới thiệu."
+        },
+        {
+          "speaker": "B",
+          "japanese": "どうぞ、お願いします。",
+          "hiragana": "どうぞ、おねがいします。",
+          "romaji": "Douzo, onegaishimasu.",
+          "english": "Please go ahead.",
+          "vietnamese": "Mời bạn."
+        }
+      ]
+    },
+    {
+      "id": "N4-02-002",
+      "japanese": "氏名",
+      "romaji": "shimei",
+      "hiragana": "しめい",
+      "katakana": "シメイ",
+      "kanji": "氏名",
+      "english": "full name",
+      "vietnamese": "họ và tên",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "Dùng trong biểu mẫu và tình huống trang trọng.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "氏名を教えていただけますか。",
+          "hiragana": "しめいをおしえていただけますか。",
+          "romaji": "Shimei o oshiete itadakemasu ka.",
+          "english": "Could you tell me your full name?",
+          "vietnamese": "Bạn có thể cho tôi biết họ tên không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "山田花子です。",
+          "hiragana": "やまだはなこです。",
+          "romaji": "Yamada Hanako desu.",
+          "english": "I'm Hanako Yamada.",
+          "vietnamese": "Tôi là Yamada Hanako."
+        }
+      ]
+    },
+    {
+      "id": "N4-02-003",
+      "japanese": "名字",
+      "romaji": "myouji",
+      "hiragana": "みょうじ",
+      "katakana": "ミョウジ",
+      "kanji": "名字",
+      "english": "family name",
+      "vietnamese": "họ",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "名字を教えてください là vui lòng cho biết họ.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "名字は何と読みますか。",
+          "hiragana": "みょうじはなんとよみますか。",
+          "romaji": "Myouji wa nan to yomimasu ka.",
+          "english": "How do you read your family name?",
+          "vietnamese": "Họ của bạn đọc như thế nào?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "佐藤と読みます。",
+          "hiragana": "さとうとよみます。",
+          "romaji": "Satou to yomimasu.",
+          "english": "It's read Satou.",
+          "vietnamese": "Đọc là Satou."
+        }
+      ]
+    },
+    {
+      "id": "N4-02-004",
+      "japanese": "下の名前",
+      "romaji": "shita no namae",
+      "hiragana": "したのなまえ",
+      "katakana": "シタノナマエ",
+      "kanji": "名前",
+      "english": "given name",
+      "vietnamese": "tên riêng",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "Phân biệt với 名字, thường dùng trong hội thoại.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "下の名前は何ですか。",
+          "hiragana": "したのなまえはなんですか。",
+          "romaji": "Shita no namae wa nan desu ka.",
+          "english": "What is your given name?",
+          "vietnamese": "Tên riêng của bạn là gì?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "太郎です。",
+          "hiragana": "たろうです。",
+          "romaji": "Tarou desu.",
+          "english": "It's Taro.",
+          "vietnamese": "Là Taro."
+        }
+      ]
+    },
+    {
+      "id": "N4-02-005",
+      "japanese": "生年月日",
+      "romaji": "seinengappi",
+      "hiragana": "せいねんがっぴ",
+      "katakana": "セイネンガッピ",
+      "kanji": "生年月日",
+      "english": "date of birth",
+      "vietnamese": "ngày tháng năm sinh",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "Điền 生年月日 vào giấy tờ.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "生年月日を記入してください。",
+          "hiragana": "せいねんがっぴをきにゅうしてください。",
+          "romaji": "Seinengappi o kinyuu shite kudasai.",
+          "english": "Please enter your date of birth.",
+          "vietnamese": "Vui lòng điền ngày tháng năm sinh."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、ここに書きます。",
+          "hiragana": "はい、ここにかきます。",
+          "romaji": "Hai, koko ni kakimasu.",
+          "english": "Yes, I'll write it here.",
+          "vietnamese": "Vâng, tôi sẽ viết ở đây."
+        }
+      ]
+    },
+    {
+      "id": "N4-02-006",
+      "japanese": "出身地",
+      "romaji": "shusshinchi",
+      "hiragana": "しゅっしんち",
+      "katakana": "シュッシンチ",
+      "kanji": "出身地",
+      "english": "place of origin",
+      "vietnamese": "quê quán; nơi xuất thân",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "出身地はどこですか là quê bạn ở đâu?",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "出身地はどちらですか。",
+          "hiragana": "しゅっしんちはどちらですか。",
+          "romaji": "Shusshinchi wa dochira desu ka.",
+          "english": "Where are you from?",
+          "vietnamese": "Quê bạn ở đâu?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "ベトナムのハノイです。",
+          "hiragana": "ベトナムのはのいです。",
+          "romaji": "Betonamu no Hanoi desu.",
+          "english": "I'm from Hanoi, Vietnam.",
+          "vietnamese": "Tôi đến từ Hà Nội, Việt Nam."
+        }
+      ]
+    },
+    {
+      "id": "N4-02-007",
+      "japanese": "地元",
+      "romaji": "jimoto",
+      "hiragana": "じもと",
+      "katakana": "ジモト",
+      "kanji": "地元",
+      "english": "hometown; local area",
+      "vietnamese": "quê nhà; địa phương",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "地元に帰る nghĩa là về quê.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "地元は静かな町です。",
+          "hiragana": "じもとはしずかなまちです。",
+          "romaji": "Jimoto wa shizuka na machi desu.",
+          "english": "My hometown is a quiet town.",
+          "vietnamese": "Quê tôi là một thị trấn yên bình."
+        },
+        {
+          "speaker": "B",
+          "japanese": "いいところですね。",
+          "hiragana": "いいところですね。",
+          "romaji": "Ii tokoro desu ne.",
+          "english": "That sounds like a nice place.",
+          "vietnamese": "Nghe có vẻ là nơi rất đẹp."
+        }
+      ]
+    },
+    {
+      "id": "N4-02-008",
+      "japanese": "育つ",
+      "romaji": "そだつ",
+      "hiragana": "そだつ",
+      "katakana": "ソダツ",
+      "kanji": "育",
+      "english": "to grow up",
+      "vietnamese": "lớn lên",
+      "word_type": "verb",
+      "jlpt_level": "N4",
+      "usage_note": "東京で育ちました nghĩa là tôi lớn lên ở Tokyo.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "どこで育ちましたか。",
+          "hiragana": "どこでそだちましたか。",
+          "romaji": "Doko de sodachimashita ka.",
+          "english": "Where did you grow up?",
+          "vietnamese": "Bạn lớn lên ở đâu?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "大阪で育ちました。",
+          "hiragana": "おおさかでそだちました。",
+          "romaji": "Oosaka de sodachimashita.",
+          "english": "I grew up in Osaka.",
+          "vietnamese": "Tôi lớn lên ở Osaka."
+        }
+      ]
+    },
+    {
+      "id": "N4-02-009",
+      "japanese": "生まれる",
+      "romaji": "umareru",
+      "hiragana": "うまれる",
+      "katakana": "ウマレル",
+      "kanji": "生",
+      "english": "to be born",
+      "vietnamese": "được sinh ra",
+      "word_type": "verb",
+      "jlpt_level": "N4",
+      "usage_note": "日本で生まれました là tôi sinh ra ở Nhật.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "どこで生まれましたか。",
+          "hiragana": "どこでうまれましたか。",
+          "romaji": "Doko de umaremashita ka.",
+          "english": "Where were you born?",
+          "vietnamese": "Bạn sinh ra ở đâu?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "京都で生まれました。",
+          "hiragana": "きょうとでうまれました。",
+          "romaji": "Kyouto de umaremashita.",
+          "english": "I was born in Kyoto.",
+          "vietnamese": "Tôi sinh ra ở Kyoto."
+        }
+      ]
+    },
+    {
+      "id": "N4-02-010",
+      "japanese": "誕生日",
+      "romaji": "tanjoubi",
+      "hiragana": "たんじょうび",
+      "katakana": "タンジョウビ",
+      "kanji": "誕生日",
+      "english": "birthday",
+      "vietnamese": "sinh nhật",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "誕生日はいつですか là sinh nhật bạn khi nào?",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "誕生日はいつですか。",
+          "hiragana": "たんじょうびはいつですか。",
+          "romaji": "Tanjoubi wa itsu desu ka.",
+          "english": "When is your birthday?",
+          "vietnamese": "Sinh nhật bạn khi nào?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "五月十日です。",
+          "hiragana": "ごがつとおかです。",
+          "romaji": "Gogatsu tooka desu.",
+          "english": "It's May tenth.",
+          "vietnamese": "Ngày mười tháng năm."
+        }
+      ]
+    },
+    {
+      "id": "N4-02-011",
+      "japanese": "年齢",
+      "romaji": "nenrei",
+      "hiragana": "ねんれい",
+      "katakana": "ネンレイ",
+      "kanji": "年齢",
+      "english": "age",
+      "vietnamese": "tuổi tác",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "年齢を聞くことは失礼になる場合もあります.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "年齢を聞いてもいいですか。",
+          "hiragana": "ねんれいをきいてもいいですか。",
+          "romaji": "Nenrei o kiite mo ii desu ka.",
+          "english": "May I ask your age?",
+          "vietnamese": "Tôi hỏi tuổi bạn được không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "二十五歳です。",
+          "hiragana": "にじゅうごさいです。",
+          "romaji": "Nijuugo-sai desu.",
+          "english": "I'm twenty-five.",
+          "vietnamese": "Tôi 25 tuổi."
+        }
+      ]
+    },
+    {
+      "id": "N4-02-012",
+      "japanese": "大学生",
+      "romaji": "daigakusei",
+      "hiragana": "だいがくせい",
+      "katakana": "ダイガクセイ",
+      "kanji": "大学生",
+      "english": "university student",
+      "vietnamese": "sinh viên đại học",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "大学生です là tôi là sinh viên đại học.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今、大学生ですか。",
+          "hiragana": "いま、だいがくせいですか。",
+          "romaji": "Ima, daigakusei desu ka.",
+          "english": "Are you a university student now?",
+          "vietnamese": "Hiện giờ bạn là sinh viên đại học à?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、三年生です。",
+          "hiragana": "はい、さんねんせいです。",
+          "romaji": "Hai, san-nensei desu.",
+          "english": "Yes, I'm a third-year student.",
+          "vietnamese": "Vâng, tôi là sinh viên năm ba."
+        }
+      ]
+    },
+    {
+      "id": "N4-02-013",
+      "japanese": "高校生",
+      "romaji": "koukousei",
+      "hiragana": "こうこうせい",
+      "katakana": "コウコウセイ",
+      "kanji": "高校生",
+      "english": "high school student",
+      "vietnamese": "học sinh trung học phổ thông",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "高校に通う学生を指します.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "高校生の時、何が好きでしたか。",
+          "hiragana": "こうこうせいのとき、なにがすきでしたか。",
+          "romaji": "Koukousei no toki, nani ga suki deshita ka.",
+          "english": "What did you like when you were in high school?",
+          "vietnamese": "Khi học cấp ba bạn thích gì?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "音楽が好きでした。",
+          "hiragana": "おんがくがすきでした。",
+          "romaji": "Ongaku ga suki deshita.",
+          "english": "I liked music.",
+          "vietnamese": "Tôi thích âm nhạc."
+        }
+      ]
+    },
+    {
+      "id": "N4-02-014",
+      "japanese": "専門学校",
+      "romaji": "senmongakkou",
+      "hiragana": "せんもんがっこう",
+      "katakana": "センモンガッコウ",
+      "kanji": "専門学校",
+      "english": "vocational school",
+      "vietnamese": "trường chuyên môn; trường nghề",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "専門学校で勉強しています.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "どこの専門学校で勉強していますか。",
+          "hiragana": "どこのせんもんがっこうでべんきょうしていますか。",
+          "romaji": "Doko no senmongakkou de benkyou shite imasu ka.",
+          "english": "Which vocational school do you study at?",
+          "vietnamese": "Bạn học ở trường nghề nào?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "市内の学校です。",
+          "hiragana": "しないのがっこうです。",
+          "romaji": "Shinai no gakkou desu.",
+          "english": "A school in the city.",
+          "vietnamese": "Một trường trong thành phố."
+        }
+      ]
+    },
+    {
+      "id": "N4-02-015",
+      "japanese": "専攻",
+      "romaji": "senkou",
+      "hiragana": "せんこう",
+      "katakana": "センコウ",
+      "kanji": "専攻",
+      "english": "major; specialization",
+      "vietnamese": "chuyên ngành",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "大学での専攻を説明するときに使います.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "大学で何を専攻していますか。",
+          "hiragana": "だいがくでなにをせんこうしていますか。",
+          "romaji": "Daigaku de nani o senkou shite imasu ka.",
+          "english": "What do you major in at university?",
+          "vietnamese": "Bạn học chuyên ngành gì ở đại học?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "経済学を専攻しています。",
+          "hiragana": "けいざいがくをせんこうしています。",
+          "romaji": "Keizaigaku o senkou shite imasu.",
+          "english": "I major in economics.",
+          "vietnamese": "Tôi học chuyên ngành kinh tế."
+        }
+      ]
+    },
+    {
+      "id": "N4-02-016",
+      "japanese": "学部",
+      "romaji": "学部",
+      "hiragana": "がくぶ",
+      "katakana": "ガクブ",
+      "kanji": "学部",
+      "english": "university faculty",
+      "vietnamese": "khoa; ngành học ở đại học",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "文学部の学生です nghĩa là sinh viên khoa văn.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "何学部ですか。",
+          "hiragana": "なんがくぶですか。",
+          "romaji": "Nan-gakubu desu ka.",
+          "english": "Which faculty are you in?",
+          "vietnamese": "Bạn thuộc khoa nào?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "工学部です。",
+          "hiragana": "こうがくぶです。",
+          "romaji": "Kougakubu desu.",
+          "english": "I'm in the engineering faculty.",
+          "vietnamese": "Tôi thuộc khoa kỹ thuật."
+        }
+      ]
+    },
+    {
+      "id": "N4-02-017",
+      "japanese": "職業",
+      "romaji": "shokugyou",
+      "hiragana": "しょくぎょう",
+      "katakana": "ショクギョウ",
+      "kanji": "職業",
+      "english": "occupation",
+      "vietnamese": "nghề nghiệp",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "職業は何ですか là nghề nghiệp của bạn là gì?",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "ご職業は何ですか。",
+          "hiragana": "ごしょくぎょうはなんですか。",
+          "romaji": "Go-shokugyou wa nan desu ka.",
+          "english": "What is your occupation?",
+          "vietnamese": "Nghề nghiệp của bạn là gì?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "教師をしています。",
+          "hiragana": "きょうしをしています。",
+          "romaji": "Kyoushi o shite imasu.",
+          "english": "I'm a teacher.",
+          "vietnamese": "Tôi là giáo viên."
+        }
+      ]
+    },
+    {
+      "id": "N4-02-018",
+      "japanese": "会社員",
+      "romaji": "kaishain",
+      "hiragana": "かいしゃいん",
+      "katakana": "カイシャイン",
+      "kanji": "会社員",
+      "english": "company employee",
+      "vietnamese": "nhân viên công ty",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "会社員として働いています.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "会社員として働いていますか。",
+          "hiragana": "かいしゃいんとしてはたらいていますか。",
+          "romaji": "Kaishain toshite hataraite imasu ka.",
+          "english": "Do you work as a company employee?",
+          "vietnamese": "Bạn làm nhân viên công ty phải không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、営業の仕事です。",
+          "hiragana": "はい、えいぎょうのしごとです。",
+          "romaji": "Hai, eigyou no shigoto desu.",
+          "english": "Yes, I work in sales.",
+          "vietnamese": "Vâng, tôi làm công việc kinh doanh."
+        }
+      ]
+    },
+    {
+      "id": "N4-02-019",
+      "japanese": "アルバイト",
+      "romaji": "arubaito",
+      "hiragana": "あるばいと",
+      "katakana": "アルバイト",
+      "kanji": "",
+      "english": "part-time job",
+      "vietnamese": "việc làm thêm",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "アルバイトをしています là tôi đang làm thêm.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "アルバイトをしていますか。",
+          "hiragana": "あるばいとをしていますか。",
+          "romaji": "Arubaito o shite imasu ka.",
+          "english": "Do you have a part-time job?",
+          "vietnamese": "Bạn có làm thêm không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "週末にカフェで働いています。",
+          "hiragana": "しゅうまつにかふぇではたらいています。",
+          "romaji": "Shuumatsu ni kafe de hataraite imasu.",
+          "english": "I work at a cafe on weekends.",
+          "vietnamese": "Cuối tuần tôi làm ở quán cà phê."
+        }
+      ]
+    },
+    {
+      "id": "N4-02-020",
+      "japanese": "趣味",
+      "romaji": "shumi",
+      "hiragana": "しゅみ",
+      "katakana": "シュミ",
+      "kanji": "趣味",
+      "english": "hobby",
+      "vietnamese": "sở thích",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "趣味は何ですか là sở thích của bạn là gì?",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "趣味は何ですか。",
+          "hiragana": "しゅみはなんですか。",
+          "romaji": "Shumi wa nan desu ka.",
+          "english": "What is your hobby?",
+          "vietnamese": "Sở thích của bạn là gì?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "写真を撮ることです。",
+          "hiragana": "しゃしんをとることです。",
+          "romaji": "Shashin o toru koto desu.",
+          "english": "Taking photographs.",
+          "vietnamese": "Chụp ảnh."
+        }
+      ]
+    },
+    {
+      "id": "N4-02-021",
+      "japanese": "得意",
+      "romaji": "tokui",
+      "hiragana": "とくい",
+      "katakana": "トクイ",
+      "kanji": "得意",
+      "english": "good at; strong point",
+      "vietnamese": "giỏi; sở trường",
+      "word_type": "na-adjective",
+      "jlpt_level": "N4",
+      "usage_note": "得意なことは何ですか.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "何が得意ですか。",
+          "hiragana": "なにがとくいですか。",
+          "romaji": "Nani ga tokui desu ka.",
+          "english": "What are you good at?",
+          "vietnamese": "Bạn giỏi việc gì?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "料理が得意です。",
+          "hiragana": "りょうりがとくいです。",
+          "romaji": "Ryouri ga tokui desu.",
+          "english": "I'm good at cooking.",
+          "vietnamese": "Tôi giỏi nấu ăn."
+        }
+      ]
+    },
+    {
+      "id": "N4-02-022",
+      "japanese": "苦手",
+      "romaji": "nigate",
+      "hiragana": "にがて",
+      "katakana": "ニガテ",
+      "kanji": "苦手",
+      "english": "not good at; weak at",
+      "vietnamese": "không giỏi; không thích",
+      "word_type": "na-adjective",
+      "jlpt_level": "N4",
+      "usage_note": "苦手な科目は数学です.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "苦手なことはありますか。",
+          "hiragana": "にがてなことはありますか。",
+          "romaji": "Nigate na koto wa arimasu ka.",
+          "english": "Is there anything you're not good at?",
+          "vietnamese": "Có việc gì bạn không giỏi không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "人の前で話すのが苦手です。",
+          "hiragana": "ひとのまえではなすのがにがてです。",
+          "romaji": "Hito no mae de hanasu no ga nigate desu.",
+          "english": "I'm not good at speaking in front of people.",
+          "vietnamese": "Tôi không giỏi nói trước đám đông."
+        }
+      ]
+    },
+    {
+      "id": "N4-02-023",
+      "japanese": "性格",
+      "romaji": "seikaku",
+      "hiragana": "せいかく",
+      "katakana": "セイカク",
+      "kanji": "性格",
+      "english": "personality",
+      "vietnamese": "tính cách",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "自分の性格を説明するときに使います.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "自分の性格をどう思いますか。",
+          "hiragana": "じぶんのせいかくをどうおもいますか。",
+          "romaji": "Jibun no seikaku o dou omoimasu ka.",
+          "english": "What do you think your personality is like?",
+          "vietnamese": "Bạn nghĩ tính cách mình thế nào?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "明るくて、少し心配性です。",
+          "hiragana": "あかるくて、すこししんぱいしょうです。",
+          "romaji": "Akarukute, sukoshi shinpai-shou desu.",
+          "english": "I'm cheerful and a little anxious.",
+          "vietnamese": "Tôi vui vẻ và hơi hay lo lắng."
+        }
+      ]
+    },
+    {
+      "id": "N4-02-024",
+      "japanese": "将来",
+      "romaji": "shourai",
+      "hiragana": "しょうらい",
+      "katakana": "ショウライ",
+      "kanji": "将来",
+      "english": "future",
+      "vietnamese": "tương lai",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "将来の夢は何ですか là ước mơ tương lai của bạn là gì?",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "将来、何になりたいですか。",
+          "hiragana": "しょうらい、なにになりたいですか。",
+          "romaji": "Shourai, nani ni naritai desu ka.",
+          "english": "What do you want to be in the future?",
+          "vietnamese": "Tương lai bạn muốn trở thành người thế nào?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "日本語の先生になりたいです。",
+          "hiragana": "にほんごのせんせいになりたいです。",
+          "romaji": "Nihongo no sensei ni naritai desu.",
+          "english": "I want to become a Japanese teacher.",
+          "vietnamese": "Tôi muốn trở thành giáo viên tiếng Nhật."
+        }
+      ]
+    },
+    {
+      "id": "N4-02-025",
+      "japanese": "目標",
+      "romaji": "mokuhyou",
+      "hiragana": "もくひょう",
+      "katakana": "モクヒョウ",
+      "kanji": "目標",
+      "english": "goal; target",
+      "vietnamese": "mục tiêu",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "目標を持っています nghĩa là tôi có mục tiêu.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今の目標は何ですか。",
+          "hiragana": "いまのもくひょうはなんですか。",
+          "romaji": "Ima no mokuhyou wa nan desu ka.",
+          "english": "What is your current goal?",
+          "vietnamese": "Mục tiêu hiện tại của bạn là gì?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "日本語能力試験に合格することです。",
+          "hiragana": "にほんごのうりょくしけんにごうかくすることです。",
+          "romaji": "Nihongo nouryoku shiken ni goukaku suru koto desu.",
+          "english": "To pass the Japanese-Language Proficiency Test.",
+          "vietnamese": "Đỗ kỳ thi năng lực tiếng Nhật."
+        }
+      ]
+    }
+  ]
+}

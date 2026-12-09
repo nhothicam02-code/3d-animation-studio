@@ -1,0 +1,784 @@
+{
+  "topic_number": 9,
+  "topic": "Ăn uống và thực phẩm",
+  "topic_slug": "an_uong_thuc_pham",
+  "jlpt_level": "N4",
+  "vocabulary_count": 25,
+  "vocabulary": [
+    {
+      "id": "N4-09-001",
+      "japanese": "食材",
+      "romaji": "shokuzai",
+      "hiragana": "しょくざい",
+      "katakana": "ショクザイ",
+      "kanji": "食材",
+      "english": "ingredients",
+      "vietnamese": "nguyên liệu nấu ăn",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "新鮮な食材を選びます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "料理にはどんな食材が必要ですか。",
+          "hiragana": "りょうりにはどんなしょくざいがひつようですか。",
+          "romaji": "Ryouri ni wa donna shokuzai ga hitsuyou desu ka.",
+          "english": "What ingredients do we need for the dish?",
+          "vietnamese": "Món này cần những nguyên liệu nào?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "野菜と肉を用意してください。",
+          "hiragana": "やさいとにくをよういしてください。",
+          "romaji": "Yasai to niku o youi shite kudasai.",
+          "english": "Please prepare vegetables and meat.",
+          "vietnamese": "Hãy chuẩn bị rau và thịt."
+        }
+      ]
+    },
+    {
+      "id": "N4-09-002",
+      "japanese": "調味料",
+      "romaji": "choumiryou",
+      "hiragana": "ちょうみりょう",
+      "katakana": "チョウミリョウ",
+      "kanji": "調味料",
+      "english": "seasoning; condiment",
+      "vietnamese": "gia vị",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "調味料を棚に並べました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "調味料はどこに置きましたか。",
+          "hiragana": "ちょうみりょうはどこにおきましたか。",
+          "romaji": "Choumiryou wa doko ni okimashita ka.",
+          "english": "Where did you put the seasonings?",
+          "vietnamese": "Bạn để gia vị ở đâu?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "流し台の下にあります。",
+          "hiragana": "ながしだいのしたにあります。",
+          "romaji": "Nagashidai no shita ni arimasu.",
+          "english": "They're under the sink.",
+          "vietnamese": "Ở dưới bồn rửa."
+        }
+      ]
+    },
+    {
+      "id": "N4-09-003",
+      "japanese": "塩分",
+      "romaji": "enbun",
+      "hiragana": "えんぶん",
+      "katakana": "エンブン",
+      "kanji": "塩分",
+      "english": "salt content",
+      "vietnamese": "hàm lượng muối",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "塩分を取りすぎないようにします。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "このスープは少し塩辛いですね。",
+          "hiragana": "このすーぷはすこししおからいですね。",
+          "romaji": "Kono suupu wa sukoshi shiokarai desu ne.",
+          "english": "This soup is a little salty.",
+          "vietnamese": "Món súp này hơi mặn nhỉ."
+        },
+        {
+          "speaker": "B",
+          "japanese": "次は塩分を減らしましょう。",
+          "hiragana": "つぎはえんぶんをへらしましょう。",
+          "romaji": "Tsugi wa enbun o herashimashou.",
+          "english": "Let's reduce the salt next time.",
+          "vietnamese": "Lần sau chúng ta giảm lượng muối nhé."
+        }
+      ]
+    },
+    {
+      "id": "N4-09-004",
+      "japanese": "砂糖",
+      "romaji": "satou",
+      "hiragana": "さとう",
+      "katakana": "サトウ",
+      "kanji": "砂糖",
+      "english": "sugar",
+      "vietnamese": "đường",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "砂糖を少し入れてください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "コーヒーに砂糖を入れますか。",
+          "hiragana": "こーひーにさとうをいれますか。",
+          "romaji": "Koohii ni satou o iremasu ka.",
+          "english": "Do you put sugar in your coffee?",
+          "vietnamese": "Bạn có cho đường vào cà phê không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "いいえ、何も入れません。",
+          "hiragana": "いいえ、なにもいれません。",
+          "romaji": "Iie, nani mo iremasen.",
+          "english": "No, I don't add anything.",
+          "vietnamese": "Không, tôi không cho gì cả."
+        }
+      ]
+    },
+    {
+      "id": "N4-09-005",
+      "japanese": "酢",
+      "romaji": "su",
+      "hiragana": "す",
+      "katakana": "ス",
+      "kanji": "酢",
+      "english": "vinegar",
+      "vietnamese": "giấm",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "酢を入れると味がさっぱりします。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "サラダに酢を使ってもいいですか。",
+          "hiragana": "さらだにすをつかってもいいですか。",
+          "romaji": "Sarada ni su o tsukatte mo ii desu ka.",
+          "english": "Can I use vinegar in the salad?",
+          "vietnamese": "Tôi dùng giấm cho món salad được không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、少し入れるとおいしいですよ。",
+          "hiragana": "はい、すこしいれるとおいしいですよ。",
+          "romaji": "Hai, sukoshi ireru to oishii desu yo.",
+          "english": "Yes, it tastes good with a little.",
+          "vietnamese": "Được, cho một ít sẽ ngon đấy."
+        }
+      ]
+    },
+    {
+      "id": "N4-09-006",
+      "japanese": "醤油",
+      "romaji": "shouyu",
+      "hiragana": "しょうゆ",
+      "katakana": "ショウユ",
+      "kanji": "醤油",
+      "english": "soy sauce",
+      "vietnamese": "nước tương",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "醤油をかけすぎないでください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "醤油を取ってください。",
+          "hiragana": "しょうゆをとってください。",
+          "romaji": "Shouyu o totte kudasai.",
+          "english": "Please pass the soy sauce.",
+          "vietnamese": "Làm ơn đưa nước tương cho tôi."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、どうぞ。",
+          "hiragana": "はい、どうぞ。",
+          "romaji": "Hai, douzo.",
+          "english": "Sure, here you are.",
+          "vietnamese": "Vâng, của bạn đây."
+        }
+      ]
+    },
+    {
+      "id": "N4-09-007",
+      "japanese": "味噌",
+      "romaji": "miso",
+      "hiragana": "みそ",
+      "katakana": "ミソ",
+      "kanji": "味噌",
+      "english": "miso paste",
+      "vietnamese": "tương miso",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "味噌をお湯に溶かします。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "味噌汁を作ったことがありますか。",
+          "hiragana": "みそしるをつくったことがありますか。",
+          "romaji": "Misoshiru o tsukutta koto ga arimasu ka.",
+          "english": "Have you ever made miso soup?",
+          "vietnamese": "Bạn đã từng nấu súp miso chưa?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、豆腐を入れて作りました。",
+          "hiragana": "はい、とうふをいれてつくりました。",
+          "romaji": "Hai, toufu o irete tsukurimashita.",
+          "english": "Yes, I made it with tofu.",
+          "vietnamese": "Rồi, tôi nấu với đậu phụ."
+        }
+      ]
+    },
+    {
+      "id": "N4-09-008",
+      "japanese": "油",
+      "romaji": "abura",
+      "hiragana": "あぶら",
+      "katakana": "アブラ",
+      "kanji": "油",
+      "english": "oil",
+      "vietnamese": "dầu ăn",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "フライパンに油を入れます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "炒め物を作ります。",
+          "hiragana": "いためものをつくります。",
+          "romaji": "Itamemono o tsukurimasu.",
+          "english": "I'm going to make a stir-fry.",
+          "vietnamese": "Tôi sẽ làm món xào."
+        },
+        {
+          "speaker": "B",
+          "japanese": "先にフライパンに油を入れてください。",
+          "hiragana": "さきにふらいぱんにあぶらをいれてください。",
+          "romaji": "Saki ni furaipan ni abura o irete kudasai.",
+          "english": "Put oil in the pan first.",
+          "vietnamese": "Trước tiên hãy cho dầu vào chảo."
+        }
+      ]
+    },
+    {
+      "id": "N4-09-009",
+      "japanese": "小麦粉",
+      "romaji": "komugiko",
+      "hiragana": "こむぎこ",
+      "katakana": "コムギコ",
+      "kanji": "小麦粉",
+      "english": "flour",
+      "vietnamese": "bột mì",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "小麦粉でパンを作ります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "小麦粉はまだありますか。",
+          "hiragana": "こむぎこはまだありますか。",
+          "romaji": "Komugiko wa mada arimasu ka.",
+          "english": "Do we still have flour?",
+          "vietnamese": "Chúng ta còn bột mì không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "少しだけ残っています。",
+          "hiragana": "すこしだけのこっています。",
+          "romaji": "Sukoshi dake nokotte imasu.",
+          "english": "There's just a little left.",
+          "vietnamese": "Chỉ còn lại một ít."
+        }
+      ]
+    },
+    {
+      "id": "N4-09-010",
+      "japanese": "片栗粉",
+      "romaji": "katakuriko",
+      "hiragana": "かたくりこ",
+      "katakana": "カタクリコ",
+      "kanji": "片栗粉",
+      "english": "potato starch",
+      "vietnamese": "bột năng; tinh bột khoai tây",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "片栗粉でソースにとろみをつけます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "ソースが水っぽくなりました。",
+          "hiragana": "そーすがみずっぽくなりました。",
+          "romaji": "Soosu ga mizuppoku narimashita.",
+          "english": "The sauce has become watery.",
+          "vietnamese": "Nước sốt bị loãng rồi."
+        },
+        {
+          "speaker": "B",
+          "japanese": "片栗粉を少し加えましょう。",
+          "hiragana": "かたくりこをすこしくわえましょう。",
+          "romaji": "Katakuriko o sukoshi kuwaemashou.",
+          "english": "Let's add a little potato starch.",
+          "vietnamese": "Thêm một ít bột năng nhé."
+        }
+      ]
+    },
+    {
+      "id": "N4-09-011",
+      "japanese": "卵黄",
+      "romaji": "ran'ou",
+      "hiragana": "らんおう",
+      "katakana": "ランオウ",
+      "kanji": "卵黄",
+      "english": "egg yolk",
+      "vietnamese": "lòng đỏ trứng",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "卵黄だけを使います。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "卵黄だけ使いたいです。",
+          "hiragana": "らんおうだけつかいたいです。",
+          "romaji": "Ran'ou dake tsukaitai desu.",
+          "english": "I only want to use the yolk.",
+          "vietnamese": "Tôi chỉ muốn dùng lòng đỏ trứng."
+        },
+        {
+          "speaker": "B",
+          "japanese": "卵白は別の料理に使えますよ。",
+          "hiragana": "らんぱくはべつのりょうりにつかえますよ。",
+          "romaji": "Ranpaku wa betsu no ryouri ni tsukaemasu yo.",
+          "english": "You can use the egg white for another dish.",
+          "vietnamese": "Bạn có thể dùng lòng trắng cho món khác."
+        }
+      ]
+    },
+    {
+      "id": "N4-09-012",
+      "japanese": "卵白",
+      "romaji": "ranpaku",
+      "hiragana": "らんぱく",
+      "katakana": "ランパク",
+      "kanji": "卵白",
+      "english": "egg white",
+      "vietnamese": "lòng trắng trứng",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "卵白を泡立ててください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "卵白を泡立ててください。",
+          "hiragana": "らんぱくをあわだててください。",
+          "romaji": "Ranpaku o awadatete kudasai.",
+          "english": "Please beat the egg whites.",
+          "vietnamese": "Hãy đánh bông lòng trắng trứng."
+        },
+        {
+          "speaker": "B",
+          "japanese": "角が立つまで混ぜますね。",
+          "hiragana": "かどがたつまでまぜますね。",
+          "romaji": "Kado ga tatsu made mazemasu ne.",
+          "english": "I'll mix it until stiff peaks form.",
+          "vietnamese": "Tôi sẽ đánh đến khi bông cứng nhé."
+        }
+      ]
+    },
+    {
+      "id": "N4-09-013",
+      "japanese": "ひき肉",
+      "romaji": "hikiniku",
+      "hiragana": "ひきにく",
+      "katakana": "ヒキニク",
+      "kanji": "ひき肉",
+      "english": "ground meat",
+      "vietnamese": "thịt xay",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "ひき肉でハンバーグを作ります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今夜は何を作りますか。",
+          "hiragana": "こんやはなにをつくりますか。",
+          "romaji": "Kon'ya wa nani o tsukurimasu ka.",
+          "english": "What are we making tonight?",
+          "vietnamese": "Tối nay chúng ta nấu món gì?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "ひき肉でハンバーグを作ります。",
+          "hiragana": "ひきにくではんばーぐをつくります。",
+          "romaji": "Hikiniku de hanbaagu o tsukurimasu.",
+          "english": "We'll make hamburger patties with ground meat.",
+          "vietnamese": "Chúng ta làm bánh hamburger kiểu Nhật bằng thịt xay."
+        }
+      ]
+    },
+    {
+      "id": "N4-09-014",
+      "japanese": "鶏肉",
+      "romaji": "toriniku",
+      "hiragana": "とりにく",
+      "katakana": "トリニク",
+      "kanji": "鶏肉",
+      "english": "chicken",
+      "vietnamese": "thịt gà",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "鶏肉をよく焼きます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "鶏肉は十分に焼きましたか。",
+          "hiragana": "とりにくはじゅうぶんにやきましたか。",
+          "romaji": "Toriniku wa juubun ni yakimashita ka.",
+          "english": "Did you cook the chicken thoroughly?",
+          "vietnamese": "Bạn đã nướng thịt gà chín kỹ chưa?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、中まで火が通っています。",
+          "hiragana": "はい、なかまでひがとおっています。",
+          "romaji": "Hai, naka made hi ga tootte imasu.",
+          "english": "Yes, it's cooked all the way through.",
+          "vietnamese": "Rồi, bên trong cũng đã chín."
+        }
+      ]
+    },
+    {
+      "id": "N4-09-015",
+      "japanese": "豚肉",
+      "romaji": "butaniku",
+      "hiragana": "ぶたにく",
+      "katakana": "ブタニク",
+      "kanji": "豚肉",
+      "english": "pork",
+      "vietnamese": "thịt heo",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "豚肉と野菜を炒めます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "豚肉と牛肉、どちらにしますか。",
+          "hiragana": "ぶたにくとぎゅうにく、どちらにしますか。",
+          "romaji": "Butaniku to gyuuniku, dochira ni shimasu ka.",
+          "english": "Would you like pork or beef?",
+          "vietnamese": "Bạn chọn thịt heo hay thịt bò?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "今日は豚肉にします。",
+          "hiragana": "きょうはぶたにくにします。",
+          "romaji": "Kyou wa butaniku ni shimasu.",
+          "english": "I'll have pork today.",
+          "vietnamese": "Hôm nay tôi chọn thịt heo."
+        }
+      ]
+    },
+    {
+      "id": "N4-09-016",
+      "japanese": "牛肉",
+      "romaji": "gyuuniku",
+      "hiragana": "ぎゅうにく",
+      "katakana": "ギュウニク",
+      "kanji": "牛肉",
+      "english": "beef",
+      "vietnamese": "thịt bò",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "牛肉を薄く切ってください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "牛肉を薄く切ってもらえますか。",
+          "hiragana": "ぎゅうにくをうすくきってもらえますか。",
+          "romaji": "Gyuuniku o usuku kitte moraemasu ka.",
+          "english": "Could you slice the beef thinly?",
+          "vietnamese": "Bạn có thể thái thịt bò mỏng giúp tôi không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、すぐに切ります。",
+          "hiragana": "はい、すぐにきります。",
+          "romaji": "Hai, sugu ni kirimasu.",
+          "english": "Yes, I'll cut it right away.",
+          "vietnamese": "Được, tôi thái ngay."
+        }
+      ]
+    },
+    {
+      "id": "N4-09-017",
+      "japanese": "刺身",
+      "romaji": "sashimi",
+      "hiragana": "さしみ",
+      "katakana": "サシミ",
+      "kanji": "刺身",
+      "english": "sashimi; raw fish",
+      "vietnamese": "sashimi; cá sống thái lát",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "新鮮な刺身を注文しました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "刺身を一人前ください。",
+          "hiragana": "さしみをひとりまえください。",
+          "romaji": "Sashimi o hitorimae kudasai.",
+          "english": "One serving of sashimi, please.",
+          "vietnamese": "Cho tôi một phần sashimi."
+        },
+        {
+          "speaker": "B",
+          "japanese": "わさびは付けますか。",
+          "hiragana": "わさびはつけますか。",
+          "romaji": "Wasabi wa tsukemasu ka.",
+          "english": "Would you like wasabi with it?",
+          "vietnamese": "Bạn có dùng kèm wasabi không?"
+        }
+      ]
+    },
+    {
+      "id": "N4-09-018",
+      "japanese": "漬物",
+      "romaji": "tsukemono",
+      "hiragana": "つけもの",
+      "katakana": "ツケモノ",
+      "kanji": "漬物",
+      "english": "Japanese pickles",
+      "vietnamese": "dưa muối kiểu Nhật",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "漬物をご飯と一緒に食べます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "漬物を少し食べますか。",
+          "hiragana": "つけものをすこしたべますか。",
+          "romaji": "Tsukemono o sukoshi tabemasu ka.",
+          "english": "Would you like some pickles?",
+          "vietnamese": "Bạn ăn một ít dưa muối không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、ご飯と一緒に食べたいです。",
+          "hiragana": "はい、ごはんといっしょにたべたいです。",
+          "romaji": "Hai, gohan to issho ni tabetai desu.",
+          "english": "Yes, I'd like to eat them with rice.",
+          "vietnamese": "Có, tôi muốn ăn cùng cơm."
+        }
+      ]
+    },
+    {
+      "id": "N4-09-019",
+      "japanese": "豆腐",
+      "romaji": "toufu",
+      "hiragana": "とうふ",
+      "katakana": "トウフ",
+      "kanji": "豆腐",
+      "english": "tofu",
+      "vietnamese": "đậu phụ",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "豆腐を味噌汁に入れます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "豆腐を半分使ってください。",
+          "hiragana": "とうふをはんぶんつかってください。",
+          "romaji": "Toufu o hanbun tsukatte kudasai.",
+          "english": "Please use half the tofu.",
+          "vietnamese": "Hãy dùng một nửa miếng đậu phụ."
+        },
+        {
+          "speaker": "B",
+          "japanese": "残りは冷蔵庫に戻します。",
+          "hiragana": "のこりはれいぞうこにもどします。",
+          "romaji": "Nokori wa reizouko ni modoshimasu.",
+          "english": "I'll put the rest back in the fridge.",
+          "vietnamese": "Tôi sẽ cất phần còn lại vào tủ lạnh."
+        }
+      ]
+    },
+    {
+      "id": "N4-09-020",
+      "japanese": "納豆",
+      "romaji": "natto",
+      "hiragana": "なっとう",
+      "katakana": "ナットウ",
+      "kanji": "納豆",
+      "english": "natto; fermented soybeans",
+      "vietnamese": "natto; đậu nành lên men",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "納豆は朝ご飯によく食べます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "納豆は食べられますか。",
+          "hiragana": "なっとうはたべられますか。",
+          "romaji": "Nattou wa taberaremasu ka.",
+          "english": "Can you eat natto?",
+          "vietnamese": "Bạn ăn được natto không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、朝によく食べます。",
+          "hiragana": "はい、あさによくたべます。",
+          "romaji": "Hai, asa ni yoku tabemasu.",
+          "english": "Yes, I often eat it in the morning.",
+          "vietnamese": "Có, tôi thường ăn vào buổi sáng."
+        }
+      ]
+    },
+    {
+      "id": "N4-09-021",
+      "japanese": "海苔",
+      "romaji": "nori",
+      "hiragana": "のり",
+      "katakana": "ノリ",
+      "kanji": "海苔",
+      "english": "seaweed; nori",
+      "vietnamese": "rong biển khô",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "海苔でおにぎりを包みます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "おにぎりに何を巻きますか。",
+          "hiragana": "おにぎりになにをまきますか。",
+          "romaji": "Onigiri ni nani o makimasu ka.",
+          "english": "What do you wrap around the rice ball?",
+          "vietnamese": "Bạn cuốn gì quanh cơm nắm?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "海苔を巻きます。",
+          "hiragana": "のりをまきます。",
+          "romaji": "Nori o makimasu.",
+          "english": "I wrap it with seaweed.",
+          "vietnamese": "Tôi cuốn rong biển khô."
+        }
+      ]
+    },
+    {
+      "id": "N4-09-022",
+      "japanese": "乾燥",
+      "romaji": "kansou",
+      "hiragana": "かんそう",
+      "katakana": "カンソウ",
+      "kanji": "乾燥",
+      "english": "drying; dried state",
+      "vietnamese": "sự làm khô; trạng thái khô",
+      "word_type": "noun; suru-verb",
+      "jlpt_level": "N4",
+      "usage_note": "乾燥した食品は長く保存できます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この食品はどうやって保存しますか。",
+          "hiragana": "このしょくひんはどうやってほぞんしますか。",
+          "romaji": "Kono shokuhin wa douyatte hozon shimasu ka.",
+          "english": "How should we store this food?",
+          "vietnamese": "Nên bảo quản thực phẩm này thế nào?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "乾燥した場所に置いてください。",
+          "hiragana": "かんそうしたばしょにおいてください。",
+          "romaji": "Kansou shita basho ni oite kudasai.",
+          "english": "Please keep it in a dry place.",
+          "vietnamese": "Hãy để ở nơi khô ráo."
+        }
+      ]
+    },
+    {
+      "id": "N4-09-023",
+      "japanese": "冷凍",
+      "romaji": "reitou",
+      "hiragana": "れいとう",
+      "katakana": "レイトウ",
+      "kanji": "冷凍",
+      "english": "freezing; frozen storage",
+      "vietnamese": "đông lạnh",
+      "word_type": "noun; suru-verb",
+      "jlpt_level": "N4",
+      "usage_note": "肉を冷凍しておきます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "肉は今日使わないので冷凍します。",
+          "hiragana": "にくはきょうつかわないのでれいとうします。",
+          "romaji": "Niku wa kyou tsukawanai node reitou shimasu.",
+          "english": "We won't use the meat today, so I'll freeze it.",
+          "vietnamese": "Hôm nay không dùng thịt nên tôi sẽ cấp đông."
+        },
+        {
+          "speaker": "B",
+          "japanese": "使う日を書いておくと便利ですよ。",
+          "hiragana": "つかうひをかいておくとべんりですよ。",
+          "romaji": "Tsukau hi o kaite oku to benri desu yo.",
+          "english": "It's useful to write down the date you'll use it.",
+          "vietnamese": "Ghi ngày dự định sử dụng lên sẽ tiện đấy."
+        }
+      ]
+    },
+    {
+      "id": "N4-09-024",
+      "japanese": "解凍する",
+      "romaji": "kaitou suru",
+      "hiragana": "かいとうする",
+      "katakana": "カイトウスル",
+      "kanji": "解凍する",
+      "english": "to thaw; defrost",
+      "vietnamese": "rã đông",
+      "word_type": "verb",
+      "jlpt_level": "N4",
+      "usage_note": "料理の前に肉を解凍します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "肉を解凍するのを忘れました。",
+          "hiragana": "にくをかいとうするのをわすれました。",
+          "romaji": "Niku o kaitou suru no o wasuremashita.",
+          "english": "I forgot to thaw the meat.",
+          "vietnamese": "Tôi quên rã đông thịt rồi."
+        },
+        {
+          "speaker": "B",
+          "japanese": "冷蔵庫に移してゆっくり解凍しましょう。",
+          "hiragana": "れいぞうこにうつしてゆっくりかいとうしましょう。",
+          "romaji": "Reizouko ni utsushite yukkuri kaitou shimashou.",
+          "english": "Let's move it to the fridge and thaw it slowly.",
+          "vietnamese": "Chuyển vào tủ lạnh và rã đông từ từ nhé."
+        }
+      ]
+    },
+    {
+      "id": "N4-09-025",
+      "japanese": "腐る",
+      "romaji": "kusaru",
+      "hiragana": "くさる",
+      "katakana": "クサル",
+      "kanji": "腐る",
+      "english": "to spoil; rot",
+      "vietnamese": "bị ôi thiu; thối",
+      "word_type": "verb",
+      "jlpt_level": "N4",
+      "usage_note": "暑い日に食べ物が腐りやすいです。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この牛乳はまだ飲めますか。",
+          "hiragana": "このぎゅうにゅうはまだのめますか。",
+          "romaji": "Kono gyuunyuu wa mada nomemasu ka.",
+          "english": "Can we still drink this milk?",
+          "vietnamese": "Sữa này còn uống được không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "変なにおいがするので、腐っているかもしれません。",
+          "hiragana": "へんなにおいがするので、くさっているかもしれません。",
+          "romaji": "Hen na nioi ga suru node, kusatte iru kamo shiremasen.",
+          "english": "It smells strange, so it may have spoiled.",
+          "vietnamese": "Có mùi lạ nên có thể đã bị hỏng."
+        }
+      ]
+    }
+  ]
+}

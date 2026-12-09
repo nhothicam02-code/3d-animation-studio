@@ -1,0 +1,784 @@
+{
+  "topic_number": 10,
+  "topic": "Nhà hàng và gọi món",
+  "topic_slug": "nha_hang_goi_mon",
+  "jlpt_level": "N4",
+  "vocabulary_count": 25,
+  "vocabulary": [
+    {
+      "id": "N4-10-001",
+      "japanese": "予約",
+      "romaji": "yoyaku",
+      "hiragana": "よやく",
+      "katakana": "ヨヤク",
+      "kanji": "予約",
+      "english": "reservation; booking",
+      "vietnamese": "việc đặt trước",
+      "word_type": "noun; suru-verb",
+      "jlpt_level": "N4",
+      "usage_note": "週末の席を予約しました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今週の土曜日に予約できますか。",
+          "hiragana": "こんしゅうのどようびによやくできますか。",
+          "romaji": "Konshuu no doyoubi ni yoyaku dekimasu ka.",
+          "english": "Can I make a reservation for this Saturday?",
+          "vietnamese": "Tôi có thể đặt chỗ vào thứ Bảy tuần này không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、午後六時なら空いています。",
+          "hiragana": "はい、ごごろくじならあいています。",
+          "romaji": "Hai, gogo rokuji nara aite imasu.",
+          "english": "Yes, we have availability at six p.m.",
+          "vietnamese": "Vâng, sáu giờ chiều vẫn còn chỗ."
+        }
+      ]
+    },
+    {
+      "id": "N4-10-002",
+      "japanese": "予約席",
+      "romaji": "yoyakuseki",
+      "hiragana": "よやくせき",
+      "katakana": "ヨヤクセキ",
+      "kanji": "予約席",
+      "english": "reserved seat; table",
+      "vietnamese": "chỗ đã đặt trước",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "こちらは予約席です。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この席は予約席ですか。",
+          "hiragana": "このせきはよやくせきですか。",
+          "romaji": "Kono seki wa yoyakuseki desu ka.",
+          "english": "Is this a reserved seat?",
+          "vietnamese": "Chỗ này đã được đặt trước rồi à?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、別の席をご案内します。",
+          "hiragana": "はい、べつのせきをごあんないします。",
+          "romaji": "Hai, betsu no seki o goannai shimasu.",
+          "english": "Yes. I'll show you another seat.",
+          "vietnamese": "Vâng. Tôi sẽ hướng dẫn bạn đến chỗ khác."
+        }
+      ]
+    },
+    {
+      "id": "N4-10-003",
+      "japanese": "満席",
+      "romaji": "manseki",
+      "hiragana": "まんせき",
+      "katakana": "マンセキ",
+      "kanji": "満席",
+      "english": "fully booked; no seats available",
+      "vietnamese": "hết chỗ; kín bàn",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "店内はただいま満席です。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今、席は空いていますか。",
+          "hiragana": "いま、せきはあいていますか。",
+          "romaji": "Ima, seki wa aite imasu ka.",
+          "english": "Are there any seats available now?",
+          "vietnamese": "Bây giờ còn chỗ ngồi không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "申し訳ありません、ただいま満席です。",
+          "hiragana": "もうしわけありません、ただいままんせきです。",
+          "romaji": "Moushiwake arimasen, tadaima manseki desu.",
+          "english": "I'm sorry, we're fully booked at the moment.",
+          "vietnamese": "Xin lỗi, hiện tại quán đã kín chỗ."
+        }
+      ]
+    },
+    {
+      "id": "N4-10-004",
+      "japanese": "空席",
+      "romaji": "kuuseki",
+      "hiragana": "くうせき",
+      "katakana": "クウセキ",
+      "kanji": "空席",
+      "english": "vacant seat; available table",
+      "vietnamese": "chỗ trống",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "窓の近くに空席があります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "空席が出るまで待ちます。",
+          "hiragana": "くうせきがでるまでまちます。",
+          "romaji": "Kuuseki ga deru made machimasu.",
+          "english": "I'll wait until a table becomes available.",
+          "vietnamese": "Tôi sẽ đợi đến khi có bàn trống."
+        },
+        {
+          "speaker": "B",
+          "japanese": "ありがとうございます。順番にご案内します。",
+          "hiragana": "ありがとうございます。じゅんばんにごあんないします。",
+          "romaji": "Arigatou gozaimasu. Junban ni goannai shimasu.",
+          "english": "Thank you. We'll seat you in order.",
+          "vietnamese": "Cảm ơn bạn. Chúng tôi sẽ xếp chỗ theo thứ tự."
+        }
+      ]
+    },
+    {
+      "id": "N4-10-005",
+      "japanese": "注文",
+      "romaji": "chuumon",
+      "hiragana": "ちゅうもん",
+      "katakana": "チュウモン",
+      "kanji": "注文",
+      "english": "order",
+      "vietnamese": "việc gọi món; đơn đặt món",
+      "word_type": "noun; suru-verb",
+      "jlpt_level": "N4",
+      "usage_note": "料理を注文してもいいですか。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "注文をお願いします。",
+          "hiragana": "ちゅうもんをおねがいします。",
+          "romaji": "Chuumon o onegaishimasu.",
+          "english": "I'd like to order, please.",
+          "vietnamese": "Cho tôi gọi món."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、ご注文をお伺いします。",
+          "hiragana": "はい、ごちゅうもんをおうかがいします。",
+          "romaji": "Hai, gochuumon o oukagai shimasu.",
+          "english": "Certainly. What would you like?",
+          "vietnamese": "Vâng, xin mời quý khách gọi món."
+        }
+      ]
+    },
+    {
+      "id": "N4-10-006",
+      "japanese": "注文書",
+      "romaji": "chuumonsho",
+      "hiragana": "ちゅうもんしょ",
+      "katakana": "チュウモンショ",
+      "kanji": "注文書",
+      "english": "order form",
+      "vietnamese": "phiếu gọi món",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "注文書に数を書いてください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "注文書に名前を書きますか。",
+          "hiragana": "ちゅうもんしょになまえをかきますか。",
+          "romaji": "Chuumonsho ni namae o kakimasu ka.",
+          "english": "Should I write my name on the order form?",
+          "vietnamese": "Tôi có cần ghi tên vào phiếu gọi món không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、こちらにお願いします。",
+          "hiragana": "はい、こちらにおねがいします。",
+          "romaji": "Hai, kochira ni onegaishimasu.",
+          "english": "Yes, please write it here.",
+          "vietnamese": "Vâng, xin ghi vào đây."
+        }
+      ]
+    },
+    {
+      "id": "N4-10-007",
+      "japanese": "追加",
+      "romaji": "tsuika",
+      "hiragana": "ついか",
+      "katakana": "ツイカ",
+      "kanji": "追加",
+      "english": "addition; extra order",
+      "vietnamese": "gọi thêm; bổ sung",
+      "word_type": "noun; suru-verb",
+      "jlpt_level": "N4",
+      "usage_note": "飲み物を追加しました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "飲み物をもう一つ追加できますか。",
+          "hiragana": "のみものをもうひとつついかできますか。",
+          "romaji": "Nomimono o mou hitotsu tsuika dekimasu ka.",
+          "english": "Can I add one more drink?",
+          "vietnamese": "Tôi gọi thêm một đồ uống nữa được không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "もちろんです。何になさいますか。",
+          "hiragana": "もちろんです。なにになさいますか。",
+          "romaji": "Mochiron desu. Nani ni nasaimasu ka.",
+          "english": "Of course. What would you like?",
+          "vietnamese": "Tất nhiên rồi. Quý khách muốn dùng gì ạ?"
+        }
+      ]
+    },
+    {
+      "id": "N4-10-008",
+      "japanese": "取り消す",
+      "romaji": "torikesu",
+      "hiragana": "とりけす",
+      "katakana": "トリケス",
+      "kanji": "取り消す",
+      "english": "to cancel; withdraw",
+      "vietnamese": "hủy; rút lại",
+      "word_type": "verb",
+      "jlpt_level": "N4",
+      "usage_note": "間違えた注文を取り消します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "すみません、注文を取り消したいです。",
+          "hiragana": "すみません、ちゅうもんをとりけしたいです。",
+          "romaji": "Sumimasen, chuumon o torikeshitai desu.",
+          "english": "Excuse me, I'd like to cancel my order.",
+          "vietnamese": "Xin lỗi, tôi muốn hủy món đã gọi."
+        },
+        {
+          "speaker": "B",
+          "japanese": "かしこまりました。確認いたします。",
+          "hiragana": "かしこまりました。かくにんいたします。",
+          "romaji": "Kashikomarimashita. Kakunin itashimasu.",
+          "english": "Certainly. I'll check that for you.",
+          "vietnamese": "Vâng, tôi sẽ kiểm tra lại."
+        }
+      ]
+    },
+    {
+      "id": "N4-10-009",
+      "japanese": "定食",
+      "romaji": "teishoku",
+      "hiragana": "ていしょく",
+      "katakana": "テイショク",
+      "kanji": "定食",
+      "english": "set meal",
+      "vietnamese": "suất ăn theo phần",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "昼は魚の定食にしました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "昼ご飯は何を食べますか。",
+          "hiragana": "ひるごはんはなにをたべますか。",
+          "romaji": "Hirugohan wa nani o tabemasu ka.",
+          "english": "What will you have for lunch?",
+          "vietnamese": "Bạn ăn gì vào bữa trưa?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "焼き魚の定食にします。",
+          "hiragana": "やきざかなのていしょくにします。",
+          "romaji": "Yakizakana no teishoku ni shimasu.",
+          "english": "I'll have the grilled fish set meal.",
+          "vietnamese": "Tôi chọn suất cơm cá nướng."
+        }
+      ]
+    },
+    {
+      "id": "N4-10-010",
+      "japanese": "日替わり",
+      "romaji": "higawari",
+      "hiragana": "ひがわり",
+      "katakana": "ヒガワリ",
+      "kanji": "日替わり",
+      "english": "daily special",
+      "vietnamese": "món thay đổi theo ngày",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "日替わり定食は何ですか。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今日の日替わりは何ですか。",
+          "hiragana": "きょうのひがわりはなんですか。",
+          "romaji": "Kyou no higawari wa nan desu ka.",
+          "english": "What's today's daily special?",
+          "vietnamese": "Món đặc biệt hôm nay là gì?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "鶏肉のカレーでございます。",
+          "hiragana": "とりにくのかれーでございます。",
+          "romaji": "Toriniku no karee de gozaimasu.",
+          "english": "It's chicken curry.",
+          "vietnamese": "Là cà ri gà ạ."
+        }
+      ]
+    },
+    {
+      "id": "N4-10-011",
+      "japanese": "盛り合わせ",
+      "romaji": "moriawase",
+      "hiragana": "もりあわせ",
+      "katakana": "モリアワセ",
+      "kanji": "盛り合わせ",
+      "english": "assorted platter",
+      "vietnamese": "đĩa tổng hợp",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "刺身の盛り合わせを頼みました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "二人で食べる盛り合わせはありますか。",
+          "hiragana": "ふたりでたべるもりあわせはありますか。",
+          "romaji": "Futari de taberu moriawase wa arimasu ka.",
+          "english": "Do you have a platter for two?",
+          "vietnamese": "Quán có đĩa tổng hợp cho hai người không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、こちらがおすすめです。",
+          "hiragana": "はい、こちらがおすすめです。",
+          "romaji": "Hai, kochira ga osusume desu.",
+          "english": "Yes, we recommend this one.",
+          "vietnamese": "Có, chúng tôi đề xuất món này."
+        }
+      ]
+    },
+    {
+      "id": "N4-10-012",
+      "japanese": "大盛り",
+      "romaji": "oomori",
+      "hiragana": "おおもり",
+      "katakana": "オオモリ",
+      "kanji": "大盛り",
+      "english": "large serving",
+      "vietnamese": "suất lớn; phần ăn nhiều",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "ご飯を大盛りにしてください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "ご飯を大盛りにできますか。",
+          "hiragana": "ごはんをおおもりにできますか。",
+          "romaji": "Gohan o oomori ni dekimasu ka.",
+          "english": "Can I get a large serving of rice?",
+          "vietnamese": "Tôi có thể gọi phần cơm lớn không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、追加料金は百円です。",
+          "hiragana": "はい、ついかりょうきんはひゃくえんです。",
+          "romaji": "Hai, tsuika ryoukin wa hyaku en desu.",
+          "english": "Yes, there's an extra charge of 100 yen.",
+          "vietnamese": "Được ạ, phụ thu thêm 100 yên."
+        }
+      ]
+    },
+    {
+      "id": "N4-10-013",
+      "japanese": "おかわり",
+      "romaji": "okawari",
+      "hiragana": "おかわり",
+      "katakana": "オカワリ",
+      "kanji": "おかわり",
+      "english": "second helping; refill",
+      "vietnamese": "phần ăn thêm; xin thêm",
+      "word_type": "noun; suru-verb",
+      "jlpt_level": "N4",
+      "usage_note": "ご飯のおかわりをお願いします。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "ご飯のおかわりをお願いします。",
+          "hiragana": "ごはんのおかわりをおねがいします。",
+          "romaji": "Gohan no okawari o onegaishimasu.",
+          "english": "I'd like another serving of rice, please.",
+          "vietnamese": "Cho tôi xin thêm một phần cơm."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、すぐにお持ちします。",
+          "hiragana": "はい、すぐにおもちします。",
+          "romaji": "Hai, sugu ni omochi shimasu.",
+          "english": "Certainly. I'll bring it right away.",
+          "vietnamese": "Vâng, tôi sẽ mang ra ngay."
+        }
+      ]
+    },
+    {
+      "id": "N4-10-014",
+      "japanese": "食べ放題",
+      "romaji": "tabehoudai",
+      "hiragana": "たべほうだい",
+      "katakana": "タベホウダイ",
+      "kanji": "食べ放題",
+      "english": "all-you-can-eat",
+      "vietnamese": "ăn không giới hạn",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "この店は昼に食べ放題をしています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この店は食べ放題ですか。",
+          "hiragana": "このみせはたべほうだいですか。",
+          "romaji": "Kono mise wa tabehoudai desu ka.",
+          "english": "Is this an all-you-can-eat restaurant?",
+          "vietnamese": "Nhà hàng này có ăn không giới hạn không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、九十分のコースがあります。",
+          "hiragana": "はい、きゅうじゅっぷんのこーすがあります。",
+          "romaji": "Hai, kyujuppun no koosu ga arimasu.",
+          "english": "Yes, we have a 90-minute course.",
+          "vietnamese": "Có, chúng tôi có suất ăn trong 90 phút."
+        }
+      ]
+    },
+    {
+      "id": "N4-10-015",
+      "japanese": "飲み放題",
+      "romaji": "nomihoudai",
+      "hiragana": "のみほうだい",
+      "katakana": "ノミホウダイ",
+      "kanji": "飲み放題",
+      "english": "all-you-can-drink",
+      "vietnamese": "uống không giới hạn",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "飲み放題は二時間です。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "飲み放題を付けられますか。",
+          "hiragana": "のみほうだいをつけられますか。",
+          "romaji": "Nomihoudai o tsukeraremasu ka.",
+          "english": "Can we add the all-you-can-drink option?",
+          "vietnamese": "Chúng tôi có thể thêm gói uống không giới hạn không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、お一人様千円です。",
+          "hiragana": "はい、おひとりさませんえんです。",
+          "romaji": "Hai, ohitorisama sen en desu.",
+          "english": "Yes, it's 1,000 yen per person.",
+          "vietnamese": "Được ạ, 1.000 yên mỗi người."
+        }
+      ]
+    },
+    {
+      "id": "N4-10-016",
+      "japanese": "持ち帰り",
+      "romaji": "mochikaeri",
+      "hiragana": "もちかえり",
+      "katakana": "モチカエリ",
+      "kanji": "持ち帰り",
+      "english": "takeout; takeaway",
+      "vietnamese": "mang về",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "残った料理は持ち帰りできますか。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "残った料理を持ち帰れますか。",
+          "hiragana": "のこったりょうりをもちかえれますか。",
+          "romaji": "Nokotta ryouri o mochikaeremasu ka.",
+          "english": "Can I take the leftover food home?",
+          "vietnamese": "Tôi có thể mang đồ ăn còn lại về không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "申し訳ありませんが、できません。",
+          "hiragana": "もうしわけありませんが、できません。",
+          "romaji": "Moushiwake arimasen ga, dekimasen.",
+          "english": "I'm sorry, but that's not possible.",
+          "vietnamese": "Xin lỗi, nhưng không thể ạ."
+        }
+      ]
+    },
+    {
+      "id": "N4-10-017",
+      "japanese": "出前",
+      "romaji": "demae",
+      "hiragana": "でまえ",
+      "katakana": "デマエ",
+      "kanji": "出前",
+      "english": "food delivery",
+      "vietnamese": "dịch vụ giao đồ ăn",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "出前を頼みましょう。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今夜、出前を頼みたいです。",
+          "hiragana": "こんや、でまえをたのみたいです。",
+          "romaji": "Kon'ya, demae o tanomitai desu.",
+          "english": "I'd like to order food delivery tonight.",
+          "vietnamese": "Tối nay tôi muốn đặt đồ ăn giao tận nhà."
+        },
+        {
+          "speaker": "B",
+          "japanese": "何を注文しましょうか。",
+          "hiragana": "なにをちゅうもんしましょうか。",
+          "romaji": "Nani o chuumon shimashou ka.",
+          "english": "What shall we order?",
+          "vietnamese": "Chúng ta đặt món gì đây?"
+        }
+      ]
+    },
+    {
+      "id": "N4-10-018",
+      "japanese": "配達",
+      "romaji": "haitatsu",
+      "hiragana": "はいたつ",
+      "katakana": "ハイタツ",
+      "kanji": "配達",
+      "english": "delivery",
+      "vietnamese": "việc giao hàng",
+      "word_type": "noun; suru-verb",
+      "jlpt_level": "N4",
+      "usage_note": "料理の配達は何時になりますか。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "配達は何時ごろになりますか。",
+          "hiragana": "はいたつはなんじごろになりますか。",
+          "romaji": "Haitatsu wa nanji goro ni narimasu ka.",
+          "english": "About what time will the delivery arrive?",
+          "vietnamese": "Khoảng mấy giờ đồ ăn sẽ được giao đến?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "七時ごろのお届け予定です。",
+          "hiragana": "しちじごろのおとどけよていです。",
+          "romaji": "Shichiji goro no otodoke yotei desu.",
+          "english": "It's scheduled to arrive around seven.",
+          "vietnamese": "Dự kiến giao đến khoảng bảy giờ."
+        }
+      ]
+    },
+    {
+      "id": "N4-10-019",
+      "japanese": "会計",
+      "romaji": "kaikei",
+      "hiragana": "かいけい",
+      "katakana": "カイケイ",
+      "kanji": "会計",
+      "english": "bill; payment",
+      "vietnamese": "thanh toán; hóa đơn",
+      "word_type": "noun; suru-verb",
+      "jlpt_level": "N4",
+      "usage_note": "食事の後で会計をします。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "会計をお願いします。",
+          "hiragana": "かいけいをおねがいします。",
+          "romaji": "Kaikei o onegaishimasu.",
+          "english": "The bill, please.",
+          "vietnamese": "Cho tôi thanh toán."
+        },
+        {
+          "speaker": "B",
+          "japanese": "合計で三千円でございます。",
+          "hiragana": "ごうけいでさんぜんえんでございます。",
+          "romaji": "Goukei de sanzen en de gozaimasu.",
+          "english": "The total is 3,000 yen.",
+          "vietnamese": "Tổng cộng là 3.000 yên ạ."
+        }
+      ]
+    },
+    {
+      "id": "N4-10-020",
+      "japanese": "割り勘",
+      "romaji": "warikan",
+      "hiragana": "わりかん",
+      "katakana": "ワリカン",
+      "kanji": "割り勘",
+      "english": "splitting the bill",
+      "vietnamese": "chia đều tiền",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "今日は割り勘にしましょう。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今日は割り勘にしませんか。",
+          "hiragana": "きょうはわりかんにしませんか。",
+          "romaji": "Kyou wa warikan ni shimasen ka.",
+          "english": "Shall we split the bill today?",
+          "vietnamese": "Hôm nay chúng ta chia đều tiền nhé?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "いいですね。一人千五百円です。",
+          "hiragana": "いいですね。ひとりせんごひゃくえんです。",
+          "romaji": "Ii desu ne. Hitori sen gohyaku en desu.",
+          "english": "Sounds good. That's 1,500 yen each.",
+          "vietnamese": "Được đấy. Mỗi người 1.500 yên."
+        }
+      ]
+    },
+    {
+      "id": "N4-10-021",
+      "japanese": "領収書",
+      "romaji": "ryoushuusho",
+      "hiragana": "りょうしゅうしょ",
+      "katakana": "リョウシュウショ",
+      "kanji": "領収書",
+      "english": "receipt",
+      "vietnamese": "biên lai; hóa đơn xác nhận",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "領収書をいただけますか。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "領収書を発行していただけますか。",
+          "hiragana": "りょうしゅうしょをはっこうしていただけますか。",
+          "romaji": "Ryoushuusho o hakkou shite itadakemasu ka.",
+          "english": "Could you issue a receipt?",
+          "vietnamese": "Quý khách có thể xuất biên lai cho tôi không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、お宛名はいかがいたしますか。",
+          "hiragana": "はい、おあてなはいかがいたしますか。",
+          "romaji": "Hai, o-atena wa ikaga itashimasu ka.",
+          "english": "Certainly. What name should I put on it?",
+          "vietnamese": "Vâng. Xin hỏi ghi tên người nhận là gì ạ?"
+        }
+      ]
+    },
+    {
+      "id": "N4-10-022",
+      "japanese": "現金払い",
+      "romaji": "genkinbarai",
+      "hiragana": "げんきんばらい",
+      "katakana": "ゲンキンバライ",
+      "kanji": "現金払い",
+      "english": "cash payment",
+      "vietnamese": "thanh toán bằng tiền mặt",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "この店は現金払いだけです。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "現金払いしかできませんか。",
+          "hiragana": "げんきんばらいしかできませんか。",
+          "romaji": "Genkinbarai shika dekimasen ka.",
+          "english": "Can I only pay in cash?",
+          "vietnamese": "Ở đây chỉ có thể thanh toán bằng tiền mặt thôi sao?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、カードはご利用いただけません。",
+          "hiragana": "はい、かーどはごりよういただけません。",
+          "romaji": "Hai, kaado wa goriyou itadakemasen.",
+          "english": "Yes, cards cannot be used here.",
+          "vietnamese": "Vâng, ở đây không chấp nhận thẻ."
+        }
+      ]
+    },
+    {
+      "id": "N4-10-023",
+      "japanese": "禁煙席",
+      "romaji": "kinenseki",
+      "hiragana": "きんえんせき",
+      "katakana": "キンエンセキ",
+      "kanji": "禁煙席",
+      "english": "non-smoking section",
+      "vietnamese": "khu vực không hút thuốc",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "禁煙席をお願いします。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "禁煙席をお願いできますか。",
+          "hiragana": "きんえんせきをおねがいできますか。",
+          "romaji": "Kinenseki o onegai dekimasu ka.",
+          "english": "Could I have a non-smoking seat?",
+          "vietnamese": "Cho tôi chỗ ngồi không hút thuốc được không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、こちらへどうぞ。",
+          "hiragana": "はい、こちらへどうぞ。",
+          "romaji": "Hai, kochira e douzo.",
+          "english": "Certainly, this way please.",
+          "vietnamese": "Vâng, xin mời đi lối này."
+        }
+      ]
+    },
+    {
+      "id": "N4-10-024",
+      "japanese": "個室",
+      "romaji": "koshitsu",
+      "hiragana": "こしつ",
+      "katakana": "コシツ",
+      "kanji": "個室",
+      "english": "private room",
+      "vietnamese": "phòng riêng",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "個室を予約できますか。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "静かな個室はありますか。",
+          "hiragana": "しずかなこしつはありますか。",
+          "romaji": "Shizuka na koshitsu wa arimasu ka.",
+          "english": "Do you have a quiet private room?",
+          "vietnamese": "Nhà hàng có phòng riêng yên tĩnh không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、二名様用のお部屋がございます。",
+          "hiragana": "はい、にめいさまようのおへやがございます。",
+          "romaji": "Hai, nimeisama you no oheya ga gozaimasu.",
+          "english": "Yes, we have a room for two.",
+          "vietnamese": "Có ạ, chúng tôi có phòng dành cho hai người."
+        }
+      ]
+    },
+    {
+      "id": "N4-10-025",
+      "japanese": "店員",
+      "romaji": "ten'in",
+      "hiragana": "てんいん",
+      "katakana": "テンイン",
+      "kanji": "店員",
+      "english": "restaurant staff; shop assistant",
+      "vietnamese": "nhân viên phục vụ; nhân viên cửa hàng",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "店員におすすめを聞きました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "おすすめの料理を教えてください。",
+          "hiragana": "おすすめのりょうりをおしえてください。",
+          "romaji": "Osusume no ryouri o oshiete kudasai.",
+          "english": "Please tell me which dishes you recommend.",
+          "vietnamese": "Hãy giới thiệu cho tôi món ăn được đề xuất."
+        },
+        {
+          "speaker": "B",
+          "japanese": "店員に聞いたら、魚料理が人気だそうです。",
+          "hiragana": "てんいんにきいたら、さかなりょうりがにんきだそうです。",
+          "romaji": "Ten'in ni kiitara, sakana ryouri ga ninki da sou desu.",
+          "english": "I asked the staff, and apparently the fish dishes are popular.",
+          "vietnamese": "Tôi hỏi nhân viên thì nghe nói các món cá rất được ưa chuộng."
+        }
+      ]
+    }
+  ]
+}

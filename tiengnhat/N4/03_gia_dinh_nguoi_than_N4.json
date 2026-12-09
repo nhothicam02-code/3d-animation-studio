@@ -1,0 +1,784 @@
+{
+  "topic_number": 3,
+  "topic": "Gia đình và người thân",
+  "topic_slug": "gia_dinh_nguoi_than",
+  "jlpt_level": "N4",
+  "vocabulary_count": 25,
+  "vocabulary": [
+    {
+      "id": "N4-03-001",
+      "japanese": "親戚",
+      "romaji": "shinseki",
+      "hiragana": "しんせき",
+      "katakana": "シンセキ",
+      "kanji": "親戚",
+      "english": "relative",
+      "vietnamese": "họ hàng",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "親戚が集まる nghĩa là họ hàng tụ họp.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "親戚は近くに住んでいますか。",
+          "hiragana": "しんせきはちかくにすんでいますか。",
+          "romaji": "Shinseki wa chikaku ni sunde imasu ka.",
+          "english": "Do your relatives live nearby?",
+          "vietnamese": "Họ hàng của bạn sống gần đây không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、同じ町に住んでいます。",
+          "hiragana": "はい、おなじまちにすんでいます。",
+          "romaji": "Hai, onaji machi ni sunde imasu.",
+          "english": "Yes, they live in the same town.",
+          "vietnamese": "Có, họ sống cùng thị trấn."
+        }
+      ]
+    },
+    {
+      "id": "N4-03-002",
+      "japanese": "いとこ",
+      "romaji": "itoko",
+      "hiragana": "いとこ",
+      "katakana": "イトコ",
+      "kanji": "",
+      "english": "cousin",
+      "vietnamese": "anh chị em họ",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "いとこと遊ぶ nghĩa là chơi với anh chị em họ.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "いとこは何人いますか。",
+          "hiragana": "いとこはなんにんいますか。",
+          "romaji": "Itoko wa nan-nin imasu ka.",
+          "english": "How many cousins do you have?",
+          "vietnamese": "Bạn có bao nhiêu anh chị em họ?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "三人います。",
+          "hiragana": "さんにんいます。",
+          "romaji": "San-nin imasu.",
+          "english": "I have three.",
+          "vietnamese": "Tôi có ba người."
+        }
+      ]
+    },
+    {
+      "id": "N4-03-003",
+      "japanese": "おじ",
+      "romaji": "oji",
+      "hiragana": "おじ",
+      "katakana": "オジ",
+      "kanji": "叔父",
+      "english": "uncle",
+      "vietnamese": "chú; cậu; bác trai",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "Cách gọi chú, cậu hoặc bác trai trong gia đình.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "おじは医者ですか。",
+          "hiragana": "おじはいしゃですか。",
+          "romaji": "Oji wa isha desu ka.",
+          "english": "Is your uncle a doctor?",
+          "vietnamese": "Chú của bạn là bác sĩ à?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "いいえ、会社員です。",
+          "hiragana": "いいえ、かいしゃいんです。",
+          "romaji": "Iie, kaishain desu.",
+          "english": "No, he's a company employee.",
+          "vietnamese": "Không, chú ấy là nhân viên công ty."
+        }
+      ]
+    },
+    {
+      "id": "N4-03-004",
+      "japanese": "おば",
+      "romaji": "oba",
+      "hiragana": "おば",
+      "katakana": "オバ",
+      "kanji": "叔母",
+      "english": "aunt",
+      "vietnamese": "cô; dì; bác gái",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "Cách gọi cô, dì hoặc bác gái trong gia đình.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "おばはどこに住んでいますか。",
+          "hiragana": "おばはどこにすんでいますか。",
+          "romaji": "Oba wa doko ni sunde imasu ka.",
+          "english": "Where does your aunt live?",
+          "vietnamese": "Dì của bạn sống ở đâu?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "大阪に住んでいます。",
+          "hiragana": "おおさかにすんでいます。",
+          "romaji": "Oosaka ni sunde imasu.",
+          "english": "She lives in Osaka.",
+          "vietnamese": "Dì tôi sống ở Osaka."
+        }
+      ]
+    },
+    {
+      "id": "N4-03-005",
+      "japanese": "おじさん",
+      "romaji": "ojisan",
+      "hiragana": "おじさん",
+      "katakana": "オジサン",
+      "kanji": "叔父",
+      "english": "uncle; middle-aged man",
+      "vietnamese": "chú; bác trai",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "Có thể chỉ chú/bác hoặc người đàn ông trung niên.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "おじさんは元気ですか。",
+          "hiragana": "おじさんはげんきですか。",
+          "romaji": "Ojisan wa genki desu ka.",
+          "english": "How is your uncle?",
+          "vietnamese": "Bác của bạn khỏe không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、とても元気です。",
+          "hiragana": "はい、とてもげんきです。",
+          "romaji": "Hai, totemo genki desu.",
+          "english": "Yes, he's very well.",
+          "vietnamese": "Có, bác ấy rất khỏe."
+        }
+      ]
+    },
+    {
+      "id": "N4-03-006",
+      "japanese": "おばさん",
+      "romaji": "obasan",
+      "hiragana": "おばさん",
+      "katakana": "オバサン",
+      "kanji": "叔母",
+      "english": "aunt; middle-aged woman",
+      "vietnamese": "cô; bác gái",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "Có thể chỉ cô/bác hoặc người phụ nữ trung niên.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "おばさんの料理はおいしいです。",
+          "hiragana": "おばさんのりょうりはおいしいです。",
+          "romaji": "Obasan no ryouri wa oishii desu.",
+          "english": "My aunt's cooking is delicious.",
+          "vietnamese": "Món ăn của dì rất ngon."
+        },
+        {
+          "speaker": "B",
+          "japanese": "そうですね。私も大好きです。",
+          "hiragana": "そうですね。わたしもだいすきです。",
+          "romaji": "Sou desu ne. Watashi mo daisuki desu.",
+          "english": "That's right. I love it too.",
+          "vietnamese": "Đúng vậy. Tôi cũng rất thích."
+        }
+      ]
+    },
+    {
+      "id": "N4-03-007",
+      "japanese": "孫",
+      "romaji": "mago",
+      "hiragana": "まご",
+      "katakana": "マゴ",
+      "kanji": "孫",
+      "english": "grandchild",
+      "vietnamese": "cháu (nội/ngoại)",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "孫と遊ぶ nghĩa là chơi với cháu.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "孫は何歳ですか。",
+          "hiragana": "まごはなんさいですか。",
+          "romaji": "Mago wa nan-sai desu ka.",
+          "english": "How old is your grandchild?",
+          "vietnamese": "Cháu của bạn mấy tuổi?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "今年五歳になります。",
+          "hiragana": "ことしごさいになります。",
+          "romaji": "Kotoshi go-sai ni narimasu.",
+          "english": "The child turns five this year.",
+          "vietnamese": "Năm nay cháu lên năm tuổi."
+        }
+      ]
+    },
+    {
+      "id": "N4-03-008",
+      "japanese": "双子",
+      "romaji": "futago",
+      "hiragana": "ふたご",
+      "katakana": "フタゴ",
+      "kanji": "双子",
+      "english": "twins",
+      "vietnamese": "cặp song sinh",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "双子の姉妹 là hai chị em sinh đôi.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "あの二人は双子ですか。",
+          "hiragana": "あのふたりはふたごですか。",
+          "romaji": "Ano futari wa futago desu ka.",
+          "english": "Are those two twins?",
+          "vietnamese": "Hai người kia là sinh đôi à?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、同じ日に生まれました。",
+          "hiragana": "はい、おなじひにうまれました。",
+          "romaji": "Hai, onaji hi ni umaremashita.",
+          "english": "Yes, they were born on the same day.",
+          "vietnamese": "Đúng, họ sinh cùng ngày."
+        }
+      ]
+    },
+    {
+      "id": "N4-03-009",
+      "japanese": "一人っ子",
+      "romaji": "hitorikko",
+      "hiragana": "ひとりっこ",
+      "katakana": "ヒトリッコ",
+      "kanji": "一人子",
+      "english": "only child",
+      "vietnamese": "con một",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "一人っ子です nghĩa là tôi là con một.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "兄弟はいますか。",
+          "hiragana": "きょうだいはいますか。",
+          "romaji": "Kyoudai wa imasu ka.",
+          "english": "Do you have any siblings?",
+          "vietnamese": "Bạn có anh chị em không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "いいえ、一人っ子です。",
+          "hiragana": "いいえ、ひとりっこです。",
+          "romaji": "Iie, hitorikko desu.",
+          "english": "No, I'm an only child.",
+          "vietnamese": "Không, tôi là con một."
+        }
+      ]
+    },
+    {
+      "id": "N4-03-010",
+      "japanese": "長男",
+      "romaji": "chounan",
+      "hiragana": "ちょうなん",
+      "katakana": "チョウナン",
+      "kanji": "長男",
+      "english": "eldest son",
+      "vietnamese": "con trai cả",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "長男として家族を支える.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "彼は家族の長男です。",
+          "hiragana": "かれはかぞくのちょうなんです。",
+          "romaji": "Kare wa kazoku no chounan desu.",
+          "english": "He is the eldest son in the family.",
+          "vietnamese": "Anh ấy là con trai cả trong gia đình."
+        },
+        {
+          "speaker": "B",
+          "japanese": "だから責任感があります。",
+          "hiragana": "だからせきにんかんがあります。",
+          "romaji": "Dakara sekininkan ga arimasu.",
+          "english": "That's why he is responsible.",
+          "vietnamese": "Vì vậy anh ấy có tinh thần trách nhiệm."
+        }
+      ]
+    },
+    {
+      "id": "N4-03-011",
+      "japanese": "長女",
+      "romaji": "choujo",
+      "hiragana": "ちょうじょ",
+      "katakana": "チョウジョ",
+      "kanji": "長女",
+      "english": "eldest daughter",
+      "vietnamese": "con gái cả",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "長女は姉です nghĩa là chị là con gái cả.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "姉は長女です。",
+          "hiragana": "あねはちょうじょです。",
+          "romaji": "Ane wa choujo desu.",
+          "english": "My older sister is the eldest daughter.",
+          "vietnamese": "Chị tôi là con gái cả."
+        },
+        {
+          "speaker": "B",
+          "japanese": "弟が二人います。",
+          "hiragana": "おとうとがふたりいます。",
+          "romaji": "Otouto ga futari imasu.",
+          "english": "I have two younger brothers.",
+          "vietnamese": "Tôi có hai em trai."
+        }
+      ]
+    },
+    {
+      "id": "N4-03-012",
+      "japanese": "次男",
+      "romaji": "jinan",
+      "hiragana": "じなん",
+      "katakana": "ジナン",
+      "kanji": "次男",
+      "english": "second son",
+      "vietnamese": "con trai thứ hai",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "家族の次男を表します.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "父は三人兄弟の次男です。",
+          "hiragana": "ちちはさんにんきょうだいのじなんです。",
+          "romaji": "Chichi wa sannin kyoudai no jinan desu.",
+          "english": "My father is the second of three brothers.",
+          "vietnamese": "Bố tôi là con trai thứ hai trong ba anh em."
+        },
+        {
+          "speaker": "B",
+          "japanese": "そうなんですね。",
+          "hiragana": "そうなんですね。",
+          "romaji": "Sou nan desu ne.",
+          "english": "I see.",
+          "vietnamese": "Ra là vậy."
+        }
+      ]
+    },
+    {
+      "id": "N4-03-013",
+      "japanese": "次女",
+      "romaji": "jijo",
+      "hiragana": "じじょ",
+      "katakana": "ジジョ",
+      "kanji": "次女",
+      "english": "second daughter",
+      "vietnamese": "con gái thứ hai",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "家族の次女を表します.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "母は四人姉妹の次女です。",
+          "hiragana": "はははよにんしまいのじじょです。",
+          "romaji": "Haha wa yonin shimai no jijo desu.",
+          "english": "My mother is the second of four sisters.",
+          "vietnamese": "Mẹ tôi là con gái thứ hai trong bốn chị em."
+        },
+        {
+          "speaker": "B",
+          "japanese": "姉妹が多いですね。",
+          "hiragana": "しまいがおおいですね。",
+          "romaji": "Shimai ga ooi desu ne.",
+          "english": "That's a lot of sisters.",
+          "vietnamese": "Nhà có nhiều chị em nhỉ."
+        }
+      ]
+    },
+    {
+      "id": "N4-03-014",
+      "japanese": "末っ子",
+      "romaji": "suekkō",
+      "hiragana": "すえっこ",
+      "katakana": "スエッコ",
+      "kanji": "末子",
+      "english": "youngest child",
+      "vietnamese": "con út",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "私は三人兄弟の末っ子です.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "私は三人兄弟の末っ子です。",
+          "hiragana": "わたしはさんにんきょうだいのすえっこです。",
+          "romaji": "Watashi wa sannin kyoudai no suekko desu.",
+          "english": "I'm the youngest of three siblings.",
+          "vietnamese": "Tôi là con út trong ba anh chị em."
+        },
+        {
+          "speaker": "B",
+          "japanese": "みんなにかわいがられていますね。",
+          "hiragana": "みんなにかわいがられていますね。",
+          "romaji": "Minna ni kawaigараrete imasu ne.",
+          "english": "Everyone must dote on you.",
+          "vietnamese": "Chắc mọi người đều cưng bạn."
+        }
+      ]
+    },
+    {
+      "id": "N4-03-015",
+      "japanese": "義理の兄",
+      "romaji": "giri no ani",
+      "hiragana": "ぎりのあに",
+      "katakana": "ギリノアニ",
+      "kanji": "義理",
+      "english": "brother-in-law",
+      "vietnamese": "anh rể; anh chồng/vợ",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "義理の兄は姉の夫です.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "義理の兄はよく遊びに来ます。",
+          "hiragana": "ぎりのあにはよくあそびにきます。",
+          "romaji": "Giri no ani wa yoku asobi ni kimasu.",
+          "english": "My brother-in-law often comes to visit.",
+          "vietnamese": "Anh rể tôi thường đến chơi."
+        },
+        {
+          "speaker": "B",
+          "japanese": "家族と仲がいいんですね。",
+          "hiragana": "かぞくとなかがいいんですね。",
+          "romaji": "Kazoku to naka ga ii n desu ne.",
+          "english": "You're close with your family.",
+          "vietnamese": "Bạn thân thiết với gia đình nhỉ."
+        }
+      ]
+    },
+    {
+      "id": "N4-03-016",
+      "japanese": "義理の姉",
+      "romaji": "giri no ane",
+      "hiragana": "ぎりのあね",
+      "katakana": "ギリノアネ",
+      "kanji": "義理",
+      "english": "sister-in-law",
+      "vietnamese": "chị dâu; chị vợ/chồng",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "義理の姉と買い物に行きます.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "義理の姉と買い物に行きました。",
+          "hiragana": "ぎりのあねとかいものにいきました。",
+          "romaji": "Giri no ane to kaimono ni ikimashita.",
+          "english": "I went shopping with my sister-in-law.",
+          "vietnamese": "Tôi đã đi mua sắm với chị dâu."
+        },
+        {
+          "speaker": "B",
+          "japanese": "何を買いましたか。",
+          "hiragana": "なにをかいましたか。",
+          "romaji": "Nani o kaimashita ka.",
+          "english": "What did you buy?",
+          "vietnamese": "Bạn đã mua gì?"
+        }
+      ]
+    },
+    {
+      "id": "N4-03-017",
+      "japanese": "義理の弟",
+      "romaji": "giri no otouto",
+      "hiragana": "ぎりのおとうと",
+      "katakana": "ギリノオトウト",
+      "kanji": "義理",
+      "english": "brother-in-law; younger brother-in-law",
+      "vietnamese": "em rể; em chồng/vợ",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "義理の弟は妹の夫です.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "義理の弟は料理が上手です。",
+          "hiragana": "ぎりのおとうとはりょうりがじょうずです。",
+          "romaji": "Giri no otouto wa ryouri ga jouzu desu.",
+          "english": "My brother-in-law is good at cooking.",
+          "vietnamese": "Em rể tôi nấu ăn giỏi."
+        },
+        {
+          "speaker": "B",
+          "japanese": "今度、食べてみたいです。",
+          "hiragana": "こんど、たべてみたいです。",
+          "romaji": "Kondo, tabete mitai desu.",
+          "english": "I'd like to try it sometime.",
+          "vietnamese": "Lần tới tôi muốn thử."
+        }
+      ]
+    },
+    {
+      "id": "N4-03-018",
+      "japanese": "義理の妹",
+      "romaji": "giri no imouto",
+      "hiragana": "ぎりのいもうと",
+      "katakana": "ギリノイモウト",
+      "kanji": "義理",
+      "english": "sister-in-law; younger sister-in-law",
+      "vietnamese": "em dâu; em vợ/chồng",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "義理の妹と話しました.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "義理の妹から手紙が来ました。",
+          "hiragana": "ぎりのいもうとからてがみがきました。",
+          "romaji": "Giri no imouto kara tegami ga kimashita.",
+          "english": "I got a letter from my sister-in-law.",
+          "vietnamese": "Tôi nhận được thư từ em dâu."
+        },
+        {
+          "speaker": "B",
+          "japanese": "何と書いてありましたか。",
+          "hiragana": "なんとかいてありましたか。",
+          "romaji": "Nan to kaite arimashita ka.",
+          "english": "What did it say?",
+          "vietnamese": "Trong thư viết gì vậy?"
+        }
+      ]
+    },
+    {
+      "id": "N4-03-019",
+      "japanese": "夫婦",
+      "romaji": "fuufu",
+      "hiragana": "ふうふ",
+      "katakana": "フウフ",
+      "kanji": "夫婦",
+      "english": "married couple",
+      "vietnamese": "vợ chồng",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "仲のいい夫婦 là cặp vợ chồng hòa thuận.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "あの夫婦はとても仲がいいです。",
+          "hiragana": "あのふうふはとてもなかがいいです。",
+          "romaji": "Ano fuufu wa totemo naka ga ii desu.",
+          "english": "That married couple gets along very well.",
+          "vietnamese": "Cặp vợ chồng kia rất hòa thuận."
+        },
+        {
+          "speaker": "B",
+          "japanese": "いつも一緒にいますね。",
+          "hiragana": "いつもいっしょにいますね。",
+          "romaji": "Itsumo issho ni imasu ne.",
+          "english": "They're always together.",
+          "vietnamese": "Họ lúc nào cũng ở bên nhau nhỉ."
+        }
+      ]
+    },
+    {
+      "id": "N4-03-020",
+      "japanese": "新婚",
+      "romaji": "shinkon",
+      "hiragana": "しんこん",
+      "katakana": "シンコン",
+      "kanji": "新婚",
+      "english": "newly married",
+      "vietnamese": "mới cưới",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "新婚旅行 nghĩa là tuần trăng mật.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "新婚旅行はどこへ行きましたか。",
+          "hiragana": "しんこんりょこうはどこへいきましたか。",
+          "romaji": "Shinkon ryokou wa doko e ikimashita ka.",
+          "english": "Where did you go on your honeymoon?",
+          "vietnamese": "Hai bạn đi đâu trong tuần trăng mật?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "沖縄へ行きました。",
+          "hiragana": "おきなわへいきました。",
+          "romaji": "Okinawa e ikimashita.",
+          "english": "We went to Okinawa.",
+          "vietnamese": "Chúng tôi đã đến Okinawa."
+        }
+      ]
+    },
+    {
+      "id": "N4-03-021",
+      "japanese": "親子",
+      "romaji": "oyako",
+      "hiragana": "おやこ",
+      "katakana": "オヤコ",
+      "kanji": "親子",
+      "english": "parent and child",
+      "vietnamese": "cha mẹ và con",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "親子で料理をする.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "親子で料理をしています。",
+          "hiragana": "おやこでりょうりをしています。",
+          "romaji": "Oyako de ryouri o shite imasu.",
+          "english": "The parent and child are cooking together.",
+          "vietnamese": "Cha mẹ và con đang cùng nấu ăn."
+        },
+        {
+          "speaker": "B",
+          "japanese": "楽しそうですね。",
+          "hiragana": "たのしそうですね。",
+          "romaji": "Tanoshisou desu ne.",
+          "english": "That looks fun.",
+          "vietnamese": "Trông vui quá nhỉ."
+        }
+      ]
+    },
+    {
+      "id": "N4-03-022",
+      "japanese": "家系",
+      "romaji": "kakei",
+      "hiragana": "かけい",
+      "katakana": "カケイ",
+      "kanji": "家系",
+      "english": "family lineage",
+      "vietnamese": "gia phả; dòng họ",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "家系を調べる nghĩa là tìm hiểu dòng họ.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "家系について調べています。",
+          "hiragana": "かけいについてしらべています。",
+          "romaji": "Kakei ni tsuite shirabete imasu.",
+          "english": "I'm researching my family lineage.",
+          "vietnamese": "Tôi đang tìm hiểu về gia phả."
+        },
+        {
+          "speaker": "B",
+          "japanese": "古い写真もありますか。",
+          "hiragana": "ふるいしゃしんもありますか。",
+          "romaji": "Furui shashin mo arimasu ka.",
+          "english": "Do you also have old photographs?",
+          "vietnamese": "Bạn có cả ảnh cũ không?"
+        }
+      ]
+    },
+    {
+      "id": "N4-03-023",
+      "japanese": "先祖",
+      "romaji": "senzo",
+      "hiragana": "せんぞ",
+      "katakana": "センゾ",
+      "kanji": "先祖",
+      "english": "ancestor",
+      "vietnamese": "tổ tiên",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "先祖のお墓にお参りします.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "先祖のお墓にお参りします。",
+          "hiragana": "せんぞのおはかにおまいりします。",
+          "romaji": "Senzo no ohaka ni omairi shimasu.",
+          "english": "I visit my ancestors' graves.",
+          "vietnamese": "Tôi đi viếng mộ tổ tiên."
+        },
+        {
+          "speaker": "B",
+          "japanese": "毎年行くんですか。",
+          "hiragana": "まいとしいくんですか。",
+          "romaji": "Maitoshi iku n desu ka.",
+          "english": "Do you go every year?",
+          "vietnamese": "Bạn đi mỗi năm à?"
+        }
+      ]
+    },
+    {
+      "id": "N4-03-024",
+      "japanese": "養子",
+      "romaji": "youshi",
+      "hiragana": "ようし",
+      "katakana": "ヨウシ",
+      "kanji": "養子",
+      "english": "adopted child; adoptive son",
+      "vietnamese": "con nuôi",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "養子を迎える nghĩa là nhận con nuôi.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "養子を迎えたそうですね。",
+          "hiragana": "ようしをむかえたそうですね。",
+          "romaji": "Youshi o mukaeta sou desu ne.",
+          "english": "I heard you welcomed an adopted child.",
+          "vietnamese": "Tôi nghe nói gia đình bạn đã nhận con nuôi."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、家族が増えました。",
+          "hiragana": "はい、かぞくがふえました。",
+          "romaji": "Hai, kazoku ga fuemashita.",
+          "english": "Yes, our family has grown.",
+          "vietnamese": "Vâng, gia đình chúng tôi có thêm thành viên."
+        }
+      ]
+    },
+    {
+      "id": "N4-03-025",
+      "japanese": "再婚",
+      "romaji": "saikon",
+      "hiragana": "さいこん",
+      "katakana": "サイコン",
+      "kanji": "再婚",
+      "english": "remarriage",
+      "vietnamese": "tái hôn",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "再婚する nghĩa là kết hôn lần nữa.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "ご両親は再婚されたんですか。",
+          "hiragana": "ごりょうしんはさいこんされたんですか。",
+          "romaji": "Goryoushin wa saikon sareta n desu ka.",
+          "english": "Did your parents remarry?",
+          "vietnamese": "Bố mẹ bạn đã tái hôn phải không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、数年前にしました。",
+          "hiragana": "はい、すうねんまえにしました。",
+          "romaji": "Hai, suunen mae ni shimashita.",
+          "english": "Yes, they did a few years ago.",
+          "vietnamese": "Vâng, họ tái hôn vài năm trước."
+        }
+      ]
+    }
+  ]
+}

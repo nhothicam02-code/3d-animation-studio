@@ -1,0 +1,784 @@
+{
+  "topic_number": 16,
+  "topic": "Giao thông và phương tiện",
+  "topic_slug": "giao_thong_phuong_tien",
+  "jlpt_level": "N4",
+  "vocabulary_count": 25,
+  "vocabulary": [
+    {
+      "id": "N4-16-001",
+      "japanese": "交通",
+      "romaji": "koutsuu",
+      "hiragana": "こうつう",
+      "katakana": "コウツウ",
+      "kanji": "交通",
+      "english": "traffic; transportation",
+      "vietnamese": "giao thông; sự đi lại",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "この町は交通が便利です。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この町は交通が便利です。",
+          "romaji": "このまちはこうつうがべんりです。",
+          "hiragana": "このまちはこうつうがべんりです。",
+          "english": "Kono machi wa koutsuu ga benri desu.",
+          "vietnamese": "Transportation is convenient in this town."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Việc đi lại ở thị trấn này rất thuận tiện.",
+          "romaji": "ほんとうにべんりですね。",
+          "hiragana": "本当に便利ですね。",
+          "english": "Hontou ni benri desu ne.",
+          "vietnamese": "It really is convenient."
+        }
+      ]
+    },
+    {
+      "id": "N4-16-002",
+      "japanese": "交通機関",
+      "romaji": "koutsuu kikan",
+      "hiragana": "こうつうきかん",
+      "katakana": "コウツウキカン",
+      "kanji": "交通機関",
+      "english": "public transportation",
+      "vietnamese": "phương tiện giao thông công cộng",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "この町にはいろいろな交通機関があります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この町にはいろいろな交通機関があります。",
+          "romaji": "このまちにはいろいろなこうつうきかんがあります。",
+          "hiragana": "このまちにはいろいろなこうつうきかんがあります。",
+          "english": "Kono machi ni wa iroiro na koutsuu kikan ga arimasu.",
+          "vietnamese": "There are various forms of public transportation in this town."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Thị trấn này có nhiều loại phương tiện giao thông công cộng.",
+          "romaji": "ばすとでんしゃがよくつかわれています。",
+          "hiragana": "バスと電車がよく使われています。",
+          "english": "Basu to densha ga yoku tsukawarete imasu.",
+          "vietnamese": "Buses and trains are often used."
+        }
+      ]
+    },
+    {
+      "id": "N4-16-003",
+      "japanese": "電車",
+      "romaji": "densha",
+      "hiragana": "でんしゃ",
+      "katakana": "デンシャ",
+      "kanji": "電車",
+      "english": "train",
+      "vietnamese": "tàu điện; tàu hỏa",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "毎朝、電車で会社へ行きます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "毎朝、電車で会社へ行きます。",
+          "romaji": "まいあさ、でんしゃでかいしゃへいきます。",
+          "hiragana": "まいあさ、でんしゃでかいしゃへいきます。",
+          "english": "Maiasa, densha de kaisha e ikimasu.",
+          "vietnamese": "I go to work by train every morning."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Mỗi sáng tôi đi làm bằng tàu điện.",
+          "romaji": "なんじごろのりますか。",
+          "hiragana": "何時ごろ乗りますか。",
+          "english": "Nanji goro norimasu ka.",
+          "vietnamese": "Around what time do you get on?"
+        }
+      ]
+    },
+    {
+      "id": "N4-16-004",
+      "japanese": "地下鉄",
+      "romaji": "chikatetsu",
+      "hiragana": "ちかてつ",
+      "katakana": "チカテツ",
+      "kanji": "地下鉄",
+      "english": "subway",
+      "vietnamese": "tàu điện ngầm",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "雨の日は地下鉄で移動します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "雨の日は地下鉄で移動します。",
+          "romaji": "あめのひはちかてつでいどうします。",
+          "hiragana": "あめのひはちかてつでいどうします。",
+          "english": "Ame no hi wa chikatetsu de idou shimasu.",
+          "vietnamese": "I travel by subway on rainy days."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Ngày mưa tôi di chuyển bằng tàu điện ngầm.",
+          "romaji": "じゅうたいがないのではやいですね。",
+          "hiragana": "渋滞がないので早いですね。",
+          "english": "Juutai ga nai node hayai desu ne.",
+          "vietnamese": "It's fast because there is no traffic congestion."
+        }
+      ]
+    },
+    {
+      "id": "N4-16-005",
+      "japanese": "新幹線",
+      "romaji": "shinkansen",
+      "hiragana": "しんかんせん",
+      "katakana": "シンカンセン",
+      "kanji": "新幹線",
+      "english": "bullet train",
+      "vietnamese": "tàu Shinkansen; tàu cao tốc",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "新幹線で大阪まで行きました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "新幹線で大阪まで行きました。",
+          "romaji": "しんかんせんでおおさかまでいきました。",
+          "hiragana": "しんかんせんでおおさかまでいきました。",
+          "english": "Shinkansen de Oosaka made ikimashita.",
+          "vietnamese": "I went to Osaka by bullet train."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Tôi đã đi Osaka bằng tàu cao tốc.",
+          "romaji": "どのくらいかかりましたか。",
+          "hiragana": "どのくらいかかりましたか。",
+          "english": "Dono kurai kakarimashita ka.",
+          "vietnamese": "How long did it take?"
+        }
+      ]
+    },
+    {
+      "id": "N4-16-006",
+      "japanese": "駅",
+      "romaji": "eki",
+      "hiragana": "えき",
+      "katakana": "エキ",
+      "kanji": "駅",
+      "english": "station",
+      "vietnamese": "nhà ga",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "駅で友達と待ち合わせます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "駅で友達と待ち合わせます。",
+          "romaji": "えきでともだちとまちあわせます。",
+          "hiragana": "えきでともだちとまちあわせます。",
+          "english": "Eki de tomodachi to machiawasemasu.",
+          "vietnamese": "I'll meet my friend at the station."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Tôi sẽ hẹn gặp bạn ở nhà ga.",
+          "romaji": "なんじにつきますか。",
+          "hiragana": "何時に着きますか。",
+          "english": "Nanji ni tsukimasu ka.",
+          "vietnamese": "What time will you arrive?"
+        }
+      ]
+    },
+    {
+      "id": "N4-16-007",
+      "japanese": "乗り換え",
+      "romaji": "norikae",
+      "hiragana": "のりかえ",
+      "katakana": "ノリカエ",
+      "kanji": "乗り換え",
+      "english": "transfer; change (trains)",
+      "vietnamese": "sự chuyển tàu; đổi tuyến",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "次の駅で乗り換えが必要です。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "次の駅で乗り換えが必要です。",
+          "romaji": "つぎのえきでのりかえがひつようです。",
+          "hiragana": "つぎのえきでのりかえがひつようです。",
+          "english": "Tsugi no eki de norikae ga hitsuyou desu.",
+          "vietnamese": "You need to transfer at the next station."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Bạn cần chuyển tàu ở ga tiếp theo.",
+          "romaji": "なんばんせんにいけばいいですか。",
+          "hiragana": "何番線に行けばいいですか。",
+          "english": "Nanbansen ni ikeba ii desu ka.",
+          "vietnamese": "Which platform should I go to?"
+        }
+      ]
+    },
+    {
+      "id": "N4-16-008",
+      "japanese": "切符",
+      "romaji": "kippu",
+      "hiragana": "きっぷ",
+      "katakana": "キップ",
+      "kanji": "切符",
+      "english": "ticket",
+      "vietnamese": "vé tàu; vé xe",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "駅で切符を買いました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "駅で切符を買いました。",
+          "romaji": "えきできっぷをかいました。",
+          "hiragana": "えきできっぷをかいました。",
+          "english": "Eki de kippu o kaimashita.",
+          "vietnamese": "I bought a ticket at the station."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Tôi đã mua vé ở nhà ga.",
+          "romaji": "かたみちですか、おうふくですか。",
+          "hiragana": "片道ですか、往復ですか。",
+          "english": "Katamichi desu ka, oufuku desu ka.",
+          "vietnamese": "Is it one-way or round-trip?"
+        }
+      ]
+    },
+    {
+      "id": "N4-16-009",
+      "japanese": "定期券",
+      "romaji": "teikiken",
+      "hiragana": "ていきけん",
+      "katakana": "テイキケン",
+      "kanji": "定期券",
+      "english": "commuter pass",
+      "vietnamese": "vé tháng; vé đi lại định kỳ",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "毎月、定期券を更新します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "毎月、定期券を更新します。",
+          "romaji": "まいつき、ていきけんをこうしんします。",
+          "hiragana": "まいつき、ていきけんをこうしんします。",
+          "english": "Maitsuki, teikiken o koushin shimasu.",
+          "vietnamese": "I renew my commuter pass every month."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Mỗi tháng tôi gia hạn vé tháng.",
+          "romaji": "つうきんにつかっているんですね。",
+          "hiragana": "通勤に使っているんですね。",
+          "english": "Tsuukin ni tsukatte iru n desu ne.",
+          "vietnamese": "You use it for commuting, right?"
+        }
+      ]
+    },
+    {
+      "id": "N4-16-010",
+      "japanese": "改札口",
+      "romaji": "kaisatsuguchi",
+      "hiragana": "かいさつぐち",
+      "katakana": "カイサツグチ",
+      "kanji": "改札口",
+      "english": "ticket gate",
+      "vietnamese": "cổng soát vé",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "改札口の前で会いましょう。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "改札口の前で会いましょう。",
+          "romaji": "かいさつぐちのまえであいましょう。",
+          "hiragana": "かいさつぐちのまえであいましょう。",
+          "english": "Kaisatsuguchi no mae de aimashou.",
+          "vietnamese": "Let's meet in front of the ticket gates."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Chúng ta gặp nhau trước cổng soát vé nhé.",
+          "romaji": "わかりました。そこへいきます。",
+          "hiragana": "分かりました。そこへ行きます。",
+          "english": "Wakarimashita. Soko e ikimasu.",
+          "vietnamese": "Okay. I'll go there."
+        }
+      ]
+    },
+    {
+      "id": "N4-16-011",
+      "japanese": "ホーム",
+      "romaji": "hoomu",
+      "hiragana": "ほーむ",
+      "katakana": "ホーム",
+      "kanji": "ホーム",
+      "english": "platform",
+      "vietnamese": "sân ga",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "電車が来るまでホームで待ちます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "電車が来るまでホームで待ちます。",
+          "romaji": "でんしゃがくるまでほーむでまちます。",
+          "hiragana": "でんしゃがくるまでほーむでまちます。",
+          "english": "Densha ga kuru made hoomu de machimasu.",
+          "vietnamese": "I'll wait on the platform until the train comes."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Tôi sẽ đợi trên sân ga cho đến khi tàu đến.",
+          "romaji": "さむいのでなかでまちませんか。",
+          "hiragana": "寒いので中で待ちませんか。",
+          "english": "Samui node naka de machimasen ka.",
+          "vietnamese": "It's cold, so shall we wait inside?"
+        }
+      ]
+    },
+    {
+      "id": "N4-16-012",
+      "japanese": "時刻表",
+      "romaji": "jikokuhyou",
+      "hiragana": "じこくひょう",
+      "katakana": "ジコクヒョウ",
+      "kanji": "時刻表",
+      "english": "timetable",
+      "vietnamese": "bảng giờ tàu xe",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "駅の時刻表を確認してください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "駅の時刻表を確認してください。",
+          "romaji": "えきのじこくひょうをかくにんしてください。",
+          "hiragana": "えきのじこくひょうをかくにんしてください。",
+          "english": "Eki no jikokuhyou o kakunin shite kudasai.",
+          "vietnamese": "Please check the station timetable."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Vui lòng kiểm tra bảng giờ ở nhà ga.",
+          "romaji": "つぎのでんしゃはじゅっぷんごです。",
+          "hiragana": "次の電車は十分後です。",
+          "english": "Tsugi no densha wa juppun go desu.",
+          "vietnamese": "The next train is in ten minutes."
+        }
+      ]
+    },
+    {
+      "id": "N4-16-013",
+      "japanese": "終電",
+      "romaji": "shuuden",
+      "hiragana": "しゅうでん",
+      "katakana": "シュウデン",
+      "kanji": "終電",
+      "english": "last train",
+      "vietnamese": "chuyến tàu cuối",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "終電に間に合うように帰ります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "終電に間に合うように帰ります。",
+          "romaji": "しゅうでんにまにあうようにかえります。",
+          "hiragana": "しゅうでんにまにあうようにかえります。",
+          "english": "Shuuden ni maniaう you ni kaerimasu.",
+          "vietnamese": "I'll go home in time for the last train."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Tôi sẽ về để kịp chuyến tàu cuối.",
+          "romaji": "おそくならないようにしてください。",
+          "hiragana": "遅くならないようにしてください。",
+          "english": "Osoku naranai you ni shite kudasai.",
+          "vietnamese": "Please make sure you don't get back too late."
+        }
+      ]
+    },
+    {
+      "id": "N4-16-014",
+      "japanese": "遅延",
+      "romaji": "chien",
+      "hiragana": "ちえん",
+      "katakana": "チエン",
+      "kanji": "遅延",
+      "english": "delay",
+      "vietnamese": "sự chậm trễ",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "事故のため電車に遅延が出ています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "事故のため電車に遅延が出ています。",
+          "romaji": "じこのためでんしゃにちえんがでています。",
+          "hiragana": "じこのためでんしゃにちえんがでています。",
+          "english": "Jiko no tame densha ni chien ga dete imasu.",
+          "vietnamese": "Trains are delayed because of an accident."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Tàu đang bị chậm do tai nạn.",
+          "romaji": "べつのでんしゃをりようしましょう。",
+          "hiragana": "別の電車を利用しましょう。",
+          "english": "Betsu no densha o riyou shimashou.",
+          "vietnamese": "Let's take another train."
+        }
+      ]
+    },
+    {
+      "id": "N4-16-015",
+      "japanese": "満員",
+      "romaji": "man'in",
+      "hiragana": "まんいん",
+      "katakana": "マンイン",
+      "kanji": "満員",
+      "english": "full; crowded",
+      "vietnamese": "đầy kín; đông nghịt",
+      "word_type": "名詞・な形容詞",
+      "jlpt_level": "N4",
+      "usage_note": "朝の電車はいつも満員です。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "朝の電車はいつも満員です。",
+          "romaji": "あさのでんしゃはいつもまんいんです。",
+          "hiragana": "あさのでんしゃはいつもまんいんです。",
+          "english": "Asa no densha wa itsumo man'in desu.",
+          "vietnamese": "The morning trains are always crowded."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Tàu buổi sáng lúc nào cũng đông kín.",
+          "romaji": "いっぽんあとのでんしゃにのりませんか。",
+          "hiragana": "一本後の電車に乗りませんか。",
+          "english": "Ippon ato no densha ni norimasen ka.",
+          "vietnamese": "Shall we take the next train?"
+        }
+      ]
+    },
+    {
+      "id": "N4-16-016",
+      "japanese": "自動車",
+      "romaji": "jidousha",
+      "hiragana": "じどうしゃ",
+      "katakana": "ジドウシャ",
+      "kanji": "自動車",
+      "english": "automobile; car",
+      "vietnamese": "ô tô",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "週末は自動車で買い物に行きます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "週末は自動車で買い物に行きます。",
+          "romaji": "しゅうまつはじどうしゃでかいものにいきます。",
+          "hiragana": "しゅうまつはじどうしゃでかいものにいきます。",
+          "english": "Shuumatsu wa jidousha de kaimono ni ikimasu.",
+          "vietnamese": "I go shopping by car on weekends."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Cuối tuần tôi đi mua sắm bằng ô tô.",
+          "romaji": "ちゅうしゃじょうはありますか。",
+          "hiragana": "駐車場はありますか。",
+          "english": "Chuushajou wa arimasu ka.",
+          "vietnamese": "Is there a parking lot?"
+        }
+      ]
+    },
+    {
+      "id": "N4-16-017",
+      "japanese": "運転",
+      "romaji": "unten",
+      "hiragana": "うんてん",
+      "katakana": "ウンテン",
+      "kanji": "運転",
+      "english": "driving; operation",
+      "vietnamese": "việc lái xe; vận hành",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "父は毎日車を運転します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "父は毎日車を運転します。",
+          "romaji": "ちちはまいにちくるまをうんてんします。",
+          "hiragana": "ちちはまいにちくるまをうんてんします。",
+          "english": "Chichi wa mainichi kuruma o unten shimasu.",
+          "vietnamese": "My father drives every day."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Bố tôi lái xe mỗi ngày.",
+          "romaji": "あんぜんうんてんをこころがけてください。",
+          "hiragana": "安全運転を心がけてください。",
+          "english": "Anzen unten o kokorogakete kudasai.",
+          "vietnamese": "Please drive safely."
+        }
+      ]
+    },
+    {
+      "id": "N4-16-018",
+      "japanese": "運転手",
+      "romaji": "untenshu",
+      "hiragana": "うんてんしゅ",
+      "katakana": "ウンテンシュ",
+      "kanji": "運転手",
+      "english": "driver",
+      "vietnamese": "tài xế",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "バスの運転手に道を聞きました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "バスの運転手に道を聞きました。",
+          "romaji": "ばすのうんてんしゅにみちをききました。",
+          "hiragana": "ばすのうんてんしゅにみちをききました。",
+          "english": "Basu no untenshu ni michi o kikimashita.",
+          "vietnamese": "I asked the bus driver for directions."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Tôi đã hỏi đường tài xế xe buýt.",
+          "romaji": "しんせつにおしえてくれましたか。",
+          "hiragana": "親切に教えてくれましたか。",
+          "english": "Shinsetsu ni oshiete kuremashita ka.",
+          "vietnamese": "Did they kindly explain it to you?"
+        }
+      ]
+    },
+    {
+      "id": "N4-16-019",
+      "japanese": "駐車場",
+      "romaji": "chuushajou",
+      "hiragana": "ちゅうしゃじょう",
+      "katakana": "チュウシャジョウ",
+      "kanji": "駐車場",
+      "english": "parking lot",
+      "vietnamese": "bãi đỗ xe",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "駅の近くに駐車場があります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "駅の近くに駐車場があります。",
+          "romaji": "えきのちかくにちゅうしゃじょうがあります。",
+          "hiragana": "えきのちかくにちゅうしゃじょうがあります。",
+          "english": "Eki no chikaku ni chuushajou ga arimasu.",
+          "vietnamese": "There is a parking lot near the station."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Có bãi đỗ xe gần nhà ga.",
+          "romaji": "りょうきんはいくらですか。",
+          "hiragana": "料金はいくらですか。",
+          "english": "Ryoukin wa ikura desu ka.",
+          "vietnamese": "How much is the fee?"
+        }
+      ]
+    },
+    {
+      "id": "N4-16-020",
+      "japanese": "渋滞",
+      "romaji": "juutai",
+      "hiragana": "じゅうたい",
+      "katakana": "ジュウタイ",
+      "kanji": "渋滞",
+      "english": "traffic jam",
+      "vietnamese": "tắc đường; ùn tắc giao thông",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "事故で道路が渋滞しています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "事故で道路が渋滞しています。",
+          "romaji": "じこでどうろがじゅうたいしています。",
+          "hiragana": "じこでどうろがじゅうたいしています。",
+          "english": "Jiko de douro ga juutai shite imasu.",
+          "vietnamese": "The road is congested because of an accident."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Đường đang ùn tắc do tai nạn.",
+          "romaji": "ばすがおくれそうですね。",
+          "hiragana": "バスが遅れそうですね。",
+          "english": "Basu ga okuresou desu ne.",
+          "vietnamese": "The bus looks like it will be late."
+        }
+      ]
+    },
+    {
+      "id": "N4-16-021",
+      "japanese": "自転車",
+      "romaji": "jitensha",
+      "hiragana": "じてんしゃ",
+      "katakana": "ジテンシャ",
+      "kanji": "自転車",
+      "english": "bicycle",
+      "vietnamese": "xe đạp",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "天気がいいので自転車で出かけます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "天気がいいので自転車で出かけます。",
+          "romaji": "てんきがいいのでじてんしゃででかけます。",
+          "hiragana": "てんきがいいのでじてんしゃででかけます。",
+          "english": "Tenki ga ii node jitensha de dekakemasu.",
+          "vietnamese": "The weather is nice, so I'll go out by bicycle."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Trời đẹp nên tôi sẽ ra ngoài bằng xe đạp.",
+          "romaji": "へるめっとをわすれないでください。",
+          "hiragana": "ヘルメットを忘れないでください。",
+          "english": "Herumetto o wasurenaide kudasai.",
+          "vietnamese": "Don't forget your helmet."
+        }
+      ]
+    },
+    {
+      "id": "N4-16-022",
+      "japanese": "バイク",
+      "romaji": "baiku",
+      "hiragana": "ばいく",
+      "katakana": "バイク",
+      "kanji": "バイク",
+      "english": "motorcycle",
+      "vietnamese": "xe máy; mô tô",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "兄はバイクで通勤しています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "兄はバイクで通勤しています。",
+          "romaji": "あにはばいくでつうきんしています。",
+          "hiragana": "あにはばいくでつうきんしています。",
+          "english": "Ani wa baiku de tsuukin shite imasu.",
+          "vietnamese": "My older brother commutes by motorcycle."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Anh trai tôi đi làm bằng xe máy.",
+          "romaji": "あめのひはきをつけてね。",
+          "hiragana": "雨の日は気をつけてね。",
+          "english": "Ame no hi wa ki o tsukete ne.",
+          "vietnamese": "Be careful on rainy days."
+        }
+      ]
+    },
+    {
+      "id": "N4-16-023",
+      "japanese": "バス停",
+      "romaji": "basutei",
+      "hiragana": "ばすてい",
+      "katakana": "バステイ",
+      "kanji": "バス停",
+      "english": "bus stop",
+      "vietnamese": "trạm xe buýt",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "バス停で十分待ちました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "バス停で十分待ちました。",
+          "romaji": "ばすていでじゅっぷんまちました。",
+          "hiragana": "ばすていでじゅっぷんまちました。",
+          "english": "Basutei de juppun machimashita.",
+          "vietnamese": "I waited at the bus stop for ten minutes."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Tôi đã đợi ở trạm xe buýt mười phút.",
+          "romaji": "ばすはもうきましたか。",
+          "hiragana": "バスはもう来ましたか。",
+          "english": "Basu wa mou kimashita ka.",
+          "vietnamese": "Has the bus arrived yet?"
+        }
+      ]
+    },
+    {
+      "id": "N4-16-024",
+      "japanese": "片道",
+      "romaji": "katamichi",
+      "hiragana": "かたみち",
+      "katakana": "カタミチ",
+      "kanji": "片道",
+      "english": "one way",
+      "vietnamese": "một chiều",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "空港まで片道の切符を買いました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "空港まで片道の切符を買いました。",
+          "romaji": "くうこうまでかたみちのきっぷをかいました。",
+          "hiragana": "くうこうまでかたみちのきっぷをかいました。",
+          "english": "Kuukou made katamichi no kippu o kaimashita.",
+          "vietnamese": "I bought a one-way ticket to the airport."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Tôi đã mua vé một chiều đến sân bay.",
+          "romaji": "かえりのきっぷもひつようですか。",
+          "hiragana": "帰りの切符も必要ですか。",
+          "english": "Kaeri no kippu mo hitsuyou desu ka.",
+          "vietnamese": "Do you also need a return ticket?"
+        }
+      ]
+    },
+    {
+      "id": "N4-16-025",
+      "japanese": "往復",
+      "romaji": "oufuku",
+      "hiragana": "おうふく",
+      "katakana": "オウフク",
+      "kanji": "往復",
+      "english": "round trip",
+      "vietnamese": "khứ hồi",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "東京まで往復でいくらですか。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "東京まで往復でいくらですか。",
+          "romaji": "とうきょうまでおうふくでいくらですか。",
+          "hiragana": "とうきょうまでおうふくでいくらですか。",
+          "english": "Toukyou made oufuku de ikura desu ka.",
+          "vietnamese": "How much is a round-trip ticket to Tokyo?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "Vé khứ hồi đến Tokyo giá bao nhiêu?",
+          "romaji": "わりびきがあるかしらべてみます。",
+          "hiragana": "割引があるか調べてみます。",
+          "english": "Waribiki ga aru ka shirabete mimasu.",
+          "vietnamese": "I'll check whether there is a discount."
+        }
+      ]
+    }
+  ]
+}

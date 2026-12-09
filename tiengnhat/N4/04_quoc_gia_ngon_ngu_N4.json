@@ -1,0 +1,784 @@
+{
+  "topic_number": 4,
+  "topic": "Quốc gia và ngôn ngữ",
+  "topic_slug": "quoc_gia_ngon_ngu",
+  "jlpt_level": "N4",
+  "vocabulary_count": 25,
+  "vocabulary": [
+    {
+      "id": "N4-04-001",
+      "japanese": "国籍",
+      "romaji": "kokuseki",
+      "hiragana": "こくせき",
+      "katakana": "コクセキ",
+      "kanji": "国籍",
+      "english": "nationality",
+      "vietnamese": "quốc tịch",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "国籍を聞く là hỏi quốc tịch.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "国籍は何ですか。",
+          "hiragana": "こくせきはなんですか。",
+          "romaji": "Kokuseki wa nan desu ka.",
+          "english": "What is your nationality?",
+          "vietnamese": "Quốc tịch của bạn là gì?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "ベトナム国籍です。",
+          "hiragana": "べとなむこくせきです。",
+          "romaji": "Betonamu kokuseki desu.",
+          "english": "I'm Vietnamese.",
+          "vietnamese": "Tôi mang quốc tịch Việt Nam."
+        }
+      ]
+    },
+    {
+      "id": "N4-04-002",
+      "japanese": "母国",
+      "romaji": "bokoku",
+      "hiragana": "ぼこく",
+      "katakana": "ボコク",
+      "kanji": "母国",
+      "english": "home country",
+      "vietnamese": "đất nước quê hương",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "母国に帰る nghĩa là trở về quê hương.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "母国はどこですか。",
+          "hiragana": "ぼこくはどこですか。",
+          "romaji": "Bokoku wa doko desu ka.",
+          "english": "What is your home country?",
+          "vietnamese": "Quê hương của bạn là nước nào?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "私の母国はベトナムです。",
+          "hiragana": "わたしのぼこくはべとなむです。",
+          "romaji": "Watashi no bokoku wa Betonamu desu.",
+          "english": "My home country is Vietnam.",
+          "vietnamese": "Quê hương tôi là Việt Nam."
+        }
+      ]
+    },
+    {
+      "id": "N4-04-003",
+      "japanese": "母語",
+      "romaji": "bogo",
+      "hiragana": "ぼご",
+      "katakana": "ボゴ",
+      "kanji": "母語",
+      "english": "native language",
+      "vietnamese": "tiếng mẹ đẻ",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "母語で話す nghĩa là nói bằng tiếng mẹ đẻ.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "母語は何ですか。",
+          "hiragana": "ぼごはなんですか。",
+          "romaji": "Bogo wa nan desu ka.",
+          "english": "What is your native language?",
+          "vietnamese": "Tiếng mẹ đẻ của bạn là gì?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "母語はベトナム語です。",
+          "hiragana": "ぼごはべとなむごです。",
+          "romaji": "Bogo wa Betonamu-go desu.",
+          "english": "My native language is Vietnamese.",
+          "vietnamese": "Tiếng mẹ đẻ của tôi là tiếng Việt."
+        }
+      ]
+    },
+    {
+      "id": "N4-04-004",
+      "japanese": "公用語",
+      "romaji": "kouyougo",
+      "hiragana": "こうようご",
+      "katakana": "コウヨウゴ",
+      "kanji": "公用語",
+      "english": "official language",
+      "vietnamese": "ngôn ngữ chính thức",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "その国の公用語 là ngôn ngữ chính thức của nước đó.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この国の公用語は何ですか。",
+          "hiragana": "このくにのこうようごはなんですか。",
+          "romaji": "Kono kuni no kouyougo wa nan desu ka.",
+          "english": "What is the official language of this country?",
+          "vietnamese": "Ngôn ngữ chính thức của đất nước này là gì?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "日本語です。",
+          "hiragana": "にほんごです。",
+          "romaji": "Nihongo desu.",
+          "english": "It's Japanese.",
+          "vietnamese": "Là tiếng Nhật."
+        }
+      ]
+    },
+    {
+      "id": "N4-04-005",
+      "japanese": "外国語",
+      "romaji": "gaikokugo",
+      "hiragana": "がいこくご",
+      "katakana": "ガイコクゴ",
+      "kanji": "外国語",
+      "english": "foreign language",
+      "vietnamese": "ngoại ngữ",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "外国語を勉強する nghĩa là học ngoại ngữ.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "何か外国語を話せますか。",
+          "hiragana": "なにかがいこくごをはなせますか。",
+          "romaji": "Nanika gaikokugo o hanasemasu ka.",
+          "english": "Can you speak any foreign languages?",
+          "vietnamese": "Bạn có nói được ngoại ngữ nào không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "英語を少し話せます。",
+          "hiragana": "えいごをすこしはなせます。",
+          "romaji": "Eigo o sukoshi hanasemasu.",
+          "english": "I can speak a little English.",
+          "vietnamese": "Tôi có thể nói một chút tiếng Anh."
+        }
+      ]
+    },
+    {
+      "id": "N4-04-006",
+      "japanese": "留学生",
+      "romaji": "ryuugakusei",
+      "hiragana": "りゅうがくせい",
+      "katakana": "リュウガクセイ",
+      "kanji": "留学生",
+      "english": "international student",
+      "vietnamese": "du học sinh",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "留学生として日本に来ました.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "クラスに留学生がいますか。",
+          "hiragana": "くらすにりゅうがくせいがいますか。",
+          "romaji": "Kurasu ni ryuugakusei ga imasu ka.",
+          "english": "Are there international students in the class?",
+          "vietnamese": "Trong lớp có du học sinh không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、三人います。",
+          "hiragana": "はい、さんにんいます。",
+          "romaji": "Hai, san-nin imasu.",
+          "english": "Yes, there are three.",
+          "vietnamese": "Có, có ba người."
+        }
+      ]
+    },
+    {
+      "id": "N4-04-007",
+      "japanese": "留学",
+      "romaji": "ryuugaku",
+      "hiragana": "りゅうがく",
+      "katakana": "リュウガク",
+      "kanji": "留学",
+      "english": "study abroad",
+      "vietnamese": "du học",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "日本へ留学する nghĩa là đi du học Nhật Bản.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "いつ日本へ留学しますか。",
+          "hiragana": "いつにほんへりゅうがくしますか。",
+          "romaji": "Itsu Nihon e ryuugaku shimasu ka.",
+          "english": "When will you study abroad in Japan?",
+          "vietnamese": "Khi nào bạn đi du học Nhật?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "来年の四月です。",
+          "hiragana": "らいねんのしがつです。",
+          "romaji": "Rainen no shigatsu desu.",
+          "english": "Next April.",
+          "vietnamese": "Tháng tư năm sau."
+        }
+      ]
+    },
+    {
+      "id": "N4-04-008",
+      "japanese": "翻訳",
+      "romaji": "honyaku",
+      "hiragana": "ほんやく",
+      "katakana": "ホンヤク",
+      "kanji": "翻訳",
+      "english": "translation",
+      "vietnamese": "dịch thuật",
+      "word_type": "noun; suru-verb",
+      "jlpt_level": "N4",
+      "usage_note": "文章を翻訳する nghĩa là dịch văn bản.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この文章を翻訳できますか。",
+          "hiragana": "このぶんしょうをほんやくできますか。",
+          "romaji": "Kono bunshou o honyaku dekimasu ka.",
+          "english": "Can you translate this text?",
+          "vietnamese": "Bạn có thể dịch đoạn văn này không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、少し時間をください。",
+          "hiragana": "はい、すこしじかんをください。",
+          "romaji": "Hai, sukoshi jikan o kudasai.",
+          "english": "Yes, please give me a little time.",
+          "vietnamese": "Được, hãy cho tôi một chút thời gian."
+        }
+      ]
+    },
+    {
+      "id": "N4-04-009",
+      "japanese": "通訳",
+      "romaji": "tsuuyaku",
+      "hiragana": "つうやく",
+      "katakana": "ツウヤク",
+      "kanji": "通訳",
+      "english": "interpretation",
+      "vietnamese": "phiên dịch",
+      "word_type": "noun; suru-verb",
+      "jlpt_level": "N4",
+      "usage_note": "会議で通訳する nghĩa là phiên dịch trong cuộc họp.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "会議で通訳をしますか。",
+          "hiragana": "かいぎでつうやくをしますか。",
+          "romaji": "Kaigi de tsuuyaku o shimasu ka.",
+          "english": "Will you interpret at the meeting?",
+          "vietnamese": "Bạn sẽ phiên dịch trong cuộc họp chứ?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、日本語と英語を通訳します。",
+          "hiragana": "はい、にほんごとえいごをつうやくします。",
+          "romaji": "Hai, Nihongo to Eigo o tsuuyaku shimasu.",
+          "english": "Yes, I'll interpret between Japanese and English.",
+          "vietnamese": "Có, tôi sẽ phiên dịch giữa tiếng Nhật và tiếng Anh."
+        }
+      ]
+    },
+    {
+      "id": "N4-04-010",
+      "japanese": "発音",
+      "romaji": "hatsuon",
+      "hiragana": "はつおん",
+      "katakana": "ハツオン",
+      "kanji": "発音",
+      "english": "pronunciation",
+      "vietnamese": "phát âm",
+      "word_type": "noun; suru-verb",
+      "jlpt_level": "N4",
+      "usage_note": "発音がきれいですね là phát âm đẹp nhỉ.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "日本語の発音は難しいですか。",
+          "hiragana": "にほんごのはつおんはむずかしいですか。",
+          "romaji": "Nihongo no hatsuon wa muzukashii desu ka.",
+          "english": "Is Japanese pronunciation difficult?",
+          "vietnamese": "Phát âm tiếng Nhật có khó không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "最初は少し難しかったです。",
+          "hiragana": "さいしょはすこしむずかしかったです。",
+          "romaji": "Saisho wa sukoshi muzukashikatta desu.",
+          "english": "It was a little difficult at first.",
+          "vietnamese": "Lúc đầu hơi khó."
+        }
+      ]
+    },
+    {
+      "id": "N4-04-011",
+      "japanese": "文法",
+      "romaji": "bunpou",
+      "hiragana": "ぶんぽう",
+      "katakana": "ブンポウ",
+      "kanji": "文法",
+      "english": "grammar",
+      "vietnamese": "ngữ pháp",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "日本語の文法を勉強しています.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "文法をどうやって勉強していますか。",
+          "hiragana": "ぶんぽうをどうやってべんきょうしていますか。",
+          "romaji": "Bunpou o douyatte benkyou shite imasu ka.",
+          "english": "How do you study grammar?",
+          "vietnamese": "Bạn học ngữ pháp bằng cách nào?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "本とアプリを使っています。",
+          "hiragana": "ほんとあぷりをつかっています。",
+          "romaji": "Hon to apuri o tsukatte imasu.",
+          "english": "I use books and apps.",
+          "vietnamese": "Tôi dùng sách và ứng dụng."
+        }
+      ]
+    },
+    {
+      "id": "N4-04-012",
+      "japanese": "方言",
+      "romaji": "hougen",
+      "hiragana": "ほうげん",
+      "katakana": "ホウゲン",
+      "kanji": "方言",
+      "english": "dialect",
+      "vietnamese": "phương ngữ",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "地方によって方言が違います.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この地域の方言は有名ですか。",
+          "hiragana": "このちいきのほうげんはゆうめいですか。",
+          "romaji": "Kono chiiki no hougen wa yuumei desu ka.",
+          "english": "Is the dialect of this region famous?",
+          "vietnamese": "Phương ngữ vùng này có nổi tiếng không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、よく知られています。",
+          "hiragana": "はい、よくしられています。",
+          "romaji": "Hai, yoku shirarete imasu.",
+          "english": "Yes, it's well known.",
+          "vietnamese": "Có, nó khá nổi tiếng."
+        }
+      ]
+    },
+    {
+      "id": "N4-04-013",
+      "japanese": "標準語",
+      "romaji": "hyoujungo",
+      "hiragana": "ひょうじゅんご",
+      "katakana": "ヒョウジュンゴ",
+      "kanji": "標準語",
+      "english": "standard language",
+      "vietnamese": "ngôn ngữ tiêu chuẩn",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "標準語で話してください.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "標準語で話してもらえますか。",
+          "hiragana": "ひょうじゅんごではなしてもらえますか。",
+          "romaji": "Hyoujungo de hanashite moraemasu ka.",
+          "english": "Could you speak in standard Japanese?",
+          "vietnamese": "Bạn có thể nói bằng tiếng Nhật tiêu chuẩn không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "もちろんです。",
+          "hiragana": "もちろんです。",
+          "romaji": "Mochiron desu.",
+          "english": "Of course.",
+          "vietnamese": "Tất nhiên rồi."
+        }
+      ]
+    },
+    {
+      "id": "N4-04-014",
+      "japanese": "字幕",
+      "romaji": "jimaku",
+      "hiragana": "じまく",
+      "katakana": "ジマク",
+      "kanji": "字幕",
+      "english": "subtitles",
+      "vietnamese": "phụ đề",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "映画に字幕があります.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この映画には字幕がありますか。",
+          "hiragana": "このえいがにはじまくがありますか。",
+          "romaji": "Kono eiga ni wa jimaku ga arimasu ka.",
+          "english": "Does this movie have subtitles?",
+          "vietnamese": "Phim này có phụ đề không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、日本語の字幕があります。",
+          "hiragana": "はい、にほんごのじまくがあります。",
+          "romaji": "Hai, Nihongo no jimaku ga arimasu.",
+          "english": "Yes, it has Japanese subtitles.",
+          "vietnamese": "Có, phim có phụ đề tiếng Nhật."
+        }
+      ]
+    },
+    {
+      "id": "N4-04-015",
+      "japanese": "母国語",
+      "romaji": "bokokugo",
+      "hiragana": "ぼこくご",
+      "katakana": "ボコクゴ",
+      "kanji": "母国語",
+      "english": "mother tongue",
+      "vietnamese": "tiếng mẹ đẻ",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "母国語と外国語を使います.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "母国語以外に何語を話しますか。",
+          "hiragana": "ぼこくごいがいになにごをはなしますか。",
+          "romaji": "Bokokugo igai ni nani-go o hanashimasu ka.",
+          "english": "What languages do you speak besides your mother tongue?",
+          "vietnamese": "Ngoài tiếng mẹ đẻ bạn còn nói tiếng gì?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "英語と日本語を話します。",
+          "hiragana": "えいごとにほんごをはなします。",
+          "romaji": "Eigo to Nihongo o hanashimasu.",
+          "english": "I speak English and Japanese.",
+          "vietnamese": "Tôi nói tiếng Anh và tiếng Nhật."
+        }
+      ]
+    },
+    {
+      "id": "N4-04-016",
+      "japanese": "多言語",
+      "romaji": "tagengo",
+      "hiragana": "たげんご",
+      "katakana": "タゲンゴ",
+      "kanji": "多言語",
+      "english": "multilingual; multiple languages",
+      "vietnamese": "đa ngôn ngữ",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "多言語の案内があります.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この案内は多言語で書かれています。",
+          "hiragana": "このあんないはたげんごでかかれています。",
+          "romaji": "Kono annai wa tagengo de kakarete imasu.",
+          "english": "This guide is written in multiple languages.",
+          "vietnamese": "Hướng dẫn này được viết bằng nhiều ngôn ngữ."
+        },
+        {
+          "speaker": "B",
+          "japanese": "旅行者に便利ですね。",
+          "hiragana": "りょこうしゃにべんりですね。",
+          "romaji": "Ryokousha ni benri desu ne.",
+          "english": "That's convenient for travelers.",
+          "vietnamese": "Thật tiện cho khách du lịch."
+        }
+      ]
+    },
+    {
+      "id": "N4-04-017",
+      "japanese": "国際的",
+      "romaji": "kokusaiteki",
+      "hiragana": "こくさいてき",
+      "katakana": "コクサイテキ",
+      "kanji": "国際的",
+      "english": "international",
+      "vietnamese": "mang tính quốc tế",
+      "word_type": "na-adjective",
+      "jlpt_level": "N4",
+      "usage_note": "国際的な会社で働いています.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "国際的な仕事に興味があります。",
+          "hiragana": "こくさいてきなしごとにきょうみがあります。",
+          "romaji": "Kokusaiteki na shigoto ni kyoumi ga arimasu.",
+          "english": "I'm interested in international work.",
+          "vietnamese": "Tôi quan tâm đến công việc mang tính quốc tế."
+        },
+        {
+          "speaker": "B",
+          "japanese": "外国の人と働きたいです。",
+          "hiragana": "がいこくのひととはたらきたいです。",
+          "romaji": "Gaikoku no hito to hatarakitai desu.",
+          "english": "I want to work with people from other countries.",
+          "vietnamese": "Tôi muốn làm việc với người nước ngoài."
+        }
+      ]
+    },
+    {
+      "id": "N4-04-018",
+      "japanese": "文化",
+      "romaji": "bunka",
+      "hiragana": "ぶんか",
+      "katakana": "ブンカ",
+      "kanji": "文化",
+      "english": "culture",
+      "vietnamese": "văn hóa",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "外国の文化に興味があります.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "日本の文化で何が好きですか。",
+          "hiragana": "にほんのぶんかでなにがすきですか。",
+          "romaji": "Nihon no bunka de nani ga suki desu ka.",
+          "english": "What do you like about Japanese culture?",
+          "vietnamese": "Bạn thích điều gì ở văn hóa Nhật Bản?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "お祭りと食べ物が好きです。",
+          "hiragana": "おまつりとたべものがすきです。",
+          "romaji": "Omatsuri to tabemono ga suki desu.",
+          "english": "I like festivals and food.",
+          "vietnamese": "Tôi thích lễ hội và đồ ăn."
+        }
+      ]
+    },
+    {
+      "id": "N4-04-019",
+      "japanese": "習慣",
+      "romaji": "shuukan",
+      "hiragana": "しゅうかん",
+      "katakana": "シュウカン",
+      "kanji": "習慣",
+      "english": "custom; habit",
+      "vietnamese": "phong tục; thói quen",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "国によって習慣が違います.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "国によって習慣が違いますね。",
+          "hiragana": "くにによってしゅうかんがちがいますね。",
+          "romaji": "Kuni ni yotte shuukan ga chigaimasu ne.",
+          "english": "Customs differ from country to country.",
+          "vietnamese": "Phong tục mỗi nước khác nhau nhỉ."
+        },
+        {
+          "speaker": "B",
+          "japanese": "そうですね。とても面白いです。",
+          "hiragana": "そうですね。とてもおもしろいです。",
+          "romaji": "Sou desu ne. Totemo omoshiroi desu.",
+          "english": "Yes, it's very interesting.",
+          "vietnamese": "Đúng vậy. Rất thú vị."
+        }
+      ]
+    },
+    {
+      "id": "N4-04-020",
+      "japanese": "宗教",
+      "romaji": "shuukyou",
+      "hiragana": "しゅうきょう",
+      "katakana": "シュウキョウ",
+      "kanji": "宗教",
+      "english": "religion",
+      "vietnamese": "tôn giáo",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "宗教について話すときは配慮が必要です.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "宗教について話してもいいですか。",
+          "hiragana": "しゅうきょうについてはなしてもいいですか。",
+          "romaji": "Shuukyou ni tsuite hanashite mo ii desu ka.",
+          "english": "May we talk about religion?",
+          "vietnamese": "Chúng ta nói về tôn giáo được không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、お互いを尊重しましょう。",
+          "hiragana": "はい、おたがいをそんちょうしましょう。",
+          "romaji": "Hai, otagai o sonchou shimashou.",
+          "english": "Yes, let's respect each other.",
+          "vietnamese": "Được, hãy tôn trọng lẫn nhau."
+        }
+      ]
+    },
+    {
+      "id": "N4-04-021",
+      "japanese": "大使館",
+      "romaji": "taishikan",
+      "hiragana": "たいしかん",
+      "katakana": "タイシカン",
+      "kanji": "大使館",
+      "english": "embassy",
+      "vietnamese": "đại sứ quán",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "大使館で手続きをします.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "大使館はどこにありますか。",
+          "hiragana": "たいしかんはどこにありますか。",
+          "romaji": "Taishikan wa doko ni arimasu ka.",
+          "english": "Where is the embassy?",
+          "vietnamese": "Đại sứ quán ở đâu?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "駅の近くにあります。",
+          "hiragana": "えきのちかくにあります。",
+          "romaji": "Eki no chikaku ni arimasu.",
+          "english": "It's near the station.",
+          "vietnamese": "Nó ở gần nhà ga."
+        }
+      ]
+    },
+    {
+      "id": "N4-04-022",
+      "japanese": "領事館",
+      "romaji": "ryoujikan",
+      "hiragana": "りょうじかん",
+      "katakana": "リョウジカン",
+      "kanji": "領事館",
+      "english": "consulate",
+      "vietnamese": "lãnh sự quán",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "領事館に問い合わせます.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "領事館に電話したいです。",
+          "hiragana": "りょうじかんにでんわしたいです。",
+          "romaji": "Ryoujikan ni denwa shitai desu.",
+          "english": "I want to call the consulate.",
+          "vietnamese": "Tôi muốn gọi điện cho lãnh sự quán."
+        },
+        {
+          "speaker": "B",
+          "japanese": "電話番号を調べましょう。",
+          "hiragana": "でんわばんごうをしらべましょう。",
+          "romaji": "Denwa bangou o shirabemashou.",
+          "english": "Let's look up the phone number.",
+          "vietnamese": "Chúng ta tra số điện thoại nhé."
+        }
+      ]
+    },
+    {
+      "id": "N4-04-023",
+      "japanese": "国際交流",
+      "romaji": "kokusai kouryuu",
+      "hiragana": "こくさいこうりゅう",
+      "katakana": "コクサイコウリュウ",
+      "kanji": "国際交流",
+      "english": "international exchange",
+      "vietnamese": "giao lưu quốc tế",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "国際交流イベントに参加します.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "国際交流のイベントに参加しますか。",
+          "hiragana": "こくさいこうりゅうのいべんとにさんかしますか。",
+          "romaji": "Kokusai kouryuu no ibento ni sanka shimasu ka.",
+          "english": "Will you join the international exchange event?",
+          "vietnamese": "Bạn sẽ tham gia sự kiện giao lưu quốc tế chứ?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、友達と行きます。",
+          "hiragana": "はい、ともだちといきます。",
+          "romaji": "Hai, tomodachi to ikimasu.",
+          "english": "Yes, I'll go with a friend.",
+          "vietnamese": "Có, tôi sẽ đi cùng bạn."
+        }
+      ]
+    },
+    {
+      "id": "N4-04-024",
+      "japanese": "世界各国",
+      "romaji": "sekai kakkoku",
+      "hiragana": "せかいかっこく",
+      "katakana": "セカイカッコク",
+      "kanji": "世界各国",
+      "english": "countries around the world",
+      "vietnamese": "các nước trên thế giới",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "世界各国から人が集まります.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "世界各国から学生が集まりました。",
+          "hiragana": "せかいかっこくからがくせいがあつまりました。",
+          "romaji": "Sekai kakkoku kara gakusei ga atsumarimashita.",
+          "english": "Students gathered from countries around the world.",
+          "vietnamese": "Sinh viên từ khắp các nước trên thế giới đã tụ họp."
+        },
+        {
+          "speaker": "B",
+          "japanese": "いろいろな言葉が聞こえますね。",
+          "hiragana": "いろいろなことばがきこえますね。",
+          "romaji": "Iroiro na kotoba ga kikoemasu ne.",
+          "english": "You can hear many different languages.",
+          "vietnamese": "Có thể nghe thấy nhiều ngôn ngữ khác nhau nhỉ."
+        }
+      ]
+    },
+    {
+      "id": "N4-04-025",
+      "japanese": "多文化",
+      "romaji": "tabunka",
+      "hiragana": "たぶんか",
+      "katakana": "タブンカ",
+      "kanji": "多文化",
+      "english": "multicultural; multiculturalism",
+      "vietnamese": "đa văn hóa",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "多文化社会について学びます.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "多文化社会について勉強しています。",
+          "hiragana": "たぶんかしゃかいについてべんきょうしています。",
+          "romaji": "Tabunka shakai ni tsuite benkyou shite imasu.",
+          "english": "I'm studying multicultural society.",
+          "vietnamese": "Tôi đang học về xã hội đa văn hóa."
+        },
+        {
+          "speaker": "B",
+          "japanese": "大切なテーマですね。",
+          "hiragana": "たいせつなてーまですね。",
+          "romaji": "Taisetsu na teema desu ne.",
+          "english": "That's an important topic.",
+          "vietnamese": "Đó là một chủ đề quan trọng."
+        }
+      ]
+    }
+  ]
+}

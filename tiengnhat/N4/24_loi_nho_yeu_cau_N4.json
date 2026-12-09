@@ -1,0 +1,784 @@
+{
+  "topic_number": 24,
+  "topic": "Lời nhờ và yêu cầu",
+  "topic_slug": "loi_nho_yeu_cau",
+  "jlpt_level": "N4",
+  "vocabulary_count": 25,
+  "vocabulary": [
+    {
+      "id": "N4-24-001",
+      "japanese": "頼む",
+      "romaji": "tanomu",
+      "hiragana": "たのむ",
+      "katakana": "タノム",
+      "kanji": "頼む",
+      "english": "to ask; to request",
+      "vietnamese": "nhờ; yêu cầu",
+      "word_type": "動詞・五段",
+      "jlpt_level": "N4",
+      "usage_note": "友達に荷物を運ぶのを頼みました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "友達に荷物を運ぶのを頼みました。",
+          "hiragana": "ともだちににもつをはこぶのをたのみました。",
+          "romaji": "Tomodachi ni nimotsu o hakobu no o tanomimashita.",
+          "english": "I asked my friend to carry the luggage.",
+          "vietnamese": "Tôi đã nhờ bạn mang hành lý."
+        },
+        {
+          "speaker": "B",
+          "japanese": "いいですよ、と言ってくれました。",
+          "hiragana": "いいですよ、といってくれました。",
+          "romaji": "Ii desu yo, to itte kuremashita.",
+          "english": "They said, 'Sure.'",
+          "vietnamese": "Bạn ấy nói: Được thôi."
+        }
+      ]
+    },
+    {
+      "id": "N4-24-002",
+      "japanese": "お願い",
+      "romaji": "onegai",
+      "hiragana": "おねがい",
+      "katakana": "オネガイ",
+      "kanji": "お願い",
+      "english": "request; favor",
+      "vietnamese": "lời nhờ; lời đề nghị",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "一つお願いがあります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "一つお願いがあります。",
+          "hiragana": "ひとつおねがいがあります。",
+          "romaji": "Hitotsu onegai ga arimasu.",
+          "english": "I have one favor to ask.",
+          "vietnamese": "Tôi có một việc muốn nhờ."
+        },
+        {
+          "speaker": "B",
+          "japanese": "何でしょうか。",
+          "hiragana": "なんでしょうか。",
+          "romaji": "Nan deshou ka.",
+          "english": "What is it?",
+          "vietnamese": "Là việc gì vậy?"
+        }
+      ]
+    },
+    {
+      "id": "N4-24-003",
+      "japanese": "頼み",
+      "romaji": "tanomi",
+      "hiragana": "たのみ",
+      "katakana": "タノミ",
+      "kanji": "頼み",
+      "english": "request; favor",
+      "vietnamese": "lời nhờ vả",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "友達の頼みを聞いてあげました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "友達の頼みを聞いてあげました。",
+          "hiragana": "ともだちのたのみをきいてあげました。",
+          "romaji": "Tomodachi no tanomi o kiite agemashita.",
+          "english": "I agreed to my friend's request.",
+          "vietnamese": "Tôi đã nhận lời nhờ của bạn."
+        },
+        {
+          "speaker": "B",
+          "japanese": "親切ですね。",
+          "hiragana": "しんせつですね。",
+          "romaji": "Shinsetsu desu ne.",
+          "english": "That's kind of you.",
+          "vietnamese": "Bạn thật tốt bụng."
+        }
+      ]
+    },
+    {
+      "id": "N4-24-004",
+      "japanese": "手伝う",
+      "romaji": "tetsudau",
+      "hiragana": "てつだう",
+      "katakana": "テツダウ",
+      "kanji": "手伝う",
+      "english": "to help; to assist",
+      "vietnamese": "giúp đỡ; phụ giúp",
+      "word_type": "動詞・五段",
+      "jlpt_level": "N4",
+      "usage_note": "引っ越しを手伝ってくれませんか。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "引っ越しを手伝ってくれませんか。",
+          "hiragana": "ひっこしをてつだってくれませんか。",
+          "romaji": "Hikkoshi o tetsudatte kuremasen ka.",
+          "english": "Could you help me move?",
+          "vietnamese": "Bạn có thể giúp tôi chuyển nhà không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "もちろん、喜んで。",
+          "hiragana": "もちろん、よろこんで。",
+          "romaji": "Mochiron, yorokonde.",
+          "english": "Of course, gladly.",
+          "vietnamese": "Tất nhiên rồi, rất sẵn lòng."
+        }
+      ]
+    },
+    {
+      "id": "N4-24-005",
+      "japanese": "助ける",
+      "romaji": "tasukeru",
+      "hiragana": "たすける",
+      "katakana": "タスケル",
+      "kanji": "助ける",
+      "english": "to help; to rescue",
+      "vietnamese": "giúp; cứu giúp",
+      "word_type": "動詞・一段",
+      "jlpt_level": "N4",
+      "usage_note": "困っている人を助けたいです。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "困っている人を助けたいです。",
+          "hiragana": "こまっているひとをたすけたいです。",
+          "romaji": "Komatte iru hito o tasuketai desu.",
+          "english": "I want to help people in trouble.",
+          "vietnamese": "Tôi muốn giúp những người đang gặp khó khăn."
+        },
+        {
+          "speaker": "B",
+          "japanese": "私もそう思います。",
+          "hiragana": "わたしもそうおもいます。",
+          "romaji": "Watashi mo sou omoimasu.",
+          "english": "I think so too.",
+          "vietnamese": "Tôi cũng nghĩ vậy."
+        }
+      ]
+    },
+    {
+      "id": "N4-24-006",
+      "japanese": "手伝い",
+      "romaji": "tetsudai",
+      "hiragana": "てつだい",
+      "katakana": "テツダイ",
+      "kanji": "手伝い",
+      "english": "help; assistance",
+      "vietnamese": "sự giúp đỡ; việc phụ giúp",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "手伝いが必要なら呼んでください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "手伝いが必要なら呼んでください。",
+          "hiragana": "てつだいがひつようならよんでください。",
+          "romaji": "Tetsudai ga hitsuyou nara yonde kudasai.",
+          "english": "Call me if you need help.",
+          "vietnamese": "Nếu cần giúp đỡ thì hãy gọi tôi."
+        },
+        {
+          "speaker": "B",
+          "japanese": "ありがとうございます。",
+          "hiragana": "ありがとうございます。",
+          "romaji": "Arigatou gozaimasu.",
+          "english": "Thank you very much.",
+          "vietnamese": "Cảm ơn bạn nhiều."
+        }
+      ]
+    },
+    {
+      "id": "N4-24-007",
+      "japanese": "用事",
+      "romaji": "youji",
+      "hiragana": "ようじ",
+      "katakana": "ヨウジ",
+      "kanji": "用事",
+      "english": "errand; business",
+      "vietnamese": "việc riêng; công việc",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "ちょっと用事を頼んでもいいですか。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "ちょっと用事を頼んでもいいですか。",
+          "hiragana": "ちょっとようじをたのんでもいいですか。",
+          "romaji": "Chotto youji o tanonde mo ii desu ka.",
+          "english": "May I ask you to do a small errand?",
+          "vietnamese": "Tôi nhờ bạn một việc nhỏ được không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、何をすればいいですか。",
+          "hiragana": "はい、なにをすればいいですか。",
+          "romaji": "Hai, nani o sureba ii desu ka.",
+          "english": "Sure, what should I do?",
+          "vietnamese": "Được, tôi cần làm gì?"
+        }
+      ]
+    },
+    {
+      "id": "N4-24-008",
+      "japanese": "届ける",
+      "romaji": "todokeru",
+      "hiragana": "とどける",
+      "katakana": "トドケル",
+      "kanji": "届ける",
+      "english": "to deliver; to bring",
+      "vietnamese": "giao; mang đến",
+      "word_type": "動詞・一段",
+      "jlpt_level": "N4",
+      "usage_note": "この書類を受付に届けてください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この書類を受付に届けてください。",
+          "hiragana": "このしょるいをうけつけにとどけてください。",
+          "romaji": "Kono shorui o uketsuke ni todokete kudasai.",
+          "english": "Please deliver these documents to reception.",
+          "vietnamese": "Hãy mang tài liệu này đến quầy tiếp tân."
+        },
+        {
+          "speaker": "B",
+          "japanese": "分かりました。すぐに持って行きます。",
+          "hiragana": "わかりました。すぐにもっていきます。",
+          "romaji": "Wakarimashita. Sugu ni motte ikimasu.",
+          "english": "Understood. I'll take them right away.",
+          "vietnamese": "Tôi hiểu rồi. Tôi sẽ mang đi ngay."
+        }
+      ]
+    },
+    {
+      "id": "N4-24-009",
+      "japanese": "持ってくる",
+      "romaji": "mottekuru",
+      "hiragana": "もってくる",
+      "katakana": "モッテクル",
+      "kanji": "持ってくる",
+      "english": "to bring",
+      "vietnamese": "mang đến",
+      "word_type": "動詞・複合",
+      "jlpt_level": "N4",
+      "usage_note": "会議に資料を持ってきてください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "会議に資料を持ってきてください。",
+          "hiragana": "かいぎにしりょうをもってきてください。",
+          "romaji": "Kaigi ni shiryou o motte kite kudasai.",
+          "english": "Please bring the materials to the meeting.",
+          "vietnamese": "Hãy mang tài liệu đến cuộc họp."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、忘れないようにします。",
+          "hiragana": "はい、わすれないようにします。",
+          "romaji": "Hai, wasurenai you ni shimasu.",
+          "english": "Sure, I'll make sure not to forget.",
+          "vietnamese": "Vâng, tôi sẽ cố không quên."
+        }
+      ]
+    },
+    {
+      "id": "N4-24-010",
+      "japanese": "貸す",
+      "romaji": "kasu",
+      "hiragana": "かす",
+      "katakana": "カス",
+      "kanji": "貸す",
+      "english": "to lend",
+      "vietnamese": "cho mượn",
+      "word_type": "動詞・五段",
+      "jlpt_level": "N4",
+      "usage_note": "辞書を貸してもらえませんか。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "辞書を貸してもらえませんか。",
+          "hiragana": "じしょをかしてもらえませんか。",
+          "romaji": "Jisho o kashite moraemasen ka.",
+          "english": "Could you lend me a dictionary?",
+          "vietnamese": "Bạn cho tôi mượn từ điển được không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "もちろんです。どうぞ。",
+          "hiragana": "もちろんです。どうぞ。",
+          "romaji": "Mochiron desu. Douzo.",
+          "english": "Of course. Here you are.",
+          "vietnamese": "Tất nhiên rồi. Đây nhé."
+        }
+      ]
+    },
+    {
+      "id": "N4-24-011",
+      "japanese": "借りる",
+      "romaji": "kariru",
+      "hiragana": "かりる",
+      "katakana": "カル",
+      "kanji": "借りる",
+      "english": "to borrow",
+      "vietnamese": "mượn",
+      "word_type": "動詞・一段",
+      "jlpt_level": "N4",
+      "usage_note": "ペンを借りてもいいですか。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "ペンを借りてもいいですか。",
+          "hiragana": "ぺんをかりてもいいですか。",
+          "romaji": "Pen o karite mo ii desu ka.",
+          "english": "May I borrow a pen?",
+          "vietnamese": "Tôi mượn bút được không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、使ってください。",
+          "hiragana": "はい、つかってください。",
+          "romaji": "Hai, tsukatte kudasai.",
+          "english": "Yes, go ahead and use it.",
+          "vietnamese": "Được, bạn cứ dùng đi."
+        }
+      ]
+    },
+    {
+      "id": "N4-24-012",
+      "japanese": "見せる",
+      "romaji": "miseru",
+      "hiragana": "みせる",
+      "katakana": "ミセル",
+      "kanji": "見せる",
+      "english": "to show",
+      "vietnamese": "cho xem; trình bày",
+      "word_type": "動詞・一段",
+      "jlpt_level": "N4",
+      "usage_note": "書いた文章を見せてください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "書いた文章を見せてください。",
+          "hiragana": "かいたぶんしょうをみせてください。",
+          "romaji": "Kaita bunshou o misete kudasai.",
+          "english": "Please show me the text you wrote.",
+          "vietnamese": "Hãy cho tôi xem đoạn văn bạn đã viết."
+        },
+        {
+          "speaker": "B",
+          "japanese": "まだ途中ですが、どうぞ。",
+          "hiragana": "まだとちゅうですが、どうぞ。",
+          "romaji": "Mada tochuu desu ga, douzo.",
+          "english": "It's still in progress, but here you are.",
+          "vietnamese": "Vẫn đang viết dở, nhưng bạn xem nhé."
+        }
+      ]
+    },
+    {
+      "id": "N4-24-013",
+      "japanese": "説明する",
+      "romaji": "setsumei suru",
+      "hiragana": "せつめいする",
+      "katakana": "セツメイスル",
+      "kanji": "説明する",
+      "english": "to explain",
+      "vietnamese": "giải thích",
+      "word_type": "動詞・サ変",
+      "jlpt_level": "N4",
+      "usage_note": "もう一度説明していただけますか。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "もう一度説明していただけますか。",
+          "hiragana": "もういちどせつめいしていただけますか。",
+          "romaji": "Mou ichido setsumei shite itadakemasu ka.",
+          "english": "Could you explain it once more?",
+          "vietnamese": "Bạn có thể giải thích lại một lần nữa không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "もちろんです。ゆっくり話します。",
+          "hiragana": "もちろんです。ゆっくりはなします。",
+          "romaji": "Mochiron desu. Yukkuri hanashimasu.",
+          "english": "Of course. I'll speak slowly.",
+          "vietnamese": "Tất nhiên. Tôi sẽ nói chậm."
+        }
+      ]
+    },
+    {
+      "id": "N4-24-014",
+      "japanese": "教える",
+      "romaji": "oshieru",
+      "hiragana": "おしえる",
+      "katakana": "オシエル",
+      "kanji": "教える",
+      "english": "to teach; to tell",
+      "vietnamese": "dạy; chỉ bảo",
+      "word_type": "動詞・一段",
+      "jlpt_level": "N4",
+      "usage_note": "駅までの道を教えてください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "駅までの道を教えてください。",
+          "hiragana": "えきまでのみちをおしえてください。",
+          "romaji": "Eki made no michi o oshiete kudasai.",
+          "english": "Please tell me the way to the station.",
+          "vietnamese": "Hãy chỉ đường đến nhà ga cho tôi."
+        },
+        {
+          "speaker": "B",
+          "japanese": "この道をまっすぐ行ってください。",
+          "hiragana": "このみちをまっすぐいってください。",
+          "romaji": "Kono michi o massugu itte kudasai.",
+          "english": "Go straight along this road.",
+          "vietnamese": "Hãy đi thẳng con đường này."
+        }
+      ]
+    },
+    {
+      "id": "N4-24-015",
+      "japanese": "知らせる",
+      "romaji": "shiraseru",
+      "hiragana": "しらせる",
+      "katakana": "シラセル",
+      "kanji": "知らせる",
+      "english": "to inform; to let know",
+      "vietnamese": "báo cho biết; thông báo",
+      "word_type": "動詞・一段",
+      "jlpt_level": "N4",
+      "usage_note": "予定が変わったら知らせてください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "予定が変わったら知らせてください。",
+          "hiragana": "よていがかわったらしらせてください。",
+          "romaji": "Yotei ga kawattara shirasete kudasai.",
+          "english": "Please let me know if the plan changes.",
+          "vietnamese": "Nếu kế hoạch thay đổi hãy báo cho tôi biết."
+        },
+        {
+          "speaker": "B",
+          "japanese": "分かりました。すぐ連絡します。",
+          "hiragana": "わかりました。すぐれんらくします。",
+          "romaji": "Wakarimashita. Sugu renraku shimasu.",
+          "english": "Understood. I'll contact you right away.",
+          "vietnamese": "Tôi hiểu rồi. Tôi sẽ liên lạc ngay."
+        }
+      ]
+    },
+    {
+      "id": "N4-24-016",
+      "japanese": "確認する",
+      "romaji": "kakunin suru",
+      "hiragana": "かくにんする",
+      "katakana": "カクニンスル",
+      "kanji": "確認する",
+      "english": "to check; to confirm",
+      "vietnamese": "kiểm tra; xác nhận",
+      "word_type": "動詞・サ変",
+      "jlpt_level": "N4",
+      "usage_note": "名前と住所を確認してください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "名前と住所を確認してください。",
+          "hiragana": "なまえとじゅうしょをかくにんしてください。",
+          "romaji": "Namae to juusho o kakunin shite kudasai.",
+          "english": "Please check the name and address.",
+          "vietnamese": "Hãy kiểm tra tên và địa chỉ."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、間違いありません。",
+          "hiragana": "はい、まちがいありません。",
+          "romaji": "Hai, machigai arimasen.",
+          "english": "Yes, they are correct.",
+          "vietnamese": "Vâng, không có sai sót."
+        }
+      ]
+    },
+    {
+      "id": "N4-24-017",
+      "japanese": "準備する",
+      "romaji": "junbi suru",
+      "hiragana": "じゅんびする",
+      "katakana": "ジュンビスル",
+      "kanji": "準備する",
+      "english": "to prepare",
+      "vietnamese": "chuẩn bị",
+      "word_type": "動詞・サ変",
+      "jlpt_level": "N4",
+      "usage_note": "会議の準備を手伝ってください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "会議の準備を手伝ってください。",
+          "hiragana": "かいぎのじゅんびをてつだってください。",
+          "romaji": "Kaigi no junbi o tetsudatte kudasai.",
+          "english": "Please help me prepare for the meeting.",
+          "vietnamese": "Hãy giúp tôi chuẩn bị cuộc họp."
+        },
+        {
+          "speaker": "B",
+          "japanese": "何を用意すればいいですか。",
+          "hiragana": "なにをよういすればいいですか。",
+          "romaji": "Nani o youi sureba ii desu ka.",
+          "english": "What should I prepare?",
+          "vietnamese": "Tôi cần chuẩn bị gì?"
+        }
+      ]
+    },
+    {
+      "id": "N4-24-018",
+      "japanese": "片付ける",
+      "romaji": "katazukeru",
+      "hiragana": "かたづける",
+      "katakana": "カタヅケル",
+      "kanji": "片付ける",
+      "english": "to tidy up; put away",
+      "vietnamese": "dọn dẹp; cất gọn",
+      "word_type": "動詞・一段",
+      "jlpt_level": "N4",
+      "usage_note": "食事の後でテーブルを片付けてください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "食事の後でテーブルを片付けてください。",
+          "hiragana": "しょくじのあとでてーぶるをかたづけてください。",
+          "romaji": "Shokuji no ato de teeburu o katazukete kudasai.",
+          "english": "Please clear the table after the meal.",
+          "vietnamese": "Ăn xong hãy dọn bàn nhé."
+        },
+        {
+          "speaker": "B",
+          "japanese": "分かりました。すぐにします。",
+          "hiragana": "わかりました。すぐにします。",
+          "romaji": "Wakarimashita. Sugu ni shimasu.",
+          "english": "Okay, I'll do it right away.",
+          "vietnamese": "Được, tôi sẽ làm ngay."
+        }
+      ]
+    },
+    {
+      "id": "N4-24-019",
+      "japanese": "運ぶ",
+      "romaji": "hakobu",
+      "hiragana": "はこぶ",
+      "katakana": "ハコブ",
+      "kanji": "運ぶ",
+      "english": "to carry; to transport",
+      "vietnamese": "mang; vận chuyển",
+      "word_type": "動詞・五段",
+      "jlpt_level": "N4",
+      "usage_note": "この箱を二階まで運んでください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この箱を二階まで運んでください。",
+          "hiragana": "このはこをにかいまではこんでください。",
+          "romaji": "Kono hako o nikai made hakonde kudasai.",
+          "english": "Please carry this box to the second floor.",
+          "vietnamese": "Hãy mang chiếc hộp này lên tầng hai."
+        },
+        {
+          "speaker": "B",
+          "japanese": "一人で大丈夫ですか。",
+          "hiragana": "ひとりでだいじょうぶですか。",
+          "romaji": "Hitori de daijoubu desu ka.",
+          "english": "Will you be okay by yourself?",
+          "vietnamese": "Một mình bạn có ổn không?"
+        }
+      ]
+    },
+    {
+      "id": "N4-24-020",
+      "japanese": "待つ",
+      "romaji": "matsu",
+      "hiragana": "まつ",
+      "katakana": "マツ",
+      "kanji": "待つ",
+      "english": "to wait",
+      "vietnamese": "chờ đợi",
+      "word_type": "動詞・五段",
+      "jlpt_level": "N4",
+      "usage_note": "ここで少し待っていてください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "ここで少し待っていてください。",
+          "hiragana": "ここですこしまっていてください。",
+          "romaji": "Koko de sukoshi matte ite kudasai.",
+          "english": "Please wait here for a moment.",
+          "vietnamese": "Hãy đợi ở đây một lát."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、どのくらいですか。",
+          "hiragana": "はい、どのくらいですか。",
+          "romaji": "Hai, dono kurai desu ka.",
+          "english": "Okay, for how long?",
+          "vietnamese": "Vâng, khoảng bao lâu?"
+        }
+      ]
+    },
+    {
+      "id": "N4-24-021",
+      "japanese": "急ぐ",
+      "romaji": "isogu",
+      "hiragana": "いそぐ",
+      "katakana": "イソグ",
+      "kanji": "急ぐ",
+      "english": "to hurry",
+      "vietnamese": "vội; nhanh lên",
+      "word_type": "動詞・五段",
+      "jlpt_level": "N4",
+      "usage_note": "急いでこの手紙を出してください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "急いでこの手紙を出してください。",
+          "hiragana": "いそいでこのてがみをだしてください。",
+          "romaji": "Isoide kono tegami o dashite kudasai.",
+          "english": "Please hurry and send this letter.",
+          "vietnamese": "Hãy nhanh chóng gửi lá thư này."
+        },
+        {
+          "speaker": "B",
+          "japanese": "分かりました。すぐ郵便局へ行きます。",
+          "hiragana": "わかりました。すぐゆうびんきょくへいきます。",
+          "romaji": "Wakarimashita. Sugu yuubinkyoku e ikimasu.",
+          "english": "Okay. I'll go to the post office right away.",
+          "vietnamese": "Được. Tôi sẽ đến bưu điện ngay."
+        }
+      ]
+    },
+    {
+      "id": "N4-24-022",
+      "japanese": "連れて行く",
+      "romaji": "tsurete iku",
+      "hiragana": "つれていく",
+      "katakana": "ツレテイク",
+      "kanji": "連れて行く",
+      "english": "to take someone along",
+      "vietnamese": "dẫn đi; đưa đi cùng",
+      "word_type": "動詞・複合",
+      "jlpt_level": "N4",
+      "usage_note": "弟を病院へ連れて行ってください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "弟を病院へ連れて行ってください。",
+          "hiragana": "おとうとをびょういんへつれていってください。",
+          "romaji": "Otouto o byouin e tsurete itte kudasai.",
+          "english": "Please take my younger brother to the hospital.",
+          "vietnamese": "Hãy đưa em trai tôi đến bệnh viện."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、車で行きましょう。",
+          "hiragana": "はい、くるまでいきましょう。",
+          "romaji": "Hai, kuruma de ikimashou.",
+          "english": "Sure, let's go by car.",
+          "vietnamese": "Được, chúng ta đi bằng ô tô."
+        }
+      ]
+    },
+    {
+      "id": "N4-24-023",
+      "japanese": "代わりに",
+      "romaji": "kawari ni",
+      "hiragana": "かわりに",
+      "katakana": "カワリニ",
+      "kanji": "代わりに",
+      "english": "instead of; on behalf of",
+      "vietnamese": "thay cho; thay mặt",
+      "word_type": "副詞",
+      "jlpt_level": "N4",
+      "usage_note": "私の代わりに電話してもらえますか。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "私の代わりに電話してもらえますか。",
+          "hiragana": "わたしのかわりにでんわしてもらえますか。",
+          "romaji": "Watashi no kawari ni denwa shite moraemasu ka.",
+          "english": "Could you make the call for me?",
+          "vietnamese": "Bạn gọi điện thay tôi được không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "いいですよ。相手の名前は何ですか。",
+          "hiragana": "いいですよ。あいてのなまえはなんですか。",
+          "romaji": "Ii desu yo. Aite no namae wa nan desu ka.",
+          "english": "Sure. What's the person's name?",
+          "vietnamese": "Được thôi. Tên người cần gọi là gì?"
+        }
+      ]
+    },
+    {
+      "id": "N4-24-024",
+      "japanese": "都合",
+      "romaji": "tsugou",
+      "hiragana": "つごう",
+      "katakana": "ツゴウ",
+      "kanji": "都合",
+      "english": "convenience; circumstances",
+      "vietnamese": "điều kiện; sự thuận tiện",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "明日、手伝ってもらう都合はいいですか。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "明日、手伝ってもらう都合はいいですか。",
+          "hiragana": "あした、てつだってもらうつごうはいいですか。",
+          "romaji": "Ashita, tetsudatte morau tsugou wa ii desu ka.",
+          "english": "Would it be convenient for you to help tomorrow?",
+          "vietnamese": "Ngày mai bạn có tiện giúp tôi không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "午後なら大丈夫です。",
+          "hiragana": "ごごならだいじょうぶです。",
+          "romaji": "Gogo nara daijoubu desu.",
+          "english": "The afternoon works for me.",
+          "vietnamese": "Buổi chiều thì tôi có thể."
+        }
+      ]
+    },
+    {
+      "id": "N4-24-025",
+      "japanese": "ついでに",
+      "romaji": "tsuide ni",
+      "hiragana": "ついでに",
+      "katakana": "ツイデニ",
+      "kanji": "",
+      "english": "while you're at it; on the way",
+      "vietnamese": "tiện thể; nhân tiện",
+      "word_type": "副詞",
+      "jlpt_level": "N4",
+      "usage_note": "買い物のついでに牛乳も買ってください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "買い物のついでに牛乳も買ってください。",
+          "hiragana": "かいもののついでにぎゅうにゅうもかってください。",
+          "romaji": "Kaimono no tsuide ni gyuunyuu mo katte kudasai.",
+          "english": "While shopping, please buy milk too.",
+          "vietnamese": "Tiện đi mua sắm thì mua thêm sữa nhé."
+        },
+        {
+          "speaker": "B",
+          "japanese": "分かりました。忘れずに買います。",
+          "hiragana": "わかりました。わすれずにかいます。",
+          "romaji": "Wakarimashita. Wasurezu ni kaimasu.",
+          "english": "Okay, I won't forget.",
+          "vietnamese": "Được, tôi sẽ không quên."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,784 @@
+{
+  "topic_number": 8,
+  "topic": "Nhà cửa và đồ dùng",
+  "topic_slug": "nha_cua_do_dung",
+  "jlpt_level": "N4",
+  "vocabulary_count": 25,
+  "vocabulary": [
+    {
+      "id": "N4-08-001",
+      "japanese": "家具",
+      "romaji": "kagu",
+      "hiragana": "かぐ",
+      "katakana": "カグ",
+      "kanji": "家具",
+      "english": "furniture",
+      "vietnamese": "đồ nội thất",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "新しい家具を買いました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "家具を新しくしたいです。",
+          "hiragana": "かぐをあたらしくしたいです。",
+          "romaji": "Kagu o atarashiku shitai desu.",
+          "english": "I want to get new furniture.",
+          "vietnamese": "Tôi muốn đổi đồ nội thất mới."
+        },
+        {
+          "speaker": "B",
+          "japanese": "どんな家具が必要ですか。",
+          "hiragana": "どんなかぐがひつようですか。",
+          "romaji": "Donna kagu ga hitsuyou desu ka.",
+          "english": "What kind of furniture do you need?",
+          "vietnamese": "Bạn cần loại đồ nội thất nào?"
+        }
+      ]
+    },
+    {
+      "id": "N4-08-002",
+      "japanese": "家具店",
+      "romaji": "kaguten",
+      "hiragana": "かぐてん",
+      "katakana": "カグテン",
+      "kanji": "家具店",
+      "english": "furniture store",
+      "vietnamese": "cửa hàng nội thất",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "駅の近くに家具店があります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この辺に家具店がありますか。",
+          "hiragana": "このへんにかぐてんがありますか。",
+          "romaji": "Kono hen ni kaguten ga arimasu ka.",
+          "english": "Is there a furniture store around here?",
+          "vietnamese": "Quanh đây có cửa hàng nội thất không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "大通りの角にあります。",
+          "hiragana": "おおどおりのかどにあります。",
+          "romaji": "Oodoori no kado ni arimasu.",
+          "english": "There's one on the main street corner.",
+          "vietnamese": "Có một cửa hàng ở góc đường lớn."
+        }
+      ]
+    },
+    {
+      "id": "N4-08-003",
+      "japanese": "家電",
+      "romaji": "kaden",
+      "hiragana": "かでん",
+      "katakana": "カデン",
+      "kanji": "家電",
+      "english": "home appliances",
+      "vietnamese": "đồ điện gia dụng",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "家電を買い替えたいです。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "家電を買うなら、どこがいいですか。",
+          "hiragana": "かでんをかうなら、どこがいいですか。",
+          "romaji": "Kaden o kau nara, doko ga ii desu ka.",
+          "english": "Where is good for buying home appliances?",
+          "vietnamese": "Nếu mua đồ điện gia dụng thì nên mua ở đâu?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "駅前の店は種類が多いですよ。",
+          "hiragana": "えきまえのみせはしゅるいがおおいですよ。",
+          "romaji": "Ekimae no mise wa shurui ga ooi desu yo.",
+          "english": "The shop in front of the station has many kinds.",
+          "vietnamese": "Cửa hàng trước ga có nhiều loại đấy."
+        }
+      ]
+    },
+    {
+      "id": "N4-08-004",
+      "japanese": "電気製品",
+      "romaji": "denki seihin",
+      "hiragana": "でんきせいひん",
+      "katakana": "デンキセイヒン",
+      "kanji": "電気製品",
+      "english": "electrical appliance",
+      "vietnamese": "thiết bị điện",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "この電気製品は便利です。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この電気製品の使い方が分かりません。",
+          "hiragana": "このでんきせいひんのつかいかたがわかりません。",
+          "romaji": "Kono denki seihin no tsukaikata ga wakarimasen.",
+          "english": "I don't know how to use this electrical appliance.",
+          "vietnamese": "Tôi không biết cách sử dụng thiết bị điện này."
+        },
+        {
+          "speaker": "B",
+          "japanese": "説明書を一緒に読みましょう。",
+          "hiragana": "せつめいしょをいっしょによみましょう。",
+          "romaji": "Setsumeisho o issho ni yomimashou.",
+          "english": "Let's read the manual together.",
+          "vietnamese": "Chúng ta cùng đọc hướng dẫn nhé."
+        }
+      ]
+    },
+    {
+      "id": "N4-08-005",
+      "japanese": "冷蔵庫",
+      "romaji": "reizouko",
+      "hiragana": "れいぞうこ",
+      "katakana": "レイゾウコ",
+      "kanji": "冷蔵庫",
+      "english": "refrigerator",
+      "vietnamese": "tủ lạnh",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "牛乳を冷蔵庫に入れてください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "牛乳はどこにありますか。",
+          "hiragana": "ぎゅうにゅうはどこにありますか。",
+          "romaji": "Gyuunyuu wa doko ni arimasu ka.",
+          "english": "Where is the milk?",
+          "vietnamese": "Sữa ở đâu?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "冷蔵庫の中にあります。",
+          "hiragana": "れいぞうこのなかにあります。",
+          "romaji": "Reizouko no naka ni arimasu.",
+          "english": "It's in the refrigerator.",
+          "vietnamese": "Ở trong tủ lạnh."
+        }
+      ]
+    },
+    {
+      "id": "N4-08-006",
+      "japanese": "洗濯機",
+      "romaji": "sentakuki",
+      "hiragana": "せんたくき",
+      "katakana": "センタクキ",
+      "kanji": "洗濯機",
+      "english": "washing machine",
+      "vietnamese": "máy giặt",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "洗濯機が動かなくなりました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "洗濯機の調子が悪いんです。",
+          "hiragana": "せんたくきのちょうしがわるいんです。",
+          "romaji": "Sentakuki no choushi ga waruin desu.",
+          "english": "The washing machine isn't working well.",
+          "vietnamese": "Máy giặt đang có vấn đề."
+        },
+        {
+          "speaker": "B",
+          "japanese": "修理を頼んだほうがいいですね。",
+          "hiragana": "しゅうりをたのんだほうがいいですね。",
+          "romaji": "Shuuri o tanonda hou ga ii desu ne.",
+          "english": "You should probably ask for a repair.",
+          "vietnamese": "Có lẽ nên gọi thợ sửa chữa."
+        }
+      ]
+    },
+    {
+      "id": "N4-08-007",
+      "japanese": "電子レンジ",
+      "romaji": "denshi renji",
+      "hiragana": "でんしれんじ",
+      "katakana": "デンシレンジ",
+      "kanji": "電子レンジ",
+      "english": "microwave oven",
+      "vietnamese": "lò vi sóng",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "電子レンジで温めます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この料理を温めてもいいですか。",
+          "hiragana": "このりょうりをあたためてもいいですか。",
+          "romaji": "Kono ryouri o atatamete mo ii desu ka.",
+          "english": "May I heat this food up?",
+          "vietnamese": "Tôi hâm nóng món ăn này được không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "電子レンジを使ってください。",
+          "hiragana": "でんしれんじをつかってください。",
+          "romaji": "Denshi renji o tsukatte kudasai.",
+          "english": "Please use the microwave.",
+          "vietnamese": "Hãy dùng lò vi sóng nhé."
+        }
+      ]
+    },
+    {
+      "id": "N4-08-008",
+      "japanese": "掃除機",
+      "romaji": "soujiki",
+      "hiragana": "そうじき",
+      "katakana": "ソウジキ",
+      "kanji": "掃除機",
+      "english": "vacuum cleaner",
+      "vietnamese": "máy hút bụi",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "掃除機で床を掃除します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "床にほこりがたまっていますね。",
+          "hiragana": "ゆかにほこりがたまっていますね。",
+          "romaji": "Yuka ni hokori ga tamatte imasu ne.",
+          "english": "Dust has gathered on the floor.",
+          "vietnamese": "Bụi bám đầy trên sàn nhỉ."
+        },
+        {
+          "speaker": "B",
+          "japanese": "掃除機をかけましょう。",
+          "hiragana": "そうじきをかけましょう。",
+          "romaji": "Soujiki o kakemashou.",
+          "english": "Let's vacuum it.",
+          "vietnamese": "Chúng ta hút bụi nhé."
+        }
+      ]
+    },
+    {
+      "id": "N4-08-009",
+      "japanese": "炊飯器",
+      "romaji": "suihanki",
+      "hiragana": "すいはんき",
+      "katakana": "スイハンキ",
+      "kanji": "炊飯器",
+      "english": "rice cooker",
+      "vietnamese": "nồi cơm điện",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "炊飯器でご飯を炊きます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "ご飯はどうやって炊きますか。",
+          "hiragana": "ごはんはどうやってたきますか。",
+          "romaji": "Gohan wa douyatte takimasu ka.",
+          "english": "How do you cook rice?",
+          "vietnamese": "Bạn nấu cơm bằng cách nào?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "炊飯器を使えば簡単です。",
+          "hiragana": "すいはんきをつかえばかんたんです。",
+          "romaji": "Suihanki o tsukaeba kantan desu.",
+          "english": "It's easy if you use a rice cooker.",
+          "vietnamese": "Dùng nồi cơm điện thì rất dễ."
+        }
+      ]
+    },
+    {
+      "id": "N4-08-010",
+      "japanese": "エアコン",
+      "romaji": "eakon",
+      "hiragana": "えあこん",
+      "katakana": "エアコン",
+      "kanji": "エアコン",
+      "english": "air conditioner",
+      "vietnamese": "máy điều hòa",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "暑いのでエアコンをつけます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "部屋が暑くなってきました。",
+          "hiragana": "へやがあつくなってきました。",
+          "romaji": "Heya ga atsuku natte kimashita.",
+          "english": "The room is getting hot.",
+          "vietnamese": "Căn phòng bắt đầu nóng lên rồi."
+        },
+        {
+          "speaker": "B",
+          "japanese": "エアコンをつけましょうか。",
+          "hiragana": "えあこんをつけましょうか。",
+          "romaji": "Eakon o tsukemashou ka.",
+          "english": "Shall I turn on the air conditioner?",
+          "vietnamese": "Tôi bật điều hòa nhé?"
+        }
+      ]
+    },
+    {
+      "id": "N4-08-011",
+      "japanese": "照明",
+      "romaji": "shoumei",
+      "hiragana": "しょうめい",
+      "katakana": "ショウメイ",
+      "kanji": "照明",
+      "english": "lighting; light fixture",
+      "vietnamese": "hệ thống chiếu sáng",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "部屋の照明を交換しました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この部屋は少し暗いですね。",
+          "hiragana": "このへやはすこしくらいですね。",
+          "romaji": "Kono heya wa sukoshi kurai desu ne.",
+          "english": "This room is a little dark.",
+          "vietnamese": "Phòng này hơi tối nhỉ."
+        },
+        {
+          "speaker": "B",
+          "japanese": "照明を明るいものに替えましょう。",
+          "hiragana": "しょうめいをあかるいものにかえましょう。",
+          "romaji": "Shoumei o akarui mono ni kaemashou.",
+          "english": "Let's replace the lighting with a brighter one.",
+          "vietnamese": "Chúng ta thay đèn sáng hơn nhé."
+        }
+      ]
+    },
+    {
+      "id": "N4-08-012",
+      "japanese": "電球",
+      "romaji": "denkyuu",
+      "hiragana": "でんきゅう",
+      "katakana": "デンキュウ",
+      "kanji": "電球",
+      "english": "light bulb",
+      "vietnamese": "bóng đèn",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "電球が切れたので交換します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "電球が切れてしまいました。",
+          "hiragana": "でんきゅうがきれてしまいました。",
+          "romaji": "Denkyuu ga kirete shimaimashita.",
+          "english": "The light bulb has burned out.",
+          "vietnamese": "Bóng đèn bị cháy mất rồi."
+        },
+        {
+          "speaker": "B",
+          "japanese": "新しいものを買ってきます。",
+          "hiragana": "あたらしいものをかってきます。",
+          "romaji": "Atarashii mono o katte kimasu.",
+          "english": "I'll go buy a new one.",
+          "vietnamese": "Tôi sẽ đi mua cái mới."
+        }
+      ]
+    },
+    {
+      "id": "N4-08-013",
+      "japanese": "コンセント",
+      "romaji": "konsento",
+      "hiragana": "こんせんと",
+      "katakana": "コンセント",
+      "kanji": "コンセント",
+      "english": "electrical outlet",
+      "vietnamese": "ổ cắm điện",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "コンセントからプラグを抜いてください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "ここにコンセントはありますか。",
+          "hiragana": "ここにこんせんとはありますか。",
+          "romaji": "Koko ni konsento wa arimasu ka.",
+          "english": "Is there an electrical outlet here?",
+          "vietnamese": "Ở đây có ổ cắm điện không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "机の下にあります。",
+          "hiragana": "つくえのしたにあります。",
+          "romaji": "Tsukue no shita ni arimasu.",
+          "english": "There's one under the desk.",
+          "vietnamese": "Có một ổ dưới bàn."
+        }
+      ]
+    },
+    {
+      "id": "N4-08-014",
+      "japanese": "延長コード",
+      "romaji": "enchou koodo",
+      "hiragana": "えんちょうこーど",
+      "katakana": "エンチョウコード",
+      "kanji": "延長コード",
+      "english": "extension cord",
+      "vietnamese": "dây nối điện",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "延長コードを使ってもいいですか。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "延長コードを借りてもいいですか。",
+          "hiragana": "えんちょうこーどをかりてもいいですか。",
+          "romaji": "Enchou koodo o karite mo ii desu ka.",
+          "english": "May I borrow an extension cord?",
+          "vietnamese": "Tôi mượn dây nối điện được không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、棚の中にあります。",
+          "hiragana": "はい、たなのなかにあります。",
+          "romaji": "Hai, tana no naka ni arimasu.",
+          "english": "Sure, it's inside the cabinet.",
+          "vietnamese": "Được, nó ở trong tủ."
+        }
+      ]
+    },
+    {
+      "id": "N4-08-015",
+      "japanese": "電池",
+      "romaji": "denchi",
+      "hiragana": "でんち",
+      "katakana": "デンチ",
+      "kanji": "電池",
+      "english": "battery",
+      "vietnamese": "pin",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "リモコンの電池を替えます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "リモコンが動きません。",
+          "hiragana": "りもこんがうごきません。",
+          "romaji": "Rimokon ga ugokimasen.",
+          "english": "The remote control doesn't work.",
+          "vietnamese": "Điều khiển từ xa không hoạt động."
+        },
+        {
+          "speaker": "B",
+          "japanese": "電池を確認してみてください。",
+          "hiragana": "でんちをかくにんしてみてください。",
+          "romaji": "Denchi o kakunin shite mite kudasai.",
+          "english": "Please check the batteries.",
+          "vietnamese": "Bạn thử kiểm tra pin nhé."
+        }
+      ]
+    },
+    {
+      "id": "N4-08-016",
+      "japanese": "引き出し",
+      "romaji": "hikidashi",
+      "hiragana": "ひきだし",
+      "katakana": "ヒキダシ",
+      "kanji": "引き出し",
+      "english": "drawer",
+      "vietnamese": "ngăn kéo",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "鍵は引き出しに入っています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "鍵をどこに置きましたか。",
+          "hiragana": "かぎをどこにおきましたか。",
+          "romaji": "Kagi o doko ni okimashita ka.",
+          "english": "Where did you put the key?",
+          "vietnamese": "Bạn để chìa khóa ở đâu?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "机の引き出しに入れました。",
+          "hiragana": "つくえのひきだしにいれました。",
+          "romaji": "Tsukue no hikidashi ni iremashita.",
+          "english": "I put it in the desk drawer.",
+          "vietnamese": "Tôi để trong ngăn kéo bàn."
+        }
+      ]
+    },
+    {
+      "id": "N4-08-017",
+      "japanese": "棚",
+      "romaji": "tana",
+      "hiragana": "たな",
+      "katakana": "タナ",
+      "kanji": "棚",
+      "english": "shelf",
+      "vietnamese": "kệ",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "本を棚に並べてください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この本をどこに戻しますか。",
+          "hiragana": "このほんをどこにもどしますか。",
+          "romaji": "Kono hon o doko ni modoshimasu ka.",
+          "english": "Where should I put this book back?",
+          "vietnamese": "Tôi nên trả quyển sách này về đâu?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "窓の横の棚にお願いします。",
+          "hiragana": "まどのよこのたなにおねがいします。",
+          "romaji": "Mado no yoko no tana ni onegaishimasu.",
+          "english": "Please put it on the shelf beside the window.",
+          "vietnamese": "Để lên kệ cạnh cửa sổ nhé."
+        }
+      ]
+    },
+    {
+      "id": "N4-08-018",
+      "japanese": "戸棚",
+      "romaji": "todana",
+      "hiragana": "とだな",
+      "katakana": "トダナ",
+      "kanji": "戸棚",
+      "english": "cupboard; cabinet",
+      "vietnamese": "tủ đựng đồ",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "食器は戸棚にしまいます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "食器はどこにしまいますか。",
+          "hiragana": "しょっきはどこにしまいますか。",
+          "romaji": "Shokki wa doko ni shimaimasu ka.",
+          "english": "Where do we put away the dishes?",
+          "vietnamese": "Chúng ta cất bát đĩa ở đâu?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "台所の戸棚に入れてください。",
+          "hiragana": "だいどころのとだなにいれてください。",
+          "romaji": "Daidokoro no todana ni irete kudasai.",
+          "english": "Please put them in the kitchen cupboard.",
+          "vietnamese": "Hãy cất vào tủ bếp."
+        }
+      ]
+    },
+    {
+      "id": "N4-08-019",
+      "japanese": "カーテン",
+      "romaji": "kaaten",
+      "hiragana": "かーてん",
+      "katakana": "カーテン",
+      "kanji": "カーテン",
+      "english": "curtain",
+      "vietnamese": "rèm cửa",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "朝、カーテンを開けます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "朝はカーテンを開けますか。",
+          "hiragana": "あさはかーてんをあけますか。",
+          "romaji": "Asa wa kaaten o akemasu ka.",
+          "english": "Do you open the curtains in the morning?",
+          "vietnamese": "Buổi sáng bạn có mở rèm không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、日光を入れたいです。",
+          "hiragana": "はい、にっこうをいれたいです。",
+          "romaji": "Hai, nikkou o iretai desu.",
+          "english": "Yes, I want to let sunlight in.",
+          "vietnamese": "Có, tôi muốn đón ánh nắng."
+        }
+      ]
+    },
+    {
+      "id": "N4-08-020",
+      "japanese": "じゅうたん",
+      "romaji": "juutan",
+      "hiragana": "じゅうたん",
+      "katakana": "ジュウタン",
+      "kanji": "じゅうたん",
+      "english": "carpet; rug",
+      "vietnamese": "thảm trải sàn",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "じゅうたんの上に座りました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "床にじゅうたんを敷きませんか。",
+          "hiragana": "ゆかにじゅうたんをしきませんか。",
+          "romaji": "Yuka ni juutan o shikimasen ka.",
+          "english": "Shall we put a rug on the floor?",
+          "vietnamese": "Chúng ta trải thảm xuống sàn nhé?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "いいですね。部屋が暖かくなりそうです。",
+          "hiragana": "いいですね。へやがあたたかくなりそうです。",
+          "romaji": "Ii desu ne. Heya ga atatakaku narisou desu.",
+          "english": "Good idea. The room will feel warmer.",
+          "vietnamese": "Hay đấy. Căn phòng sẽ có vẻ ấm hơn."
+        }
+      ]
+    },
+    {
+      "id": "N4-08-021",
+      "japanese": "毛布",
+      "romaji": "moufu",
+      "hiragana": "もうふ",
+      "katakana": "モウフ",
+      "kanji": "毛布",
+      "english": "blanket",
+      "vietnamese": "chăn mỏng",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "寒いので毛布を使います。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "夜は毛布を使っていますか。",
+          "hiragana": "よるはもうふをつかっていますか。",
+          "romaji": "Yoru wa moufu o tsukatte imasu ka.",
+          "english": "Do you use a blanket at night?",
+          "vietnamese": "Ban đêm bạn có dùng chăn không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "寒い日は二枚使います。",
+          "hiragana": "さむいひはにまいつかいます。",
+          "romaji": "Samui hi wa nimai tsukaimasu.",
+          "english": "I use two on cold days.",
+          "vietnamese": "Ngày lạnh tôi dùng hai chiếc."
+        }
+      ]
+    },
+    {
+      "id": "N4-08-022",
+      "japanese": "枕",
+      "romaji": "makura",
+      "hiragana": "まくら",
+      "katakana": "マクラ",
+      "kanji": "枕",
+      "english": "pillow",
+      "vietnamese": "gối",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "枕が高すぎます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "枕の高さはちょうどいいですか。",
+          "hiragana": "まくらのたかさはちょうどいいですか。",
+          "romaji": "Makura no takasa wa choudo ii desu ka.",
+          "english": "Is the pillow height just right?",
+          "vietnamese": "Độ cao của gối vừa phải chứ?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "少し低いほうが好きです。",
+          "hiragana": "すこしひくいほうがすきです。",
+          "romaji": "Sukoshi hikui hou ga suki desu.",
+          "english": "I prefer it a little lower.",
+          "vietnamese": "Tôi thích gối thấp hơn một chút."
+        }
+      ]
+    },
+    {
+      "id": "N4-08-023",
+      "japanese": "掛け布団",
+      "romaji": "kakebuton",
+      "hiragana": "かけぶとん",
+      "katakana": "カケブトン",
+      "kanji": "掛け布団",
+      "english": "quilt; duvet",
+      "vietnamese": "chăn đắp",
+      "word_type": "noun",
+      "jlpt_level": "N4",
+      "usage_note": "掛け布団を新しくしました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "掛け布団を洗いたいです。",
+          "hiragana": "かけぶとんをあらいたいです。",
+          "romaji": "Kakebuton o araitai desu.",
+          "english": "I want to wash the quilt.",
+          "vietnamese": "Tôi muốn giặt chăn đắp."
+        },
+        {
+          "speaker": "B",
+          "japanese": "洗濯表示を確認しましょう。",
+          "hiragana": "せんたくひょうじをかくにんしましょう。",
+          "romaji": "Sentaku hyouji o kakunin shimashou.",
+          "english": "Let's check the care label.",
+          "vietnamese": "Chúng ta kiểm tra nhãn giặt nhé."
+        }
+      ]
+    },
+    {
+      "id": "N4-08-024",
+      "japanese": "収納",
+      "romaji": "shuunou",
+      "hiragana": "しゅうのう",
+      "katakana": "シュウノウ",
+      "kanji": "収納",
+      "english": "storage",
+      "vietnamese": "việc cất giữ; nơi lưu trữ",
+      "word_type": "noun; suru-verb",
+      "jlpt_level": "N4",
+      "usage_note": "季節の服を収納します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "季節の服をどこに収納しますか。",
+          "hiragana": "きせつのふくをどこにしゅうのうしますか。",
+          "romaji": "Kisetsu no fuku o doko ni shuunou shimasu ka.",
+          "english": "Where do you store seasonal clothes?",
+          "vietnamese": "Bạn cất quần áo theo mùa ở đâu?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "押し入れの上の段に入れます。",
+          "hiragana": "おしいれのうえのだんにいれます。",
+          "romaji": "Oshiire no ue no dan ni iremasu.",
+          "english": "I put them on the upper shelf of the closet.",
+          "vietnamese": "Tôi để ở ngăn trên của tủ âm tường."
+        }
+      ]
+    },
+    {
+      "id": "N4-08-025",
+      "japanese": "組み立てる",
+      "romaji": "kumitateru",
+      "hiragana": "くみたてる",
+      "katakana": "クミタテル",
+      "kanji": "組み立てる",
+      "english": "to assemble",
+      "vietnamese": "lắp ráp",
+      "word_type": "verb",
+      "jlpt_level": "N4",
+      "usage_note": "買った机を自分で組み立てます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この机は自分で組み立てましたか。",
+          "hiragana": "このつくえはじぶんでくみたてましたか。",
+          "romaji": "Kono tsukue wa jibun de kumitatemashita ka.",
+          "english": "Did you assemble this desk yourself?",
+          "vietnamese": "Bạn tự lắp chiếc bàn này à?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "説明書を見ながら組み立てました。",
+          "hiragana": "せつめいしょをみながらくみたてました。",
+          "romaji": "Setsumeisho o minagara kumitatemashita.",
+          "english": "I assembled it while following the instructions.",
+          "vietnamese": "Tôi vừa xem hướng dẫn vừa lắp."
+        }
+      ]
+    }
+  ]
+}

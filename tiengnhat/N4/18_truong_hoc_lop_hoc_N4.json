@@ -1,0 +1,784 @@
+{
+  "topic_number": 18,
+  "topic": "Trường học và lớp học",
+  "topic_slug": "truong_hoc_lop_hoc",
+  "jlpt_level": "N4",
+  "vocabulary_count": 25,
+  "vocabulary": [
+    {
+      "id": "N4-18-001",
+      "japanese": "学校",
+      "romaji": "gakkou",
+      "hiragana": "がっこう",
+      "katakana": "ガッコウ",
+      "kanji": "学校",
+      "english": "school",
+      "vietnamese": "trường học",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "毎朝八時に学校へ行きます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "毎朝八時に学校へ行きます。",
+          "hiragana": "まいあさはちじにがっこうへいきます。",
+          "romaji": "Maiasa hachiji ni gakkou e ikimasu.",
+          "english": "I go to school at eight every morning.",
+          "vietnamese": "Mỗi sáng tôi đến trường lúc tám giờ。"
+        },
+        {
+          "speaker": "B",
+          "japanese": "何時に授業が始まりますか。",
+          "hiragana": "なんじにじゅぎょうがはじまりますか。",
+          "romaji": "Nanji ni jugyou ga hajimarimasu ka.",
+          "english": "What time do classes start?",
+          "vietnamese": "Mấy giờ các tiết học bắt đầu?"
+        }
+      ]
+    },
+    {
+      "id": "N4-18-002",
+      "japanese": "小学校",
+      "romaji": "shougakkou",
+      "hiragana": "しょうがっこう",
+      "katakana": "ショウガッコウ",
+      "kanji": "小学校",
+      "english": "elementary school",
+      "vietnamese": "trường tiểu học",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "妹は近くの小学校に通っています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "妹は近くの小学校に通っています。",
+          "hiragana": "いもうとはちかくのしょうがっこうにかよっています。",
+          "romaji": "Imouto wa chikaku no shougakkou ni kayotte imasu.",
+          "english": "My younger sister attends a nearby elementary school.",
+          "vietnamese": "Em gái tôi học ở trường tiểu học gần nhà."
+        },
+        {
+          "speaker": "B",
+          "japanese": "毎日歩いて行くんですか。",
+          "hiragana": "まいにちあるいていくんですか。",
+          "romaji": "Mainichi aruite iku n desu ka.",
+          "english": "Does she walk there every day?",
+          "vietnamese": "Em ấy đi bộ đến trường mỗi ngày à?"
+        }
+      ]
+    },
+    {
+      "id": "N4-18-003",
+      "japanese": "中学校",
+      "romaji": "chuugakkou",
+      "hiragana": "ちゅうがっこう",
+      "katakana": "チュウガッコウ",
+      "kanji": "中学校",
+      "english": "junior high school",
+      "vietnamese": "trường trung học cơ sở",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "中学校の友達と久しぶりに会いました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "中学校の友達と久しぶりに会いました。",
+          "hiragana": "ちゅうがっこうのともだちとひさしぶりにあいました。",
+          "romaji": "Chuugakkou no tomodachi to hisashiburi ni aimashita.",
+          "english": "I met my junior high school friend after a long time.",
+          "vietnamese": "Tôi lâu rồi mới gặp lại bạn thời cấp hai."
+        },
+        {
+          "speaker": "B",
+          "japanese": "今も連絡を取っていますか。",
+          "hiragana": "いまもれんらくをとっていますか。",
+          "romaji": "Ima mo renraku o totte imasu ka.",
+          "english": "Do you still keep in touch?",
+          "vietnamese": "Bây giờ hai bạn vẫn liên lạc chứ?"
+        }
+      ]
+    },
+    {
+      "id": "N4-18-004",
+      "japanese": "高校",
+      "romaji": "koukou",
+      "hiragana": "こうこう",
+      "katakana": "コウコウ",
+      "kanji": "高校",
+      "english": "high school",
+      "vietnamese": "trường trung học phổ thông",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "高校ではテニス部に入っていました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "高校ではテニス部に入っていました。",
+          "hiragana": "こうこうではてにすぶにはいっていました。",
+          "romaji": "Koukou de wa tenisu-bu ni haitte imashita.",
+          "english": "I was in the tennis club in high school.",
+          "vietnamese": "Hồi cấp ba tôi tham gia câu lạc bộ quần vợt."
+        },
+        {
+          "speaker": "B",
+          "japanese": "大会にも出たんですか。",
+          "hiragana": "たいかいにもでたんですか。",
+          "romaji": "Taikai ni mo deta n desu ka.",
+          "english": "Did you take part in competitions too?",
+          "vietnamese": "Bạn cũng tham gia các giải đấu à?"
+        }
+      ]
+    },
+    {
+      "id": "N4-18-005",
+      "japanese": "大学",
+      "romaji": "daigaku",
+      "hiragana": "だいがく",
+      "katakana": "ダイガク",
+      "kanji": "大学",
+      "english": "university",
+      "vietnamese": "đại học",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "大学で日本語を専攻しています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "大学で日本語を専攻しています。",
+          "hiragana": "だいがくでにほんごをせんこうしています。",
+          "romaji": "Daigaku de nihongo o senkou shite imasu.",
+          "english": "I major in Japanese at university.",
+          "vietnamese": "Tôi học chuyên ngành tiếng Nhật ở đại học."
+        },
+        {
+          "speaker": "B",
+          "japanese": "卒業したら日本で働きたいですか。",
+          "hiragana": "そつぎょうしたらにほんではたらきたいですか。",
+          "romaji": "Sotsugyou shitara Nihon de hatarakitai desu ka.",
+          "english": "Do you want to work in Japan after graduation?",
+          "vietnamese": "Sau khi tốt nghiệp bạn muốn làm việc ở Nhật không?"
+        }
+      ]
+    },
+    {
+      "id": "N4-18-006",
+      "japanese": "教室",
+      "romaji": "kyoushitsu",
+      "hiragana": "きょうしつ",
+      "katakana": "キョウシツ",
+      "kanji": "教室",
+      "english": "classroom",
+      "vietnamese": "phòng học",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "教室の窓を開けてもいいですか。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "教室の窓を開けてもいいですか。",
+          "hiragana": "きょうしつのまどをあけてもいいですか。",
+          "romaji": "Kyoushitsu no mado o akete mo ii desu ka.",
+          "english": "May I open the classroom window?",
+          "vietnamese": "Tôi mở cửa sổ lớp học được không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、少し暑いですね。",
+          "hiragana": "はい、すこしあついですね。",
+          "romaji": "Hai, sukoshi atsui desu ne.",
+          "english": "Yes, it's a little hot.",
+          "vietnamese": "Được, trong này hơi nóng nhỉ."
+        }
+      ]
+    },
+    {
+      "id": "N4-18-007",
+      "japanese": "授業",
+      "romaji": "jugyou",
+      "hiragana": "じゅぎょう",
+      "katakana": "ジュギョウ",
+      "kanji": "授業",
+      "english": "class; lesson",
+      "vietnamese": "tiết học; buổi học",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "今日の授業は午後三時に終わります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今日の授業は午後三時に終わります。",
+          "hiragana": "きょうのじゅぎょうはごごさんじにおわります。",
+          "romaji": "Kyou no jugyou wa gogo sanji ni owarimasu.",
+          "english": "Today's class ends at 3 p.m.",
+          "vietnamese": "Buổi học hôm nay kết thúc lúc ba giờ chiều."
+        },
+        {
+          "speaker": "B",
+          "japanese": "その後、一緒に図書館へ行きませんか。",
+          "hiragana": "そのご、いっしょにとしょかんへいきませんか。",
+          "romaji": "Sono go, issho ni toshokan e ikimasen ka.",
+          "english": "Shall we go to the library together afterward?",
+          "vietnamese": "Sau đó chúng ta cùng đến thư viện nhé?"
+        }
+      ]
+    },
+    {
+      "id": "N4-18-008",
+      "japanese": "講義",
+      "romaji": "kougi",
+      "hiragana": "こうぎ",
+      "katakana": "コウギ",
+      "kanji": "講義",
+      "english": "lecture",
+      "vietnamese": "bài giảng",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "午後の講義は大切なので休めません。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "午後の講義は大切なので休めません。",
+          "hiragana": "ごごのこうぎはたいせつなのでやすめません。",
+          "romaji": "Gogo no kougi wa taisetsu na node yasumemasen.",
+          "english": "I can't miss the afternoon lecture because it's important.",
+          "vietnamese": "Tôi không thể nghỉ buổi giảng chiều vì nó quan trọng."
+        },
+        {
+          "speaker": "B",
+          "japanese": "先生はどんな話をしますか。",
+          "hiragana": "せんせいはどんなはなしをしますか。",
+          "romaji": "Sensei wa donna hanashi o shimasu ka.",
+          "english": "What will the teacher talk about?",
+          "vietnamese": "Thầy/cô sẽ nói về chủ đề gì?"
+        }
+      ]
+    },
+    {
+      "id": "N4-18-009",
+      "japanese": "休講",
+      "romaji": "kyuukou",
+      "hiragana": "きゅうこう",
+      "katakana": "キュウコウ",
+      "kanji": "休講",
+      "english": "class cancellation",
+      "vietnamese": "việc nghỉ tiết; hủy buổi học",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "先生の都合で今日の講義は休講です。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "先生の都合で今日の講義は休講です。",
+          "hiragana": "せんせいのつごうできょうのこうぎはきゅうこうです。",
+          "romaji": "Sensei no tsugou de kyou no kougi wa kyuukou desu.",
+          "english": "Today's lecture is canceled because of the teacher's circumstances.",
+          "vietnamese": "Buổi giảng hôm nay bị hủy do việc riêng của giảng viên."
+        },
+        {
+          "speaker": "B",
+          "japanese": "それなら図書館で勉強しましょう。",
+          "hiragana": "それならとしょかんでべんきょうしましょう。",
+          "romaji": "Sore nara toshokan de benkyou shimashou.",
+          "english": "Then let's study in the library.",
+          "vietnamese": "Vậy chúng ta học ở thư viện nhé."
+        }
+      ]
+    },
+    {
+      "id": "N4-18-010",
+      "japanese": "時間割",
+      "romaji": "jikanwari",
+      "hiragana": "じかんわり",
+      "katakana": "ジカンワリ",
+      "kanji": "時間割",
+      "english": "timetable; class schedule",
+      "vietnamese": "thời khóa biểu",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "新しい時間割を確認しました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "新しい時間割を確認しました。",
+          "hiragana": "あたらしいじかんわりをかくにんしました。",
+          "romaji": "Atarashii jikanwari o kakunin shimashita.",
+          "english": "I checked the new class schedule.",
+          "vietnamese": "Tôi đã kiểm tra thời khóa biểu mới."
+        },
+        {
+          "speaker": "B",
+          "japanese": "今日は何時間授業がありますか。",
+          "hiragana": "きょうはなんじかんじゅぎょうがありますか。",
+          "romaji": "Kyou wa nanjikan jugyou ga arimasu ka.",
+          "english": "How many class periods do you have today?",
+          "vietnamese": "Hôm nay bạn có mấy tiết học?"
+        }
+      ]
+    },
+    {
+      "id": "N4-18-011",
+      "japanese": "宿題",
+      "romaji": "shukudai",
+      "hiragana": "しゅくだい",
+      "katakana": "シュクダイ",
+      "kanji": "宿題",
+      "english": "homework",
+      "vietnamese": "bài tập về nhà",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "宿題を明日までに出してください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "宿題を明日までに出してください。",
+          "hiragana": "しゅくだいをあしたまでにだしてください。",
+          "romaji": "Shukudai o ashita made ni dashite kudasai.",
+          "english": "Please turn in your homework by tomorrow.",
+          "vietnamese": "Vui lòng nộp bài tập về nhà trước ngày mai."
+        },
+        {
+          "speaker": "B",
+          "japanese": "まだ半分しか終わっていません。",
+          "hiragana": "まだはんぶんしかおわっていません。",
+          "romaji": "Mada hanbun shika owatte imasen.",
+          "english": "I've only finished half of it.",
+          "vietnamese": "Tôi mới làm xong một nửa thôi."
+        }
+      ]
+    },
+    {
+      "id": "N4-18-012",
+      "japanese": "試験",
+      "romaji": "shiken",
+      "hiragana": "しけん",
+      "katakana": "シケン",
+      "kanji": "試験",
+      "english": "exam; test",
+      "vietnamese": "kỳ thi; bài kiểm tra",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "来週、日本語の試験があります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "来週、日本語の試験があります。",
+          "hiragana": "らいしゅう、にほんごのしけんがあります。",
+          "romaji": "Raishuu, nihongo no shiken ga arimasu.",
+          "english": "I have a Japanese exam next week.",
+          "vietnamese": "Tuần sau tôi có kỳ thi tiếng Nhật."
+        },
+        {
+          "speaker": "B",
+          "japanese": "準備は進んでいますか。",
+          "hiragana": "じゅんびはすすんでいますか。",
+          "romaji": "Junbi wa susunde imasu ka.",
+          "english": "Is your preparation going well?",
+          "vietnamese": "Bạn ôn tập đến đâu rồi?"
+        }
+      ]
+    },
+    {
+      "id": "N4-18-013",
+      "japanese": "試験問題",
+      "romaji": "shikenmondai",
+      "hiragana": "しけんもんだい",
+      "katakana": "シケンモンダイ",
+      "kanji": "試験問題",
+      "english": "exam question",
+      "vietnamese": "câu hỏi trong đề thi",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "この試験問題は少し難しいです。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この試験問題は少し難しいです。",
+          "hiragana": "このしけんもんだいはすこしむずかしいです。",
+          "romaji": "Kono shiken mondai wa sukoshi muzukashii desu.",
+          "english": "This exam question is a little difficult.",
+          "vietnamese": "Câu hỏi trong đề thi này hơi khó."
+        },
+        {
+          "speaker": "B",
+          "japanese": "一緒に考えてみましょう。",
+          "hiragana": "いっしょにかんがえてみましょう。",
+          "romaji": "Issho ni kangaete mimashou.",
+          "english": "Let's think it through together.",
+          "vietnamese": "Chúng ta cùng suy nghĩ thử nhé."
+        }
+      ]
+    },
+    {
+      "id": "N4-18-014",
+      "japanese": "成績",
+      "romaji": "seiseki",
+      "hiragana": "せいせき",
+      "katakana": "セイセキ",
+      "kanji": "成績",
+      "english": "grades; academic results",
+      "vietnamese": "thành tích học tập; điểm số",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "今学期の成績が発表されました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今学期の成績が発表されました。",
+          "hiragana": "こんがっきのせいせきがはっぴょうされました。",
+          "romaji": "Kongakki no seiseki ga happyou saremashita.",
+          "english": "This semester's grades have been announced.",
+          "vietnamese": "Điểm số học kỳ này đã được công bố."
+        },
+        {
+          "speaker": "B",
+          "japanese": "結果はどうでしたか。",
+          "hiragana": "けっかはどうでしたか。",
+          "romaji": "Kekka wa dou deshita ka.",
+          "english": "How were your results?",
+          "vietnamese": "Kết quả thế nào?"
+        }
+      ]
+    },
+    {
+      "id": "N4-18-015",
+      "japanese": "合格",
+      "romaji": "goukaku",
+      "hiragana": "ごうかく",
+      "katakana": "ゴウカク",
+      "kanji": "合格",
+      "english": "passing; success in an exam",
+      "vietnamese": "đỗ; trúng tuyển",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "試験に合格して本当にうれしいです。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "試験に合格して本当にうれしいです。",
+          "hiragana": "しけんにごうかくしてほんとうにうれしいです。",
+          "romaji": "Shiken ni goukaku shite hontou ni ureshii desu.",
+          "english": "I'm really happy I passed the exam.",
+          "vietnamese": "Tôi rất vui vì đã đỗ kỳ thi."
+        },
+        {
+          "speaker": "B",
+          "japanese": "毎日よく勉強していましたね。",
+          "hiragana": "まいにちよくべんきょうしていましたね。",
+          "romaji": "Mainichi yoku benkyou shite imashita ne.",
+          "english": "You studied hard every day.",
+          "vietnamese": "Ngày nào bạn cũng chăm chỉ học mà."
+        }
+      ]
+    },
+    {
+      "id": "N4-18-016",
+      "japanese": "不合格",
+      "romaji": "fugoukaku",
+      "hiragana": "ふごうかく",
+      "katakana": "フゴウカク",
+      "kanji": "不合格",
+      "english": "failure; not passing",
+      "vietnamese": "trượt; không đạt",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "残念ですが、今回は不合格でした。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "残念ですが、今回は不合格でした。",
+          "hiragana": "ざんねんですが、こんかいはふごうかくでした。",
+          "romaji": "Zannen desu ga, konkai wa fugoukaku deshita.",
+          "english": "Unfortunately, I didn't pass this time.",
+          "vietnamese": "Đáng tiếc là lần này tôi đã trượt."
+        },
+        {
+          "speaker": "B",
+          "japanese": "次の試験に向けて頑張りましょう。",
+          "hiragana": "つぎのしけんにむけてがんばりましょう。",
+          "romaji": "Tsugi no shiken ni mukete ganbarimashou.",
+          "english": "Let's work hard for the next exam.",
+          "vietnamese": "Hãy cố gắng cho kỳ thi tiếp theo nhé."
+        }
+      ]
+    },
+    {
+      "id": "N4-18-017",
+      "japanese": "出席",
+      "romaji": "shusseki",
+      "hiragana": "しゅっせき",
+      "katakana": "シュッセキ",
+      "kanji": "出席",
+      "english": "attendance; being present",
+      "vietnamese": "sự có mặt; điểm danh",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "授業には毎回出席しています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "授業には毎回出席しています。",
+          "hiragana": "じゅぎょうにはまいかいしゅっせきしています。",
+          "romaji": "Jugyou ni wa maikai shusseki shite imasu.",
+          "english": "I attend every class.",
+          "vietnamese": "Tôi tham dự mọi buổi học."
+        },
+        {
+          "speaker": "B",
+          "japanese": "まじめに取り組んでいますね。",
+          "hiragana": "まじめにとりくんでいますね。",
+          "romaji": "Majime ni torikunde imasu ne.",
+          "english": "You're taking your studies seriously.",
+          "vietnamese": "Bạn học hành nghiêm túc thật đấy."
+        }
+      ]
+    },
+    {
+      "id": "N4-18-018",
+      "japanese": "欠席",
+      "romaji": "kesseki",
+      "hiragana": "けっせき",
+      "katakana": "ケッセキ",
+      "kanji": "欠席",
+      "english": "absence",
+      "vietnamese": "sự vắng mặt; nghỉ học",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "風邪で授業を欠席しました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "風邪で授業を欠席しました。",
+          "hiragana": "かぜでじゅぎょうをけっせきしました。",
+          "romaji": "Kaze de jugyou o kesseki shimashita.",
+          "english": "I was absent from class because of a cold.",
+          "vietnamese": "Tôi nghỉ học vì bị cảm."
+        },
+        {
+          "speaker": "B",
+          "japanese": "もう体調はよくなりましたか。",
+          "hiragana": "もうたいちょうはよくなりましたか。",
+          "romaji": "Mou taichou wa yoku narimashita ka.",
+          "english": "Are you feeling better now?",
+          "vietnamese": "Bây giờ bạn khỏe hơn chưa?"
+        }
+      ]
+    },
+    {
+      "id": "N4-18-019",
+      "japanese": "遅刻",
+      "romaji": "chikoku",
+      "hiragana": "ちこく",
+      "katakana": "チコク",
+      "kanji": "遅刻",
+      "english": "lateness; being late",
+      "vietnamese": "sự đi muộn",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "電車が遅れて授業に遅刻しました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "電車が遅れて授業に遅刻しました。",
+          "hiragana": "でんしゃがおくれてじゅぎょうにちこくしました。",
+          "romaji": "Densha ga okurete jugyou ni chikoku shimashita.",
+          "english": "The train was delayed, so I was late for class.",
+          "vietnamese": "Tàu bị trễ nên tôi đến lớp muộn."
+        },
+        {
+          "speaker": "B",
+          "japanese": "先生に理由を説明しましたか。",
+          "hiragana": "せんせいにりゆうをせつめいしましたか。",
+          "romaji": "Sensei ni riyuu o setsumei shimashita ka.",
+          "english": "Did you explain the reason to the teacher?",
+          "vietnamese": "Bạn đã giải thích lý do với giáo viên chưa?"
+        }
+      ]
+    },
+    {
+      "id": "N4-18-020",
+      "japanese": "先生",
+      "romaji": "sensei",
+      "hiragana": "せんせい",
+      "katakana": "センセイ",
+      "kanji": "先生",
+      "english": "teacher; instructor",
+      "vietnamese": "giáo viên; thầy cô",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "先生に質問してもいいですか。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "先生に質問してもいいですか。",
+          "hiragana": "せんせいにしつもんしてもいいですか。",
+          "romaji": "Sensei ni shitsumon shite mo ii desu ka.",
+          "english": "May I ask the teacher a question?",
+          "vietnamese": "Tôi có thể hỏi giáo viên một câu không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "もちろんです。何でも聞いてください。",
+          "hiragana": "もちろんです。なんでもきいてください。",
+          "romaji": "Mochiron desu. Nan demo kiite kudasai.",
+          "english": "Of course. Ask anything.",
+          "vietnamese": "Tất nhiên. Em cứ hỏi nhé."
+        }
+      ]
+    },
+    {
+      "id": "N4-18-021",
+      "japanese": "教授",
+      "romaji": "kyouju",
+      "hiragana": "きょうじゅ",
+      "katakana": "キョウジュ",
+      "kanji": "教授",
+      "english": "professor",
+      "vietnamese": "giáo sư",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "大学の教授が新しい研究を発表しました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "大学の教授が新しい研究を発表しました。",
+          "hiragana": "だいがくのきょうじゅがあたらしいけんきゅうをはっぴょうしました。",
+          "romaji": "Daigaku no kyouju ga atarashii kenkyuu o happyou shimashita.",
+          "english": "A university professor presented new research.",
+          "vietnamese": "Giáo sư đại học đã công bố nghiên cứu mới."
+        },
+        {
+          "speaker": "B",
+          "japanese": "どんな研究ですか。",
+          "hiragana": "どんなけんきゅうですか。",
+          "romaji": "Donna kenkyuu desu ka.",
+          "english": "What kind of research is it?",
+          "vietnamese": "Đó là nghiên cứu về lĩnh vực gì?"
+        }
+      ]
+    },
+    {
+      "id": "N4-18-022",
+      "japanese": "学生",
+      "romaji": "gakusei",
+      "hiragana": "がくせい",
+      "katakana": "ガクセイ",
+      "kanji": "学生",
+      "english": "student",
+      "vietnamese": "học sinh; sinh viên",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "学生証を毎日持ってきてください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "学生証を毎日持ってきてください。",
+          "hiragana": "がくせいしょうをまいにちもってきてください。",
+          "romaji": "Gakuseishou o mainichi motte kite kudasai.",
+          "english": "Please bring your student ID every day.",
+          "vietnamese": "Vui lòng mang thẻ sinh viên mỗi ngày."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、忘れないようにします。",
+          "hiragana": "はい、わすれないようにします。",
+          "romaji": "Hai, wasurenai you ni shimasu.",
+          "english": "Okay, I'll make sure not to forget.",
+          "vietnamese": "Vâng, tôi sẽ cố không quên."
+        }
+      ]
+    },
+    {
+      "id": "N4-18-023",
+      "japanese": "留学生",
+      "romaji": "ryuugakusei",
+      "hiragana": "りゅうがくせい",
+      "katakana": "リュウガクセイ",
+      "kanji": "留学生",
+      "english": "international student",
+      "vietnamese": "du học sinh",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "クラスには留学生が十人います。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "クラスには留学生が十人います。",
+          "hiragana": "くらすにはりゅうがくせいがじゅうにんいます。",
+          "romaji": "Kurasu ni wa ryuugakusei ga juunin imasu.",
+          "english": "There are ten international students in the class.",
+          "vietnamese": "Lớp có mười du học sinh."
+        },
+        {
+          "speaker": "B",
+          "japanese": "いろいろな国から来ていますか。",
+          "hiragana": "いろいろなくにからきていますか。",
+          "romaji": "Iroiro na kuni kara kite imasu ka.",
+          "english": "Do they come from various countries?",
+          "vietnamese": "Họ đến từ nhiều quốc gia khác nhau à?"
+        }
+      ]
+    },
+    {
+      "id": "N4-18-024",
+      "japanese": "教科書",
+      "romaji": "kyoukasho",
+      "hiragana": "きょうかしょ",
+      "katakana": "キョウカショ",
+      "kanji": "教科書",
+      "english": "textbook",
+      "vietnamese": "sách giáo khoa",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "教科書の三十ページを開いてください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "教科書の三十ページを開いてください。",
+          "hiragana": "きょうかしょのさんじゅっぺーじをひらいてください。",
+          "romaji": "Kyoukasho no sanjuu peeji o hiraite kudasai.",
+          "english": "Please open your textbook to page thirty.",
+          "vietnamese": "Vui lòng mở sách giáo khoa trang ba mươi."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、開きました。",
+          "hiragana": "はい、ひらきました。",
+          "romaji": "Hai, hirakimashita.",
+          "english": "Okay, I've opened it.",
+          "vietnamese": "Vâng, tôi mở rồi."
+        }
+      ]
+    },
+    {
+      "id": "N4-18-025",
+      "japanese": "ノート",
+      "romaji": "nooto",
+      "hiragana": "のーと",
+      "katakana": "ノート",
+      "kanji": "ノート",
+      "english": "notebook",
+      "vietnamese": "vở ghi chép",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "授業の内容をノートに書きました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "授業の内容をノートに書きました。",
+          "hiragana": "じゅぎょうのないようをのーとにかきました。",
+          "romaji": "Jugyou no naiyou o nooto ni kakimashita.",
+          "english": "I wrote the lesson content in my notebook.",
+          "vietnamese": "Tôi đã ghi nội dung bài học vào vở."
+        },
+        {
+          "speaker": "B",
+          "japanese": "後で見せてもらえますか。",
+          "hiragana": "あとでみせてもらえますか。",
+          "romaji": "Ato de misete moraemasu ka.",
+          "english": "Can I see it later?",
+          "vietnamese": "Lát nữa bạn cho tôi xem được không?"
+        }
+      ]
+    }
+  ]
+}

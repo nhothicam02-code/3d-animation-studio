@@ -1,0 +1,784 @@
+{
+  "topic_number": 15,
+  "topic": "Địa điểm và phương hướng",
+  "topic_slug": "dia_diem_phuong_huong",
+  "jlpt_level": "N4",
+  "vocabulary_count": 25,
+  "vocabulary": [
+    {
+      "id": "N4-15-001",
+      "japanese": "交差点",
+      "romaji": "kousaten",
+      "hiragana": "こうさてん",
+      "katakana": "コウサテン",
+      "kanji": "交差点",
+      "english": "intersection",
+      "vietnamese": "ngã tư; giao lộ",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "次の交差点を右に曲がってください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "次の交差点を右に曲がってください。",
+          "romaji": "つぎのこうさてんをみぎにまがってください。",
+          "hiragana": "つぎのこうさてんをみぎにまがってください。",
+          "english": "Tsugi no kousaten o migi ni magatte kudasai.",
+          "vietnamese": "Please turn right at the next intersection."
+        },
+        {
+          "speaker": "B",
+          "japanese": "次の交差点を右に曲がってください。",
+          "romaji": "kousaten",
+          "hiragana": "こうさてん",
+          "english": "intersection",
+          "vietnamese": "ngã tư; giao lộ"
+        }
+      ]
+    },
+    {
+      "id": "N4-15-002",
+      "japanese": "信号",
+      "romaji": "shingou",
+      "hiragana": "しんごう",
+      "katakana": "シンゴウ",
+      "kanji": "信号",
+      "english": "traffic light; signal",
+      "vietnamese": "đèn giao thông",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "信号が青になってから渡りましょう。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "信号が青になってから渡りましょう。",
+          "romaji": "しんごうがあおになってからわたりましょう。",
+          "hiragana": "しんごうがあおになってからわたりましょう。",
+          "english": "Shingou ga ao ni natte kara watarimashou.",
+          "vietnamese": "Let's cross after the light turns green."
+        },
+        {
+          "speaker": "B",
+          "japanese": "信号が青になってから渡りましょう。",
+          "romaji": "shingou",
+          "hiragana": "しんごう",
+          "english": "traffic light; signal",
+          "vietnamese": "đèn giao thông"
+        }
+      ]
+    },
+    {
+      "id": "N4-15-003",
+      "japanese": "横断歩道",
+      "romaji": "oudanhodou",
+      "hiragana": "おうだんほどう",
+      "katakana": "オウダンホドウ",
+      "kanji": "横断歩道",
+      "english": "pedestrian crossing",
+      "vietnamese": "vạch sang đường",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "横断歩道を渡ってください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "横断歩道を渡ってください。",
+          "romaji": "おうだんほどうをわたってください。",
+          "hiragana": "おうだんほどうをわたってください。",
+          "english": "Oudanhodou o watatte kudasai.",
+          "vietnamese": "Please cross at the pedestrian crossing."
+        },
+        {
+          "speaker": "B",
+          "japanese": "横断歩道を渡ってください。",
+          "romaji": "oudanhodou",
+          "hiragana": "おうだんほどう",
+          "english": "pedestrian crossing",
+          "vietnamese": "vạch sang đường"
+        }
+      ]
+    },
+    {
+      "id": "N4-15-004",
+      "japanese": "歩道",
+      "romaji": "hodou",
+      "hiragana": "ほどう",
+      "katakana": "ホドウ",
+      "kanji": "歩道",
+      "english": "sidewalk",
+      "vietnamese": "vỉa hè",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "歩道を歩くときは気をつけてください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "歩道を歩くときは気をつけてください。",
+          "romaji": "ほどうをあるくときはきをつけてください。",
+          "hiragana": "ほどうをあるくときはきをつけてください。",
+          "english": "Hodou o aruku toki wa ki o tsukete kudasai.",
+          "vietnamese": "Be careful when walking on the sidewalk."
+        },
+        {
+          "speaker": "B",
+          "japanese": "歩道を歩くときは気をつけてください。",
+          "romaji": "hodou",
+          "hiragana": "ほどう",
+          "english": "sidewalk",
+          "vietnamese": "vỉa hè"
+        }
+      ]
+    },
+    {
+      "id": "N4-15-005",
+      "japanese": "交番",
+      "romaji": "kouban",
+      "hiragana": "こうばん",
+      "katakana": "コウバン",
+      "kanji": "交番",
+      "english": "police box",
+      "vietnamese": "đồn cảnh sát nhỏ",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "道に迷ったので交番で聞きました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "道に迷ったので交番で聞きました。",
+          "romaji": "みちにまよったのでこうばんでききました。",
+          "hiragana": "みちにまよったのでこうばんでききました。",
+          "english": "Michi ni mayotta node kouban de kikimashita.",
+          "vietnamese": "I got lost, so I asked at the police box."
+        },
+        {
+          "speaker": "B",
+          "japanese": "道に迷ったので交番で聞きました。",
+          "romaji": "kouban",
+          "hiragana": "こうばん",
+          "english": "police box",
+          "vietnamese": "đồn cảnh sát nhỏ"
+        }
+      ]
+    },
+    {
+      "id": "N4-15-006",
+      "japanese": "市役所",
+      "romaji": "shiyakusho",
+      "hiragana": "しやくしょ",
+      "katakana": "シヤクショ",
+      "kanji": "市役所",
+      "english": "city hall",
+      "vietnamese": "tòa thị chính",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "住所の手続きで市役所へ行きます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "住所の手続きで市役所へ行きます。",
+          "romaji": "じゅうしょのてつづきでしやくしょへいきます。",
+          "hiragana": "じゅうしょのてつづきでしやくしょへいきます。",
+          "english": "Juusho no tetsuzuki de shiyakusho e ikimasu.",
+          "vietnamese": "I'm going to city hall for an address procedure."
+        },
+        {
+          "speaker": "B",
+          "japanese": "住所の手続きで市役所へ行きます。",
+          "romaji": "shiyakusho",
+          "hiragana": "しやくしょ",
+          "english": "city hall",
+          "vietnamese": "tòa thị chính"
+        }
+      ]
+    },
+    {
+      "id": "N4-15-007",
+      "japanese": "郵便局",
+      "romaji": "yuubinkyoku",
+      "hiragana": "ゆうびんきょく",
+      "katakana": "ユウビンキョク",
+      "kanji": "郵便局",
+      "english": "post office",
+      "vietnamese": "bưu điện",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "郵便局は銀行の隣にあります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "郵便局は銀行の隣にあります。",
+          "romaji": "ゆうびんきょくはぎんこうのとなりにあります。",
+          "hiragana": "ゆうびんきょくはぎんこうのとなりにあります。",
+          "english": "Yuubinkyoku wa ginkou no tonari ni arimasu.",
+          "vietnamese": "The post office is next to the bank."
+        },
+        {
+          "speaker": "B",
+          "japanese": "郵便局は銀行の隣にあります。",
+          "romaji": "yuubinkyoku",
+          "hiragana": "ゆうびんきょく",
+          "english": "post office",
+          "vietnamese": "bưu điện"
+        }
+      ]
+    },
+    {
+      "id": "N4-15-008",
+      "japanese": "図書館",
+      "romaji": "toshokan",
+      "hiragana": "としょかん",
+      "katakana": "トショカン",
+      "kanji": "図書館",
+      "english": "library",
+      "vietnamese": "thư viện",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "図書館で静かに勉強しました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "図書館で静かに勉強しました。",
+          "romaji": "としょかんでしずかにべんきょうしました。",
+          "hiragana": "としょかんでしずかにべんきょうしました。",
+          "english": "Toshokan de shizuka ni benkyou shimashita.",
+          "vietnamese": "I studied quietly at the library."
+        },
+        {
+          "speaker": "B",
+          "japanese": "図書館で静かに勉強しました。",
+          "romaji": "toshokan",
+          "hiragana": "としょかん",
+          "english": "library",
+          "vietnamese": "thư viện"
+        }
+      ]
+    },
+    {
+      "id": "N4-15-009",
+      "japanese": "美術館",
+      "romaji": "bijutsukan",
+      "hiragana": "びじゅつかん",
+      "katakana": "ビジュツカン",
+      "kanji": "美術館",
+      "english": "art museum",
+      "vietnamese": "bảo tàng mỹ thuật",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "週末に美術館を見学します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "週末に美術館を見学します。",
+          "romaji": "しゅうまつにびじゅつかんをけんがくします。",
+          "hiragana": "しゅうまつにびじゅつかんをけんがくします。",
+          "english": "Shuumatsu ni bijutsukan o kengaku shimasu.",
+          "vietnamese": "I'll visit the art museum this weekend."
+        },
+        {
+          "speaker": "B",
+          "japanese": "週末に美術館を見学します。",
+          "romaji": "bijutsukan",
+          "hiragana": "びじゅつかん",
+          "english": "art museum",
+          "vietnamese": "bảo tàng mỹ thuật"
+        }
+      ]
+    },
+    {
+      "id": "N4-15-010",
+      "japanese": "博物館",
+      "romaji": "hakubutsukan",
+      "hiragana": "はくぶつかん",
+      "katakana": "ハクブツカン",
+      "kanji": "博物館",
+      "english": "museum",
+      "vietnamese": "bảo tàng",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "この博物館には古い道具が展示されています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この博物館には古い道具が展示されています。",
+          "romaji": "このはくぶつかんにはふるいどうぐがてんじされています。",
+          "hiragana": "このはくぶつかんにはふるいどうぐがてんじされています。",
+          "english": "Kono hakubutsukan ni wa furui dougu ga tenji sarete imasu.",
+          "vietnamese": "Old tools are exhibited in this museum."
+        },
+        {
+          "speaker": "B",
+          "japanese": "この博物館には古い道具が展示されています。",
+          "romaji": "hakubutsukan",
+          "hiragana": "はくぶつかん",
+          "english": "museum",
+          "vietnamese": "bảo tàng"
+        }
+      ]
+    },
+    {
+      "id": "N4-15-011",
+      "japanese": "体育館",
+      "romaji": "taiikukan",
+      "hiragana": "たいいくかん",
+      "katakana": "タイイクカン",
+      "kanji": "体育館",
+      "english": "gymnasium",
+      "vietnamese": "nhà thi đấu; phòng thể dục",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "雨なので体育館で練習します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "雨なので体育館で練習します。",
+          "romaji": "あめなのでたいいくかんでれんしゅうします。",
+          "hiragana": "あめなのでたいいくかんでれんしゅうします。",
+          "english": "Ame na node taiikukan de renshuu shimasu.",
+          "vietnamese": "It's raining, so we'll practice in the gymnasium."
+        },
+        {
+          "speaker": "B",
+          "japanese": "雨なので体育館で練習します。",
+          "romaji": "taiikukan",
+          "hiragana": "たいいくかん",
+          "english": "gymnasium",
+          "vietnamese": "nhà thi đấu; phòng thể dục"
+        }
+      ]
+    },
+    {
+      "id": "N4-15-012",
+      "japanese": "市内",
+      "romaji": "shinai",
+      "hiragana": "しない",
+      "katakana": "シナイ",
+      "kanji": "市内",
+      "english": "within the city",
+      "vietnamese": "trong thành phố",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "市内を走るバスに乗りました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "市内を走るバスに乗りました。",
+          "romaji": "しないをはしるばすにのりました。",
+          "hiragana": "しないをはしるばすにのりました。",
+          "english": "Shinai o hashiru basu ni norimashita.",
+          "vietnamese": "I took a bus that runs within the city."
+        },
+        {
+          "speaker": "B",
+          "japanese": "市内を走るバスに乗りました。",
+          "romaji": "shinai",
+          "hiragana": "しない",
+          "english": "within the city",
+          "vietnamese": "trong thành phố"
+        }
+      ]
+    },
+    {
+      "id": "N4-15-013",
+      "japanese": "郊外",
+      "romaji": "kougai",
+      "hiragana": "こうがい",
+      "katakana": "コウガイ",
+      "kanji": "郊外",
+      "english": "suburbs; outskirts",
+      "vietnamese": "vùng ngoại ô",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "郊外に静かな公園があります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "郊外に静かな公園があります。",
+          "romaji": "こうがいにしずかなこうえんがあります。",
+          "hiragana": "こうがいにしずかなこうえんがあります。",
+          "english": "Kougai ni shizuka na kouen ga arimasu.",
+          "vietnamese": "There is a quiet park in the suburbs."
+        },
+        {
+          "speaker": "B",
+          "japanese": "郊外に静かな公園があります。",
+          "romaji": "kougai",
+          "hiragana": "こうがい",
+          "english": "suburbs; outskirts",
+          "vietnamese": "vùng ngoại ô"
+        }
+      ]
+    },
+    {
+      "id": "N4-15-014",
+      "japanese": "中心",
+      "romaji": "chuushin",
+      "hiragana": "ちゅうしん",
+      "katakana": "チュウシン",
+      "kanji": "中心",
+      "english": "center; central area",
+      "vietnamese": "trung tâm",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "駅は町の中心にあります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "駅は町の中心にあります。",
+          "romaji": "えきはまちのちゅうしんにあります。",
+          "hiragana": "えきはまちのちゅうしんにあります。",
+          "english": "Eki wa machi no chuushin ni arimasu.",
+          "vietnamese": "The station is in the center of town."
+        },
+        {
+          "speaker": "B",
+          "japanese": "駅は町の中心にあります。",
+          "romaji": "chuushin",
+          "hiragana": "ちゅうしん",
+          "english": "center; central area",
+          "vietnamese": "trung tâm"
+        }
+      ]
+    },
+    {
+      "id": "N4-15-015",
+      "japanese": "周辺",
+      "romaji": "shuuhen",
+      "hiragana": "しゅうへん",
+      "katakana": "シュウヘン",
+      "kanji": "周辺",
+      "english": "surrounding area",
+      "vietnamese": "khu vực xung quanh",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "駅周辺には店がたくさんあります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "駅周辺には店がたくさんあります。",
+          "romaji": "えきしゅうへんにはみせがたくさんあります。",
+          "hiragana": "えきしゅうへんにはみせがたくさんあります。",
+          "english": "Eki shuuhen ni wa mise ga takusan arimasu.",
+          "vietnamese": "There are many shops around the station."
+        },
+        {
+          "speaker": "B",
+          "japanese": "駅周辺には店がたくさんあります。",
+          "romaji": "shuuhen",
+          "hiragana": "しゅうへん",
+          "english": "surrounding area",
+          "vietnamese": "khu vực xung quanh"
+        }
+      ]
+    },
+    {
+      "id": "N4-15-016",
+      "japanese": "向かい",
+      "romaji": "mukai",
+      "hiragana": "むかい",
+      "katakana": "ムカイ",
+      "kanji": "向かい",
+      "english": "opposite; across from",
+      "vietnamese": "đối diện",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "銀行の向かいに郵便局があります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "銀行の向かいに郵便局があります。",
+          "romaji": "ぎんこうのむかいにゆうびんきょくがあります。",
+          "hiragana": "ぎんこうのむかいにゆうびんきょくがあります。",
+          "english": "Ginkou no mukai ni yuubinkyoku ga arimasu.",
+          "vietnamese": "The post office is across from the bank."
+        },
+        {
+          "speaker": "B",
+          "japanese": "銀行の向かいに郵便局があります。",
+          "romaji": "mukai",
+          "hiragana": "むかい",
+          "english": "opposite; across from",
+          "vietnamese": "đối diện"
+        }
+      ]
+    },
+    {
+      "id": "N4-15-017",
+      "japanese": "斜め前",
+      "romaji": "naname mae",
+      "hiragana": "ななめまえ",
+      "katakana": "ナナメマエ",
+      "kanji": "斜め前",
+      "english": "diagonally in front",
+      "vietnamese": "chéo phía trước",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "店は駅の斜め前にあります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "店は駅の斜め前にあります。",
+          "romaji": "みせはえきのななめまえにあります。",
+          "hiragana": "みせはえきのななめまえにあります。",
+          "english": "Mise wa eki no naname mae ni arimasu.",
+          "vietnamese": "The shop is diagonally in front of the station."
+        },
+        {
+          "speaker": "B",
+          "japanese": "店は駅の斜め前にあります。",
+          "romaji": "naname mae",
+          "hiragana": "ななめまえ",
+          "english": "diagonally in front",
+          "vietnamese": "chéo phía trước"
+        }
+      ]
+    },
+    {
+      "id": "N4-15-018",
+      "japanese": "突き当たり",
+      "romaji": "tsukiatari",
+      "hiragana": "つきあたり",
+      "katakana": "ツキアタリ",
+      "kanji": "突き当たり",
+      "english": "end of the street; dead end",
+      "vietnamese": "cuối đường; chỗ cụt",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "この道の突き当たりを左に曲がります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この道の突き当たりを左に曲がります。",
+          "romaji": "このみちのつきあたりをひだりにまがります。",
+          "hiragana": "このみちのつきあたりをひだりにまがります。",
+          "english": "Kono michi no tsukiatari o hidari ni magarimasu.",
+          "vietnamese": "Turn left at the end of this road."
+        },
+        {
+          "speaker": "B",
+          "japanese": "この道の突き当たりを左に曲がります。",
+          "romaji": "tsukiatari",
+          "hiragana": "つきあたり",
+          "english": "end of the street; dead end",
+          "vietnamese": "cuối đường; chỗ cụt"
+        }
+      ]
+    },
+    {
+      "id": "N4-15-019",
+      "japanese": "近道",
+      "romaji": "chikamichi",
+      "hiragana": "ちかみち",
+      "katakana": "チカミチ",
+      "kanji": "近道",
+      "english": "shortcut",
+      "vietnamese": "đường tắt",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "駅までの近道を知っていますか。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "駅までの近道を知っていますか。",
+          "romaji": "えきまでのちかみちをしっていますか。",
+          "hiragana": "えきまでのちかみちをしっていますか。",
+          "english": "Eki made no chikamichi o shitte imasu ka.",
+          "vietnamese": "Do you know a shortcut to the station?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "駅までの近道を知っていますか。",
+          "romaji": "chikamichi",
+          "hiragana": "ちかみち",
+          "english": "shortcut",
+          "vietnamese": "đường tắt"
+        }
+      ]
+    },
+    {
+      "id": "N4-15-020",
+      "japanese": "遠回り",
+      "romaji": "toomawari",
+      "hiragana": "とおまわり",
+      "katakana": "トオマワリ",
+      "kanji": "遠回り",
+      "english": "detour; taking a longer route",
+      "vietnamese": "đi đường vòng",
+      "word_type": "名詞・する動詞",
+      "jlpt_level": "N4",
+      "usage_note": "工事中なので遠回りしました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "工事中なので遠回りしました。",
+          "romaji": "こうじちゅうなのでとおまわりしました。",
+          "hiragana": "こうじちゅうなのでとおまわりしました。",
+          "english": "Koujichuu na node toomawari shimashita.",
+          "vietnamese": "I took a detour because of construction."
+        },
+        {
+          "speaker": "B",
+          "japanese": "工事中なので遠回りしました。",
+          "romaji": "toomawari",
+          "hiragana": "とおまわり",
+          "english": "detour; taking a longer route",
+          "vietnamese": "đi đường vòng"
+        }
+      ]
+    },
+    {
+      "id": "N4-15-021",
+      "japanese": "方向",
+      "romaji": "houkou",
+      "hiragana": "ほうこう",
+      "katakana": "ホウコウ",
+      "kanji": "方向",
+      "english": "direction",
+      "vietnamese": "phương hướng",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "駅の方向へまっすぐ進んでください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "駅の方向へまっすぐ進んでください。",
+          "romaji": "えきのほうこうへまっすぐすすんでください。",
+          "hiragana": "えきのほうこうへまっすぐすすんでください。",
+          "english": "Eki no houkou e massugu susunde kudasai.",
+          "vietnamese": "Please go straight in the direction of the station."
+        },
+        {
+          "speaker": "B",
+          "japanese": "駅の方向へまっすぐ進んでください。",
+          "romaji": "houkou",
+          "hiragana": "ほうこう",
+          "english": "direction",
+          "vietnamese": "phương hướng"
+        }
+      ]
+    },
+    {
+      "id": "N4-15-022",
+      "japanese": "距離",
+      "romaji": "kyori",
+      "hiragana": "きょり",
+      "katakana": "キョリ",
+      "kanji": "距離",
+      "english": "distance",
+      "vietnamese": "khoảng cách",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "ここから駅までの距離は二キロです。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "ここから駅までの距離は二キロです。",
+          "romaji": "ここからえきまでのきょりはにきろです。",
+          "hiragana": "ここからえきまでのきょりはにきろです。",
+          "english": "Koko kara eki made no kyori wa ni-kiro desu.",
+          "vietnamese": "The distance from here to the station is two kilometers."
+        },
+        {
+          "speaker": "B",
+          "japanese": "ここから駅までの距離は二キロです。",
+          "romaji": "kyori",
+          "hiragana": "きょり",
+          "english": "distance",
+          "vietnamese": "khoảng cách"
+        }
+      ]
+    },
+    {
+      "id": "N4-15-023",
+      "japanese": "位置",
+      "romaji": "ichi",
+      "hiragana": "いち",
+      "katakana": "イチ",
+      "kanji": "位置",
+      "english": "position; location",
+      "vietnamese": "vị trí",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "地図で現在の位置を確認します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "地図で現在の位置を確認します。",
+          "romaji": "ちずでげんざいのいちをかくにんします。",
+          "hiragana": "ちずでげんざいのいちをかくにんします。",
+          "english": "Chizu de genzai no ichi o kakunin shimasu.",
+          "vietnamese": "I'll check my current location on the map."
+        },
+        {
+          "speaker": "B",
+          "japanese": "地図で現在の位置を確認します。",
+          "romaji": "ichi",
+          "hiragana": "いち",
+          "english": "position; location",
+          "vietnamese": "vị trí"
+        }
+      ]
+    },
+    {
+      "id": "N4-15-024",
+      "japanese": "通り",
+      "romaji": "toori",
+      "hiragana": "とおり",
+      "katakana": "トオリ",
+      "kanji": "通り",
+      "english": "street; avenue",
+      "vietnamese": "con phố; đại lộ",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "この通りをまっすぐ行くと駅があります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この通りをまっすぐ行くと駅があります。",
+          "romaji": "このとおりをまっすぐいくとえきがあります。",
+          "hiragana": "このとおりをまっすぐいくとえきがあります。",
+          "english": "Kono toori o massugu iku to eki ga arimasu.",
+          "vietnamese": "If you go straight along this street, you'll find the station."
+        },
+        {
+          "speaker": "B",
+          "japanese": "この通りをまっすぐ行くと駅があります。",
+          "romaji": "toori",
+          "hiragana": "とおり",
+          "english": "street; avenue",
+          "vietnamese": "con phố; đại lộ"
+        }
+      ]
+    },
+    {
+      "id": "N4-15-025",
+      "japanese": "曲がり角",
+      "romaji": "magarikado",
+      "hiragana": "まがりかど",
+      "katakana": "マガリカド",
+      "kanji": "曲がり角",
+      "english": "corner; turning",
+      "vietnamese": "góc rẽ",
+      "word_type": "名詞",
+      "jlpt_level": "N4",
+      "usage_note": "次の曲がり角で待っています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "次の曲がり角で待っています。",
+          "romaji": "つぎのまがりかどでまっています。",
+          "hiragana": "つぎのまがりかどでまっています。",
+          "english": "Tsugi no magarikado de matte imasu.",
+          "vietnamese": "I'll wait at the next corner."
+        },
+        {
+          "speaker": "B",
+          "japanese": "次の曲がり角で待っています。",
+          "romaji": "magarikado",
+          "hiragana": "まがりかど",
+          "english": "corner; turning",
+          "vietnamese": "góc rẽ"
+        }
+      ]
+    }
+  ]
+}
