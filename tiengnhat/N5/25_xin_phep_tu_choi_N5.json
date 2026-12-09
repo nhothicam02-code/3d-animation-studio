@@ -1,0 +1,784 @@
+{
+  "topic_number": 25,
+  "topic": "Xin phép và từ chối",
+  "topic_slug": "xin_phep_tu_choi",
+  "jlpt_level": "N5",
+  "vocabulary_count": 25,
+  "vocabulary": [
+    {
+      "id": "N5-25-001",
+      "japanese": "許す",
+      "romaji": "yurusu",
+      "hiragana": "ゆるす",
+      "katakana": "ユルス",
+      "kanji": "許す",
+      "english": "to permit; forgive",
+      "vietnamese": "cho phép; tha thứ",
+      "word_type": "hai ii desu yo",
+      "jlpt_level": "N5",
+      "usage_note": "はい、いいですよ",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "verb",
+          "romaji": "許してください là lời xin tha thứ hoặc xin được chấp thuận.",
+          "hiragana": "verb",
+          "english": "ここに入ってもいいですか。",
+          "vietnamese": "koko ni haitte mo ii desu ka"
+        },
+        {
+          "speaker": "B",
+          "japanese": "ここにはいってもいいですか",
+          "romaji": "May I come in here?",
+          "hiragana": "ここにはいってもいいですか",
+          "english": "Tôi vào đây được không?",
+          "vietnamese": "はい、いいですよ。"
+        }
+      ]
+    },
+    {
+      "id": "N5-25-002",
+      "japanese": "断る",
+      "romaji": "kotowaru",
+      "hiragana": "ことわる",
+      "katakana": "コトワル",
+      "kanji": "断る",
+      "english": "to refuse; decline",
+      "vietnamese": "từ chối",
+      "word_type": "sou desu ka",
+      "jlpt_level": "N5",
+      "usage_note": "そうですか",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "verb",
+          "romaji": "断る diễn tả việc từ chối một lời mời hoặc yêu cầu.",
+          "hiragana": "verb",
+          "english": "すみません、その誘いを断りました。",
+          "vietnamese": "sumimasen sono sasoi o kotowarimashita"
+        },
+        {
+          "speaker": "B",
+          "japanese": "すみません、そのさそいをことわりました",
+          "romaji": "Sorry, I declined that invitation.",
+          "hiragana": "すみません、そのさそいをことわりました",
+          "english": "Xin lỗi, tôi đã từ chối lời mời đó.",
+          "vietnamese": "そうですか。"
+        }
+      ]
+    },
+    {
+      "id": "N5-25-003",
+      "japanese": "許可",
+      "romaji": "kyoka",
+      "hiragana": "きょか",
+      "katakana": "キョカ",
+      "kanji": "許可",
+      "english": "permission",
+      "vietnamese": "sự cho phép",
+      "word_type": "hai daijoubu desu",
+      "jlpt_level": "N5",
+      "usage_note": "はい、だいじょうぶです",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "noun",
+          "romaji": "許可をもらう là nhận được sự cho phép.",
+          "hiragana": "noun",
+          "english": "写真を撮る許可がありますか。",
+          "vietnamese": "shashin o toru kyoka ga arimasu ka"
+        },
+        {
+          "speaker": "B",
+          "japanese": "しゃしんをとるきょかがありますか",
+          "romaji": "Do I have permission to take photos?",
+          "hiragana": "しゃしんをとるきょかがありますか",
+          "english": "Tôi có được phép chụp ảnh không?",
+          "vietnamese": "はい、大丈夫です。"
+        }
+      ]
+    },
+    {
+      "id": "N5-25-004",
+      "japanese": "大丈夫",
+      "romaji": "daijoubu",
+      "hiragana": "だいじょうぶ",
+      "katakana": "ダイジョウブ",
+      "kanji": "大丈夫",
+      "english": "all right; okay",
+      "vietnamese": "ổn; không sao",
+      "word_type": "daijoubu desu",
+      "jlpt_level": "N5",
+      "usage_note": "だいじょうぶです",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "な-adjective",
+          "romaji": "大丈夫です có thể dùng để đồng ý hoặc từ chối nhẹ tùy ngữ cảnh.",
+          "hiragana": "な-adjective",
+          "english": "手伝いましょうか。",
+          "vietnamese": "tetsudaimashou ka"
+        },
+        {
+          "speaker": "B",
+          "japanese": "てつだいましょうか",
+          "romaji": "Shall I help you?",
+          "hiragana": "てつだいましょうか",
+          "english": "Tôi giúp bạn nhé?",
+          "vietnamese": "大丈夫です。"
+        }
+      ]
+    },
+    {
+      "id": "N5-25-005",
+      "japanese": "結構",
+      "romaji": "kekkou",
+      "hiragana": "けっこう",
+      "katakana": "ケッコウ",
+      "kanji": "結構",
+      "english": "no, thank you; quite",
+      "vietnamese": "đủ rồi; không cần, cảm ơn",
+      "word_type": "iie kekkou desu",
+      "jlpt_level": "N5",
+      "usage_note": "いいえ、けっこうです",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "な-adjective",
+          "romaji": "結構です thường là cách từ chối lịch sự trong tình huống dịch vụ.",
+          "hiragana": "な-adjective",
+          "english": "コーヒーはいかがですか。",
+          "vietnamese": "koohii wa ikaga desu ka"
+        },
+        {
+          "speaker": "B",
+          "japanese": "こーひーはいかがですか",
+          "romaji": "Would you like some coffee?",
+          "hiragana": "こーひーはいかがですか",
+          "english": "Bạn dùng cà phê nhé?",
+          "vietnamese": "いいえ、結構です。"
+        }
+      ]
+    },
+    {
+      "id": "N5-25-006",
+      "japanese": "無理",
+      "romaji": "muri",
+      "hiragana": "むり",
+      "katakana": "ムリ",
+      "kanji": "無理",
+      "english": "impossible; too much",
+      "vietnamese": "không thể; quá sức",
+      "word_type": "sumimasen kyou wa muri desu",
+      "jlpt_level": "N5",
+      "usage_note": "すみません、きょうはむりです",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "な-adjective",
+          "romaji": "無理です là cách nói từ chối trực tiếp; nên thêm lời xin lỗi để mềm hơn.",
+          "hiragana": "な-adjective",
+          "english": "今日、来られますか。",
+          "vietnamese": "kyou koraremasu ka"
+        },
+        {
+          "speaker": "B",
+          "japanese": "きょう、こられますか",
+          "romaji": "Can you come today?",
+          "hiragana": "きょう、こられますか",
+          "english": "Hôm nay bạn đến được không?",
+          "vietnamese": "すみません、今日は無理です。"
+        }
+      ]
+    },
+    {
+      "id": "N5-25-007",
+      "japanese": "残念",
+      "romaji": "zannen",
+      "hiragana": "ざんねん",
+      "katakana": "ザンネン",
+      "kanji": "残念",
+      "english": "regrettable; unfortunate",
+      "vietnamese": "đáng tiếc",
+      "word_type": "zannen desu ga ikemasen",
+      "jlpt_level": "N5",
+      "usage_note": "ざんねんですが、いけません",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "な-adjective",
+          "romaji": "残念ですが thường mở đầu lời từ chối lịch sự.",
+          "hiragana": "な-adjective",
+          "english": "一緒に行きませんか。",
+          "vietnamese": "issho ni ikimasen ka"
+        },
+        {
+          "speaker": "B",
+          "japanese": "いっしょにいきませんか",
+          "romaji": "Would you like to go together?",
+          "hiragana": "いっしょにいきませんか",
+          "english": "Bạn đi cùng tôi nhé?",
+          "vietnamese": "残念ですが、行けません。"
+        }
+      ]
+    },
+    {
+      "id": "N5-25-008",
+      "japanese": "都合",
+      "romaji": "tsugou",
+      "hiragana": "つごう",
+      "katakana": "ツゴウ",
+      "kanji": "都合",
+      "english": "convenience; circumstances",
+      "vietnamese": "sự thuận tiện; tình hình",
+      "word_type": "sumimasen tsugou ga warui desu",
+      "jlpt_level": "N5",
+      "usage_note": "すみません、つごうがわるいです",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "noun",
+          "romaji": "都合が悪い diễn tả thời gian không phù hợp.",
+          "hiragana": "noun",
+          "english": "明日の夜はどうですか。",
+          "vietnamese": "ashita no yoru wa dou desu ka"
+        },
+        {
+          "speaker": "B",
+          "japanese": "あしたのよるはどうですか",
+          "romaji": "How about tomorrow evening?",
+          "hiragana": "あしたのよるはどうですか",
+          "english": "Tối mai thì sao?",
+          "vietnamese": "すみません、都合が悪いです。"
+        }
+      ]
+    },
+    {
+      "id": "N5-25-009",
+      "japanese": "忙しい",
+      "romaji": "isogashii",
+      "hiragana": "いそがしい",
+      "katakana": "イソガシイ",
+      "kanji": "忙しい",
+      "english": "busy",
+      "vietnamese": "bận rộn",
+      "word_type": "sumimasen isogashii desu",
+      "jlpt_level": "N5",
+      "usage_note": "すみません、いそがしいです",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "い-adjective",
+          "romaji": "忙しいので là cách nêu lý do từ chối.",
+          "hiragana": "い-adjective",
+          "english": "今、話せますか。",
+          "vietnamese": "ima hanasemasu ka"
+        },
+        {
+          "speaker": "B",
+          "japanese": "いまはなせますか",
+          "romaji": "Can you talk now?",
+          "hiragana": "いまはなせますか",
+          "english": "Bây giờ bạn nói chuyện được không?",
+          "vietnamese": "すみません、忙しいです。"
+        }
+      ]
+    },
+    {
+      "id": "N5-25-010",
+      "japanese": "また今度",
+      "romaji": "mata kondo",
+      "hiragana": "またこんど",
+      "katakana": "マタコンド",
+      "kanji": "また今度",
+      "english": "some other time",
+      "vietnamese": "để dịp khác",
+      "word_type": "mata kondo onegaishimasu",
+      "jlpt_level": "N5",
+      "usage_note": "またこんどおねがいします",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "expression",
+          "romaji": "Dùng để từ chối lời mời nhẹ nhàng và gợi ý dịp khác.",
+          "hiragana": "expression",
+          "english": "週末に映画を見ませんか。",
+          "vietnamese": "shuumatsu ni eiga o mimasen ka"
+        },
+        {
+          "speaker": "B",
+          "japanese": "しゅうまつにえいがをみませんか",
+          "romaji": "Would you like to see a movie this weekend?",
+          "hiragana": "しゅうまつにえいがをみませんか",
+          "english": "Cuối tuần đi xem phim nhé?",
+          "vietnamese": "また今度お願いします。"
+        }
+      ]
+    },
+    {
+      "id": "N5-25-011",
+      "japanese": "ちょっと…",
+      "romaji": "chotto",
+      "hiragana": "ちょっと",
+      "katakana": "チョット",
+      "kanji": "ちょっと…",
+      "english": "well...; it's a little difficult",
+      "vietnamese": "ừm…; hơi khó",
+      "word_type": "ashita wa chotto",
+      "jlpt_level": "N5",
+      "usage_note": "あしたはちょっと",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "expression",
+          "romaji": "ちょっと… nói lửng là cách từ chối gián tiếp, tùy ngữ cảnh.",
+          "hiragana": "expression",
+          "english": "明日、手伝えますか。",
+          "vietnamese": "ashita tetsudaemasu ka"
+        },
+        {
+          "speaker": "B",
+          "japanese": "あした、てつだえますか",
+          "romaji": "Can you help tomorrow?",
+          "hiragana": "あした、てつだえますか",
+          "english": "Ngày mai bạn giúp được không?",
+          "vietnamese": "明日はちょっと…。"
+        }
+      ]
+    },
+    {
+      "id": "N5-25-012",
+      "japanese": "いいですか",
+      "romaji": "ii desu ka",
+      "hiragana": "いいですか",
+      "katakana": "イイデスカ",
+      "kanji": "いいですか",
+      "english": "is it okay?; may I?",
+      "vietnamese": "được không?; tôi có thể...?",
+      "word_type": "hai douzo",
+      "jlpt_level": "N5",
+      "usage_note": "はい、どうぞ",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "expression",
+          "romaji": "Dùng để hỏi xin phép; nói rõ hành động trước cụm này.",
+          "hiragana": "expression",
+          "english": "窓を開けてもいいですか。",
+          "vietnamese": "mado o akete mo ii desu ka"
+        },
+        {
+          "speaker": "B",
+          "japanese": "まどをあけてもいいですか",
+          "romaji": "May I open the window?",
+          "hiragana": "まどをあけてもいいですか",
+          "english": "Tôi mở cửa sổ được không?",
+          "vietnamese": "はい、どうぞ。"
+        }
+      ]
+    },
+    {
+      "id": "N5-25-013",
+      "japanese": "てもいい",
+      "romaji": "te mo ii",
+      "hiragana": "てもいい",
+      "katakana": "テモイイ",
+      "kanji": "てもいい",
+      "english": "may; be allowed to",
+      "vietnamese": "được phép làm",
+      "word_type": "hai tabete mo ii desu yo",
+      "jlpt_level": "N5",
+      "usage_note": "はい、たべてもいいですよ",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "grammar",
+          "romaji": "Mẫu Vて + もいい dùng để xin hoặc cho phép.",
+          "hiragana": "grammar",
+          "english": "ここで食べてもいいですか。",
+          "vietnamese": "koko de tabete mo ii desu ka"
+        },
+        {
+          "speaker": "B",
+          "japanese": "ここでたべてもいいですか",
+          "romaji": "May I eat here?",
+          "hiragana": "ここでたべてもいいですか",
+          "english": "Tôi ăn ở đây được không?",
+          "vietnamese": "はい、食べてもいいですよ。"
+        }
+      ]
+    },
+    {
+      "id": "N5-25-014",
+      "japanese": "てはいけない",
+      "romaji": "te wa ikenai",
+      "hiragana": "てはいけない",
+      "katakana": "テハイケナイ",
+      "kanji": "てはいけない",
+      "english": "must not; may not",
+      "vietnamese": "không được phép",
+      "word_type": "iie totte wa ikemasen",
+      "jlpt_level": "N5",
+      "usage_note": "いいえ、とってはいけません",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "grammar",
+          "romaji": "Mẫu Vてはいけない diễn tả cấm đoán; lịch sự hơn là てはいけません.",
+          "hiragana": "grammar",
+          "english": "ここで写真を撮ってもいいですか。",
+          "vietnamese": "koko de shashin o totte mo ii desu ka"
+        },
+        {
+          "speaker": "B",
+          "japanese": "ここでしゃしんをとってもいいですか",
+          "romaji": "May I take photos here?",
+          "hiragana": "ここでしゃしんをとってもいいですか",
+          "english": "Tôi chụp ảnh ở đây được không?",
+          "vietnamese": "いいえ、撮ってはいけません。"
+        }
+      ]
+    },
+    {
+      "id": "N5-25-015",
+      "japanese": "なくてもいい",
+      "romaji": "nakute mo ii",
+      "hiragana": "なくてもいい",
+      "katakana": "ナクテモイイ",
+      "kanji": "なくてもいい",
+      "english": "do not have to",
+      "vietnamese": "không cần phải",
+      "word_type": "iie konakute mo ii desu",
+      "jlpt_level": "N5",
+      "usage_note": "いいえ、こなくてもいいです",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "grammar",
+          "romaji": "Mẫu Vなくてもいい diễn tả không bắt buộc phải làm.",
+          "hiragana": "grammar",
+          "english": "明日、来なければなりませんか。",
+          "vietnamese": "ashita konakereba narimasen ka"
+        },
+        {
+          "speaker": "B",
+          "japanese": "あした、こなければなりませんか",
+          "romaji": "Do I have to come tomorrow?",
+          "hiragana": "あした、こなければなりませんか",
+          "english": "Ngày mai tôi có phải đến không?",
+          "vietnamese": "いいえ、来なくてもいいです。"
+        }
+      ]
+    },
+    {
+      "id": "N5-25-016",
+      "japanese": "なければならない",
+      "romaji": "nakereba naranai",
+      "hiragana": "なければならない",
+      "katakana": "ナケレバナラナイ",
+      "kanji": "なければならない",
+      "english": "must; have to",
+      "vietnamese": "phải; bắt buộc",
+      "word_type": "hai nuganakereba narimasen",
+      "jlpt_level": "N5",
+      "usage_note": "はい、ぬがなければなりません",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "grammar",
+          "romaji": "Mẫu diễn tả nghĩa vụ; đối lập với なくてもいい.",
+          "hiragana": "grammar",
+          "english": "ここで靴を脱ぎますか。",
+          "vietnamese": "koko de kutsu o nugimasu ka"
+        },
+        {
+          "speaker": "B",
+          "japanese": "ここでくつをぬぎますか",
+          "romaji": "Do I take off my shoes here?",
+          "hiragana": "ここでくつをぬぎますか",
+          "english": "Tôi cởi giày ở đây phải không?",
+          "vietnamese": "はい、脱がなければなりません。"
+        }
+      ]
+    },
+    {
+      "id": "N5-25-017",
+      "japanese": "すみませんが",
+      "romaji": "sumimasen ga",
+      "hiragana": "すみませんが",
+      "katakana": "スミマセンガ",
+      "kanji": "すみませんが",
+      "english": "excuse me, but...",
+      "vietnamese": "xin lỗi, nhưng…",
+      "word_type": "hai wakarimashita",
+      "jlpt_level": "N5",
+      "usage_note": "はい、わかりました",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "expression",
+          "romaji": "Mở đầu lời nhờ hoặc lời từ chối mềm mại.",
+          "hiragana": "expression",
+          "english": "すみませんが、少し待ってください。",
+          "vietnamese": "sumimasen ga sukoshi matte kudasai"
+        },
+        {
+          "speaker": "B",
+          "japanese": "すみませんが、すこしまってください",
+          "romaji": "Excuse me, but please wait a little.",
+          "hiragana": "すみませんが、すこしまってください",
+          "english": "Xin lỗi, vui lòng đợi một chút.",
+          "vietnamese": "はい、わかりました。"
+        }
+      ]
+    },
+    {
+      "id": "N5-25-018",
+      "japanese": "申し訳ありません",
+      "romaji": "moushiwake arimasen",
+      "hiragana": "もうしわけありません",
+      "katakana": "モウシワケアリマセン",
+      "kanji": "申し訳ありません",
+      "english": "I am very sorry",
+      "vietnamese": "tôi vô cùng xin lỗi",
+      "word_type": "moushiwake arimasen dekimasen",
+      "jlpt_level": "N5",
+      "usage_note": "もうしわけありません、できません",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "expression",
+          "romaji": "Lời xin lỗi trang trọng, dùng trong tình huống công việc hoặc dịch vụ.",
+          "hiragana": "expression",
+          "english": "明日の予約を変更できますか。",
+          "vietnamese": "ashita no yoyaku o henkou dekimasu ka"
+        },
+        {
+          "speaker": "B",
+          "japanese": "あしたのよやくをへんこうできますか",
+          "romaji": "Can I change tomorrow's reservation?",
+          "hiragana": "あしたのよやくをへんこうできますか",
+          "english": "Tôi đổi lịch đặt chỗ ngày mai được không?",
+          "vietnamese": "申し訳ありません、できません。"
+        }
+      ]
+    },
+    {
+      "id": "N5-25-019",
+      "japanese": "遠慮",
+      "romaji": "enryo",
+      "hiragana": "えんりょ",
+      "katakana": "エンリョ",
+      "kanji": "遠慮",
+      "english": "reserve; hesitation",
+      "vietnamese": "sự khách sáo; ngại ngần",
+      "word_type": "arigatou gozaimasu mou enryo shimasu",
+      "jlpt_level": "N5",
+      "usage_note": "ありがとうございます。もうえんりょします",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "noun",
+          "romaji": "遠慮します là cách từ chối lịch sự, tránh nhận lời mời.",
+          "hiragana": "noun",
+          "english": "お茶をもう一杯どうぞ。",
+          "vietnamese": "ocha o mou ippai douzo"
+        },
+        {
+          "speaker": "B",
+          "japanese": "おちゃをもういっぱいどうぞ",
+          "romaji": "Please have another cup of tea.",
+          "hiragana": "おちゃをもういっぱいどうぞ",
+          "english": "Mời bạn thêm một tách trà.",
+          "vietnamese": "ありがとうございます。もう遠慮します。"
+        }
+      ]
+    },
+    {
+      "id": "N5-25-020",
+      "japanese": "必要",
+      "romaji": "hitsuyou",
+      "hiragana": "ひつよう",
+      "katakana": "ヒツヨウ",
+      "kanji": "必要",
+      "english": "necessary; need",
+      "vietnamese": "cần thiết",
+      "word_type": "iie hitsuyou arimasen",
+      "jlpt_level": "N5",
+      "usage_note": "いいえ、ひつようありません",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "な-adjective",
+          "romaji": "必要ありません là cách nói không cần, lịch sự và rõ ràng.",
+          "hiragana": "な-adjective",
+          "english": "袋は必要ですか。",
+          "vietnamese": "fukuro wa hitsuyou desu ka"
+        },
+        {
+          "speaker": "B",
+          "japanese": "ふくろはひつようですか",
+          "romaji": "Do you need a bag?",
+          "hiragana": "ふくろはひつようですか",
+          "english": "Bạn có cần túi không?",
+          "vietnamese": "いいえ、必要ありません。"
+        }
+      ]
+    },
+    {
+      "id": "N5-25-021",
+      "japanese": "構う",
+      "romaji": "kamau",
+      "hiragana": "かまう",
+      "katakana": "カマウ",
+      "kanji": "構う",
+      "english": "to mind; care",
+      "vietnamese": "bận tâm; phiền",
+      "word_type": "ee kamaimasen",
+      "jlpt_level": "N5",
+      "usage_note": "ええ、かまいません",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "verb",
+          "romaji": "構いません nghĩa là không phiền/không ngại; mẫu lịch sự.",
+          "hiragana": "verb",
+          "english": "ここに座ってもいいですか。",
+          "vietnamese": "koko ni suwatte mo ii desu ka"
+        },
+        {
+          "speaker": "B",
+          "japanese": "ここにすわってもいいですか",
+          "romaji": "May I sit here?",
+          "hiragana": "ここにすわってもいいですか",
+          "english": "Tôi ngồi đây được không?",
+          "vietnamese": "ええ、構いません。"
+        }
+      ]
+    },
+    {
+      "id": "N5-25-022",
+      "japanese": "ぜひ",
+      "romaji": "zehi",
+      "hiragana": "ぜひ",
+      "katakana": "ゼヒ",
+      "kanji": "ぜひ",
+      "english": "by all means; certainly",
+      "vietnamese": "nhất định; rất mong",
+      "word_type": "hai zehi ikimasu",
+      "jlpt_level": "N5",
+      "usage_note": "はい、ぜひいきます",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "adverb",
+          "romaji": "ぜひ dùng để nhận lời nhiệt tình hoặc khuyến khích.",
+          "hiragana": "adverb",
+          "english": "パーティーに来ませんか。",
+          "vietnamese": "paatii ni kimasen ka"
+        },
+        {
+          "speaker": "B",
+          "japanese": "ぱーてぃーにきませんか",
+          "romaji": "Would you come to the party?",
+          "hiragana": "ぱーてぃーにきませんか",
+          "english": "Bạn đến bữa tiệc nhé?",
+          "vietnamese": "はい、ぜひ行きます。"
+        }
+      ]
+    },
+    {
+      "id": "N5-25-023",
+      "japanese": "遠い",
+      "romaji": "tooi",
+      "hiragana": "とおい",
+      "katakana": "トオイ",
+      "kanji": "遠い",
+      "english": "far",
+      "vietnamese": "xa",
+      "word_type": "sumimasen ie ga tooi node",
+      "jlpt_level": "N5",
+      "usage_note": "すみません、いえがとおいので",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "い-adjective",
+          "romaji": "遠いので là cách nêu lý do không thể đến.",
+          "hiragana": "い-adjective",
+          "english": "駅まで一緒に行きませんか。",
+          "vietnamese": "eki made issho ni ikimasen ka"
+        },
+        {
+          "speaker": "B",
+          "japanese": "えきまでいっしょにいきませんか",
+          "romaji": "Shall we go to the station together?",
+          "hiragana": "えきまでいっしょにいきませんか",
+          "english": "Chúng ta cùng đi đến ga nhé?",
+          "vietnamese": "すみません、家が遠いので。"
+        }
+      ]
+    },
+    {
+      "id": "N5-25-024",
+      "japanese": "予定",
+      "romaji": "yotei",
+      "hiragana": "よてい",
+      "katakana": "ヨテイ",
+      "kanji": "予定",
+      "english": "plan; schedule",
+      "vietnamese": "dự định; lịch trình",
+      "word_type": "sumimasen yotei ga arimasu",
+      "jlpt_level": "N5",
+      "usage_note": "すみません、よていがあります",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "noun",
+          "romaji": "予定があります là cách từ chối vì đã có kế hoạch.",
+          "hiragana": "noun",
+          "english": "今晩、食事に行きませんか。",
+          "vietnamese": "konban shokuji ni ikimasen ka"
+        },
+        {
+          "speaker": "B",
+          "japanese": "こんばんしょくじにいきませんか",
+          "romaji": "Would you like to go out for dinner tonight?",
+          "hiragana": "こんばんしょくじにいきませんか",
+          "english": "Tối nay đi ăn nhé?",
+          "vietnamese": "すみません、予定があります。"
+        }
+      ]
+    },
+    {
+      "id": "N5-25-025",
+      "japanese": "考える",
+      "romaji": "kangaeru",
+      "hiragana": "かんがえる",
+      "katakana": "カンガエル",
+      "kanji": "考える",
+      "english": "to think; consider",
+      "vietnamese": "suy nghĩ; cân nhắc",
+      "word_type": "sukoshi kangaesasete kudasai",
+      "jlpt_level": "N5",
+      "usage_note": "すこしかんがえさせてください",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "verb",
+          "romaji": "少し考えさせてください là xin thời gian cân nhắc.",
+          "hiragana": "verb",
+          "english": "この仕事を引き受けますか。",
+          "vietnamese": "kono shigoto o hikiukemasu ka"
+        },
+        {
+          "speaker": "B",
+          "japanese": "このしごとをひきうけますか",
+          "romaji": "Will you take this job?",
+          "hiragana": "このしごとをひきうけますか",
+          "english": "Bạn sẽ nhận công việc này chứ?",
+          "vietnamese": "少し考えさせてください。"
+        }
+      ]
+    }
+  ]
+}

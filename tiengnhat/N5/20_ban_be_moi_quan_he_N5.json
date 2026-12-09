@@ -1,0 +1,584 @@
+{
+  "topic_number": 20,
+  "topic": "Bạn bè và các mối quan hệ",
+  "topic_slug": "ban_be_moi_quan_he",
+  "jlpt_level": "N5",
+  "vocabulary_count": 25,
+  "vocabulary": [
+    {
+      "id": "N5-20-001",
+      "japanese": "友達",
+      "romaji": "tomodachi",
+      "hiragana": "ともだち",
+      "katakana": "",
+      "kanji": "友達",
+      "english": "friend",
+      "vietnamese": "bạn bè",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Người có quan hệ thân thiết; dùng trong nhiều ngữ cảnh giao tiếp.",
+      "dialogue": [
+        {
+          "speaker": "友達A",
+          "japanese": "週末に友達と映画を見ます。",
+          "romaji": "Shuumatsu ni tomodachi to eiga o mimasu.",
+          "hiragana": "しゅうまつにともだちとえいがをみます。",
+          "english": "I watch a movie with my friend on the weekend.",
+          "vietnamese": "Cuối tuần tôi xem phim cùng bạn。"
+        }
+      ]
+    },
+    {
+      "id": "N5-20-002",
+      "japanese": "親友",
+      "romaji": "shinyuu",
+      "hiragana": "しんゆう",
+      "katakana": "",
+      "kanji": "親友",
+      "english": "close friend; best friend",
+      "vietnamese": "bạn thân",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Chỉ người bạn rất thân thiết và đáng tin cậy.",
+      "dialogue": [
+        {
+          "speaker": "友達B",
+          "japanese": "彼は子どもの時からの親友です。",
+          "romaji": "Kare wa kodomo no toki kara no shinyuu desu.",
+          "hiragana": "かれはこどものときからのしんゆうです。",
+          "english": "He has been my close friend since childhood.",
+          "vietnamese": "Anh ấy là bạn thân của tôi từ khi còn nhỏ。"
+        }
+      ]
+    },
+    {
+      "id": "N5-20-003",
+      "japanese": "知り合い",
+      "romaji": "shiriai",
+      "hiragana": "しりあい",
+      "katakana": "",
+      "kanji": "知り合い",
+      "english": "acquaintance",
+      "vietnamese": "người quen",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Người mình biết nhưng chưa chắc thân thiết.",
+      "dialogue": [
+        {
+          "speaker": "友達A",
+          "japanese": "駅で会社の知り合いに会いました。",
+          "romaji": "Eki de kaisha no shiriai ni aimashita.",
+          "hiragana": "えきでかいしゃのしりあいにあいました。",
+          "english": "I met an acquaintance from work at the station.",
+          "vietnamese": "Tôi gặp một người quen ở công ty tại nhà ga。"
+        }
+      ]
+    },
+    {
+      "id": "N5-20-004",
+      "japanese": "仲間",
+      "romaji": "nakama",
+      "hiragana": "なかま",
+      "katakana": "",
+      "kanji": "仲間",
+      "english": "companion; fellow; teammate",
+      "vietnamese": "đồng đội; bạn đồng hành",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Người cùng nhóm, cùng hoạt động hoặc có chung mục tiêu.",
+      "dialogue": [
+        {
+          "speaker": "友達B",
+          "japanese": "仲間と一緒に新しい店を始めました。",
+          "romaji": "Nakama to issho ni atarashii mise o hajimemashita.",
+          "hiragana": "なかまといっしょにあたらしいみせをはじめました。",
+          "english": "I started a new shop together with my partners.",
+          "vietnamese": "Tôi đã mở cửa hàng mới cùng những người đồng hành。"
+        }
+      ]
+    },
+    {
+      "id": "N5-20-005",
+      "japanese": "友人",
+      "romaji": "yuujin",
+      "hiragana": "ゆうじん",
+      "katakana": "",
+      "kanji": "友人",
+      "english": "friend",
+      "vietnamese": "bạn; bằng hữu",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Cách nói hơi trang trọng hơn 友達.",
+      "dialogue": [
+        {
+          "speaker": "友達A",
+          "japanese": "来週、古い友人が遊びに来ます。",
+          "romaji": "Raishuu, furui yuujin ga asobi ni kimasu.",
+          "hiragana": "らいしゅう、ふるいゆうじんがあそびにきます。",
+          "english": "An old friend is coming to visit next week.",
+          "vietnamese": "Tuần sau một người bạn cũ sẽ đến chơi。"
+        }
+      ]
+    },
+    {
+      "id": "N5-20-006",
+      "japanese": "先輩",
+      "romaji": "senpai",
+      "hiragana": "せんぱい",
+      "katakana": "",
+      "kanji": "先輩",
+      "english": "senior; upperclassman",
+      "vietnamese": "tiền bối; đàn anh/chị",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Người có thâm niên hoặc vào trước trong trường học/công việc.",
+      "dialogue": [
+        {
+          "speaker": "友達B",
+          "japanese": "会社の先輩に仕事を教えてもらいました。",
+          "romaji": "Kaisha no senpai ni shigoto o oshiete moraimashita.",
+          "hiragana": "かいしゃのせんぱいにしごとをおしえてもらいました。",
+          "english": "A senior colleague taught me the job.",
+          "vietnamese": "Tôi được một đồng nghiệp tiền bối chỉ dạy công việc。"
+        }
+      ]
+    },
+    {
+      "id": "N5-20-007",
+      "japanese": "後輩",
+      "romaji": "kouhai",
+      "hiragana": "こうはい",
+      "katakana": "",
+      "kanji": "後輩",
+      "english": "junior; younger colleague",
+      "vietnamese": "đàn em; hậu bối",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Người vào sau hoặc ít kinh nghiệm hơn trong cùng tổ chức.",
+      "dialogue": [
+        {
+          "speaker": "友達A",
+          "japanese": "後輩と昼ご飯を食べに行きます。",
+          "romaji": "Kouhai to hirugohan o tabe ni ikimasu.",
+          "hiragana": "こうはいとひるごはんをたべにいきます。",
+          "english": "I'm going to have lunch with my junior colleague.",
+          "vietnamese": "Tôi sẽ đi ăn trưa với đồng nghiệp đàn em。"
+        }
+      ]
+    },
+    {
+      "id": "N5-20-008",
+      "japanese": "恋人",
+      "romaji": "koibito",
+      "hiragana": "こいびと",
+      "katakana": "",
+      "kanji": "恋人",
+      "english": "romantic partner; lover",
+      "vietnamese": "người yêu",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Người đang có quan hệ tình cảm lãng mạn.",
+      "dialogue": [
+        {
+          "speaker": "友達B",
+          "japanese": "恋人と海へ旅行したいです。",
+          "romaji": "Koibito to umi e ryokou shitai desu.",
+          "hiragana": "こいびととうみへりょこうしたいです。",
+          "english": "I want to travel to the sea with my partner.",
+          "vietnamese": "Tôi muốn đi du lịch biển cùng người yêu。"
+        }
+      ]
+    },
+    {
+      "id": "N5-20-009",
+      "japanese": "彼氏",
+      "romaji": "kareshi",
+      "hiragana": "かれし",
+      "katakana": "",
+      "kanji": "彼氏",
+      "english": "boyfriend",
+      "vietnamese": "bạn trai",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Cách gọi thông dụng chỉ bạn trai.",
+      "dialogue": [
+        {
+          "speaker": "友達A",
+          "japanese": "彼氏は毎週土曜日にテニスをします。",
+          "romaji": "Kareshi wa maishuu doyoubi ni tenisu o shimasu.",
+          "hiragana": "かれしはまいしゅうどようびにてにすをします。",
+          "english": "My boyfriend plays tennis every Saturday.",
+          "vietnamese": "Bạn trai tôi chơi quần vợt vào mỗi thứ Bảy。"
+        }
+      ]
+    },
+    {
+      "id": "N5-20-010",
+      "japanese": "彼女",
+      "romaji": "kanojo",
+      "hiragana": "かのじょ",
+      "katakana": "",
+      "kanji": "彼女",
+      "english": "girlfriend; she",
+      "vietnamese": "bạn gái; cô ấy",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Có thể chỉ bạn gái hoặc đại từ ngôi thứ ba nữ tùy ngữ cảnh.",
+      "dialogue": [
+        {
+          "speaker": "友達B",
+          "japanese": "彼女は私の大学の友達です。",
+          "romaji": "Kanojo wa watashi no daigaku no tomodachi desu.",
+          "hiragana": "かのじょはわたしのだいがくのともだちです。",
+          "english": "She is my friend from university.",
+          "vietnamese": "Cô ấy là bạn đại học của tôi。"
+        }
+      ]
+    },
+    {
+      "id": "N5-20-011",
+      "japanese": "知る",
+      "romaji": "shiru",
+      "hiragana": "しる",
+      "katakana": "",
+      "kanji": "知る",
+      "english": "to know; to learn",
+      "vietnamese": "biết; tìm hiểu",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Động từ nhóm る; dạng phủ định thường gặp là 知らない.",
+      "dialogue": [
+        {
+          "speaker": "友達A",
+          "japanese": "私は彼の名前を知っています。",
+          "romaji": "Watashi wa kare no namae o shitte imasu.",
+          "hiragana": "わたしはかれのなまえをしっています。",
+          "english": "I know his name.",
+          "vietnamese": "Tôi biết tên anh ấy。"
+        }
+      ]
+    },
+    {
+      "id": "N5-20-012",
+      "japanese": "紹介する",
+      "romaji": "shoukai suru",
+      "hiragana": "しょうかいする",
+      "katakana": "",
+      "kanji": "紹介する",
+      "english": "to introduce",
+      "vietnamese": "giới thiệu",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng khi giới thiệu người hoặc sự vật với người khác.",
+      "dialogue": [
+        {
+          "speaker": "友達B",
+          "japanese": "友達に新しい先生を紹介しました。",
+          "romaji": "Tomodachi ni atarashii sensei o shoukai shimashita.",
+          "hiragana": "ともだちにあたらしいせんせいをしょうかいしました。",
+          "english": "I introduced the new teacher to my friend.",
+          "vietnamese": "Tôi đã giới thiệu giáo viên mới với bạn。"
+        }
+      ]
+    },
+    {
+      "id": "N5-20-013",
+      "japanese": "会う",
+      "romaji": "au",
+      "hiragana": "あう",
+      "katakana": "",
+      "kanji": "会う",
+      "english": "to meet; to see",
+      "vietnamese": "gặp gỡ",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Thường dùng mẫu 人に会う khi gặp ai đó.",
+      "dialogue": [
+        {
+          "speaker": "友達A",
+          "japanese": "明日、駅で友達に会います。",
+          "romaji": "Ashita, eki de tomodachi ni aimasu.",
+          "hiragana": "あした、えきでともだちにあいます。",
+          "english": "I'll meet my friend at the station tomorrow.",
+          "vietnamese": "Ngày mai tôi sẽ gặp bạn ở nhà ga。"
+        }
+      ]
+    },
+    {
+      "id": "N5-20-014",
+      "japanese": "誘う",
+      "romaji": "sasou",
+      "hiragana": "さそう",
+      "katakana": "",
+      "kanji": "誘う",
+      "english": "to invite; to ask along",
+      "vietnamese": "rủ; mời",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Mời ai đó cùng tham gia hoạt động.",
+      "dialogue": [
+        {
+          "speaker": "友達B",
+          "japanese": "友達を昼ご飯に誘いました。",
+          "romaji": "Tomodachi o hirugohan ni sasoimashita.",
+          "hiragana": "ともだちをひるごはんにさそいました。",
+          "english": "I invited my friend to lunch.",
+          "vietnamese": "Tôi đã rủ bạn đi ăn trưa。"
+        }
+      ]
+    },
+    {
+      "id": "N5-20-015",
+      "japanese": "約束",
+      "romaji": "yakusoku",
+      "hiragana": "やくそく",
+      "katakana": "",
+      "kanji": "約束",
+      "english": "promise; appointment",
+      "vietnamese": "lời hứa; cuộc hẹn",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "約束する: hứa hoặc hẹn với ai đó.",
+      "dialogue": [
+        {
+          "speaker": "友達A",
+          "japanese": "友達と日曜日に会う約束をしました。",
+          "romaji": "Tomodachi to nichiyoubi ni au yakusoku o shimashita.",
+          "hiragana": "ともだちとにちようびにあうやくそくをしました。",
+          "english": "I made plans to meet my friend on Sunday.",
+          "vietnamese": "Tôi đã hẹn gặp bạn vào Chủ nhật。"
+        }
+      ]
+    },
+    {
+      "id": "N5-20-016",
+      "japanese": "一緒",
+      "romaji": "issho",
+      "hiragana": "いっしょ",
+      "katakana": "",
+      "kanji": "一緒",
+      "english": "together",
+      "vietnamese": "cùng nhau",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "一緒に: cùng làm một việc với ai đó.",
+      "dialogue": [
+        {
+          "speaker": "友達B",
+          "japanese": "みんなで一緒に写真を撮りましょう。",
+          "romaji": "Minna de issho ni shashin o torimashou.",
+          "hiragana": "みんなでいっしょにしゃしんをとりましょう。",
+          "english": "Let's all take a picture together.",
+          "vietnamese": "Mọi người cùng chụp ảnh nhé。"
+        }
+      ]
+    },
+    {
+      "id": "N5-20-017",
+      "japanese": "親切",
+      "romaji": "shinsetsu",
+      "hiragana": "しんせつ",
+      "katakana": "",
+      "kanji": "親切",
+      "english": "kind; kind-hearted",
+      "vietnamese": "tốt bụng; tử tế",
+      "word_type": "na-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "親切な人: người tử tế, hay giúp đỡ.",
+      "dialogue": [
+        {
+          "speaker": "友達A",
+          "japanese": "隣の人はとても親切です。",
+          "romaji": "Tonari no hito wa totemo shinsetsu desu.",
+          "hiragana": "となりのひとはとてもしんせつです。",
+          "english": "The person next door is very kind.",
+          "vietnamese": "Người hàng xóm rất tốt bụng。"
+        }
+      ]
+    },
+    {
+      "id": "N5-20-018",
+      "japanese": "優しい",
+      "romaji": "yasashii",
+      "hiragana": "やさしい",
+      "katakana": "",
+      "kanji": "優しい",
+      "english": "kind; gentle",
+      "vietnamese": "hiền lành; dịu dàng",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "Miêu tả tính cách hoặc cách cư xử nhẹ nhàng, tốt bụng.",
+      "dialogue": [
+        {
+          "speaker": "友達B",
+          "japanese": "彼女はいつも友達に優しいです。",
+          "romaji": "Kanojo wa itsumo tomodachi ni yasashii desu.",
+          "hiragana": "かのじょはいつもともだちにやさしいです。",
+          "english": "She is always kind to her friends.",
+          "vietnamese": "Cô ấy luôn dịu dàng với bạn bè。"
+        }
+      ]
+    },
+    {
+      "id": "N5-20-019",
+      "japanese": "仲がいい",
+      "romaji": "naka ga ii",
+      "hiragana": "なかがいい",
+      "katakana": "",
+      "kanji": "仲がいい",
+      "english": "to get along well",
+      "vietnamese": "hòa thuận; thân thiết",
+      "word_type": "expression",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng để nói hai người hoặc nhóm có quan hệ tốt.",
+      "dialogue": [
+        {
+          "speaker": "友達A",
+          "japanese": "兄と弟はとても仲がいいです。",
+          "romaji": "Ani to otouto wa totemo naka ga ii desu.",
+          "hiragana": "あにとおとうとはとてもなかがいいです。",
+          "english": "The older and younger brothers get along very well.",
+          "vietnamese": "Anh trai và em trai rất hòa thuận。"
+        }
+      ]
+    },
+    {
+      "id": "N5-20-020",
+      "japanese": "けんか",
+      "romaji": "kenka",
+      "hiragana": "けんか",
+      "katakana": "",
+      "kanji": "",
+      "english": "quarrel; fight",
+      "vietnamese": "cãi nhau; tranh cãi",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "けんかする: cãi nhau hoặc đánh nhau tùy ngữ cảnh.",
+      "dialogue": [
+        {
+          "speaker": "友達B",
+          "japanese": "友達とけんかをしましたが、もう仲直りしました。",
+          "romaji": "Tomodachi to kenka o shimashita ga, mou nakanaori shimashita.",
+          "hiragana": "ともだちとけんかをしましたが、もうなかなおりしました。",
+          "english": "I had a quarrel with my friend, but we've made up now.",
+          "vietnamese": "Tôi đã cãi nhau với bạn nhưng giờ đã làm hòa rồi。"
+        }
+      ]
+    },
+    {
+      "id": "N5-20-021",
+      "japanese": "仲直り",
+      "romaji": "nakanaori",
+      "hiragana": "なかなおり",
+      "katakana": "",
+      "kanji": "仲直り",
+      "english": "reconciliation; making up",
+      "vietnamese": "làm hòa",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "仲直りする: hòa giải sau khi cãi nhau.",
+      "dialogue": [
+        {
+          "speaker": "友達A",
+          "japanese": "昨日、友達と仲直りしました。",
+          "romaji": "Kinou, tomodachi to nakanaori shimashita.",
+          "hiragana": "きのう、ともだちとなかなおりしました。",
+          "english": "I made up with my friend yesterday.",
+          "vietnamese": "Hôm qua tôi đã làm hòa với bạn。"
+        }
+      ]
+    },
+    {
+      "id": "N5-20-022",
+      "japanese": "連絡",
+      "romaji": "renraku",
+      "hiragana": "れんらく",
+      "katakana": "",
+      "kanji": "連絡",
+      "english": "contact; communication",
+      "vietnamese": "liên lạc",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "連絡する: liên hệ hoặc báo tin cho ai đó.",
+      "dialogue": [
+        {
+          "speaker": "友達B",
+          "japanese": "着いたら私に連絡してください。",
+          "romaji": "Tsuitara watashi ni renraku shite kudasai.",
+          "hiragana": "ついたらわたしにれんらくしてください。",
+          "english": "Please contact me when you arrive.",
+          "vietnamese": "Khi đến nơi hãy liên lạc với tôi nhé。"
+        }
+      ]
+    },
+    {
+      "id": "N5-20-023",
+      "japanese": "遊ぶ",
+      "romaji": "asobu",
+      "hiragana": "あそぶ",
+      "katakana": "",
+      "kanji": "遊ぶ",
+      "english": "to hang out; to play",
+      "vietnamese": "đi chơi; vui chơi",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng khi vui chơi hoặc dành thời gian thư giãn với bạn.",
+      "dialogue": [
+        {
+          "speaker": "友達A",
+          "japanese": "土曜日に友達と公園で遊びます。",
+          "romaji": "Doyoubi ni tomodachi to kouen de asobimasu.",
+          "hiragana": "どようびにともだちとこうえんであそびます。",
+          "english": "I'll hang out with my friend at the park on Saturday.",
+          "vietnamese": "Thứ Bảy tôi sẽ đi chơi công viên với bạn。"
+        }
+      ]
+    },
+    {
+      "id": "N5-20-024",
+      "japanese": "助ける",
+      "romaji": "tasukeru",
+      "hiragana": "たすける",
+      "katakana": "",
+      "kanji": "助ける",
+      "english": "to help; to save",
+      "vietnamese": "giúp đỡ; cứu giúp",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Giúp người khác khi họ gặp khó khăn.",
+      "dialogue": [
+        {
+          "speaker": "友達B",
+          "japanese": "困った時、友達が助けてくれました。",
+          "romaji": "Komatta toki, tomodachi ga tasukete kuremashita.",
+          "hiragana": "こまったとき、ともだちがたすけてくれました。",
+          "english": "My friend helped me when I was in trouble.",
+          "vietnamese": "Khi gặp khó khăn, bạn đã giúp đỡ tôi。"
+        }
+      ]
+    },
+    {
+      "id": "N5-20-025",
+      "japanese": "信頼",
+      "romaji": "shinrai",
+      "hiragana": "しんらい",
+      "katakana": "",
+      "kanji": "信頼",
+      "english": "trust; confidence",
+      "vietnamese": "sự tin tưởng",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "信頼する: tin tưởng ai đó dựa trên sự đáng tin cậy.",
+      "dialogue": [
+        {
+          "speaker": "友達A",
+          "japanese": "長い時間をかけて友達を信頼するようになりました。",
+          "romaji": "Nagai jikan o kakete tomodachi o shinrai suru you ni narimashita.",
+          "hiragana": "ながいじかんをかけてともだちをしんらいするようになりました。",
+          "english": "Over time, I came to trust my friend.",
+          "vietnamese": "Qua thời gian dài, tôi đã dần tin tưởng người bạn của mình。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,784 @@
+{
+  "topic_number": 27,
+  "topic": "Hỏi đáp thông tin",
+  "topic_slug": "hoi_dap_thong_tin",
+  "jlpt_level": "N5",
+  "vocabulary_count": 25,
+  "vocabulary": [
+    {
+      "id": "N5-27-001",
+      "japanese": "情報",
+      "romaji": "jouhou",
+      "hiragana": "じょうほう",
+      "katakana": "ジョウホウ",
+      "kanji": "情報",
+      "english": "information",
+      "vietnamese": "thông tin",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "情報を集める nghĩa là thu thập thông tin.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この町の情報を教えてください。",
+          "romaji": "kono machi no jouhou o oshiete kudasai",
+          "hiragana": "この町の情報を教えてください。",
+          "english": "Please tell me information about this town.",
+          "vietnamese": "Xin hãy cho tôi thông tin về thị trấn này."
+        },
+        {
+          "speaker": "B",
+          "japanese": "どんな情報ですか。",
+          "romaji": "donna jouhou desu ka",
+          "hiragana": "どんな情報ですか。",
+          "english": "What kind of information?",
+          "vietnamese": "Bạn muốn thông tin gì?"
+        }
+      ]
+    },
+    {
+      "id": "N5-27-002",
+      "japanese": "質問",
+      "romaji": "shitsumon",
+      "hiragana": "しつもん",
+      "katakana": "シツモン",
+      "kanji": "質問",
+      "english": "question",
+      "vietnamese": "câu hỏi",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "質問があります là cách mở đầu khi muốn hỏi.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "質問があります。",
+          "romaji": "shitsumon ga arimasu",
+          "hiragana": "質問があります。",
+          "english": "I have a question.",
+          "vietnamese": "Tôi có một câu hỏi."
+        },
+        {
+          "speaker": "B",
+          "japanese": "どうぞ、聞いてください。",
+          "romaji": "douzo kiite kudasai",
+          "hiragana": "どうぞ、聞いてください。",
+          "english": "Please go ahead and ask.",
+          "vietnamese": "Xin mời, cứ hỏi đi."
+        }
+      ]
+    },
+    {
+      "id": "N5-27-003",
+      "japanese": "答え",
+      "romaji": "kotae",
+      "hiragana": "こたえ",
+      "katakana": "コタエ",
+      "kanji": "答え",
+      "english": "answer",
+      "vietnamese": "câu trả lời",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "答え là kết quả hoặc lời giải cho câu hỏi.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "答えを教えてください。",
+          "romaji": "kotae o oshiete kudasai",
+          "hiragana": "答えを教えてください。",
+          "english": "Please tell me the answer.",
+          "vietnamese": "Xin hãy cho tôi biết câu trả lời."
+        },
+        {
+          "speaker": "B",
+          "japanese": "答えは三番です。",
+          "romaji": "kotae wa sanban desu",
+          "hiragana": "答えは三番です。",
+          "english": "The answer is number three.",
+          "vietnamese": "Đáp án là số ba."
+        }
+      ]
+    },
+    {
+      "id": "N5-27-004",
+      "japanese": "意味",
+      "romaji": "imi",
+      "hiragana": "いみ",
+      "katakana": "イミ",
+      "kanji": "意味",
+      "english": "meaning",
+      "vietnamese": "ý nghĩa",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "〜の意味は何ですか dùng để hỏi nghĩa.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この言葉の意味は何ですか。",
+          "romaji": "kono kotoba no imi wa nan desu ka",
+          "hiragana": "この言葉の意味は何ですか。",
+          "english": "What does this word mean?",
+          "vietnamese": "Từ này có nghĩa là gì?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "「ありがとう」という意味です。",
+          "romaji": "arigatou to iu imi desu",
+          "hiragana": "「ありがとう」という意味です。",
+          "english": "It means 'thank you'.",
+          "vietnamese": "Nó có nghĩa là 'cảm ơn'."
+        }
+      ]
+    },
+    {
+      "id": "N5-27-005",
+      "japanese": "名前",
+      "romaji": "namae",
+      "hiragana": "なまえ",
+      "katakana": "ナマエ",
+      "kanji": "名前",
+      "english": "name",
+      "vietnamese": "tên",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "お名前 là cách hỏi tên lịch sự.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "お名前は何ですか。",
+          "romaji": "onamae wa nan desu ka",
+          "hiragana": "お名前は何ですか。",
+          "english": "What is your name?",
+          "vietnamese": "Tên bạn là gì?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "田中です。",
+          "romaji": "tanaka desu",
+          "hiragana": "田中です。",
+          "english": "I'm Tanaka.",
+          "vietnamese": "Tôi là Tanaka."
+        }
+      ]
+    },
+    {
+      "id": "N5-27-006",
+      "japanese": "住所",
+      "romaji": "juusho",
+      "hiragana": "じゅうしょ",
+      "katakana": "ジュウショ",
+      "kanji": "住所",
+      "english": "address",
+      "vietnamese": "địa chỉ",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "住所 là địa chỉ nơi ở hoặc nơi liên lạc.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "住所を教えてください。",
+          "romaji": "juusho o oshiete kudasai",
+          "hiragana": "住所を教えてください。",
+          "english": "Please tell me your address.",
+          "vietnamese": "Xin hãy cho tôi biết địa chỉ."
+        },
+        {
+          "speaker": "B",
+          "japanese": "駅の近くです。",
+          "romaji": "eki no chikaku desu",
+          "hiragana": "駅の近くです。",
+          "english": "It's near the station.",
+          "vietnamese": "Ở gần nhà ga."
+        }
+      ]
+    },
+    {
+      "id": "N5-27-007",
+      "japanese": "電話番号",
+      "romaji": "denwa bangou",
+      "hiragana": "でんわばんごう",
+      "katakana": "デンワバンゴウ",
+      "kanji": "電話番号",
+      "english": "phone number",
+      "vietnamese": "số điện thoại",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "電話番号を聞く là hỏi số điện thoại.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "電話番号は何番ですか。",
+          "romaji": "denwa bangou wa nanban desu ka",
+          "hiragana": "電話番号は何番ですか。",
+          "english": "What is your phone number?",
+          "vietnamese": "Số điện thoại của bạn là số mấy?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "090の1234です。",
+          "romaji": "zero kyuu zero no ichi ni san yon desu",
+          "hiragana": "090の1234です。",
+          "english": "It's 090-1234.",
+          "vietnamese": "Là 090-1234."
+        }
+      ]
+    },
+    {
+      "id": "N5-27-008",
+      "japanese": "年齢",
+      "romaji": "nenrei",
+      "hiragana": "ねんれい",
+      "katakana": "ネンレイ",
+      "kanji": "年齢",
+      "english": "age",
+      "vietnamese": "tuổi; độ tuổi",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "年齢 là từ tương đối trang trọng để hỏi tuổi.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "年齢を聞いてもいいですか。",
+          "romaji": "nenrei o kiite mo ii desu ka",
+          "hiragana": "年齢を聞いてもいいですか。",
+          "english": "May I ask your age?",
+          "vietnamese": "Tôi hỏi tuổi bạn được không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "二十五歳です。",
+          "romaji": "nijuu go sai desu",
+          "hiragana": "二十五歳です。",
+          "english": "I'm 25 years old.",
+          "vietnamese": "Tôi 25 tuổi."
+        }
+      ]
+    },
+    {
+      "id": "N5-27-009",
+      "japanese": "理由",
+      "romaji": "riyuu",
+      "hiragana": "りゆう",
+      "katakana": "リユウ",
+      "kanji": "理由",
+      "english": "reason",
+      "vietnamese": "lý do",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "どうしてですか cũng là cách hỏi lý do.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "理由を教えてください。",
+          "romaji": "riyuu o oshiete kudasai",
+          "hiragana": "理由を教えてください。",
+          "english": "Please tell me the reason.",
+          "vietnamese": "Xin hãy cho tôi biết lý do."
+        },
+        {
+          "speaker": "B",
+          "japanese": "時間がなかったからです。",
+          "romaji": "jikan ga nakatta kara desu",
+          "hiragana": "時間がなかったからです。",
+          "english": "Because I didn't have time.",
+          "vietnamese": "Vì tôi không có thời gian."
+        }
+      ]
+    },
+    {
+      "id": "N5-27-010",
+      "japanese": "場合",
+      "romaji": "baai",
+      "hiragana": "ばあい",
+      "katakana": "バアイ",
+      "kanji": "場合",
+      "english": "case; situation",
+      "vietnamese": "trường hợp; tình huống",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "〜の場合は nêu một trường hợp giả định.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "雨の場合はどうしますか。",
+          "romaji": "ame no baai wa dou shimasu ka",
+          "hiragana": "雨の場合はどうしますか。",
+          "english": "What should we do in case of rain?",
+          "vietnamese": "Nếu trời mưa thì chúng ta làm gì?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "中で待ちましょう。",
+          "romaji": "naka de machimashou",
+          "hiragana": "中で待ちましょう。",
+          "english": "Let's wait inside.",
+          "vietnamese": "Chúng ta hãy đợi bên trong."
+        }
+      ]
+    },
+    {
+      "id": "N5-27-011",
+      "japanese": "いつ",
+      "romaji": "itsu",
+      "hiragana": "いつ",
+      "katakana": "イツ",
+      "kanji": "いつ",
+      "english": "when",
+      "vietnamese": "khi nào",
+      "word_type": "question word",
+      "jlpt_level": "N5",
+      "usage_note": "いつ dùng để hỏi thời gian.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "会議はいつですか。",
+          "romaji": "kaigi wa itsu desu ka",
+          "hiragana": "会議はいつですか。",
+          "english": "When is the meeting?",
+          "vietnamese": "Cuộc họp diễn ra khi nào?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "明日の午後です。",
+          "romaji": "ashita no gogo desu",
+          "hiragana": "明日の午後です。",
+          "english": "Tomorrow afternoon.",
+          "vietnamese": "Chiều mai."
+        }
+      ]
+    },
+    {
+      "id": "N5-27-012",
+      "japanese": "どこ",
+      "romaji": "doko",
+      "hiragana": "どこ",
+      "katakana": "ドコ",
+      "kanji": "どこ",
+      "english": "where",
+      "vietnamese": "ở đâu",
+      "word_type": "question word",
+      "jlpt_level": "N5",
+      "usage_note": "どこ dùng để hỏi địa điểm.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "トイレはどこですか。",
+          "romaji": "toire wa doko desu ka",
+          "hiragana": "トイレはどこですか。",
+          "english": "Where is the restroom?",
+          "vietnamese": "Nhà vệ sinh ở đâu?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "右のドアの向こうです。",
+          "romaji": "migi no doa no mukou desu",
+          "hiragana": "右のドアの向こうです。",
+          "english": "It's beyond the door on the right.",
+          "vietnamese": "Ở phía sau cánh cửa bên phải."
+        }
+      ]
+    },
+    {
+      "id": "N5-27-013",
+      "japanese": "だれ",
+      "romaji": "dare",
+      "hiragana": "だれ",
+      "katakana": "ダレ",
+      "kanji": "だれ",
+      "english": "who",
+      "vietnamese": "ai",
+      "word_type": "question word",
+      "jlpt_level": "N5",
+      "usage_note": "だれ là từ hỏi người; どなた lịch sự hơn.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "あの人はだれですか。",
+          "romaji": "ano hito wa dare desu ka",
+          "hiragana": "あの人はだれですか。",
+          "english": "Who is that person?",
+          "vietnamese": "Người kia là ai?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "私の先生です。",
+          "romaji": "watashi no sensei desu",
+          "hiragana": "私の先生です。",
+          "english": "That's my teacher.",
+          "vietnamese": "Đó là giáo viên của tôi."
+        }
+      ]
+    },
+    {
+      "id": "N5-27-014",
+      "japanese": "何",
+      "romaji": "nani",
+      "hiragana": "なに",
+      "katakana": "ナニ",
+      "kanji": "何",
+      "english": "what",
+      "vietnamese": "cái gì",
+      "word_type": "question word",
+      "jlpt_level": "N5",
+      "usage_note": "何 đọc là なに hoặc なん tùy cấu trúc.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "これは何ですか。",
+          "romaji": "kore wa nan desu ka",
+          "hiragana": "これは何ですか。",
+          "english": "What is this?",
+          "vietnamese": "Đây là cái gì?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "日本のお菓子です。",
+          "romaji": "nihon no okashi desu",
+          "hiragana": "日本のお菓子です。",
+          "english": "It's a Japanese snack.",
+          "vietnamese": "Đây là bánh kẹo Nhật Bản."
+        }
+      ]
+    },
+    {
+      "id": "N5-27-015",
+      "japanese": "どうして",
+      "romaji": "doushite",
+      "hiragana": "どうして",
+      "katakana": "ドウシテ",
+      "kanji": "どうして",
+      "english": "why",
+      "vietnamese": "tại sao",
+      "word_type": "question word",
+      "jlpt_level": "N5",
+      "usage_note": "どうして dùng để hỏi nguyên nhân.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "どうして日本語を勉強しますか。",
+          "romaji": "doushite nihongo o benkyou shimasu ka",
+          "hiragana": "どうして日本語を勉強しますか。",
+          "english": "Why do you study Japanese?",
+          "vietnamese": "Tại sao bạn học tiếng Nhật?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "日本へ行きたいからです。",
+          "romaji": "nihon e ikitai kara desu",
+          "hiragana": "日本へ行きたいからです。",
+          "english": "Because I want to go to Japan.",
+          "vietnamese": "Vì tôi muốn đến Nhật Bản."
+        }
+      ]
+    },
+    {
+      "id": "N5-27-016",
+      "japanese": "どうやって",
+      "romaji": "dou yatte",
+      "hiragana": "どうやって",
+      "katakana": "ドウヤッテ",
+      "kanji": "どうやって",
+      "english": "how; by what means",
+      "vietnamese": "bằng cách nào",
+      "word_type": "question expression",
+      "jlpt_level": "N5",
+      "usage_note": "どうやって hỏi cách thức hoặc phương tiện.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "駅までどうやって行きますか。",
+          "romaji": "eki made dou yatte ikimasu ka",
+          "hiragana": "駅までどうやって行きますか。",
+          "english": "How do I get to the station?",
+          "vietnamese": "Tôi đến nhà ga bằng cách nào?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "バスで行けます。",
+          "romaji": "basu de ikemasu",
+          "hiragana": "バスで行けます。",
+          "english": "You can go by bus.",
+          "vietnamese": "Bạn có thể đi bằng xe buýt."
+        }
+      ]
+    },
+    {
+      "id": "N5-27-017",
+      "japanese": "いくら",
+      "romaji": "ikura",
+      "hiragana": "いくら",
+      "katakana": "イクラ",
+      "kanji": "いくら",
+      "english": "how much",
+      "vietnamese": "bao nhiêu tiền",
+      "word_type": "question word",
+      "jlpt_level": "N5",
+      "usage_note": "いくら dùng để hỏi giá hoặc số tiền.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "このかばんはいくらですか。",
+          "romaji": "kono kaban wa ikura desu ka",
+          "hiragana": "このかばんはいくらですか。",
+          "english": "How much is this bag?",
+          "vietnamese": "Chiếc túi này giá bao nhiêu?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "三千円です。",
+          "romaji": "sanzen en desu",
+          "hiragana": "三千円です。",
+          "english": "It's 3,000 yen.",
+          "vietnamese": "Giá 3.000 yên."
+        }
+      ]
+    },
+    {
+      "id": "N5-27-018",
+      "japanese": "いくつ",
+      "romaji": "ikutsu",
+      "hiragana": "いくつ",
+      "katakana": "イクツ",
+      "kanji": "いくつ",
+      "english": "how many; how old",
+      "vietnamese": "bao nhiêu; mấy cái",
+      "word_type": "question word",
+      "jlpt_level": "N5",
+      "usage_note": "いくつ hỏi số lượng hoặc tuổi theo cách thông dụng.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "りんごはいくつありますか。",
+          "romaji": "ringo wa ikutsu arimasu ka",
+          "hiragana": "りんごはいくつありますか。",
+          "english": "How many apples are there?",
+          "vietnamese": "Có bao nhiêu quả táo?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "五つあります。",
+          "romaji": "itsutsu arimasu",
+          "hiragana": "五つあります。",
+          "english": "There are five.",
+          "vietnamese": "Có năm quả."
+        }
+      ]
+    },
+    {
+      "id": "N5-27-019",
+      "japanese": "どれ",
+      "romaji": "dore",
+      "hiragana": "どれ",
+      "katakana": "ドレ",
+      "kanji": "どれ",
+      "english": "which one",
+      "vietnamese": "cái nào",
+      "jlpt_level": "N5",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "あなたのかばんはどれですか。",
+          "romaji": "anata no kaban wa dore desu ka",
+          "hiragana": "あなたのかばんはどれですか。",
+          "english": "Which one is your bag?",
+          "vietnamese": "Cái túi nào là của bạn?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "これです。",
+          "romaji": "kore desu",
+          "hiragana": "これです。",
+          "english": "This one.",
+          "vietnamese": "Cái này."
+        }
+      ],
+      "word_type": "question word",
+      "usage_note": "どれ dùng để hỏi chọn một vật trong số nhiều lựa chọn."
+    },
+    {
+      "id": "N5-27-020",
+      "japanese": "どちら",
+      "romaji": "dochira",
+      "hiragana": "どちら",
+      "katakana": "ドチラ",
+      "kanji": "どちら",
+      "english": "which; where (polite)",
+      "vietnamese": "bên nào; cái nào (lịch sự)",
+      "jlpt_level": "N5",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "出口はどちらですか。",
+          "romaji": "deguchi wa dochira desu ka",
+          "hiragana": "出口はどちらですか。",
+          "english": "Which way is the exit?",
+          "vietnamese": "Lối ra ở hướng nào?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "こちらです。",
+          "romaji": "kochira desu",
+          "hiragana": "こちらです。",
+          "english": "This way.",
+          "vietnamese": "Ở hướng này."
+        }
+      ],
+      "word_type": "question word",
+      "usage_note": "どちら là cách hỏi lựa chọn hoặc phương hướng lịch sự hơn どこ."
+    },
+    {
+      "id": "N5-27-021",
+      "japanese": "どんな",
+      "romaji": "donna",
+      "hiragana": "どんな",
+      "katakana": "ドンナ",
+      "kanji": "どんな",
+      "english": "what kind of",
+      "vietnamese": "loại nào; như thế nào",
+      "word_type": "question expression",
+      "jlpt_level": "N5",
+      "usage_note": "どんな đứng trước danh từ để hỏi tính chất hoặc loại.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "どんな音楽が好きですか。",
+          "romaji": "donna ongaku ga suki desu ka",
+          "hiragana": "どんな音楽が好きですか。",
+          "english": "What kind of music do you like?",
+          "vietnamese": "Bạn thích loại nhạc nào?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "静かな音楽が好きです。",
+          "romaji": "shizuka na ongaku ga suki desu",
+          "hiragana": "静かな音楽が好きです。",
+          "english": "I like quiet music.",
+          "vietnamese": "Tôi thích nhạc nhẹ nhàng."
+        }
+      ]
+    },
+    {
+      "id": "N5-27-022",
+      "japanese": "どう",
+      "romaji": "dou",
+      "hiragana": "どう",
+      "katakana": "ドウ",
+      "kanji": "どう",
+      "english": "how; what about",
+      "vietnamese": "như thế nào",
+      "word_type": "question word",
+      "jlpt_level": "N5",
+      "usage_note": "どう dùng để hỏi tình trạng hoặc ý kiến.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "日本の生活はどうですか。",
+          "romaji": "nihon no seikatsu wa dou desu ka",
+          "hiragana": "日本の生活はどうですか。",
+          "english": "How is life in Japan?",
+          "vietnamese": "Cuộc sống ở Nhật thế nào?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "とても便利です。",
+          "romaji": "totemo benri desu",
+          "hiragana": "とても便利です。",
+          "english": "It's very convenient.",
+          "vietnamese": "Rất tiện lợi."
+        }
+      ]
+    },
+    {
+      "id": "N5-27-023",
+      "japanese": "どのくらい",
+      "romaji": "dono kurai",
+      "hiragana": "どのくらい",
+      "katakana": "ドノクライ",
+      "kanji": "どのくらい",
+      "english": "how long; how much",
+      "vietnamese": "bao lâu; bao nhiêu",
+      "word_type": "question expression",
+      "jlpt_level": "N5",
+      "usage_note": "どのくらい hỏi mức độ, khoảng thời gian hoặc số lượng.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "駅までどのくらいかかりますか。",
+          "romaji": "eki made dono kurai kakarimasu ka",
+          "hiragana": "駅までどのくらいかかりますか。",
+          "english": "How long does it take to the station?",
+          "vietnamese": "Đến nhà ga mất bao lâu?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "十分ぐらいです。",
+          "romaji": "juppun gurai desu",
+          "hiragana": "十分ぐらいです。",
+          "english": "About ten minutes.",
+          "vietnamese": "Khoảng mười phút."
+        }
+      ]
+    },
+    {
+      "id": "N5-27-024",
+      "japanese": "何時",
+      "romaji": "nanji",
+      "hiragana": "なんじ",
+      "katakana": "ナンジ",
+      "kanji": "何時",
+      "english": "what time",
+      "vietnamese": "mấy giờ",
+      "word_type": "question word",
+      "jlpt_level": "N5",
+      "usage_note": "何時 dùng để hỏi giờ cụ thể.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今、何時ですか。",
+          "romaji": "ima nanji desu ka",
+          "hiragana": "今、何時ですか。",
+          "english": "What time is it now?",
+          "vietnamese": "Bây giờ là mấy giờ?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "三時半です。",
+          "romaji": "sanji han desu",
+          "hiragana": "三時半です。",
+          "english": "It's half past three.",
+          "vietnamese": "Ba giờ rưỡi."
+        }
+      ]
+    },
+    {
+      "id": "N5-27-025",
+      "japanese": "何曜日",
+      "romaji": "nanyoubi",
+      "hiragana": "なんようび",
+      "katakana": "ナンヨウビ",
+      "kanji": "何曜日",
+      "english": "what day of the week",
+      "vietnamese": "thứ mấy",
+      "word_type": "question word",
+      "jlpt_level": "N5",
+      "usage_note": "何曜日 dùng để hỏi thứ trong tuần.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今日は何曜日ですか。",
+          "romaji": "kyou wa nanyoubi desu ka",
+          "hiragana": "今日は何曜日ですか。",
+          "english": "What day is it today?",
+          "vietnamese": "Hôm nay là thứ mấy?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "金曜日です。",
+          "romaji": "kinyoubi desu",
+          "hiragana": "金曜日です。",
+          "english": "It's Friday.",
+          "vietnamese": "Hôm nay là thứ Sáu."
+        }
+      ]
+    }
+  ]
+}

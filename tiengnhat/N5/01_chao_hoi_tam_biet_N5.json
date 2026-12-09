@@ -1,0 +1,789 @@
+{
+  "metadata": {
+    "id": "JP_01_N5",
+    "topic_number": 1,
+    "topic": "Chào hỏi và tạm biệt",
+    "topic_en": "Greetings and Farewells",
+    "jlpt_level": "N5",
+    "language": "Japanese",
+    "target_learners": "Vietnamese learners",
+    "vocabulary_count": 25
+  },
+  "vocabulary": [
+    {
+      "id": "JP_01_N5_001",
+      "japanese": "おはようございます",
+      "romaji": "ohayō gozaimasu",
+      "hiragana": "おはようございます",
+      "katakana": "",
+      "kanji": "",
+      "english": "Good morning",
+      "vietnamese": "Chào buổi sáng",
+      "word_type": "Expression",
+      "jlpt_level": "N5",
+      "usage_note": "Lời chào lịch sự dùng vào buổi sáng.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "おはようございます。今日は早いですね。",
+          "romaji": "Ohayō gozaimasu. Kyō wa hayai desu ne.",
+          "hiragana": "おはようございます。きょうははやいですね。",
+          "english": "Good morning. You're early today.",
+          "vietnamese": "Chào buổi sáng. Hôm nay bạn đến sớm nhỉ."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、そうですね。ありがとうございます。",
+          "romaji": "Hai, sō desu ne. Arigatō gozaimasu.",
+          "hiragana": "はい、そうですね。ありがとうございます。",
+          "english": "Yes, that's right. Thank you very much.",
+          "vietnamese": "Vâng, đúng vậy. Cảm ơn bạn nhiều."
+        }
+      ]
+    },
+    {
+      "id": "JP_01_N5_002",
+      "japanese": "おはよう",
+      "romaji": "ohayō",
+      "hiragana": "おはよう",
+      "katakana": "",
+      "kanji": "",
+      "english": "Morning",
+      "vietnamese": "Chào buổi sáng (thân mật)",
+      "word_type": "Expression",
+      "jlpt_level": "N5",
+      "usage_note": "Cách chào thân mật với bạn bè hoặc người thân vào buổi sáng.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "おはよう！よく眠れた？",
+          "romaji": "Ohayō! Yoku nemureta?",
+          "hiragana": "おはよう！よくねむれた？",
+          "english": "Morning! Did you sleep well?",
+          "vietnamese": "Chào buổi sáng! Bạn ngủ ngon không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、そうですね。ありがとうございます。",
+          "romaji": "Hai, sō desu ne. Arigatō gozaimasu.",
+          "hiragana": "はい、そうですね。ありがとうございます。",
+          "english": "Yes, that's right. Thank you very much.",
+          "vietnamese": "Vâng, đúng vậy. Cảm ơn bạn nhiều."
+        }
+      ]
+    },
+    {
+      "id": "JP_01_N5_003",
+      "japanese": "こんにちは",
+      "romaji": "konnichiwa",
+      "hiragana": "こんにちは",
+      "katakana": "",
+      "kanji": "",
+      "english": "Hello; good afternoon",
+      "vietnamese": "Xin chào; chào buổi chiều",
+      "word_type": "Expression",
+      "jlpt_level": "N5",
+      "usage_note": "Lời chào phổ biến dùng ban ngày; chữ は cuối được đọc là wa.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "こんにちは。田中さんですか。",
+          "romaji": "Konnichiwa. Tanaka-san desu ka?",
+          "hiragana": "こんにちは。たなかさんですか。",
+          "english": "Hello. Are you Mr./Ms. Tanaka?",
+          "vietnamese": "Xin chào. Có phải anh/chị Tanaka không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、そうですね。ありがとうございます。",
+          "romaji": "Hai, sō desu ne. Arigatō gozaimasu.",
+          "hiragana": "はい、そうですね。ありがとうございます。",
+          "english": "Yes, that's right. Thank you very much.",
+          "vietnamese": "Vâng, đúng vậy. Cảm ơn bạn nhiều."
+        }
+      ]
+    },
+    {
+      "id": "JP_01_N5_004",
+      "japanese": "こんばんは",
+      "romaji": "konbanwa",
+      "hiragana": "こんばんは",
+      "katakana": "",
+      "kanji": "",
+      "english": "Good evening",
+      "vietnamese": "Chào buổi tối",
+      "word_type": "Expression",
+      "jlpt_level": "N5",
+      "usage_note": "Lời chào dùng vào buổi tối; chữ は cuối đọc là wa.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "こんばんは。寒くなりましたね。",
+          "romaji": "Konbanwa. Samuku narimashita ne.",
+          "hiragana": "こんばんは。さむくなりましたね。",
+          "english": "Good evening. It's gotten cold, hasn't it?",
+          "vietnamese": "Chào buổi tối. Trời trở lạnh rồi nhỉ."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、そうですね。ありがとうございます。",
+          "romaji": "Hai, sō desu ne. Arigatō gozaimasu.",
+          "hiragana": "はい、そうですね。ありがとうございます。",
+          "english": "Yes, that's right. Thank you very much.",
+          "vietnamese": "Vâng, đúng vậy. Cảm ơn bạn nhiều."
+        }
+      ]
+    },
+    {
+      "id": "JP_01_N5_005",
+      "japanese": "さようなら",
+      "romaji": "sayōnara",
+      "hiragana": "さようなら",
+      "katakana": "",
+      "kanji": "",
+      "english": "Goodbye",
+      "vietnamese": "Tạm biệt",
+      "word_type": "Expression",
+      "jlpt_level": "N5",
+      "usage_note": "Lời tạm biệt tương đối trang trọng, thường dùng khi xa nhau lâu hoặc kết thúc một giai đoạn.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "先生、さようなら。また明日。",
+          "romaji": "Sensei, sayōnara. Mata ashita.",
+          "hiragana": "せんせい、さようなら。またあした。",
+          "english": "Goodbye, teacher. See you tomorrow.",
+          "vietnamese": "Em chào thầy/cô. Hẹn gặp lại ngày mai."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、そうですね。ありがとうございます。",
+          "romaji": "Hai, sō desu ne. Arigatō gozaimasu.",
+          "hiragana": "はい、そうですね。ありがとうございます。",
+          "english": "Yes, that's right. Thank you very much.",
+          "vietnamese": "Vâng, đúng vậy. Cảm ơn bạn nhiều."
+        }
+      ]
+    },
+    {
+      "id": "JP_01_N5_006",
+      "japanese": "じゃあね",
+      "romaji": "jā ne",
+      "hiragana": "じゃあね",
+      "katakana": "",
+      "kanji": "",
+      "english": "See you",
+      "vietnamese": "Thôi nhé; gặp lại nhé",
+      "word_type": "Expression",
+      "jlpt_level": "N5",
+      "usage_note": "Cách tạm biệt thân mật giữa bạn bè.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "じゃあね。気をつけて帰ってね。",
+          "romaji": "Jā ne. Ki o tsukete kaette ne.",
+          "hiragana": "じゃあね。きをつけてかえってね。",
+          "english": "See you. Get home safely.",
+          "vietnamese": "Thôi nhé. Về nhà cẩn thận nha."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、そうですね。ありがとうございます。",
+          "romaji": "Hai, sō desu ne. Arigatō gozaimasu.",
+          "hiragana": "はい、そうですね。ありがとうございます。",
+          "english": "Yes, that's right. Thank you very much.",
+          "vietnamese": "Vâng, đúng vậy. Cảm ơn bạn nhiều."
+        }
+      ]
+    },
+    {
+      "id": "JP_01_N5_007",
+      "japanese": "また明日",
+      "romaji": "mata ashita",
+      "hiragana": "またあした",
+      "katakana": "",
+      "kanji": "",
+      "english": "See you tomorrow",
+      "vietnamese": "Hẹn gặp ngày mai",
+      "word_type": "Expression",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng khi dự định gặp lại người kia vào ngày hôm sau.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "また明日。学校で会いましょう。",
+          "romaji": "Mata ashita. Gakkō de aimashō.",
+          "hiragana": "またあした。がっこうであいましょう。",
+          "english": "See you tomorrow. Let's meet at school.",
+          "vietnamese": "Hẹn gặp ngày mai. Chúng ta gặp ở trường nhé."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、そうですね。ありがとうございます。",
+          "romaji": "Hai, sō desu ne. Arigatō gozaimasu.",
+          "hiragana": "はい、そうですね。ありがとうございます。",
+          "english": "Yes, that's right. Thank you very much.",
+          "vietnamese": "Vâng, đúng vậy. Cảm ơn bạn nhiều."
+        }
+      ]
+    },
+    {
+      "id": "JP_01_N5_008",
+      "japanese": "またね",
+      "romaji": "mata ne",
+      "hiragana": "またね",
+      "katakana": "",
+      "kanji": "",
+      "english": "See you later",
+      "vietnamese": "Gặp lại sau nhé",
+      "word_type": "Expression",
+      "jlpt_level": "N5",
+      "usage_note": "Lời tạm biệt ngắn gọn, thân mật.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今日は楽しかった。またね！",
+          "romaji": "Kyō wa tanoshikatta. Mata ne!",
+          "hiragana": "きょうはたのしかった。またね！",
+          "english": "I had fun today. See you!",
+          "vietnamese": "Hôm nay vui lắm. Gặp lại nhé!"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、そうですね。ありがとうございます。",
+          "romaji": "Hai, sō desu ne. Arigatō gozaimasu.",
+          "hiragana": "はい、そうですね。ありがとうございます。",
+          "english": "Yes, that's right. Thank you very much.",
+          "vietnamese": "Vâng, đúng vậy. Cảm ơn bạn nhiều."
+        }
+      ]
+    },
+    {
+      "id": "JP_01_N5_009",
+      "japanese": "ありがとうございます",
+      "romaji": "arigatō gozaimasu",
+      "hiragana": "ありがとうございます",
+      "katakana": "",
+      "kanji": "",
+      "english": "Thank you very much",
+      "vietnamese": "Xin cảm ơn",
+      "word_type": "Expression",
+      "jlpt_level": "N5",
+      "usage_note": "Cách cảm ơn lịch sự, dùng trong nhiều tình huống hằng ngày.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "手伝ってくれて、ありがとうございます。",
+          "romaji": "Tetsudatte kurete, arigatō gozaimasu.",
+          "hiragana": "てつだってくれて、ありがとうございます。",
+          "english": "Thank you for helping me.",
+          "vietnamese": "Cảm ơn bạn đã giúp tôi."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、そうですね。ありがとうございます。",
+          "romaji": "Hai, sō desu ne. Arigatō gozaimasu.",
+          "hiragana": "はい、そうですね。ありがとうございます。",
+          "english": "Yes, that's right. Thank you very much.",
+          "vietnamese": "Vâng, đúng vậy. Cảm ơn bạn nhiều."
+        }
+      ]
+    },
+    {
+      "id": "JP_01_N5_010",
+      "japanese": "ありがとう",
+      "romaji": "arigatō",
+      "hiragana": "ありがとう",
+      "katakana": "",
+      "kanji": "",
+      "english": "Thanks",
+      "vietnamese": "Cảm ơn",
+      "word_type": "Expression",
+      "jlpt_level": "N5",
+      "usage_note": "Cách cảm ơn thân mật với bạn bè hoặc người thân.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "プレゼント、ありがとう！",
+          "romaji": "Purezento, arigatō!",
+          "hiragana": "ぷれぜんと、ありがとう！",
+          "english": "Thanks for the present!",
+          "vietnamese": "Cảm ơn món quà nhé!"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、そうですね。ありがとうございます。",
+          "romaji": "Hai, sō desu ne. Arigatō gozaimasu.",
+          "hiragana": "はい、そうですね。ありがとうございます。",
+          "english": "Yes, that's right. Thank you very much.",
+          "vietnamese": "Vâng, đúng vậy. Cảm ơn bạn nhiều."
+        }
+      ]
+    },
+    {
+      "id": "JP_01_N5_011",
+      "japanese": "どういたしまして",
+      "romaji": "dō itashimashite",
+      "hiragana": "どういたしまして",
+      "katakana": "",
+      "kanji": "",
+      "english": "You're welcome",
+      "vietnamese": "Không có gì",
+      "word_type": "Expression",
+      "jlpt_level": "N5",
+      "usage_note": "Cách đáp lại lời cảm ơn; trong giao tiếp tự nhiên cũng có thể dùng những cách đáp khác.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "ありがとう。—どういたしまして。",
+          "romaji": "Arigatō. — Dō itashimashite.",
+          "hiragana": "ありがとう。—どういたしまして。",
+          "english": "Thank you. — You're welcome.",
+          "vietnamese": "Cảm ơn nhé. — Không có gì."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、そうですね。ありがとうございます。",
+          "romaji": "Hai, sō desu ne. Arigatō gozaimasu.",
+          "hiragana": "はい、そうですね。ありがとうございます。",
+          "english": "Yes, that's right. Thank you very much.",
+          "vietnamese": "Vâng, đúng vậy. Cảm ơn bạn nhiều."
+        }
+      ]
+    },
+    {
+      "id": "JP_01_N5_012",
+      "japanese": "すみません",
+      "romaji": "sumimasen",
+      "hiragana": "すみません",
+      "katakana": "",
+      "kanji": "",
+      "english": "Excuse me; I'm sorry",
+      "vietnamese": "Xin lỗi; làm phiền",
+      "word_type": "Expression",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng để gọi sự chú ý, xin lỗi nhẹ hoặc cảm ơn vì đã làm phiền.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "すみません、駅はどこですか。",
+          "romaji": "Sumimasen, eki wa doko desu ka?",
+          "hiragana": "すみません、えきはどこですか。",
+          "english": "Excuse me, where is the station?",
+          "vietnamese": "Xin lỗi, nhà ga ở đâu ạ?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、そうですね。ありがとうございます。",
+          "romaji": "Hai, sō desu ne. Arigatō gozaimasu.",
+          "hiragana": "はい、そうですね。ありがとうございます。",
+          "english": "Yes, that's right. Thank you very much.",
+          "vietnamese": "Vâng, đúng vậy. Cảm ơn bạn nhiều."
+        }
+      ]
+    },
+    {
+      "id": "JP_01_N5_013",
+      "japanese": "ごめんなさい",
+      "romaji": "gomennasai",
+      "hiragana": "ごめんなさい",
+      "katakana": "",
+      "kanji": "",
+      "english": "I'm sorry",
+      "vietnamese": "Mình xin lỗi",
+      "word_type": "Expression",
+      "jlpt_level": "N5",
+      "usage_note": "Lời xin lỗi thông dụng, trực tiếp và lịch sự vừa phải.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "遅れてごめんなさい。",
+          "romaji": "Okurete gomennasai.",
+          "hiragana": "おくれてごめんなさい。",
+          "english": "I'm sorry I'm late.",
+          "vietnamese": "Mình xin lỗi vì đến muộn."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、そうですね。ありがとうございます。",
+          "romaji": "Hai, sō desu ne. Arigatō gozaimasu.",
+          "hiragana": "はい、そうですね。ありがとうございます。",
+          "english": "Yes, that's right. Thank you very much.",
+          "vietnamese": "Vâng, đúng vậy. Cảm ơn bạn nhiều."
+        }
+      ]
+    },
+    {
+      "id": "JP_01_N5_014",
+      "japanese": "ごめん",
+      "romaji": "gomen",
+      "hiragana": "ごめん",
+      "katakana": "",
+      "kanji": "",
+      "english": "Sorry",
+      "vietnamese": "Xin lỗi (thân mật)",
+      "word_type": "Expression",
+      "jlpt_level": "N5",
+      "usage_note": "Cách xin lỗi thân mật giữa bạn bè và người thân.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "ごめん、待った？",
+          "romaji": "Gomen, matta?",
+          "hiragana": "ごめん、まった？",
+          "english": "Sorry, did you wait long?",
+          "vietnamese": "Xin lỗi, bạn đợi lâu chưa?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、そうですね。ありがとうございます。",
+          "romaji": "Hai, sō desu ne. Arigatō gozaimasu.",
+          "hiragana": "はい、そうですね。ありがとうございます。",
+          "english": "Yes, that's right. Thank you very much.",
+          "vietnamese": "Vâng, đúng vậy. Cảm ơn bạn nhiều."
+        }
+      ]
+    },
+    {
+      "id": "JP_01_N5_015",
+      "japanese": "おやすみなさい",
+      "romaji": "oyasuminasai",
+      "hiragana": "おやすみなさい",
+      "katakana": "",
+      "kanji": "",
+      "english": "Good night",
+      "vietnamese": "Chúc ngủ ngon",
+      "word_type": "Expression",
+      "jlpt_level": "N5",
+      "usage_note": "Lời chúc trước khi đi ngủ, dạng lịch sự.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "おやすみなさい。ゆっくり休んでください。",
+          "romaji": "Oyasuminasai. Yukkuri yasunde kudasai.",
+          "hiragana": "おやすみなさい。ゆっくりやすんでください。",
+          "english": "Good night. Please get some rest.",
+          "vietnamese": "Chúc ngủ ngon. Hãy nghỉ ngơi nhé."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、そうですね。ありがとうございます。",
+          "romaji": "Hai, sō desu ne. Arigatō gozaimasu.",
+          "hiragana": "はい、そうですね。ありがとうございます。",
+          "english": "Yes, that's right. Thank you very much.",
+          "vietnamese": "Vâng, đúng vậy. Cảm ơn bạn nhiều."
+        }
+      ]
+    },
+    {
+      "id": "JP_01_N5_016",
+      "japanese": "おやすみ",
+      "romaji": "oyasumi",
+      "hiragana": "おやすみ",
+      "katakana": "",
+      "kanji": "",
+      "english": "Night; good night",
+      "vietnamese": "Ngủ ngon nhé",
+      "word_type": "Expression",
+      "jlpt_level": "N5",
+      "usage_note": "Dạng thân mật của lời chúc ngủ ngon.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "もう寝るね。おやすみ。",
+          "romaji": "Mō neru ne. Oyasumi.",
+          "hiragana": "もうねるね。おやすみ。",
+          "english": "I'm going to bed now. Good night.",
+          "vietnamese": "Mình đi ngủ đây. Ngủ ngon nhé."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、そうですね。ありがとうございます。",
+          "romaji": "Hai, sō desu ne. Arigatō gozaimasu.",
+          "hiragana": "はい、そうですね。ありがとうございます。",
+          "english": "Yes, that's right. Thank you very much.",
+          "vietnamese": "Vâng, đúng vậy. Cảm ơn bạn nhiều."
+        }
+      ]
+    },
+    {
+      "id": "JP_01_N5_017",
+      "japanese": "いってきます",
+      "romaji": "ittekimasu",
+      "hiragana": "いってきます",
+      "katakana": "",
+      "kanji": "",
+      "english": "I'm leaving; see you later",
+      "vietnamese": "Con/tôi đi đây",
+      "word_type": "Expression",
+      "jlpt_level": "N5",
+      "usage_note": "Người rời nhà nói với người ở nhà; hàm ý sẽ quay về.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "いってきます。今日は六時に帰ります。",
+          "romaji": "Ittekimasu. Kyō wa rokuji ni kaerimasu.",
+          "hiragana": "いってきます。きょうはろくじにかえります。",
+          "english": "I'm leaving. I'll be back at six today.",
+          "vietnamese": "Con đi đây. Hôm nay con sẽ về lúc sáu giờ."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、そうですね。ありがとうございます。",
+          "romaji": "Hai, sō desu ne. Arigatō gozaimasu.",
+          "hiragana": "はい、そうですね。ありがとうございます。",
+          "english": "Yes, that's right. Thank you very much.",
+          "vietnamese": "Vâng, đúng vậy. Cảm ơn bạn nhiều."
+        }
+      ]
+    },
+    {
+      "id": "JP_01_N5_018",
+      "japanese": "いってらっしゃい",
+      "romaji": "itterasshai",
+      "hiragana": "いってらっしゃい",
+      "katakana": "",
+      "kanji": "",
+      "english": "Take care; see you",
+      "vietnamese": "Đi nhé; đi cẩn thận",
+      "word_type": "Expression",
+      "jlpt_level": "N5",
+      "usage_note": "Người ở nhà đáp lại khi ai đó nói いってきます.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "いってきます！—いってらっしゃい。",
+          "romaji": "Ittekimasu! — Itterasshai.",
+          "hiragana": "いってきます！—いってらっしゃい。",
+          "english": "I'm off! — Take care!",
+          "vietnamese": "Con đi đây! — Đi cẩn thận nhé!"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、そうですね。ありがとうございます。",
+          "romaji": "Hai, sō desu ne. Arigatō gozaimasu.",
+          "hiragana": "はい、そうですね。ありがとうございます。",
+          "english": "Yes, that's right. Thank you very much.",
+          "vietnamese": "Vâng, đúng vậy. Cảm ơn bạn nhiều."
+        }
+      ]
+    },
+    {
+      "id": "JP_01_N5_019",
+      "japanese": "ただいま",
+      "romaji": "tadaima",
+      "hiragana": "ただいま",
+      "katakana": "",
+      "kanji": "",
+      "english": "I'm home",
+      "vietnamese": "Tôi/con về rồi",
+      "word_type": "Expression",
+      "jlpt_level": "N5",
+      "usage_note": "Người vừa về đến nhà nói với người đang ở nhà.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "ただいま。今日は少し疲れたよ。",
+          "romaji": "Tadaima. Kyō wa sukoshi tsukareta yo.",
+          "hiragana": "ただいま。きょうはすこしつかれたよ。",
+          "english": "I'm home. I'm a little tired today.",
+          "vietnamese": "Con về rồi. Hôm nay con hơi mệt."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、そうですね。ありがとうございます。",
+          "romaji": "Hai, sō desu ne. Arigatō gozaimasu.",
+          "hiragana": "はい、そうですね。ありがとうございます。",
+          "english": "Yes, that's right. Thank you very much.",
+          "vietnamese": "Vâng, đúng vậy. Cảm ơn bạn nhiều."
+        }
+      ]
+    },
+    {
+      "id": "JP_01_N5_020",
+      "japanese": "おかえりなさい",
+      "romaji": "okaerinasai",
+      "hiragana": "おかえりなさい",
+      "katakana": "",
+      "kanji": "",
+      "english": "Welcome home",
+      "vietnamese": "Mừng bạn/con đã về",
+      "word_type": "Expression",
+      "jlpt_level": "N5",
+      "usage_note": "Người ở nhà dùng để chào người vừa trở về.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "ただいま。—おかえりなさい。",
+          "romaji": "Tadaima. — Okaerinasai.",
+          "hiragana": "ただいま。—おかえりなさい。",
+          "english": "I'm home. — Welcome back.",
+          "vietnamese": "Con về rồi. — Mừng con đã về."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、そうですね。ありがとうございます。",
+          "romaji": "Hai, sō desu ne. Arigatō gozaimasu.",
+          "hiragana": "はい、そうですね。ありがとうございます。",
+          "english": "Yes, that's right. Thank you very much.",
+          "vietnamese": "Vâng, đúng vậy. Cảm ơn bạn nhiều."
+        }
+      ]
+    },
+    {
+      "id": "JP_01_N5_021",
+      "japanese": "はじめまして",
+      "romaji": "hajimemashite",
+      "hiragana": "はじめまして",
+      "katakana": "",
+      "kanji": "",
+      "english": "How do you do?",
+      "vietnamese": "Rất vui được làm quen",
+      "word_type": "Expression",
+      "jlpt_level": "N5",
+      "usage_note": "Lời mở đầu khi lần đầu gặp ai đó.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "はじめまして。私はリンです。",
+          "romaji": "Hajimemashite. Watashi wa Rin desu.",
+          "hiragana": "はじめまして。わたしはリンです。",
+          "english": "How do you do? I'm Lin.",
+          "vietnamese": "Rất vui được làm quen. Tôi là Lin."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、そうですね。ありがとうございます。",
+          "romaji": "Hai, sō desu ne. Arigatō gozaimasu.",
+          "hiragana": "はい、そうですね。ありがとうございます。",
+          "english": "Yes, that's right. Thank you very much.",
+          "vietnamese": "Vâng, đúng vậy. Cảm ơn bạn nhiều."
+        }
+      ]
+    },
+    {
+      "id": "JP_01_N5_022",
+      "japanese": "よろしくお願いします",
+      "romaji": "yoroshiku onegaishimasu",
+      "hiragana": "よろしくおねがいします",
+      "katakana": "",
+      "kanji": "",
+      "english": "Nice to meet you; I look forward to working with you",
+      "vietnamese": "Mong được giúp đỡ; rất mong được làm quen",
+      "word_type": "Expression",
+      "jlpt_level": "N5",
+      "usage_note": "Câu kết thúc phần giới thiệu hoặc dùng khi nhờ ai hợp tác, giúp đỡ.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "こちらこそ、よろしくお願いします。",
+          "romaji": "Kochira koso, yoroshiku onegaishimasu.",
+          "hiragana": "こちらこそ、よろしくおねがいします。",
+          "english": "Likewise. I look forward to getting to know you.",
+          "vietnamese": "Tôi cũng vậy, mong được bạn giúp đỡ."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、そうですね。ありがとうございます。",
+          "romaji": "Hai, sō desu ne. Arigatō gozaimasu.",
+          "hiragana": "はい、そうですね。ありがとうございます。",
+          "english": "Yes, that's right. Thank you very much.",
+          "vietnamese": "Vâng, đúng vậy. Cảm ơn bạn nhiều."
+        }
+      ]
+    },
+    {
+      "id": "JP_01_N5_023",
+      "japanese": "お元気ですか",
+      "romaji": "ogenki desu ka",
+      "hiragana": "おげんきですか",
+      "katakana": "",
+      "kanji": "",
+      "english": "How are you?",
+      "vietnamese": "Bạn có khỏe không?",
+      "word_type": "Expression",
+      "jlpt_level": "N5",
+      "usage_note": "Câu hỏi thăm sức khỏe, thường dùng khi gặp lại hoặc viết thư.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "お元気ですか。私は元気です。",
+          "romaji": "Ogenki desu ka? Watashi wa genki desu.",
+          "hiragana": "おげんきですか。わたしはげんきです。",
+          "english": "How are you? I'm fine.",
+          "vietnamese": "Bạn khỏe không? Tôi vẫn khỏe."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、そうですね。ありがとうございます。",
+          "romaji": "Hai, sō desu ne. Arigatō gozaimasu.",
+          "hiragana": "はい、そうですね。ありがとうございます。",
+          "english": "Yes, that's right. Thank you very much.",
+          "vietnamese": "Vâng, đúng vậy. Cảm ơn bạn nhiều."
+        }
+      ]
+    },
+    {
+      "id": "JP_01_N5_024",
+      "japanese": "元気です",
+      "romaji": "genki desu",
+      "hiragana": "げんきです",
+      "katakana": "",
+      "kanji": "",
+      "english": "I'm fine; I'm well",
+      "vietnamese": "Tôi khỏe",
+      "word_type": "Expression",
+      "jlpt_level": "N5",
+      "usage_note": "Câu trả lời đơn giản cho câu hỏi thăm sức khỏe.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "最近どうですか。—元気です。",
+          "romaji": "Saikin dō desu ka? — Genki desu.",
+          "hiragana": "さいきんどうですか。—げんきです。",
+          "english": "How have you been? — I'm fine.",
+          "vietnamese": "Dạo này bạn thế nào? — Tôi khỏe."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、そうですね。ありがとうございます。",
+          "romaji": "Hai, sō desu ne. Arigatō gozaimasu.",
+          "hiragana": "はい、そうですね。ありがとうございます。",
+          "english": "Yes, that's right. Thank you very much.",
+          "vietnamese": "Vâng, đúng vậy. Cảm ơn bạn nhiều."
+        }
+      ]
+    },
+    {
+      "id": "JP_01_N5_025",
+      "japanese": "お久しぶりです",
+      "romaji": "ohisashiburi desu",
+      "hiragana": "おひさしぶりです",
+      "katakana": "",
+      "kanji": "",
+      "english": "Long time no see",
+      "vietnamese": "Lâu rồi không gặp",
+      "word_type": "Expression",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng khi gặp lại người đã lâu không gặp; lịch sự hơn お久しぶり.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "お久しぶりです。お変わりありませんか。",
+          "romaji": "Ohisashiburi desu. O-kawari arimasen ka?",
+          "hiragana": "おひさしぶりです。おかわりありませんか。",
+          "english": "Long time no see. Have you been well?",
+          "vietnamese": "Lâu rồi không gặp. Bạn vẫn khỏe chứ?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、そうですね。ありがとうございます。",
+          "romaji": "Hai, sō desu ne. Arigatō gozaimasu.",
+          "hiragana": "はい、そうですね。ありがとうございます。",
+          "english": "Yes, that's right. Thank you very much.",
+          "vietnamese": "Vâng, đúng vậy. Cảm ơn bạn nhiều."
+        }
+      ]
+    }
+  ]
+}

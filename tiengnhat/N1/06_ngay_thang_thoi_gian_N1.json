@@ -1,0 +1,589 @@
+{
+  "metadata": {
+    "id": "JP_06_N1",
+    "topic_number": 6,
+    "topic": "Ngày tháng và thời gian",
+    "topic_en": "Dates and Time",
+    "jlpt_level": "N1",
+    "language": "Japanese",
+    "target_learners": "Vietnamese learners",
+    "vocabulary_count": 25
+  },
+  "vocabulary": [
+    {
+      "id": "N1-06-001",
+      "japanese": "時点",
+      "romaji": "jiten",
+      "hiragana": "じてん",
+      "katakana": "",
+      "kanji": "時点",
+      "english": "point in time; as of",
+      "vietnamese": "thời điểm; tính đến thời điểm",
+      "word_type": "Danh từ",
+      "jlpt_level": "N1",
+      "usage_note": "現時点では、計画の実施時期は確定していません。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "現時点では、計画の実施時期は確定していません。",
+          "romaji": "Genjiten de wa, keikaku no jisshi jiki wa kakutei shite imasen.",
+          "hiragana": "げんじてんでは、けいかくのじっしじきはかくていしていません。",
+          "english": "As of now, the timing of the plan's implementation has not been finalized.",
+          "vietnamese": "Tính đến thời điểm hiện tại, thời gian triển khai kế hoạch vẫn chưa được ấn định."
+        }
+      ]
+    },
+    {
+      "id": "N1-06-002",
+      "japanese": "時期",
+      "romaji": "jiki",
+      "hiragana": "じき",
+      "katakana": "",
+      "kanji": "時期",
+      "english": "period; season; timing",
+      "vietnamese": "thời kỳ; thời điểm",
+      "word_type": "Danh từ",
+      "jlpt_level": "N1",
+      "usage_note": "設備の更新時期について、専門家の意見を聞きました。",
+      "dialogue": [
+        {
+          "speaker": "B",
+          "japanese": "設備の更新時期について、専門家の意見を聞きました。",
+          "romaji": "Setsubi no koushin jiki ni tsuite, senmonka no iken o kikimashita.",
+          "hiragana": "せつびのこうしんじきについて、せんもんかのいけんをききました。",
+          "english": "We asked experts for their opinions on when to renew the equipment.",
+          "vietnamese": "Chúng tôi đã hỏi ý kiến chuyên gia về thời điểm đổi mới thiết bị."
+        }
+      ]
+    },
+    {
+      "id": "N1-06-003",
+      "japanese": "時刻",
+      "romaji": "jikoku",
+      "hiragana": "じこく",
+      "katakana": "",
+      "kanji": "時刻",
+      "english": "time; clock time",
+      "vietnamese": "giờ giấc; thời khắc",
+      "word_type": "Danh từ",
+      "jlpt_level": "N1",
+      "usage_note": "記録された時刻にずれがないか、端末ごとに確認してください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "記録された時刻にずれがないか、端末ごとに確認してください。",
+          "romaji": "Kiroku sareta jikoku ni zure ga nai ka, tanmatsu goto ni kakunin shite kudasai.",
+          "hiragana": "きろくされたじこくにずれがないか、たんまつごとにかくにんしてください。",
+          "english": "Please check each device to ensure the recorded times are accurate.",
+          "vietnamese": "Vui lòng kiểm tra từng thiết bị để bảo đảm thời gian được ghi nhận chính xác."
+        }
+      ]
+    },
+    {
+      "id": "N1-06-004",
+      "japanese": "期限",
+      "romaji": "kigen",
+      "hiragana": "きげん",
+      "katakana": "",
+      "kanji": "期限",
+      "english": "deadline; time limit",
+      "vietnamese": "hạn chót; thời hạn",
+      "word_type": "Danh từ",
+      "jlpt_level": "N1",
+      "usage_note": "申請期限を過ぎると、原則として受け付けられません。",
+      "dialogue": [
+        {
+          "speaker": "B",
+          "japanese": "申請期限を過ぎると、原則として受け付けられません。",
+          "romaji": "Shinsei kigen o sugiru to, gensoku to shite uketsukeraremasen.",
+          "hiragana": "しんせいきげんをすぎると、げんそくとしてうけつけられません。",
+          "english": "As a rule, applications cannot be accepted after the deadline.",
+          "vietnamese": "Về nguyên tắc, hồ sơ sẽ không được tiếp nhận sau hạn chót."
+        }
+      ]
+    },
+    {
+      "id": "N1-06-005",
+      "japanese": "期限切れ",
+      "romaji": "kigengire",
+      "hiragana": "きげんぎれ",
+      "katakana": "",
+      "kanji": "期限切れ",
+      "english": "expiration; expiry",
+      "vietnamese": "hết hạn",
+      "word_type": "Danh từ",
+      "jlpt_level": "N1",
+      "usage_note": "期限切れの証明書は無効となるため、再発行が必要です。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "期限切れの証明書は無効となるため、再発行が必要です。",
+          "romaji": "Kigengire no shoumeisho wa mukou to naru tame, saihakkou ga hitsuyou desu.",
+          "hiragana": "きげんぎれのしょうめいしょはむこうとなるため、さいはっこうがひつようです。",
+          "english": "The expired certificate is invalid, so it must be reissued.",
+          "vietnamese": "Giấy chứng nhận hết hạn không còn hiệu lực nên cần được cấp lại."
+        }
+      ]
+    },
+    {
+      "id": "N1-06-006",
+      "japanese": "納期",
+      "romaji": "nouki",
+      "hiragana": "のうき",
+      "katakana": "",
+      "kanji": "納期",
+      "english": "delivery deadline; due date",
+      "vietnamese": "thời hạn giao hàng; kỳ hạn",
+      "word_type": "Danh từ",
+      "jlpt_level": "N1",
+      "usage_note": "部品の調達が遅れたため、納期を一週間延長しました。",
+      "dialogue": [
+        {
+          "speaker": "B",
+          "japanese": "部品の調達が遅れたため、納期を一週間延長しました。",
+          "romaji": "Buhin no choutatsu ga okureta tame, nouki o isshuukan enchou shimashita.",
+          "hiragana": "ぶひんのちょうたつがおくれたため、のうきをいっしゅうかんえんちょうしました。",
+          "english": "Because parts procurement was delayed, we extended the delivery deadline by one week.",
+          "vietnamese": "Do việc cung ứng linh kiện bị chậm, chúng tôi đã gia hạn giao hàng thêm một tuần."
+        }
+      ]
+    },
+    {
+      "id": "N1-06-007",
+      "japanese": "締め切り",
+      "romaji": "shimekiri",
+      "hiragana": "しめきり",
+      "katakana": "",
+      "kanji": "締め切り",
+      "english": "deadline; closing date",
+      "vietnamese": "hạn cuối; ngày chốt",
+      "word_type": "Danh từ",
+      "jlpt_level": "N1",
+      "usage_note": "論文の締め切りが迫っているので、今週中に仕上げます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "論文の締め切りが迫っているので、今週中に仕上げます。",
+          "romaji": "Ronbun no shimekiri ga sematte iru node, konshuujuu ni shiagemasu.",
+          "hiragana": "ろんぶんのしめきりがせまっているので、こんしゅうじゅうにしあげます。",
+          "english": "The paper's deadline is approaching, so I will finish it this week.",
+          "vietnamese": "Hạn nộp luận văn đang đến gần nên tôi sẽ hoàn thành trong tuần này."
+        }
+      ]
+    },
+    {
+      "id": "N1-06-008",
+      "japanese": "猶予",
+      "romaji": "yuuyo",
+      "hiragana": "ゆうよ",
+      "katakana": "",
+      "kanji": "猶予",
+      "english": "grace period; leeway",
+      "vietnamese": "thời gian gia hạn; sự châm chước",
+      "word_type": "Danh từ",
+      "jlpt_level": "N1",
+      "usage_note": "事情を考慮し、提出まで三日間の猶予を設けました。",
+      "dialogue": [
+        {
+          "speaker": "B",
+          "japanese": "事情を考慮し、提出まで三日間の猶予を設けました。",
+          "romaji": "Jijou o kouryo shi, teishutsu made mikkan no yuuyo o moukemashita.",
+          "hiragana": "じじょうをこうりょし、ていしゅつまでみっかかんのゆうよをもうけました。",
+          "english": "Taking the circumstances into account, we allowed an additional three days for submission.",
+          "vietnamese": "Xét đến hoàn cảnh, chúng tôi đã cho phép gia hạn thêm ba ngày để nộp."
+        }
+      ]
+    },
+    {
+      "id": "N1-06-009",
+      "japanese": "延期",
+      "romaji": "enki",
+      "hiragana": "えんき",
+      "katakana": "",
+      "kanji": "延期",
+      "english": "postponement; deferment",
+      "vietnamese": "sự hoãn lại; trì hoãn",
+      "word_type": "Danh từ; する",
+      "jlpt_level": "N1",
+      "usage_note": "悪天候が予想されるため、式典は来月に延期されました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "悪天候が予想されるため、式典は来月に延期されました。",
+          "romaji": "Akutenkou ga yosou sareru tame, shikiten wa raigetsu ni enki saremashita.",
+          "hiragana": "あくてんこうがよそうされるため、しきてんはらいげつにえんきされました。",
+          "english": "The ceremony was postponed until next month due to the forecast of bad weather.",
+          "vietnamese": "Do dự báo thời tiết xấu, buổi lễ đã được hoãn sang tháng sau."
+        }
+      ]
+    },
+    {
+      "id": "N1-06-010",
+      "japanese": "前倒し",
+      "romaji": "maedaoshi",
+      "hiragana": "まえだおし",
+      "katakana": "",
+      "kanji": "前倒し",
+      "english": "bringing forward; acceleration",
+      "vietnamese": "việc đẩy sớm thời hạn",
+      "word_type": "Danh từ; する",
+      "jlpt_level": "N1",
+      "usage_note": "準備が順調に進んだため、公開日を二週間前倒しします。",
+      "dialogue": [
+        {
+          "speaker": "B",
+          "japanese": "準備が順調に進んだため、公開日を二週間前倒しします。",
+          "romaji": "Junbi ga junchou ni susunda tame, koukaibi o nishuukan maedaoshi shimasu.",
+          "hiragana": "じゅんびがじゅんちょうにすすんだため、こうかいびをにしゅうかんまえだおしします。",
+          "english": "Since preparations are going smoothly, we will bring the release date forward by two weeks.",
+          "vietnamese": "Do công tác chuẩn bị tiến triển thuận lợi, chúng tôi sẽ đẩy ngày phát hành sớm hơn hai tuần."
+        }
+      ]
+    },
+    {
+      "id": "N1-06-011",
+      "japanese": "繰り上げる",
+      "romaji": "kuriageru",
+      "hiragana": "くりあげる",
+      "katakana": "",
+      "kanji": "繰り上げる",
+      "english": "to move up; advance",
+      "vietnamese": "đẩy lên sớm; chuyển lên trước",
+      "word_type": "Động từ nhóm 2",
+      "jlpt_level": "N1",
+      "usage_note": "会議の開始時刻を三十分繰り上げることになりました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "会議の開始時刻を三十分繰り上げることになりました。",
+          "romaji": "Kaigi no kaishijikoku o sanjuppun kuriageru koto ni narimashita.",
+          "hiragana": "かいぎのかいしじこくをさんじゅっぷんくりあげることになりました。",
+          "english": "The meeting's start time has been moved up by thirty minutes.",
+          "vietnamese": "Giờ bắt đầu cuộc họp đã được chuyển lên sớm hơn ba mươi phút."
+        }
+      ]
+    },
+    {
+      "id": "N1-06-012",
+      "japanese": "繰り下げる",
+      "romaji": "kurisageru",
+      "hiragana": "くりさげる",
+      "katakana": "",
+      "kanji": "繰り下げる",
+      "english": "to move back; defer",
+      "vietnamese": "lùi lại; dời xuống muộn hơn",
+      "word_type": "Động từ nhóm 2",
+      "jlpt_level": "N1",
+      "usage_note": "交通機関の遅延により、開会時刻を一時間繰り下げました。",
+      "dialogue": [
+        {
+          "speaker": "B",
+          "japanese": "交通機関の遅延により、開会時刻を一時間繰り下げました。",
+          "romaji": "Koutsuukikan no chien ni yori, kaikaijikoku o ichijikan kurisagemashita.",
+          "hiragana": "こうつうきかんのちえんにより、かいかいじこくをいちじかんくりさげました。",
+          "english": "Due to transport delays, the opening time was pushed back by an hour.",
+          "vietnamese": "Do giao thông chậm trễ, giờ khai mạc đã được lùi lại một tiếng."
+        }
+      ]
+    },
+    {
+      "id": "N1-06-013",
+      "japanese": "順延",
+      "romaji": "jun'en",
+      "hiragana": "じゅんえん",
+      "katakana": "",
+      "kanji": "順延",
+      "english": "postponement to the next suitable day",
+      "vietnamese": "hoãn sang ngày thích hợp tiếp theo",
+      "word_type": "Danh từ; する",
+      "jlpt_level": "N1",
+      "usage_note": "雨天の場合、運動会は翌日に順延する予定です。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "雨天の場合、運動会は翌日に順延する予定です。",
+          "romaji": "Uten no baai, undoukai wa yokujitsu ni jun'en suru yotei desu.",
+          "hiragana": "うてんのばあい、うんどうかいはよくじつにじゅんえんするよていです。",
+          "english": "In case of rain, the sports day will be postponed to the following day.",
+          "vietnamese": "Nếu trời mưa, hội thao dự kiến sẽ được hoãn sang ngày hôm sau."
+        }
+      ]
+    },
+    {
+      "id": "N1-06-014",
+      "japanese": "日程",
+      "romaji": "nittei",
+      "hiragana": "にってい",
+      "katakana": "",
+      "kanji": "日程",
+      "english": "schedule; itinerary",
+      "vietnamese": "lịch trình; thời gian biểu",
+      "word_type": "Danh từ",
+      "jlpt_level": "N1",
+      "usage_note": "関係者の都合を調整したうえで、最終的な日程を決定します。",
+      "dialogue": [
+        {
+          "speaker": "B",
+          "japanese": "関係者の都合を調整したうえで、最終的な日程を決定します。",
+          "romaji": "Kankeisha no tsugou o chousei shita ue de, saishuuteki na nittei o kettei shimasu.",
+          "hiragana": "かんけいしゃのつごうをちょうせいしたうえで、さいしゅうてきなにっていをけっていします。",
+          "english": "We will finalize the schedule after coordinating the availability of everyone involved.",
+          "vietnamese": "Sau khi điều chỉnh theo lịch của các bên liên quan, chúng tôi sẽ quyết định lịch trình cuối cùng."
+        }
+      ]
+    },
+    {
+      "id": "N1-06-015",
+      "japanese": "日取り",
+      "romaji": "hidori",
+      "hiragana": "ひどり",
+      "katakana": "",
+      "kanji": "日取り",
+      "english": "chosen date; date fixed for an event",
+      "vietnamese": "ngày được chọn để tổ chức sự kiện",
+      "word_type": "Danh từ",
+      "jlpt_level": "N1",
+      "usage_note": "式の日取りは、親族が集まりやすい週末に決めました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "式の日取りは、親族が集まりやすい週末に決めました。",
+          "romaji": "Shiki no hidori wa, shinzoku ga atsumari yasui shuumatsu ni kimemashita.",
+          "hiragana": "しきのひどりは、しんぞくがあつまりやすいしゅうまつにきめました。",
+          "english": "We chose a weekend for the ceremony so relatives could attend easily.",
+          "vietnamese": "Chúng tôi chọn ngày tổ chức buổi lễ vào cuối tuần để họ hàng dễ tham dự."
+        }
+      ]
+    },
+    {
+      "id": "N1-06-016",
+      "japanese": "隔日",
+      "romaji": "kakujitsu",
+      "hiragana": "かくじつ",
+      "katakana": "",
+      "kanji": "隔日",
+      "english": "every other day",
+      "vietnamese": "cách ngày; hai ngày một lần",
+      "word_type": "Danh từ; trạng từ",
+      "jlpt_level": "N1",
+      "usage_note": "この薬は副作用を考慮し、隔日で服用してください。",
+      "dialogue": [
+        {
+          "speaker": "B",
+          "japanese": "この薬は副作用を考慮し、隔日で服用してください。",
+          "romaji": "Kono kusuri wa fukusayou o kouryo shi, kakujitsu de fukuyou shite kudasai.",
+          "hiragana": "このくすりはふくさようをこうりょし、かくじつでふくようしてください。",
+          "english": "Take this medicine every other day, taking its side effects into account.",
+          "vietnamese": "Hãy cân nhắc tác dụng phụ và uống thuốc cách ngày."
+        }
+      ]
+    },
+    {
+      "id": "N1-06-017",
+      "japanese": "隔週",
+      "romaji": "kakushuu",
+      "hiragana": "かくしゅう",
+      "katakana": "",
+      "kanji": "隔週",
+      "english": "every other week",
+      "vietnamese": "cách tuần; hai tuần một lần",
+      "word_type": "Danh từ; trạng từ",
+      "jlpt_level": "N1",
+      "usage_note": "進捗を確認するため、隔週で担当者会議を開いています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "進捗を確認するため、隔週で担当者会議を開いています。",
+          "romaji": "Shinchoku o kakunin suru tame, kakushuu de tantousha kaigi o hiraite imasu.",
+          "hiragana": "しんちょくをかくにんするため、かくしゅうでたんとうしゃかいぎをひらいています。",
+          "english": "We hold a meeting with those in charge every other week to check progress.",
+          "vietnamese": "Chúng tôi tổ chức họp với người phụ trách hai tuần một lần để kiểm tra tiến độ."
+        }
+      ]
+    },
+    {
+      "id": "N1-06-018",
+      "japanese": "隔月",
+      "romaji": "kak getsu",
+      "hiragana": "かくげつ",
+      "katakana": "",
+      "kanji": "隔月",
+      "english": "every other month",
+      "vietnamese": "cách tháng; hai tháng một lần",
+      "word_type": "Danh từ; trạng từ",
+      "jlpt_level": "N1",
+      "usage_note": "広報誌は隔月で発行され、次号は六月の予定です。",
+      "dialogue": [
+        {
+          "speaker": "B",
+          "japanese": "広報誌は隔月で発行され、次号は六月の予定です。",
+          "romaji": "Kouhoushi wa kak getsu de hakkou sare, jigou wa rokugatsu no yotei desu.",
+          "hiragana": "こうほうしはかくげつではっこうされ、じごうはろくがつのよていです。",
+          "english": "The newsletter is published every other month, with the next issue scheduled for June.",
+          "vietnamese": "Bản tin được phát hành hai tháng một lần và số tiếp theo dự kiến ra vào tháng Sáu."
+        }
+      ]
+    },
+    {
+      "id": "N1-06-019",
+      "japanese": "月初",
+      "romaji": "tsukihajime",
+      "hiragana": "つきはじめ",
+      "katakana": "",
+      "kanji": "月初",
+      "english": "beginning of the month",
+      "vietnamese": "đầu tháng",
+      "word_type": "Danh từ",
+      "jlpt_level": "N1",
+      "usage_note": "月初に予算を配分し、各部署の支出を管理します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "月初に予算を配分し、各部署の支出を管理します。",
+          "romaji": "Tsukihajime ni yosan o haibun shi, kaku busho no shishutsu o kanri shimasu.",
+          "hiragana": "つきはじめによさんをはいぶんし、かくぶしょのししゅつをかんりします。",
+          "english": "We allocate the budget at the beginning of the month and manage each department's expenses.",
+          "vietnamese": "Đầu tháng, chúng tôi phân bổ ngân sách và quản lý chi tiêu của từng bộ phận."
+        }
+      ]
+    },
+    {
+      "id": "N1-06-020",
+      "japanese": "月半ば",
+      "romaji": "tsukinakaba",
+      "hiragana": "つきなかば",
+      "katakana": "",
+      "kanji": "月半ば",
+      "english": "middle of the month",
+      "vietnamese": "giữa tháng",
+      "word_type": "Danh từ",
+      "jlpt_level": "N1",
+      "usage_note": "月半ばまでに中間報告を提出するよう指示されました。",
+      "dialogue": [
+        {
+          "speaker": "B",
+          "japanese": "月半ばまでに中間報告を提出するよう指示されました。",
+          "romaji": "Tsukinakaba made ni chuukan houkoku o teishutsu suru you shiji saremashita.",
+          "hiragana": "つきなかばまでにちゅうかんほうこくをていしゅつするようしじされました。",
+          "english": "We were instructed to submit an interim report by the middle of the month.",
+          "vietnamese": "Chúng tôi được chỉ thị nộp báo cáo giữa kỳ trước giữa tháng."
+        }
+      ]
+    },
+    {
+      "id": "N1-06-021",
+      "japanese": "月末",
+      "romaji": "getsumatsu",
+      "hiragana": "げつまつ",
+      "katakana": "",
+      "kanji": "月末",
+      "english": "end of the month",
+      "vietnamese": "cuối tháng",
+      "word_type": "Danh từ",
+      "jlpt_level": "N1",
+      "usage_note": "月末の決算に間に合うよう、書類を早めに提出してください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "月末の決算に間に合うよう、書類を早めに提出してください。",
+          "romaji": "Getsumatsu no kessan ni maniau you, shorui o hayame ni teishutsu shite kudasai.",
+          "hiragana": "げつまつのけっさんにまにあうよう、しょるいをはやめにていしゅつしてください。",
+          "english": "Please submit the documents early so they are ready for the month-end closing.",
+          "vietnamese": "Vui lòng nộp giấy tờ sớm để kịp quyết toán cuối tháng."
+        }
+      ]
+    },
+    {
+      "id": "N1-06-022",
+      "japanese": "年初",
+      "romaji": "nensho",
+      "hiragana": "ねんしょ",
+      "katakana": "",
+      "kanji": "年初",
+      "english": "beginning of the year",
+      "vietnamese": "đầu năm",
+      "word_type": "Danh từ",
+      "jlpt_level": "N1",
+      "usage_note": "年初に掲げた目標の達成状況を、各部門で検証しました。",
+      "dialogue": [
+        {
+          "speaker": "B",
+          "japanese": "年初に掲げた目標の達成状況を、各部門で検証しました。",
+          "romaji": "Nensho ni kakageta mokuhyou no tassei joukyou o, kaku bumon de kenshou shimashita.",
+          "hiragana": "ねんしょにかかげたもくひょうのたっせいじょうきょうを、かくぶもんでけんしょうしました。",
+          "english": "Each department reviewed its progress toward the goals set at the beginning of the year.",
+          "vietnamese": "Mỗi bộ phận đã đánh giá tình hình thực hiện các mục tiêu đề ra đầu năm."
+        }
+      ]
+    },
+    {
+      "id": "N1-06-023",
+      "japanese": "年末",
+      "romaji": "nenmatsu",
+      "hiragana": "ねんまつ",
+      "katakana": "",
+      "kanji": "年末",
+      "english": "year-end",
+      "vietnamese": "cuối năm",
+      "word_type": "Danh từ",
+      "jlpt_level": "N1",
+      "usage_note": "年末に向けて、契約内容の見直しを進めています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "年末に向けて、契約内容の見直しを進めています。",
+          "romaji": "Nenmatsu ni mukete, keiyaku naiyou no minaoshi o susumete imasu.",
+          "hiragana": "ねんまつにむけて、けいやくないようのみなおしをすすめています。",
+          "english": "We are reviewing the contract terms in preparation for year-end.",
+          "vietnamese": "Chúng tôi đang tiến hành rà soát các điều khoản hợp đồng để chuẩn bị cho cuối năm."
+        }
+      ]
+    },
+    {
+      "id": "N1-06-024",
+      "japanese": "年度",
+      "romaji": "nendo",
+      "hiragana": "ねんど",
+      "katakana": "",
+      "kanji": "年度",
+      "english": "fiscal year; academic year",
+      "vietnamese": "năm tài chính; năm học",
+      "word_type": "Danh từ",
+      "jlpt_level": "N1",
+      "usage_note": "新年度の予算案は、来週の理事会で審議されます。",
+      "dialogue": [
+        {
+          "speaker": "B",
+          "japanese": "新年度の予算案は、来週の理事会で審議されます。",
+          "romaji": "Shinnendo no yosan'an wa, raishuu no rijikai de shingi saremasu.",
+          "hiragana": "しんねんどのよさんあんは、らいしゅうのりじかいでしんぎされます。",
+          "english": "The new fiscal year's budget proposal will be deliberated at next week's board meeting.",
+          "vietnamese": "Dự thảo ngân sách năm tài chính mới sẽ được thảo luận tại cuộc họp hội đồng tuần tới."
+        }
+      ]
+    },
+    {
+      "id": "N1-06-025",
+      "japanese": "節目",
+      "romaji": "fushime",
+      "hiragana": "ふしめ",
+      "katakana": "",
+      "kanji": "節目",
+      "english": "milestone; turning point",
+      "vietnamese": "cột mốc; bước ngoặt",
+      "word_type": "Danh từ",
+      "jlpt_level": "N1",
+      "usage_note": "創立五十周年という節目に、記念事業を実施する予定です。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "創立五十周年という節目に、記念事業を実施する予定です。",
+          "romaji": "Souritsu gojuushuunen to iu fushime ni, kinen jigyou o jisshi suru yotei desu.",
+          "hiragana": "そうりつごじゅっしゅうねんというふしめに、きねんじぎょうをじっしするよていです。",
+          "english": "We plan to hold commemorative events to mark the milestone of the organization's 50th anniversary.",
+          "vietnamese": "Chúng tôi dự định tổ chức các hoạt động kỷ niệm nhân cột mốc 50 năm thành lập."
+        }
+      ]
+    }
+  ]
+}

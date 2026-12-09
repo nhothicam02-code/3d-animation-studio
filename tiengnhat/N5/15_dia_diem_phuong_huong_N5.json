@@ -1,0 +1,584 @@
+{
+  "topic_number": 15,
+  "topic": "Địa điểm và phương hướng",
+  "topic_slug": "dia_diem_phuong_huong",
+  "jlpt_level": "N5",
+  "vocabulary_count": 25,
+  "vocabulary": [
+    {
+      "id": "N5-15-001",
+      "japanese": "場所",
+      "romaji": "basho",
+      "hiragana": "ばしょ",
+      "katakana": "",
+      "kanji": "場所",
+      "english": "place; location",
+      "vietnamese": "địa điểm; nơi chốn",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Danh từ chung chỉ vị trí hoặc nơi chốn.",
+      "dialogue": [
+        {
+          "speaker": "旅行者",
+          "japanese": "待ち合わせの場所は駅の前です。",
+          "romaji": "Machiawase no basho wa eki no mae desu.",
+          "hiragana": "まちあわせのばしょはえきのまえです。",
+          "english": "The meeting place is in front of the station.",
+          "vietnamese": "Địa điểm hẹn gặp là trước nhà ga。"
+        }
+      ]
+    },
+    {
+      "id": "N5-15-002",
+      "japanese": "ここ",
+      "romaji": "koko",
+      "hiragana": "ここ",
+      "katakana": "",
+      "kanji": "",
+      "english": "here",
+      "vietnamese": "ở đây",
+      "word_type": "pronoun",
+      "jlpt_level": "N5",
+      "usage_note": "Chỉ nơi gần người nói.",
+      "dialogue": [
+        {
+          "speaker": "案内係",
+          "japanese": "ここに名前を書いてください。",
+          "romaji": "Koko ni namae o kaite kudasai.",
+          "hiragana": "ここになまえをかいてください。",
+          "english": "Please write your name here.",
+          "vietnamese": "Vui lòng viết tên ở đây。"
+        }
+      ]
+    },
+    {
+      "id": "N5-15-003",
+      "japanese": "そこ",
+      "romaji": "soko",
+      "hiragana": "そこ",
+      "katakana": "",
+      "kanji": "",
+      "english": "there",
+      "vietnamese": "ở đó",
+      "word_type": "pronoun",
+      "jlpt_level": "N5",
+      "usage_note": "Chỉ nơi gần người nghe.",
+      "dialogue": [
+        {
+          "speaker": "旅行者",
+          "japanese": "そこに私のかばんがあります。",
+          "romaji": "Soko ni watashi no kaban ga arimasu.",
+          "hiragana": "そこにわたしのかばんがあります。",
+          "english": "My bag is there.",
+          "vietnamese": "Cặp của tôi ở đó。"
+        }
+      ]
+    },
+    {
+      "id": "N5-15-004",
+      "japanese": "あそこ",
+      "romaji": "asoko",
+      "hiragana": "あそこ",
+      "katakana": "",
+      "kanji": "",
+      "english": "over there",
+      "vietnamese": "đằng kia",
+      "word_type": "pronoun",
+      "jlpt_level": "N5",
+      "usage_note": "Chỉ nơi xa cả người nói và người nghe.",
+      "dialogue": [
+        {
+          "speaker": "案内係",
+          "japanese": "あそこに見える建物は図書館です。",
+          "romaji": "Asoko ni mieru tatemono wa toshokan desu.",
+          "hiragana": "あそこにみえるたてものはとしょかんです。",
+          "english": "The building you can see over there is a library.",
+          "vietnamese": "Tòa nhà nhìn thấy đằng kia là thư viện。"
+        }
+      ]
+    },
+    {
+      "id": "N5-15-005",
+      "japanese": "どこ",
+      "romaji": "doko",
+      "hiragana": "どこ",
+      "katakana": "",
+      "kanji": "",
+      "english": "where",
+      "vietnamese": "ở đâu",
+      "word_type": "pronoun",
+      "jlpt_level": "N5",
+      "usage_note": "Từ để hỏi vị trí.",
+      "dialogue": [
+        {
+          "speaker": "旅行者",
+          "japanese": "トイレはどこですか。",
+          "romaji": "Toire wa doko desu ka.",
+          "hiragana": "といれはどこですか。",
+          "english": "Where is the restroom?",
+          "vietnamese": "Nhà vệ sinh ở đâu?"
+        }
+      ]
+    },
+    {
+      "id": "N5-15-006",
+      "japanese": "右",
+      "romaji": "migi",
+      "hiragana": "みぎ",
+      "katakana": "",
+      "kanji": "右",
+      "english": "right",
+      "vietnamese": "bên phải",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Chỉ hướng bên phải.",
+      "dialogue": [
+        {
+          "speaker": "案内係",
+          "japanese": "銀行は郵便局の右にあります。",
+          "romaji": "Ginkou wa yuubinkyoku no migi ni arimasu.",
+          "hiragana": "ぎんこうはゆうびんきょくのみぎにあります。",
+          "english": "The bank is to the right of the post office.",
+          "vietnamese": "Ngân hàng ở bên phải bưu điện。"
+        }
+      ]
+    },
+    {
+      "id": "N5-15-007",
+      "japanese": "左",
+      "romaji": "hidari",
+      "hiragana": "ひだり",
+      "katakana": "",
+      "kanji": "左",
+      "english": "left",
+      "vietnamese": "bên trái",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Chỉ hướng bên trái.",
+      "dialogue": [
+        {
+          "speaker": "旅行者",
+          "japanese": "次の角を左に曲がってください。",
+          "romaji": "Tsugi no kado o hidari ni magatte kudasai.",
+          "hiragana": "つぎのかどをひだりにまがってください。",
+          "english": "Please turn left at the next corner.",
+          "vietnamese": "Vui lòng rẽ trái ở góc tiếp theo。"
+        }
+      ]
+    },
+    {
+      "id": "N5-15-008",
+      "japanese": "前",
+      "romaji": "mae",
+      "hiragana": "まえ",
+      "katakana": "",
+      "kanji": "前",
+      "english": "front; before",
+      "vietnamese": "phía trước; trước",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Chỉ vị trí phía trước hoặc thời điểm trước.",
+      "dialogue": [
+        {
+          "speaker": "案内係",
+          "japanese": "学校の前で友達を待っています。",
+          "romaji": "Gakkou no mae de tomodachi o matte imasu.",
+          "hiragana": "がっこうのまえでともだちをまっています。",
+          "english": "I'm waiting for a friend in front of the school.",
+          "vietnamese": "Tôi đang đợi bạn trước trường。"
+        }
+      ]
+    },
+    {
+      "id": "N5-15-009",
+      "japanese": "後ろ",
+      "romaji": "ushiro",
+      "hiragana": "うしろ",
+      "katakana": "",
+      "kanji": "後ろ",
+      "english": "behind; back",
+      "vietnamese": "phía sau",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Chỉ vị trí ở phía sau.",
+      "dialogue": [
+        {
+          "speaker": "旅行者",
+          "japanese": "私の後ろに並んでください。",
+          "romaji": "Watashi no ushiro ni narande kudasai.",
+          "hiragana": "わたしのうしろにならんでください。",
+          "english": "Please line up behind me.",
+          "vietnamese": "Vui lòng xếp hàng phía sau tôi。"
+        }
+      ]
+    },
+    {
+      "id": "N5-15-010",
+      "japanese": "中",
+      "romaji": "naka",
+      "hiragana": "なか",
+      "katakana": "",
+      "kanji": "中",
+      "english": "inside; in",
+      "vietnamese": "bên trong",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Chỉ phần bên trong của vật hoặc không gian.",
+      "dialogue": [
+        {
+          "speaker": "案内係",
+          "japanese": "箱の中にプレゼントがあります。",
+          "romaji": "Hako no naka ni purezento ga arimasu.",
+          "hiragana": "はこのなかにぷれぜんとがあります。",
+          "english": "There is a present inside the box.",
+          "vietnamese": "Có một món quà bên trong chiếc hộp。"
+        }
+      ]
+    },
+    {
+      "id": "N5-15-011",
+      "japanese": "外",
+      "romaji": "soto",
+      "hiragana": "そと",
+      "katakana": "",
+      "kanji": "外",
+      "english": "outside",
+      "vietnamese": "bên ngoài",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Chỉ phía ngoài một nơi hoặc vật.",
+      "dialogue": [
+        {
+          "speaker": "旅行者",
+          "japanese": "外は寒いので、窓を閉めます。",
+          "romaji": "Soto wa samui node, mado o shimemasu.",
+          "hiragana": "そとはさむいので、まどをしめます。",
+          "english": "It's cold outside, so I'll close the window.",
+          "vietnamese": "Bên ngoài lạnh nên tôi sẽ đóng cửa sổ。"
+        }
+      ]
+    },
+    {
+      "id": "N5-15-012",
+      "japanese": "上",
+      "romaji": "ue",
+      "hiragana": "うえ",
+      "katakana": "",
+      "kanji": "上",
+      "english": "above; on; up",
+      "vietnamese": "trên; phía trên",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Chỉ vị trí phía trên.",
+      "dialogue": [
+        {
+          "speaker": "案内係",
+          "japanese": "机の上に地図を置きました。",
+          "romaji": "Tsukue no ue ni chizu o okimashita.",
+          "hiragana": "つくえのうえにちずをおきました。",
+          "english": "I put the map on the desk.",
+          "vietnamese": "Tôi đã đặt bản đồ lên bàn。"
+        }
+      ]
+    },
+    {
+      "id": "N5-15-013",
+      "japanese": "下",
+      "romaji": "shita",
+      "hiragana": "した",
+      "katakana": "",
+      "kanji": "下",
+      "english": "below; under; down",
+      "vietnamese": "dưới; phía dưới",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Chỉ vị trí phía dưới.",
+      "dialogue": [
+        {
+          "speaker": "旅行者",
+          "japanese": "いすの下に猫がいます。",
+          "romaji": "Isu no shita ni neko ga imasu.",
+          "hiragana": "いすのしたにねこがいます。",
+          "english": "There is a cat under the chair.",
+          "vietnamese": "Có một con mèo dưới ghế。"
+        }
+      ]
+    },
+    {
+      "id": "N5-15-014",
+      "japanese": "隣",
+      "romaji": "tonari",
+      "hiragana": "となり",
+      "katakana": "",
+      "kanji": "隣",
+      "english": "next to; neighboring",
+      "vietnamese": "bên cạnh; kế bên",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Chỉ vật hoặc người ở sát bên.",
+      "dialogue": [
+        {
+          "speaker": "案内係",
+          "japanese": "郵便局の隣にコンビニがあります。",
+          "romaji": "Yuubinkyoku no tonari ni konbini ga arimasu.",
+          "hiragana": "ゆうびんきょくのとなりにこんびにがあります。",
+          "english": "There is a convenience store next to the post office.",
+          "vietnamese": "Có cửa hàng tiện lợi bên cạnh bưu điện。"
+        }
+      ]
+    },
+    {
+      "id": "N5-15-015",
+      "japanese": "近く",
+      "romaji": "chikaku",
+      "hiragana": "ちかく",
+      "katakana": "",
+      "kanji": "近く",
+      "english": "near; nearby",
+      "vietnamese": "gần; gần đây",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "近くにある: có ở gần.",
+      "dialogue": [
+        {
+          "speaker": "旅行者",
+          "japanese": "駅の近くに安いホテルがあります。",
+          "romaji": "Eki no chikaku ni yasui hoteru ga arimasu.",
+          "hiragana": "えきのちかくにやすいほてるがあります。",
+          "english": "There is an inexpensive hotel near the station.",
+          "vietnamese": "Có một khách sạn giá rẻ gần nhà ga。"
+        }
+      ]
+    },
+    {
+      "id": "N5-15-016",
+      "japanese": "遠い",
+      "romaji": "tooi",
+      "hiragana": "とおい",
+      "katakana": "",
+      "kanji": "遠い",
+      "english": "far",
+      "vietnamese": "xa",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "Chỉ khoảng cách xa.",
+      "dialogue": [
+        {
+          "speaker": "案内係",
+          "japanese": "私の家は駅から遠いです。",
+          "romaji": "Watashi no ie wa eki kara tooi desu.",
+          "hiragana": "わたしのいえはえきからとおいです。",
+          "english": "My house is far from the station.",
+          "vietnamese": "Nhà tôi cách xa nhà ga。"
+        }
+      ]
+    },
+    {
+      "id": "N5-15-017",
+      "japanese": "近い",
+      "romaji": "chikai",
+      "hiragana": "ちかい",
+      "katakana": "",
+      "kanji": "近い",
+      "english": "near; close",
+      "vietnamese": "gần",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "Chỉ khoảng cách gần.",
+      "dialogue": [
+        {
+          "speaker": "旅行者",
+          "japanese": "ここから学校は近いですよ。",
+          "romaji": "Koko kara gakkou wa chikai desu yo.",
+          "hiragana": "ここからがっこうはちかいですよ。",
+          "english": "The school is close to here.",
+          "vietnamese": "Trường học ở gần đây đấy。"
+        }
+      ]
+    },
+    {
+      "id": "N5-15-018",
+      "japanese": "道",
+      "romaji": "michi",
+      "hiragana": "みち",
+      "katakana": "",
+      "kanji": "道",
+      "english": "road; way",
+      "vietnamese": "con đường; lối đi",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Chỉ đường phố hoặc lối đi.",
+      "dialogue": [
+        {
+          "speaker": "案内係",
+          "japanese": "この道をまっすぐ行ってください。",
+          "romaji": "Kono michi o massugu itte kudasai.",
+          "hiragana": "このみちをまっすぐいってください。",
+          "english": "Please go straight along this road.",
+          "vietnamese": "Vui lòng đi thẳng theo con đường này。"
+        }
+      ]
+    },
+    {
+      "id": "N5-15-019",
+      "japanese": "角",
+      "romaji": "kado",
+      "hiragana": "かど",
+      "katakana": "",
+      "kanji": "角",
+      "english": "corner",
+      "vietnamese": "góc đường",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Trong chỉ đường, thường chỉ góc phố/ngã rẽ.",
+      "dialogue": [
+        {
+          "speaker": "旅行者",
+          "japanese": "あの角に小さいパン屋があります。",
+          "romaji": "Ano kado ni chiisai pan-ya ga arimasu.",
+          "hiragana": "あのかどにちいさいぱんやがあります。",
+          "english": "There is a small bakery at that corner.",
+          "vietnamese": "Có một tiệm bánh nhỏ ở góc đường kia。"
+        }
+      ]
+    },
+    {
+      "id": "N5-15-020",
+      "japanese": "まっすぐ",
+      "romaji": "massugu",
+      "hiragana": "まっすぐ",
+      "katakana": "",
+      "kanji": "",
+      "english": "straight",
+      "vietnamese": "thẳng; đi thẳng",
+      "word_type": "adverb",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng khi hướng dẫn đi thẳng.",
+      "dialogue": [
+        {
+          "speaker": "案内係",
+          "japanese": "この道をまっすぐ進んでください。",
+          "romaji": "Kono michi o massugu susunde kudasai.",
+          "hiragana": "このみちをまっすぐすすんでください。",
+          "english": "Please continue straight on this road.",
+          "vietnamese": "Vui lòng tiếp tục đi thẳng trên con đường này。"
+        }
+      ]
+    },
+    {
+      "id": "N5-15-021",
+      "japanese": "曲がる",
+      "romaji": "magaru",
+      "hiragana": "まがる",
+      "katakana": "",
+      "kanji": "曲がる",
+      "english": "to turn",
+      "vietnamese": "rẽ; quẹo",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Động từ nhóm う; 曲がってください: hãy rẽ.",
+      "dialogue": [
+        {
+          "speaker": "旅行者",
+          "japanese": "信号のところで右に曲がります。",
+          "romaji": "Shingou no tokoro de migi ni magarimasu.",
+          "hiragana": "しんごうのところでみぎにまがります。",
+          "english": "I'll turn right at the traffic light.",
+          "vietnamese": "Tôi sẽ rẽ phải ở chỗ đèn giao thông。"
+        }
+      ]
+    },
+    {
+      "id": "N5-15-022",
+      "japanese": "渡る",
+      "romaji": "wataru",
+      "hiragana": "わたる",
+      "katakana": "",
+      "kanji": "渡る",
+      "english": "to cross",
+      "vietnamese": "băng qua",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng với đường, cầu, sông; 道を渡る.",
+      "dialogue": [
+        {
+          "speaker": "案内係",
+          "japanese": "青になったら、道を渡りましょう。",
+          "romaji": "Ao ni nattara, michi o watarimashou.",
+          "hiragana": "あおになったら、みちをわたりましょう。",
+          "english": "Let's cross the road when the light turns green.",
+          "vietnamese": "Khi đèn chuyển xanh, chúng ta hãy băng qua đường。"
+        }
+      ]
+    },
+    {
+      "id": "N5-15-023",
+      "japanese": "地図",
+      "romaji": "chizu",
+      "hiragana": "ちず",
+      "katakana": "",
+      "kanji": "地図",
+      "english": "map",
+      "vietnamese": "bản đồ",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng để xem đường và vị trí.",
+      "dialogue": [
+        {
+          "speaker": "旅行者",
+          "japanese": "スマートフォンで地図を見ています。",
+          "romaji": "Sumaatofon de chizu o mite imasu.",
+          "hiragana": "すまーとふぉんでちずをみています。",
+          "english": "I'm looking at a map on my smartphone.",
+          "vietnamese": "Tôi đang xem bản đồ trên điện thoại。"
+        }
+      ]
+    },
+    {
+      "id": "N5-15-024",
+      "japanese": "住所",
+      "romaji": "juusho",
+      "hiragana": "じゅうしょ",
+      "katakana": "",
+      "kanji": "住所",
+      "english": "address",
+      "vietnamese": "địa chỉ",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Thông tin địa chỉ nhà hoặc cơ quan.",
+      "dialogue": [
+        {
+          "speaker": "案内係",
+          "japanese": "ここに住所と電話番号を書いてください。",
+          "romaji": "Koko ni juusho to denwa bangou o kaite kudasai.",
+          "hiragana": "ここにじゅうしょとでんわばんごうをかいてください。",
+          "english": "Please write your address and phone number here.",
+          "vietnamese": "Vui lòng viết địa chỉ và số điện thoại vào đây。"
+        }
+      ]
+    },
+    {
+      "id": "N5-15-025",
+      "japanese": "入口",
+      "romaji": "iriguchi",
+      "hiragana": "いりぐち",
+      "katakana": "",
+      "kanji": "入口",
+      "english": "entrance",
+      "vietnamese": "lối vào",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Nơi đi vào một tòa nhà hoặc khu vực.",
+      "dialogue": [
+        {
+          "speaker": "旅行者",
+          "japanese": "入口でチケットを見せてください。",
+          "romaji": "Iriguchi de chiketto o misete kudasai.",
+          "hiragana": "いりぐちでちけっとをみせてください。",
+          "english": "Please show your ticket at the entrance.",
+          "vietnamese": "Vui lòng xuất trình vé ở lối vào。"
+        }
+      ]
+    }
+  ]
+}

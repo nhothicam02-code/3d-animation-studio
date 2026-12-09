@@ -1,0 +1,589 @@
+{
+  "metadata": {
+    "id": "JP_02_N5",
+    "topic_number": 2,
+    "topic": "Giới thiệu bản thân",
+    "topic_en": "Self-introduction",
+    "jlpt_level": "N5",
+    "language": "Japanese",
+    "target_learners": "Vietnamese learners",
+    "vocabulary_count": 25
+  },
+  "vocabulary": [
+    {
+      "id": "JP_02_N5_001",
+      "japanese": "名前",
+      "romaji": "namae",
+      "hiragana": "なまえ",
+      "katakana": "",
+      "kanji": "名前",
+      "english": "name",
+      "vietnamese": "tên",
+      "word_type": "Noun",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng 名前は…です để giới thiệu tên.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "名前は何ですか。",
+          "romaji": "Namae wa nan desu ka?",
+          "hiragana": "なまえはなんですか。",
+          "english": "What is your name?",
+          "vietnamese": "Bạn tên là gì?"
+        }
+      ]
+    },
+    {
+      "id": "JP_02_N5_002",
+      "japanese": "私",
+      "romaji": "watashi",
+      "hiragana": "わたし",
+      "katakana": "",
+      "kanji": "私",
+      "english": "I; me",
+      "vietnamese": "tôi",
+      "word_type": "Pronoun",
+      "jlpt_level": "N5",
+      "usage_note": "Đại từ ngôi thứ nhất trung tính, lịch sự.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "私はリンです。ベトナムから来ました。",
+          "romaji": "Watashi wa Rin desu. Betonamu kara kimashita.",
+          "hiragana": "わたしはりんです。べとなむからきました。",
+          "english": "I'm Rin. I came from Vietnam.",
+          "vietnamese": "Tôi là Rin. Tôi đến từ Việt Nam."
+        }
+      ]
+    },
+    {
+      "id": "JP_02_N5_003",
+      "japanese": "あなた",
+      "romaji": "anata",
+      "hiragana": "あなた",
+      "katakana": "",
+      "kanji": "",
+      "english": "you",
+      "vietnamese": "bạn",
+      "word_type": "Pronoun",
+      "jlpt_level": "N5",
+      "usage_note": "Có thể lược bỏ khi ngữ cảnh rõ; gọi tên + さん thường tự nhiên hơn.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "あなたは学生ですか。",
+          "romaji": "Anata wa gakusei desu ka?",
+          "hiragana": "あなたはがくせいですか。",
+          "english": "Are you a student?",
+          "vietnamese": "Bạn là học sinh/sinh viên phải không?"
+        }
+      ]
+    },
+    {
+      "id": "JP_02_N5_004",
+      "japanese": "名前は何ですか",
+      "romaji": "namae wa nan desu ka",
+      "hiragana": "なまえはなんですか",
+      "katakana": "",
+      "kanji": "",
+      "english": "what is your name?",
+      "vietnamese": "Bạn tên là gì?",
+      "word_type": "Expression",
+      "jlpt_level": "N5",
+      "usage_note": "Câu hỏi lịch sự; お名前 trang trọng hơn 名前.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "すみません、お名前は何ですか。",
+          "romaji": "Sumimasen, onamae wa nan desu ka?",
+          "hiragana": "すみません、おなまえはなんですか。",
+          "english": "Excuse me, what is your name?",
+          "vietnamese": "Xin lỗi, bạn tên là gì ạ?"
+        }
+      ]
+    },
+    {
+      "id": "JP_02_N5_005",
+      "japanese": "〜さん",
+      "romaji": "~san",
+      "hiragana": "〜さん",
+      "katakana": "",
+      "kanji": "",
+      "english": "Mr.; Ms.; honorific suffix",
+      "vietnamese": "hậu tố gọi tên lịch sự",
+      "word_type": "Suffix",
+      "jlpt_level": "N5",
+      "usage_note": "Gắn sau họ hoặc tên người khác; không thường dùng cho chính mình.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "山田さんは先生です。",
+          "romaji": "Yamada-san wa sensei desu.",
+          "hiragana": "やまださんはせんせいです。",
+          "english": "Mr./Ms. Yamada is a teacher.",
+          "vietnamese": "Thầy/cô/anh/chị Yamada là giáo viên."
+        }
+      ]
+    },
+    {
+      "id": "JP_02_N5_006",
+      "japanese": "人",
+      "romaji": "hito",
+      "hiragana": "ひと",
+      "katakana": "",
+      "kanji": "人",
+      "english": "person",
+      "vietnamese": "người",
+      "word_type": "Noun",
+      "jlpt_level": "N5",
+      "usage_note": "Chỉ người nói chung; あの人 có thể hơi xa cách tùy ngữ cảnh.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "あの人は私の友達です。",
+          "romaji": "Ano hito wa watashi no tomodachi desu.",
+          "hiragana": "あのひとはわたしのともだちです。",
+          "english": "That person is my friend.",
+          "vietnamese": "Người kia là bạn của tôi."
+        }
+      ]
+    },
+    {
+      "id": "JP_02_N5_007",
+      "japanese": "学生",
+      "romaji": "gakusei",
+      "hiragana": "がくせい",
+      "katakana": "",
+      "kanji": "学生",
+      "english": "student",
+      "vietnamese": "học sinh; sinh viên",
+      "word_type": "Noun",
+      "jlpt_level": "N5",
+      "usage_note": "Danh từ chỉ người học; dùng 学生です để nói mình là học sinh/sinh viên.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "私は大学の学生です。",
+          "romaji": "Watashi wa daigaku no gakusei desu.",
+          "hiragana": "わたしはだいがくのがくせいです。",
+          "english": "I am a university student.",
+          "vietnamese": "Tôi là sinh viên đại học."
+        }
+      ]
+    },
+    {
+      "id": "JP_02_N5_008",
+      "japanese": "大学生",
+      "romaji": "daigakusei",
+      "hiragana": "だいがくせい",
+      "katakana": "",
+      "kanji": "大学生",
+      "english": "university student",
+      "vietnamese": "sinh viên đại học",
+      "word_type": "Noun",
+      "jlpt_level": "N5",
+      "usage_note": "Cụ thể hơn 学生, chỉ người học ở đại học.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "姉は東京の大学生です。",
+          "romaji": "Ane wa Tōkyō no daigakusei desu.",
+          "hiragana": "あねはとうきょうのだいがくせいです。",
+          "english": "My older sister is a university student in Tokyo.",
+          "vietnamese": "Chị gái tôi là sinh viên đại học ở Tokyo."
+        }
+      ]
+    },
+    {
+      "id": "JP_02_N5_009",
+      "japanese": "高校生",
+      "romaji": "kōkōsei",
+      "hiragana": "こうこうせい",
+      "katakana": "",
+      "kanji": "高校生",
+      "english": "high school student",
+      "vietnamese": "học sinh trung học phổ thông",
+      "word_type": "Noun",
+      "jlpt_level": "N5",
+      "usage_note": "高校生 chỉ học sinh bậc trung học phổ thông.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "弟は高校生で、毎日電車で学校へ行きます。",
+          "romaji": "Otōto wa kōkōsei de, mainichi densha de gakkō e ikimasu.",
+          "hiragana": "おとうとはこうこうせいで、まいにちでんしゃでがっこうへいきます。",
+          "english": "My younger brother is a high school student and goes to school by train every day.",
+          "vietnamese": "Em trai tôi là học sinh cấp ba và đi học bằng tàu điện mỗi ngày."
+        }
+      ]
+    },
+    {
+      "id": "JP_02_N5_010",
+      "japanese": "先生",
+      "romaji": "sensei",
+      "hiragana": "せんせい",
+      "katakana": "",
+      "kanji": "先生",
+      "english": "teacher; instructor",
+      "vietnamese": "giáo viên; thầy cô",
+      "word_type": "Noun",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng để gọi hoặc nói về giáo viên, bác sĩ và một số chuyên gia.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "田中先生は日本語を教えます。",
+          "romaji": "Tanaka-sensei wa Nihongo o oshiemasu.",
+          "hiragana": "たなかせんせいはにほんごをおしえます。",
+          "english": "Teacher Tanaka teaches Japanese.",
+          "vietnamese": "Thầy/cô Tanaka dạy tiếng Nhật."
+        }
+      ]
+    },
+    {
+      "id": "JP_02_N5_011",
+      "japanese": "会社員",
+      "romaji": "kaishain",
+      "hiragana": "かいしゃいん",
+      "katakana": "",
+      "kanji": "会社員",
+      "english": "company employee",
+      "vietnamese": "nhân viên công ty",
+      "word_type": "Noun",
+      "jlpt_level": "N5",
+      "usage_note": "Chỉ người làm nhân viên cho công ty; không đồng nghĩa hoàn toàn với 会社.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "父は銀行の会社員です。",
+          "romaji": "Chichi wa ginkō no kaishain desu.",
+          "hiragana": "ちちはぎんこうのかいしゃいんです。",
+          "english": "My father is a company employee at a bank.",
+          "vietnamese": "Bố tôi là nhân viên công ty ở một ngân hàng."
+        }
+      ]
+    },
+    {
+      "id": "JP_02_N5_012",
+      "japanese": "仕事",
+      "romaji": "shigoto",
+      "hiragana": "しごと",
+      "katakana": "",
+      "kanji": "仕事",
+      "english": "work; job",
+      "vietnamese": "công việc",
+      "word_type": "Noun",
+      "jlpt_level": "N5",
+      "usage_note": "仕事をする là làm việc; 仕事があります là có việc.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "母は病院で仕事をしています。",
+          "romaji": "Haha wa byōin de shigoto o shite imasu.",
+          "hiragana": "はははびょういんでしごとをしています。",
+          "english": "My mother works at a hospital.",
+          "vietnamese": "Mẹ tôi làm việc ở bệnh viện."
+        }
+      ]
+    },
+    {
+      "id": "JP_02_N5_013",
+      "japanese": "医者",
+      "romaji": "isha",
+      "hiragana": "いしゃ",
+      "katakana": "",
+      "kanji": "医者",
+      "english": "doctor",
+      "vietnamese": "bác sĩ",
+      "word_type": "Noun",
+      "jlpt_level": "N5",
+      "usage_note": "Danh từ nghề nghiệp; 医者です.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "兄は医者で、大きな病院で働いています。",
+          "romaji": "Ani wa isha de, ōkina byōin de hataraite imasu.",
+          "hiragana": "あにはいしゃで、おおきなびょういんではたらいています。",
+          "english": "My older brother is a doctor and works at a large hospital.",
+          "vietnamese": "Anh trai tôi là bác sĩ và làm ở bệnh viện lớn."
+        }
+      ]
+    },
+    {
+      "id": "JP_02_N5_014",
+      "japanese": "店員",
+      "romaji": "ten'in",
+      "hiragana": "てんいん",
+      "katakana": "",
+      "kanji": "店員",
+      "english": "shop assistant; clerk",
+      "vietnamese": "nhân viên cửa hàng",
+      "word_type": "Noun",
+      "jlpt_level": "N5",
+      "usage_note": "Người làm việc tại cửa hàng.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "店員に駅への行き方を聞きました。",
+          "romaji": "Ten'in ni eki e no ikikata o kikimashita.",
+          "hiragana": "てんいんにえきへのいきかたをききました。",
+          "english": "I asked the shop assistant how to get to the station.",
+          "vietnamese": "Tôi đã hỏi nhân viên cửa hàng đường đến nhà ga."
+        }
+      ]
+    },
+    {
+      "id": "JP_02_N5_015",
+      "japanese": "名前を言う",
+      "romaji": "namae o iu",
+      "hiragana": "なまえをいう",
+      "katakana": "",
+      "kanji": "名前を言う",
+      "english": "to say one's name",
+      "vietnamese": "nói tên",
+      "word_type": "Verb",
+      "jlpt_level": "N5",
+      "usage_note": "言う là động từ nhóm 1; mẫu 〜てください dùng để yêu cầu.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "受付で名前を言ってください。",
+          "romaji": "Uketsuke de namae o itte kudasai.",
+          "hiragana": "うけつけでなまえをいってください。",
+          "english": "Please say your name at reception.",
+          "vietnamese": "Vui lòng nói tên ở quầy tiếp tân."
+        }
+      ]
+    },
+    {
+      "id": "JP_02_N5_016",
+      "japanese": "紹介する",
+      "romaji": "shōkai suru",
+      "hiragana": "しょうかいする",
+      "katakana": "",
+      "kanji": "紹介する",
+      "english": "to introduce",
+      "vietnamese": "giới thiệu",
+      "word_type": "Verb",
+      "jlpt_level": "N5",
+      "usage_note": "Động từ nhóm 3; người được giới thiệu thường đi với に.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "友達に新しい先生を紹介します。",
+          "romaji": "Tomodachi ni atarashii sensei o shōkai shimasu.",
+          "hiragana": "ともだちにあたらしいせんせいをしょうかいします。",
+          "english": "I'll introduce the new teacher to my friend.",
+          "vietnamese": "Tôi sẽ giới thiệu giáo viên mới với bạn mình."
+        }
+      ]
+    },
+    {
+      "id": "JP_02_N5_017",
+      "japanese": "出身",
+      "romaji": "shusshin",
+      "hiragana": "しゅっしん",
+      "katakana": "",
+      "kanji": "出身",
+      "english": "hometown; place of origin",
+      "vietnamese": "quê quán; xuất thân",
+      "word_type": "Noun",
+      "jlpt_level": "N5",
+      "usage_note": "出身はベトナムです nghĩa là quê/quốc gia xuất thân là Việt Nam.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "出身はどちらですか。",
+          "romaji": "Shusshin wa dochira desu ka?",
+          "hiragana": "しゅっしんはどちらですか。",
+          "english": "Where are you from?",
+          "vietnamese": "Bạn quê ở đâu ạ?"
+        }
+      ]
+    },
+    {
+      "id": "JP_02_N5_018",
+      "japanese": "ベトナム",
+      "romaji": "Betonamu",
+      "hiragana": "べとなむ",
+      "katakana": "ベトナム",
+      "kanji": "",
+      "english": "Vietnam",
+      "vietnamese": "Việt Nam",
+      "word_type": "Proper Noun",
+      "jlpt_level": "N5",
+      "usage_note": "Tên quốc gia thường viết bằng Katakana.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "私はベトナムから来ました。",
+          "romaji": "Watashi wa Betonamu kara kimashita.",
+          "hiragana": "わたしはべとなむからきました。",
+          "english": "I came from Vietnam.",
+          "vietnamese": "Tôi đến từ Việt Nam."
+        }
+      ]
+    },
+    {
+      "id": "JP_02_N5_019",
+      "japanese": "日本",
+      "romaji": "Nihon",
+      "hiragana": "にほん",
+      "katakana": "",
+      "kanji": "日本",
+      "english": "Japan",
+      "vietnamese": "Nhật Bản",
+      "word_type": "Proper Noun",
+      "jlpt_level": "N5",
+      "usage_note": "日本 đọc phổ biến là にほん hoặc にっぽん.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "来年、日本で日本語を勉強します。",
+          "romaji": "Rainen, Nihon de Nihongo o benkyō shimasu.",
+          "hiragana": "らいねん、にほんでにほんごをべんきょうします。",
+          "english": "Next year, I will study Japanese in Japan.",
+          "vietnamese": "Năm sau tôi sẽ học tiếng Nhật ở Nhật Bản."
+        }
+      ]
+    },
+    {
+      "id": "JP_02_N5_020",
+      "japanese": "〜から来ました",
+      "romaji": "~kara kimashita",
+      "hiragana": "〜からきました",
+      "katakana": "",
+      "kanji": "",
+      "english": "I came from ~",
+      "vietnamese": "tôi đến từ ~",
+      "word_type": "Expression",
+      "jlpt_level": "N5",
+      "usage_note": "から chỉ điểm xuất phát; 来ました là dạng quá khứ lịch sự của 来る.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "私はハノイから来ました。",
+          "romaji": "Watashi wa Hanoi kara kimashita.",
+          "hiragana": "わたしははのいからきました。",
+          "english": "I came from Hanoi.",
+          "vietnamese": "Tôi đến từ Hà Nội."
+        }
+      ]
+    },
+    {
+      "id": "JP_02_N5_021",
+      "japanese": "住む",
+      "romaji": "sumu",
+      "hiragana": "すむ",
+      "katakana": "",
+      "kanji": "住む",
+      "english": "to live; reside",
+      "vietnamese": "sống; cư trú",
+      "word_type": "Verb",
+      "jlpt_level": "N5",
+      "usage_note": "Động từ nhóm 1; 住んでいます diễn tả nơi đang cư trú.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "私は家族と大阪に住んでいます。",
+          "romaji": "Watashi wa kazoku to Ōsaka ni sunde imasu.",
+          "hiragana": "わたしはかぞくとおおさかにすんでいます。",
+          "english": "I live in Osaka with my family.",
+          "vietnamese": "Tôi sống ở Osaka cùng gia đình."
+        }
+      ]
+    },
+    {
+      "id": "JP_02_N5_022",
+      "japanese": "住所",
+      "romaji": "jūsho",
+      "hiragana": "じゅうしょ",
+      "katakana": "",
+      "kanji": "住所",
+      "english": "address",
+      "vietnamese": "địa chỉ",
+      "word_type": "Noun",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng khi nói địa chỉ nhà hoặc địa chỉ liên lạc.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "申込書に住所を書いてください。",
+          "romaji": "Mōshikomisho ni jūsho o kaite kudasai.",
+          "hiragana": "もうしこみしょにじゅうしょをかいてください。",
+          "english": "Please write your address on the application form.",
+          "vietnamese": "Vui lòng ghi địa chỉ vào đơn đăng ký."
+        }
+      ]
+    },
+    {
+      "id": "JP_02_N5_023",
+      "japanese": "年齢",
+      "romaji": "nenrei",
+      "hiragana": "ねんれい",
+      "katakana": "",
+      "kanji": "年齢",
+      "english": "age",
+      "vietnamese": "độ tuổi",
+      "word_type": "Noun",
+      "jlpt_level": "N5",
+      "usage_note": "Từ tương đối trang trọng; trong giao tiếp thường dùng 何歳.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "年齢を教えてもいいですか。",
+          "romaji": "Nenrei o oshiete mo ii desu ka?",
+          "hiragana": "ねんれいをおしえてもいいですか。",
+          "english": "May I ask your age?",
+          "vietnamese": "Tôi có thể hỏi tuổi của bạn không?"
+        }
+      ]
+    },
+    {
+      "id": "JP_02_N5_024",
+      "japanese": "何歳",
+      "romaji": "nansai",
+      "hiragana": "なんさい",
+      "katakana": "",
+      "kanji": "何歳",
+      "english": "how old",
+      "vietnamese": "bao nhiêu tuổi",
+      "word_type": "Expression",
+      "jlpt_level": "N5",
+      "usage_note": "Câu hỏi tuổi; với trẻ nhỏ có thể dùng いくつ.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "妹さんは何歳ですか。",
+          "romaji": "Imōto-san wa nansai desu ka?",
+          "hiragana": "いもうとさんはなんさいですか。",
+          "english": "How old is your younger sister?",
+          "vietnamese": "Em gái bạn bao nhiêu tuổi?"
+        }
+      ]
+    },
+    {
+      "id": "JP_02_N5_025",
+      "japanese": "趣味",
+      "romaji": "shumi",
+      "hiragana": "しゅみ",
+      "katakana": "",
+      "kanji": "趣味",
+      "english": "hobby",
+      "vietnamese": "sở thích",
+      "word_type": "Noun",
+      "jlpt_level": "N5",
+      "usage_note": "Mẫu 趣味は〜ことです dùng động từ thể từ điển + こと.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "私の趣味は写真を撮ることです。",
+          "romaji": "Watashi no shumi wa shashin o toru koto desu.",
+          "hiragana": "わたしのしゅみはしゃしんをとることです。",
+          "english": "My hobby is taking photographs.",
+          "vietnamese": "Sở thích của tôi là chụp ảnh."
+        }
+      ]
+    }
+  ]
+}

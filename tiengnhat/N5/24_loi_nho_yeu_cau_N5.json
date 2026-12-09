@@ -1,0 +1,784 @@
+{
+  "topic_number": 24,
+  "topic": "Lời nhờ và yêu cầu",
+  "topic_slug": "loi_nho_yeu_cau",
+  "jlpt_level": "N5",
+  "vocabulary_count": 25,
+  "vocabulary": [
+    {
+      "id": "N5-24-001",
+      "japanese": "お願い",
+      "romaji": "onegai",
+      "hiragana": "おねがい",
+      "katakana": "オネガイ",
+      "kanji": "お願い",
+      "english": "favor; request",
+      "vietnamese": "lời nhờ; yêu cầu",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Mở đầu lịch sự khi muốn nhờ ai đó.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "お願いがあります。",
+          "romaji": "onegai ga arimasu",
+          "hiragana": "お願いがあります。",
+          "english": "I have a favor to ask.",
+          "vietnamese": "Tôi có việc muốn nhờ bạn."
+        },
+        {
+          "speaker": "B",
+          "japanese": "何ですか。",
+          "romaji": "nan desu ka",
+          "hiragana": "何ですか。",
+          "english": "What is it?",
+          "vietnamese": "Việc gì vậy?"
+        }
+      ]
+    },
+    {
+      "id": "N5-24-002",
+      "japanese": "頼む",
+      "romaji": "tanomu",
+      "hiragana": "たのむ",
+      "katakana": "タノム",
+      "kanji": "頼む",
+      "english": "to ask; request",
+      "vietnamese": "nhờ; yêu cầu",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng khi nhờ ai làm việc gì.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "ちょっと頼んでもいいですか。",
+          "romaji": "chotto tanonde mo ii desu ka",
+          "hiragana": "ちょっと頼んでもいいですか。",
+          "english": "May I ask you a favor?",
+          "vietnamese": "Tôi nhờ bạn một chút được không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、何ですか。",
+          "romaji": "hai nan desu ka",
+          "hiragana": "はい、何ですか。",
+          "english": "Sure, what is it?",
+          "vietnamese": "Được, việc gì vậy?"
+        }
+      ]
+    },
+    {
+      "id": "N5-24-003",
+      "japanese": "手伝う",
+      "romaji": "tetsudau",
+      "hiragana": "てつだう",
+      "katakana": "テツダウ",
+      "kanji": "手伝う",
+      "english": "to help; assist",
+      "vietnamese": "giúp đỡ; phụ giúp",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "手伝ってください là lời nhờ giúp đỡ.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "宿題を手伝ってください。",
+          "romaji": "shukudai o tetsudatte kudasai",
+          "hiragana": "宿題を手伝ってください。",
+          "english": "Please help me with my homework.",
+          "vietnamese": "Hãy giúp tôi làm bài tập nhé."
+        },
+        {
+          "speaker": "B",
+          "japanese": "いいですよ。",
+          "romaji": "ii desu yo",
+          "hiragana": "いいですよ。",
+          "english": "Sure.",
+          "vietnamese": "Được thôi."
+        }
+      ]
+    },
+    {
+      "id": "N5-24-004",
+      "japanese": "持つ",
+      "romaji": "motsu",
+      "hiragana": "もつ",
+      "katakana": "モツ",
+      "kanji": "持つ",
+      "english": "to hold; carry",
+      "vietnamese": "cầm; mang",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "持ってください là nhờ cầm hoặc mang vật gì.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "このかばんを持ってください。",
+          "romaji": "kono kaban o motte kudasai",
+          "hiragana": "このかばんを持ってください。",
+          "english": "Please carry this bag.",
+          "vietnamese": "Xin hãy cầm chiếc túi này."
+        },
+        {
+          "speaker": "B",
+          "japanese": "わかりました。",
+          "romaji": "wakarimashita",
+          "hiragana": "わかりました。",
+          "english": "All right.",
+          "vietnamese": "Tôi hiểu rồi."
+        }
+      ]
+    },
+    {
+      "id": "N5-24-005",
+      "japanese": "待つ",
+      "romaji": "matsu",
+      "hiragana": "まつ",
+      "katakana": "マツ",
+      "kanji": "待つ",
+      "english": "to wait",
+      "vietnamese": "đợi; chờ",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "ちょっと待ってください là đợi một chút.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "ここで待ってください。",
+          "romaji": "koko de matte kudasai",
+          "hiragana": "ここで待ってください。",
+          "english": "Please wait here.",
+          "vietnamese": "Xin hãy đợi ở đây."
+        },
+        {
+          "speaker": "B",
+          "japanese": "何分ぐらいですか。",
+          "romaji": "nanpun gurai desu ka",
+          "hiragana": "何分ぐらいですか。",
+          "english": "About how many minutes?",
+          "vietnamese": "Khoảng bao nhiêu phút?"
+        }
+      ]
+    },
+    {
+      "id": "N5-24-006",
+      "japanese": "見る",
+      "romaji": "miru",
+      "hiragana": "みる",
+      "katakana": "ミル",
+      "kanji": "見る",
+      "english": "to look; see",
+      "vietnamese": "xem; nhìn",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "見てください dùng để nhờ xem hoặc kiểm tra.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この写真を見てください。",
+          "romaji": "kono shashin o mite kudasai",
+          "hiragana": "この写真を見てください。",
+          "english": "Please look at this photo.",
+          "vietnamese": "Hãy xem bức ảnh này nhé."
+        },
+        {
+          "speaker": "B",
+          "japanese": "きれいですね。",
+          "romaji": "kirei desu ne",
+          "hiragana": "きれいですね。",
+          "english": "It's beautiful.",
+          "vietnamese": "Đẹp quá nhỉ."
+        }
+      ]
+    },
+    {
+      "id": "N5-24-007",
+      "japanese": "聞く",
+      "romaji": "kiku",
+      "hiragana": "きく",
+      "katakana": "キク",
+      "kanji": "聞く",
+      "english": "to listen; ask",
+      "vietnamese": "nghe; hỏi",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "聞いてください có thể là yêu cầu lắng nghe.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "ちょっと聞いてください。",
+          "romaji": "chotto kiite kudasai",
+          "hiragana": "ちょっと聞いてください。",
+          "english": "Please listen for a moment.",
+          "vietnamese": "Hãy nghe tôi một chút nhé."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、どうぞ。",
+          "romaji": "hai douzo",
+          "hiragana": "はい、どうぞ。",
+          "english": "Yes, go ahead.",
+          "vietnamese": "Vâng, bạn nói đi."
+        }
+      ]
+    },
+    {
+      "id": "N5-24-008",
+      "japanese": "教える",
+      "romaji": "oshieru",
+      "hiragana": "おしえる",
+      "katakana": "オシエル",
+      "kanji": "教える",
+      "english": "to teach; tell",
+      "vietnamese": "dạy; chỉ; cho biết",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "教えてください dùng để nhờ chỉ dẫn.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "駅への道を教えてください。",
+          "romaji": "eki e no michi o oshiete kudasai",
+          "hiragana": "駅への道を教えてください。",
+          "english": "Please tell me the way to the station.",
+          "vietnamese": "Xin hãy chỉ đường đến nhà ga."
+        },
+        {
+          "speaker": "B",
+          "japanese": "まっすぐ行ってください。",
+          "romaji": "massugu itte kudasai",
+          "hiragana": "まっすぐ行ってください。",
+          "english": "Please go straight.",
+          "vietnamese": "Xin hãy đi thẳng."
+        }
+      ]
+    },
+    {
+      "id": "N5-24-009",
+      "japanese": "書く",
+      "romaji": "kaku",
+      "hiragana": "かく",
+      "katakana": "カク",
+      "kanji": "書く",
+      "english": "to write",
+      "vietnamese": "viết",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "書いてください là nhờ viết thông tin.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "ここに名前を書いてください。",
+          "romaji": "koko ni namae o kaite kudasai",
+          "hiragana": "ここに名前を書いてください。",
+          "english": "Please write your name here.",
+          "vietnamese": "Xin hãy viết tên vào đây."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、書きます。",
+          "romaji": "hai kakimasu",
+          "hiragana": "はい、書きます。",
+          "english": "Okay, I'll write it.",
+          "vietnamese": "Vâng, tôi sẽ viết."
+        }
+      ]
+    },
+    {
+      "id": "N5-24-010",
+      "japanese": "読む",
+      "romaji": "yomu",
+      "hiragana": "よむ",
+      "katakana": "ヨム",
+      "kanji": "読む",
+      "english": "to read",
+      "vietnamese": "đọc",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "読んでください là nhờ ai đọc.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この手紙を読んでください。",
+          "romaji": "kono tegami o yonde kudasai",
+          "hiragana": "この手紙を読んでください。",
+          "english": "Please read this letter.",
+          "vietnamese": "Xin hãy đọc lá thư này."
+        },
+        {
+          "speaker": "B",
+          "japanese": "今、読みます。",
+          "romaji": "ima yomimasu",
+          "hiragana": "今、読みます。",
+          "english": "I'll read it now.",
+          "vietnamese": "Tôi đọc ngay đây."
+        }
+      ]
+    },
+    {
+      "id": "N5-24-011",
+      "japanese": "開ける",
+      "romaji": "akeru",
+      "hiragana": "あける",
+      "katakana": "アケル",
+      "kanji": "開ける",
+      "english": "to open",
+      "vietnamese": "mở",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "開けてください là nhờ mở cửa, cửa sổ hoặc hộp.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "窓を開けてください。",
+          "romaji": "mado o akete kudasai",
+          "hiragana": "窓を開けてください。",
+          "english": "Please open the window.",
+          "vietnamese": "Xin hãy mở cửa sổ."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、わかりました。",
+          "romaji": "hai wakarimashita",
+          "hiragana": "はい、わかりました。",
+          "english": "Yes, understood.",
+          "vietnamese": "Vâng, tôi hiểu rồi."
+        }
+      ]
+    },
+    {
+      "id": "N5-24-012",
+      "japanese": "閉める",
+      "romaji": "shimeru",
+      "hiragana": "しめる",
+      "katakana": "シメル",
+      "kanji": "閉める",
+      "english": "to close",
+      "vietnamese": "đóng",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "閉めてください dùng để nhờ đóng.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "ドアを閉めてください。",
+          "romaji": "doa o shimete kudasai",
+          "hiragana": "ドアを閉めてください。",
+          "english": "Please close the door.",
+          "vietnamese": "Xin hãy đóng cửa."
+        },
+        {
+          "speaker": "B",
+          "japanese": "すぐ閉めます。",
+          "romaji": "sugu shimemasu",
+          "hiragana": "すぐ閉めます。",
+          "english": "I'll close it right away.",
+          "vietnamese": "Tôi đóng ngay."
+        }
+      ]
+    },
+    {
+      "id": "N5-24-013",
+      "japanese": "つける",
+      "romaji": "tsukeru",
+      "hiragana": "つける",
+      "katakana": "ツケル",
+      "kanji": "つける",
+      "english": "to turn on",
+      "vietnamese": "bật",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "電気をつける là bật đèn.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "電気をつけてください。",
+          "romaji": "denki o tsukete kudasai",
+          "hiragana": "電気をつけてください。",
+          "english": "Please turn on the light.",
+          "vietnamese": "Xin hãy bật đèn."
+        },
+        {
+          "speaker": "B",
+          "japanese": "部屋が明るくなりました。",
+          "romaji": "heya ga akaruku narimashita",
+          "hiragana": "部屋が明るくなりました。",
+          "english": "The room is brighter now.",
+          "vietnamese": "Phòng sáng hơn rồi."
+        }
+      ]
+    },
+    {
+      "id": "N5-24-014",
+      "japanese": "消す",
+      "romaji": "kesu",
+      "hiragana": "けす",
+      "katakana": "ケス",
+      "kanji": "消す",
+      "english": "to turn off; erase",
+      "vietnamese": "tắt; xóa",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "電気やテレビを消す là tắt.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "テレビを消してください。",
+          "romaji": "terebi o keshite kudasai",
+          "hiragana": "テレビを消してください。",
+          "english": "Please turn off the TV.",
+          "vietnamese": "Xin hãy tắt ti vi."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、消します。",
+          "romaji": "hai keshimasu",
+          "hiragana": "はい、消します。",
+          "english": "Okay, I'll turn it off.",
+          "vietnamese": "Vâng, tôi tắt đây."
+        }
+      ]
+    },
+    {
+      "id": "N5-24-015",
+      "japanese": "取る",
+      "romaji": "toru",
+      "hiragana": "とる",
+      "katakana": "トル",
+      "kanji": "取る",
+      "english": "to take; get",
+      "vietnamese": "lấy; cầm lấy",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "取ってください dùng để nhờ lấy vật gì.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "その本を取ってください。",
+          "romaji": "sono hon o totte kudasai",
+          "hiragana": "その本を取ってください。",
+          "english": "Please get that book.",
+          "vietnamese": "Xin hãy lấy quyển sách đó."
+        },
+        {
+          "speaker": "B",
+          "japanese": "これですか。",
+          "romaji": "kore desu ka",
+          "hiragana": "これですか。",
+          "english": "This one?",
+          "vietnamese": "Quyển này phải không?"
+        }
+      ]
+    },
+    {
+      "id": "N5-24-016",
+      "japanese": "送る",
+      "romaji": "okuru",
+      "hiragana": "おくる",
+      "katakana": "オクル",
+      "kanji": "送る",
+      "english": "to send",
+      "vietnamese": "gửi",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng khi nhờ gửi thông tin hoặc đồ vật.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "住所を送ってください。",
+          "romaji": "juusho o okutte kudasai",
+          "hiragana": "住所を送ってください。",
+          "english": "Please send me the address.",
+          "vietnamese": "Xin hãy gửi địa chỉ cho tôi."
+        },
+        {
+          "speaker": "B",
+          "japanese": "すぐ送ります。",
+          "romaji": "sugu okurimasu",
+          "hiragana": "すぐ送ります。",
+          "english": "I'll send it right away.",
+          "vietnamese": "Tôi gửi ngay."
+        }
+      ]
+    },
+    {
+      "id": "N5-24-017",
+      "japanese": "貸す",
+      "romaji": "kasu",
+      "hiragana": "かす",
+      "katakana": "カス",
+      "kanji": "貸す",
+      "english": "to lend",
+      "vietnamese": "cho mượn",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "貸してください là nhờ ai cho mượn.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "ペンを貸してください。",
+          "romaji": "pen o kashite kudasai",
+          "hiragana": "ペンを貸してください。",
+          "english": "Please lend me a pen.",
+          "vietnamese": "Cho tôi mượn bút nhé."
+        },
+        {
+          "speaker": "B",
+          "japanese": "どうぞ。",
+          "romaji": "douzo",
+          "hiragana": "どうぞ。",
+          "english": "Here you are.",
+          "vietnamese": "Mời bạn."
+        }
+      ]
+    },
+    {
+      "id": "N5-24-018",
+      "japanese": "借りる",
+      "romaji": "kariru",
+      "hiragana": "かりる",
+      "katakana": "カリル",
+      "kanji": "借りる",
+      "english": "to borrow",
+      "vietnamese": "mượn",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "借りてもいいですか là hỏi xin phép mượn.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この本を借りてもいいですか。",
+          "romaji": "kono hon o karite mo ii desu ka",
+          "hiragana": "この本を借りてもいいですか。",
+          "english": "May I borrow this book?",
+          "vietnamese": "Tôi mượn quyển sách này được không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、いいですよ。",
+          "romaji": "hai ii desu yo",
+          "hiragana": "はい、いいですよ。",
+          "english": "Yes, that's fine.",
+          "vietnamese": "Được chứ."
+        }
+      ]
+    },
+    {
+      "id": "N5-24-019",
+      "japanese": "もう一度",
+      "romaji": "mou ichido",
+      "hiragana": "もういちど",
+      "katakana": "モウイチド",
+      "kanji": "もう一度",
+      "english": "one more time; again",
+      "vietnamese": "một lần nữa",
+      "word_type": "adverb",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng để nhờ nhắc lại.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "もう一度言ってください。",
+          "romaji": "mou ichido itte kudasai",
+          "hiragana": "もう一度言ってください。",
+          "english": "Please say that one more time.",
+          "vietnamese": "Xin hãy nói lại một lần nữa."
+        },
+        {
+          "speaker": "B",
+          "japanese": "ゆっくり話します。",
+          "romaji": "yukkuri hanashimasu",
+          "hiragana": "ゆっくり話します。",
+          "english": "I'll speak slowly.",
+          "vietnamese": "Tôi sẽ nói chậm."
+        }
+      ]
+    },
+    {
+      "id": "N5-24-020",
+      "japanese": "ゆっくり",
+      "romaji": "yukkuri",
+      "hiragana": "ゆっくり",
+      "katakana": "ユックリ",
+      "kanji": "ゆっくり",
+      "english": "slowly; leisurely",
+      "vietnamese": "chậm rãi; thong thả",
+      "word_type": "adverb",
+      "jlpt_level": "N5",
+      "usage_note": "Làm rõ tốc độ mong muốn.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "ゆっくり話してください。",
+          "romaji": "yukkuri hanashite kudasai",
+          "hiragana": "ゆっくり話してください。",
+          "english": "Please speak slowly.",
+          "vietnamese": "Xin hãy nói chậm thôi."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、わかりました。",
+          "romaji": "hai wakarimashita",
+          "hiragana": "はい、わかりました。",
+          "english": "Yes, understood.",
+          "vietnamese": "Vâng, tôi hiểu rồi."
+        }
+      ]
+    },
+    {
+      "id": "N5-24-021",
+      "japanese": "静か",
+      "romaji": "shizuka",
+      "hiragana": "しずか",
+      "katakana": "シズカ",
+      "kanji": "静か",
+      "english": "quiet; calm",
+      "vietnamese": "yên tĩnh; trầm lặng",
+      "word_type": "な-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "静かにしてください là yêu cầu giữ trật tự.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "ここでは静かにしてください。",
+          "romaji": "koko de wa shizuka ni shite kudasai",
+          "hiragana": "ここでは静かにしてください。",
+          "english": "Please be quiet here.",
+          "vietnamese": "Xin hãy giữ yên lặng ở đây."
+        },
+        {
+          "speaker": "B",
+          "japanese": "すみません。",
+          "romaji": "sumimasen",
+          "hiragana": "すみません。",
+          "english": "I'm sorry.",
+          "vietnamese": "Xin lỗi."
+        }
+      ]
+    },
+    {
+      "id": "N5-24-022",
+      "japanese": "気をつける",
+      "romaji": "ki o tsukeru",
+      "hiragana": "きをつける",
+      "katakana": "キヲツケル",
+      "kanji": "気をつける",
+      "english": "to be careful",
+      "vietnamese": "cẩn thận; chú ý",
+      "word_type": "expression",
+      "jlpt_level": "N5",
+      "usage_note": "気をつけてください là lời nhắc cẩn thận.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "車に気をつけてください。",
+          "romaji": "kuruma ni ki o tsukete kudasai",
+          "hiragana": "車に気をつけてください。",
+          "english": "Please watch out for cars.",
+          "vietnamese": "Xin hãy chú ý xe cộ."
+        },
+        {
+          "speaker": "B",
+          "japanese": "ありがとうございます。",
+          "romaji": "arigatou gozaimasu",
+          "hiragana": "ありがとうございます。",
+          "english": "Thank you.",
+          "vietnamese": "Cảm ơn bạn."
+        }
+      ]
+    },
+    {
+      "id": "N5-24-023",
+      "japanese": "ちょっと",
+      "romaji": "chotto",
+      "hiragana": "ちょっと",
+      "katakana": "チョット",
+      "kanji": "ちょっと",
+      "english": "a little; just a moment",
+      "vietnamese": "một chút; một lát",
+      "word_type": "adverb",
+      "jlpt_level": "N5",
+      "usage_note": "Làm mềm lời nhờ hoặc biểu thị khoảng ngắn.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "ちょっと待ってください。",
+          "romaji": "chotto matte kudasai",
+          "hiragana": "ちょっと待ってください。",
+          "english": "Please wait a moment.",
+          "vietnamese": "Xin hãy đợi một chút."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、待っています。",
+          "romaji": "hai matte imasu",
+          "hiragana": "はい、待っています。",
+          "english": "Okay, I'll wait.",
+          "vietnamese": "Vâng, tôi đợi."
+        }
+      ]
+    },
+    {
+      "id": "N5-24-024",
+      "japanese": "一緒に",
+      "romaji": "issho ni",
+      "hiragana": "いっしょに",
+      "katakana": "イッショニ",
+      "kanji": "一緒に",
+      "english": "together",
+      "vietnamese": "cùng nhau",
+      "word_type": "adverb",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng khi nhờ ai làm gì cùng mình.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "一緒に来てください。",
+          "romaji": "issho ni kite kudasai",
+          "hiragana": "一緒に来てください。",
+          "english": "Please come with me.",
+          "vietnamese": "Xin hãy đi cùng tôi."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、行きます。",
+          "romaji": "hai ikimasu",
+          "hiragana": "はい、行きます。",
+          "english": "Yes, I'll come.",
+          "vietnamese": "Vâng, tôi đi."
+        }
+      ]
+    },
+    {
+      "id": "N5-24-025",
+      "japanese": "手",
+      "romaji": "te",
+      "hiragana": "て",
+      "katakana": "テ",
+      "kanji": "手",
+      "english": "hand",
+      "vietnamese": "bàn tay",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "手を貸す là thành ngữ nhờ giúp một tay.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "ちょっと手を貸してください。",
+          "romaji": "chotto te o kashite kudasai",
+          "hiragana": "ちょっと手を貸してください。",
+          "english": "Please give me a hand.",
+          "vietnamese": "Xin hãy giúp tôi một tay."
+        },
+        {
+          "speaker": "B",
+          "japanese": "もちろんです。",
+          "romaji": "mochiron desu",
+          "hiragana": "もちろんです。",
+          "english": "Of course.",
+          "vietnamese": "Tất nhiên rồi."
+        }
+      ]
+    }
+  ]
+}

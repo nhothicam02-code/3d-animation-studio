@@ -1,0 +1,589 @@
+{
+  "metadata": {
+    "id": "JP_08_N1",
+    "topic_number": 8,
+    "topic": "Nhà cửa và đồ dùng",
+    "topic_en": "House and Household Items",
+    "jlpt_level": "N1",
+    "language": "Japanese",
+    "target_learners": "Vietnamese learners",
+    "vocabulary_count": 25
+  },
+  "vocabulary": [
+    {
+      "id": "N1-08-001",
+      "japanese": "住居",
+      "romaji": "juukyo",
+      "hiragana": "じゅうきょ",
+      "katakana": "",
+      "kanji": "住居",
+      "english": "residence; dwelling",
+      "vietnamese": "nơi cư trú; nhà ở",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "住居を選ぶ際は、通勤時間だけでなく周辺環境も慎重に確認します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "住居を選ぶ際は、通勤時間だけでなく周辺環境も慎重に確認します。",
+          "romaji": "Juukyo o erabu sai wa, tsuukin jikan dake de naku shuuhen kankyou mo shinchou ni kakunin shimasu.",
+          "hiragana": "じゅうきょをえらぶさいは、つうきんじかんだけでなくしゅうへんかんきょうもしんちょうにかくにんします。",
+          "english": "When choosing a residence, I carefully check not only the commute but also the surrounding environment.",
+          "vietnamese": "Khi chọn nơi ở, tôi cân nhắc kỹ cả môi trường xung quanh chứ không chỉ thời gian đi làm."
+        }
+      ]
+    },
+    {
+      "id": "N1-08-002",
+      "japanese": "住宅事情",
+      "romaji": "juutaku jijou",
+      "hiragana": "じゅうたくじじょう",
+      "katakana": "",
+      "kanji": "住宅事情",
+      "english": "housing conditions",
+      "vietnamese": "tình hình nhà ở",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "都市部の住宅事情は地域によって大きく異なります。",
+      "dialogue": [
+        {
+          "speaker": "B",
+          "japanese": "都市部の住宅事情は地域によって大きく異なります。",
+          "romaji": "Toshibu no juutaku jijou wa chiiki ni yotte ookiku kotonarimasu.",
+          "hiragana": "としぶのじゅうたくじじょうはちいきによっておおきくことなります。",
+          "english": "Housing conditions in urban areas vary greatly by region.",
+          "vietnamese": "Tình hình nhà ở tại khu vực đô thị khác nhau đáng kể tùy từng vùng."
+        }
+      ]
+    },
+    {
+      "id": "N1-08-003",
+      "japanese": "一戸建て",
+      "romaji": "ikkodate",
+      "hiragana": "いっこだて",
+      "katakana": "",
+      "kanji": "一戸建",
+      "english": "detached house",
+      "vietnamese": "nhà riêng biệt; nhà đơn lập",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "一戸建てを購入するなら、修繕費や固定資産税も予算に含めるべきです。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "一戸建てを購入するなら、修繕費や固定資産税も予算に含めるべきです。",
+          "romaji": "Ikkodate o kounyuu suru nara, shuuzenhi ya kotei shisanzei mo yosan ni fukumeru beki desu.",
+          "hiragana": "いっこだてをこうにゅうするなら、しゅうぜんひやこていしさんぜいもよさんにふくめるべきです。",
+          "english": "If you buy a detached house, include repair costs and property tax in your budget.",
+          "vietnamese": "Nếu mua nhà riêng, bạn nên tính cả chi phí sửa chữa và thuế tài sản vào ngân sách."
+        }
+      ]
+    },
+    {
+      "id": "N1-08-004",
+      "japanese": "集合住宅",
+      "romaji": "shuugou juutaku",
+      "hiragana": "しゅうごうじゅうたく",
+      "katakana": "",
+      "kanji": "集合住宅",
+      "english": "multi-unit housing; apartment building",
+      "vietnamese": "nhà ở tập thể; chung cư",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "集合住宅では、共用部分の使い方にも一定のルールがあります。",
+      "dialogue": [
+        {
+          "speaker": "B",
+          "japanese": "集合住宅では、共用部分の使い方にも一定のルールがあります。",
+          "romaji": "Shuugou juutaku de wa, kyouyou bubun no tsukaikata ni mo ittei no ruuru ga arimasu.",
+          "hiragana": "しゅうごうじゅうたくでは、きょうようぶぶんのつかいかたにもいっていのるーるがあります。",
+          "english": "In apartment buildings, there are rules governing shared spaces.",
+          "vietnamese": "Ở chung cư cũng có những quy định nhất định về cách sử dụng khu vực chung."
+        }
+      ]
+    },
+    {
+      "id": "N1-08-005",
+      "japanese": "間取り",
+      "romaji": "madori",
+      "hiragana": "まどり",
+      "katakana": "",
+      "kanji": "間取",
+      "english": "floor plan; room layout",
+      "vietnamese": "sơ đồ bố trí phòng",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "家具を買う前に、間取りと各部屋の寸法を確認しておきました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "家具を買う前に、間取りと各部屋の寸法を確認しておきました。",
+          "romaji": "Kagu o kau mae ni, madori to kaku heya no sunpou o kakunin shite okimashita.",
+          "hiragana": "かぐをかうまえに、まどりとかくへやのすんぽうをかくにんしておきました。",
+          "english": "Before buying furniture, I checked the floor plan and dimensions of each room.",
+          "vietnamese": "Trước khi mua đồ nội thất, tôi đã kiểm tra sơ đồ căn hộ và kích thước từng phòng."
+        }
+      ]
+    },
+    {
+      "id": "N1-08-006",
+      "japanese": "採光",
+      "romaji": "saikou",
+      "hiragana": "さいこう",
+      "katakana": "",
+      "kanji": "採光",
+      "english": "natural lighting",
+      "vietnamese": "ánh sáng tự nhiên",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "この部屋は採光に優れているので、日中は照明をつけなくても明るいです。",
+      "dialogue": [
+        {
+          "speaker": "B",
+          "japanese": "この部屋は採光に優れているので、日中は照明をつけなくても明るいです。",
+          "romaji": "Kono heya wa saikou ni sugurete iru node, nichuu wa shoumei o tsukenakute mo akarui desu.",
+          "hiragana": "このへやはさいこうにすぐれているので、にっちゅうはしょうめいをつけなくてもあかるいです。",
+          "english": "This room gets excellent natural light, so it is bright without lamps during the day.",
+          "vietnamese": "Phòng này đón ánh sáng tự nhiên rất tốt nên ban ngày vẫn sáng mà không cần bật đèn."
+        }
+      ]
+    },
+    {
+      "id": "N1-08-007",
+      "japanese": "風通し",
+      "romaji": "kazetooshi",
+      "hiragana": "かぜとおし",
+      "katakana": "",
+      "kanji": "風通",
+      "english": "ventilation; airflow",
+      "vietnamese": "độ thông thoáng; lưu thông không khí",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "風通しをよくするため、対角線上にある窓を二か所開けています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "風通しをよくするため、対角線上にある窓を二か所開けています。",
+          "romaji": "Kazetooshi o yoku suru tame, taikakusenjou ni aru mado o nika sho akete imasu.",
+          "hiragana": "かぜとおしをよくするため、たいかくせんじょうにあるまどをにかしょあけています。",
+          "english": "I open two diagonally opposite windows to improve airflow.",
+          "vietnamese": "Để tăng độ thông thoáng, tôi mở hai cửa sổ nằm ở vị trí chéo nhau."
+        }
+      ]
+    },
+    {
+      "id": "N1-08-008",
+      "japanese": "防音",
+      "romaji": "bouon",
+      "hiragana": "ぼうおん",
+      "katakana": "",
+      "kanji": "防音",
+      "english": "soundproofing; noise insulation",
+      "vietnamese": "cách âm",
+      "word_type": "Noun; する",
+      "jlpt_level": "N1",
+      "usage_note": "夜間に楽器を演奏するなら、防音対策を十分に行う必要があります。",
+      "dialogue": [
+        {
+          "speaker": "B",
+          "japanese": "夜間に楽器を演奏するなら、防音対策を十分に行う必要があります。",
+          "romaji": "Yakan ni gakki o ensou suru nara, bouon taisaku o juubun ni okonau hitsuyou ga arimasu.",
+          "hiragana": "やかんにがっきをえんそうするなら、ぼうおんたいさくをじゅうぶんにおこなうひつようがあります。",
+          "english": "If you play an instrument at night, you need adequate soundproofing measures.",
+          "vietnamese": "Nếu chơi nhạc cụ vào ban đêm, cần thực hiện biện pháp cách âm đầy đủ."
+        }
+      ]
+    },
+    {
+      "id": "N1-08-009",
+      "japanese": "断熱",
+      "romaji": "dannetsu",
+      "hiragana": "だんねつ",
+      "katakana": "",
+      "kanji": "断熱",
+      "english": "heat insulation",
+      "vietnamese": "cách nhiệt",
+      "word_type": "Noun; する",
+      "jlpt_level": "N1",
+      "usage_note": "窓の断熱性能を高めると、冷暖房の効率が改善します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "窓の断熱性能を高めると、冷暖房の効率が改善します。",
+          "romaji": "Mado no dannetsu seinou o takameru to, reidanbou no kouritsu ga kaizen shimasu.",
+          "hiragana": "まどのだんねつせいのうをたかめると、れいだんぼうのこうりつがかいぜんします。",
+          "english": "Improving window insulation makes heating and cooling more efficient.",
+          "vietnamese": "Nâng cao khả năng cách nhiệt của cửa sổ giúp hệ thống sưởi và làm mát hoạt động hiệu quả hơn."
+        }
+      ]
+    },
+    {
+      "id": "N1-08-010",
+      "japanese": "耐震性",
+      "romaji": "taishinsei",
+      "hiragana": "たいしんせい",
+      "katakana": "",
+      "kanji": "耐震性",
+      "english": "earthquake resistance",
+      "vietnamese": "khả năng chống động đất",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "中古住宅を検討するときは、築年数だけでなく耐震性も調べましょう。",
+      "dialogue": [
+        {
+          "speaker": "B",
+          "japanese": "中古住宅を検討するときは、築年数だけでなく耐震性も調べましょう。",
+          "romaji": "Chuuko juutaku o kentou suru toki wa, chikunensuu dake de naku taishinsei mo shirabemashou.",
+          "hiragana": "ちゅうこじゅうたくをけんとうするときは、ちくねんすうだけでなくたいしんせいもしらべましょう。",
+          "english": "When considering a pre-owned home, check its earthquake resistance as well as its age.",
+          "vietnamese": "Khi cân nhắc mua nhà cũ, hãy kiểm tra khả năng chống động đất chứ không chỉ tuổi đời công trình."
+        }
+      ]
+    },
+    {
+      "id": "N1-08-011",
+      "japanese": "老朽化",
+      "romaji": "roukyuuka",
+      "hiragana": "ろうきゅうか",
+      "katakana": "",
+      "kanji": "老朽化",
+      "english": "deterioration due to age",
+      "vietnamese": "sự xuống cấp do lâu năm",
+      "word_type": "Noun; する",
+      "jlpt_level": "N1",
+      "usage_note": "配管の老朽化が進んでいるため、全面的な交換が必要です。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "配管の老朽化が進んでいるため、全面的な交換が必要です。",
+          "romaji": "Haikan no roukyuuka ga susunde iru tame, zenmenteki na koukan ga hitsuyou desu.",
+          "hiragana": "はいかんのろうきゅうかがすすんでいるため、ぜんめんてきなこうかんがひつようです。",
+          "english": "The pipes have deteriorated considerably, so a complete replacement is necessary.",
+          "vietnamese": "Đường ống đã xuống cấp nghiêm trọng nên cần thay thế toàn bộ."
+        }
+      ]
+    },
+    {
+      "id": "N1-08-012",
+      "japanese": "改築",
+      "romaji": "kaichiku",
+      "hiragana": "かいちく",
+      "katakana": "",
+      "kanji": "改築",
+      "english": "remodeling; rebuilding",
+      "vietnamese": "cải tạo; xây dựng lại",
+      "word_type": "Noun; する",
+      "jlpt_level": "N1",
+      "usage_note": "祖父母の家は、耐震基準に合わせて一部を改築する予定です。",
+      "dialogue": [
+        {
+          "speaker": "B",
+          "japanese": "祖父母の家は、耐震基準に合わせて一部を改築する予定です。",
+          "romaji": "Sofubo no ie wa, taishin kijun ni awasete ichibu o kaichiku suru yotei desu.",
+          "hiragana": "そふぼのいえは、たいしんきじゅんにあわせていちぶをかいちくするよていです。",
+          "english": "We plan to remodel part of my grandparents' house to meet earthquake-resistance standards.",
+          "vietnamese": "Gia đình dự định cải tạo một phần ngôi nhà của ông bà để đáp ứng tiêu chuẩn chống động đất."
+        }
+      ]
+    },
+    {
+      "id": "N1-08-013",
+      "japanese": "増築",
+      "romaji": "zouchiku",
+      "hiragana": "ぞうちく",
+      "katakana": "",
+      "kanji": "増築",
+      "english": "extension; adding to a building",
+      "vietnamese": "mở rộng công trình; xây thêm",
+      "word_type": "Noun; する",
+      "jlpt_level": "N1",
+      "usage_note": "子どもが成長したので、二階に部屋を増築することになりました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "子どもが成長したので、二階に部屋を増築することになりました。",
+          "romaji": "Kodomo ga seichou shita node, nikai ni heya o zouchiku suru koto ni narimashita.",
+          "hiragana": "こどもがせいちょうしたので、にかいにへやをぞうちくすることになりました。",
+          "english": "As the children have grown, we decided to add a room upstairs.",
+          "vietnamese": "Vì các con đã lớn nên gia đình quyết định xây thêm một phòng ở tầng hai."
+        }
+      ]
+    },
+    {
+      "id": "N1-08-014",
+      "japanese": "修繕",
+      "romaji": "shuuzen",
+      "hiragana": "しゅうぜん",
+      "katakana": "",
+      "kanji": "修繕",
+      "english": "repair; maintenance",
+      "vietnamese": "sửa chữa; tu bổ",
+      "word_type": "Noun; する",
+      "jlpt_level": "N1",
+      "usage_note": "共用廊下の修繕費について、管理組合から説明がありました。",
+      "dialogue": [
+        {
+          "speaker": "B",
+          "japanese": "共用廊下の修繕費について、管理組合から説明がありました。",
+          "romaji": "Kyouyou rouka no shuuzenhi ni tsuite, kanri kumiai kara setsumei ga arimashita.",
+          "hiragana": "きょうようろうかのしゅうぜんひについて、かんりくみあいからせつめいがありました。",
+          "english": "The residents' association explained the repair costs for the shared corridor.",
+          "vietnamese": "Ban quản lý đã giải thích về chi phí sửa chữa hành lang chung."
+        }
+      ]
+    },
+    {
+      "id": "N1-08-015",
+      "japanese": "水回り",
+      "romaji": "mizumawari",
+      "hiragana": "みずまわり",
+      "katakana": "",
+      "kanji": "水回",
+      "english": "plumbing areas; kitchen and bathroom facilities",
+      "vietnamese": "khu vực cấp thoát nước; bếp và phòng tắm",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "水回りに不具合があると生活に支障が出るため、早めに点検します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "水回りに不具合があると生活に支障が出るため、早めに点検します。",
+          "romaji": "Mizumawari ni fuguai ga aru to seikatsu ni shishou ga deru tame, hayame ni tenken shimasu.",
+          "hiragana": "みずまわりにふぐあいがあるとせいかつにししょうがでるため、はやめにてんけんします。",
+          "english": "Problems with plumbing areas disrupt daily life, so I have them inspected promptly.",
+          "vietnamese": "Sự cố ở khu vực cấp thoát nước gây trở ngại cho sinh hoạt nên tôi kiểm tra sớm."
+        }
+      ]
+    },
+    {
+      "id": "N1-08-016",
+      "japanese": "配管",
+      "romaji": "haikan",
+      "hiragana": "はいかん",
+      "katakana": "",
+      "kanji": "配管",
+      "english": "piping; plumbing",
+      "vietnamese": "đường ống",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "壁の内部にある配管は、漏水するまで異常に気づきにくいものです。",
+      "dialogue": [
+        {
+          "speaker": "B",
+          "japanese": "壁の内部にある配管は、漏水するまで異常に気づきにくいものです。",
+          "romaji": "Kabe no naibu ni aru haikan wa, rousui suru made ijou ni kizuki nikui mono desu.",
+          "hiragana": "かべのないぶにあるはいかんは、ろうすいするまでいじょうにきづきにくいものです。",
+          "english": "It is difficult to notice problems with pipes inside walls until a leak occurs.",
+          "vietnamese": "Rất khó nhận ra bất thường ở đường ống bên trong tường cho đến khi xảy ra rò rỉ."
+        }
+      ]
+    },
+    {
+      "id": "N1-08-017",
+      "japanese": "漏水",
+      "romaji": "rousui",
+      "hiragana": "ろうすい",
+      "katakana": "",
+      "kanji": "漏水",
+      "english": "water leakage",
+      "vietnamese": "rò rỉ nước",
+      "word_type": "Noun; する",
+      "jlpt_level": "N1",
+      "usage_note": "天井に染みができたため、上階からの漏水を疑っています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "天井に染みができたため、上階からの漏水を疑っています。",
+          "romaji": "Tenjou ni shimi ga dekita tame, joukai kara no rousui o utagatte imasu.",
+          "hiragana": "てんじょうにしみができたため、じょうかいからのろうすいをうたがっています。",
+          "english": "A stain appeared on the ceiling, so I suspect a leak from the floor above.",
+          "vietnamese": "Trần nhà xuất hiện vết ố nên tôi nghi có nước rò rỉ từ tầng trên."
+        }
+      ]
+    },
+    {
+      "id": "N1-08-018",
+      "japanese": "排水口",
+      "romaji": "haisui kou",
+      "hiragana": "はいすいこう",
+      "katakana": "",
+      "kanji": "排水口",
+      "english": "drain opening",
+      "vietnamese": "miệng thoát nước",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "排水口に髪の毛がたまると、水の流れが悪くなります。",
+      "dialogue": [
+        {
+          "speaker": "B",
+          "japanese": "排水口に髪の毛がたまると、水の流れが悪くなります。",
+          "romaji": "Haisui kou ni kaminoke ga tamaru to, mizu no nagare ga waruku narimasu.",
+          "hiragana": "はいすいこうにかみのけがたまると、みずのながれがわるくなります。",
+          "english": "When hair accumulates in the drain, the water stops flowing well.",
+          "vietnamese": "Khi tóc tích tụ ở miệng thoát nước, nước sẽ thoát chậm."
+        }
+      ]
+    },
+    {
+      "id": "N1-08-019",
+      "japanese": "換気扇",
+      "romaji": "kankisen",
+      "hiragana": "かんきせん",
+      "katakana": "",
+      "kanji": "換気扇",
+      "english": "ventilation fan",
+      "vietnamese": "quạt thông gió",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "調理中は換気扇を回し、室内に煙や臭いがこもらないようにします。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "調理中は換気扇を回し、室内に煙や臭いがこもらないようにします。",
+          "romaji": "Chourichuu wa kankisen o mawashi, shitsunai ni kemuri ya nioi ga komoranai you ni shimasu.",
+          "hiragana": "ちょうりちゅうはかんきせんをまわし、しつないにけむりやにおいがこもらないようにします。",
+          "english": "I run the ventilation fan while cooking to prevent smoke and odors from building up indoors.",
+          "vietnamese": "Khi nấu ăn, tôi bật quạt thông gió để khói và mùi không bị ám trong nhà."
+        }
+      ]
+    },
+    {
+      "id": "N1-08-020",
+      "japanese": "収納",
+      "romaji": "shuunou",
+      "hiragana": "しゅうのう",
+      "katakana": "",
+      "kanji": "収納",
+      "english": "storage; storing",
+      "vietnamese": "sự lưu trữ; chỗ chứa đồ",
+      "word_type": "Noun; する",
+      "jlpt_level": "N1",
+      "usage_note": "収納を増やすより、まず不要な物を処分することにしました。",
+      "dialogue": [
+        {
+          "speaker": "B",
+          "japanese": "収納を増やすより、まず不要な物を処分することにしました。",
+          "romaji": "Shuunou o fuyasu yori, mazu fuyou na mono o shobun suru koto ni shimashita.",
+          "hiragana": "しゅうのうをふやすより、まずふようなものをしょぶんすることにしました。",
+          "english": "Rather than adding more storage, I decided to get rid of unnecessary items first.",
+          "vietnamese": "Thay vì tăng chỗ chứa đồ, tôi quyết định loại bỏ những vật dụng không cần thiết trước."
+        }
+      ]
+    },
+    {
+      "id": "N1-08-021",
+      "japanese": "備え付け",
+      "romaji": "sonaetsuke",
+      "hiragana": "そなえつけ",
+      "katakana": "",
+      "kanji": "備付",
+      "english": "built-in; provided as standard",
+      "vietnamese": "được trang bị sẵn; lắp cố định",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "この物件には、備え付けのエアコンと照明器具が含まれています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この物件には、備え付けのエアコンと照明器具が含まれています。",
+          "romaji": "Kono bukken ni wa, sonaetsuke no eakon to shoumei kigu ga fukumarete imasu.",
+          "hiragana": "このぶっけんには、そなえつけのえあこんとしょうめいきぐがふくまれています。",
+          "english": "This property comes with a built-in air conditioner and lighting fixtures.",
+          "vietnamese": "Căn nhà này có sẵn máy điều hòa và thiết bị chiếu sáng."
+        }
+      ]
+    },
+    {
+      "id": "N1-08-022",
+      "japanese": "家具調度",
+      "romaji": "kagu choudo",
+      "hiragana": "かぐちょうど",
+      "katakana": "",
+      "kanji": "家具調度",
+      "english": "furniture and furnishings",
+      "vietnamese": "đồ đạc và vật dụng nội thất",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "古い家具調度を修復して、できるだけ長く使い続けています。",
+      "dialogue": [
+        {
+          "speaker": "B",
+          "japanese": "古い家具調度を修復して、できるだけ長く使い続けています。",
+          "romaji": "Furui kagu choudo o shuufuku shite, dekiru dake nagaku tsukai tsuzukete imasu.",
+          "hiragana": "ふるいかぐちょうどをしゅうふくして、できるだけながくつかいつづけています。",
+          "english": "We restore old furniture and furnishings and continue using them for as long as possible.",
+          "vietnamese": "Chúng tôi phục chế đồ nội thất cũ và tiếp tục sử dụng chúng lâu nhất có thể."
+        }
+      ]
+    },
+    {
+      "id": "N1-08-023",
+      "japanese": "家電製品",
+      "romaji": "kaden seihin",
+      "hiragana": "かでんせいひん",
+      "katakana": "",
+      "kanji": "家電製品",
+      "english": "home appliances",
+      "vietnamese": "đồ điện gia dụng",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "家電製品を買い替える際は、消費電力と保証期間を比較します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "家電製品を買い替える際は、消費電力と保証期間を比較します。",
+          "romaji": "Kaden seihin o kaikaeru sai wa, shouhi denryoku to hoshou kikan o hikaku shimasu.",
+          "hiragana": "かでんせいひんをかいかえるさいは、しょうひでんりょくとほしょうきかんをひかくします。",
+          "english": "When replacing home appliances, I compare their power consumption and warranty periods.",
+          "vietnamese": "Khi thay đồ điện gia dụng, tôi so sánh mức tiêu thụ điện và thời hạn bảo hành."
+        }
+      ]
+    },
+    {
+      "id": "N1-08-024",
+      "japanese": "取扱説明書",
+      "romaji": "toriatsukai setsumeisho",
+      "hiragana": "とりあつかいせつめいしょ",
+      "katakana": "",
+      "kanji": "取扱説明書",
+      "english": "instruction manual",
+      "vietnamese": "sách hướng dẫn sử dụng",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "故障かどうか判断できない場合は、取扱説明書の注意事項を確認してください。",
+      "dialogue": [
+        {
+          "speaker": "B",
+          "japanese": "故障かどうか判断できない場合は、取扱説明書の注意事項を確認してください。",
+          "romaji": "Koshou ka dou ka handan dekinai baai wa, toriatsukai setsumeisho no chuui jikou o kakunin shite kudasai.",
+          "hiragana": "こしょうかどうかはんだんできないばあいは、とりあつかいせつめいしょのちゅういじこうをかくにんしてください。",
+          "english": "If you cannot tell whether it is malfunctioning, check the cautions in the instruction manual.",
+          "vietnamese": "Nếu không xác định được thiết bị có hỏng hay không, hãy kiểm tra các lưu ý trong sách hướng dẫn."
+        }
+      ]
+    },
+    {
+      "id": "N1-08-025",
+      "japanese": "耐用年数",
+      "romaji": "taiyou nensuu",
+      "hiragana": "たいようねんすう",
+      "katakana": "",
+      "kanji": "耐用年数",
+      "english": "service life; useful life",
+      "vietnamese": "tuổi thọ sử dụng",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "設備の耐用年数を踏まえ、修理するか交換するかを判断します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "設備の耐用年数を踏まえ、修理するか交換するかを判断します。",
+          "romaji": "Setsubi no taiyou nensuu o fumae, shuuri suru ka koukan suru ka o handan shimasu.",
+          "hiragana": "せつびのたいようねんすうをふまえ、しゅうりするかこうかんするかをはんだんします。",
+          "english": "We decide whether to repair or replace equipment based on its useful life.",
+          "vietnamese": "Chúng tôi quyết định sửa chữa hay thay mới thiết bị dựa trên tuổi thọ sử dụng của nó."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,584 @@
+{
+  "topic_number": 19,
+  "topic": "Công việc và văn phòng",
+  "topic_slug": "cong_viec_van_phong",
+  "jlpt_level": "N5",
+  "vocabulary_count": 25,
+  "vocabulary": [
+    {
+      "id": "N5-19-001",
+      "japanese": "仕事",
+      "romaji": "shigoto",
+      "hiragana": "しごと",
+      "katakana": "",
+      "kanji": "仕事",
+      "english": "work; job",
+      "vietnamese": "công việc",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Chỉ công việc hoặc nghề nghiệp nói chung.",
+      "dialogue": [
+        {
+          "speaker": "社員",
+          "japanese": "父は毎日朝八時から仕事をします。",
+          "romaji": "Chichi wa mainichi asa hachi-ji kara shigoto o shimasu.",
+          "hiragana": "ちちはまいにちあさはちじからしごとをします。",
+          "english": "My father works every day from eight in the morning.",
+          "vietnamese": "Bố tôi làm việc mỗi ngày từ tám giờ sáng。"
+        }
+      ]
+    },
+    {
+      "id": "N5-19-002",
+      "japanese": "会社",
+      "romaji": "kaisha",
+      "hiragana": "かいしゃ",
+      "katakana": "",
+      "kanji": "会社",
+      "english": "company",
+      "vietnamese": "công ty",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Tổ chức hoặc doanh nghiệp nơi mọi người làm việc.",
+      "dialogue": [
+        {
+          "speaker": "同僚",
+          "japanese": "姉は東京の会社で働いています。",
+          "romaji": "Ane wa Toukyou no kaisha de hataraite imasu.",
+          "hiragana": "あねはとうきょうのかいしゃではたらいています。",
+          "english": "My older sister works at a company in Tokyo.",
+          "vietnamese": "Chị gái tôi làm việc tại một công ty ở Tokyo。"
+        }
+      ]
+    },
+    {
+      "id": "N5-19-003",
+      "japanese": "会社員",
+      "romaji": "kaishain",
+      "hiragana": "かいしゃいん",
+      "katakana": "",
+      "kanji": "会社員",
+      "english": "company employee",
+      "vietnamese": "nhân viên công ty",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Người làm việc cho một công ty.",
+      "dialogue": [
+        {
+          "speaker": "社員",
+          "japanese": "私は会社員ではなく、学生です。",
+          "romaji": "Watashi wa kaishain de wa naku, gakusei desu.",
+          "hiragana": "わたしはかいしゃいんではなく、がくせいです。",
+          "english": "I'm not a company employee; I'm a student.",
+          "vietnamese": "Tôi không phải nhân viên công ty mà là sinh viên。"
+        }
+      ]
+    },
+    {
+      "id": "N5-19-004",
+      "japanese": "仕事場",
+      "romaji": "shigotoba",
+      "hiragana": "しごとば",
+      "katakana": "",
+      "kanji": "仕事場",
+      "english": "workplace",
+      "vietnamese": "nơi làm việc",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Nơi một người thực hiện công việc.",
+      "dialogue": [
+        {
+          "speaker": "同僚",
+          "japanese": "私の仕事場は駅の近くにあります。",
+          "romaji": "Watashi no shigotoba wa eki no chikaku ni arimasu.",
+          "hiragana": "わたしのしごとばはえきのちかくにあります。",
+          "english": "My workplace is near the station.",
+          "vietnamese": "Nơi làm việc của tôi ở gần nhà ga。"
+        }
+      ]
+    },
+    {
+      "id": "N5-19-005",
+      "japanese": "事務所",
+      "romaji": "jimusho",
+      "hiragana": "じむしょ",
+      "katakana": "",
+      "kanji": "事務所",
+      "english": "office",
+      "vietnamese": "văn phòng",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Phòng hoặc địa điểm làm việc hành chính.",
+      "dialogue": [
+        {
+          "speaker": "社員",
+          "japanese": "事務所に新しい机があります。",
+          "romaji": "Jimusho ni atarashii tsukue ga arimasu.",
+          "hiragana": "じむしょにあたらしいつくえがあります。",
+          "english": "There is a new desk in the office.",
+          "vietnamese": "Trong văn phòng có một chiếc bàn mới。"
+        }
+      ]
+    },
+    {
+      "id": "N5-19-006",
+      "japanese": "部長",
+      "romaji": "buchou",
+      "hiragana": "ぶちょう",
+      "katakana": "",
+      "kanji": "部長",
+      "english": "department manager",
+      "vietnamese": "trưởng phòng",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Chức danh quản lý một bộ phận trong công ty.",
+      "dialogue": [
+        {
+          "speaker": "同僚",
+          "japanese": "部長は今、会議室にいます。",
+          "romaji": "Buchou wa ima, kaigishitsu ni imasu.",
+          "hiragana": "ぶちょうはいま、かいぎしつにいます。",
+          "english": "The department manager is in the meeting room now.",
+          "vietnamese": "Trưởng phòng hiện đang ở phòng họp。"
+        }
+      ]
+    },
+    {
+      "id": "N5-19-007",
+      "japanese": "社長",
+      "romaji": "shachou",
+      "hiragana": "しゃちょう",
+      "katakana": "",
+      "kanji": "社長",
+      "english": "company president; CEO",
+      "vietnamese": "giám đốc; chủ tịch công ty",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Người đứng đầu công ty.",
+      "dialogue": [
+        {
+          "speaker": "社員",
+          "japanese": "社長は午後に事務所へ来ます。",
+          "romaji": "Shachou wa gogo ni jimusho e kimasu.",
+          "hiragana": "しゃちょうはごごにじむしょへきます。",
+          "english": "The company president will come to the office in the afternoon.",
+          "vietnamese": "Giám đốc sẽ đến văn phòng vào buổi chiều。"
+        }
+      ]
+    },
+    {
+      "id": "N5-19-008",
+      "japanese": "同僚",
+      "romaji": "douryou",
+      "hiragana": "どうりょう",
+      "katakana": "",
+      "kanji": "同僚",
+      "english": "colleague",
+      "vietnamese": "đồng nghiệp",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Người cùng làm việc tại một nơi.",
+      "dialogue": [
+        {
+          "speaker": "同僚",
+          "japanese": "昼ご飯は同僚と食べます。",
+          "romaji": "Hirugohan wa douryou to tabemasu.",
+          "hiragana": "ひるごはんはどうりょうとたべます。",
+          "english": "I eat lunch with my colleagues.",
+          "vietnamese": "Tôi ăn trưa cùng đồng nghiệp。"
+        }
+      ]
+    },
+    {
+      "id": "N5-19-009",
+      "japanese": "上司",
+      "romaji": "joushi",
+      "hiragana": "じょうし",
+      "katakana": "",
+      "kanji": "上司",
+      "english": "boss; supervisor",
+      "vietnamese": "cấp trên; sếp",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Người có vị trí quản lý cao hơn trong công việc.",
+      "dialogue": [
+        {
+          "speaker": "社員",
+          "japanese": "上司にメールを送りました。",
+          "romaji": "Joushi ni meeru o okurimashita.",
+          "hiragana": "じょうしにめーるをおくりました。",
+          "english": "I sent an email to my supervisor.",
+          "vietnamese": "Tôi đã gửi email cho cấp trên。"
+        }
+      ]
+    },
+    {
+      "id": "N5-19-010",
+      "japanese": "会議",
+      "romaji": "kaigi",
+      "hiragana": "かいぎ",
+      "katakana": "",
+      "kanji": "会議",
+      "english": "meeting; conference",
+      "vietnamese": "cuộc họp",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "会議をする: tổ chức hoặc tham gia cuộc họp.",
+      "dialogue": [
+        {
+          "speaker": "同僚",
+          "japanese": "午後二時から会議があります。",
+          "romaji": "Gogo ni-ji kara kaigi ga arimasu.",
+          "hiragana": "ごごにじからかいぎがあります。",
+          "english": "There is a meeting from two p.m.",
+          "vietnamese": "Có cuộc họp từ hai giờ chiều。"
+        }
+      ]
+    },
+    {
+      "id": "N5-19-011",
+      "japanese": "会議室",
+      "romaji": "kaigishitsu",
+      "hiragana": "かいぎしつ",
+      "katakana": "",
+      "kanji": "会議室",
+      "english": "meeting room",
+      "vietnamese": "phòng họp",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Phòng được sử dụng để họp.",
+      "dialogue": [
+        {
+          "speaker": "社員",
+          "japanese": "会議室は三階にあります。",
+          "romaji": "Kaigishitsu wa sankai ni arimasu.",
+          "hiragana": "かいぎしつはさんがいにあります。",
+          "english": "The meeting room is on the third floor.",
+          "vietnamese": "Phòng họp ở tầng ba。"
+        }
+      ]
+    },
+    {
+      "id": "N5-19-012",
+      "japanese": "電話",
+      "romaji": "denwa",
+      "hiragana": "でんわ",
+      "katakana": "",
+      "kanji": "電話",
+      "english": "telephone; phone call",
+      "vietnamese": "điện thoại; cuộc gọi",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "電話する: gọi điện thoại.",
+      "dialogue": [
+        {
+          "speaker": "同僚",
+          "japanese": "会社に電話をかけてください。",
+          "romaji": "Kaisha ni denwa o kakete kudasai.",
+          "hiragana": "かいしゃにでんわをかけてください。",
+          "english": "Please call the company.",
+          "vietnamese": "Vui lòng gọi điện cho công ty。"
+        }
+      ]
+    },
+    {
+      "id": "N5-19-013",
+      "japanese": "メール",
+      "romaji": "meeru",
+      "hiragana": "めーる",
+      "katakana": "",
+      "kanji": "",
+      "english": "email",
+      "vietnamese": "thư điện tử; email",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Từ mượn katakana chỉ thư điện tử.",
+      "dialogue": [
+        {
+          "speaker": "社員",
+          "japanese": "仕事のメールを確認しています。",
+          "romaji": "Shigoto no meeru o kakunin shite imasu.",
+          "hiragana": "しごとのめーるをかくにんしています。",
+          "english": "I'm checking my work emails.",
+          "vietnamese": "Tôi đang kiểm tra email công việc。"
+        }
+      ]
+    },
+    {
+      "id": "N5-19-014",
+      "japanese": "書類",
+      "romaji": "shorui",
+      "hiragana": "しょるい",
+      "katakana": "",
+      "kanji": "書類",
+      "english": "documents; paperwork",
+      "vietnamese": "giấy tờ; tài liệu",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Tài liệu hoặc giấy tờ dùng trong công việc.",
+      "dialogue": [
+        {
+          "speaker": "同僚",
+          "japanese": "この書類をコピーしてください。",
+          "romaji": "Kono shorui o kopii shite kudasai.",
+          "hiragana": "このしょるいをこぴーしてください。",
+          "english": "Please make a copy of these documents.",
+          "vietnamese": "Vui lòng sao chép tài liệu này。"
+        }
+      ]
+    },
+    {
+      "id": "N5-19-015",
+      "japanese": "資料",
+      "romaji": "shiryou",
+      "hiragana": "しりょう",
+      "katakana": "",
+      "kanji": "資料",
+      "english": "materials; reference documents",
+      "vietnamese": "tài liệu tham khảo",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Tài liệu cung cấp thông tin cho công việc hoặc cuộc họp.",
+      "dialogue": [
+        {
+          "speaker": "社員",
+          "japanese": "会議の資料を机に置きました。",
+          "romaji": "Kaigi no shiryou o tsukue ni okimashita.",
+          "hiragana": "かいぎのしりょうをつくえにおきました。",
+          "english": "I put the meeting materials on the desk.",
+          "vietnamese": "Tôi đã đặt tài liệu cuộc họp lên bàn。"
+        }
+      ]
+    },
+    {
+      "id": "N5-19-016",
+      "japanese": "机",
+      "romaji": "tsukue",
+      "hiragana": "つくえ",
+      "katakana": "",
+      "kanji": "机",
+      "english": "desk",
+      "vietnamese": "bàn làm việc",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Bàn dùng để học tập hoặc làm việc.",
+      "dialogue": [
+        {
+          "speaker": "同僚",
+          "japanese": "机の上にパソコンがあります。",
+          "romaji": "Tsukue no ue ni pasokon ga arimasu.",
+          "hiragana": "つくえのうえにぱそこんがあります。",
+          "english": "There is a computer on the desk.",
+          "vietnamese": "Có máy tính trên bàn làm việc。"
+        }
+      ]
+    },
+    {
+      "id": "N5-19-017",
+      "japanese": "椅子",
+      "romaji": "isu",
+      "hiragana": "いす",
+      "katakana": "",
+      "kanji": "椅子",
+      "english": "chair",
+      "vietnamese": "ghế",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Đồ dùng để ngồi tại nơi làm việc.",
+      "dialogue": [
+        {
+          "speaker": "社員",
+          "japanese": "この椅子に座ってください。",
+          "romaji": "Kono isu ni suwatte kudasai.",
+          "hiragana": "このいすにすわってください。",
+          "english": "Please sit on this chair.",
+          "vietnamese": "Vui lòng ngồi lên chiếc ghế này。"
+        }
+      ]
+    },
+    {
+      "id": "N5-19-018",
+      "japanese": "パソコン",
+      "romaji": "pasokon",
+      "hiragana": "ぱそこん",
+      "katakana": "",
+      "kanji": "",
+      "english": "personal computer",
+      "vietnamese": "máy tính cá nhân",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Cách gọi thông dụng của máy tính cá nhân trong tiếng Nhật.",
+      "dialogue": [
+        {
+          "speaker": "同僚",
+          "japanese": "パソコンで報告書を書きます。",
+          "romaji": "Pasokon de houkokusho o kakimasu.",
+          "hiragana": "ぱそこんでほうこくしょをかきます。",
+          "english": "I write reports on my computer.",
+          "vietnamese": "Tôi viết báo cáo bằng máy tính。"
+        }
+      ]
+    },
+    {
+      "id": "N5-19-019",
+      "japanese": "働く",
+      "romaji": "hataraku",
+      "hiragana": "はたらく",
+      "katakana": "",
+      "kanji": "働く",
+      "english": "to work",
+      "vietnamese": "làm việc",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Động từ nhóm う, chỉ hoạt động lao động.",
+      "dialogue": [
+        {
+          "speaker": "社員",
+          "japanese": "母は病院で働いています。",
+          "romaji": "Haha wa byouin de hataraite imasu.",
+          "hiragana": "はははびょういんではたらいています。",
+          "english": "My mother works at a hospital.",
+          "vietnamese": "Mẹ tôi làm việc tại bệnh viện。"
+        }
+      ]
+    },
+    {
+      "id": "N5-19-020",
+      "japanese": "休憩",
+      "romaji": "kyuukei",
+      "hiragana": "きゅうけい",
+      "katakana": "",
+      "kanji": "休憩",
+      "english": "break; rest",
+      "vietnamese": "giờ nghỉ; nghỉ giải lao",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "休憩する: nghỉ giải lao trong giờ làm.",
+      "dialogue": [
+        {
+          "speaker": "同僚",
+          "japanese": "三時に十分休憩しましょう。",
+          "romaji": "San-ji ni juppun kyuukei shimashou.",
+          "hiragana": "さんじにじゅっぷんきゅうけいしましょう。",
+          "english": "Let's take a ten-minute break at three.",
+          "vietnamese": "Chúng ta nghỉ giải lao mười phút lúc ba giờ nhé。"
+        }
+      ]
+    },
+    {
+      "id": "N5-19-021",
+      "japanese": "残業",
+      "romaji": "zangyou",
+      "hiragana": "ざんぎょう",
+      "katakana": "",
+      "kanji": "残業",
+      "english": "overtime work",
+      "vietnamese": "làm thêm giờ",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "残業する: làm việc ngoài giờ quy định.",
+      "dialogue": [
+        {
+          "speaker": "社員",
+          "japanese": "今日は仕事が多いので残業します。",
+          "romaji": "Kyou wa shigoto ga ooi node zangyou shimasu.",
+          "hiragana": "きょうはしごとがおおいのでざんぎょうします。",
+          "english": "I have a lot of work today, so I'll work overtime.",
+          "vietnamese": "Hôm nay có nhiều việc nên tôi sẽ làm thêm giờ。"
+        }
+      ]
+    },
+    {
+      "id": "N5-19-022",
+      "japanese": "給料",
+      "romaji": "kyuuryou",
+      "hiragana": "きゅうりょう",
+      "katakana": "",
+      "kanji": "給料",
+      "english": "salary; wages",
+      "vietnamese": "tiền lương",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Khoản tiền nhận được từ công việc.",
+      "dialogue": [
+        {
+          "speaker": "同僚",
+          "japanese": "給料は毎月二十五日に入ります。",
+          "romaji": "Kyuuryou wa maitsuki nijuu-go-nichi ni hairimasu.",
+          "hiragana": "きゅうりょうはまいつきにじゅうごにちにはいります。",
+          "english": "My salary is paid on the twenty-fifth of every month.",
+          "vietnamese": "Lương của tôi được trả vào ngày 25 hằng tháng。"
+        }
+      ]
+    },
+    {
+      "id": "N5-19-023",
+      "japanese": "忙しい",
+      "romaji": "isogashii",
+      "hiragana": "いそがしい",
+      "katakana": "",
+      "kanji": "忙しい",
+      "english": "busy",
+      "vietnamese": "bận rộn",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "Miêu tả có nhiều việc phải làm hoặc ít thời gian rảnh.",
+      "dialogue": [
+        {
+          "speaker": "社員",
+          "japanese": "今週はとても忙しいです。",
+          "romaji": "Konshuu wa totemo isogashii desu.",
+          "hiragana": "こんしゅうはとてもいそがしいです。",
+          "english": "I'm very busy this week.",
+          "vietnamese": "Tuần này tôi rất bận。"
+        }
+      ]
+    },
+    {
+      "id": "N5-19-024",
+      "japanese": "休み",
+      "romaji": "yasumi",
+      "hiragana": "やすみ",
+      "katakana": "",
+      "kanji": "休み",
+      "english": "day off; holiday; rest",
+      "vietnamese": "ngày nghỉ; sự nghỉ ngơi",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Chỉ thời gian không phải làm việc hoặc học tập.",
+      "dialogue": [
+        {
+          "speaker": "同僚",
+          "japanese": "日曜日は会社の休みです。",
+          "romaji": "Nichiyoubi wa kaisha no yasumi desu.",
+          "hiragana": "にちようびはかいしゃのやすみです。",
+          "english": "Sunday is a day off from work.",
+          "vietnamese": "Chủ nhật là ngày nghỉ của công ty。"
+        }
+      ]
+    },
+    {
+      "id": "N5-19-025",
+      "japanese": "始める",
+      "romaji": "hajimeru",
+      "hiragana": "はじめる",
+      "katakana": "",
+      "kanji": "始める",
+      "english": "to start; to begin",
+      "vietnamese": "bắt đầu",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Động từ nhóm る; dùng khi bắt đầu một công việc hoặc hoạt động.",
+      "dialogue": [
+        {
+          "speaker": "社員",
+          "japanese": "九時に新しい仕事を始めます。",
+          "romaji": "Ku-ji ni atarashii shigoto o hajimemasu.",
+          "hiragana": "くじにあたらしいしごとをはじめます。",
+          "english": "I start a new task at nine.",
+          "vietnamese": "Tôi bắt đầu công việc mới lúc chín giờ。"
+        }
+      ]
+    }
+  ]
+}

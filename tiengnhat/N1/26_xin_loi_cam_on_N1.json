@@ -1,0 +1,589 @@
+{
+  "metadata": {
+    "id": "JP_26_N1",
+    "topic_number": 26,
+    "topic": "Xin lỗi và cảm ơn",
+    "topic_en": "Apologies and Gratitude",
+    "jlpt_level": "N1",
+    "language": "Japanese",
+    "target_learners": "Vietnamese learners",
+    "vocabulary_count": 25
+  },
+  "vocabulary": [
+    {
+      "id": "JP_26_N1_001",
+      "japanese": "謝罪",
+      "romaji": "shazai",
+      "hiragana": "しゃざい",
+      "katakana": "",
+      "kanji": "謝罪",
+      "english": "apology; making an apology",
+      "vietnamese": "sự xin lỗi; lời tạ lỗi",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "会社は情報公開の遅れについて、関係者に正式に謝罪した。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "このたびの不手際について、深く謝罪いたします。",
+          "romaji": "Konotabi no futegiwai ni tsuite, fukaku shazai itashimasu.",
+          "hiragana": "このたびのふてぎわいについて、ふかくしゃざいいたします。",
+          "english": "I sincerely apologize for the mishandling of this matter.",
+          "vietnamese": "Tôi chân thành xin lỗi về sự thiếu sót lần này."
+        }
+      ]
+    },
+    {
+      "id": "JP_26_N1_002",
+      "japanese": "陳謝",
+      "romaji": "chinsha",
+      "hiragana": "ちんしゃ",
+      "katakana": "",
+      "kanji": "陳謝",
+      "english": "formal apology; expression of regret",
+      "vietnamese": "sự thành khẩn tạ lỗi",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "運営側は説明不足を認め、利用者に陳謝した。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "説明が不十分でしたことを陳謝申し上げます。",
+          "romaji": "Setsumei ga fujuubun deshita koto o chinsha moushiagemasu.",
+          "hiragana": "せつめいがふじゅうぶんでしたことをちんしゃもうしあげます。",
+          "english": "I offer my apologies for the inadequate explanation.",
+          "vietnamese": "Tôi xin thành khẩn tạ lỗi vì lời giải thích chưa đầy đủ."
+        }
+      ]
+    },
+    {
+      "id": "JP_26_N1_003",
+      "japanese": "謝意",
+      "romaji": "shai",
+      "hiragana": "しゃい",
+      "katakana": "",
+      "kanji": "謝意",
+      "english": "gratitude; expression of thanks",
+      "vietnamese": "lòng biết ơn; lời cảm tạ",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "支援を受けた団体は、協力者全員に謝意を表した。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "皆様のご支援に、改めて謝意を表します。",
+          "romaji": "Minasama no goshien ni, aratamete shai o hyoushimasu.",
+          "hiragana": "みなさまのごしえんに、あらためてしゃいをひょうします。",
+          "english": "I would like to express my gratitude again for everyone's support.",
+          "vietnamese": "Tôi xin một lần nữa bày tỏ lòng biết ơn trước sự hỗ trợ của mọi người."
+        }
+      ]
+    },
+    {
+      "id": "JP_26_N1_004",
+      "japanese": "遺憾",
+      "romaji": "ikan",
+      "hiragana": "いかん",
+      "katakana": "",
+      "kanji": "遺憾",
+      "english": "regrettable; deeply regrettable",
+      "vietnamese": "đáng tiếc; lấy làm tiếc",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "度重なる規則違反について、主催者は遺憾の意を示した。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "このような事態になったことは誠に遺憾です。",
+          "romaji": "Kono you na jitai ni natta koto wa makoto ni ikan desu.",
+          "hiragana": "このようなじたいになったことはまことにいかんです。",
+          "english": "It is truly regrettable that things have come to this.",
+          "vietnamese": "Thật đáng tiếc khi sự việc lại đi đến tình trạng như thế này."
+        }
+      ]
+    },
+    {
+      "id": "JP_26_N1_005",
+      "japanese": "恐縮",
+      "romaji": "kyoushuku",
+      "hiragana": "きょうしゅく",
+      "katakana": "",
+      "kanji": "恐縮",
+      "english": "feeling obliged; being deeply grateful or apologetic",
+      "vietnamese": "ngại ngùng; vô cùng cảm kích",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "ご多忙のところご対応いただき、恐縮しております。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "お忙しい中ご足労いただき、恐縮でございます。",
+          "romaji": "Oisogashii naka gosokurou itadaki, kyoushuku de gozaimasu.",
+          "hiragana": "おいそがしいなかごそくろういただき、きょうしゅくでございます。",
+          "english": "I'm deeply grateful that you took the trouble to come despite being busy.",
+          "vietnamese": "Tôi vô cùng cảm kích vì quý vị đã cất công đến dù rất bận rộn."
+        }
+      ]
+    },
+    {
+      "id": "JP_26_N1_006",
+      "japanese": "恐れ入る",
+      "romaji": "osoreiru",
+      "hiragana": "おそれいる",
+      "katakana": "",
+      "kanji": "恐れ入る",
+      "english": "to be grateful; to feel apologetic",
+      "vietnamese": "lấy làm cảm kích; ngại làm phiền",
+      "word_type": "Verb",
+      "jlpt_level": "N1",
+      "usage_note": "早急にご対応いただき、誠に恐れ入ります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "恐れ入りますが、もう一度ご説明いただけますか。",
+          "romaji": "Osoreirimasu ga, mou ichido gosetsumei itadakemasu ka.",
+          "hiragana": "おそれいりますが、もういちどごせつめいいただけますか。",
+          "english": "I'm sorry to trouble you, but could you explain it once more?",
+          "vietnamese": "Xin lỗi đã làm phiền, nhưng quý vị có thể giải thích lại một lần nữa không?"
+        }
+      ]
+    },
+    {
+      "id": "JP_26_N1_007",
+      "japanese": "恐縮ながら",
+      "romaji": "kyoushuku nagara",
+      "hiragana": "きょうしゅくながら",
+      "katakana": "",
+      "kanji": "恐縮ながら",
+      "english": "with apologies; humbly",
+      "vietnamese": "dù rất ngại; xin phép được",
+      "word_type": "Expression",
+      "jlpt_level": "N1",
+      "usage_note": "恐縮ながら、今回はご期待に沿いかねます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "恐縮ながら、日程の変更をお願いできますでしょうか。",
+          "romaji": "Kyoushuku nagara, nittei no henkou o onegai dekimasu deshou ka.",
+          "hiragana": "きょうしゅくながら、にっていのへんこうをおねがいできますでしょうか。",
+          "english": "I'm sorry to ask, but would it be possible to change the schedule?",
+          "vietnamese": "Dù rất ngại, tôi có thể xin thay đổi lịch trình được không?"
+        }
+      ]
+    },
+    {
+      "id": "JP_26_N1_008",
+      "japanese": "不手際",
+      "romaji": "futegiwai",
+      "hiragana": "ふてぎわい",
+      "katakana": "",
+      "kanji": "不手際",
+      "english": "mishandling; procedural mistake",
+      "vietnamese": "sự xử lý thiếu sót; sai sót nghiệp vụ",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "こちらの不手際により、皆様にご迷惑をおかけしました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "こちらの不手際でお待たせし、申し訳ございません。",
+          "romaji": "Kochira no futegiwai de omatase shi, moushiwake gozaimasen.",
+          "hiragana": "こちらのふてぎわいでおまたせし、もうしわけございません。",
+          "english": "We apologize for keeping you waiting due to our mistake.",
+          "vietnamese": "Chúng tôi xin lỗi vì đã để quý vị chờ do sai sót của mình."
+        }
+      ]
+    },
+    {
+      "id": "JP_26_N1_009",
+      "japanese": "不行き届き",
+      "romaji": "fuyukitodoki",
+      "hiragana": "ふゆきとどき",
+      "katakana": "",
+      "kanji": "不行き届き",
+      "english": "lack of care; inadequate attention",
+      "vietnamese": "sự thiếu chu đáo",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "管理の不行き届きについて、責任者が謝罪した。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "配慮が不行き届きで、ご不快な思いをさせました。",
+          "romaji": "Hairyo ga fuyukitodoki de, gofukai na omoi o sasemashita.",
+          "hiragana": "はいりょがふゆきとどきで、ごふかいなおもいをさせました。",
+          "english": "Our lack of consideration caused you discomfort.",
+          "vietnamese": "Sự thiếu chu đáo của chúng tôi đã khiến quý vị không hài lòng."
+        }
+      ]
+    },
+    {
+      "id": "JP_26_N1_010",
+      "japanese": "失態",
+      "romaji": "shittai",
+      "hiragana": "しったい",
+      "katakana": "",
+      "kanji": "失態",
+      "english": "blunder; disgraceful mistake",
+      "vietnamese": "sự thất thố; sai lầm nghiêm trọng",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "担当者は重大な失態を認め、関係者に謝罪した。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "私の失態で皆様にご迷惑をおかけしました。",
+          "romaji": "Watashi no shittai de minasama ni gomeiwaku o okake shimashita.",
+          "hiragana": "わたしのしったいでみなさまにごめいわくをおかけしました。",
+          "english": "My blunder caused trouble for everyone.",
+          "vietnamese": "Sai lầm nghiêm trọng của tôi đã gây phiền toái cho mọi người."
+        }
+      ]
+    },
+    {
+      "id": "JP_26_N1_011",
+      "japanese": "過失",
+      "romaji": "kashitsu",
+      "hiragana": "かしつ",
+      "katakana": "",
+      "kanji": "過失",
+      "english": "negligence; fault",
+      "vietnamese": "lỗi sơ suất; sai sót",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "双方の過失の程度を確認したうえで、補償額を決める。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "こちらの過失を認め、必要な対応を取ります。",
+          "romaji": "Kochira no kashitsu o mitome, hitsuyou na taiou o torimasu.",
+          "hiragana": "こちらのかしつをみとめ、ひつようなたいおうをとります。",
+          "english": "We acknowledge our fault and will take the necessary measures.",
+          "vietnamese": "Chúng tôi thừa nhận lỗi của mình và sẽ thực hiện biện pháp cần thiết."
+        }
+      ]
+    },
+    {
+      "id": "JP_26_N1_012",
+      "japanese": "謝罪文",
+      "romaji": "shazaibun",
+      "hiragana": "しゃざいぶん",
+      "katakana": "",
+      "kanji": "謝罪文",
+      "english": "written apology; apology letter",
+      "vietnamese": "văn bản xin lỗi",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "事実関係を確認した後、会社は謝罪文を公表した。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "謝罪文の内容を法務部に確認してもらいました。",
+          "romaji": "Shazaibun no naiyou o houmubu ni kakunin shite moraimashita.",
+          "hiragana": "しゃざいぶんのないようをほうむぶにかくにんしてもらいました。",
+          "english": "I had the legal department review the apology letter.",
+          "vietnamese": "Tôi đã nhờ bộ phận pháp chế kiểm tra nội dung thư xin lỗi."
+        }
+      ]
+    },
+    {
+      "id": "JP_26_N1_013",
+      "japanese": "詫び状",
+      "romaji": "wabijou",
+      "hiragana": "わびじょう",
+      "katakana": "",
+      "kanji": "詫び状",
+      "english": "letter of apology",
+      "vietnamese": "thư xin lỗi",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "取引先への納品遅延について、詫び状を送付した。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "先方に詫び状をお送りしました。",
+          "romaji": "Senpou ni wabijou o ookuri shimashita.",
+          "hiragana": "せんぽうにわびじょうをおおくりしました。",
+          "english": "I sent a letter of apology to the other party.",
+          "vietnamese": "Tôi đã gửi thư xin lỗi đến đối tác."
+        }
+      ]
+    },
+    {
+      "id": "JP_26_N1_014",
+      "japanese": "謝辞",
+      "romaji": "shaji",
+      "hiragana": "しゃじ",
+      "katakana": "",
+      "kanji": "謝辞",
+      "english": "words of thanks; acknowledgments",
+      "vietnamese": "lời tri ân; lời cảm ơn trang trọng",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "式典の最後に、代表者が支援者への謝辞を述べた。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "閉会の前に、協力者への謝辞を述べます。",
+          "romaji": "Heikai no mae ni, kyouryokusha e no shaji o nobemasu.",
+          "hiragana": "へいかいのまえに、きょうりょくしゃへのしゃじをのべます。",
+          "english": "Before closing, I will express thanks to the people who helped.",
+          "vietnamese": "Trước khi bế mạc, tôi sẽ gửi lời tri ân đến những người đã hỗ trợ."
+        }
+      ]
+    },
+    {
+      "id": "JP_26_N1_015",
+      "japanese": "恩義",
+      "romaji": "ongi",
+      "hiragana": "おんぎ",
+      "katakana": "",
+      "kanji": "恩義",
+      "english": "indebtedness; obligation of gratitude",
+      "vietnamese": "ân nghĩa; ơn nghĩa",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "彼は恩義を忘れず、かつて助けてくれた人を支え続けた。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "受けた恩義は決して忘れません。",
+          "romaji": "Uketa ongi wa kesshite wasuremasen.",
+          "hiragana": "うけたおんぎはけっしてわすれません。",
+          "english": "I will never forget the kindness I received.",
+          "vietnamese": "Tôi sẽ không bao giờ quên ân nghĩa đã nhận được."
+        }
+      ]
+    },
+    {
+      "id": "JP_26_N1_016",
+      "japanese": "厚意",
+      "romaji": "koui",
+      "hiragana": "こうい",
+      "katakana": "",
+      "kanji": "厚意",
+      "english": "kindness; goodwill",
+      "vietnamese": "lòng tốt; thiện ý",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "皆様の厚意に甘え、会場を無償で使わせていただいた。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "皆様の厚意に心より感謝いたします。",
+          "romaji": "Minasama no koui ni kokoro yori kansha itashimasu.",
+          "hiragana": "みなさまのこういにこころよりかんしゃいたします。",
+          "english": "I sincerely appreciate everyone's kindness.",
+          "vietnamese": "Tôi chân thành cảm ơn lòng tốt của tất cả mọi người."
+        }
+      ]
+    },
+    {
+      "id": "JP_26_N1_017",
+      "japanese": "恩返し",
+      "romaji": "ongaeshi",
+      "hiragana": "おんがえし",
+      "katakana": "",
+      "kanji": "恩返し",
+      "english": "repaying a kindness",
+      "vietnamese": "sự báo đáp ân tình",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "育ててくれた両親に、いつか恩返しをしたい。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "支えてくれた人たちに恩返しがしたいです。",
+          "romaji": "Sasaete kureta hitotachi ni ongaeshi ga shitai desu.",
+          "hiragana": "ささえてくれたひとたちにおんがえしがしたいです。",
+          "english": "I want to repay the people who supported me.",
+          "vietnamese": "Tôi muốn báo đáp những người đã giúp đỡ mình."
+        }
+      ]
+    },
+    {
+      "id": "JP_26_N1_018",
+      "japanese": "報恩",
+      "romaji": "houon",
+      "hiragana": "ほうおん",
+      "katakana": "",
+      "kanji": "報恩",
+      "english": "repaying kindness; gratitude in action",
+      "vietnamese": "sự báo ân",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "彼は地域への報恩の思いから、長年ボランティアを続けている。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "受けた恩に報いることを報恩といいます。",
+          "romaji": "Uketa on ni mukuiru koto o houon to iimasu.",
+          "hiragana": "うけたおんにむくいることをほうおんといいます。",
+          "english": "Repaying a kindness one has received is called houon.",
+          "vietnamese": "Việc đền đáp ân tình đã nhận được được gọi là báo ân."
+        }
+      ]
+    },
+    {
+      "id": "JP_26_N1_019",
+      "japanese": "謝礼",
+      "romaji": "sharei",
+      "hiragana": "しゃれい",
+      "katakana": "",
+      "kanji": "謝礼",
+      "english": "token of appreciation; honorarium",
+      "vietnamese": "tiền cảm ơn; thù lao cảm tạ",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "講演を依頼した専門家に、規定に従って謝礼を支払った。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "ご協力への謝礼をお渡ししたいと思います。",
+          "romaji": "Gokyouryoku e no sharei o owatashi shitai to omoimasu.",
+          "hiragana": "ごきょうりょくへのしゃれいをおわたししたいとおもいます。",
+          "english": "I'd like to give you a token of appreciation for your cooperation.",
+          "vietnamese": "Tôi muốn gửi quý vị chút quà cảm ơn vì đã hợp tác."
+        }
+      ]
+    },
+    {
+      "id": "JP_26_N1_020",
+      "japanese": "礼状",
+      "romaji": "reijou",
+      "hiragana": "れいじょう",
+      "katakana": "",
+      "kanji": "礼状",
+      "english": "thank-you letter",
+      "vietnamese": "thư cảm ơn",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "贈り物を受け取った後、心を込めた礼状を送った。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "お世話になった方へ礼状を書きました。",
+          "romaji": "Osewa ni natta kata e reijou o kakimashita.",
+          "hiragana": "おせわになったかたへれいじょうをかきました。",
+          "english": "I wrote a thank-you letter to the person who helped me.",
+          "vietnamese": "Tôi đã viết thư cảm ơn người đã giúp đỡ mình."
+        }
+      ]
+    },
+    {
+      "id": "JP_26_N1_021",
+      "japanese": "謝恩",
+      "romaji": "shaon",
+      "hiragana": "しゃおん",
+      "katakana": "",
+      "kanji": "謝恩",
+      "english": "gratitude for kindness received",
+      "vietnamese": "lòng tri ân",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "卒業生は恩師への謝恩の会を企画した。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "日頃のご厚情に謝恩の意を表します。",
+          "romaji": "Higoro no gokoujou ni shaon no i o hyoushimasu.",
+          "hiragana": "ひごろのごこうじょうにしゃおんのいをひょうします。",
+          "english": "I express my gratitude for your continued kindness.",
+          "vietnamese": "Tôi xin bày tỏ lòng tri ân trước sự quan tâm của quý vị."
+        }
+      ]
+    },
+    {
+      "id": "JP_26_N1_022",
+      "japanese": "誠意",
+      "romaji": "seii",
+      "hiragana": "せいい",
+      "katakana": "",
+      "kanji": "誠意",
+      "english": "sincerity; good faith",
+      "vietnamese": "sự chân thành; thành ý",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "問題の解決に向け、誠意を持って話し合う必要がある。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "誠意を持って対応させていただきます。",
+          "romaji": "Seii o motte taiou sasete itadakimasu.",
+          "hiragana": "せいいをもってたいおうさせていただきます。",
+          "english": "We will handle this matter in good faith.",
+          "vietnamese": "Chúng tôi sẽ xử lý vấn đề này bằng thái độ chân thành."
+        }
+      ]
+    },
+    {
+      "id": "JP_26_N1_023",
+      "japanese": "丁重",
+      "romaji": "teichou",
+      "hiragana": "ていちょう",
+      "katakana": "",
+      "kanji": "丁重",
+      "english": "polite; courteous; respectful",
+      "vietnamese": "lịch thiệp; trân trọng",
+      "word_type": "Adjective",
+      "jlpt_level": "N1",
+      "usage_note": "先方には丁重に事情を説明し、理解を求めた。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "ご厚意を丁重にお断りしました。",
+          "romaji": "Gokoui o teichou ni okotowari shimashita.",
+          "hiragana": "ごこういをていちょうにおことわりしました。",
+          "english": "I politely declined their kind offer.",
+          "vietnamese": "Tôi đã lịch sự từ chối nhã ý của họ."
+        }
+      ]
+    },
+    {
+      "id": "JP_26_N1_024",
+      "japanese": "懇切",
+      "romaji": "konsetsu",
+      "hiragana": "こんせつ",
+      "katakana": "",
+      "kanji": "懇切",
+      "english": "kind and thorough; cordial",
+      "vietnamese": "ân cần và chu đáo",
+      "word_type": "Adjective",
+      "jlpt_level": "N1",
+      "usage_note": "担当者は初めての利用者にも懇切に説明してくれた。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "懇切なご説明をいただき、ありがとうございました。",
+          "romaji": "Konsetsu na gosetsumei o itadaki, arigatou gozaimashita.",
+          "hiragana": "こんせつなごせつめいをいただき、ありがとうございました。",
+          "english": "Thank you for your kind and thorough explanation.",
+          "vietnamese": "Cảm ơn quý vị đã giải thích tận tình và chu đáo."
+        }
+      ]
+    },
+    {
+      "id": "JP_26_N1_025",
+      "japanese": "感謝状",
+      "romaji": "kanshajou",
+      "hiragana": "かんしゃじょう",
+      "katakana": "",
+      "kanji": "感謝状",
+      "english": "certificate of appreciation",
+      "vietnamese": "giấy chứng nhận tri ân",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "長年の地域貢献をたたえ、自治体から感謝状が贈られた。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "活動への貢献に対し、感謝状が授与されました。",
+          "romaji": "Katsudou e no kouken ni taishi, kanshajou ga juyo saremashita.",
+          "hiragana": "かつどうへのこうけんにたいし、かんしゃじょうがじゅよされました。",
+          "english": "A certificate of appreciation was awarded for contributions to the activity.",
+          "vietnamese": "Giấy chứng nhận tri ân đã được trao để ghi nhận những đóng góp cho hoạt động."
+        }
+      ]
+    }
+  ]
+}

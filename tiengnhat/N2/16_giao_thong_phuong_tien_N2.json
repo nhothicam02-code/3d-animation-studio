@@ -1,0 +1,577 @@
+[
+  {
+    "id": "N2-16-001",
+    "japanese": "交通機関",
+    "romaji": "koutsuu kikan",
+    "hiragana": "こうつうきかん",
+    "katakana": "コウツウキカン",
+    "kanji": "交通機関",
+    "english": "means of transportation; public transport",
+    "vietnamese": "phương tiện giao thông công cộng",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "都市部では交通機関が発達しています。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "この地域の交通機関は便利ですか。",
+        "romaji": "Kono chiiki no koutsuu kikan wa benri desu ka.",
+        "hiragana": "このちいきのこうつうきかんはべんりですか。",
+        "english": "Is public transportation convenient in this area?",
+        "vietnamese": "Giao thông công cộng ở khu vực này có thuận tiện không?"
+      }
+    ]
+  },
+  {
+    "id": "N2-16-002",
+    "japanese": "運行",
+    "romaji": "unkou",
+    "hiragana": "うんこう",
+    "katakana": "ウンコウ",
+    "kanji": "運行",
+    "english": "operation; running of transport services",
+    "vietnamese": "sự vận hành; hoạt động chạy tuyến",
+    "word_type": "Danh từ・Động từする",
+    "jlpt_level": "N2",
+    "usage_note": "台風の影響で電車の運行が見合わせられています。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "現在、バスは通常どおり運行していますか。",
+        "romaji": "Genzai, basu wa tsuujou doori unkou shite imasu ka.",
+        "hiragana": "げんざい、バスはつうじょうどおりうんこうしていますか。",
+        "english": "Are the buses currently operating as usual?",
+        "vietnamese": "Hiện tại xe buýt có đang hoạt động bình thường không?"
+      }
+    ]
+  },
+  {
+    "id": "N2-16-003",
+    "japanese": "運休",
+    "romaji": "unkyuu",
+    "hiragana": "うんきゅう",
+    "katakana": "ウンキュウ",
+    "kanji": "運休",
+    "english": "suspension of service",
+    "vietnamese": "ngừng chạy; tạm ngừng dịch vụ",
+    "word_type": "Danh từ・Động từする",
+    "jlpt_level": "N2",
+    "usage_note": "大雪のため、一部の列車が運休になりました。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "この路線は明日も運休ですか。",
+        "romaji": "Kono rosen wa ashita mo unkyuu desu ka.",
+        "hiragana": "このろせんはあしたもうんきゅうですか。",
+        "english": "Will this line also be suspended tomorrow?",
+        "vietnamese": "Tuyến này ngày mai cũng ngừng chạy phải không?"
+      }
+    ]
+  },
+  {
+    "id": "N2-16-004",
+    "japanese": "遅延",
+    "romaji": "chien",
+    "hiragana": "ちえん",
+    "katakana": "チエン",
+    "kanji": "遅延",
+    "english": "delay",
+    "vietnamese": "sự chậm trễ",
+    "word_type": "Danh từ・Động từする",
+    "jlpt_level": "N2",
+    "usage_note": "信号トラブルにより列車に遅延が発生しています。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "電車の遅延で会議に遅れそうです。",
+        "romaji": "Densha no chien de kaigi ni okuresou desu.",
+        "hiragana": "でんしゃのちえんでかいぎにおくれそうです。",
+        "english": "I may be late for the meeting because of a train delay.",
+        "vietnamese": "Tôi có thể đến muộn cuộc họp vì tàu bị trễ."
+      }
+    ]
+  },
+  {
+    "id": "N2-16-005",
+    "japanese": "乗り換え",
+    "romaji": "norikae",
+    "hiragana": "のりかえ",
+    "katakana": "ノリカエ",
+    "kanji": "乗り換え",
+    "english": "transfer; changing trains or buses",
+    "vietnamese": "sự chuyển tuyến; đổi phương tiện",
+    "word_type": "Danh từ・Động từする",
+    "jlpt_level": "N2",
+    "usage_note": "次の駅で地下鉄に乗り換えてください。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "空港へ行くには何回乗り換えますか。",
+        "romaji": "Kuukou e iku ni wa nankai norikaemasu ka.",
+        "hiragana": "くうこうへいくにはなんかいのりかえますか。",
+        "english": "How many transfers are needed to get to the airport?",
+        "vietnamese": "Cần chuyển tuyến mấy lần để đến sân bay?"
+      }
+    ]
+  },
+  {
+    "id": "N2-16-006",
+    "japanese": "直通",
+    "romaji": "chokutsuu",
+    "hiragana": "ちょくつう",
+    "katakana": "チョクツウ",
+    "kanji": "直通",
+    "english": "direct service; non-stop connection",
+    "vietnamese": "tuyến đi thẳng; kết nối trực tiếp",
+    "word_type": "Danh từ・Động từする",
+    "jlpt_level": "N2",
+    "usage_note": "この電車は終点まで直通で運行します。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "ホテルまで直通のバスはありますか。",
+        "romaji": "Hoteru made chokutsuu no basu wa arimasu ka.",
+        "hiragana": "ホテルまでちょくつうのバスはありますか。",
+        "english": "Is there a direct bus to the hotel?",
+        "vietnamese": "Có xe buýt đi thẳng đến khách sạn không?"
+      }
+    ]
+  },
+  {
+    "id": "N2-16-007",
+    "japanese": "始発",
+    "romaji": "shihatsu",
+    "hiragana": "しはつ",
+    "katakana": "シハツ",
+    "kanji": "始発",
+    "english": "first train or bus of the day",
+    "vietnamese": "chuyến đầu tiên trong ngày",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "始発に乗れば午前中に到着できます。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "この駅の始発は何時ですか。",
+        "romaji": "Kono eki no shihatsu wa nanji desu ka.",
+        "hiragana": "このえきのしはつはなんじですか。",
+        "english": "What time is the first train from this station?",
+        "vietnamese": "Chuyến tàu đầu tiên ở ga này lúc mấy giờ?"
+      }
+    ]
+  },
+  {
+    "id": "N2-16-008",
+    "japanese": "終電",
+    "romaji": "shuuden",
+    "hiragana": "しゅうでん",
+    "katakana": "シュウデン",
+    "kanji": "終電",
+    "english": "last train of the day",
+    "vietnamese": "chuyến tàu cuối ngày",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "終電を逃さないように早めに駅へ向かいました。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "終電に間に合うか心配です。",
+        "romaji": "Shuuden ni maniauka shinpai desu.",
+        "hiragana": "しゅうでんにまにあうかしんぱいです。",
+        "english": "I'm worried whether I'll catch the last train.",
+        "vietnamese": "Tôi lo không biết có kịp chuyến tàu cuối không."
+      }
+    ]
+  },
+  {
+    "id": "N2-16-009",
+    "japanese": "時刻表",
+    "romaji": "jikokuhyou",
+    "hiragana": "じこくひょう",
+    "katakana": "ジコクヒョウ",
+    "kanji": "時刻表",
+    "english": "timetable; schedule",
+    "vietnamese": "bảng giờ chạy",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "出発前に時刻表を確認しておきましょう。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "最新の時刻表を見せてください。",
+        "romaji": "Saishin no jikokuhyou o misete kudasai.",
+        "hiragana": "さいしんのじこくひょうをみせてください。",
+        "english": "Please show me the latest timetable.",
+        "vietnamese": "Vui lòng cho tôi xem bảng giờ chạy mới nhất."
+      }
+    ]
+  },
+  {
+    "id": "N2-16-010",
+    "japanese": "路線",
+    "romaji": "rosen",
+    "hiragana": "ろせん",
+    "katakana": "ロセン",
+    "kanji": "路線",
+    "english": "route; railway or bus line",
+    "vietnamese": "tuyến đường; tuyến xe",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "新しい路線が開通して通勤が便利になりました。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "この路線は市役所を通りますか。",
+        "romaji": "Kono rosen wa shiyakusho o toorimasu ka.",
+        "hiragana": "このろせんはしやくしょをとおりますか。",
+        "english": "Does this route pass by city hall?",
+        "vietnamese": "Tuyến này có đi qua tòa thị chính không?"
+      }
+    ]
+  },
+  {
+    "id": "N2-16-011",
+    "japanese": "停留所",
+    "romaji": "teiryuujo",
+    "hiragana": "ていりゅうじょ",
+    "katakana": "テイリュウジョ",
+    "kanji": "停留所",
+    "english": "bus stop; stopping place",
+    "vietnamese": "trạm dừng xe buýt",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "次の停留所で降りる予定です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "病院に一番近い停留所はどこですか。",
+        "romaji": "Byouin ni ichiban chikai teiryuujo wa doko desu ka.",
+        "hiragana": "びょういんにいちばんちかいていりゅうじょはどこですか。",
+        "english": "Where is the bus stop nearest to the hospital?",
+        "vietnamese": "Trạm xe buýt gần bệnh viện nhất ở đâu?"
+      }
+    ]
+  },
+  {
+    "id": "N2-16-012",
+    "japanese": "乗車券",
+    "romaji": "joushaken",
+    "hiragana": "じょうしゃけん",
+    "katakana": "ジョウシャケン",
+    "kanji": "乗車券",
+    "english": "passenger ticket; boarding ticket",
+    "vietnamese": "vé lên tàu/xe",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "乗車券は改札を通る前に購入してください。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "乗車券を一枚お願いします。",
+        "romaji": "Joushaken o ichimai onegaishimasu.",
+        "hiragana": "じょうしゃけんをいちまいおねがいします。",
+        "english": "One ticket, please.",
+        "vietnamese": "Cho tôi một vé."
+      }
+    ]
+  },
+  {
+    "id": "N2-16-013",
+    "japanese": "定期券",
+    "romaji": "teikiken",
+    "hiragana": "ていきけん",
+    "katakana": "テイキケン",
+    "kanji": "定期券",
+    "english": "commuter pass",
+    "vietnamese": "vé tháng; vé đi lại định kỳ",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "通勤には定期券を利用しています。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "定期券の区間を変更できますか。",
+        "romaji": "Teikiken no kukan o henkou dekimasu ka.",
+        "hiragana": "ていきけんのくかんをへんこうできますか。",
+        "english": "Can I change the route covered by my commuter pass?",
+        "vietnamese": "Tôi có thể thay đổi chặng đường áp dụng cho vé tháng không?"
+      }
+    ]
+  },
+  {
+    "id": "N2-16-014",
+    "japanese": "改札口",
+    "romaji": "kaisatsuguchi",
+    "hiragana": "かいさつぐち",
+    "katakana": "カイサツグチ",
+    "kanji": "改札口",
+    "english": "ticket gate",
+    "vietnamese": "cổng soát vé",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "改札口の前で友人と待ち合わせました。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "中央改札口はどちらですか。",
+        "romaji": "Chuuou kaisatsuguchi wa dochira desu ka.",
+        "hiragana": "ちゅうおうかいさつぐちはどちらですか。",
+        "english": "Which way is the central ticket gate?",
+        "vietnamese": "Cổng soát vé trung tâm ở hướng nào?"
+      }
+    ]
+  },
+  {
+    "id": "N2-16-015",
+    "japanese": "乗車率",
+    "romaji": "jousharitsu",
+    "hiragana": "じょうしゃりつ",
+    "katakana": "ジョウシャリツ",
+    "kanji": "乗車率",
+    "english": "passenger occupancy rate",
+    "vietnamese": "tỷ lệ lấp đầy hành khách",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "連休中は新幹線の乗車率が高くなります。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "この時間帯の乗車率はどのくらいですか。",
+        "romaji": "Kono jikantai no jousharitsu wa dono kurai desu ka.",
+        "hiragana": "このじかんたいのじょうしゃりつはどのくらいですか。",
+        "english": "What is the passenger occupancy rate at this time?",
+        "vietnamese": "Tỷ lệ hành khách trên chuyến vào khung giờ này là bao nhiêu?"
+      }
+    ]
+  },
+  {
+    "id": "N2-16-016",
+    "japanese": "混雑",
+    "romaji": "konzatsu",
+    "hiragana": "こんざつ",
+    "katakana": "コンザツ",
+    "kanji": "混雑",
+    "english": "crowding; congestion",
+    "vietnamese": "tình trạng đông đúc; ùn tắc",
+    "word_type": "Danh từ・Động từする",
+    "jlpt_level": "N2",
+    "usage_note": "通勤時間帯は道路が特に混雑します。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "駅の混雑を避けて一本遅らせました。",
+        "romaji": "Eki no konzatsu o sakete ippon okuremashita.",
+        "hiragana": "えきのこんざつをさけていっぽんおくれました。",
+        "english": "I took the next train to avoid the crowds at the station.",
+        "vietnamese": "Tôi đi chuyến sau để tránh cảnh đông đúc ở nhà ga."
+      }
+    ]
+  },
+  {
+    "id": "N2-16-017",
+    "japanese": "渋滞",
+    "romaji": "juutai",
+    "hiragana": "じゅうたい",
+    "katakana": "ジュウタイ",
+    "kanji": "渋滞",
+    "english": "traffic jam; congestion",
+    "vietnamese": "kẹt xe; ùn tắc giao thông",
+    "word_type": "Danh từ・Động từする",
+    "jlpt_level": "N2",
+    "usage_note": "事故の影響で高速道路が渋滞しています。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "渋滞を避けるため、別の道を使いましょう。",
+        "romaji": "Juutai o sakeru tame, betsu no michi o tsukaimashou.",
+        "hiragana": "じゅうたいをさけるため、べつのみちをつかいましょう。",
+        "english": "Let's take another road to avoid the traffic jam.",
+        "vietnamese": "Chúng ta đi đường khác để tránh kẹt xe nhé."
+      }
+    ]
+  },
+  {
+    "id": "N2-16-018",
+    "japanese": "通行止め",
+    "romaji": "tsuukoudome",
+    "hiragana": "つうこうどめ",
+    "katakana": "ツウコウドメ",
+    "kanji": "通行止め",
+    "english": "road closure; no passage",
+    "vietnamese": "đường cấm lưu thông",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "工事のため、この道路は夜間通行止めになります。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "この先は通行止めですか。",
+        "romaji": "Kono saki wa tsuukoudome desu ka.",
+        "hiragana": "このさきはつうこうどめですか。",
+        "english": "Is the road closed ahead?",
+        "vietnamese": "Phía trước đường có bị cấm lưu thông không?"
+      }
+    ]
+  },
+  {
+    "id": "N2-16-019",
+    "japanese": "迂回路",
+    "romaji": "ukairo",
+    "hiragana": "うかいろ",
+    "katakana": "ウカイロ",
+    "kanji": "迂回路",
+    "english": "detour route; alternative route",
+    "vietnamese": "đường vòng; tuyến đường thay thế",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "案内板に従って迂回路を通ってください。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "迂回路はどこから入れますか。",
+        "romaji": "Ukairo wa doko kara hairemasu ka.",
+        "hiragana": "うかいろはどこからはいれますか。",
+        "english": "Where can I enter the detour route?",
+        "vietnamese": "Tôi có thể đi vào đường vòng từ đâu?"
+      }
+    ]
+  },
+  {
+    "id": "N2-16-020",
+    "japanese": "車両",
+    "romaji": "sharyou",
+    "hiragana": "しゃりょう",
+    "katakana": "シャリョウ",
+    "kanji": "車両",
+    "english": "vehicle; railcar",
+    "vietnamese": "phương tiện; toa xe",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "この車両は女性専用となっています。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "次の車両に移動してもいいですか。",
+        "romaji": "Tsugi no sharyou ni idou shite mo ii desu ka.",
+        "hiragana": "つぎのしゃりょうにいどうしてもいいですか。",
+        "english": "May I move to the next car?",
+        "vietnamese": "Tôi có thể chuyển sang toa tiếp theo không?"
+      }
+    ]
+  },
+  {
+    "id": "N2-16-021",
+    "japanese": "車線",
+    "romaji": "shasen",
+    "hiragana": "しゃせん",
+    "katakana": "シャセン",
+    "kanji": "車線",
+    "english": "traffic lane",
+    "vietnamese": "làn đường",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "工事のため、左側の車線が規制されています。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "右側の車線を走ってください。",
+        "romaji": "Migigawa no shasen o hashitte kudasai.",
+        "hiragana": "みぎがわのしゃせんをはしってください。",
+        "english": "Please drive in the right lane.",
+        "vietnamese": "Vui lòng chạy ở làn đường bên phải."
+      }
+    ]
+  },
+  {
+    "id": "N2-16-022",
+    "japanese": "速度制限",
+    "romaji": "sokudo seigen",
+    "hiragana": "そくどせいげん",
+    "katakana": "ソクドセイゲン",
+    "kanji": "速度制限",
+    "english": "speed limit",
+    "vietnamese": "giới hạn tốc độ",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "住宅街では速度制限を守って運転してください。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "この道路の速度制限は何キロですか。",
+        "romaji": "Kono douro no sokudo seigen wa nan kiro desu ka.",
+        "hiragana": "このどうろのそくどせいげんはなんキロですか。",
+        "english": "What is the speed limit on this road?",
+        "vietnamese": "Giới hạn tốc độ trên con đường này là bao nhiêu?"
+      }
+    ]
+  },
+  {
+    "id": "N2-16-023",
+    "japanese": "駐車違反",
+    "romaji": "chuusha ihan",
+    "hiragana": "ちゅうしゃいはん",
+    "katakana": "チュウシャイハン",
+    "kanji": "駐車違反",
+    "english": "parking violation",
+    "vietnamese": "vi phạm đỗ xe",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "駐車違反にならない場所に車を止めてください。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "ここに止めると駐車違反になりますか。",
+        "romaji": "Koko ni tomeru to chuusha ihan ni narimasu ka.",
+        "hiragana": "ここにとめるとちゅうしゃいはんになりますか。",
+        "english": "Will parking here count as a parking violation?",
+        "vietnamese": "Đỗ xe ở đây có bị tính là vi phạm không?"
+      }
+    ]
+  },
+  {
+    "id": "N2-16-024",
+    "japanese": "車検",
+    "romaji": "shaken",
+    "hiragana": "しゃけん",
+    "katakana": "シャケン",
+    "kanji": "車検",
+    "english": "vehicle inspection",
+    "vietnamese": "kiểm định xe",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "車検の期限が近づいているので予約しました。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "車検はいつまでに受ければいいですか。",
+        "romaji": "Shaken wa itsu made ni ukereba ii desu ka.",
+        "hiragana": "しゃけんはいつまでにうければいいですか。",
+        "english": "By when do I need to have the vehicle inspected?",
+        "vietnamese": "Tôi cần kiểm định xe trước thời hạn nào?"
+      }
+    ]
+  },
+  {
+    "id": "N2-16-025",
+    "japanese": "交通規制",
+    "romaji": "koutsuu kisei",
+    "hiragana": "こうつうきせい",
+    "katakana": "コウツウキセイ",
+    "kanji": "交通規制",
+    "english": "traffic restriction; traffic control",
+    "vietnamese": "hạn chế giao thông; điều tiết giao thông",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "マラソン大会のため、周辺で交通規制が行われます。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "今日の交通規制について確認したいです。",
+        "romaji": "Kyou no koutsuu kisei ni tsuite kakunin shitai desu.",
+        "hiragana": "きょうのこうつうきせいについてかくにんしたいです。",
+        "english": "I'd like to check today's traffic restrictions.",
+        "vietnamese": "Tôi muốn kiểm tra các hạn chế giao thông hôm nay."
+      }
+    ]
+  }
+]

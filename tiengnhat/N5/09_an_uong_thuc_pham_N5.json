@@ -1,0 +1,582 @@
+{
+  "topic_id": 9,
+  "topic": "Ăn uống và thực phẩm",
+  "jlpt_level": "N5",
+  "vocabulary": [
+    {
+      "id": "N5_FOOD_001",
+      "japanese": "水",
+      "romaji": "mizu",
+      "hiragana": "みず",
+      "katakana": "ミズ",
+      "kanji": "水",
+      "english": "water",
+      "vietnamese": "nước",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "The everyday word for water; 水を飲む means drink water.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "運動の後で、冷たい水を飲みました。",
+          "romaji": "undou no ato de tsumetai mizu o nomimashita",
+          "hiragana": "うんどうのあとで、つめたいみずをのみました",
+          "english": "I drank cold water after exercising.",
+          "vietnamese": "Tôi uống nước lạnh sau khi tập thể dục."
+        }
+      ]
+    },
+    {
+      "id": "N5_FOOD_002",
+      "japanese": "お茶",
+      "romaji": "ocha",
+      "hiragana": "おちゃ",
+      "katakana": "オチャ",
+      "kanji": "茶",
+      "english": "tea",
+      "vietnamese": "trà",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Polite/common everyday word for tea; often green tea unless specified.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "祖母と一緒にお茶を飲みます。",
+          "romaji": "sobo to issho ni ocha o nomimasu",
+          "hiragana": "そぼといっしょにおちゃをのみます",
+          "english": "I drink tea with my grandmother.",
+          "vietnamese": "Tôi uống trà cùng bà."
+        }
+      ]
+    },
+    {
+      "id": "N5_FOOD_003",
+      "japanese": "牛乳",
+      "romaji": "gyuunyuu",
+      "hiragana": "ぎゅうにゅう",
+      "katakana": "ギュウニュウ",
+      "kanji": "牛乳",
+      "english": "milk",
+      "vietnamese": "sữa",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Standard word for cow's milk; ミルク is also used in some contexts.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "毎朝、コップ一杯の牛乳を飲みます。",
+          "romaji": "maiasa koppu ippai no gyuunyuu o nomimasu",
+          "hiragana": "まいあさこっぷいっぱいのぎゅうにゅうをのみます",
+          "english": "I drink a glass of milk every morning.",
+          "vietnamese": "Mỗi sáng tôi uống một cốc sữa."
+        }
+      ]
+    },
+    {
+      "id": "N5_FOOD_004",
+      "japanese": "コーヒー",
+      "romaji": "koohii",
+      "hiragana": "こーひー",
+      "katakana": "コーヒー",
+      "kanji": "",
+      "english": "coffee",
+      "vietnamese": "cà phê",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Loanword; commonly ordered with ブラック for black coffee.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "父は朝、ブラックコーヒーを飲みます。",
+          "romaji": "chichi wa asa burakku koohii o nomimasu",
+          "hiragana": "ちちはあさぶらっくこーひーをのみます",
+          "english": "My father drinks black coffee in the morning.",
+          "vietnamese": "Buổi sáng bố tôi uống cà phê đen."
+        }
+      ]
+    },
+    {
+      "id": "N5_FOOD_005",
+      "japanese": "紅茶",
+      "romaji": "koucha",
+      "hiragana": "こうちゃ",
+      "katakana": "コウチャ",
+      "kanji": "紅茶",
+      "english": "black tea",
+      "vietnamese": "trà đen",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Japanese word specifically for black tea, not green tea.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "寒い日は温かい紅茶が飲みたいです。",
+          "romaji": "samui hi wa atatakai koucha ga nomitai desu",
+          "hiragana": "さむいひはあたたかいこうちゃがのみたいです",
+          "english": "On cold days, I want to drink warm black tea.",
+          "vietnamese": "Ngày lạnh tôi muốn uống trà đen nóng."
+        }
+      ]
+    },
+    {
+      "id": "N5_FOOD_006",
+      "japanese": "ご飯",
+      "romaji": "gohan",
+      "hiragana": "ごはん",
+      "katakana": "ゴハン",
+      "kanji": "飯",
+      "english": "cooked rice; meal",
+      "vietnamese": "cơm; bữa ăn",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Can mean cooked rice or a meal depending on context.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "昼ご飯は学校で食べます。",
+          "romaji": "hirugohan wa gakkou de tabemasu",
+          "hiragana": "ひるごはんはがっこうでたべます",
+          "english": "I eat lunch at school.",
+          "vietnamese": "Tôi ăn trưa ở trường."
+        }
+      ]
+    },
+    {
+      "id": "N5_FOOD_007",
+      "japanese": "パン",
+      "romaji": "pan",
+      "hiragana": "ぱん",
+      "katakana": "パン",
+      "kanji": "",
+      "english": "bread",
+      "vietnamese": "bánh mì",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Loanword from Portuguese; general bread.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "朝はパンと卵を食べます。",
+          "romaji": "asa wa pan to tamago o tabemasu",
+          "hiragana": "あさはぱんとたまごをたべます",
+          "english": "I eat bread and eggs for breakfast.",
+          "vietnamese": "Bữa sáng tôi ăn bánh mì và trứng."
+        }
+      ]
+    },
+    {
+      "id": "N5_FOOD_008",
+      "japanese": "卵",
+      "romaji": "tamago",
+      "hiragana": "たまご",
+      "katakana": "タマゴ",
+      "kanji": "卵",
+      "english": "egg",
+      "vietnamese": "trứng",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Often written in kana; 生卵 means raw egg.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "冷蔵庫に卵が六つあります。",
+          "romaji": "reizouko ni tamago ga muttsu arimasu",
+          "hiragana": "れいぞうこにたまごがむっつあります",
+          "english": "There are six eggs in the refrigerator.",
+          "vietnamese": "Có sáu quả trứng trong tủ lạnh."
+        }
+      ]
+    },
+    {
+      "id": "N5_FOOD_009",
+      "japanese": "肉",
+      "romaji": "niku",
+      "hiragana": "にく",
+      "katakana": "ニク",
+      "kanji": "肉",
+      "english": "meat",
+      "vietnamese": "thịt",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "General word for meat; specify 牛肉, 豚肉, or 鶏肉 for type.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今日は肉と野菜を焼きます。",
+          "romaji": "kyou wa niku to yasai o yakimasu",
+          "hiragana": "きょうはにくとやさいをやきます",
+          "english": "Today I'll grill meat and vegetables.",
+          "vietnamese": "Hôm nay tôi sẽ nướng thịt và rau."
+        }
+      ]
+    },
+    {
+      "id": "N5_FOOD_010",
+      "japanese": "魚",
+      "romaji": "sakana",
+      "hiragana": "さかな",
+      "katakana": "サカナ",
+      "kanji": "魚",
+      "english": "fish",
+      "vietnamese": "cá",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Can refer to fish as food or a living fish.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この店は新しい魚を使っています。",
+          "romaji": "kono mise wa atarashii sakana o tsukatte imasu",
+          "hiragana": "このみせはあたらしいさかなをつかっています",
+          "english": "This shop uses fresh fish.",
+          "vietnamese": "Quán này dùng cá tươi."
+        }
+      ]
+    },
+    {
+      "id": "N5_FOOD_011",
+      "japanese": "野菜",
+      "romaji": "yasai",
+      "hiragana": "やさい",
+      "katakana": "ヤサイ",
+      "kanji": "野菜",
+      "english": "vegetables",
+      "vietnamese": "rau củ",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Collective term for vegetables.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "健康のために毎日野菜を食べます。",
+          "romaji": "kenkou no tame ni mainichi yasai o tabemasu",
+          "hiragana": "けんこうのためにまいにちやさいをたべます",
+          "english": "I eat vegetables every day for my health.",
+          "vietnamese": "Tôi ăn rau mỗi ngày để giữ gìn sức khỏe."
+        }
+      ]
+    },
+    {
+      "id": "N5_FOOD_012",
+      "japanese": "果物",
+      "romaji": "kudamono",
+      "hiragana": "くだもの",
+      "katakana": "クダモノ",
+      "kanji": "果物",
+      "english": "fruit",
+      "vietnamese": "trái cây",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "General category of fruit; 果物を食べる is common.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "食後に果物を少し食べました。",
+          "romaji": "shokugo ni kudamono o sukoshi tabemashita",
+          "hiragana": "しょくごにくだものをすこしたべました",
+          "english": "I ate a little fruit after the meal.",
+          "vietnamese": "Tôi ăn một ít trái cây sau bữa ăn."
+        }
+      ]
+    },
+    {
+      "id": "N5_FOOD_013",
+      "japanese": "りんご",
+      "romaji": "ringo",
+      "hiragana": "りんご",
+      "katakana": "リンゴ",
+      "kanji": "林檎",
+      "english": "apple",
+      "vietnamese": "táo",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Usually written in hiragana or katakana rather than kanji.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "赤いりんごを二つ買いました。",
+          "romaji": "akai ringo o futatsu kaimashita",
+          "hiragana": "あかいりんごをふたつかいました",
+          "english": "I bought two red apples.",
+          "vietnamese": "Tôi đã mua hai quả táo đỏ."
+        }
+      ]
+    },
+    {
+      "id": "N5_FOOD_014",
+      "japanese": "みかん",
+      "romaji": "mikan",
+      "hiragana": "みかん",
+      "katakana": "ミカン",
+      "kanji": "蜜柑",
+      "english": "mandarin orange",
+      "vietnamese": "quýt",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "A small, easy-to-peel Japanese citrus fruit.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "冬になると、みかんをよく食べます。",
+          "romaji": "fuyu ni naru to mikan o yoku tabemasu",
+          "hiragana": "ふゆになると、みかんをよくたべます",
+          "english": "When winter comes, I often eat mandarins.",
+          "vietnamese": "Khi mùa đông đến, tôi thường ăn quýt."
+        }
+      ]
+    },
+    {
+      "id": "N5_FOOD_015",
+      "japanese": "バナナ",
+      "romaji": "banana",
+      "hiragana": "ばなな",
+      "katakana": "バナナ",
+      "kanji": "",
+      "english": "banana",
+      "vietnamese": "chuối",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Loanword; commonly used as a quick breakfast or snack.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "時間がないので、バナナを一本食べました。",
+          "romaji": "jikan ga nai node banana o ippon tabemashita",
+          "hiragana": "じかんがないので、ばななをいっぽんたべました",
+          "english": "I was short on time, so I ate one banana.",
+          "vietnamese": "Vì không có thời gian nên tôi ăn một quả chuối."
+        }
+      ]
+    },
+    {
+      "id": "N5_FOOD_016",
+      "japanese": "りんごジュース",
+      "romaji": "ringo juusu",
+      "hiragana": "りんごじゅーす",
+      "katakana": "リンゴジュース",
+      "kanji": "",
+      "english": "apple juice",
+      "vietnamese": "nước ép táo",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "ジュース is a loanword for juice or soft drink.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "子どもはりんごジュースが好きです。",
+          "romaji": "kodomo wa ringo juusu ga suki desu",
+          "hiragana": "こどもはりんごじゅーすがすきです",
+          "english": "The child likes apple juice.",
+          "vietnamese": "Đứa trẻ thích nước ép táo."
+        }
+      ]
+    },
+    {
+      "id": "N5_FOOD_017",
+      "japanese": "砂糖",
+      "romaji": "satou",
+      "hiragana": "さとう",
+      "katakana": "サトウ",
+      "kanji": "砂糖",
+      "english": "sugar",
+      "vietnamese": "đường",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Often used with 入れる when adding sugar to drinks.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "コーヒーに砂糖を入れますか。",
+          "romaji": "koohii ni satou o iremasu ka",
+          "hiragana": "こーひーにさとうをいれますか",
+          "english": "Do you put sugar in your coffee?",
+          "vietnamese": "Bạn có cho đường vào cà phê không?"
+        }
+      ]
+    },
+    {
+      "id": "N5_FOOD_018",
+      "japanese": "塩",
+      "romaji": "shio",
+      "hiragana": "しお",
+      "katakana": "シオ",
+      "kanji": "塩",
+      "english": "salt",
+      "vietnamese": "muối",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "塩を入れる means add salt; 塩辛い means salty.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "スープに塩を少し入れてください。",
+          "romaji": "suupu ni shio o sukoshi irete kudasai",
+          "hiragana": "すーぷにしおをすこしいれてください",
+          "english": "Please add a little salt to the soup.",
+          "vietnamese": "Xin hãy cho một ít muối vào súp."
+        }
+      ]
+    },
+    {
+      "id": "N5_FOOD_019",
+      "japanese": "醤油",
+      "romaji": "shouyu",
+      "hiragana": "しょうゆ",
+      "katakana": "ショウユ",
+      "kanji": "醤油",
+      "english": "soy sauce",
+      "vietnamese": "nước tương; xì dầu",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "A staple Japanese seasoning; often used with 寿司 and 刺身.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "刺身に醤油をつけて食べます。",
+          "romaji": "sashimi ni shouyu o tsukete tabemasu",
+          "hiragana": "さしみにしょうゆをつけてたべます",
+          "english": "I eat sashimi dipped in soy sauce.",
+          "vietnamese": "Tôi ăn sashimi chấm nước tương."
+        }
+      ]
+    },
+    {
+      "id": "N5_FOOD_020",
+      "japanese": "味噌",
+      "romaji": "miso",
+      "hiragana": "みそ",
+      "katakana": "ミソ",
+      "kanji": "味噌",
+      "english": "miso; fermented soybean paste",
+      "vietnamese": "tương miso",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Used to make 味噌汁 (miso soup).",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "母は朝ご飯に味噌汁を作ります。",
+          "romaji": "haha wa asagohan ni misoshiru o tsukurimasu",
+          "hiragana": "はははあさごはんにみそしるをつくります",
+          "english": "My mother makes miso soup for breakfast.",
+          "vietnamese": "Mẹ tôi nấu canh miso cho bữa sáng."
+        }
+      ]
+    },
+    {
+      "id": "N5_FOOD_021",
+      "japanese": "お菓子",
+      "romaji": "okashi",
+      "hiragana": "おかし",
+      "katakana": "オカシ",
+      "kanji": "菓子",
+      "english": "sweets; snacks",
+      "vietnamese": "bánh kẹo; đồ ăn vặt",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "General term for sweets and snack foods.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "妹に小さなお菓子をあげました。",
+          "romaji": "imouto ni chiisana okashi o agemashita",
+          "hiragana": "いもうとにちいさなおかしをあげました",
+          "english": "I gave my younger sister a small snack.",
+          "vietnamese": "Tôi tặng em gái một món bánh nhỏ."
+        }
+      ]
+    },
+    {
+      "id": "N5_FOOD_022",
+      "japanese": "ケーキ",
+      "romaji": "keeki",
+      "hiragana": "けーき",
+      "katakana": "ケーキ",
+      "kanji": "",
+      "english": "cake",
+      "vietnamese": "bánh kem; bánh ngọt",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Loanword; 誕生日ケーキ means birthday cake.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "誕生日にチョコレートケーキを食べました。",
+          "romaji": "tanjoubi ni chokoreeto keeki o tabemashita",
+          "hiragana": "たんじょうびにちょこれーとけーきをたべました",
+          "english": "I ate chocolate cake on my birthday.",
+          "vietnamese": "Tôi ăn bánh kem sô-cô-la vào ngày sinh nhật."
+        }
+      ]
+    },
+    {
+      "id": "N5_FOOD_023",
+      "japanese": "アイスクリーム",
+      "romaji": "aisukuriimu",
+      "hiragana": "あいすくりーむ",
+      "katakana": "アイスクリーム",
+      "kanji": "",
+      "english": "ice cream",
+      "vietnamese": "kem",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Often shortened casually to アイス.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "暑いから、帰りにアイスクリームを買おう。",
+          "romaji": "atsui kara kaeri ni aisukuriimu o kaou",
+          "hiragana": "あついから、かえりにあいすくりーむをかおう",
+          "english": "It's hot, so let's buy ice cream on the way home.",
+          "vietnamese": "Trời nóng nên trên đường về mình mua kem nhé."
+        }
+      ]
+    },
+    {
+      "id": "N5_FOOD_024",
+      "japanese": "おいしい",
+      "romaji": "oishii",
+      "hiragana": "おいしい",
+      "katakana": "オイシイ",
+      "kanji": "美味しい",
+      "english": "delicious",
+      "vietnamese": "ngon",
+      "word_type": "い-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "Common adjective for tasty food; おいしいです is polite.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "このカレーは辛いけれど、とてもおいしいです。",
+          "romaji": "kono karee wa karai keredo totemo oishii desu",
+          "hiragana": "このかれーはからいけれど、とてもおいしいです",
+          "english": "This curry is spicy, but very delicious.",
+          "vietnamese": "Món cà ri này cay nhưng rất ngon."
+        }
+      ]
+    },
+    {
+      "id": "N5_FOOD_025",
+      "japanese": "甘い",
+      "romaji": "amai",
+      "hiragana": "あまい",
+      "katakana": "アマイ",
+      "kanji": "甘い",
+      "english": "sweet",
+      "vietnamese": "ngọt",
+      "word_type": "い-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "Describes sweet taste; can also describe a lenient attitude.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "このいちごは小さいですが、甘いです。",
+          "romaji": "kono ichigo wa chiisai desu ga amai desu",
+          "hiragana": "このいちごはちいさいですが、あまいです",
+          "english": "This strawberry is small, but sweet.",
+          "vietnamese": "Quả dâu tây này nhỏ nhưng ngọt."
+        }
+      ]
+    }
+  ]
+}

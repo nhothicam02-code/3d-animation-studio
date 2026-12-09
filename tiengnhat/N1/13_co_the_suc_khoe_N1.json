@@ -1,0 +1,589 @@
+{
+  "metadata": {
+    "id": "JP_13_N1",
+    "topic_number": 13,
+    "topic": "Cơ thể và sức khỏe",
+    "topic_en": "Body and Health",
+    "jlpt_level": "N1",
+    "language": "Japanese",
+    "target_learners": "Vietnamese learners",
+    "vocabulary_count": 25
+  },
+  "vocabulary": [
+    {
+      "id": "N1-13-001",
+      "japanese": "身体機能",
+      "romaji": "shintai kinou",
+      "hiragana": "しんたいきのう",
+      "katakana": "シンタイキノウ",
+      "kanji": "身体機能",
+      "english": "physical functions",
+      "vietnamese": "chức năng cơ thể",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "加齢に伴い、身体機能が少しずつ低下することがあります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "加齢によって身体機能が低下しても、適度な運動で維持できます。",
+          "romaji": "Karei ni yotte shintai kinou ga teika shite mo, tekido na undou de iji dekimasu.",
+          "hiragana": "かれいによってしんたいきのうがていかしても、てきどなうんどうでいじできます。",
+          "english": "Even if physical functions decline with age, moderate exercise can help maintain them.",
+          "vietnamese": "Dù chức năng cơ thể suy giảm theo tuổi tác, vận động vừa phải vẫn giúp duy trì chúng."
+        }
+      ]
+    },
+    {
+      "id": "N1-13-002",
+      "japanese": "免疫力",
+      "romaji": "men'ekiryoku",
+      "hiragana": "めんえきりょく",
+      "katakana": "メンエキリョク",
+      "kanji": "免疫力",
+      "english": "immunity",
+      "vietnamese": "khả năng miễn dịch",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "十分な睡眠と栄養は免疫力の維持に欠かせません。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "最近疲れやすいので、免疫力を高める生活を心がけています。",
+          "romaji": "Saikin tsukareyasui node, men'ekiryoku o takameru seikatsu o kokorogakete imasu.",
+          "hiragana": "さいきんつかれやすいので、めんえきりょくをたかめるせいかつをこころがけています。",
+          "english": "I have been getting tired easily, so I am trying to live in a way that supports my immunity.",
+          "vietnamese": "Gần đây tôi dễ mệt nên đang cố gắng sinh hoạt theo cách hỗ trợ miễn dịch."
+        }
+      ]
+    },
+    {
+      "id": "N1-13-003",
+      "japanese": "抵抗力",
+      "romaji": "teikouryoku",
+      "hiragana": "ていこうりょく",
+      "katakana": "テイコウリョク",
+      "kanji": "抵抗力",
+      "english": "resistance",
+      "vietnamese": "sức đề kháng",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "規則正しい生活は病気に対する抵抗力を保つ助けになります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "季節の変わり目は抵抗力が落ちないように気をつけましょう。",
+          "romaji": "Kisetsu no kawarime wa teikouryoku ga ochinai you ni ki o tsukemashou.",
+          "hiragana": "きせつのかわりめはていこうりょくがおちないようにきをつけましょう。",
+          "english": "Let's take care not to weaken our resistance during seasonal changes.",
+          "vietnamese": "Hãy chú ý để sức đề kháng không suy giảm khi giao mùa."
+        }
+      ]
+    },
+    {
+      "id": "N1-13-004",
+      "japanese": "代謝",
+      "romaji": "taisha",
+      "hiragana": "たいしゃ",
+      "katakana": "タイシャ",
+      "kanji": "代謝",
+      "english": "metabolism",
+      "vietnamese": "sự trao đổi chất",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "代謝の速度には年齢や筋肉量などが関係します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "医師から、代謝を整えるために食事と運動を見直すよう勧められました。",
+          "romaji": "Ishi kara, taisha o totonoeru tame ni shokuji to undou o minaosu you susumeraremashita.",
+          "hiragana": "いしから、たいしゃをととのえるためにしょくじとうんどうをみなおすようすすめられました。",
+          "english": "My doctor advised me to review my diet and exercise to regulate my metabolism.",
+          "vietnamese": "Bác sĩ khuyên tôi xem lại chế độ ăn và vận động để điều hòa trao đổi chất."
+        }
+      ]
+    },
+    {
+      "id": "N1-13-005",
+      "japanese": "血行",
+      "romaji": "kekkou",
+      "hiragana": "けっこう",
+      "katakana": "ケッコウ",
+      "kanji": "血行",
+      "english": "blood circulation",
+      "vietnamese": "tuần hoàn máu",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "軽いストレッチは血行を促す効果が期待できます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "長時間座っていたので、少し歩いて血行をよくします。",
+          "romaji": "Choujikan suwatte ita node, sukoshi aruite kekkou o yoku shimasu.",
+          "hiragana": "ちょうじかんすわっていたので、すこしあるいてけっこうをよくします。",
+          "english": "I have been sitting for a long time, so I'll walk a little to improve circulation.",
+          "vietnamese": "Tôi ngồi lâu rồi nên sẽ đi bộ một chút để cải thiện tuần hoàn máu."
+        }
+      ]
+    },
+    {
+      "id": "N1-13-006",
+      "japanese": "血圧",
+      "romaji": "ketsuatsu",
+      "hiragana": "けつあつ",
+      "katakana": "ケツアツ",
+      "kanji": "血圧",
+      "english": "blood pressure",
+      "vietnamese": "huyết áp",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "血圧は測定する時間や体調によって変動します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "健康診断で血圧が高めだと言われたので、毎朝記録しています。",
+          "romaji": "Kenkou shindan de ketsuatsu ga takame da to iwareta node, maiasa kiroku shite imasu.",
+          "hiragana": "けんこうしんだんでけつあつがたかめだといわれたので、まいあさきろくしています。",
+          "english": "I was told my blood pressure was somewhat high at my checkup, so I record it every morning.",
+          "vietnamese": "Khám sức khỏe cho biết huyết áp tôi hơi cao nên mỗi sáng tôi đều ghi lại."
+        }
+      ]
+    },
+    {
+      "id": "N1-13-007",
+      "japanese": "血糖値",
+      "romaji": "kettouchi",
+      "hiragana": "けっとうち",
+      "katakana": "ケットウチ",
+      "kanji": "血糖値",
+      "english": "blood glucose level",
+      "vietnamese": "chỉ số đường huyết",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "血糖値の管理には食事内容と運動量の把握が重要です。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "検査の前日は、指示された時間以降は食事を控えてください。",
+          "romaji": "Kensa no zenjitsu wa, shiji sareta jikan ikou wa shokuji o hikaete kudasai.",
+          "hiragana": "けんさのぜんじつは、しじされたじかんいこうはしょくじをひかえてください。",
+          "english": "Please avoid eating after the specified time on the day before the test.",
+          "vietnamese": "Vào ngày trước xét nghiệm, vui lòng không ăn sau thời điểm được chỉ định."
+        }
+      ]
+    },
+    {
+      "id": "N1-13-008",
+      "japanese": "脈拍",
+      "romaji": "myakuhaku",
+      "hiragana": "みゃくはく",
+      "katakana": "ミャクハク",
+      "kanji": "脈拍",
+      "english": "pulse rate",
+      "vietnamese": "nhịp mạch",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "運動中は脈拍を確認し、無理のない強度を保ちましょう。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "少し休んだら脈拍が落ち着いてきました。",
+          "romaji": "Sukoshi yasundara myakuhaku ga ochitsuite kimashita.",
+          "hiragana": "すこしやすんだらみゃくはくがおちついてきました。",
+          "english": "After resting for a while, my pulse has settled down.",
+          "vietnamese": "Sau khi nghỉ một lát, nhịp mạch của tôi đã ổn định lại."
+        }
+      ]
+    },
+    {
+      "id": "N1-13-009",
+      "japanese": "体温",
+      "romaji": "taion",
+      "hiragana": "たいおん",
+      "katakana": "タイオン",
+      "kanji": "体温",
+      "english": "body temperature",
+      "vietnamese": "thân nhiệt",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "体温は一日のうちでも時間帯によって異なります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "寒気がするので、まず体温を測ってみます。",
+          "romaji": "Samuke ga suru node, mazu taion o hakatte mimasu.",
+          "hiragana": "さむけがするので、まずたいおんをはかってみます。",
+          "english": "I feel chilly, so I'll take my temperature first.",
+          "vietnamese": "Tôi thấy ớn lạnh nên trước tiên sẽ đo thân nhiệt."
+        }
+      ]
+    },
+    {
+      "id": "N1-13-010",
+      "japanese": "炎症",
+      "romaji": "enshou",
+      "hiragana": "えんしょう",
+      "katakana": "エンショウ",
+      "kanji": "炎症",
+      "english": "inflammation",
+      "vietnamese": "viêm",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "炎症が長引く場合は、原因を詳しく調べる必要があります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "検査の結果、関節に炎症が見つかったそうです。",
+          "romaji": "Kensa no kekka, kansetsu ni enshou ga mitsukatta sou desu.",
+          "hiragana": "けんさのけっか、かんせつにえんしょうがみつかったそうです。",
+          "english": "Apparently, the test found inflammation in the joint.",
+          "vietnamese": "Nghe nói kết quả kiểm tra phát hiện tình trạng viêm ở khớp."
+        }
+      ]
+    },
+    {
+      "id": "N1-13-011",
+      "japanese": "腫瘍",
+      "romaji": "shuyou",
+      "hiragana": "しゅよう",
+      "katakana": "シュヨウ",
+      "kanji": "腫瘍",
+      "english": "tumor",
+      "vietnamese": "khối u",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "腫瘍が見つかった場合、良性か悪性かを検査で確認します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "画像検査で小さな腫瘍が見つかり、追加検査を受けることになりました。",
+          "romaji": "Saiwai, mitsukatta shuyou wa ryousei da to shindan saremashita.",
+          "hiragana": "がぞうけんさでちいさなしゅようがみつかり、ついかけんさをうけることになりました。",
+          "english": "A small tumor was found on imaging, so I will undergo additional tests.",
+          "vietnamese": "Chụp chiếu phát hiện một khối u nhỏ nên tôi sẽ làm thêm xét nghiệm."
+        }
+      ]
+    },
+    {
+      "id": "N1-13-012",
+      "japanese": "良性",
+      "romaji": "ryousei",
+      "hiragana": "りょうせい",
+      "katakana": "リョウセイ",
+      "kanji": "良性",
+      "english": "benign",
+      "vietnamese": "lành tính",
+      "word_type": "Noun / na-adjective",
+      "jlpt_level": "N1",
+      "usage_note": "検査で良性と判断されても、定期的な経過観察が必要なことがあります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "幸い、見つかった腫瘍は良性だと診断されました。",
+          "romaji": "S幸い, mitsukatta shuyou wa ryousei da to shindan saremashita.",
+          "hiragana": "さいわい、みつかったしゅようはりょうせいだとしんだんされました。",
+          "english": "Fortunately, the tumor that was found was diagnosed as benign.",
+          "vietnamese": "May mắn là khối u được phát hiện đã được chẩn đoán là lành tính."
+        }
+      ]
+    },
+    {
+      "id": "N1-13-013",
+      "japanese": "悪性",
+      "romaji": "akusei",
+      "hiragana": "あくせい",
+      "katakana": "アクセイ",
+      "kanji": "悪性",
+      "english": "malignant",
+      "vietnamese": "ác tính",
+      "word_type": "Noun / na-adjective",
+      "jlpt_level": "N1",
+      "usage_note": "悪性の疑いがある場合は、専門医による詳しい検査が行われます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "検査結果について、悪性の可能性も含めて説明を受けました。",
+          "romaji": "Kensa kekka ni tsuite, akusei no kanousei mo fukumete setsumei o ukemashita.",
+          "hiragana": "けんさけっかについて、あくせいのかのうせいもふくめてせつめいをうけました。",
+          "english": "I received an explanation of the test results, including the possibility of malignancy.",
+          "vietnamese": "Tôi đã được giải thích về kết quả xét nghiệm, bao gồm cả khả năng ác tính."
+        }
+      ]
+    },
+    {
+      "id": "N1-13-014",
+      "japanese": "慢性",
+      "romaji": "mansei",
+      "hiragana": "まんせい",
+      "katakana": "マンセイ",
+      "kanji": "慢性",
+      "english": "chronic",
+      "vietnamese": "mãn tính",
+      "word_type": "Noun / na-adjective",
+      "jlpt_level": "N1",
+      "usage_note": "慢性的な痛みには、継続的な管理と適切な治療が大切です。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "慢性の症状が続いているため、専門外来を紹介されました。",
+          "romaji": "Mansei no shoujou ga tsuzuite iru tame, senmon gairai o shoukai saremashita.",
+          "hiragana": "まんせいのしょうじょうがつづいているため、せんもんがいらいをしょうかいされました。",
+          "english": "Because the chronic symptoms persist, I was referred to a specialist clinic.",
+          "vietnamese": "Vì các triệu chứng mãn tính vẫn kéo dài nên tôi được giới thiệu đến phòng khám chuyên khoa."
+        }
+      ]
+    },
+    {
+      "id": "N1-13-015",
+      "japanese": "急性",
+      "romaji": "kyuusei",
+      "hiragana": "きゅうせい",
+      "katakana": "キュウセイ",
+      "kanji": "急性",
+      "english": "acute",
+      "vietnamese": "cấp tính",
+      "word_type": "Noun / na-adjective",
+      "jlpt_level": "N1",
+      "usage_note": "急性の症状が現れた場合は、速やかな診察が必要です。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "急性の痛みが突然出たので、すぐに病院へ行きました。",
+          "romaji": "Kyuusei no itami ga totsuzen deta node, sugu ni byouin e ikimashita.",
+          "hiragana": "きゅうせいのいたみがとつぜんでたので、すぐにびょういんへいきました。",
+          "english": "A sudden acute pain appeared, so I went to the hospital immediately.",
+          "vietnamese": "Cơn đau cấp tính xuất hiện đột ngột nên tôi đã đến bệnh viện ngay."
+        }
+      ]
+    },
+    {
+      "id": "N1-13-016",
+      "japanese": "合併症",
+      "romaji": "gappeishou",
+      "hiragana": "がっぺいしょう",
+      "katakana": "ガッペイショウ",
+      "kanji": "合併症",
+      "english": "complication",
+      "vietnamese": "biến chứng",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "治療を進める際には、合併症のリスクも考慮されます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "医師から、治療中に起こり得る合併症について説明がありました。",
+          "romaji": "Ishi kara, chiryou chuu ni okoriuru gappeishou ni tsuite setsumei ga arimashita.",
+          "hiragana": "いしから、ちりょうちゅうにおこりうるがっぺいしょうについてせつめいがありました。",
+          "english": "The doctor explained complications that could occur during treatment.",
+          "vietnamese": "Bác sĩ đã giải thích những biến chứng có thể xảy ra trong quá trình điều trị."
+        }
+      ]
+    },
+    {
+      "id": "N1-13-017",
+      "japanese": "後遺症",
+      "romaji": "kouishou",
+      "hiragana": "こういしょう",
+      "katakana": "コウイショウ",
+      "kanji": "後遺症",
+      "english": "sequela; aftereffect",
+      "vietnamese": "di chứng",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "病気やけがの後遺症が残るかどうかは、個人差があります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "退院後も後遺症を軽減するため、リハビリを続けています。",
+          "romaji": "Taiin go mo kouishou o keigen suru tame, rihabiri o tsuzukete imasu.",
+          "hiragana": "たいいんごもこういしょうをけいげんするため、りはびりをつづけています。",
+          "english": "I continue rehabilitation after discharge to reduce the aftereffects.",
+          "vietnamese": "Sau khi xuất viện, tôi vẫn tiếp tục phục hồi chức năng để giảm di chứng."
+        }
+      ]
+    },
+    {
+      "id": "N1-13-018",
+      "japanese": "自覚症状",
+      "romaji": "jikaku shoujou",
+      "hiragana": "じかくしょうじょう",
+      "katakana": "ジカクショウジョウ",
+      "kanji": "自覚症状",
+      "english": "subjective symptoms",
+      "vietnamese": "triệu chứng chủ quan",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "自覚症状がなくても、定期検診で異常が見つかることがあります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "自覚症状はありませんが、念のため検査を受けたいです。",
+          "romaji": "Jikaku shoujou wa arimasen ga, nen no tame kensa o uketai desu.",
+          "hiragana": "じかくしょうじょうはありませんが、ねんのためけんさをうけたいです。",
+          "english": "I have no noticeable symptoms, but I would like to be tested just in case.",
+          "vietnamese": "Tôi không có triệu chứng rõ rệt nhưng vẫn muốn xét nghiệm cho chắc."
+        }
+      ]
+    },
+    {
+      "id": "N1-13-019",
+      "japanese": "潜伏期間",
+      "romaji": "senpuku kikan",
+      "hiragana": "せんぷくきかん",
+      "katakana": "センプクキカン",
+      "kanji": "潜伏期間",
+      "english": "incubation period",
+      "vietnamese": "thời kỳ ủ bệnh",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "感染症によって潜伏期間は異なり、数日から数週間に及ぶこともあります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "潜伏期間中に症状が出ない場合もあると聞きました。",
+          "romaji": "Senpuku kikan chuu ni shoujou ga denai baai mo aru to kikimashita.",
+          "hiragana": "せんぷくきかんちゅうにしょうじょうがでないばあいもあるとききました。",
+          "english": "I heard that symptoms may not appear during the incubation period.",
+          "vietnamese": "Tôi nghe nói đôi khi triệu chứng không xuất hiện trong thời kỳ ủ bệnh."
+        }
+      ]
+    },
+    {
+      "id": "N1-13-020",
+      "japanese": "感染経路",
+      "romaji": "kansen keiro",
+      "hiragana": "かんせんけいろ",
+      "katakana": "カンセンケイロ",
+      "kanji": "感染経路",
+      "english": "route of infection",
+      "vietnamese": "đường lây nhiễm",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "感染経路を把握することは、感染拡大の防止につながります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "保健所が感染経路を調べているそうです。",
+          "romaji": "Hokensho ga kansen keiro o shirabete iru sou desu.",
+          "hiragana": "ほけんじょがかんせんけいろをしらべているそうです。",
+          "english": "Apparently, the public health center is investigating the route of infection.",
+          "vietnamese": "Nghe nói trung tâm y tế công cộng đang điều tra đường lây nhiễm."
+        }
+      ]
+    },
+    {
+      "id": "N1-13-021",
+      "japanese": "予防接種",
+      "romaji": "yobou sesshu",
+      "hiragana": "よぼうせっしゅ",
+      "katakana": "ヨボウセッシュ",
+      "kanji": "予防接種",
+      "english": "vaccination",
+      "vietnamese": "tiêm chủng",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "予防接種を受ける時期は、年齢や健康状態によって異なります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "出張の前に必要な予防接種を確認しておきます。",
+          "romaji": "Shucchou no mae ni hitsuyou na yobou sesshu o kakunin shite okimasu.",
+          "hiragana": "しゅっちょうのまえにひつようなよぼうせっしゅをかくにんしておきます。",
+          "english": "I'll check which vaccinations I need before my business trip.",
+          "vietnamese": "Tôi sẽ kiểm tra những mũi tiêm cần thiết trước chuyến công tác."
+        }
+      ]
+    },
+    {
+      "id": "N1-13-022",
+      "japanese": "抗体",
+      "romaji": "koutai",
+      "hiragana": "こうたい",
+      "katakana": "コウタイ",
+      "kanji": "抗体",
+      "english": "antibody",
+      "vietnamese": "kháng thể",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "抗体の量は、感染歴や予防接種などによって変わることがあります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "検査で特定のウイルスに対する抗体が確認されました。",
+          "romaji": "Kensa de tokutei no uirusu ni taisuru koutai ga kakunin saremashita.",
+          "hiragana": "けんさでとくていのういるすにたいするこうたいがかくにんされました。",
+          "english": "The test confirmed antibodies against a specific virus.",
+          "vietnamese": "Xét nghiệm xác nhận có kháng thể chống lại một loại vi-rút cụ thể."
+        }
+      ]
+    },
+    {
+      "id": "N1-13-023",
+      "japanese": "診断",
+      "romaji": "shindan",
+      "hiragana": "しんだん",
+      "katakana": "シンダン",
+      "kanji": "診断",
+      "english": "diagnosis",
+      "vietnamese": "chẩn đoán",
+      "word_type": "Noun / Suru-verb",
+      "jlpt_level": "N1",
+      "usage_note": "正確な診断には、問診や検査結果を総合的に判断することが必要です。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "検査結果がそろったので、来週もう一度診断を受けます。",
+          "romaji": "Kensa kekka ga sorotta node, raishuu mou ichido shindan o ukemasu.",
+          "hiragana": "けんさけっかがそろったので、らいしゅうもういちどしんだんをうけます。",
+          "english": "The test results are ready, so I'll have another evaluation next week.",
+          "vietnamese": "Kết quả xét nghiệm đã đầy đủ nên tuần sau tôi sẽ được đánh giá lại."
+        }
+      ]
+    },
+    {
+      "id": "N1-13-024",
+      "japanese": "治療方針",
+      "romaji": "chiryou houshin",
+      "hiragana": "ちりょうほうしん",
+      "katakana": "チリョウホウシン",
+      "kanji": "治療方針",
+      "english": "treatment plan",
+      "vietnamese": "phương hướng điều trị",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "治療方針は、患者の希望や検査結果を踏まえて決定されます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "複数の選択肢を比較してから、治療方針を決めたいと思います。",
+          "romaji": "Fukusuu no sentakushi o hikaku shite kara, chiryou houshin o kimetai to omoimasu.",
+          "hiragana": "ふくすうのせんたくしをひかくしてから、ちりょうほうしんをきめたいとおもいます。",
+          "english": "I would like to compare several options before deciding on a treatment plan.",
+          "vietnamese": "Tôi muốn so sánh một số lựa chọn trước khi quyết định phương hướng điều trị."
+        }
+      ]
+    },
+    {
+      "id": "N1-13-025",
+      "japanese": "経過観察",
+      "romaji": "keika kansatsu",
+      "hiragana": "けいかかんさつ",
+      "katakana": "ケイカカンサツ",
+      "kanji": "経過観察",
+      "english": "monitoring; follow-up observation",
+      "vietnamese": "theo dõi diễn biến",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "症状が安定している場合は、すぐに治療せず経過観察となることもあります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今のところ問題はないため、三か月後まで経過観察になりました。",
+          "romaji": "Ima no tokoro mondai wa nai tame, sankagetsu go made keika kansatsu ni narimashita.",
+          "hiragana": "いまのところもんだいはないため、さんかげつごまでけいかかんさつになりました。",
+          "english": "There are no problems for now, so I will be monitored until three months from now.",
+          "vietnamese": "Hiện tại chưa có vấn đề gì nên tôi sẽ được theo dõi trong ba tháng tới."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,582 @@
+{
+  "topic_id": 4,
+  "topic": "Quốc gia và ngôn ngữ",
+  "jlpt_level": "N5",
+  "vocabulary": [
+    {
+      "id": "N5_COUNTRY_001",
+      "japanese": "国",
+      "romaji": "kuni",
+      "hiragana": "くに",
+      "katakana": "クニ",
+      "kanji": "国",
+      "english": "country",
+      "vietnamese": "đất nước",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "General word for a country.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "あなたの国はどこですか。",
+          "romaji": "anata no kuni wa doko desu ka",
+          "hiragana": "あなたのくにはどこですか",
+          "english": "What country are you from?",
+          "vietnamese": "Bạn đến từ đất nước nào?"
+        }
+      ]
+    },
+    {
+      "id": "N5_COUNTRY_002",
+      "japanese": "日本",
+      "romaji": "nihon",
+      "hiragana": "にほん",
+      "katakana": "ニホン",
+      "kanji": "日本",
+      "english": "Japan",
+      "vietnamese": "Nhật Bản",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Common pronunciation; にっぽん is also used in some names and formal contexts.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "日本に住んでいます。",
+          "romaji": "nihon ni sunde imasu",
+          "hiragana": "にほんにすんでいます",
+          "english": "I live in Japan.",
+          "vietnamese": "Tôi sống ở Nhật Bản."
+        }
+      ]
+    },
+    {
+      "id": "N5_COUNTRY_003",
+      "japanese": "ベトナム",
+      "romaji": "betonamu",
+      "hiragana": "べとなむ",
+      "katakana": "ベトナム",
+      "kanji": "",
+      "english": "Vietnam",
+      "vietnamese": "Việt Nam",
+      "word_type": "proper_noun",
+      "jlpt_level": "N5",
+      "usage_note": "Country name written in katakana.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "ベトナムから来ました。",
+          "romaji": "betonamu kara kimashita",
+          "hiragana": "べとなむからきました",
+          "english": "I came from Vietnam.",
+          "vietnamese": "Tôi đến từ Việt Nam."
+        }
+      ]
+    },
+    {
+      "id": "N5_COUNTRY_004",
+      "japanese": "アメリカ",
+      "romaji": "amerika",
+      "hiragana": "あめりか",
+      "katakana": "アメリカ",
+      "kanji": "",
+      "english": "United States; America",
+      "vietnamese": "Mỹ; Hoa Kỳ",
+      "word_type": "proper_noun",
+      "jlpt_level": "N5",
+      "usage_note": "Common conversational name for the United States.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "友達はアメリカにいます。",
+          "romaji": "tomodachi wa amerika ni imasu",
+          "hiragana": "ともだちはあめりかにいます",
+          "english": "My friend is in the United States.",
+          "vietnamese": "Bạn tôi đang ở Mỹ."
+        }
+      ]
+    },
+    {
+      "id": "N5_COUNTRY_005",
+      "japanese": "中国",
+      "romaji": "chuugoku",
+      "hiragana": "ちゅうごく",
+      "katakana": "チュウゴク",
+      "kanji": "中国",
+      "english": "China",
+      "vietnamese": "Trung Quốc",
+      "word_type": "proper_noun",
+      "jlpt_level": "N5",
+      "usage_note": "Country name; nationality is 中国人.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "中国の料理を食べました。",
+          "romaji": "chuugoku no ryouri o tabemashita",
+          "hiragana": "ちゅうごくのりょうりをたべました",
+          "english": "I ate Chinese food.",
+          "vietnamese": "Tôi đã ăn món Trung Quốc."
+        }
+      ]
+    },
+    {
+      "id": "N5_COUNTRY_006",
+      "japanese": "韓国",
+      "romaji": "kankoku",
+      "hiragana": "かんこく",
+      "katakana": "カンコク",
+      "kanji": "韓国",
+      "english": "South Korea",
+      "vietnamese": "Hàn Quốc",
+      "word_type": "proper_noun",
+      "jlpt_level": "N5",
+      "usage_note": "Common Japanese name for South Korea.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "韓国へ旅行したいです。",
+          "romaji": "kankoku e ryokou shitai desu",
+          "hiragana": "かんこくへりょこうしたいです",
+          "english": "I want to travel to South Korea.",
+          "vietnamese": "Tôi muốn đi du lịch Hàn Quốc."
+        }
+      ]
+    },
+    {
+      "id": "N5_COUNTRY_007",
+      "japanese": "国籍",
+      "romaji": "kokuseki",
+      "hiragana": "こくせき",
+      "katakana": "コクセキ",
+      "kanji": "国籍",
+      "english": "nationality",
+      "vietnamese": "quốc tịch",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Used for legal nationality or citizenship.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "国籍を教えてください。",
+          "romaji": "kokuseki o oshiete kudasai",
+          "hiragana": "こくせきをおしえてください",
+          "english": "Please tell me your nationality.",
+          "vietnamese": "Xin hãy cho biết quốc tịch của bạn."
+        }
+      ]
+    },
+    {
+      "id": "N5_COUNTRY_008",
+      "japanese": "外国",
+      "romaji": "gaikoku",
+      "hiragana": "がいこく",
+      "katakana": "ガイコク",
+      "kanji": "外国",
+      "english": "foreign country; abroad",
+      "vietnamese": "nước ngoài",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Refers to countries other than one's own.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "外国で働きたいです。",
+          "romaji": "gaikoku de hatarakitai desu",
+          "hiragana": "がいこくではたらきたいです",
+          "english": "I want to work abroad.",
+          "vietnamese": "Tôi muốn làm việc ở nước ngoài."
+        }
+      ]
+    },
+    {
+      "id": "N5_COUNTRY_009",
+      "japanese": "外国人",
+      "romaji": "gaikokujin",
+      "hiragana": "がいこくじん",
+      "katakana": "ガイコクジン",
+      "kanji": "外国人",
+      "english": "foreigner",
+      "vietnamese": "người nước ngoài",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "A person from another country; context and tone matter.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この町には外国人が多いです。",
+          "romaji": "kono machi ni wa gaikokujin ga ooi desu",
+          "hiragana": "このまちにはがいこくじんがおおいです",
+          "english": "There are many foreigners in this town.",
+          "vietnamese": "Thị trấn này có nhiều người nước ngoài."
+        }
+      ]
+    },
+    {
+      "id": "N5_COUNTRY_010",
+      "japanese": "日本人",
+      "romaji": "nihonjin",
+      "hiragana": "にほんじん",
+      "katakana": "ニホンジン",
+      "kanji": "日本人",
+      "english": "Japanese person",
+      "vietnamese": "người Nhật",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Person of Japanese nationality or origin.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "日本人の友達がいます。",
+          "romaji": "nihonjin no tomodachi ga imasu",
+          "hiragana": "にほんじんのともだちがいます",
+          "english": "I have a Japanese friend.",
+          "vietnamese": "Tôi có một người bạn Nhật."
+        }
+      ]
+    },
+    {
+      "id": "N5_COUNTRY_011",
+      "japanese": "ベトナム人",
+      "romaji": "betonamujin",
+      "hiragana": "べとなむじん",
+      "katakana": "ベトナムジン",
+      "kanji": "",
+      "english": "Vietnamese person",
+      "vietnamese": "người Việt Nam",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Nationality/person descriptor formed with 人.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "私はベトナム人です。",
+          "romaji": "watashi wa betonamujin desu",
+          "hiragana": "わたしはべとなむじんです",
+          "english": "I am Vietnamese.",
+          "vietnamese": "Tôi là người Việt Nam."
+        }
+      ]
+    },
+    {
+      "id": "N5_COUNTRY_012",
+      "japanese": "言葉",
+      "romaji": "kotoba",
+      "hiragana": "ことば",
+      "katakana": "コトバ",
+      "kanji": "言葉",
+      "english": "word; language",
+      "vietnamese": "từ; ngôn ngữ",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Can refer to an individual word or language depending on context.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "日本語の言葉を毎日覚えます。",
+          "romaji": "nihongo no kotoba o mainichi oboemasu",
+          "hiragana": "にほんごのことばをまいにちおぼえます",
+          "english": "I learn Japanese words every day.",
+          "vietnamese": "Tôi học từ tiếng Nhật mỗi ngày."
+        }
+      ]
+    },
+    {
+      "id": "N5_COUNTRY_013",
+      "japanese": "日本語",
+      "romaji": "nihongo",
+      "hiragana": "にほんご",
+      "katakana": "ニホンゴ",
+      "kanji": "日本語",
+      "english": "Japanese language",
+      "vietnamese": "tiếng Nhật",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Name of the Japanese language.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "日本語を勉強しています。",
+          "romaji": "nihongo o benkyou shite imasu",
+          "hiragana": "にほんごをべんきょうしています",
+          "english": "I am studying Japanese.",
+          "vietnamese": "Tôi đang học tiếng Nhật."
+        }
+      ]
+    },
+    {
+      "id": "N5_COUNTRY_014",
+      "japanese": "英語",
+      "romaji": "eigo",
+      "hiragana": "えいご",
+      "katakana": "エイゴ",
+      "kanji": "英語",
+      "english": "English language",
+      "vietnamese": "tiếng Anh",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Name of the English language.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "英語を少し話せます。",
+          "romaji": "eigo o sukoshi hanasemasu",
+          "hiragana": "えいごをすこしはなせます",
+          "english": "I can speak a little English.",
+          "vietnamese": "Tôi có thể nói một chút tiếng Anh."
+        }
+      ]
+    },
+    {
+      "id": "N5_COUNTRY_015",
+      "japanese": "ベトナム語",
+      "romaji": "betonamugo",
+      "hiragana": "べとなむご",
+      "katakana": "ベトナムゴ",
+      "kanji": "",
+      "english": "Vietnamese language",
+      "vietnamese": "tiếng Việt",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Language name formed with 語.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "家ではベトナム語を話します。",
+          "romaji": "ie de wa betonamugo o hanashimasu",
+          "hiragana": "いえではべとなむごをはなします",
+          "english": "I speak Vietnamese at home.",
+          "vietnamese": "Ở nhà tôi nói tiếng Việt."
+        }
+      ]
+    },
+    {
+      "id": "N5_COUNTRY_016",
+      "japanese": "中国語",
+      "romaji": "chuugokugo",
+      "hiragana": "ちゅうごくご",
+      "katakana": "チュウゴクゴ",
+      "kanji": "中国語",
+      "english": "Chinese language",
+      "vietnamese": "tiếng Trung",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Usually refers to Chinese language generally.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "中国語の授業があります。",
+          "romaji": "chuugokugo no jugyou ga arimasu",
+          "hiragana": "ちゅうごくごのじゅぎょうがあります",
+          "english": "I have a Chinese class.",
+          "vietnamese": "Tôi có tiết học tiếng Trung."
+        }
+      ]
+    },
+    {
+      "id": "N5_COUNTRY_017",
+      "japanese": "韓国語",
+      "romaji": "kankokugo",
+      "hiragana": "かんこくご",
+      "katakana": "カンコクゴ",
+      "kanji": "韓国語",
+      "english": "Korean language",
+      "vietnamese": "tiếng Hàn",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Name of the Korean language.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "韓国語の歌が好きです。",
+          "romaji": "kankokugo no uta ga suki desu",
+          "hiragana": "かんこくごのうたがすきです",
+          "english": "I like Korean songs.",
+          "vietnamese": "Tôi thích các bài hát tiếng Hàn."
+        }
+      ]
+    },
+    {
+      "id": "N5_COUNTRY_018",
+      "japanese": "話す",
+      "romaji": "hanasu",
+      "hiragana": "はなす",
+      "katakana": "ハナス",
+      "kanji": "話す",
+      "english": "to speak; to talk",
+      "vietnamese": "nói; trò chuyện",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Godan verb; often takes a language with で or a person with と.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "妹は英語で話します。",
+          "romaji": "imouto wa eigo de hanashimasu",
+          "hiragana": "いもうとはえいごではなします",
+          "english": "My younger sister speaks in English.",
+          "vietnamese": "Em gái tôi nói bằng tiếng Anh."
+        }
+      ]
+    },
+    {
+      "id": "N5_COUNTRY_019",
+      "japanese": "読む",
+      "romaji": "yomu",
+      "hiragana": "よむ",
+      "katakana": "ヨム",
+      "kanji": "読む",
+      "english": "to read",
+      "vietnamese": "đọc",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Godan verb; language can be marked with で.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "日本語で新聞を読みます。",
+          "romaji": "nihongo de shinbun o yomimasu",
+          "hiragana": "にほんごでしんぶんをよみます",
+          "english": "I read the newspaper in Japanese.",
+          "vietnamese": "Tôi đọc báo bằng tiếng Nhật."
+        }
+      ]
+    },
+    {
+      "id": "N5_COUNTRY_020",
+      "japanese": "書く",
+      "romaji": "kaku",
+      "hiragana": "かく",
+      "katakana": "カク",
+      "kanji": "書く",
+      "english": "to write",
+      "vietnamese": "viết",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Godan verb; use で to indicate the language or script.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "名前を日本語で書いてください。",
+          "romaji": "namae o nihongo de kaite kudasai",
+          "hiragana": "なまえをにほんごでかいてください",
+          "english": "Please write your name in Japanese.",
+          "vietnamese": "Xin hãy viết tên bạn bằng tiếng Nhật."
+        }
+      ]
+    },
+    {
+      "id": "N5_COUNTRY_021",
+      "japanese": "分かる",
+      "romaji": "wakaru",
+      "hiragana": "わかる",
+      "katakana": "ワカル",
+      "kanji": "分かる",
+      "english": "to understand",
+      "vietnamese": "hiểu",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Godan verb; the understood thing is commonly marked with が.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "英語が少し分かります。",
+          "romaji": "eigo ga sukoshi wakarimasu",
+          "hiragana": "えいごがすこしわかります",
+          "english": "I understand a little English.",
+          "vietnamese": "Tôi hiểu một chút tiếng Anh."
+        }
+      ]
+    },
+    {
+      "id": "N5_COUNTRY_022",
+      "japanese": "文化",
+      "romaji": "bunka",
+      "hiragana": "ぶんか",
+      "katakana": "ブンカ",
+      "kanji": "文化",
+      "english": "culture",
+      "vietnamese": "văn hóa",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Refers to customs, arts, and shared ways of life.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "日本の文化に興味があります。",
+          "romaji": "nihon no bunka ni kyoumi ga arimasu",
+          "hiragana": "にほんのぶんかにきょうみがあります",
+          "english": "I am interested in Japanese culture.",
+          "vietnamese": "Tôi quan tâm đến văn hóa Nhật Bản."
+        }
+      ]
+    },
+    {
+      "id": "N5_COUNTRY_023",
+      "japanese": "料理",
+      "romaji": "ryouri",
+      "hiragana": "りょうり",
+      "katakana": "リョウリ",
+      "kanji": "料理",
+      "english": "cuisine; cooking",
+      "vietnamese": "ẩm thực; nấu ăn",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Can mean a dish/cuisine or the act of cooking.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "ベトナム料理はおいしいです。",
+          "romaji": "betonamu ryouri wa oishii desu",
+          "hiragana": "べとなむりょうりはおいしいです",
+          "english": "Vietnamese food is delicious.",
+          "vietnamese": "Món Việt Nam rất ngon."
+        }
+      ]
+    },
+    {
+      "id": "N5_COUNTRY_024",
+      "japanese": "有名",
+      "romaji": "yuumei",
+      "hiragana": "ゆうめい",
+      "katakana": "ユウメイ",
+      "kanji": "有名",
+      "english": "famous",
+      "vietnamese": "nổi tiếng",
+      "word_type": "na_adjective",
+      "jlpt_level": "N5",
+      "usage_note": "な-adjective; commonly used with です or な before a noun.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "日本は桜で有名です。",
+          "romaji": "nihon wa sakura de yuumei desu",
+          "hiragana": "にほんはさくらでゆうめいです",
+          "english": "Japan is famous for cherry blossoms.",
+          "vietnamese": "Nhật Bản nổi tiếng với hoa anh đào."
+        }
+      ]
+    },
+    {
+      "id": "N5_COUNTRY_025",
+      "japanese": "どこ",
+      "romaji": "doko",
+      "hiragana": "どこ",
+      "katakana": "ドコ",
+      "kanji": "",
+      "english": "where",
+      "vietnamese": "ở đâu",
+      "word_type": "interrogative",
+      "jlpt_level": "N5",
+      "usage_note": "Used to ask about a place or origin with ですか.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "出身はどこですか。",
+          "romaji": "shusshin wa doko desu ka",
+          "hiragana": "しゅっしんはどこですか",
+          "english": "Where are you from?",
+          "vietnamese": "Bạn quê ở đâu?"
+        }
+      ]
+    }
+  ]
+}

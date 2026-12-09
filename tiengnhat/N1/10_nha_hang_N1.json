@@ -1,0 +1,589 @@
+{
+  "metadata": {
+    "id": "JP_10_N1",
+    "topic_number": 10,
+    "topic": "Nhà hàng",
+    "topic_en": "Restaurant",
+    "jlpt_level": "N1",
+    "language": "Japanese",
+    "target_learners": "Vietnamese learners",
+    "vocabulary_count": 25
+  },
+  "vocabulary": [
+    {
+      "id": "N1-10-001",
+      "japanese": "懐石料理",
+      "romaji": "kaiseki ryouri",
+      "hiragana": "かいせきりょうり",
+      "katakana": "カイセキリョウリ",
+      "kanji": "懐石料理",
+      "english": "kaiseki cuisine",
+      "vietnamese": "ẩm thực kaiseki",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "懐石料理は季節感と器の取り合わせも重視します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "懐石料理は季節感と器の取り合わせも重視します。",
+          "romaji": "Kaiseki ryouri wa kisetsukan to utsuwa no toriawase mo juushi shimasu.",
+          "hiragana": "かいせきりょうりはきせつかんとうつわのとりあわせもじゅうしします。",
+          "english": "Kaiseki cuisine also emphasizes seasonality and the choice of tableware.",
+          "vietnamese": "ẩm thực kaiseki"
+        }
+      ]
+    },
+    {
+      "id": "N1-10-002",
+      "japanese": "割烹",
+      "romaji": "kappou",
+      "hiragana": "かっぽう",
+      "katakana": "カッポウ",
+      "kanji": "割烹",
+      "english": "Japanese haute cuisine",
+      "vietnamese": "ẩm thực Nhật cao cấp",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "この店では職人が目の前で割烹料理を仕立ててくれます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この店では職人が目の前で割烹料理を仕立ててくれます。",
+          "romaji": "Kono mise de wa shokunin ga me no mae de kappou ryouri o shitatete kuremasu.",
+          "hiragana": "このみせではしょくにんがめのまえでかっぽうりょうりをしたててくれます。",
+          "english": "At this restaurant, a chef prepares refined Japanese dishes right in front of you.",
+          "vietnamese": "ẩm thực Nhật cao cấp"
+        }
+      ]
+    },
+    {
+      "id": "N1-10-003",
+      "japanese": "懐石",
+      "romaji": "kaiseki",
+      "hiragana": "かいせき",
+      "katakana": "カイセキ",
+      "kanji": "懐石",
+      "english": "kaiseki meal",
+      "vietnamese": "bữa ăn kaiseki",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "昼の懐石は比較的手頃な価格で楽しめます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "昼の懐石は比較的手頃な価格で楽しめます。",
+          "romaji": "Hiru no kaiseki wa hikakuteki tegoro na kakaku de tanoshimemasu.",
+          "hiragana": "ひるのかいせきはひかくてきてごろなかかくでたのしめます。",
+          "english": "The lunchtime kaiseki meal can be enjoyed at a relatively reasonable price.",
+          "vietnamese": "bữa ăn kaiseki"
+        }
+      ]
+    },
+    {
+      "id": "N1-10-004",
+      "japanese": "会席",
+      "romaji": "kaiseki",
+      "hiragana": "かいせき",
+      "katakana": "カイセキ",
+      "kanji": "会席",
+      "english": "traditional multi-course meal",
+      "vietnamese": "tiệc/bữa ăn nhiều món kiểu Nhật",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "宴会では季節の食材を使った会席が振る舞われました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "宴会では季節の食材を使った会席が振る舞われました。",
+          "romaji": "Enkai de wa kisetsu no shokuzai o tsukatta kaiseki ga furumawaremashita.",
+          "hiragana": "えんかいではきせつのしょくざいをつかったかいせきがふるまわれました。",
+          "english": "A seasonal multi-course Japanese meal was served at the banquet.",
+          "vietnamese": "tiệc/bữa ăn nhiều món kiểu Nhật"
+        }
+      ]
+    },
+    {
+      "id": "N1-10-005",
+      "japanese": "先付",
+      "romaji": "sakizuke",
+      "hiragana": "さきづけ",
+      "katakana": "サキヅケ",
+      "kanji": "先付",
+      "english": "appetizer",
+      "vietnamese": "món khai vị",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "先付には旬の野菜を使った小鉢が出されました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "先付には旬の野菜を使った小鉢が出されました。",
+          "romaji": "Sakizuke ni wa shun no yasai o tsukatta kobachi ga dasaremashita.",
+          "hiragana": "さきづけにはしゅんのやさいをつかったこばちがだされました。",
+          "english": "A small dish made with seasonal vegetables was served as an appetizer.",
+          "vietnamese": "món khai vị"
+        }
+      ]
+    },
+    {
+      "id": "N1-10-006",
+      "japanese": "椀物",
+      "romaji": "wanmono",
+      "hiragana": "わんもの",
+      "katakana": "ワンモノ",
+      "kanji": "椀物",
+      "english": "soup served in a bowl",
+      "vietnamese": "món canh/súp",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "椀物のだしは香りがよく、上品な味わいでした。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "椀物のだしは香りがよく、上品な味わいでした。",
+          "romaji": "Wanmono no dashi wa kaori ga yoku, jouhin na ajiwai deshita.",
+          "hiragana": "わんもののだしはかおりがよく、じょうひんなあじわいでした。",
+          "english": "The broth in the soup course was fragrant and delicate.",
+          "vietnamese": "món canh/súp"
+        }
+      ]
+    },
+    {
+      "id": "N1-10-007",
+      "japanese": "焼き物",
+      "romaji": "yakimono",
+      "hiragana": "やきもの",
+      "katakana": "ヤキモノ",
+      "kanji": "焼物",
+      "english": "grilled dish",
+      "vietnamese": "món nướng",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "本日の焼き物は炭火で焼いた季節の魚です。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "本日の焼き物は炭火で焼いた季節の魚です。",
+          "romaji": "Honjitsu no yakimono wa sumibi de yaita kisetsu no sakana desu.",
+          "hiragana": "ほんじつのやきものはすみびでやいたきせつのさかなです。",
+          "english": "Today's grilled course is seasonal fish cooked over charcoal.",
+          "vietnamese": "món nướng"
+        }
+      ]
+    },
+    {
+      "id": "N1-10-008",
+      "japanese": "煮物",
+      "romaji": "nimono",
+      "hiragana": "にもの",
+      "katakana": "ニモノ",
+      "kanji": "煮物",
+      "english": "simmered dish",
+      "vietnamese": "món kho/hầm kiểu Nhật",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "煮物は弱火で時間をかけて味を含ませます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "煮物は弱火で時間をかけて味を含ませます。",
+          "romaji": "Nimono wa yowabi de jikan o kakete aji o fukumasemasu.",
+          "hiragana": "にものはよわびでじかんをかけてあじをふくませます。",
+          "english": "Simmered dishes are cooked slowly over low heat so they absorb the flavor.",
+          "vietnamese": "món kho/hầm kiểu Nhật"
+        }
+      ]
+    },
+    {
+      "id": "N1-10-009",
+      "japanese": "揚げ物",
+      "romaji": "agemono",
+      "hiragana": "あげもの",
+      "katakana": "アゲモノ",
+      "kanji": "揚物",
+      "english": "deep-fried dish",
+      "vietnamese": "món chiên",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "揚げ物は衣が軽く、油っぽさを感じませんでした。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "揚げ物は衣が軽く、油っぽさを感じませんでした。",
+          "romaji": "Agemono wa koromo ga karuku, aburapposa o kanjimasen deshita.",
+          "hiragana": "あげものはころもがかるく、あぶらっぽさをかんじませんでした。",
+          "english": "The fried dish had a light coating and didn't feel greasy.",
+          "vietnamese": "món chiên"
+        }
+      ]
+    },
+    {
+      "id": "N1-10-010",
+      "japanese": "酢の物",
+      "romaji": "sunomono",
+      "hiragana": "すのもの",
+      "katakana": "スノモノ",
+      "kanji": "酢物",
+      "english": "vinegared dish",
+      "vietnamese": "món trộn giấm",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "酢の物が口直しにちょうどよかったです。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "酢の物が口直しにちょうどよかったです。",
+          "romaji": "Sunomono ga kuchinaoshi ni choudo yokatta desu.",
+          "hiragana": "すのものがくちなおしにちょうどよかったです。",
+          "english": "The vinegared dish was perfect as a palate cleanser.",
+          "vietnamese": "món trộn giấm"
+        }
+      ]
+    },
+    {
+      "id": "N1-10-011",
+      "japanese": "口直し",
+      "romaji": "kuchinaoshi",
+      "hiragana": "くちなおし",
+      "katakana": "クチナオシ",
+      "kanji": "口直",
+      "english": "palate cleanser",
+      "vietnamese": "món đổi vị; món làm sạch vị giác",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "濃い味の料理の後に、口直しのシャーベットが出ました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "濃い味の料理の後に、口直しのシャーベットが出ました。",
+          "romaji": "Koi aji no ryouri no ato ni, kuchinaoshi no shaabetto ga demashita.",
+          "hiragana": "こいあじのりょうりのあとに、くちなおしのしゃーべっとがでました。",
+          "english": "A sorbet palate cleanser was served after the strongly flavored dish.",
+          "vietnamese": "món đổi vị; món làm sạch vị giác"
+        }
+      ]
+    },
+    {
+      "id": "N1-10-012",
+      "japanese": "お品書き",
+      "romaji": "oshinagaki",
+      "hiragana": "おしながき",
+      "katakana": "オシナガキ",
+      "kanji": "品書",
+      "english": "menu; list of dishes",
+      "vietnamese": "thực đơn; danh sách món",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "お品書きには料理の産地も記載されています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "お品書きには料理の産地も記載されています。",
+          "romaji": "Oshinagaki ni wa ryouri no sanchi mo kisai sarete imasu.",
+          "hiragana": "おしながきにはりょうりのさんちもきさいされています。",
+          "english": "The menu also lists the origins of the ingredients.",
+          "vietnamese": "thực đơn; danh sách món"
+        }
+      ]
+    },
+    {
+      "id": "N1-10-013",
+      "japanese": "別注",
+      "romaji": "betchuu",
+      "hiragana": "べっちゅう",
+      "katakana": "ベッチュウ",
+      "kanji": "別注",
+      "english": "special order",
+      "vietnamese": "yêu cầu đặt riêng",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "食材の変更は別注として事前に承ります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "食材の変更は別注として事前に承ります。",
+          "romaji": "Shokuzai no henkou wa betchuu to shite jizen ni uketamawarimasu.",
+          "hiragana": "しょくざいのへんこうはべっちゅうとしてじぜんにうけたまわります。",
+          "english": "Ingredient substitutions can be accepted as special requests in advance.",
+          "vietnamese": "yêu cầu đặt riêng"
+        }
+      ]
+    },
+    {
+      "id": "N1-10-014",
+      "japanese": "お通し",
+      "romaji": "otooshi",
+      "hiragana": "おとおし",
+      "katakana": "オトオシ",
+      "kanji": "通",
+      "english": "small appetizer served automatically",
+      "vietnamese": "món khai vị được phục vụ mặc định",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "お通しは席料に含まれているそうです。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "お通しは席料に含まれているそうです。",
+          "romaji": "Otooshi wa sekiryou ni fukumarete iru sou desu.",
+          "hiragana": "おとおしはせきりょうにふくまれているそうです。",
+          "english": "Apparently, the small appetizer is included in the seating charge.",
+          "vietnamese": "món khai vị được phục vụ mặc định"
+        }
+      ]
+    },
+    {
+      "id": "N1-10-015",
+      "japanese": "席料",
+      "romaji": "sekiryou",
+      "hiragana": "せきりょう",
+      "katakana": "セキリョウ",
+      "kanji": "席料",
+      "english": "seating charge",
+      "vietnamese": "phí chỗ ngồi",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "この店では個室を利用すると別途席料がかかります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この店では個室を利用すると別途席料がかかります。",
+          "romaji": "Kono mise de wa koshitsu o riyou suru to betto sekiryou ga kakarimasu.",
+          "hiragana": "このみせではこしつをりようするとべっとせきりょうがかかります。",
+          "english": "This restaurant charges an additional seating fee for private rooms.",
+          "vietnamese": "phí chỗ ngồi"
+        }
+      ]
+    },
+    {
+      "id": "N1-10-016",
+      "japanese": "個室",
+      "romaji": "koshitsu",
+      "hiragana": "こしつ",
+      "katakana": "コシツ",
+      "kanji": "個室",
+      "english": "private room",
+      "vietnamese": "phòng riêng",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "接待なので、静かな個室を予約しておきました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "接待なので、静かな個室を予約しておきました。",
+          "romaji": "Settai na node, shizuka na koshitsu o yoyaku shite okimashita.",
+          "hiragana": "せったいなので、しずかなこしつをよやくしておきました。",
+          "english": "Since it's a business dinner, I reserved a quiet private room.",
+          "vietnamese": "phòng riêng"
+        }
+      ]
+    },
+    {
+      "id": "N1-10-017",
+      "japanese": "相席",
+      "romaji": "aiseki",
+      "hiragana": "あいせき",
+      "katakana": "アイセキ",
+      "kanji": "相席",
+      "english": "sharing a table",
+      "vietnamese": "ngồi chung bàn với khách khác",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "混雑時には相席をお願いする場合があります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "混雑時には相席をお願いする場合があります。",
+          "romaji": "Konzatsuji ni wa aiseki o onegai suru baai ga arimasu.",
+          "hiragana": "こんざつじにはあいせきをおねがいするばあいがあります。",
+          "english": "During busy periods, guests may be asked to share a table.",
+          "vietnamese": "ngồi chung bàn với khách khác"
+        }
+      ]
+    },
+    {
+      "id": "N1-10-018",
+      "japanese": "予約席",
+      "romaji": "yoyakuseki",
+      "hiragana": "よやくせき",
+      "katakana": "ヨヤクセキ",
+      "kanji": "予約席",
+      "english": "reserved seat",
+      "vietnamese": "chỗ đã đặt trước",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "窓際の予約席をご用意しております。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "窓際の予約席をご用意しております。",
+          "romaji": "Madogiwa no yoyakuseki o goyoui shite orimasu.",
+          "hiragana": "まどぎわのよやくせきをごよういしております。",
+          "english": "We have prepared your reserved window-side table.",
+          "vietnamese": "chỗ đã đặt trước"
+        }
+      ]
+    },
+    {
+      "id": "N1-10-019",
+      "japanese": "満席",
+      "romaji": "manseki",
+      "hiragana": "まんせき",
+      "katakana": "マンセキ",
+      "kanji": "満席",
+      "english": "fully booked; no seats available",
+      "vietnamese": "hết chỗ; kín bàn",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "本日のディナーはすでに満席となっております。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "本日のディナーはすでに満席となっております。",
+          "romaji": "Honjitsu no dinaa wa sude ni manseki to natte orimasu.",
+          "hiragana": "ほんじつのでぃなーはすでにまんせきとなっております。",
+          "english": "Tonight's dinner service is already fully booked.",
+          "vietnamese": "hết chỗ; kín bàn"
+        }
+      ]
+    },
+    {
+      "id": "N1-10-020",
+      "japanese": "貸し切り",
+      "romaji": "kashikiri",
+      "hiragana": "かしきり",
+      "katakana": "カシキリ",
+      "kanji": "貸切",
+      "english": "private hire; exclusive booking",
+      "vietnamese": "thuê trọn địa điểm",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "週末は結婚披露宴のため店全体を貸し切ります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "週末は結婚披露宴のため店全体を貸し切ります。",
+          "romaji": "Shuumatsu wa kekkon hirouen no tame mise zentai o kashikirimasu.",
+          "hiragana": "しゅうまつはけっこんひろうえんのためみせぜんたいをかしきります。",
+          "english": "The entire restaurant is booked for a wedding reception this weekend.",
+          "vietnamese": "thuê trọn địa điểm"
+        }
+      ]
+    },
+    {
+      "id": "N1-10-021",
+      "japanese": "配膳",
+      "romaji": "haizen",
+      "hiragana": "はいぜん",
+      "katakana": "ハイゼン",
+      "kanji": "配膳",
+      "english": "serving food",
+      "vietnamese": "việc bày và phục vụ món ăn",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "料理の配膳は順番と温度に気を配って行います。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "料理の配膳は順番と温度に気を配って行います。",
+          "romaji": "Ryouri no haizen wa junban to ondo ni ki o kubatte okonaimasu.",
+          "hiragana": "りょうりのはいぜんはじゅんばんとおんどにきをくばっておこないます。",
+          "english": "Food is served with attention to the order and temperature of each dish.",
+          "vietnamese": "việc bày và phục vụ món ăn"
+        }
+      ]
+    },
+    {
+      "id": "N1-10-022",
+      "japanese": "給仕",
+      "romaji": "kyuuji",
+      "hiragana": "きゅうじ",
+      "katakana": "キュウジ",
+      "kanji": "給仕",
+      "english": "serving; waiting tables",
+      "vietnamese": "phục vụ bàn",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "給仕の担当者に飲み物のおかわりを頼みました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "給仕の担当者に飲み物のおかわりを頼みました。",
+          "romaji": "Kyuuji no tantousha ni nomimono no okawari o tanomimashita.",
+          "hiragana": "きゅうじのたんとうしゃにのみもののおかわりをたのみました。",
+          "english": "I asked the server for another drink.",
+          "vietnamese": "phục vụ bàn"
+        }
+      ]
+    },
+    {
+      "id": "N1-10-023",
+      "japanese": "勘定",
+      "romaji": "kanjou",
+      "hiragana": "かんじょう",
+      "katakana": "カンジョウ",
+      "kanji": "勘定",
+      "english": "bill; check",
+      "vietnamese": "hóa đơn; tiền thanh toán",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "勘定をお願いできますか。領収書も発行してください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "勘定をお願いできますか。領収書も発行してください。",
+          "romaji": "Kanjou o onegai dekimasu ka. Ryoushuusho mo hakkou shite kudasai.",
+          "hiragana": "かんじょうをおねがいできますか。りょうしゅうしょもはっこうしてください。",
+          "english": "Could we have the bill? Please issue a receipt as well.",
+          "vietnamese": "hóa đơn; tiền thanh toán"
+        }
+      ]
+    },
+    {
+      "id": "N1-10-024",
+      "japanese": "割り勘",
+      "romaji": "warikan",
+      "hiragana": "わりかん",
+      "katakana": "ワリカン",
+      "kanji": "割勘",
+      "english": "splitting the bill",
+      "vietnamese": "chia đều hóa đơn",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "今回は人数が多いので、割り勘にしましょう。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今回は人数が多いので、割り勘にしましょう。",
+          "romaji": "Konkai wa ninzuu ga ooi node, warikan ni shimashou.",
+          "hiragana": "こんかいはにんずうがおおいので、わりかんにしましょう。",
+          "english": "There are many of us this time, so let's split the bill.",
+          "vietnamese": "chia đều hóa đơn"
+        }
+      ]
+    },
+    {
+      "id": "N1-10-025",
+      "japanese": "心付け",
+      "romaji": "kokorozuke",
+      "hiragana": "こころづけ",
+      "katakana": "ココロヅケ",
+      "kanji": "心付",
+      "english": "gratuity; tip",
+      "vietnamese": "tiền bồi dưỡng; tiền tip",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "心付けを渡す習慣は地域や店によって異なります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "心付けを渡す習慣は地域や店によって異なります。",
+          "romaji": "Kokorozuke o watasu shuukan wa chiiki ya mise ni yotte kotonarimasu.",
+          "hiragana": "こころづけをわたすしゅうかんはちいきやみせによってことなります。",
+          "english": "The custom of giving a gratuity varies by region and establishment.",
+          "vietnamese": "tiền bồi dưỡng; tiền tip"
+        }
+      ]
+    }
+  ]
+}

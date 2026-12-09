@@ -1,0 +1,589 @@
+{
+  "metadata": {
+    "id": "JP_07_N2",
+    "topic_number": 7,
+    "topic": "Hoạt động hằng ngày",
+    "topic_en": "Daily Activities",
+    "jlpt_level": "N2",
+    "language": "Japanese",
+    "target_learners": "Vietnamese learners",
+    "vocabulary_count": 25
+  },
+  "vocabulary": [
+    {
+      "id": "N2-07-001",
+      "japanese": "家事",
+      "romaji": "kaji",
+      "hiragana": "かじ",
+      "katakana": "カジ",
+      "kanji": "家事",
+      "english": "housework",
+      "vietnamese": "việc nhà",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Các công việc thường ngày để duy trì sinh hoạt trong gia đình.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "仕事が終わったら、家事を分担して済ませます。",
+          "romaji": "Shigoto ga owattara, kaji o buntan shite sumasemasu.",
+          "hiragana": "しごとがおわったら、かじをぶんたんしてすませます。",
+          "english": "After work, we divide up the housework and get it done.",
+          "vietnamese": "Sau giờ làm, chúng tôi chia nhau làm việc nhà."
+        }
+      ]
+    },
+    {
+      "id": "N2-07-002",
+      "japanese": "炊事",
+      "romaji": "suiji",
+      "hiragana": "すいじ",
+      "katakana": "スイジ",
+      "kanji": "炊事",
+      "english": "cooking; meal preparation",
+      "vietnamese": "việc nấu nướng",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Công việc chuẩn bị và nấu thức ăn hằng ngày.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "最近は健康のために、毎日自分で炊事をしています。",
+          "romaji": "Saikin wa kenkou no tame ni, mainichi jibun de suiji o shite imasu.",
+          "hiragana": "さいきんはけんこうのために、まいにちじぶんですいじをしています。",
+          "english": "Recently, I cook for myself every day for my health.",
+          "vietnamese": "Gần đây, vì sức khỏe nên ngày nào tôi cũng tự nấu ăn."
+        }
+      ]
+    },
+    {
+      "id": "N2-07-003",
+      "japanese": "洗濯物",
+      "romaji": "sentakumono",
+      "hiragana": "せんたくもの",
+      "katakana": "センタクモノ",
+      "kanji": "洗濯物",
+      "english": "laundry",
+      "vietnamese": "quần áo cần giặt; đồ giặt",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Quần áo hoặc đồ vải được đem giặt hay đã giặt xong.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "雨が降りそうなので、洗濯物を早めに取り込みました。",
+          "romaji": "Ame ga furisou na node, sentakumono o hayame ni torikomimashita.",
+          "hiragana": "あめがふりそうなので、せんたくものをはやめにとりこみました。",
+          "english": "It looked like rain, so I brought the laundry inside early.",
+          "vietnamese": "Trời có vẻ sắp mưa nên tôi đã thu quần áo vào sớm."
+        }
+      ]
+    },
+    {
+      "id": "N2-07-004",
+      "japanese": "掃除機",
+      "romaji": "soujiki",
+      "hiragana": "そうじき",
+      "katakana": "ソウジキ",
+      "kanji": "掃除機",
+      "english": "vacuum cleaner",
+      "vietnamese": "máy hút bụi",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Thiết bị dùng để hút bụi bẩn khỏi sàn và đồ vật.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "週末には掃除機をかけて、部屋をきれいにします。",
+          "romaji": "Shuumatsu ni wa soujiki o kakete, heya o kirei ni shimasu.",
+          "hiragana": "しゅうまつにはそうじきをかけて、へやをきれいにします。",
+          "english": "I vacuum and clean the room on weekends.",
+          "vietnamese": "Cuối tuần tôi hút bụi và dọn phòng sạch sẽ."
+        }
+      ]
+    },
+    {
+      "id": "N2-07-005",
+      "japanese": "片付ける",
+      "romaji": "katazukeru",
+      "hiragana": "かたづける",
+      "katakana": "カタヅケル",
+      "kanji": "片付",
+      "english": "to put away; tidy up",
+      "vietnamese": "dọn dẹp; sắp xếp gọn",
+      "word_type": "Động từ nhóm 2",
+      "jlpt_level": "N2",
+      "usage_note": "Đưa đồ vật về đúng chỗ để không gian trở nên ngăn nắp.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "使った道具は、作業が終わったら元の場所に片付けてください。",
+          "romaji": "Tsukatta dougu wa, sagyou ga owattara moto no basho ni katazukete kudasai.",
+          "hiragana": "つかったどうぐは、さぎょうがおわったらもとのばしょにかたづけてください。",
+          "english": "Please put the tools back where they belong when you finish working.",
+          "vietnamese": "Khi làm xong, hãy cất dụng cụ đã dùng về chỗ cũ."
+        }
+      ]
+    },
+    {
+      "id": "N2-07-006",
+      "japanese": "整理整頓",
+      "romaji": "seiri seiton",
+      "hiragana": "せいりせいとん",
+      "katakana": "セイリセイトン",
+      "kanji": "整理整頓",
+      "english": "organizing and tidying",
+      "vietnamese": "sắp xếp ngăn nắp",
+      "word_type": "Danh từ / Động từ",
+      "jlpt_level": "N2",
+      "usage_note": "Phân loại đồ vật và sắp xếp chúng có trật tự.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "机の上を整理整頓すると、仕事に集中しやすくなります。",
+          "romaji": "Tsukue no ue o seiri seiton suru to, shigoto ni shuuchuu shi yasuku narimasu.",
+          "hiragana": "つくえのうえをせいりせいとんすると、しごとにしゅうちゅうしやすくなります。",
+          "english": "Keeping your desk organized makes it easier to concentrate on work.",
+          "vietnamese": "Sắp xếp bàn làm việc ngăn nắp giúp bạn dễ tập trung hơn."
+        }
+      ]
+    },
+    {
+      "id": "N2-07-007",
+      "japanese": "磨く",
+      "romaji": "migaku",
+      "hiragana": "みがく",
+      "katakana": "ミガク",
+      "kanji": "磨",
+      "english": "to polish; brush",
+      "vietnamese": "đánh bóng; chải",
+      "word_type": "Động từ nhóm 1",
+      "jlpt_level": "N2",
+      "usage_note": "Chà xát để làm sạch hoặc làm bề mặt sáng bóng; cũng dùng cho đánh răng.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "寝る前に必ず歯を磨くようにしています。",
+          "romaji": "Neru mae ni kanarazu ha o migaku you ni shite imasu.",
+          "hiragana": "ねるまえにかならずはをみがくようにしています。",
+          "english": "I make sure to brush my teeth before going to bed.",
+          "vietnamese": "Tôi luôn đánh răng trước khi đi ngủ."
+        }
+      ]
+    },
+    {
+      "id": "N2-07-008",
+      "japanese": "干す",
+      "romaji": "hosu",
+      "hiragana": "ほす",
+      "katakana": "ホス",
+      "kanji": "干",
+      "english": "to hang out; dry",
+      "vietnamese": "phơi",
+      "word_type": "Động từ nhóm 1",
+      "jlpt_level": "N2",
+      "usage_note": "Đặt quần áo hoặc vật ướt ở nơi thoáng để làm khô.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "洗濯が終わったら、ベランダに服を干してください。",
+          "romaji": "Sentaku ga owattara, beranda ni fuku o hoshite kudasai.",
+          "hiragana": "せんたくがおわったら、べらんだにふくをほしてください。",
+          "english": "After the washing is done, please hang the clothes on the balcony.",
+          "vietnamese": "Giặt xong thì hãy phơi quần áo ngoài ban công."
+        }
+      ]
+    },
+    {
+      "id": "N2-07-009",
+      "japanese": "取り込む",
+      "romaji": "torikomu",
+      "hiragana": "とりこむ",
+      "katakana": "トリコム",
+      "kanji": "取込",
+      "english": "to bring inside",
+      "vietnamese": "thu vào; mang vào",
+      "word_type": "Động từ nhóm 1",
+      "jlpt_level": "N2",
+      "usage_note": "Đưa đồ vật từ bên ngoài vào trong, thường dùng với quần áo đã phơi.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "急に雨が降ってきたので、母が洗濯物を取り込みました。",
+          "romaji": "Kyuu ni ame ga futte kita node, haha ga sentakumono o torikomimashita.",
+          "hiragana": "きゅうにあめがふってきたので、ははがせんたくものをとりこみました。",
+          "english": "It suddenly started raining, so my mother brought the laundry inside.",
+          "vietnamese": "Trời đột nhiên đổ mưa nên mẹ tôi đã thu quần áo vào nhà."
+        }
+      ]
+    },
+    {
+      "id": "N2-07-010",
+      "japanese": "沸かす",
+      "romaji": "wakasu",
+      "hiragana": "わかす",
+      "katakana": "ワカス",
+      "kanji": "沸",
+      "english": "to boil water",
+      "vietnamese": "đun sôi",
+      "word_type": "Động từ nhóm 1",
+      "jlpt_level": "N2",
+      "usage_note": "Làm cho nước hoặc chất lỏng đạt đến nhiệt độ sôi.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "朝食の前にお湯を沸かして、お茶を入れます。",
+          "romaji": "Choushoku no mae ni oyu o wakashite, ocha o iremasu.",
+          "hiragana": "ちょうしょくのまえにおゆをわかして、おちゃをいれます。",
+          "english": "I boil water and make tea before breakfast.",
+          "vietnamese": "Trước bữa sáng, tôi đun nước và pha trà."
+        }
+      ]
+    },
+    {
+      "id": "N2-07-011",
+      "japanese": "温める",
+      "romaji": "atatameru",
+      "hiragana": "あたためる",
+      "katakana": "アタタメル",
+      "kanji": "温",
+      "english": "to warm up; heat",
+      "vietnamese": "hâm nóng; làm ấm",
+      "word_type": "Động từ nhóm 2",
+      "jlpt_level": "N2",
+      "usage_note": "Làm cho thức ăn, đồ vật hoặc cơ thể ấm lên.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "残った料理は、電子レンジで温めてから食べてください。",
+          "romaji": "Nokotta ryouri wa, denshi renji de atatamete kara tabete kudasai.",
+          "hiragana": "のこったりょうりは、でんしれんじであたためてからたべてください。",
+          "english": "Please heat up the leftover food in the microwave before eating it.",
+          "vietnamese": "Hãy hâm nóng thức ăn thừa bằng lò vi sóng trước khi ăn."
+        }
+      ]
+    },
+    {
+      "id": "N2-07-012",
+      "japanese": "冷ます",
+      "romaji": "samasu",
+      "hiragana": "さます",
+      "katakana": "サマス",
+      "kanji": "冷",
+      "english": "to cool something",
+      "vietnamese": "làm nguội",
+      "word_type": "Động từ nhóm 1",
+      "jlpt_level": "N2",
+      "usage_note": "Làm cho vật hoặc thức ăn đang nóng nguội bớt.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "赤ちゃんに飲ませる前に、ミルクを少し冷ましてください。",
+          "romaji": "Akachan ni nomaseru mae ni, miruku o sukoshi samashite kudasai.",
+          "hiragana": "あかちゃんにのませるまえに、みるくをすこしさましてください。",
+          "english": "Please let the milk cool a little before giving it to the baby.",
+          "vietnamese": "Hãy để sữa nguội bớt trước khi cho em bé uống."
+        }
+      ]
+    },
+    {
+      "id": "N2-07-013",
+      "japanese": "節約",
+      "romaji": "setsuyaku",
+      "hiragana": "せつやく",
+      "katakana": "セツヤク",
+      "kanji": "節約",
+      "english": "saving; economizing",
+      "vietnamese": "tiết kiệm",
+      "word_type": "Danh từ / Động từ",
+      "jlpt_level": "N2",
+      "usage_note": "Giảm việc sử dụng tiền bạc, năng lượng hoặc tài nguyên không cần thiết.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "電気代を節約するため、使わない部屋の照明を消しています。",
+          "romaji": "Denki-dai o setsuyaku suru tame, tsukawanai heya no shoumei o keshite imasu.",
+          "hiragana": "でんきだいをせつやくするため、つかわないへやのしょうめいをけしています。",
+          "english": "I turn off the lights in unused rooms to save on electricity.",
+          "vietnamese": "Để tiết kiệm tiền điện, tôi tắt đèn ở những phòng không sử dụng."
+        }
+      ]
+    },
+    {
+      "id": "N2-07-014",
+      "japanese": "無駄遣い",
+      "romaji": "mudazukai",
+      "hiragana": "むだづかい",
+      "katakana": "ムダヅカイ",
+      "kanji": "無駄遣",
+      "english": "wasteful spending",
+      "vietnamese": "chi tiêu lãng phí",
+      "word_type": "Danh từ / Động từ",
+      "jlpt_level": "N2",
+      "usage_note": "Sử dụng tiền bạc hoặc tài nguyên một cách không cần thiết.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "給料をもらったばかりでも、無駄遣いをしないようにしています。",
+          "romaji": "Kyuuryou o moratta bakari demo, mudazukai o shinai you ni shite imasu.",
+          "hiragana": "きゅうりょうをもらったばかりでも、むだづかいをしないようにしています。",
+          "english": "Even just after payday, I try not to spend money wastefully.",
+          "vietnamese": "Dù vừa nhận lương, tôi vẫn cố không tiêu xài hoang phí."
+        }
+      ]
+    },
+    {
+      "id": "N2-07-015",
+      "japanese": "買い置き",
+      "romaji": "kaioki",
+      "hiragana": "かいおき",
+      "katakana": "カイオキ",
+      "kanji": "買置",
+      "english": "stocking up; supplies kept on hand",
+      "vietnamese": "mua dự trữ",
+      "word_type": "Danh từ / Động từ",
+      "jlpt_level": "N2",
+      "usage_note": "Mua trước và cất giữ đồ dùng hoặc thực phẩm để sử dụng sau.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "忙しい日に備えて、保存できる食品を買い置きしています。",
+          "romaji": "Isogashii hi ni sonaete, hozon dekiru shokuhin o kaioki shite imasu.",
+          "hiragana": "いそがしいひにそなえて、ほぞんできるしょくひんをかいおきしています。",
+          "english": "I keep shelf-stable food stocked for busy days.",
+          "vietnamese": "Để chuẩn bị cho những ngày bận rộn, tôi dự trữ thực phẩm có thể bảo quản lâu."
+        }
+      ]
+    },
+    {
+      "id": "N2-07-016",
+      "japanese": "補充",
+      "romaji": "hojuu",
+      "hiragana": "ほじゅう",
+      "katakana": "ホジュウ",
+      "kanji": "補充",
+      "english": "replenishment; restocking",
+      "vietnamese": "bổ sung; châm thêm",
+      "word_type": "Danh từ / Động từ",
+      "jlpt_level": "N2",
+      "usage_note": "Bổ sung phần đã dùng hết hoặc bị thiếu để trở về mức cần thiết.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "洗剤が少なくなったので、帰宅したら補充しておきます。",
+          "romaji": "Senzai ga sukunaku natta node, kitaku shitara hojuu shite okimasu.",
+          "hiragana": "せんざいがすくなくなったので、きたくしたらほじゅうしておきます。",
+          "english": "The detergent is running low, so I'll restock it when I get home.",
+          "vietnamese": "Nước giặt sắp hết nên khi về nhà tôi sẽ bổ sung."
+        }
+      ]
+    },
+    {
+      "id": "N2-07-017",
+      "japanese": "留守番",
+      "romaji": "rusuban",
+      "hiragana": "るすばん",
+      "katakana": "ルスバン",
+      "kanji": "留守番",
+      "english": "looking after the house",
+      "vietnamese": "trông nhà; ở nhà một mình",
+      "word_type": "Danh từ / Động từ",
+      "jlpt_level": "N2",
+      "usage_note": "Ở nhà để trông coi nhà cửa khi những người khác đi vắng.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "日曜日は妹が留守番をしてくれることになりました。",
+          "romaji": "Nichiyoubi wa imouto ga rusuban o shite kureru koto ni narimashita.",
+          "hiragana": "にちようびはいもうとがるすばんをしてくれることになりました。",
+          "english": "My younger sister has agreed to look after the house on Sunday.",
+          "vietnamese": "Em gái tôi đã đồng ý trông nhà vào Chủ nhật."
+        }
+      ]
+    },
+    {
+      "id": "N2-07-018",
+      "japanese": "戸締まり",
+      "romaji": "tojimari",
+      "hiragana": "とじまり",
+      "katakana": "トジマリ",
+      "kanji": "戸締",
+      "english": "locking up; securing doors",
+      "vietnamese": "khóa cửa; đóng cửa cẩn thận",
+      "word_type": "Danh từ / Động từ",
+      "jlpt_level": "N2",
+      "usage_note": "Đóng và khóa cửa ra vào, cửa sổ trước khi rời nhà hoặc đi ngủ.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "外出する前に、窓と玄関の戸締まりを確認してください。",
+          "romaji": "Gaishutsu suru mae ni, mado to genkan no tojimari o kakunin shite kudasai.",
+          "hiragana": "がいしゅつするまえに、まどとげんかんのとじまりをかくにんしてください。",
+          "english": "Before going out, check that the windows and front door are locked.",
+          "vietnamese": "Trước khi ra ngoài, hãy kiểm tra cửa sổ và cửa chính đã khóa chưa."
+        }
+      ]
+    },
+    {
+      "id": "N2-07-019",
+      "japanese": "ごみ出し",
+      "romaji": "gomidashi",
+      "hiragana": "ごみだし",
+      "katakana": "ゴミダシ",
+      "kanji": "出",
+      "english": "taking out the garbage",
+      "vietnamese": "đổ rác",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Mang rác sinh hoạt đến nơi tập kết theo lịch quy định.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この地域では、朝八時までにごみ出しをする必要があります。",
+          "romaji": "Kono chiiki de wa, asa hachi-ji made ni gomidashi o suru hitsuyou ga arimasu.",
+          "hiragana": "このちいきでは、あさはちじまでにごみだしをするひつようがあります。",
+          "english": "In this area, you need to take out the garbage by eight in the morning.",
+          "vietnamese": "Ở khu vực này, cần mang rác ra trước tám giờ sáng."
+        }
+      ]
+    },
+    {
+      "id": "N2-07-020",
+      "japanese": "日課",
+      "romaji": "nikka",
+      "hiragana": "にっか",
+      "katakana": "ニッカ",
+      "kanji": "日課",
+      "english": "daily routine",
+      "vietnamese": "thói quen hằng ngày",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Hoạt động được thực hiện đều đặn mỗi ngày.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "寝る前に日記を書くことが、私の日課になっています。",
+          "romaji": "Neru mae ni nikki o kaku koto ga, watashi no nikka ni natte imasu.",
+          "hiragana": "ねるまえににっきをかくことが、わたしのにっかになっています。",
+          "english": "Writing in my diary before bed has become part of my daily routine.",
+          "vietnamese": "Viết nhật ký trước khi ngủ đã trở thành thói quen hằng ngày của tôi."
+        }
+      ]
+    },
+    {
+      "id": "N2-07-021",
+      "japanese": "習慣",
+      "romaji": "shuukan",
+      "hiragana": "しゅうかん",
+      "katakana": "シュウカン",
+      "kanji": "習慣",
+      "english": "habit; custom",
+      "vietnamese": "thói quen; tập quán",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Cách hành động được lặp lại thường xuyên và trở thành nếp.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "健康を保つために、毎朝歩く習慣を身につけました。",
+          "romaji": "Kenkou o tamotsu tame ni, maiasa aruku shuukan o mi ni tsukemashita.",
+          "hiragana": "けんこうをたもつために、まいあさあるくしゅうかんをみにつけました。",
+          "english": "I developed the habit of walking every morning to stay healthy.",
+          "vietnamese": "Để duy trì sức khỏe, tôi đã hình thành thói quen đi bộ mỗi sáng."
+        }
+      ]
+    },
+    {
+      "id": "N2-07-022",
+      "japanese": "規則正しい",
+      "romaji": "kisoku tadashii",
+      "hiragana": "きそくただしい",
+      "katakana": "キソクタダシイ",
+      "kanji": "規則正",
+      "english": "regular; disciplined",
+      "vietnamese": "điều độ; có nề nếp",
+      "word_type": "Tính từ い",
+      "jlpt_level": "N2",
+      "usage_note": "Có nếp sinh hoạt đều đặn, tuân theo một trật tự ổn định.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "規則正しい生活を続けると、体調が安定しやすくなります。",
+          "romaji": "Kisoku tadashii seikatsu o tsuzukeru to, taichou ga antei shi yasuku narimasu.",
+          "hiragana": "きそくただしいせいかつをつづけると、たいちょうがあんていしやすくなります。",
+          "english": "Maintaining a regular lifestyle makes it easier to keep your condition stable.",
+          "vietnamese": "Duy trì lối sống điều độ giúp thể trạng ổn định hơn."
+        }
+      ]
+    },
+    {
+      "id": "N2-07-023",
+      "japanese": "寝坊",
+      "romaji": "nebou",
+      "hiragana": "ねぼう",
+      "katakana": "ネボウ",
+      "kanji": "寝坊",
+      "english": "oversleeping; sleeping in",
+      "vietnamese": "ngủ quên; dậy muộn",
+      "word_type": "Danh từ / Động từ",
+      "jlpt_level": "N2",
+      "usage_note": "Thức dậy muộn hơn giờ dự định hoặc cần thiết.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今朝は寝坊してしまい、朝食を食べる時間がありませんでした。",
+          "romaji": "Kesa wa nebou shite shimai, choushoku o taberu jikan ga arimasen deshita.",
+          "hiragana": "けさはねぼうしてしまい、ちょうしょくをたべるじかんがありませんでした。",
+          "english": "I overslept this morning and didn't have time to eat breakfast.",
+          "vietnamese": "Sáng nay tôi ngủ quên nên không có thời gian ăn sáng."
+        }
+      ]
+    },
+    {
+      "id": "N2-07-024",
+      "japanese": "昼寝",
+      "romaji": "hirune",
+      "hiragana": "ひるね",
+      "katakana": "ヒルネ",
+      "kanji": "昼寝",
+      "english": "nap; afternoon nap",
+      "vietnamese": "ngủ trưa",
+      "word_type": "Danh từ / Động từ",
+      "jlpt_level": "N2",
+      "usage_note": "Ngủ một lúc ngắn vào ban ngày, thường là sau bữa trưa.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "昼食の後に二十分ほど昼寝をすると、午後も集中できます。",
+          "romaji": "Chuushoku no ato ni nijuppun hodo hirune o suru to, gogo mo shuuchuu dekimasu.",
+          "hiragana": "ちゅうしょくのあとににじゅっぷんほどひるねをすると、ごごもしゅうちゅうできます。",
+          "english": "Taking a nap for about twenty minutes after lunch helps me concentrate in the afternoon.",
+          "vietnamese": "Ngủ trưa khoảng hai mươi phút sau bữa ăn giúp tôi tập trung vào buổi chiều."
+        }
+      ]
+    },
+    {
+      "id": "N2-07-025",
+      "japanese": "朝食準備",
+      "romaji": "choushoku junbi",
+      "hiragana": "ちょうしょくじゅんび",
+      "katakana": "チョウショクジュンビ",
+      "kanji": "朝食準備",
+      "english": "breakfast preparation",
+      "vietnamese": "chuẩn bị bữa sáng",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Công việc chuẩn bị thức ăn và đồ uống cho bữa sáng.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "家族が起きる前に朝食準備を済ませておきます。",
+          "romaji": "Kazoku ga okiru mae ni choushoku junbi o sumasete okimasu.",
+          "hiragana": "かぞくがおきるまえにちょうしょくじゅんびをすませておきます。",
+          "english": "I finish preparing breakfast before my family wakes up.",
+          "vietnamese": "Tôi chuẩn bị xong bữa sáng trước khi gia đình thức dậy."
+        }
+      ]
+    }
+  ]
+}

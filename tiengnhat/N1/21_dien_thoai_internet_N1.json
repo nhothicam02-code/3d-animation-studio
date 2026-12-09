@@ -1,0 +1,589 @@
+{
+  "metadata": {
+    "id": "JP_21_N1",
+    "topic_number": 21,
+    "topic": "Điện thoại và Internet",
+    "topic_en": "Phone and Internet",
+    "jlpt_level": "N1",
+    "language": "Japanese",
+    "target_learners": "Vietnamese learners",
+    "vocabulary_count": 25
+  },
+  "vocabulary": [
+    {
+      "id": "JP_21_N1_001",
+      "japanese": "通信網",
+      "romaji": "tsuushinmou",
+      "hiragana": "つうしんもう",
+      "katakana": "",
+      "kanji": "通信網",
+      "english": "communication network",
+      "vietnamese": "mạng lưới thông tin liên lạc",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "災害時にも通信網を維持できるよう、複数の経路を確保している。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "災害時に備えて、通信網の冗長性を高めています。",
+          "romaji": "Saigai-ji ni sonaete, tsuushinmou no jouusei o takamete imasu.",
+          "hiragana": "さいがいじにそなえて、つうしんもうのじょうせいをたかめています。",
+          "english": "We are increasing network redundancy in preparation for disasters.",
+          "vietnamese": "Chúng tôi đang tăng tính dự phòng của mạng lưới để chuẩn bị cho thảm họa."
+        }
+      ]
+    },
+    {
+      "id": "JP_21_N1_002",
+      "japanese": "通信障害",
+      "romaji": "tsuushin shougai",
+      "hiragana": "つうしんしょうがい",
+      "katakana": "",
+      "kanji": "通信障害",
+      "english": "communication failure",
+      "vietnamese": "sự cố liên lạc",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "大規模な通信障害により、一部の決済サービスが利用できなくなった。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "現在、広い範囲で通信障害が発生しています。",
+          "romaji": "Genzai, hiroi han'i de tsuushin shougai ga hassei shite imasu.",
+          "hiragana": "げんざい、ひろいはんいでつうしんしょうがいがはっせいしています。",
+          "english": "A communication failure is currently occurring over a wide area.",
+          "vietnamese": "Hiện đang xảy ra sự cố liên lạc trên diện rộng."
+        }
+      ]
+    },
+    {
+      "id": "JP_21_N1_003",
+      "japanese": "回線",
+      "romaji": "kaisen",
+      "hiragana": "かいせん",
+      "katakana": "",
+      "kanji": "回線",
+      "english": "line; connection",
+      "vietnamese": "đường truyền; kết nối",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "利用者が集中する時間帯は、回線が混雑しやすい。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この地域では光回線が利用できますか。",
+          "romaji": "Kono chiiki de wa hikari kaisen ga riyou dekimasu ka.",
+          "hiragana": "このちいきではひかりかいせんがりようできますか。",
+          "english": "Is a fiber-optic connection available in this area?",
+          "vietnamese": "Ở khu vực này có sử dụng được đường truyền cáp quang không?"
+        }
+      ]
+    },
+    {
+      "id": "JP_21_N1_004",
+      "japanese": "帯域幅",
+      "romaji": "taiikihaba",
+      "hiragana": "たいいきはば",
+      "katakana": "",
+      "kanji": "帯域幅",
+      "english": "bandwidth",
+      "vietnamese": "băng thông",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "高画質の映像を安定して配信するには、十分な帯域幅が必要だ。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "同時接続が増えると、帯域幅が足りなくなります。",
+          "romaji": "Douji setsuzoku ga fueru to, taiikihaba ga tarinaku narimasu.",
+          "hiragana": "どうじせつぞくがふえると、たいいきはばがたりなくなります。",
+          "english": "When simultaneous connections increase, bandwidth becomes insufficient.",
+          "vietnamese": "Khi số kết nối đồng thời tăng lên, băng thông sẽ không đủ."
+        }
+      ]
+    },
+    {
+      "id": "JP_21_N1_005",
+      "japanese": "遅延",
+      "romaji": "chien",
+      "hiragana": "ちえん",
+      "katakana": "",
+      "kanji": "遅延",
+      "english": "latency; delay",
+      "vietnamese": "độ trễ; sự chậm trễ",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "通信の遅延を最小限に抑える技術が開発されている。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "映像と音声に少し遅延がありますね。",
+          "romaji": "Eizou to onsei ni sukoshi chien ga arimasu ne.",
+          "hiragana": "えいぞうとおんせいにすこしちえんがありますね。",
+          "english": "There is a slight delay between the video and audio.",
+          "vietnamese": "Có độ trễ nhẹ giữa hình ảnh và âm thanh nhỉ."
+        }
+      ]
+    },
+    {
+      "id": "JP_21_N1_006",
+      "japanese": "暗号化",
+      "romaji": "angouka",
+      "hiragana": "あんごうか",
+      "katakana": "",
+      "kanji": "暗号化",
+      "english": "encryption",
+      "vietnamese": "mã hóa",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "個人情報を送信する際は、データを暗号化する必要がある。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "このアプリは通信内容を暗号化しています。",
+          "romaji": "Kono apuri wa tsuushin naiyou o angouka shite imasu.",
+          "hiragana": "このあぷりはつうしんないようをあんごうかしています。",
+          "english": "This app encrypts the contents of communications.",
+          "vietnamese": "Ứng dụng này mã hóa nội dung liên lạc."
+        }
+      ]
+    },
+    {
+      "id": "JP_21_N1_007",
+      "japanese": "復号",
+      "romaji": "fukugou",
+      "hiragana": "ふくごう",
+      "katakana": "",
+      "kanji": "復号",
+      "english": "decryption",
+      "vietnamese": "giải mã",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "受信側は正しい鍵を用いて暗号文を復号する。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "鍵がなければ、このデータは復号できません。",
+          "romaji": "Kagi ga nakereba, kono deeta wa fukugou dekimasen.",
+          "hiragana": "かぎがなければ、このでーたはふくごうできません。",
+          "english": "Without the key, this data cannot be decrypted.",
+          "vietnamese": "Nếu không có khóa thì không thể giải mã dữ liệu này."
+        }
+      ]
+    },
+    {
+      "id": "JP_21_N1_008",
+      "japanese": "認証",
+      "romaji": "ninshou",
+      "hiragana": "にんしょう",
+      "katakana": "",
+      "kanji": "認証",
+      "english": "authentication",
+      "vietnamese": "xác thực",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "本人認証を二段階にすることで、不正利用を防ぎやすくなる。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "ログイン時に追加の認証が求められます。",
+          "romaji": "Roguin-ji ni tsuika no ninshou ga motomeraremasu.",
+          "hiragana": "ろぐいんじについかのにんしょうがもとめられます。",
+          "english": "Additional authentication is required when logging in.",
+          "vietnamese": "Khi đăng nhập, hệ thống yêu cầu xác thực bổ sung."
+        }
+      ]
+    },
+    {
+      "id": "JP_21_N1_009",
+      "japanese": "二要素認証",
+      "romaji": "ni youso ninshou",
+      "hiragana": "にようそにんしょう",
+      "katakana": "",
+      "kanji": "二要素認証",
+      "english": "two-factor authentication",
+      "vietnamese": "xác thực hai yếu tố",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "二要素認証を設定すれば、パスワードが漏れても被害を抑えられる。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "安全のため、二要素認証を有効にしてください。",
+          "romaji": "Anzen no tame, ni youso ninshou o yuukou ni shite kudasai.",
+          "hiragana": "あんぜんのため、にようそにんしょうをゆうこうにしてください。",
+          "english": "Please enable two-factor authentication for security.",
+          "vietnamese": "Vì lý do an toàn, vui lòng bật xác thực hai yếu tố."
+        }
+      ]
+    },
+    {
+      "id": "JP_21_N1_010",
+      "japanese": "生体認証",
+      "romaji": "seitai ninshou",
+      "hiragana": "せいたいにんしょう",
+      "katakana": "",
+      "kanji": "生体認証",
+      "english": "biometric authentication",
+      "vietnamese": "xác thực sinh trắc học",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "指紋や顔を使う生体認証は、利便性と安全性の両立が課題だ。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "端末のロック解除に生体認証を使っています。",
+          "romaji": "Tanmatsu no rokku kaijo ni seitai ninshou o tsukatte imasu.",
+          "hiragana": "たんまつのろっくかいじょにせいたいにんしょうをつかっています。",
+          "english": "I use biometric authentication to unlock my device.",
+          "vietnamese": "Tôi dùng xác thực sinh trắc học để mở khóa thiết bị."
+        }
+      ]
+    },
+    {
+      "id": "JP_21_N1_011",
+      "japanese": "脆弱性",
+      "romaji": "zeijakusei",
+      "hiragana": "ぜいじゃくせい",
+      "katakana": "",
+      "kanji": "脆弱性",
+      "english": "vulnerability",
+      "vietnamese": "lỗ hổng bảo mật",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "ソフトウェアの脆弱性を放置すると、攻撃の被害が拡大する恐れがある。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "最新の更新で既知の脆弱性が修正されました。",
+          "romaji": "Saishin no koushin de kichi no zeijakusei ga shuusei saremashita.",
+          "hiragana": "さいしんのこうしんできちのぜいじゃくせいがしゅうせいされました。",
+          "english": "Known vulnerabilities were fixed in the latest update.",
+          "vietnamese": "Các lỗ hổng đã biết được khắc phục trong bản cập nhật mới nhất."
+        }
+      ]
+    },
+    {
+      "id": "JP_21_N1_012",
+      "japanese": "不正アクセス",
+      "romaji": "fusei akusesu",
+      "hiragana": "ふせいあくせす",
+      "katakana": "",
+      "kanji": "不正アクセス",
+      "english": "unauthorized access",
+      "vietnamese": "truy cập trái phép",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "不正アクセスの兆候を検知した場合、直ちに管理者へ通知する。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "不正アクセスを防ぐため、パスワードを変更しました。",
+          "romaji": "Fusei akusesu o fusegu tame, pasuwaado o henkou shimashita.",
+          "hiragana": "ふせいあくせすをふせぐため、ぱすわーどをへんこうしました。",
+          "english": "I changed my password to prevent unauthorized access.",
+          "vietnamese": "Tôi đã đổi mật khẩu để ngăn truy cập trái phép."
+        }
+      ]
+    },
+    {
+      "id": "JP_21_N1_013",
+      "japanese": "情報漏洩",
+      "romaji": "jouhou rouei",
+      "hiragana": "じょうほうろうえい",
+      "katakana": "",
+      "kanji": "情報漏洩",
+      "english": "information leak",
+      "vietnamese": "rò rỉ thông tin",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "情報漏洩が発生した企業には、迅速な説明と再発防止策が求められる。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "顧客情報の漏洩が確認されたそうです。",
+          "romaji": "Kokyaku jouhou no rouei ga kakunin sareta sou desu.",
+          "hiragana": "こきゃくじょうほうのろうえいがかくにんされたそうです。",
+          "english": "I heard that a leak of customer information has been confirmed.",
+          "vietnamese": "Nghe nói đã xác nhận xảy ra rò rỉ thông tin khách hàng."
+        }
+      ]
+    },
+    {
+      "id": "JP_21_N1_014",
+      "japanese": "個人情報",
+      "romaji": "kojin jouhou",
+      "hiragana": "こじんじょうほう",
+      "katakana": "",
+      "kanji": "個人情報",
+      "english": "personal information",
+      "vietnamese": "thông tin cá nhân",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "個人情報を収集する目的と保管期間を明示しなければならない。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "個人情報を入力する前に、利用規約を確認してください。",
+          "romaji": "Kojin jouhou o nyuuryoku suru mae ni, riyou kiyaku o kakunin shite kudasai.",
+          "hiragana": "こじんじょうほうをにゅうりょくするまえに、りようきやくをかくにんしてください。",
+          "english": "Please check the terms of use before entering personal information.",
+          "vietnamese": "Vui lòng kiểm tra điều khoản sử dụng trước khi nhập thông tin cá nhân."
+        }
+      ]
+    },
+    {
+      "id": "JP_21_N1_015",
+      "japanese": "匿名性",
+      "romaji": "tokumeisei",
+      "hiragana": "とくめいせい",
+      "katakana": "",
+      "kanji": "匿名性",
+      "english": "anonymity",
+      "vietnamese": "tính ẩn danh",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "投稿者の匿名性を保つ一方で、悪質な書き込みへの対策も必要だ。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この調査では回答者の匿名性が守られます。",
+          "romaji": "Kono chousa de wa kaitousha no tokumeisei ga mamoraremasu.",
+          "hiragana": "このちょうさではかいとうしゃのとくめいせいがまもられます。",
+          "english": "Respondents' anonymity is protected in this survey.",
+          "vietnamese": "Trong khảo sát này, tính ẩn danh của người trả lời được bảo vệ."
+        }
+      ]
+    },
+    {
+      "id": "JP_21_N1_016",
+      "japanese": "アクセス権",
+      "romaji": "akusesu ken",
+      "hiragana": "あくせすけん",
+      "katakana": "",
+      "kanji": "アクセス権",
+      "english": "access privileges",
+      "vietnamese": "quyền truy cập",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "業務に必要な範囲に限って、システムのアクセス権を付与する。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "共有フォルダーのアクセス権を見直してください。",
+          "romaji": "Kyouyuu forudaa no akusesu ken o minaoshite kudasai.",
+          "hiragana": "きょうゆうふぉるだーのあくせすけんをみなおしてください。",
+          "english": "Please review the access privileges for the shared folder.",
+          "vietnamese": "Vui lòng xem xét lại quyền truy cập của thư mục dùng chung."
+        }
+      ]
+    },
+    {
+      "id": "JP_21_N1_017",
+      "japanese": "閲覧履歴",
+      "romaji": "etsuran rireki",
+      "hiragana": "えつらんりれき",
+      "katakana": "",
+      "kanji": "閲覧履歴",
+      "english": "browsing history",
+      "vietnamese": "lịch sử duyệt web",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "閲覧履歴を自動的に削除する設定も選択できる。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "共用端末では閲覧履歴を残さないでください。",
+          "romaji": "Kyouyou tanmatsu de wa etsuran rireki o nokosanaide kudasai.",
+          "hiragana": "きょうようたんまつではえつらんりれきをのこさないでください。",
+          "english": "Please do not leave browsing history on shared devices.",
+          "vietnamese": "Vui lòng không để lại lịch sử duyệt web trên thiết bị dùng chung."
+        }
+      ]
+    },
+    {
+      "id": "JP_21_N1_018",
+      "japanese": "検索アルゴリズム",
+      "romaji": "kensaku arugorizumu",
+      "hiragana": "けんさくあるごりずむ",
+      "katakana": "",
+      "kanji": "検索アルゴリズム",
+      "english": "search algorithm",
+      "vietnamese": "thuật toán tìm kiếm",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "検索アルゴリズムの変更によって、表示順位が大きく変わることがある。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "検索アルゴリズムの仕組みを調べています。",
+          "romaji": "Kensaku arugorizumu no shikumi o shirabete imasu.",
+          "hiragana": "けんさくあるごりずむのしくみをしらべています。",
+          "english": "I am researching how search algorithms work.",
+          "vietnamese": "Tôi đang tìm hiểu cơ chế hoạt động của thuật toán tìm kiếm."
+        }
+      ]
+    },
+    {
+      "id": "JP_21_N1_019",
+      "japanese": "人工知能",
+      "romaji": "jinkou chinou",
+      "hiragana": "じんこうちのう",
+      "katakana": "",
+      "kanji": "人工知能",
+      "english": "artificial intelligence",
+      "vietnamese": "trí tuệ nhân tạo",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "人工知能を活用する際は、判断の根拠を検証することが重要だ。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "人工知能が作成した文章を人間が確認します。",
+          "romaji": "Jinkou chinou ga sakusei shita bunshou o ningen ga kakunin shimasu.",
+          "hiragana": "じんこうちのうがさくせいしたぶんしょうをにんげんがかくにんします。",
+          "english": "A human checks the text generated by artificial intelligence.",
+          "vietnamese": "Con người kiểm tra văn bản do trí tuệ nhân tạo tạo ra."
+        }
+      ]
+    },
+    {
+      "id": "JP_21_N1_020",
+      "japanese": "機械学習",
+      "romaji": "kikai gakushuu",
+      "hiragana": "きかいがくしゅう",
+      "katakana": "",
+      "kanji": "機械学習",
+      "english": "machine learning",
+      "vietnamese": "học máy",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "機械学習の精度を高めるには、偏りの少ないデータが欠かせない。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "機械学習で迷惑メールを分類しています。",
+          "romaji": "Kikai gakushuu de meiwaku meeru o bunrui shite imasu.",
+          "hiragana": "きかいがくしゅうでめいわくめーるをぶんるいしています。",
+          "english": "We classify spam emails using machine learning.",
+          "vietnamese": "Chúng tôi phân loại thư rác bằng học máy."
+        }
+      ]
+    },
+    {
+      "id": "JP_21_N1_021",
+      "japanese": "クラウド基盤",
+      "romaji": "kuraudo kiban",
+      "hiragana": "くらうどきばん",
+      "katakana": "",
+      "kanji": "クラウド基盤",
+      "english": "cloud infrastructure",
+      "vietnamese": "hạ tầng đám mây",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "新しいサービスは拡張性の高いクラウド基盤上に構築された。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "クラウド基盤へ移行する計画が進んでいます。",
+          "romaji": "Kuraudo kiban e ikou suru keikaku ga susunde imasu.",
+          "hiragana": "くらうどきばんへいこうするけいかくがすすんでいます。",
+          "english": "The plan to migrate to cloud infrastructure is progressing.",
+          "vietnamese": "Kế hoạch chuyển sang hạ tầng đám mây đang được triển khai."
+        }
+      ]
+    },
+    {
+      "id": "JP_21_N1_022",
+      "japanese": "分散処理",
+      "romaji": "bunsan shori",
+      "hiragana": "ぶんさんしょり",
+      "katakana": "",
+      "kanji": "分散処理",
+      "english": "distributed processing",
+      "vietnamese": "xử lý phân tán",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "大量のデータを効率よく扱うため、分散処理を導入した。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "分散処理によって計算時間を短縮できます。",
+          "romaji": "Bunsan shori ni yotte keisan jikan o tanshuku dekimasu.",
+          "hiragana": "ぶんさんしょりによってけいさんじかんをたんしゅくできます。",
+          "english": "Distributed processing can reduce computation time.",
+          "vietnamese": "Xử lý phân tán có thể rút ngắn thời gian tính toán."
+        }
+      ]
+    },
+    {
+      "id": "JP_21_N1_023",
+      "japanese": "互換性",
+      "romaji": "gokan sei",
+      "hiragana": "ごかんせい",
+      "katakana": "",
+      "kanji": "互換性",
+      "english": "compatibility",
+      "vietnamese": "khả năng tương thích",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "古い機器との互換性を確保するため、仕様を慎重に検討した。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "このソフトは以前の形式との互換性があります。",
+          "romaji": "Kono sofuto wa izen no keishiki to no gokan sei ga arimasu.",
+          "hiragana": "このそふとはいぜんのけいしきとのごかんせいがあります。",
+          "english": "This software is compatible with the previous format.",
+          "vietnamese": "Phần mềm này tương thích với định dạng trước đây."
+        }
+      ]
+    },
+    {
+      "id": "JP_21_N1_024",
+      "japanese": "利用規約",
+      "romaji": "riyou kiyaku",
+      "hiragana": "りようきやく",
+      "katakana": "",
+      "kanji": "利用規約",
+      "english": "terms of service",
+      "vietnamese": "điều khoản sử dụng",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "利用規約に同意する前に、データの取り扱いについて確認した。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "利用規約が改定されたので、内容を読んでください。",
+          "romaji": "Riyou kiyaku ga kaitei sareta node, naiyou o yonde kudasai.",
+          "hiragana": "りようきやくがかいていされたので、ないようをよんでください。",
+          "english": "The terms of service have been revised, so please read them.",
+          "vietnamese": "Điều khoản sử dụng đã được sửa đổi, vui lòng đọc nội dung."
+        }
+      ]
+    },
+    {
+      "id": "JP_21_N1_025",
+      "japanese": "電子署名",
+      "romaji": "denshi shomei",
+      "hiragana": "でんししょめい",
+      "katakana": "",
+      "kanji": "電子署名",
+      "english": "electronic signature",
+      "vietnamese": "chữ ký điện tử",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "電子署名を利用すれば、契約手続きをオンラインで完結できる。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この書類には電子署名が必要です。",
+          "romaji": "Kono shorui ni wa denshi shomei ga hitsuyou desu.",
+          "hiragana": "このしょるいにはでんししょめいがひつようです。",
+          "english": "An electronic signature is required for this document.",
+          "vietnamese": "Tài liệu này cần có chữ ký điện tử."
+        }
+      ]
+    }
+  ]
+}

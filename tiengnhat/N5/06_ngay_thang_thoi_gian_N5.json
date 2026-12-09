@@ -1,0 +1,582 @@
+{
+  "topic_id": 6,
+  "topic": "Ngày tháng và thời gian",
+  "jlpt_level": "N5",
+  "vocabulary": [
+    {
+      "id": "N5_TIME_001",
+      "japanese": "今日",
+      "romaji": "kyou",
+      "hiragana": "きょう",
+      "katakana": "キョウ",
+      "kanji": "今日",
+      "english": "today",
+      "vietnamese": "hôm nay",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Refers to the current day; often used without に.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今日は学校へ行きます。",
+          "romaji": "kyou wa gakkou e ikimasu",
+          "hiragana": "きょうはがっこうへいきます",
+          "english": "I am going to school today.",
+          "vietnamese": "Hôm nay tôi đi học."
+        }
+      ]
+    },
+    {
+      "id": "N5_TIME_002",
+      "japanese": "明日",
+      "romaji": "ashita",
+      "hiragana": "あした",
+      "katakana": "アシタ",
+      "kanji": "明日",
+      "english": "tomorrow",
+      "vietnamese": "ngày mai",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Refers to the day after today.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "明日は友達と会います。",
+          "romaji": "ashita wa tomodachi to aimasu",
+          "hiragana": "あしたはともだちとあいます",
+          "english": "I will meet a friend tomorrow.",
+          "vietnamese": "Ngày mai tôi sẽ gặp bạn."
+        }
+      ]
+    },
+    {
+      "id": "N5_TIME_003",
+      "japanese": "昨日",
+      "romaji": "kinou",
+      "hiragana": "きのう",
+      "katakana": "キノウ",
+      "kanji": "昨日",
+      "english": "yesterday",
+      "vietnamese": "hôm qua",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Refers to the day before today.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "昨日は雨でした。",
+          "romaji": "kinou wa ame deshita",
+          "hiragana": "きのうはあめでした",
+          "english": "It rained yesterday.",
+          "vietnamese": "Hôm qua trời mưa."
+        }
+      ]
+    },
+    {
+      "id": "N5_TIME_004",
+      "japanese": "今",
+      "romaji": "ima",
+      "hiragana": "いま",
+      "katakana": "イマ",
+      "kanji": "今",
+      "english": "now",
+      "vietnamese": "bây giờ",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Often used with です or as an adverbial time expression.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今、何時ですか。",
+          "romaji": "ima nanji desu ka",
+          "hiragana": "いまなんじですか",
+          "english": "What time is it now?",
+          "vietnamese": "Bây giờ là mấy giờ?"
+        }
+      ]
+    },
+    {
+      "id": "N5_TIME_005",
+      "japanese": "朝",
+      "romaji": "asa",
+      "hiragana": "あさ",
+      "katakana": "アサ",
+      "kanji": "朝",
+      "english": "morning",
+      "vietnamese": "buổi sáng",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "General morning period; 朝に is common for a specific routine.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "朝、コーヒーを飲みます。",
+          "romaji": "asa koohii o nomimasu",
+          "hiragana": "あさ、こーひーをのみます",
+          "english": "I drink coffee in the morning.",
+          "vietnamese": "Buổi sáng tôi uống cà phê."
+        }
+      ]
+    },
+    {
+      "id": "N5_TIME_006",
+      "japanese": "昼",
+      "romaji": "hiru",
+      "hiragana": "ひる",
+      "katakana": "ヒル",
+      "kanji": "昼",
+      "english": "noon; daytime",
+      "vietnamese": "buổi trưa; ban ngày",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Can refer to midday or the daytime period.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "昼に一緒に昼ご飯を食べましょう。",
+          "romaji": "hiru ni issho ni hirugohan o tabemashou",
+          "hiragana": "ひるにいっしょにひるごはんをたべましょう",
+          "english": "Let's have lunch together at noon.",
+          "vietnamese": "Trưa nay chúng ta cùng ăn nhé."
+        }
+      ]
+    },
+    {
+      "id": "N5_TIME_007",
+      "japanese": "夜",
+      "romaji": "yoru",
+      "hiragana": "よる",
+      "katakana": "ヨル",
+      "kanji": "夜",
+      "english": "night; evening",
+      "vietnamese": "buổi tối; ban đêm",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "General night/evening period.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "夜は家で本を読みます。",
+          "romaji": "yoru wa ie de hon o yomimasu",
+          "hiragana": "よるはいえでほんをよみます",
+          "english": "I read books at home at night.",
+          "vietnamese": "Buổi tối tôi đọc sách ở nhà."
+        }
+      ]
+    },
+    {
+      "id": "N5_TIME_008",
+      "japanese": "毎日",
+      "romaji": "mainichi",
+      "hiragana": "まいにち",
+      "katakana": "マイニチ",
+      "kanji": "毎日",
+      "english": "every day",
+      "vietnamese": "mỗi ngày",
+      "word_type": "adverb_noun",
+      "jlpt_level": "N5",
+      "usage_note": "Used for daily frequency; normally no に is needed.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "毎日、日本語を勉強しています。",
+          "romaji": "mainichi nihongo o benkyou shite imasu",
+          "hiragana": "まいにちにほんごをべんきょうしています",
+          "english": "I study Japanese every day.",
+          "vietnamese": "Tôi học tiếng Nhật mỗi ngày."
+        }
+      ]
+    },
+    {
+      "id": "N5_TIME_009",
+      "japanese": "毎朝",
+      "romaji": "maiasa",
+      "hiragana": "まいあさ",
+      "katakana": "マイアサ",
+      "kanji": "毎朝",
+      "english": "every morning",
+      "vietnamese": "mỗi sáng",
+      "word_type": "adverb_noun",
+      "jlpt_level": "N5",
+      "usage_note": "Describes an action done each morning.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "毎朝七時に起きます。",
+          "romaji": "maiasa shichiji ni okimasu",
+          "hiragana": "まいあさしちじにおきます",
+          "english": "I get up at seven every morning.",
+          "vietnamese": "Sáng nào tôi cũng thức dậy lúc bảy giờ."
+        }
+      ]
+    },
+    {
+      "id": "N5_TIME_010",
+      "japanese": "毎晩",
+      "romaji": "maiban",
+      "hiragana": "まいばん",
+      "katakana": "マイバン",
+      "kanji": "毎晩",
+      "english": "every night",
+      "vietnamese": "mỗi tối",
+      "word_type": "adverb_noun",
+      "jlpt_level": "N5",
+      "usage_note": "Describes an action done each night.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "毎晩、寝る前に日記を書きます。",
+          "romaji": "maiban neru mae ni nikki o kakimasu",
+          "hiragana": "まいばんねるまえににっきをかきます",
+          "english": "I write in my diary before bed every night.",
+          "vietnamese": "Tối nào tôi cũng viết nhật ký trước khi ngủ."
+        }
+      ]
+    },
+    {
+      "id": "N5_TIME_011",
+      "japanese": "週",
+      "romaji": "shuu",
+      "hiragana": "しゅう",
+      "katakana": "シュウ",
+      "kanji": "週",
+      "english": "week",
+      "vietnamese": "tuần",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Often combined with numbers or frequency words, e.g. 毎週.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "一週間、休みを取りました。",
+          "romaji": "isshuukan yasumi o torimashita",
+          "hiragana": "いっしゅうかんやすみをとりました",
+          "english": "I took a week off.",
+          "vietnamese": "Tôi đã nghỉ một tuần."
+        }
+      ]
+    },
+    {
+      "id": "N5_TIME_012",
+      "japanese": "今週",
+      "romaji": "konshuu",
+      "hiragana": "こんしゅう",
+      "katakana": "コンシュウ",
+      "kanji": "今週",
+      "english": "this week",
+      "vietnamese": "tuần này",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Refers to the current week.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今週は仕事が忙しいです。",
+          "romaji": "konshuu wa shigoto ga isogashii desu",
+          "hiragana": "こんしゅうはしごとがいそがしいです",
+          "english": "I am busy with work this week.",
+          "vietnamese": "Tuần này công việc của tôi bận."
+        }
+      ]
+    },
+    {
+      "id": "N5_TIME_013",
+      "japanese": "来週",
+      "romaji": "raishuu",
+      "hiragana": "らいしゅう",
+      "katakana": "ライシュウ",
+      "kanji": "来週",
+      "english": "next week",
+      "vietnamese": "tuần sau",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Refers to the week after this one.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "来週、京都へ行きます。",
+          "romaji": "raishuu kyouto e ikimasu",
+          "hiragana": "らいしゅうきょうとへいきます",
+          "english": "I will go to Kyoto next week.",
+          "vietnamese": "Tuần sau tôi sẽ đến Kyoto."
+        }
+      ]
+    },
+    {
+      "id": "N5_TIME_014",
+      "japanese": "先週",
+      "romaji": "senshuu",
+      "hiragana": "せんしゅう",
+      "katakana": "センシュウ",
+      "kanji": "先週",
+      "english": "last week",
+      "vietnamese": "tuần trước",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Refers to the week before this one.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "先週、新しい靴を買いました。",
+          "romaji": "senshuu atarashii kutsu o kaimashita",
+          "hiragana": "せんしゅうあたらしいくつをかいました",
+          "english": "I bought new shoes last week.",
+          "vietnamese": "Tuần trước tôi đã mua giày mới."
+        }
+      ]
+    },
+    {
+      "id": "N5_TIME_015",
+      "japanese": "月曜日",
+      "romaji": "getsuyoubi",
+      "hiragana": "げつようび",
+      "katakana": "ゲツヨウビ",
+      "kanji": "月曜日",
+      "english": "Monday",
+      "vietnamese": "thứ Hai",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Day of the week; often followed by に for a scheduled event.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "月曜日にテストがあります。",
+          "romaji": "getsuyoubi ni tesuto ga arimasu",
+          "hiragana": "げつようびにてすとがあります",
+          "english": "There is a test on Monday.",
+          "vietnamese": "Thứ Hai có bài kiểm tra."
+        }
+      ]
+    },
+    {
+      "id": "N5_TIME_016",
+      "japanese": "火曜日",
+      "romaji": "kayoubi",
+      "hiragana": "かようび",
+      "katakana": "カヨウビ",
+      "kanji": "火曜日",
+      "english": "Tuesday",
+      "vietnamese": "thứ Ba",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Day of the week.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "火曜日はアルバイトがあります。",
+          "romaji": "kayoubi wa arubaito ga arimasu",
+          "hiragana": "かようびはあるばいとがあります",
+          "english": "I have a part-time job on Tuesday.",
+          "vietnamese": "Thứ Ba tôi có ca làm thêm."
+        }
+      ]
+    },
+    {
+      "id": "N5_TIME_017",
+      "japanese": "水曜日",
+      "romaji": "suiyoubi",
+      "hiragana": "すいようび",
+      "katakana": "スイヨウビ",
+      "kanji": "水曜日",
+      "english": "Wednesday",
+      "vietnamese": "thứ Tư",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Day of the week.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "水曜日に病院へ行きます。",
+          "romaji": "suiyoubi ni byouin e ikimasu",
+          "hiragana": "すいようびにびょういんへいきます",
+          "english": "I will go to the hospital on Wednesday.",
+          "vietnamese": "Thứ Tư tôi sẽ đến bệnh viện."
+        }
+      ]
+    },
+    {
+      "id": "N5_TIME_018",
+      "japanese": "木曜日",
+      "romaji": "mokuyoubi",
+      "hiragana": "もくようび",
+      "katakana": "モクヨウビ",
+      "kanji": "木曜日",
+      "english": "Thursday",
+      "vietnamese": "thứ Năm",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Day of the week.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "木曜日の午後は暇です。",
+          "romaji": "mokuyoubi no gogo wa hima desu",
+          "hiragana": "もくようびのごごはひまです",
+          "english": "I am free on Thursday afternoon.",
+          "vietnamese": "Chiều thứ Năm tôi rảnh."
+        }
+      ]
+    },
+    {
+      "id": "N5_TIME_019",
+      "japanese": "金曜日",
+      "romaji": "kinyoubi",
+      "hiragana": "きんようび",
+      "katakana": "キンヨウビ",
+      "kanji": "金曜日",
+      "english": "Friday",
+      "vietnamese": "thứ Sáu",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Day of the week.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "金曜日に映画を見ませんか。",
+          "romaji": "kinyoubi ni eiga o mimasen ka",
+          "hiragana": "きんようびにえいがをみませんか",
+          "english": "Would you like to watch a movie on Friday?",
+          "vietnamese": "Thứ Sáu đi xem phim nhé?"
+        }
+      ]
+    },
+    {
+      "id": "N5_TIME_020",
+      "japanese": "土曜日",
+      "romaji": "doyoubi",
+      "hiragana": "どようび",
+      "katakana": "ドヨウビ",
+      "kanji": "土曜日",
+      "english": "Saturday",
+      "vietnamese": "thứ Bảy",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Day of the week.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "土曜日は部屋を掃除します。",
+          "romaji": "doyoubi wa heya o souji shimasu",
+          "hiragana": "どようびはへやをそうじします",
+          "english": "I clean my room on Saturday.",
+          "vietnamese": "Thứ Bảy tôi dọn phòng."
+        }
+      ]
+    },
+    {
+      "id": "N5_TIME_021",
+      "japanese": "日曜日",
+      "romaji": "nichiyoubi",
+      "hiragana": "にちようび",
+      "katakana": "ニチヨウビ",
+      "kanji": "日曜日",
+      "english": "Sunday",
+      "vietnamese": "Chủ nhật",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Day of the week.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "日曜日は家族と過ごします。",
+          "romaji": "nichiyoubi wa kazoku to sugoshimasu",
+          "hiragana": "にちようびはかぞくとすごします",
+          "english": "I spend Sunday with my family.",
+          "vietnamese": "Chủ nhật tôi dành thời gian bên gia đình."
+        }
+      ]
+    },
+    {
+      "id": "N5_TIME_022",
+      "japanese": "月",
+      "romaji": "tsuki",
+      "hiragana": "つき",
+      "katakana": "ツキ",
+      "kanji": "月",
+      "english": "month; moon",
+      "vietnamese": "tháng; mặt trăng",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "月 can mean month in compounds and moon as a standalone noun.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "来月、日本へ行きます。",
+          "romaji": "raigetsu nihon e ikimasu",
+          "hiragana": "らいげつにほんへいきます",
+          "english": "I will go to Japan next month.",
+          "vietnamese": "Tháng sau tôi sẽ đi Nhật."
+        }
+      ]
+    },
+    {
+      "id": "N5_TIME_023",
+      "japanese": "年",
+      "romaji": "toshi",
+      "hiragana": "とし",
+      "katakana": "トシ",
+      "kanji": "年",
+      "english": "year; age",
+      "vietnamese": "năm; tuổi",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "年 is read とし in general use; ねん in many compounds and dates.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今年は日本語を頑張ります。",
+          "romaji": "kotoshi wa nihongo o ganbarimasu",
+          "hiragana": "ことしはにほんごをがんばります",
+          "english": "I will work hard on Japanese this year.",
+          "vietnamese": "Năm nay tôi sẽ cố gắng học tiếng Nhật."
+        }
+      ]
+    },
+    {
+      "id": "N5_TIME_024",
+      "japanese": "時",
+      "romaji": "ji",
+      "hiragana": "じ",
+      "katakana": "ジ",
+      "kanji": "時",
+      "english": "o'clock; hour",
+      "vietnamese": "giờ",
+      "word_type": "suffix_counter",
+      "jlpt_level": "N5",
+      "usage_note": "Attached to a number to tell clock time; readings vary for some hours.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "会議は十時に始まります。",
+          "romaji": "kaigi wa juuji ni hajimarimasu",
+          "hiragana": "かいぎはじゅうじにはじまります",
+          "english": "The meeting starts at ten o'clock.",
+          "vietnamese": "Cuộc họp bắt đầu lúc mười giờ."
+        }
+      ]
+    },
+    {
+      "id": "N5_TIME_025",
+      "japanese": "分",
+      "romaji": "fun",
+      "hiragana": "ふん",
+      "katakana": "フン",
+      "kanji": "分",
+      "english": "minute",
+      "vietnamese": "phút",
+      "word_type": "suffix_counter",
+      "jlpt_level": "N5",
+      "usage_note": "Counter for minutes; pronunciation changes for 1, 3, 4, 6, 8, and 10 minutes.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "駅まで十分かかります。",
+          "romaji": "eki made juppun kakarimasu",
+          "hiragana": "えきまでじゅっぷんかかります",
+          "english": "It takes ten minutes to the station.",
+          "vietnamese": "Đến ga mất mười phút."
+        }
+      ]
+    }
+  ]
+}

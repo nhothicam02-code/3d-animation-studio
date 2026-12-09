@@ -1,0 +1,784 @@
+{
+  "topic_number": 28,
+  "topic": "So sánh và miêu tả",
+  "topic_slug": "so_sanh_mieu_ta",
+  "jlpt_level": "N5",
+  "vocabulary_count": 25,
+  "vocabulary": [
+    {
+      "id": "N5-28-001",
+      "japanese": "大きい",
+      "romaji": "ookii",
+      "hiragana": "おおきい",
+      "katakana": "オオキイ",
+      "kanji": "大きい",
+      "english": "big; large",
+      "vietnamese": "to; lớn",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "大きい＋danh từ: 大きい家 (ngôi nhà lớn).",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この家は大きいですか。",
+          "romaji": "kono ie wa ookii desu ka",
+          "hiragana": "このいえはおおきいですか。",
+          "english": "Is this house big?",
+          "vietnamese": "Ngôi nhà này có lớn không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、とても大きいです。",
+          "romaji": "hai, totemo ookii desu",
+          "hiragana": "はい、とてもおおきいです。",
+          "english": "Yes, it's very big.",
+          "vietnamese": "Có, rất lớn."
+        }
+      ]
+    },
+    {
+      "id": "N5-28-002",
+      "japanese": "小さい",
+      "romaji": "chiisai",
+      "hiragana": "ちいさい",
+      "katakana": "チイサイ",
+      "kanji": "小さい",
+      "english": "small; little",
+      "vietnamese": "nhỏ; bé",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "小さい thường đứng trước danh từ hoặc làm vị ngữ.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この犬は小さいですね。",
+          "romaji": "kono inu wa chiisai desu ne",
+          "hiragana": "このいぬはちいさいですね。",
+          "english": "This dog is small, isn't it?",
+          "vietnamese": "Con chó này nhỏ nhỉ."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、まだ子どもです。",
+          "romaji": "hai, mada kodomo desu",
+          "hiragana": "はい、まだこどもです。",
+          "english": "Yes, it's still a puppy.",
+          "vietnamese": "Ừ, nó vẫn còn nhỏ."
+        }
+      ]
+    },
+    {
+      "id": "N5-28-003",
+      "japanese": "高い",
+      "romaji": "takai",
+      "hiragana": "たかい",
+      "katakana": "タカイ",
+      "kanji": "高い",
+      "english": "high; tall; expensive",
+      "vietnamese": "cao; đắt",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "高い có thể chỉ chiều cao, độ cao hoặc giá cả.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "このビルは高いですね。",
+          "romaji": "kono biru wa takai desu ne",
+          "hiragana": "このビルはたかいですね。",
+          "english": "This building is tall.",
+          "vietnamese": "Tòa nhà này cao nhỉ."
+        },
+        {
+          "speaker": "B",
+          "japanese": "町で一番高いです。",
+          "romaji": "machi de ichiban takai desu",
+          "hiragana": "まちでいちばんたかいです。",
+          "english": "It's the tallest in town.",
+          "vietnamese": "Nó cao nhất thị trấn."
+        }
+      ]
+    },
+    {
+      "id": "N5-28-004",
+      "japanese": "安い",
+      "romaji": "yasui",
+      "hiragana": "やすい",
+      "katakana": "ヤスイ",
+      "kanji": "安い",
+      "english": "cheap; inexpensive",
+      "vietnamese": "rẻ",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "安い dùng để nhận xét giá thấp.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この店の野菜は安いですか。",
+          "romaji": "kono mise no yasai wa yasui desu ka",
+          "hiragana": "このみせのやさいはやすいですか。",
+          "english": "Are the vegetables at this shop cheap?",
+          "vietnamese": "Rau ở cửa hàng này có rẻ không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、あの店より安いです。",
+          "romaji": "hai, ano mise yori yasui desu",
+          "hiragana": "はい、あのみせよりやすいです。",
+          "english": "Yes, they're cheaper than that shop.",
+          "vietnamese": "Có, rẻ hơn cửa hàng kia."
+        }
+      ]
+    },
+    {
+      "id": "N5-28-005",
+      "japanese": "長い",
+      "romaji": "nagai",
+      "hiragana": "ながい",
+      "katakana": "ナガイ",
+      "kanji": "長い",
+      "english": "long",
+      "vietnamese": "dài; lâu",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "長い chỉ độ dài hoặc khoảng thời gian.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この道は長いですか。",
+          "romaji": "kono michi wa nagai desu ka",
+          "hiragana": "このみちはながいですか。",
+          "english": "Is this road long?",
+          "vietnamese": "Con đường này có dài không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、駅まで長いです。",
+          "romaji": "hai, eki made nagai desu",
+          "hiragana": "はい、えきまでながいです。",
+          "english": "Yes, it's a long way to the station.",
+          "vietnamese": "Có, đường đến ga khá dài."
+        }
+      ]
+    },
+    {
+      "id": "N5-28-006",
+      "japanese": "短い",
+      "romaji": "mijikai",
+      "hiragana": "みじかい",
+      "katakana": "ミジカイ",
+      "kanji": "短い",
+      "english": "short",
+      "vietnamese": "ngắn",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "短い là tính từ đuôi い, trái nghĩa với 長い.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "休みは短いですね。",
+          "romaji": "yasumi wa mijikai desu ne",
+          "hiragana": "やすみはみじかいですね。",
+          "english": "The break is short, isn't it?",
+          "vietnamese": "Kỳ nghỉ ngắn nhỉ."
+        },
+        {
+          "speaker": "B",
+          "japanese": "ええ、三日だけです。",
+          "romaji": "ee, mikka dake desu",
+          "hiragana": "ええ、みっかだけです。",
+          "english": "Yes, it's only three days.",
+          "vietnamese": "Ừ, chỉ có ba ngày."
+        }
+      ]
+    },
+    {
+      "id": "N5-28-007",
+      "japanese": "新しい",
+      "romaji": "atarashii",
+      "hiragana": "あたらしい",
+      "katakana": "アタラシイ",
+      "kanji": "新しい",
+      "english": "new",
+      "vietnamese": "mới",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "新しい dùng cho vật, thông tin hoặc trải nghiệm mới.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "新しいかばんを買いましたか。",
+          "romaji": "atarashii kaban o kaimashita ka",
+          "hiragana": "あたらしいかばんをかいましたか。",
+          "english": "Did you buy a new bag?",
+          "vietnamese": "Bạn đã mua túi mới à?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、昨日買いました。",
+          "romaji": "hai, kinou kaimashita",
+          "hiragana": "はい、きのうかいました。",
+          "english": "Yes, I bought it yesterday.",
+          "vietnamese": "Ừ, tôi mua hôm qua."
+        }
+      ]
+    },
+    {
+      "id": "N5-28-008",
+      "japanese": "古い",
+      "romaji": "furui",
+      "hiragana": "ふるい",
+      "katakana": "フルイ",
+      "kanji": "古い",
+      "english": "old; aged",
+      "vietnamese": "cũ; xưa",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "古い thường miêu tả đồ vật, tòa nhà hoặc phong tục đã lâu đời.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この時計は古いですか。",
+          "romaji": "kono tokei wa furui desu ka",
+          "hiragana": "このとけいはふるいですか。",
+          "english": "Is this clock old?",
+          "vietnamese": "Chiếc đồng hồ này cũ à?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、父の時計です。",
+          "romaji": "hai, chichi no tokei desu",
+          "hiragana": "はい、ちちのとけいです。",
+          "english": "Yes, it's my father's clock.",
+          "vietnamese": "Ừ, đồng hồ của bố tôi."
+        }
+      ]
+    },
+    {
+      "id": "N5-28-009",
+      "japanese": "暑い",
+      "romaji": "atsui",
+      "hiragana": "あつい",
+      "katakana": "アツイ",
+      "kanji": "暑い",
+      "english": "hot (weather)",
+      "vietnamese": "nóng (thời tiết)",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "暑い dùng cho thời tiết và không khí nóng.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今日は暑いですね。",
+          "romaji": "kyou wa atsui desu ne",
+          "hiragana": "きょうはあついですね。",
+          "english": "It's hot today, isn't it?",
+          "vietnamese": "Hôm nay nóng nhỉ."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、夏みたいです。",
+          "romaji": "hai, natsu mitai desu",
+          "hiragana": "はい、なつみたいです。",
+          "english": "Yes, it feels like summer.",
+          "vietnamese": "Ừ, cứ như mùa hè vậy."
+        }
+      ]
+    },
+    {
+      "id": "N5-28-010",
+      "japanese": "寒い",
+      "romaji": "samui",
+      "hiragana": "さむい",
+      "katakana": "サムイ",
+      "kanji": "寒い",
+      "english": "cold (weather)",
+      "vietnamese": "lạnh (thời tiết)",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "寒い dùng cho thời tiết; 寒い日 là ngày lạnh.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "外は寒いですか。",
+          "romaji": "soto wa samui desu ka",
+          "hiragana": "そとはさむいですか。",
+          "english": "Is it cold outside?",
+          "vietnamese": "Bên ngoài lạnh không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、コートが必要です。",
+          "romaji": "hai, kooto ga hitsuyou desu",
+          "hiragana": "はい、コートがひつようです。",
+          "english": "Yes, you need a coat.",
+          "vietnamese": "Có, cần áo khoác đấy."
+        }
+      ]
+    },
+    {
+      "id": "N5-28-011",
+      "japanese": "熱い",
+      "romaji": "atsui",
+      "hiragana": "あつい",
+      "katakana": "アツイ",
+      "kanji": "熱い",
+      "english": "hot (to the touch)",
+      "vietnamese": "nóng (nhiệt độ vật)",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "熱い dùng cho đồ vật hoặc chất lỏng có nhiệt độ cao.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "このお茶は熱いですか。",
+          "romaji": "kono ocha wa atsui desu ka",
+          "hiragana": "このおちゃはあついですか。",
+          "english": "Is this tea hot?",
+          "vietnamese": "Trà này nóng không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、気をつけてください。",
+          "romaji": "hai, ki o tsukete kudasai",
+          "hiragana": "はい、きをつけてください。",
+          "english": "Yes, please be careful.",
+          "vietnamese": "Có, hãy cẩn thận."
+        }
+      ]
+    },
+    {
+      "id": "N5-28-012",
+      "japanese": "冷たい",
+      "romaji": "tsumetai",
+      "hiragana": "つめたい",
+      "katakana": "ツメタイ",
+      "kanji": "冷たい",
+      "english": "cold; cool (to touch)",
+      "vietnamese": "lạnh; mát (khi chạm)",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "冷たい thường miêu tả đồ uống, nước hoặc vật lạnh khi chạm.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "水は冷たいですか。",
+          "romaji": "mizu wa tsumetai desu ka",
+          "hiragana": "みずはつめたいですか。",
+          "english": "Is the water cold?",
+          "vietnamese": "Nước lạnh không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、とても冷たいです。",
+          "romaji": "hai, totemo tsumetai desu",
+          "hiragana": "はい、とてもつめたいです。",
+          "english": "Yes, it's very cold.",
+          "vietnamese": "Có, rất lạnh."
+        }
+      ]
+    },
+    {
+      "id": "N5-28-013",
+      "japanese": "速い",
+      "romaji": "hayai",
+      "hiragana": "はやい",
+      "katakana": "ハヤイ",
+      "kanji": "速い",
+      "english": "fast; quick",
+      "vietnamese": "nhanh (tốc độ)",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "速い nhấn mạnh tốc độ; khác với 早い (sớm).",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この電車は速いですか。",
+          "romaji": "kono densha wa hayai desu ka",
+          "hiragana": "このでんしゃははやいですか。",
+          "english": "Is this train fast?",
+          "vietnamese": "Tàu này chạy nhanh không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、すぐ着きます。",
+          "romaji": "hai, sugu tsukimasu",
+          "hiragana": "はい、すぐつきます。",
+          "english": "Yes, we'll arrive soon.",
+          "vietnamese": "Có, chúng ta sẽ đến nhanh thôi."
+        }
+      ]
+    },
+    {
+      "id": "N5-28-014",
+      "japanese": "遅い",
+      "romaji": "osoi",
+      "hiragana": "おそい",
+      "katakana": "オソイ",
+      "kanji": "遅い",
+      "english": "slow; late",
+      "vietnamese": "chậm; muộn",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "遅い có thể chỉ tốc độ chậm hoặc thời điểm muộn.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "歩くのが遅いですか。",
+          "romaji": "aruku no ga osoi desu ka",
+          "hiragana": "あるくのがおそいですか。",
+          "english": "Do you walk slowly?",
+          "vietnamese": "Bạn đi bộ chậm à?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "いいえ、普通です。",
+          "romaji": "iie, futsuu desu",
+          "hiragana": "いいえ、ふつうです。",
+          "english": "No, at a normal pace.",
+          "vietnamese": "Không, bình thường thôi."
+        }
+      ]
+    },
+    {
+      "id": "N5-28-015",
+      "japanese": "重い",
+      "romaji": "omoi",
+      "hiragana": "おもい",
+      "katakana": "オモイ",
+      "kanji": "重い",
+      "english": "heavy",
+      "vietnamese": "nặng",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "重い dùng để miêu tả trọng lượng lớn.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この箱は重いですか。",
+          "romaji": "kono hako wa omoi desu ka",
+          "hiragana": "このはこはおもいですか。",
+          "english": "Is this box heavy?",
+          "vietnamese": "Cái hộp này nặng không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、一人では無理です。",
+          "romaji": "hai, hitori de wa muri desu",
+          "hiragana": "はい、ひとりではむりです。",
+          "english": "Yes, it's too much for one person.",
+          "vietnamese": "Có, một người thì không mang nổi."
+        }
+      ]
+    },
+    {
+      "id": "N5-28-016",
+      "japanese": "軽い",
+      "romaji": "karui",
+      "hiragana": "かるい",
+      "katakana": "カルイ",
+      "kanji": "軽い",
+      "english": "light (weight)",
+      "vietnamese": "nhẹ",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "軽い thường nói về trọng lượng nhẹ hoặc cảm giác không nặng.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "このバッグは軽いですね。",
+          "romaji": "kono baggu wa karui desu ne",
+          "hiragana": "このバッグはかるいですね。",
+          "english": "This bag is light.",
+          "vietnamese": "Chiếc túi này nhẹ nhỉ."
+        },
+        {
+          "speaker": "B",
+          "japanese": "ええ、持ちやすいです。",
+          "romaji": "ee, mochiyasui desu",
+          "hiragana": "ええ、もちやすいです。",
+          "english": "Yes, it's easy to carry.",
+          "vietnamese": "Ừ, dễ mang lắm."
+        }
+      ]
+    },
+    {
+      "id": "N5-28-017",
+      "japanese": "近い",
+      "romaji": "chikai",
+      "hiragana": "ちかい",
+      "katakana": "チカイ",
+      "kanji": "近い",
+      "english": "near; close",
+      "vietnamese": "gần",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "近い thường đi với に: 駅に近い (gần nhà ga).",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "学校はここから近いですか。",
+          "romaji": "gakkou wa koko kara chikai desu ka",
+          "hiragana": "がっこうはここからちかいですか。",
+          "english": "Is the school near here?",
+          "vietnamese": "Trường học có gần đây không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、歩いて五分です。",
+          "romaji": "hai, aruite gofun desu",
+          "hiragana": "はい、あるいてごふんです。",
+          "english": "Yes, it's a five-minute walk.",
+          "vietnamese": "Có, đi bộ mất năm phút."
+        }
+      ]
+    },
+    {
+      "id": "N5-28-018",
+      "japanese": "遠い",
+      "romaji": "tooi",
+      "hiragana": "とおい",
+      "katakana": "トオイ",
+      "kanji": "遠い",
+      "english": "far; distant",
+      "vietnamese": "xa",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "遠い chỉ khoảng cách xa.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "海はここから遠いですか。",
+          "romaji": "umi wa koko kara tooi desu ka",
+          "hiragana": "うみはここからとおいですか。",
+          "english": "Is the sea far from here?",
+          "vietnamese": "Biển có xa đây không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "いいえ、車で十分です。",
+          "romaji": "iie, kuruma de juppun desu",
+          "hiragana": "いいえ、くるまでじゅっぷんです。",
+          "english": "No, it's ten minutes by car.",
+          "vietnamese": "Không, đi ô tô mất mười phút."
+        }
+      ]
+    },
+    {
+      "id": "N5-28-019",
+      "japanese": "広い",
+      "romaji": "hiroi",
+      "hiragana": "ひろい",
+      "katakana": "ヒロイ",
+      "kanji": "広い",
+      "english": "wide; spacious",
+      "vietnamese": "rộng; rộng rãi",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "広い dùng cho không gian, căn phòng hoặc khu vực rộng.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "新しい部屋は広いですか。",
+          "romaji": "atarashii heya wa hiroi desu ka",
+          "hiragana": "あたらしいへやはひろいですか。",
+          "english": "Is the new room spacious?",
+          "vietnamese": "Phòng mới có rộng không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、前の部屋より広いです。",
+          "romaji": "hai, mae no heya yori hiroi desu",
+          "hiragana": "はい、まえのへやよりひろいです。",
+          "english": "Yes, it's bigger than the previous room.",
+          "vietnamese": "Có, rộng hơn phòng trước."
+        }
+      ]
+    },
+    {
+      "id": "N5-28-020",
+      "japanese": "狭い",
+      "romaji": "semai",
+      "hiragana": "せまい",
+      "katakana": "セマイ",
+      "kanji": "狭い",
+      "english": "narrow; cramped",
+      "vietnamese": "hẹp; chật",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "狭い là trái nghĩa của 広い.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この道は狭いですね。",
+          "romaji": "kono michi wa semai desu ne",
+          "hiragana": "このみちはせまいですね。",
+          "english": "This road is narrow.",
+          "vietnamese": "Con đường này hẹp nhỉ."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、車に気をつけて。",
+          "romaji": "hai, kuruma ni ki o tsukete",
+          "hiragana": "はい、くるまにきをつけて。",
+          "english": "Yes, watch out for cars.",
+          "vietnamese": "Ừ, hãy chú ý xe cộ."
+        }
+      ]
+    },
+    {
+      "id": "N5-28-021",
+      "japanese": "明るい",
+      "romaji": "akarui",
+      "hiragana": "あかるい",
+      "katakana": "アカルイ",
+      "kanji": "明るい",
+      "english": "bright; cheerful",
+      "vietnamese": "sáng; vui vẻ",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "明るい có thể miêu tả ánh sáng hoặc tính cách vui vẻ.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この部屋は明るいですね。",
+          "romaji": "kono heya wa akarui desu ne",
+          "hiragana": "このへやはあかるいですね。",
+          "english": "This room is bright.",
+          "vietnamese": "Căn phòng này sáng nhỉ."
+        },
+        {
+          "speaker": "B",
+          "japanese": "窓が大きいからです。",
+          "romaji": "mado ga ookii kara desu",
+          "hiragana": "まどがおおきいからです。",
+          "english": "That's because the window is big.",
+          "vietnamese": "Vì cửa sổ lớn đấy."
+        }
+      ]
+    },
+    {
+      "id": "N5-28-022",
+      "japanese": "暗い",
+      "romaji": "kurai",
+      "hiragana": "くらい",
+      "katakana": "クライ",
+      "kanji": "暗い",
+      "english": "dark; dim",
+      "vietnamese": "tối; thiếu sáng",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "暗い miêu tả nơi thiếu ánh sáng.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この道は夜、暗いですか。",
+          "romaji": "kono michi wa yoru, kurai desu ka",
+          "hiragana": "このみちはよる、くらいですか。",
+          "english": "Is this road dark at night?",
+          "vietnamese": "Con đường này buổi tối có tối không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、明かりが少ないです。",
+          "romaji": "hai, akari ga sukunai desu",
+          "hiragana": "はい、あかりがすくないです。",
+          "english": "Yes, there are few lights.",
+          "vietnamese": "Có, ít đèn lắm."
+        }
+      ]
+    },
+    {
+      "id": "N5-28-023",
+      "japanese": "強い",
+      "romaji": "tsuyoi",
+      "hiragana": "つよい",
+      "katakana": "ツヨイ",
+      "kanji": "強い",
+      "english": "strong",
+      "vietnamese": "mạnh; khỏe",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "強い dùng cho sức mạnh, gió hoặc mức độ tác động.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今日は風が強いですね。",
+          "romaji": "kyou wa kaze ga tsuyoi desu ne",
+          "hiragana": "きょうはかぜがつよいですね。",
+          "english": "The wind is strong today.",
+          "vietnamese": "Hôm nay gió mạnh nhỉ."
+        },
+        {
+          "speaker": "B",
+          "japanese": "窓を閉めましょう。",
+          "romaji": "mado o shimemashou",
+          "hiragana": "まどをしめましょう。",
+          "english": "Let's close the window.",
+          "vietnamese": "Chúng ta đóng cửa sổ nhé."
+        }
+      ]
+    },
+    {
+      "id": "N5-28-024",
+      "japanese": "弱い",
+      "romaji": "yowai",
+      "hiragana": "よわい",
+      "katakana": "ヨワイ",
+      "kanji": "弱い",
+      "english": "weak",
+      "vietnamese": "yếu",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "弱い là trái nghĩa của 強い; có thể nói về sức lực hoặc tín hiệu.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この電波は弱いですか。",
+          "romaji": "kono denpa wa yowai desu ka",
+          "hiragana": "このでんぱはよわいですか。",
+          "english": "Is this signal weak?",
+          "vietnamese": "Tín hiệu này yếu à?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、外のほうがいいです。",
+          "romaji": "hai, soto no hou ga ii desu",
+          "hiragana": "はい、そとのほうがいいです。",
+          "english": "Yes, it's better outside.",
+          "vietnamese": "Ừ, ra ngoài thì tốt hơn."
+        }
+      ]
+    },
+    {
+      "id": "N5-28-025",
+      "japanese": "便利",
+      "romaji": "benri",
+      "hiragana": "べんり",
+      "katakana": "ベンリ",
+      "kanji": "便利",
+      "english": "convenient",
+      "vietnamese": "tiện lợi",
+      "word_type": "na-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "便利 là tính từ な: 便利な道具; vị ngữ: とても便利です.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "このアプリは便利ですか。",
+          "romaji": "kono apuri wa benri desu ka",
+          "hiragana": "このアプリはべんりですか。",
+          "english": "Is this app useful?",
+          "vietnamese": "Ứng dụng này có tiện không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、毎日使っています。",
+          "romaji": "hai, mainichi tsukatte imasu",
+          "hiragana": "はい、まいにちつかっています。",
+          "english": "Yes, I use it every day.",
+          "vietnamese": "Có, tôi dùng mỗi ngày."
+        }
+      ]
+    }
+  ]
+}

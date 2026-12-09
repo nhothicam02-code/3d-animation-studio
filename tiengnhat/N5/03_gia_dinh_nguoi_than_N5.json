@@ -1,0 +1,582 @@
+{
+  "topic_id": 3,
+  "topic": "Gia đình và người thân",
+  "jlpt_level": "N5",
+  "vocabulary": [
+    {
+      "id": "N5_FAMILY_001",
+      "japanese": "父",
+      "romaji": "chichi",
+      "hiragana": "ちち",
+      "katakana": "チチ",
+      "kanji": "父",
+      "english": "father",
+      "vietnamese": "bố",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Used for one's own father when speaking to others.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "父は毎朝六時に起きます。",
+          "romaji": "chichi wa maiasa rokuji ni okimasu",
+          "hiragana": "ちちはまいあさろくじにおきます",
+          "english": "father",
+          "vietnamese": "bố"
+        }
+      ]
+    },
+    {
+      "id": "N5_FAMILY_002",
+      "japanese": "母",
+      "romaji": "haha",
+      "hiragana": "はは",
+      "katakana": "ハハ",
+      "kanji": "母",
+      "english": "mother",
+      "vietnamese": "mẹ",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Used for one's own mother when speaking to others.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "母は料理がとても上手です。",
+          "romaji": "haha wa ryouri ga totemo jouzu desu",
+          "hiragana": "はははりょうりがとてもじょうずです",
+          "english": "mother",
+          "vietnamese": "mẹ"
+        }
+      ]
+    },
+    {
+      "id": "N5_FAMILY_003",
+      "japanese": "お父さん",
+      "romaji": "otousan",
+      "hiragana": "おとうさん",
+      "katakana": "オトウサン",
+      "kanji": "父",
+      "english": "father; someone's dad",
+      "vietnamese": "bố; cha",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Polite or familiar way to refer to another person's father, or address one's own father.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "お父さんはお元気ですか。",
+          "romaji": "otousan wa ogenki desu ka",
+          "hiragana": "おとうさんはおげんきですか",
+          "english": "father; someone's dad",
+          "vietnamese": "bố; cha"
+        }
+      ]
+    },
+    {
+      "id": "N5_FAMILY_004",
+      "japanese": "お母さん",
+      "romaji": "okaasan",
+      "hiragana": "おかあさん",
+      "katakana": "オカアサン",
+      "kanji": "母",
+      "english": "mother; someone's mom",
+      "vietnamese": "mẹ",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Polite or familiar way to refer to another person's mother, or address one's own mother.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "お母さんによろしくお伝えください。",
+          "romaji": "okaasan ni yoroshiku otsutae kudasai",
+          "hiragana": "おかあさんによろしくおつたえください",
+          "english": "mother; someone's mom",
+          "vietnamese": "mẹ"
+        }
+      ]
+    },
+    {
+      "id": "N5_FAMILY_005",
+      "japanese": "両親",
+      "romaji": "ryoushin",
+      "hiragana": "りょうしん",
+      "katakana": "リョウシン",
+      "kanji": "両親",
+      "english": "parents",
+      "vietnamese": "bố mẹ; cha mẹ",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Refers to both parents together.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "夏休みに両親に会いに帰ります。",
+          "romaji": "natsuyasumi ni ryoushin ni ai ni kaerimasu",
+          "hiragana": "なつやすみにりょうしんにあいにかえります",
+          "english": "parents",
+          "vietnamese": "bố mẹ; cha mẹ"
+        }
+      ]
+    },
+    {
+      "id": "N5_FAMILY_006",
+      "japanese": "兄",
+      "romaji": "ani",
+      "hiragana": "あに",
+      "katakana": "アニ",
+      "kanji": "兄",
+      "english": "older brother",
+      "vietnamese": "anh trai",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Used for one's own older brother when speaking to others.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "兄は大学で経済を勉強しています。",
+          "romaji": "ani wa daigaku de keizai o benkyou shite imasu",
+          "hiragana": "あにはだいがくでけいざいをべんきょうしています",
+          "english": "older brother",
+          "vietnamese": "anh trai"
+        }
+      ]
+    },
+    {
+      "id": "N5_FAMILY_007",
+      "japanese": "姉",
+      "romaji": "ane",
+      "hiragana": "あね",
+      "katakana": "アネ",
+      "kanji": "姉",
+      "english": "older sister",
+      "vietnamese": "chị gái",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Used for one's own older sister when speaking to others.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "姉は東京で働いています。",
+          "romaji": "ane wa toukyou de hataraite imasu",
+          "hiragana": "あねはとうきょうではたらいています",
+          "english": "older sister",
+          "vietnamese": "chị gái"
+        }
+      ]
+    },
+    {
+      "id": "N5_FAMILY_008",
+      "japanese": "弟",
+      "romaji": "otouto",
+      "hiragana": "おとうと",
+      "katakana": "オトウト",
+      "kanji": "弟",
+      "english": "younger brother",
+      "vietnamese": "em trai",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Used for one's own younger brother.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "弟はまだ中学生です。",
+          "romaji": "otouto wa mada chuugakusei desu",
+          "hiragana": "おとうとはまだちゅうがくせいです",
+          "english": "younger brother",
+          "vietnamese": "em trai"
+        }
+      ]
+    },
+    {
+      "id": "N5_FAMILY_009",
+      "japanese": "妹",
+      "romaji": "imouto",
+      "hiragana": "いもうと",
+      "katakana": "イモウト",
+      "kanji": "妹",
+      "english": "younger sister",
+      "vietnamese": "em gái",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Used for one's own younger sister.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "妹はピアノを習っています。",
+          "romaji": "imouto wa piano o naratte imasu",
+          "hiragana": "いもうとはぴあのをならっています",
+          "english": "younger sister",
+          "vietnamese": "em gái"
+        }
+      ]
+    },
+    {
+      "id": "N5_FAMILY_010",
+      "japanese": "兄弟",
+      "romaji": "kyoudai",
+      "hiragana": "きょうだい",
+      "katakana": "キョウダイ",
+      "kanji": "兄弟",
+      "english": "siblings; brothers",
+      "vietnamese": "anh chị em",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Often used generally for siblings; context clarifies gender.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "兄弟は何人いますか。",
+          "romaji": "kyoudai wa nan'nin imasu ka",
+          "hiragana": "きょうだいはなんにんいますか",
+          "english": "siblings; brothers",
+          "vietnamese": "anh chị em"
+        }
+      ]
+    },
+    {
+      "id": "N5_FAMILY_011",
+      "japanese": "姉妹",
+      "romaji": "shimai",
+      "hiragana": "しまい",
+      "katakana": "シマイ",
+      "kanji": "姉妹",
+      "english": "sisters",
+      "vietnamese": "chị em gái",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Specifically refers to sisters.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "あの二人は姉妹です。",
+          "romaji": "ano futari wa shimai desu",
+          "hiragana": "あのふたりはしまいです",
+          "english": "sisters",
+          "vietnamese": "chị em gái"
+        }
+      ]
+    },
+    {
+      "id": "N5_FAMILY_012",
+      "japanese": "祖父",
+      "romaji": "sofu",
+      "hiragana": "そふ",
+      "katakana": "ソフ",
+      "kanji": "祖父",
+      "english": "grandfather",
+      "vietnamese": "ông",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Used for one's own grandfather when speaking to others.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "祖父は毎日公園を散歩します。",
+          "romaji": "sofu wa mainichi kouen o sanpo shimasu",
+          "hiragana": "そふはまいにちこうえんをさんぽします",
+          "english": "grandfather",
+          "vietnamese": "ông"
+        }
+      ]
+    },
+    {
+      "id": "N5_FAMILY_013",
+      "japanese": "祖母",
+      "romaji": "sobo",
+      "hiragana": "そぼ",
+      "katakana": "ソボ",
+      "kanji": "祖母",
+      "english": "grandmother",
+      "vietnamese": "bà",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Used for one's own grandmother when speaking to others.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "祖母は花を育てるのが好きです。",
+          "romaji": "sobo wa hana o sodateru no ga suki desu",
+          "hiragana": "そぼははなをそだてるのがすきです",
+          "english": "grandmother",
+          "vietnamese": "bà"
+        }
+      ]
+    },
+    {
+      "id": "N5_FAMILY_014",
+      "japanese": "おじいさん",
+      "romaji": "ojiisan",
+      "hiragana": "おじいさん",
+      "katakana": "オジイサン",
+      "kanji": "祖父",
+      "english": "grandfather; elderly man",
+      "vietnamese": "ông; cụ ông",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Polite or familiar reference to another person's grandfather or an elderly man.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "おじいさんはお元気そうですね。",
+          "romaji": "ojiisan wa ogenki sou desu ne",
+          "hiragana": "おじいさんはおげんきそうですね",
+          "english": "grandfather; elderly man",
+          "vietnamese": "ông; cụ ông"
+        }
+      ]
+    },
+    {
+      "id": "N5_FAMILY_015",
+      "japanese": "おばあさん",
+      "romaji": "obaasan",
+      "hiragana": "おばあさん",
+      "katakana": "オバアサン",
+      "kanji": "祖母",
+      "english": "grandmother; elderly woman",
+      "vietnamese": "bà; cụ bà",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Polite or familiar reference to another person's grandmother or an elderly woman.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "隣のおばあさんに荷物を届けました。",
+          "romaji": "tonari no obaasan ni nimotsu o todokemashita",
+          "hiragana": "となりのおばあさんににもつをとどけました",
+          "english": "grandmother; elderly woman",
+          "vietnamese": "bà; cụ bà"
+        }
+      ]
+    },
+    {
+      "id": "N5_FAMILY_016",
+      "japanese": "家族",
+      "romaji": "kazoku",
+      "hiragana": "かぞく",
+      "katakana": "カゾク",
+      "kanji": "家族",
+      "english": "family",
+      "vietnamese": "gia đình",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "General word for one's family.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "私の家族は四人です。",
+          "romaji": "watashi no kazoku wa yonin desu",
+          "hiragana": "わたしのかぞくはよにんです",
+          "english": "family",
+          "vietnamese": "gia đình"
+        }
+      ]
+    },
+    {
+      "id": "N5_FAMILY_017",
+      "japanese": "子ども",
+      "romaji": "kodomo",
+      "hiragana": "こども",
+      "katakana": "コドモ",
+      "kanji": "子供",
+      "english": "child; children",
+      "vietnamese": "trẻ em; con",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Can mean a child or children collectively.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "子どもは外で遊んでいます。",
+          "romaji": "kodomo wa soto de asonde imasu",
+          "hiragana": "こどもはそとであそんでいます",
+          "english": "child; children",
+          "vietnamese": "trẻ em; con"
+        }
+      ]
+    },
+    {
+      "id": "N5_FAMILY_018",
+      "japanese": "息子",
+      "romaji": "musuko",
+      "hiragana": "むすこ",
+      "katakana": "ムスコ",
+      "kanji": "息子",
+      "english": "son",
+      "vietnamese": "con trai",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Used for one's own son when speaking to others.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "息子は今年十歳になります。",
+          "romaji": "musuko wa kotoshi juusai ni narimasu",
+          "hiragana": "むすこはことしじゅっさいになります",
+          "english": "son",
+          "vietnamese": "con trai"
+        }
+      ]
+    },
+    {
+      "id": "N5_FAMILY_019",
+      "japanese": "娘",
+      "romaji": "musume",
+      "hiragana": "むすめ",
+      "katakana": "ムスメ",
+      "kanji": "娘",
+      "english": "daughter",
+      "vietnamese": "con gái",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Used for one's own daughter when speaking to others.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "娘は絵を描くことが好きです。",
+          "romaji": "musume wa e o kaku koto ga suki desu",
+          "hiragana": "むすめはえをかくことがすきです",
+          "english": "daughter",
+          "vietnamese": "con gái"
+        }
+      ]
+    },
+    {
+      "id": "N5_FAMILY_020",
+      "japanese": "夫",
+      "romaji": "otto",
+      "hiragana": "おっと",
+      "katakana": "オット",
+      "kanji": "夫",
+      "english": "husband",
+      "vietnamese": "chồng",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Used for one's own husband in conversation.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "夫は会社員です。",
+          "romaji": "otto wa kaishain desu",
+          "hiragana": "おっとはかいしゃいんです",
+          "english": "husband",
+          "vietnamese": "chồng"
+        }
+      ]
+    },
+    {
+      "id": "N5_FAMILY_021",
+      "japanese": "妻",
+      "romaji": "tsuma",
+      "hiragana": "つま",
+      "katakana": "ツマ",
+      "kanji": "妻",
+      "english": "wife",
+      "vietnamese": "vợ",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Used for one's own wife in conversation.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "妻は今、買い物に出ています。",
+          "romaji": "tsuma wa ima, kaimono ni dete imasu",
+          "hiragana": "つまはいま、かいものにでています",
+          "english": "wife",
+          "vietnamese": "vợ"
+        }
+      ]
+    },
+    {
+      "id": "N5_FAMILY_022",
+      "japanese": "夫婦",
+      "romaji": "fuufu",
+      "hiragana": "ふうふ",
+      "katakana": "フウフ",
+      "kanji": "夫婦",
+      "english": "married couple; husband and wife",
+      "vietnamese": "vợ chồng",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Describes two people in a marriage.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "あの夫婦はとても仲がいいです。",
+          "romaji": "ano fuufu wa totemo naka ga ii desu",
+          "hiragana": "あのふうふはとてもなかがいいです",
+          "english": "married couple; husband and wife",
+          "vietnamese": "vợ chồng"
+        }
+      ]
+    },
+    {
+      "id": "N5_FAMILY_023",
+      "japanese": "親",
+      "romaji": "oya",
+      "hiragana": "おや",
+      "katakana": "オヤ",
+      "kanji": "親",
+      "english": "parent",
+      "vietnamese": "cha mẹ; phụ huynh",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "General term for a parent; can refer to parents collectively.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "親に相談してから決めます。",
+          "romaji": "oya ni soudan shite kara kimemasu",
+          "hiragana": "おやにそうだんしてからきめます",
+          "english": "parent",
+          "vietnamese": "cha mẹ; phụ huynh"
+        }
+      ]
+    },
+    {
+      "id": "N5_FAMILY_024",
+      "japanese": "親せき",
+      "romaji": "shinseki",
+      "hiragana": "しんせき",
+      "katakana": "シンセキ",
+      "kanji": "親戚",
+      "english": "relatives",
+      "vietnamese": "họ hàng",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Refers to extended family members.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "お正月に親せきが集まります。",
+          "romaji": "oshougatsu ni shinseki ga atsumarimasu",
+          "hiragana": "おしょうがつにしんせきがあつまります",
+          "english": "relatives",
+          "vietnamese": "họ hàng"
+        }
+      ]
+    },
+    {
+      "id": "N5_FAMILY_025",
+      "japanese": "家",
+      "romaji": "ie",
+      "hiragana": "いえ",
+      "katakana": "イエ",
+      "kanji": "家",
+      "english": "home; household",
+      "vietnamese": "nhà; gia đình",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Can mean the physical home or one's household/family.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "週末は家で家族と過ごします。",
+          "romaji": "shuumatsu wa ie de kazoku to sugoshimasu",
+          "hiragana": "しゅうまつはいえでかぞくとすごします",
+          "english": "home; household",
+          "vietnamese": "nhà; gia đình"
+        }
+      ]
+    }
+  ]
+}

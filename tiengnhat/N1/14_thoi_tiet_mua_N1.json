@@ -1,0 +1,589 @@
+{
+  "metadata": {
+    "id": "JP_14_N1",
+    "topic_number": 14,
+    "topic": "Thời tiết và mùa",
+    "topic_en": "Weather and Seasons",
+    "jlpt_level": "N1",
+    "language": "Japanese",
+    "target_learners": "Vietnamese learners",
+    "vocabulary_count": 25
+  },
+  "vocabulary": [
+    {
+      "id": "N1-14-001",
+      "japanese": "気圧配置",
+      "romaji": "kiatsu haichi",
+      "hiragana": "きあつはいち",
+      "katakana": "キアツハイチ",
+      "kanji": "気圧配置",
+      "english": "pressure pattern",
+      "vietnamese": "hình thế khí áp",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "気圧配置の変化を分析すると、数日先の天候を予測しやすくなります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "週末は気圧配置が変わるため、天気が崩れる可能性があります。",
+          "romaji": "Shuumatsu wa kiatsu haichi ga kawaru tame, tenki ga kuzureru kanousei ga arimasu.",
+          "hiragana": "しゅうまつはきあつはいちがかわるため、てんきがくずれるかのうせいがあります。",
+          "english": "The pressure pattern will change this weekend, so the weather may deteriorate.",
+          "vietnamese": "Cuối tuần hình thế khí áp sẽ thay đổi nên thời tiết có thể chuyển xấu."
+        }
+      ]
+    },
+    {
+      "id": "N1-14-002",
+      "japanese": "高気圧",
+      "romaji": "koukiatsu",
+      "hiragana": "こうきあつ",
+      "katakana": "コウキアツ",
+      "kanji": "高気圧",
+      "english": "high-pressure system",
+      "vietnamese": "áp cao",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "高気圧に覆われると、晴天が続くことが多くなります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "明日は高気圧に覆われるので、広い範囲で晴れる見込みです。",
+          "romaji": "Ashita wa koukiatsu ni oowareru node, hiroi han'i de hareru mikomi desu.",
+          "hiragana": "あしたはこうきあつにおおわれるので、ひろいはんいではれるみこみです。",
+          "english": "A high-pressure system is expected to bring clear skies over a wide area tomorrow.",
+          "vietnamese": "Ngày mai áp cao dự kiến bao phủ nên trời sẽ quang đãng trên diện rộng."
+        }
+      ]
+    },
+    {
+      "id": "N1-14-003",
+      "japanese": "低気圧",
+      "romaji": "teikiatsu",
+      "hiragana": "ていきあつ",
+      "katakana": "テイキアツ",
+      "kanji": "低気圧",
+      "english": "low-pressure system",
+      "vietnamese": "áp thấp",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "低気圧の接近に伴い、風や雨が強まるおそれがあります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "低気圧が通過した後は、気温が急に下がるそうです。",
+          "romaji": "Teikiatsu ga tsuuka shita ato wa, kion ga kyuu ni sagaru sou desu.",
+          "hiragana": "ていきあつがつうかしたあとは、きおんがきゅうにさがるそうです。",
+          "english": "Apparently, the temperature will drop sharply after the low-pressure system passes.",
+          "vietnamese": "Nghe nói nhiệt độ sẽ giảm mạnh sau khi áp thấp đi qua."
+        }
+      ]
+    },
+    {
+      "id": "N1-14-004",
+      "japanese": "寒冷前線",
+      "romaji": "kanrei zensen",
+      "hiragana": "かんれいぜんせん",
+      "katakana": "カンレイゼンセン",
+      "kanji": "寒冷前線",
+      "english": "cold front",
+      "vietnamese": "front lạnh",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "寒冷前線が通過する際には、短時間に強い雨が降ることがあります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "寒冷前線の通過後、風向きが北寄りに変わりました。",
+          "romaji": "Kanrei zensen no tsuuka go, kazamuki ga kitayori ni kawarimashita.",
+          "hiragana": "かんれいぜんせんのつうかご、かざむきがきたよりにかわりました。",
+          "english": "After the cold front passed, the wind shifted to a northerly direction.",
+          "vietnamese": "Sau khi front lạnh đi qua, hướng gió đã chuyển sang phía bắc."
+        }
+      ]
+    },
+    {
+      "id": "N1-14-005",
+      "japanese": "温暖前線",
+      "romaji": "ondan zensen",
+      "hiragana": "おんだんぜんせん",
+      "katakana": "オンダンゼンセン",
+      "kanji": "温暖前線",
+      "english": "warm front",
+      "vietnamese": "front nóng",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "温暖前線の接近により、広い範囲で弱い雨が続く場合があります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "温暖前線が近づいているため、今夜から雲が広がるでしょう。",
+          "romaji": "Ondan zensen ga chikazuite iru tame, kon'ya kara kumo ga hirogaru deshou.",
+          "hiragana": "おんだんぜんせんがちかづいているため、こんやからくもがひろがるでしょう。",
+          "english": "As a warm front approaches, clouds will likely spread from tonight.",
+          "vietnamese": "Do front nóng đang tiến đến nên mây có thể lan rộng từ tối nay."
+        }
+      ]
+    },
+    {
+      "id": "N1-14-006",
+      "japanese": "停滞前線",
+      "romaji": "teitai zensen",
+      "hiragana": "ていたいぜんせん",
+      "katakana": "テイタイゼンセン",
+      "kanji": "停滞前線",
+      "english": "stationary front",
+      "vietnamese": "front tĩnh",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "停滞前線が長く居座ると、同じ地域で雨が続くことがあります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "停滞前線の影響で、来週も雨の日が多くなりそうです。",
+          "romaji": "Teitai zensen no eikyou de, raishuu mo ame no hi ga ooku narisou desu.",
+          "hiragana": "ていたいぜんせんのえいきょうで、らいしゅうもあめのひがおおくなりそうです。",
+          "english": "Due to the stationary front, there may be many rainy days next week as well.",
+          "vietnamese": "Do ảnh hưởng của front tĩnh, tuần tới có vẻ cũng sẽ có nhiều ngày mưa."
+        }
+      ]
+    },
+    {
+      "id": "N1-14-007",
+      "japanese": "気象条件",
+      "romaji": "kishou jouken",
+      "hiragana": "きしょうじょうけん",
+      "katakana": "キショウジョウケン",
+      "kanji": "気象条件",
+      "english": "weather conditions",
+      "vietnamese": "điều kiện khí tượng",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "気象条件によって、同じ地域でも体感温度は大きく異なります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "強風などの気象条件を考慮して、イベントの開催を判断します。",
+          "romaji": "Kyoufuu nado no kishou jouken o kouryo shite, ibento no kaisai o handan shimasu.",
+          "hiragana": "きょうふうなどのきしょうじょうけんをこうりょして、いべんとのかいさいをはんだんします。",
+          "english": "We will decide whether to hold the event after considering weather conditions such as strong winds.",
+          "vietnamese": "Chúng tôi sẽ quyết định tổ chức sự kiện hay không sau khi cân nhắc các điều kiện khí tượng như gió mạnh."
+        }
+      ]
+    },
+    {
+      "id": "N1-14-008",
+      "japanese": "気象庁",
+      "romaji": "kishouchou",
+      "hiragana": "きしょうちょう",
+      "katakana": "キショウチョウ",
+      "kanji": "気象庁",
+      "english": "Japan Meteorological Agency",
+      "vietnamese": "Cơ quan Khí tượng Nhật Bản",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "気象庁は観測データに基づいて警報や注意報を発表します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "気象庁の発表によると、台風は東へ進んでいるそうです。",
+          "romaji": "Kishouchou no happyou ni yoru to, taifuu wa higashi e susunde iru sou desu.",
+          "hiragana": "きしょうちょうのはっぴょうによると、たいふうはひがしへすすんでいるそうです。",
+          "english": "According to the Japan Meteorological Agency, the typhoon is moving east.",
+          "vietnamese": "Theo thông báo của Cơ quan Khí tượng Nhật Bản, bão đang di chuyển về phía đông."
+        }
+      ]
+    },
+    {
+      "id": "N1-14-009",
+      "japanese": "気象衛星",
+      "romaji": "kishou eisei",
+      "hiragana": "きしょうえいせい",
+      "katakana": "キショウエイセイ",
+      "kanji": "気象衛星",
+      "english": "weather satellite",
+      "vietnamese": "vệ tinh khí tượng",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "気象衛星の画像から、雲の分布や台風の動きを確認できます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "気象衛星の画像を見ると、雲が西から近づいているのが分かります。",
+          "romaji": "Kishou eisei no gazou o miru to, kumo ga nishi kara chikazuite iru no ga wakarimasu.",
+          "hiragana": "きしょうえいせいのがぞうをみると、くもがにしからちかづいているのがわかります。",
+          "english": "The satellite image shows clouds approaching from the west.",
+          "vietnamese": "Nhìn ảnh vệ tinh khí tượng có thể thấy mây đang tiến đến từ phía tây."
+        }
+      ]
+    },
+    {
+      "id": "N1-14-010",
+      "japanese": "降水量",
+      "romaji": "kousuiryou",
+      "hiragana": "こうすいりょう",
+      "katakana": "コウスイリョウ",
+      "kanji": "降水量",
+      "english": "precipitation",
+      "vietnamese": "lượng mưa",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "短時間の降水量が急増した場合は、河川の増水に注意が必要です。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この地域では一時間に五十ミリの降水量が観測されました。",
+          "romaji": "Kono chiiki de wa ichijikan ni gojuu miri no kousuiryou ga kansoku saremashita.",
+          "hiragana": "このちいきではいちじかんにごじゅうみりのこうすいりょうがかんそくされました。",
+          "english": "Fifty millimeters of precipitation was recorded in this area in one hour.",
+          "vietnamese": "Khu vực này ghi nhận lượng mưa 50 mm trong một giờ."
+        }
+      ]
+    },
+    {
+      "id": "N1-14-011",
+      "japanese": "積雪量",
+      "romaji": "sekisetsuryou",
+      "hiragana": "せきせつりょう",
+      "katakana": "セキセツリョウ",
+      "kanji": "積雪量",
+      "english": "snow accumulation",
+      "vietnamese": "lượng tuyết tích tụ",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "積雪量が多い地域では、屋根の雪下ろしが必要になることがあります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "山間部の積雪量が予想を上回っているそうです。",
+          "romaji": "Sankanbu no sekisetsuryou ga yosou o uwatte iru sou desu.",
+          "hiragana": "さんかんぶのせきせつりょうがよそうをうわまわっているそうです。",
+          "english": "Apparently, snow accumulation in the mountainous area is exceeding expectations.",
+          "vietnamese": "Nghe nói lượng tuyết tích tụ ở vùng núi đang vượt dự báo."
+        }
+      ]
+    },
+    {
+      "id": "N1-14-012",
+      "japanese": "湿度",
+      "romaji": "shitsudo",
+      "hiragana": "しつど",
+      "katakana": "シツド",
+      "kanji": "湿度",
+      "english": "humidity",
+      "vietnamese": "độ ẩm",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "湿度が高い日は、気温以上に蒸し暑く感じられます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "室内の湿度を下げるために、除湿機を使っています。",
+          "romaji": "Shitsunai no shitsudo o sageru tame ni, joshitsuki o tsukatte imasu.",
+          "hiragana": "しつないのしつどをさげるために、じょしつきをつかっています。",
+          "english": "I use a dehumidifier to lower the humidity indoors.",
+          "vietnamese": "Tôi dùng máy hút ẩm để giảm độ ẩm trong nhà."
+        }
+      ]
+    },
+    {
+      "id": "N1-14-013",
+      "japanese": "露点",
+      "romaji": "roten",
+      "hiragana": "ろてん",
+      "katakana": "ロテン",
+      "kanji": "露点",
+      "english": "dew point",
+      "vietnamese": "điểm sương",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "空気中の水蒸気量が多いほど、露点は高くなる傾向があります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "露点に達すると、窓ガラスに水滴が付くことがあります。",
+          "romaji": "Roten ni tassuru to, madogarasu ni suiteki ga tsuku koto ga arimasu.",
+          "hiragana": "ろてんにたっすると、まどがらすにすいてきがつくことがあります。",
+          "english": "When the dew point is reached, droplets may form on window glass.",
+          "vietnamese": "Khi đạt đến điểm sương, các giọt nước có thể hình thành trên kính cửa sổ."
+        }
+      ]
+    },
+    {
+      "id": "N1-14-014",
+      "japanese": "飽和水蒸気量",
+      "romaji": "houwa suijouki ryou",
+      "hiragana": "ほうわすいじょうきりょう",
+      "katakana": "ホウワスイジョウキリョウ",
+      "kanji": "飽和水蒸気量",
+      "english": "saturated water vapor amount",
+      "vietnamese": "lượng hơi nước bão hòa",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "飽和水蒸気量は気温が高いほど大きくなります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "理科の授業で、気温と飽和水蒸気量の関係を学びました。",
+          "romaji": "Rika no jugyou de, kion to houwa suijouki ryou no kankei o manabimashita.",
+          "hiragana": "りかのじゅぎょうで、きおんとほうわすいじょうきりょうのかんけいをまなびました。",
+          "english": "We learned about the relationship between temperature and saturated water vapor in science class.",
+          "vietnamese": "Trong giờ khoa học, chúng tôi học về mối quan hệ giữa nhiệt độ và lượng hơi nước bão hòa."
+        }
+      ]
+    },
+    {
+      "id": "N1-14-015",
+      "japanese": "乾燥注意報",
+      "romaji": "kansou chuihou",
+      "hiragana": "かんそうちゅういほう",
+      "katakana": "カンソウチュウイホウ",
+      "kanji": "乾燥注意報",
+      "english": "dryness advisory",
+      "vietnamese": "cảnh báo khô hanh",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "乾燥注意報が発表された日は、火の取り扱いに十分注意してください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "乾燥注意報が出ているので、加湿器をつけておきます。",
+          "romaji": "Kansou chuihou ga dete iru node, kashitsuki o tsukete okimasu.",
+          "hiragana": "かんそうちゅういほうがでているので、かしつきをつけておきます。",
+          "english": "A dryness advisory is in effect, so I'll turn on the humidifier.",
+          "vietnamese": "Đang có cảnh báo khô hanh nên tôi sẽ bật máy tạo ẩm."
+        }
+      ]
+    },
+    {
+      "id": "N1-14-016",
+      "japanese": "大雨警報",
+      "romaji": "ooame keihou",
+      "hiragana": "おおあめけいほう",
+      "katakana": "オオアメケイホウ",
+      "kanji": "大雨警報",
+      "english": "heavy rain warning",
+      "vietnamese": "cảnh báo mưa lớn",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "大雨警報が発表された場合は、自治体の避難情報を確認しましょう。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "大雨警報が出たため、学校は午後の授業を中止しました。",
+          "romaji": "Ooame keihou ga deta tame, gakkou wa gogo no jugyou o chuushi shimashita.",
+          "hiragana": "おおあめけいほうがでたため、がっこうはごごのじゅぎょうをちゅうししました。",
+          "english": "The school canceled afternoon classes because a heavy rain warning was issued.",
+          "vietnamese": "Trường đã hủy các tiết học buổi chiều vì có cảnh báo mưa lớn."
+        }
+      ]
+    },
+    {
+      "id": "N1-14-017",
+      "japanese": "暴風警報",
+      "romaji": "boufuu keihou",
+      "hiragana": "ぼうふうけいほう",
+      "katakana": "ボウフウケイホウ",
+      "kanji": "暴風警報",
+      "english": "violent wind warning",
+      "vietnamese": "cảnh báo gió mạnh",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "暴風警報が出ている間は、不要不急の外出を控えるべきです。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "暴風警報が解除されるまで、交通機関の運行を見合わせるそうです。",
+          "romaji": "Boufuu keihou ga kaijo sareru made, koutsuu kikan no unkou o miawaseru sou desu.",
+          "hiragana": "ぼうふうけいほうがかいじょされるまで、こうつうきかんのうんこうをみあわせるそうです。",
+          "english": "Apparently, public transportation will suspend services until the high-wind warning is lifted.",
+          "vietnamese": "Nghe nói các phương tiện công cộng sẽ tạm dừng hoạt động cho đến khi cảnh báo gió mạnh được gỡ bỏ."
+        }
+      ]
+    },
+    {
+      "id": "N1-14-018",
+      "japanese": "洪水",
+      "romaji": "kouzui",
+      "hiragana": "こうずい",
+      "katakana": "コウズイ",
+      "kanji": "洪水",
+      "english": "flood",
+      "vietnamese": "lũ lụt",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "大雨が続くと、河川の氾濫による洪水が発生する危険があります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この地域は過去に洪水の被害を受けたことがあります。",
+          "romaji": "Kono chiiki wa kako ni kouzui no higai o uketa koto ga arimasu.",
+          "hiragana": "このちいきはかこにこうずいのひがいをうけたことがあります。",
+          "english": "This area has suffered flood damage in the past.",
+          "vietnamese": "Khu vực này từng chịu thiệt hại do lũ lụt trong quá khứ."
+        }
+      ]
+    },
+    {
+      "id": "N1-14-019",
+      "japanese": "土砂災害",
+      "romaji": "dosha saigai",
+      "hiragana": "どしゃさいがい",
+      "katakana": "ドシャサイガイ",
+      "kanji": "土砂災害",
+      "english": "landslide disaster",
+      "vietnamese": "thiên tai do đất đá sạt lở",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "土砂災害の危険が高い斜面には、近づかないでください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "大雨の後は土砂災害が起きやすいため、山道を避けます。",
+          "romaji": "Ooame no ato wa dosha saigai ga okiyasui tame, yamamichi o sakemasu.",
+          "hiragana": "おおあめのあとはどしゃさいがいがおきやすいため、やまみちをさけます。",
+          "english": "Landslides are more likely after heavy rain, so I'll avoid mountain roads.",
+          "vietnamese": "Sau mưa lớn, sạt lở đất dễ xảy ra nên tôi sẽ tránh đường núi."
+        }
+      ]
+    },
+    {
+      "id": "N1-14-020",
+      "japanese": "猛暑日",
+      "romaji": "moushobi",
+      "hiragana": "もうしょび",
+      "katakana": "モウショビ",
+      "kanji": "猛暑日",
+      "english": "extremely hot day (35°C+)",
+      "vietnamese": "ngày nắng nóng gay gắt từ 35°C",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "猛暑日には、屋外での激しい運動を避けることが重要です。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "明日は猛暑日になる予報なので、こまめに水分を取ってください。",
+          "romaji": "Ashita wa moushobi ni naru yohou na node, komame ni suibun o totte kudasai.",
+          "hiragana": "あしたはもうしょびになるよほうなので、こまめにすいぶんをとってください。",
+          "english": "Tomorrow is forecast to be extremely hot, so please drink fluids frequently.",
+          "vietnamese": "Dự báo ngày mai sẽ rất nóng, vì vậy hãy thường xuyên bổ sung nước."
+        }
+      ]
+    },
+    {
+      "id": "N1-14-021",
+      "japanese": "真夏日",
+      "romaji": "manatsubi",
+      "hiragana": "まなつび",
+      "katakana": "マナツビ",
+      "kanji": "真夏日",
+      "english": "hot summer day (30°C+)",
+      "vietnamese": "ngày hè nóng từ 30°C trở lên",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "真夏日が続く時期は、熱中症への警戒が欠かせません。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今日は真夏日になったので、日中の外出を控えました。",
+          "romaji": "Kyou wa manatsubi ni natta node, nicchuu no gaishutsu o hikaemashita.",
+          "hiragana": "きょうはまなつびになったので、にっちゅうのがいしゅつをひかえました。",
+          "english": "It reached summer-day temperatures today, so I avoided going out during the day.",
+          "vietnamese": "Hôm nay nhiệt độ đạt ngưỡng ngày hè nóng nên tôi tránh ra ngoài vào ban ngày."
+        }
+      ]
+    },
+    {
+      "id": "N1-14-022",
+      "japanese": "熱帯夜",
+      "romaji": "nettaiya",
+      "hiragana": "ねったいや",
+      "katakana": "ネッタイヤ",
+      "kanji": "熱帯夜",
+      "english": "tropical night",
+      "vietnamese": "đêm nóng nhiệt đới",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "熱帯夜が続くと、睡眠不足による体調不良につながることがあります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "昨夜は熱帯夜で、なかなか寝つけませんでした。",
+          "romaji": "Sakuya wa nettaiya de, nakanaka netsukemasen deshita.",
+          "hiragana": "さくやはねったいやで、なかなかねつけませんでした。",
+          "english": "It was a tropical night last night, and I had trouble falling asleep.",
+          "vietnamese": "Đêm qua nóng oi bức nên tôi khó đi vào giấc ngủ."
+        }
+      ]
+    },
+    {
+      "id": "N1-14-023",
+      "japanese": "放射冷却",
+      "romaji": "housha reikyaku",
+      "hiragana": "ほうしゃれいきゃく",
+      "katakana": "ホウシャレイキャク",
+      "kanji": "放射冷却",
+      "english": "radiative cooling",
+      "vietnamese": "sự lạnh đi do bức xạ",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "放射冷却が強まると、晴れた夜から朝にかけて気温が下がります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今夜は放射冷却の影響で、明け方に冷え込む見込みです。",
+          "romaji": "Kon'ya wa housha reikyaku no eikyou de, akegata ni hiekomu mikomi desu.",
+          "hiragana": "こんやはほうしゃれいきゃくのえいきょうで、あけがたにひえこむみこみです。",
+          "english": "Radiative cooling is expected to make it colder toward dawn tonight.",
+          "vietnamese": "Do hiện tượng lạnh đi do bức xạ, trời dự kiến sẽ rét hơn vào gần sáng nay."
+        }
+      ]
+    },
+    {
+      "id": "N1-14-024",
+      "japanese": "フェーン現象",
+      "romaji": "feen genshou",
+      "hiragana": "ふぇーんげんしょう",
+      "katakana": "フェーンゲンショウ",
+      "kanji": "フェーン現象",
+      "english": "foehn effect",
+      "vietnamese": "hiệu ứng phơn",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "フェーン現象が起きると、山を越えた風によって気温が急上昇します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "フェーン現象の影響で、山の反対側では気温が大幅に上がりました。",
+          "romaji": "Feen genshou no eikyou de, yama no hantai gawa de wa kion ga oohaba ni agarimashita.",
+          "hiragana": "ふぇーんげんしょうのえいきょうで、やまのはんたいがわではきおんがおおはばにあがりました。",
+          "english": "Due to the foehn effect, temperatures rose significantly on the other side of the mountain.",
+          "vietnamese": "Do hiệu ứng phơn, nhiệt độ ở phía bên kia núi đã tăng đáng kể."
+        }
+      ]
+    },
+    {
+      "id": "N1-14-025",
+      "japanese": "季節風",
+      "romaji": "kisetsufuu",
+      "hiragana": "きせつふう",
+      "katakana": "キセツフウ",
+      "kanji": "季節風",
+      "english": "seasonal wind; monsoon",
+      "vietnamese": "gió mùa",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "季節風の向きが変わると、地域の気温や降水量にも影響が及びます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "冬の季節風が強まり、日本海側では雪が降りやすくなっています。",
+          "romaji": "Fuyu no kisetsufuu ga tsuyomari, Nihonkai gawa de wa yuki ga furiyasuku natte imasu.",
+          "hiragana": "ふゆのきせつふうがつよまり、にほんかいがわではゆきがふりやすくなっています。",
+          "english": "The winter monsoon is strengthening, making snowfall more likely on the Sea of Japan side.",
+          "vietnamese": "Gió mùa đông đang mạnh lên, khiến tuyết dễ rơi ở phía biển Nhật Bản."
+        }
+      ]
+    }
+  ]
+}

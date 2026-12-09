@@ -1,0 +1,582 @@
+{
+  "topic_id": 10,
+  "topic": "Nhà hàng và gọi món",
+  "jlpt_level": "N5",
+  "vocabulary": [
+    {
+      "id": "N5_RESTAURANT_001",
+      "japanese": "レストラン",
+      "romaji": "resutoran",
+      "hiragana": "れすとらん",
+      "katakana": "レストラン",
+      "kanji": "",
+      "english": "restaurant",
+      "vietnamese": "nhà hàng",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Loanword for a restaurant; often used for Western-style or general restaurants.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "駅の近くに新しいレストランができました。",
+          "romaji": "eki no chikaku ni atarashii resutoran ga dekimashita",
+          "hiragana": "えきのちかくにあたらしいれすとらんができました",
+          "english": "A new restaurant opened near the station.",
+          "vietnamese": "Có một nhà hàng mới mở gần nhà ga."
+        }
+      ]
+    },
+    {
+      "id": "N5_RESTAURANT_002",
+      "japanese": "食堂",
+      "romaji": "shokudou",
+      "hiragana": "しょくどう",
+      "katakana": "ショクドウ",
+      "kanji": "食堂",
+      "english": "cafeteria; dining hall",
+      "vietnamese": "nhà ăn; căng tin",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Common for a cafeteria at a school, workplace, or public facility.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "大学の食堂で昼ご飯を食べます。",
+          "romaji": "daigaku no shokudou de hirugohan o tabemasu",
+          "hiragana": "だいがくのしょくどうでひるごはんをたべます",
+          "english": "I eat lunch in the university cafeteria.",
+          "vietnamese": "Tôi ăn trưa ở căng tin trường đại học."
+        }
+      ]
+    },
+    {
+      "id": "N5_RESTAURANT_003",
+      "japanese": "メニュー",
+      "romaji": "menyuu",
+      "hiragana": "めにゅー",
+      "katakana": "メニュー",
+      "kanji": "",
+      "english": "menu",
+      "vietnamese": "thực đơn",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Loanword; メニューを見る/をください are common phrases.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "すみません、メニューを見せてください。",
+          "romaji": "sumimasen menyuu o misete kudasai",
+          "hiragana": "すみません、めにゅーをみせてください",
+          "english": "Excuse me, please show me the menu.",
+          "vietnamese": "Xin lỗi, cho tôi xem thực đơn."
+        }
+      ]
+    },
+    {
+      "id": "N5_RESTAURANT_004",
+      "japanese": "注文",
+      "romaji": "chuumon",
+      "hiragana": "ちゅうもん",
+      "katakana": "チュウモン",
+      "kanji": "注文",
+      "english": "order",
+      "vietnamese": "việc gọi món; đơn gọi món",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "注文する means to order food or drinks.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "注文はもう決まりましたか。",
+          "romaji": "chuumon wa mou kimarimashita ka",
+          "hiragana": "ちゅうもんはもうきまりましたか",
+          "english": "Have you decided what to order?",
+          "vietnamese": "Bạn đã chọn món muốn gọi chưa?"
+        }
+      ]
+    },
+    {
+      "id": "N5_RESTAURANT_005",
+      "japanese": "注文する",
+      "romaji": "chuumon suru",
+      "hiragana": "ちゅうもんする",
+      "katakana": "チュウモンスル",
+      "kanji": "注文",
+      "english": "to order",
+      "vietnamese": "gọi món",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Often used when ordering at a restaurant or shop.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "店員さんを呼んで、料理を注文しました。",
+          "romaji": "teninsan o yonde ryouri o chuumon shimashita",
+          "hiragana": "てんいんさんをよんで、りょうりをちゅうもんしました",
+          "english": "I called the server and ordered a dish.",
+          "vietnamese": "Tôi gọi nhân viên và gọi món."
+        }
+      ]
+    },
+    {
+      "id": "N5_RESTAURANT_006",
+      "japanese": "店員",
+      "romaji": "ten'in",
+      "hiragana": "てんいん",
+      "katakana": "テンイン",
+      "kanji": "店員",
+      "english": "店員",
+      "vietnamese": "shop staff; server",
+      "word_type": "nhân viên cửa hàng; nhân viên phục vụ",
+      "jlpt_level": "N5",
+      "usage_note": "noun",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "店員さん is a polite way to refer to a staff member.",
+          "romaji": "店員さんにおすすめを聞きました。",
+          "hiragana": "ten'insan ni osusume o kikimashita",
+          "english": "てんいんさんにおすすめをききました",
+          "vietnamese": "I asked the server for a recommendation."
+        }
+      ]
+    },
+    {
+      "id": "N5_RESTAURANT_007",
+      "japanese": "客",
+      "romaji": "kyaku",
+      "hiragana": "きゃく",
+      "katakana": "キャク",
+      "kanji": "客",
+      "english": "customer; guest",
+      "vietnamese": "khách",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "客 is general; お客さん is more conversational and polite.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "店にはお客さんがたくさんいます。",
+          "romaji": "mise ni wa okyakusan ga takusan imasu",
+          "hiragana": "みせにはおきゃくさんがたくさんいます",
+          "english": "There are many customers in the shop.",
+          "vietnamese": "Có nhiều khách trong quán."
+        }
+      ]
+    },
+    {
+      "id": "N5_RESTAURANT_008",
+      "japanese": "席",
+      "romaji": "seki",
+      "hiragana": "せき",
+      "katakana": "セキ",
+      "kanji": "席",
+      "english": "seat; table",
+      "vietnamese": "chỗ ngồi; bàn",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "席がある means there is a seat available; 席に座る means take a seat.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "二人ですが、席はありますか。",
+          "romaji": "futari desu ga seki wa arimasu ka",
+          "hiragana": "ふたりですが、せきはありますか",
+          "english": "There are two of us; do you have a table?",
+          "vietnamese": "Chúng tôi có hai người, quán còn chỗ không?"
+        }
+      ]
+    },
+    {
+      "id": "N5_RESTAURANT_009",
+      "japanese": "予約",
+      "romaji": "yoyaku",
+      "hiragana": "よやく",
+      "katakana": "ヨヤク",
+      "kanji": "予約",
+      "english": "reservation",
+      "vietnamese": "đặt chỗ; đặt trước",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "予約する means to make a reservation.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今晩七時に三人で予約しました。",
+          "romaji": "konban shichiji ni sannin de yoyaku shimashita",
+          "hiragana": "こんばんしちじにさんにんでよやくしました",
+          "english": "I made a reservation for three at seven tonight.",
+          "vietnamese": "Tôi đã đặt bàn cho ba người lúc bảy giờ tối nay."
+        }
+      ]
+    },
+    {
+      "id": "N5_RESTAURANT_010",
+      "japanese": "料理",
+      "romaji": "ryouri",
+      "hiragana": "りょうり",
+      "katakana": "リョウリ",
+      "kanji": "料理",
+      "english": "cooking; dish; cuisine",
+      "vietnamese": "món ăn; việc nấu ăn",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "料理を食べる refers to a dish; 料理をする means cook.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この店の日本料理はおいしいです。",
+          "romaji": "kono mise no nihon ryouri wa oishii desu",
+          "hiragana": "このみせのにほんりょうりはおいしいです",
+          "english": "The Japanese food at this restaurant is delicious.",
+          "vietnamese": "Món Nhật ở nhà hàng này rất ngon."
+        }
+      ]
+    },
+    {
+      "id": "N5_RESTAURANT_011",
+      "japanese": "定食",
+      "romaji": "teishoku",
+      "hiragana": "ていしょく",
+      "katakana": "テイショク",
+      "kanji": "定食",
+      "english": "set meal",
+      "vietnamese": "suất ăn; cơm phần",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "A set meal usually includes a main dish, rice, soup, and side dishes.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "昼は魚の定食にします。",
+          "romaji": "hiru wa sakana no teishoku ni shimasu",
+          "hiragana": "ひるはさかなのていしょくにします",
+          "english": "I'll have the fish set meal for lunch.",
+          "vietnamese": "Bữa trưa tôi chọn suất cơm cá."
+        }
+      ]
+    },
+    {
+      "id": "N5_RESTAURANT_012",
+      "japanese": "ご注文",
+      "romaji": "gochuumon",
+      "hiragana": "ごちゅうもん",
+      "katakana": "ゴチュウモン",
+      "kanji": "注文",
+      "english": "order (polite)",
+      "vietnamese": "món gọi (cách nói lịch sự)",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Polite service expression, as in ご注文はお決まりですか。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "ご注文はお決まりですか。",
+          "romaji": "gochuumon wa okimari desu ka",
+          "hiragana": "ごちゅうもんはおきまりですか",
+          "english": "Have you decided on your order?",
+          "vietnamese": "Quý khách đã chọn món chưa ạ?"
+        }
+      ]
+    },
+    {
+      "id": "N5_RESTAURANT_013",
+      "japanese": "おすすめ",
+      "romaji": "osusume",
+      "hiragana": "おすすめ",
+      "katakana": "オススメ",
+      "kanji": "お勧め",
+      "english": "recommendation; recommended item",
+      "vietnamese": "món gợi ý; đề xuất",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "お店のおすすめ means the restaurant's recommended item.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この店のおすすめは何ですか。",
+          "romaji": "kono mise no osusume wa nan desu ka",
+          "hiragana": "このみせのおすすめはなんですか",
+          "english": "What do you recommend at this restaurant?",
+          "vietnamese": "Nhà hàng này có món nàoおすすめ không?"
+        }
+      ]
+    },
+    {
+      "id": "N5_RESTAURANT_014",
+      "japanese": "セット",
+      "romaji": "setto",
+      "hiragana": "せっと",
+      "katakana": "セット",
+      "kanji": "",
+      "english": "set; combo",
+      "vietnamese": "phần ăn kết hợp; combo",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Often used for a meal combo, such as ハンバーガーセット.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "コーヒーとケーキのセットをお願いします。",
+          "romaji": "koohii to keeki no setto o onegaishimasu",
+          "hiragana": "こーひーとけーきのせっとをおねがいします",
+          "english": "I'd like the coffee and cake set, please.",
+          "vietnamese": "Cho tôi phần combo cà phê và bánh ngọt."
+        }
+      ]
+    },
+    {
+      "id": "N5_RESTAURANT_015",
+      "japanese": "ご飯",
+      "romaji": "gohan",
+      "hiragana": "ごはん",
+      "katakana": "ゴハン",
+      "kanji": "飯",
+      "english": "rice; meal",
+      "vietnamese": "cơm; bữa ăn",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "In restaurant contexts, may mean a serving of rice.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "ご飯を大盛りにできますか。",
+          "romaji": "gohan o oomori ni dekimasu ka",
+          "hiragana": "ごはんをおおもりにできますか",
+          "english": "Can I get a large serving of rice?",
+          "vietnamese": "Tôi có thể gọi phần cơm lớn không?"
+        }
+      ]
+    },
+    {
+      "id": "N5_RESTAURANT_016",
+      "japanese": "味",
+      "romaji": "aji",
+      "hiragana": "あじ",
+      "katakana": "アジ",
+      "kanji": "味",
+      "english": "taste; flavor",
+      "vietnamese": "vị; hương vị",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "味がいい means tastes good; 味が薄い means bland.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "このスープは味が少し薄いです。",
+          "romaji": "kono suupu wa aji ga sukoshi usui desu",
+          "hiragana": "このすーぷはあじがすこしうすいです",
+          "english": "This soup tastes a little bland.",
+          "vietnamese": "Món súp này hơi nhạt."
+        }
+      ]
+    },
+    {
+      "id": "N5_RESTAURANT_017",
+      "japanese": "辛い",
+      "romaji": "karai",
+      "hiragana": "からい",
+      "katakana": "カライ",
+      "kanji": "辛い",
+      "english": "spicy; hot",
+      "vietnamese": "cay",
+      "word_type": "い-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "Describes spicy food; can also mean salty in some contexts.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "このカレーはとても辛いです。",
+          "romaji": "kono karee wa totemo karai desu",
+          "hiragana": "このかれーはとてもからいです",
+          "english": "This curry is very spicy.",
+          "vietnamese": "Món cà ri này rất cay."
+        }
+      ]
+    },
+    {
+      "id": "N5_RESTAURANT_018",
+      "japanese": "甘い",
+      "romaji": "amai",
+      "hiragana": "あまい",
+      "katakana": "アマイ",
+      "kanji": "甘い",
+      "english": "sweet",
+      "vietnamese": "ngọt",
+      "word_type": "い-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "Used for sweet taste; useful when describing desserts or drinks.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "甘い飲み物はあまり飲みません。",
+          "romaji": "amai nomimono wa amari nomimasen",
+          "hiragana": "あまいのみものはあまりのみません",
+          "english": "I don't drink sweet beverages very often.",
+          "vietnamese": "Tôi không thường uống đồ uống ngọt."
+        }
+      ]
+    },
+    {
+      "id": "N5_RESTAURANT_019",
+      "japanese": "熱い",
+      "romaji": "atsui",
+      "hiragana": "あつい",
+      "katakana": "アツイ",
+      "kanji": "熱い",
+      "english": "hot (to touch/temperature)",
+      "vietnamese": "nóng",
+      "word_type": "い-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "For hot food or drinks; 暑い is used for hot weather.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "スープが熱いので、気をつけてください。",
+          "romaji": "suupu ga atsui node ki o tsukete kudasai",
+          "hiragana": "すーぷがあついので、きをつけてください",
+          "english": "The soup is hot, so please be careful.",
+          "vietnamese": "Súp nóng nên hãy cẩn thận."
+        }
+      ]
+    },
+    {
+      "id": "N5_RESTAURANT_020",
+      "japanese": "冷たい",
+      "romaji": "tsumetai",
+      "hiragana": "つめたい",
+      "katakana": "ツメタイ",
+      "kanji": "冷たい",
+      "english": "cold (to touch)",
+      "vietnamese": "lạnh",
+      "word_type": "い-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "Used for cold drinks and food; 寒い describes cold weather.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "冷たい水を一杯ください。",
+          "romaji": "tsumetai mizu o ippai kudasai",
+          "hiragana": "つめたいみずをいっぱいください",
+          "english": "A glass of cold water, please.",
+          "vietnamese": "Cho tôi một cốc nước lạnh."
+        }
+      ]
+    },
+    {
+      "id": "N5_RESTAURANT_021",
+      "japanese": "持ち帰り",
+      "romaji": "mochikaeri",
+      "hiragana": "もちかえり",
+      "katakana": "モチカエリ",
+      "kanji": "持ち帰り",
+      "english": "takeout; takeaway",
+      "vietnamese": "mang về",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "持ち帰りでお願いします is a common takeout request.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "これは持ち帰りにできますか。",
+          "romaji": "kore wa mochikaeri ni dekimasu ka",
+          "hiragana": "これはもちかえりにできますか",
+          "english": "Can I get this to take away?",
+          "vietnamese": "Món này có thể mang về không?"
+        }
+      ]
+    },
+    {
+      "id": "N5_RESTAURANT_022",
+      "japanese": "店内",
+      "romaji": "tennai",
+      "hiragana": "てんない",
+      "katakana": "テンナイ",
+      "kanji": "店内",
+      "english": "inside the store; for here",
+      "vietnamese": "trong quán; dùng tại chỗ",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "店内で食べる means eat in; often contrasted with 持ち帰り.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "店内で食べます。それから、コーヒーもください。",
+          "romaji": "tennai de tabemasu sorekara koohii mo kudasai",
+          "hiragana": "てんないでたべます。それから、こーひーもください",
+          "english": "I'll eat here. Also, a coffee, please.",
+          "vietnamese": "Tôi ăn tại quán. Với lại cho tôi cà phê."
+        }
+      ]
+    },
+    {
+      "id": "N5_RESTAURANT_023",
+      "japanese": "お会計",
+      "romaji": "okaikei",
+      "hiragana": "おかいけい",
+      "katakana": "オカイケイ",
+      "kanji": "会計",
+      "english": "bill; check (polite)",
+      "vietnamese": "hóa đơn; thanh toán",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "お会計をお願いします is a polite way to ask for the bill.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "すみません、お会計をお願いします。",
+          "romaji": "sumimasen okaikei o onegaishimasu",
+          "hiragana": "すみません、おかいけいをおねがいします",
+          "english": "Excuse me, the bill, please.",
+          "vietnamese": "Xin lỗi, cho tôi thanh toán."
+        }
+      ]
+    },
+    {
+      "id": "N5_RESTAURANT_024",
+      "japanese": "現金",
+      "romaji": "genkin",
+      "hiragana": "げんきん",
+      "katakana": "ゲンキン",
+      "kanji": "現金",
+      "english": "cash",
+      "vietnamese": "tiền mặt",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "現金で払う means pay in cash.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "カードは使えませんか。現金で払います。",
+          "romaji": "kaado wa tsukaemasen ka genkin de haraimasu",
+          "hiragana": "かーどはつかえませんか。げんきんではらいます",
+          "english": "Can't I use a card? I'll pay in cash.",
+          "vietnamese": "Không dùng thẻ được ạ? Vậy tôi trả tiền mặt."
+        }
+      ]
+    },
+    {
+      "id": "N5_RESTAURANT_025",
+      "japanese": "別々",
+      "romaji": "betsubetsu",
+      "hiragana": "べつべつ",
+      "katakana": "ベツベツ",
+      "kanji": "別々",
+      "english": "separately",
+      "vietnamese": "riêng từng phần",
+      "word_type": "adverb; noun",
+      "jlpt_level": "N5",
+      "usage_note": "別々に means separately; useful when asking to split a bill.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "お会計は別々にお願いします。",
+          "romaji": "okaikei wa betsubetsu ni onegaishimasu",
+          "hiragana": "おかいけいはべつべつにおねがいします",
+          "english": "Separate bills, please.",
+          "vietnamese": "Cho chúng tôi thanh toán riêng."
+        }
+      ]
+    }
+  ]
+}

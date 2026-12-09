@@ -1,0 +1,577 @@
+[
+  {
+    "id": "N2-27-001",
+    "japanese": "問い合わせ",
+    "romaji": "toiawase",
+    "hiragana": "といあわせ",
+    "katakana": "トイアワセ",
+    "kanji": "問い合わせ",
+    "english": "inquiry; query",
+    "vietnamese": "yêu cầu cung cấp thông tin",
+    "word_type": "Danh từ; する",
+    "jlpt_level": "N2",
+    "usage_note": "詳細については、担当窓口までお問い合わせください。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "詳細については、担当窓口までお問い合わせください。",
+        "romaji": "Shousai ni tsuite wa, tantou madoguchi made otoiawase kudasai.",
+        "hiragana": "しょうさいについては、たんとうまどぐちまでといあわせください。",
+        "english": "For details, please contact the office in charge.",
+        "vietnamese": "Để biết chi tiết, vui lòng liên hệ bộ phận phụ trách."
+      }
+    ]
+  },
+  {
+    "id": "N2-27-002",
+    "japanese": "照会",
+    "romaji": "shoukai",
+    "hiragana": "しょうかい",
+    "katakana": "ショウカイ",
+    "kanji": "照会",
+    "english": "inquiry; reference check",
+    "vietnamese": "yêu cầu tra cứu; xác minh",
+    "word_type": "Danh từ; する",
+    "jlpt_level": "N2",
+    "usage_note": "登録内容に不明点があるため、事務局に照会しました。",
+    "dialogue": [
+      {
+        "speaker": "B",
+        "japanese": "登録内容に不明点があるため、事務局に照会しました。",
+        "romaji": "Touroku naiyou ni fumeiten ga aru tame, jimukyoku ni shoukai shimashita.",
+        "hiragana": "とうろくないようにふめいてんがあるため、じむきょくにしょうかいしました。",
+        "english": "I inquired with the office because some registration details were unclear.",
+        "vietnamese": "Tôi đã hỏi văn phòng để xác minh vì có điểm chưa rõ trong thông tin đăng ký."
+      }
+    ]
+  },
+  {
+    "id": "N2-27-003",
+    "japanese": "問い合わせ先",
+    "romaji": "toiawase-saki",
+    "hiragana": "といあわせさき",
+    "katakana": "トイアワセサキ",
+    "kanji": "問い合わせ先",
+    "english": "contact point; inquiry destination",
+    "vietnamese": "địa chỉ/bộ phận liên hệ",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "問い合わせ先は案内メールに記載されています。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "問い合わせ先は案内メールに記載されています。",
+        "romaji": "Toiawase-saki wa annai meeru ni kisai sarete imasu.",
+        "hiragana": "といあわせさきはあんないめえるにきさいされています。",
+        "english": "The contact information is listed in the guidance email.",
+        "vietnamese": "Thông tin liên hệ được ghi trong email hướng dẫn."
+      }
+    ]
+  },
+  {
+    "id": "N2-27-004",
+    "japanese": "回答",
+    "romaji": "kaitou",
+    "hiragana": "かいとう",
+    "katakana": "カイトウ",
+    "kanji": "回答",
+    "english": "answer; response",
+    "vietnamese": "câu trả lời; phản hồi",
+    "word_type": "Danh từ; する",
+    "jlpt_level": "N2",
+    "usage_note": "お問い合わせへの回答は、通常二営業日以内に届きます。",
+    "dialogue": [
+      {
+        "speaker": "B",
+        "japanese": "お問い合わせへの回答は、通常二営業日以内に届きます。",
+        "romaji": "Otoiawase e no kaitou wa, tsuujou ni eigyoubi inai ni todokimasu.",
+        "hiragana": "おといあわせへのかいとうは、つうじょうにえいぎょうびいないにとどきます。",
+        "english": "A response to your inquiry usually arrives within two business days.",
+        "vietnamese": "Thông thường, câu trả lời cho yêu cầu sẽ đến trong vòng hai ngày làm việc."
+      }
+    ]
+  },
+  {
+    "id": "N2-27-005",
+    "japanese": "返答",
+    "romaji": "hentou",
+    "hiragana": "へんとう",
+    "katakana": "ヘントウ",
+    "kanji": "返答",
+    "english": "reply; response",
+    "vietnamese": "lời hồi đáp; câu trả lời",
+    "word_type": "Danh từ; する",
+    "jlpt_level": "N2",
+    "usage_note": "先方からまだ返答がないため、確認しています。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "先方からまだ返答がないため、確認しています。",
+        "romaji": "Senpou kara mada hentou ga nai tame, kakunin shite imasu.",
+        "hiragana": "せんぽうからまだへんとうがないため、かくにんしています。",
+        "english": "We are checking because we have not yet received a reply.",
+        "vietnamese": "Chúng tôi đang kiểm tra vì vẫn chưa nhận được hồi đáp."
+      }
+    ]
+  },
+  {
+    "id": "N2-27-006",
+    "japanese": "応答",
+    "romaji": "outou",
+    "hiragana": "おうとう",
+    "katakana": "オウトウ",
+    "kanji": "応答",
+    "english": "response; answering",
+    "vietnamese": "sự trả lời; phản hồi",
+    "word_type": "Danh từ; する",
+    "jlpt_level": "N2",
+    "usage_note": "電話に応答できなかった場合は、折り返しご連絡します。",
+    "dialogue": [
+      {
+        "speaker": "B",
+        "japanese": "電話に応答できなかった場合は、折り返しご連絡します。",
+        "romaji": "Denwa ni outou dekinakatta baai wa, orikaeshi go-renraku shimasu.",
+        "hiragana": "でんわにおうとうできなかったばあいは、おりかえしごれんらくします。",
+        "english": "If we cannot answer the call, we will return it.",
+        "vietnamese": "Nếu không thể nghe điện thoại, chúng tôi sẽ gọi lại."
+      }
+    ]
+  },
+  {
+    "id": "N2-27-007",
+    "japanese": "返答する",
+    "romaji": "hentou suru",
+    "hiragana": "へんとうする",
+    "katakana": "ヘントウスル",
+    "kanji": "返答する",
+    "english": "to reply; to respond",
+    "vietnamese": "hồi đáp; trả lời",
+    "word_type": "Động từ nhóm 3",
+    "jlpt_level": "N2",
+    "usage_note": "確認が取れ次第、メールで返答します。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "確認が取れ次第、メールで返答します。",
+        "romaji": "Kakunin ga tore shidai, meeru de hentou shimasu.",
+        "hiragana": "かくにんがとれしだい、めえるでへんとうします。",
+        "english": "I will reply by email as soon as confirmation is obtained.",
+        "vietnamese": "Ngay khi xác nhận được, tôi sẽ hồi đáp qua email."
+      }
+    ]
+  },
+  {
+    "id": "N2-27-008",
+    "japanese": "問い合わせる",
+    "romaji": "toiawaseru",
+    "hiragana": "といあわせる",
+    "katakana": "トイアワセル",
+    "kanji": "問い合わせる",
+    "english": "to inquire; to contact",
+    "vietnamese": "hỏi thông tin; liên hệ hỏi",
+    "word_type": "Động từ nhóm 2",
+    "jlpt_level": "N2",
+    "usage_note": "料金の内訳を電話で問い合わせました。",
+    "dialogue": [
+      {
+        "speaker": "B",
+        "japanese": "料金の内訳を電話で問い合わせました。",
+        "romaji": "Ryoukin no uchiwake o denwa de toiawasemashita.",
+        "hiragana": "りょうきんのうちわけをでんわでといあわせました。",
+        "english": "I called to inquire about the breakdown of the charges.",
+        "vietnamese": "Tôi đã gọi điện hỏi chi tiết các khoản phí."
+      }
+    ]
+  },
+  {
+    "id": "N2-27-009",
+    "japanese": "聞き返す",
+    "romaji": "kikikaesu",
+    "hiragana": "ききかえす",
+    "katakana": "キキカエス",
+    "kanji": "聞き返す",
+    "english": "to ask someone to repeat",
+    "vietnamese": "hỏi lại; yêu cầu nhắc lại",
+    "word_type": "Động từ nhóm 1",
+    "jlpt_level": "N2",
+    "usage_note": "説明が聞き取れなかったので、もう一度聞き返しました。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "説明が聞き取れなかったので、もう一度聞き返しました。",
+        "romaji": "Setsumei ga kikitorenakatta node, mou ichido kikikaeshimashita.",
+        "hiragana": "せつめいがききとれなかったので、もういちどききかえしました。",
+        "english": "I couldn't catch the explanation, so I asked them to repeat it.",
+        "vietnamese": "Vì không nghe rõ nên tôi đã yêu cầu nhắc lại."
+      }
+    ]
+  },
+  {
+    "id": "N2-27-010",
+    "japanese": "聞き取る",
+    "romaji": "kikitoru",
+    "hiragana": "ききとる",
+    "katakana": "キキトル",
+    "kanji": "聞き取る",
+    "english": "to hear and understand; to catch",
+    "vietnamese": "nghe và hiểu; nghe rõ",
+    "word_type": "Động từ nhóm 1",
+    "jlpt_level": "N2",
+    "usage_note": "雑音が多く、相手の名前を聞き取れませんでした。",
+    "dialogue": [
+      {
+        "speaker": "B",
+        "japanese": "雑音が多く、相手の名前を聞き取れませんでした。",
+        "romaji": "Zatsuon ga ooku, aite no namae o kikitoremasen deshita.",
+        "hiragana": "ざつおんがおおく、あいてのなまえをききとれませんでした。",
+        "english": "There was too much noise, and I couldn't catch the other person's name.",
+        "vietnamese": "Tiếng ồn quá lớn nên tôi không nghe rõ tên người kia."
+      }
+    ]
+  },
+  {
+    "id": "N2-27-011",
+    "japanese": "聞き漏らす",
+    "romaji": "kikimorasu",
+    "hiragana": "ききもらす",
+    "katakana": "キキモラス",
+    "kanji": "聞き漏らす",
+    "english": "to miss hearing; to fail to catch",
+    "vietnamese": "bỏ sót khi nghe; nghe sót",
+    "word_type": "Động từ nhóm 1",
+    "jlpt_level": "N2",
+    "usage_note": "重要な条件を聞き漏らさないよう、メモを取りました。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "重要な条件を聞き漏らさないよう、メモを取りました。",
+        "romaji": "Juuyou na jouken o kikimorasanai you, memo o torimashita.",
+        "hiragana": "じゅうようなじょうけんをききもらさないよう、めもをとりました。",
+        "english": "I took notes so I would not miss any important conditions.",
+        "vietnamese": "Tôi ghi chú để không bỏ sót điều kiện quan trọng."
+      }
+    ]
+  },
+  {
+    "id": "N2-27-012",
+    "japanese": "聞き出す",
+    "romaji": "kikidasu",
+    "hiragana": "ききだす",
+    "katakana": "キキダス",
+    "kanji": "聞き出す",
+    "english": "to draw information out; find out by asking",
+    "vietnamese": "hỏi ra; khai thác thông tin",
+    "word_type": "Động từ nhóm 1",
+    "jlpt_level": "N2",
+    "usage_note": "担当者から変更の理由を聞き出しました。",
+    "dialogue": [
+      {
+        "speaker": "B",
+        "japanese": "担当者から変更の理由を聞き出しました。",
+        "romaji": "Tantousha kara henkou no riyuu o kikidashimashita.",
+        "hiragana": "たんとうしゃからへんこうのりゆうをききだしました。",
+        "english": "I found out the reason for the change from the person in charge.",
+        "vietnamese": "Tôi đã hỏi được lý do thay đổi từ người phụ trách."
+      }
+    ]
+  },
+  {
+    "id": "N2-27-013",
+    "japanese": "申し出る",
+    "romaji": "moushideru",
+    "hiragana": "もうしでる",
+    "katakana": "モウシデル",
+    "kanji": "申し出る",
+    "english": "to offer; report; make a request",
+    "vietnamese": "đề nghị; trình bày; tự nguyện nêu ra",
+    "word_type": "Động từ nhóm 2",
+    "jlpt_level": "N2",
+    "usage_note": "誤りに気づいた場合は、窓口に申し出てください。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "誤りに気づいた場合は、窓口に申し出てください。",
+        "romaji": "Ayamari ni kizuita baai wa, madoguchi ni moushidete kudasai.",
+        "hiragana": "あやまりにきづいたばあいは、まどぐちにもうしでてください。",
+        "english": "If you notice an error, please report it to the counter.",
+        "vietnamese": "Nếu phát hiện sai sót, vui lòng thông báo tại quầy."
+      }
+    ]
+  },
+  {
+    "id": "N2-27-014",
+    "japanese": "確認事項",
+    "romaji": "kakunin jikou",
+    "hiragana": "かくにんじこう",
+    "katakana": "カクニンジコウ",
+    "kanji": "確認事項",
+    "english": "items to confirm; points for checking",
+    "vietnamese": "các mục cần xác nhận",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "会議の前に、確認事項を一覧にまとめました。",
+    "dialogue": [
+      {
+        "speaker": "B",
+        "japanese": "会議の前に、確認事項を一覧にまとめました。",
+        "romaji": "Kaigi no mae ni, kakunin jikou o ichiran ni matomemashita.",
+        "hiragana": "かいぎのまえに、かくにんじこうをいちらんにまとめました。",
+        "english": "Before the meeting, I compiled a list of items to confirm.",
+        "vietnamese": "Trước cuộc họp, tôi tổng hợp danh sách các mục cần xác nhận."
+      }
+    ]
+  },
+  {
+    "id": "N2-27-015",
+    "japanese": "詳細",
+    "romaji": "shousai",
+    "hiragana": "しょうさい",
+    "katakana": "ショウサイ",
+    "kanji": "詳細",
+    "english": "details; particulars",
+    "vietnamese": "chi tiết; thông tin cụ thể",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "詳細が分かり次第、改めてお知らせします。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "詳細が分かり次第、改めてお知らせします。",
+        "romaji": "Shousai ga wakari shidai, aratamete oshirase shimasu.",
+        "hiragana": "しょうさいがわかりしだい、あらためておしらせします。",
+        "english": "We will inform you again as soon as the details are known.",
+        "vietnamese": "Ngay khi nắm được chi tiết, chúng tôi sẽ thông báo lại."
+      }
+    ]
+  },
+  {
+    "id": "N2-27-016",
+    "japanese": "概要",
+    "romaji": "gaiyou",
+    "hiragana": "がいよう",
+    "katakana": "ガイヨウ",
+    "kanji": "概要",
+    "english": "outline; summary",
+    "vietnamese": "khái quát; bản tóm tắt",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "まず資料の概要をご説明いたします。",
+    "dialogue": [
+      {
+        "speaker": "B",
+        "japanese": "まず資料の概要をご説明いたします。",
+        "romaji": "Mazu shiryou no gaiyou o go-setsumei itashimasu.",
+        "hiragana": "まずしりょうのがいようをごせつめいいたします。",
+        "english": "First, I will explain the outline of the materials.",
+        "vietnamese": "Trước tiên, tôi xin trình bày khái quát về tài liệu."
+      }
+    ]
+  },
+  {
+    "id": "N2-27-017",
+    "japanese": "要旨",
+    "romaji": "youshi",
+    "hiragana": "ようし",
+    "katakana": "ヨウシ",
+    "kanji": "要旨",
+    "english": "gist; main point; summary",
+    "vietnamese": "ý chính; nội dung cốt yếu",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "報告書の要旨を三行でまとめてください。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "報告書の要旨を三行でまとめてください。",
+        "romaji": "Houkokusho no youshi o sangyou de matomete kudasai.",
+        "hiragana": "ほうこくしょのようしをさんぎょうでまとめてください。",
+        "english": "Please summarize the main points of the report in three lines.",
+        "vietnamese": "Vui lòng tóm tắt ý chính của báo cáo trong ba dòng."
+      }
+    ]
+  },
+  {
+    "id": "N2-27-018",
+    "japanese": "趣旨",
+    "romaji": "shushi",
+    "hiragana": "しゅし",
+    "katakana": "シュシ",
+    "kanji": "趣旨",
+    "english": "purpose; intent; gist",
+    "vietnamese": "mục đích; ý định; nội dung chủ đạo",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "ご質問の趣旨を正しく理解したいと思います。",
+    "dialogue": [
+      {
+        "speaker": "B",
+        "japanese": "ご質問の趣旨を正しく理解したいと思います。",
+        "romaji": "Go-shitsumon no shushi o tadashiku rikai shitai to omoimasu.",
+        "hiragana": "ごしつもんのしゅしをただしくりかいしたいとおもいます。",
+        "english": "I would like to understand the intent of your question correctly.",
+        "vietnamese": "Tôi muốn hiểu chính xác ý định trong câu hỏi của quý vị."
+      }
+    ]
+  },
+  {
+    "id": "N2-27-019",
+    "japanese": "前提",
+    "romaji": "zentei",
+    "hiragana": "ぜんてい",
+    "katakana": "ゼンテイ",
+    "kanji": "前提",
+    "english": "premise; assumption",
+    "vietnamese": "tiền đề; giả định",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "回答する前に、いくつかの前提を確認させてください。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "回答する前に、いくつかの前提を確認させてください。",
+        "romaji": "Kaitou suru mae ni, ikutsuka no zentei o kakunin sasete kudasai.",
+        "hiragana": "かいとうするまえに、いくつかのぜんていをかくにんさせてください。",
+        "english": "Before answering, please allow me to confirm a few assumptions.",
+        "vietnamese": "Trước khi trả lời, xin cho phép tôi xác nhận vài tiền đề."
+      }
+    ]
+  },
+  {
+    "id": "N2-27-020",
+    "japanese": "該当",
+    "romaji": "gaitou",
+    "hiragana": "がいとう",
+    "katakana": "ガイトウ",
+    "kanji": "該当",
+    "english": "correspondence; applicability",
+    "vietnamese": "sự phù hợp; mục tương ứng",
+    "word_type": "Danh từ; する",
+    "jlpt_level": "N2",
+    "usage_note": "該当する項目にチェックを入れてください。",
+    "dialogue": [
+      {
+        "speaker": "B",
+        "japanese": "該当する項目にチェックを入れてください。",
+        "romaji": "Gaitou suru koumoku ni chekku o irete kudasai.",
+        "hiragana": "がいとうするこうもくにちぇっくをいれてください。",
+        "english": "Please check the applicable item.",
+        "vietnamese": "Vui lòng đánh dấu vào mục phù hợp."
+      }
+    ]
+  },
+  {
+    "id": "N2-27-021",
+    "japanese": "対象",
+    "romaji": "taishou",
+    "hiragana": "たいしょう",
+    "katakana": "タイショウ",
+    "kanji": "対象",
+    "english": "target; subject; eligible group",
+    "vietnamese": "đối tượng; phạm vi áp dụng",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "この制度の対象となる方には、通知を送付します。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "この制度の対象となる方には、通知を送付します。",
+        "romaji": "Kono seido no taishou to naru kata ni wa, tsuuchi o soufu shimasu.",
+        "hiragana": "このせいどのたいしょうとなるかたには、つうちをそうふします。",
+        "english": "A notice will be sent to those eligible for this program.",
+        "vietnamese": "Thông báo sẽ được gửi đến những người thuộc đối tượng áp dụng."
+      }
+    ]
+  },
+  {
+    "id": "N2-27-022",
+    "japanese": "該当者",
+    "romaji": "gaitousha",
+    "hiragana": "がいとうしゃ",
+    "katakana": "ガイトウシャ",
+    "kanji": "該当者",
+    "english": "eligible person; person concerned",
+    "vietnamese": "người thuộc diện áp dụng; người liên quan",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "該当者には個別に連絡いたします。",
+    "dialogue": [
+      {
+        "speaker": "B",
+        "japanese": "該当者には個別に連絡いたします。",
+        "romaji": "Gaitousha ni wa kobetsu ni renraku itashimasu.",
+        "hiragana": "がいとうしゃにはこべつにれんらくいたします。",
+        "english": "We will contact eligible persons individually.",
+        "vietnamese": "Chúng tôi sẽ liên hệ riêng với những người thuộc diện áp dụng."
+      }
+    ]
+  },
+  {
+    "id": "N2-27-023",
+    "japanese": "有無",
+    "romaji": "umu",
+    "hiragana": "うむ",
+    "katakana": "ウム",
+    "kanji": "有無",
+    "english": "presence or absence; whether something exists",
+    "vietnamese": "có hay không; sự hiện diện hay vắng mặt",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "参加の有無を金曜日までにお知らせください。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "参加の有無を金曜日までにお知らせください。",
+        "romaji": "Sanka no umu o kinyoubi made ni oshirase kudasai.",
+        "hiragana": "さんかのうむをきんようびまでにおしらせください。",
+        "english": "Please let us know by Friday whether you will participate.",
+        "vietnamese": "Vui lòng cho biết trước thứ Sáu liệu quý vị có tham gia hay không."
+      }
+    ]
+  },
+  {
+    "id": "N2-27-024",
+    "japanese": "可否",
+    "romaji": "kahi",
+    "hiragana": "かひ",
+    "katakana": "カヒ",
+    "kanji": "可否",
+    "english": "whether possible or acceptable; approval or rejection",
+    "vietnamese": "việc có được hay không; tính khả thi/chấp thuận",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "日程変更の可否について、明日までに回答します。",
+    "dialogue": [
+      {
+        "speaker": "B",
+        "japanese": "日程変更の可否について、明日までに回答します。",
+        "romaji": "Nittei henkou no kahi ni tsuite, ashita made ni kaitou shimasu.",
+        "hiragana": "にっていへんこうのかひについて、あしたまでにかいとうします。",
+        "english": "I will respond by tomorrow about whether the schedule can be changed.",
+        "vietnamese": "Tôi sẽ trả lời trước ngày mai về việc có thể đổi lịch hay không."
+      }
+    ]
+  },
+  {
+    "id": "N2-27-025",
+    "japanese": "真偽",
+    "romaji": "shingi",
+    "hiragana": "しんぎ",
+    "katakana": "シンギ",
+    "kanji": "真偽",
+    "english": "truth or falsehood; authenticity",
+    "vietnamese": "tính xác thực; đúng hay sai",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "情報の真偽を確認してから共有してください。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "情報の真偽を確認してから共有してください。",
+        "romaji": "Jouhou no shingi o kakunin shite kara kyouyuu shite kudasai.",
+        "hiragana": "じょうほうのしんぎをかくにんしてからきょうゆうしてください。",
+        "english": "Please verify whether the information is true before sharing it.",
+        "vietnamese": "Vui lòng xác minh tính xác thực trước khi chia sẻ thông tin."
+      }
+    ]
+  }
+]

@@ -1,0 +1,582 @@
+{
+  "topic_id": 8,
+  "topic": "Nhà cửa và đồ dùng",
+  "jlpt_level": "N5",
+  "vocabulary": [
+    {
+      "id": "N5_HOME_001",
+      "japanese": "家",
+      "romaji": "ie",
+      "hiragana": "いえ",
+      "katakana": "イエ",
+      "kanji": "家",
+      "english": "house; home",
+      "vietnamese": "nhà",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Refers to a house or home; うち is also common for one's own home.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "新しい家に引っ越しました。",
+          "romaji": "atarashii ie ni hikkoshimashita",
+          "hiragana": "あたらしいいえにひっこしました",
+          "english": "I moved to a new house.",
+          "vietnamese": "Tôi đã chuyển đến ngôi nhà mới."
+        }
+      ]
+    },
+    {
+      "id": "N5_HOME_002",
+      "japanese": "部屋",
+      "romaji": "heya",
+      "hiragana": "へや",
+      "katakana": "ヘヤ",
+      "kanji": "部屋",
+      "english": "room",
+      "vietnamese": "phòng",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "A room inside a house, school, or other building.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "私の部屋は二階にあります。",
+          "romaji": "watashi no heya wa nikai ni arimasu",
+          "hiragana": "わたしのへやはにかいにあります",
+          "english": "My room is on the second floor.",
+          "vietnamese": "Phòng tôi ở tầng hai."
+        }
+      ]
+    },
+    {
+      "id": "N5_HOME_003",
+      "japanese": "台所",
+      "romaji": "daidokoro",
+      "hiragana": "だいどころ",
+      "katakana": "ダイドコロ",
+      "kanji": "台所",
+      "english": "kitchen",
+      "vietnamese": "nhà bếp",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Everyday word for kitchen; キッチン is also used.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "母は台所で夕食を作っています。",
+          "romaji": "haha wa daidokoro de yuushoku o tsukutte imasu",
+          "hiragana": "はははだいどころでゆうしょくをつくっています",
+          "english": "My mother is making dinner in the kitchen.",
+          "vietnamese": "Mẹ tôi đang nấu bữa tối trong bếp."
+        }
+      ]
+    },
+    {
+      "id": "N5_HOME_004",
+      "japanese": "居間",
+      "romaji": "ima",
+      "hiragana": "いま",
+      "katakana": "イマ",
+      "kanji": "居間",
+      "english": "living room",
+      "vietnamese": "phòng khách; phòng sinh hoạt",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "A shared family living room; リビング is also common.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "父は居間で新聞を読んでいます。",
+          "romaji": "chichi wa ima de shinbun o yonde imasu",
+          "hiragana": "ちちはいまでしんぶんをよんでいます",
+          "english": "My father is reading a newspaper in the living room.",
+          "vietnamese": "Bố tôi đang đọc báo trong phòng khách."
+        }
+      ]
+    },
+    {
+      "id": "N5_HOME_005",
+      "japanese": "玄関",
+      "romaji": "genkan",
+      "hiragana": "げんかん",
+      "katakana": "ゲンカン",
+      "kanji": "玄関",
+      "english": "entrance; genkan",
+      "vietnamese": "lối vào; tiền sảnh",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "The entry area where shoes are usually removed in Japanese homes.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "玄関で靴を脱いでください。",
+          "romaji": "genkan de kutsu o nuide kudasai",
+          "hiragana": "げんかんでくつをぬいでください",
+          "english": "Please take off your shoes in the entrance.",
+          "vietnamese": "Xin hãy cởi giày ở lối vào."
+        }
+      ]
+    },
+    {
+      "id": "N5_HOME_006",
+      "japanese": "庭",
+      "romaji": "niwa",
+      "hiragana": "にわ",
+      "katakana": "ニワ",
+      "kanji": "庭",
+      "english": "garden; yard",
+      "vietnamese": "vườn; sân",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Usually refers to an outdoor garden area attached to a home.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "庭にきれいな花が咲いています。",
+          "romaji": "niwa ni kirei na hana ga saite imasu",
+          "hiragana": "にわにきれいなはながさいています",
+          "english": "Beautiful flowers are blooming in the garden.",
+          "vietnamese": "Những bông hoa đẹp đang nở trong vườn."
+        }
+      ]
+    },
+    {
+      "id": "N5_HOME_007",
+      "japanese": "窓",
+      "romaji": "mado",
+      "hiragana": "まど",
+      "katakana": "マド",
+      "kanji": "窓",
+      "english": "window",
+      "vietnamese": "cửa sổ",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "窓を開ける/閉める are common collocations.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "暑いので、窓を開けてもいいですか。",
+          "romaji": "atsui node mado o akete mo ii desu ka",
+          "hiragana": "あついので、まどをあけてもいいですか",
+          "english": "It's hot, so may I open the window?",
+          "vietnamese": "Trời nóng nên tôi mở cửa sổ được không?"
+        }
+      ]
+    },
+    {
+      "id": "N5_HOME_008",
+      "japanese": "ドア",
+      "romaji": "doa",
+      "hiragana": "どあ",
+      "katakana": "ドア",
+      "kanji": "",
+      "english": "door",
+      "vietnamese": "cửa ra vào",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Loanword commonly used for doors, especially hinged doors.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "部屋のドアを閉めてください。",
+          "romaji": "heya no doa o shimete kudasai",
+          "hiragana": "へやのどあをしめてください",
+          "english": "Please close the room door.",
+          "vietnamese": "Xin hãy đóng cửa phòng."
+        }
+      ]
+    },
+    {
+      "id": "N5_HOME_009",
+      "japanese": "戸",
+      "romaji": "to",
+      "hiragana": "と",
+      "katakana": "ト",
+      "kanji": "戸",
+      "english": "sliding door; door",
+      "vietnamese": "cửa kéo; cửa",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Often refers to a traditional sliding door or wooden door.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "風が入るので、戸を閉めました。",
+          "romaji": "kaze ga hairu node to o shimemashita",
+          "hiragana": "かぜがはいるので、とをしめました",
+          "english": "I closed the door because the wind was coming in.",
+          "vietnamese": "Tôi đóng cửa vì gió lùa vào."
+        }
+      ]
+    },
+    {
+      "id": "N5_HOME_010",
+      "japanese": "壁",
+      "romaji": "kabe",
+      "hiragana": "かべ",
+      "katakana": "カベ",
+      "kanji": "壁",
+      "english": "wall",
+      "vietnamese": "tường",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "The vertical wall of a room or building.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "壁に家族の写真を飾っています。",
+          "romaji": "kabe ni kazoku no shashin o kazatte imasu",
+          "hiragana": "かべにかぞくのしゃしんをかざっています",
+          "english": "I have family photos displayed on the wall.",
+          "vietnamese": "Tôi treo ảnh gia đình trên tường."
+        }
+      ]
+    },
+    {
+      "id": "N5_HOME_011",
+      "japanese": "床",
+      "romaji": "yuka",
+      "hiragana": "ゆか",
+      "katakana": "ユカ",
+      "kanji": "床",
+      "english": "floor",
+      "vietnamese": "sàn nhà",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Means the floor surface inside a room; distinguish from 床（とこ）, bed/place to lie.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "床に本が落ちています。",
+          "romaji": "yuka ni hon ga ochite imasu",
+          "hiragana": "ゆかにほんがおちています",
+          "english": "A book has fallen onto the floor.",
+          "vietnamese": "Có một quyển sách rơi xuống sàn."
+        }
+      ]
+    },
+    {
+      "id": "N5_HOME_012",
+      "japanese": "天井",
+      "romaji": "tenjou",
+      "hiragana": "てんじょう",
+      "katakana": "テンジョウ",
+      "kanji": "天井",
+      "english": "ceiling",
+      "vietnamese": "trần nhà",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "The inside upper surface of a room.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この部屋は天井が高いですね。",
+          "romaji": "kono heya wa tenjou ga takai desu ne",
+          "hiragana": "このへやはてんじょうがたかいですね",
+          "english": "This room has a high ceiling, doesn't it?",
+          "vietnamese": "Phòng này có trần cao nhỉ."
+        }
+      ]
+    },
+    {
+      "id": "N5_HOME_013",
+      "japanese": "階段",
+      "romaji": "kaidan",
+      "hiragana": "かいだん",
+      "katakana": "カイダン",
+      "kanji": "階段",
+      "english": "stairs; staircase",
+      "vietnamese": "cầu thang",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Used for stairs connecting floors.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "階段を使って三階まで上がりました。",
+          "romaji": "kaidan o tsukatte sankai made agarimashita",
+          "hiragana": "かいだんをつかってさんがいまであがりました",
+          "english": "I took the stairs up to the third floor.",
+          "vietnamese": "Tôi đi cầu thang lên tầng ba."
+        }
+      ]
+    },
+    {
+      "id": "N5_HOME_014",
+      "japanese": "机",
+      "romaji": "tsukue",
+      "hiragana": "つくえ",
+      "katakana": "ツクエ",
+      "kanji": "机",
+      "english": "desk",
+      "vietnamese": "bàn học; bàn làm việc",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "A desk for studying or working, rather than a dining table.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "机の上にノートを置きました。",
+          "romaji": "tsukue no ue ni nooto o okimashita",
+          "hiragana": "つくえのうえにのーとをおきました",
+          "english": "I put my notebook on the desk.",
+          "vietnamese": "Tôi đặt quyển vở lên bàn."
+        }
+      ]
+    },
+    {
+      "id": "N5_HOME_015",
+      "japanese": "椅子",
+      "romaji": "isu",
+      "hiragana": "いす",
+      "katakana": "イス",
+      "kanji": "椅子",
+      "english": "chair",
+      "vietnamese": "ghế",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "A chair for sitting; often written in hiragana in beginner materials.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この椅子に座ってください。",
+          "romaji": "kono isu ni suwatte kudasai",
+          "hiragana": "このいすにすわってください",
+          "english": "Please sit on this chair.",
+          "vietnamese": "Xin hãy ngồi lên chiếc ghế này."
+        }
+      ]
+    },
+    {
+      "id": "N5_HOME_016",
+      "japanese": "ベッド",
+      "romaji": "beddo",
+      "hiragana": "べっど",
+      "katakana": "ベッド",
+      "kanji": "",
+      "english": "bed",
+      "vietnamese": "giường",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Loanword for a Western-style bed.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "新しいベッドを買いたいです。",
+          "romaji": "atarashii beddo o kaitai desu",
+          "hiragana": "あたらしいべっどをかいたいです",
+          "english": "I want to buy a new bed.",
+          "vietnamese": "Tôi muốn mua một chiếc giường mới."
+        }
+      ]
+    },
+    {
+      "id": "N5_HOME_017",
+      "japanese": "布団",
+      "romaji": "futon",
+      "hiragana": "ふとん",
+      "katakana": "フトン",
+      "kanji": "布団",
+      "english": "futon; Japanese bedding",
+      "vietnamese": "chăn nệm kiểu Nhật",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Traditional bedding laid out on the floor and put away during the day.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "毎朝、布団を押し入れにしまいます。",
+          "romaji": "maiasa futon o oshiire ni shimaimasu",
+          "hiragana": "まいあさふとんをおしいれにしまいます",
+          "english": "I put my futon in the closet every morning.",
+          "vietnamese": "Sáng nào tôi cũng cất chăn nệm vào tủ âm tường."
+        }
+      ]
+    },
+    {
+      "id": "N5_HOME_018",
+      "japanese": "枕",
+      "romaji": "makura",
+      "hiragana": "まくら",
+      "katakana": "マクラ",
+      "kanji": "枕",
+      "english": "pillow",
+      "vietnamese": "gối",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "A pillow used when sleeping.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この枕は柔らかくて気持ちいいです。",
+          "romaji": "kono makura wa yawarakakute kimochi ii desu",
+          "hiragana": "このまくらはやわらかくてきもちいいです",
+          "english": "This pillow is soft and comfortable.",
+          "vietnamese": "Chiếc gối này mềm và dễ chịu."
+        }
+      ]
+    },
+    {
+      "id": "N5_HOME_019",
+      "japanese": "毛布",
+      "romaji": "moufu",
+      "hiragana": "もうふ",
+      "katakana": "モウフ",
+      "kanji": "毛布",
+      "english": "blanket",
+      "vietnamese": "chăn; mền",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "A thick blanket used for warmth.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "寒い夜は毛布をもう一枚使います。",
+          "romaji": "samui yoru wa moufu o mou ichimai tsukaimasu",
+          "hiragana": "さむいよるはもうふをもういちまいつかいます",
+          "english": "I use one more blanket on cold nights.",
+          "vietnamese": "Những đêm lạnh tôi dùng thêm một chiếc chăn."
+        }
+      ]
+    },
+    {
+      "id": "N5_HOME_020",
+      "japanese": "冷蔵庫",
+      "romaji": "reizouko",
+      "hiragana": "れいぞうこ",
+      "katakana": "レイゾウコ",
+      "kanji": "冷蔵庫",
+      "english": "refrigerator",
+      "vietnamese": "tủ lạnh",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Appliance for keeping food cold.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "牛乳は冷蔵庫に入れてあります。",
+          "romaji": "gyuunyuu wa reizouko ni irete arimasu",
+          "hiragana": "ぎゅうにゅうはれいぞうこにいれてあります",
+          "english": "The milk has been put in the refrigerator.",
+          "vietnamese": "Sữa đã được cất trong tủ lạnh."
+        }
+      ]
+    },
+    {
+      "id": "N5_HOME_021",
+      "japanese": "洗濯機",
+      "romaji": "sentakuki",
+      "hiragana": "せんたくき",
+      "katakana": "センタクキ",
+      "kanji": "洗濯機",
+      "english": "washing machine",
+      "vietnamese": "máy giặt",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Appliance used for washing clothes.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "洗濯機が壊れたので、修理を頼みました。",
+          "romaji": "sentakuki ga kowareta node shuuri o tanomimashita",
+          "hiragana": "せんたくきがこわれたので、しゅうりをたのみました",
+          "english": "The washing machine broke, so I asked for a repair.",
+          "vietnamese": "Máy giặt bị hỏng nên tôi đã gọi thợ sửa."
+        }
+      ]
+    },
+    {
+      "id": "N5_HOME_022",
+      "japanese": "テレビ",
+      "romaji": "terebi",
+      "hiragana": "てれび",
+      "katakana": "テレビ",
+      "kanji": "",
+      "english": "television; TV",
+      "vietnamese": "ti vi",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Common shortened loanword for television.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "夕食の後でテレビを見ます。",
+          "romaji": "yuushoku no ato de terebi o mimasu",
+          "hiragana": "ゆうしょくのあとでてれびをみます",
+          "english": "I watch TV after dinner.",
+          "vietnamese": "Tôi xem ti vi sau bữa tối."
+        }
+      ]
+    },
+    {
+      "id": "N5_HOME_023",
+      "japanese": "時計",
+      "romaji": "tokei",
+      "hiragana": "とけい",
+      "katakana": "トケイ",
+      "kanji": "時計",
+      "english": "clock; watch",
+      "vietnamese": "đồng hồ",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Can refer to either a clock or a wristwatch.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "壁の時計は五分進んでいます。",
+          "romaji": "kabe no tokei wa gofun susunde imasu",
+          "hiragana": "かべのとけいはごふんすすんでいます",
+          "english": "The wall clock is five minutes fast.",
+          "vietnamese": "Đồng hồ treo tường chạy nhanh năm phút."
+        }
+      ]
+    },
+    {
+      "id": "N5_HOME_024",
+      "japanese": "電気",
+      "romaji": "denki",
+      "hiragana": "でんき",
+      "katakana": "デンキ",
+      "kanji": "電気",
+      "english": "electricity; light",
+      "vietnamese": "điện; đèn",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "電気をつける/消す means turn the light on/off.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "部屋を出るとき、電気を消してください。",
+          "romaji": "heya o deru toki denki o keshite kudasai",
+          "hiragana": "へやをでるとき、でんきをけしてください",
+          "english": "Please turn off the light when leaving the room.",
+          "vietnamese": "Khi ra khỏi phòng, hãy tắt đèn."
+        }
+      ]
+    },
+    {
+      "id": "N5_HOME_025",
+      "japanese": "鍵",
+      "romaji": "kagi",
+      "hiragana": "かぎ",
+      "katakana": "カギ",
+      "kanji": "鍵",
+      "english": "key; lock",
+      "vietnamese": "chìa khóa; ổ khóa",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "鍵をかける means lock a door; 鍵をなくす means lose a key.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "出かける前に鍵を確認します。",
+          "romaji": "dekakeru mae ni kagi o kakunin shimasu",
+          "hiragana": "でかけるまえにかぎをかくにんします",
+          "english": "I check my keys before going out.",
+          "vietnamese": "Tôi kiểm tra chìa khóa trước khi ra ngoài."
+        }
+      ]
+    }
+  ]
+}

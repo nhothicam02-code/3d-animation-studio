@@ -1,0 +1,589 @@
+{
+  "metadata": {
+    "id": "JP_15_N1",
+    "topic_number": 15,
+    "topic": "Địa điểm và phương hướng",
+    "topic_en": "Places and Directions",
+    "jlpt_level": "N1",
+    "language": "Japanese",
+    "target_learners": "Vietnamese learners",
+    "vocabulary_count": 25
+  },
+  "vocabulary": [
+    {
+      "id": "N1-15-001",
+      "japanese": "地形",
+      "hiragana": "ちけい",
+      "romaji": "chikei",
+      "katakana": "チケイ",
+      "kanji": "地形",
+      "english": "topography; terrain",
+      "vietnamese": "địa hình",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "この地域は複雑な地形をしており、集落が谷沿いに点在しています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この辺りの地形は平地が少なく、山が多いですね。",
+          "romaji": "Kono atari no chikei wa heichi ga sukunaku, yama ga ooi desu ne.",
+          "hiragana": "このあたりのちけいはへいちがすくなく、やまがおおいですね。",
+          "english": "There are few flat areas around here, and many mountains.",
+          "vietnamese": "Khu vực quanh đây ít đồng bằng và có nhiều núi。"
+        }
+      ]
+    },
+    {
+      "id": "N1-15-002",
+      "japanese": "沿岸部",
+      "hiragana": "えんがんぶ",
+      "romaji": "enganbu",
+      "katakana": "エンガンブ",
+      "kanji": "沿岸部",
+      "english": "coastal area",
+      "vietnamese": "khu vực ven biển",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "沿岸部では、高潮や津波に備えた避難経路の整備が進められています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "沿岸部の道路は、強風のため一部通行止めです。",
+          "romaji": "Enganbu no douro wa, kyoufuu no tame ichibu tsuukoudome desu.",
+          "hiragana": "えんがんぶのどうろは、きょうふうのためいちぶつうこうどめです。",
+          "english": "Some coastal roads are closed because of strong winds.",
+          "vietnamese": "Một số tuyến đường ven biển bị đóng do gió mạnh."
+        }
+      ]
+    },
+    {
+      "id": "N1-15-003",
+      "japanese": "内陸部",
+      "hiragana": "ないりくぶ",
+      "romaji": "nairikubu",
+      "katakana": "ナイリクブ",
+      "kanji": "内陸部",
+      "english": "inland area",
+      "vietnamese": "khu vực nội địa",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "内陸部は海からの風の影響を受けにくく、寒暖差が大きい傾向があります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "内陸部に入ると、海沿いより気温が高くなりました。",
+          "romaji": "Nairikubu ni hairu to, umizoi yori kion ga takaku narimashita.",
+          "hiragana": "ないりくぶにはいると、うみぞいよりきおんがたかくなりました。",
+          "english": "Once we entered the inland area, the temperature became higher than along the coast.",
+          "vietnamese": "Khi vào sâu trong đất liền, nhiệt độ cao hơn khu vực ven biển."
+        }
+      ]
+    },
+    {
+      "id": "N1-15-004",
+      "japanese": "山間部",
+      "hiragana": "さんかんぶ",
+      "romaji": "sankanbu",
+      "katakana": "サンカンブ",
+      "kanji": "山間部",
+      "english": "mountainous area",
+      "vietnamese": "vùng núi",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "山間部では道路が狭く、冬季には通行が制限されることがあります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "山間部へ向かう前に、道路状況を確認しましょう。",
+          "romaji": "Sankanbu e mukau mae ni, douro joukyou o kakunin shimashou.",
+          "hiragana": "さんかんぶへむかうまえに、どうろじょうきょうをかくにんしましょう。",
+          "english": "Let's check the road conditions before heading into the mountains.",
+          "vietnamese": "Hãy kiểm tra tình trạng đường sá trước khi đi vào vùng núi."
+        }
+      ]
+    },
+    {
+      "id": "N1-15-005",
+      "japanese": "盆地",
+      "hiragana": "ぼんち",
+      "romaji": "bonchi",
+      "katakana": "ボンチ",
+      "kanji": "盆地",
+      "english": "basin; valley basin",
+      "vietnamese": "lòng chảo; bồn địa",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "盆地は周囲を山に囲まれているため、夏は気温が上がりやすいです。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この盆地は冬になると霧が発生しやすいそうです。",
+          "romaji": "Kono bonchi wa fuyu ni naru to kiri ga hassei shiyasui sou desu.",
+          "hiragana": "このぼんちはふゆになるときりがはっせいしやすいそうです。",
+          "english": "Apparently, fog tends to form in this basin during winter.",
+          "vietnamese": "Nghe nói vào mùa đông, sương mù thường xuất hiện ở bồn địa này."
+        }
+      ]
+    },
+    {
+      "id": "N1-15-006",
+      "japanese": "平野",
+      "hiragana": "へいや",
+      "romaji": "heiya",
+      "katakana": "ヘイヤ",
+      "kanji": "平野",
+      "english": "plain",
+      "vietnamese": "đồng bằng",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "広い平野には農地や工業地帯が集まり、人口も集中しています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この平野は水が豊かで、稲作が盛んです。",
+          "romaji": "Kono heiya wa mizu ga yutaka de, inasaku ga sakande imasu.",
+          "hiragana": "このへいやはみずがゆたかで、いなさくがさかんです。",
+          "english": "This plain has abundant water and thriving rice cultivation.",
+          "vietnamese": "Đồng bằng này có nguồn nước dồi dào và nghề trồng lúa phát triển."
+        }
+      ]
+    },
+    {
+      "id": "N1-15-007",
+      "japanese": "高原",
+      "hiragana": "こうげん",
+      "romaji": "kougen",
+      "katakana": "コウゲン",
+      "kanji": "高原",
+      "english": "plateau; highland",
+      "vietnamese": "cao nguyên",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "高原は標高が高く、夏でも比較的涼しい気候が保たれます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "週末は高原でハイキングをする予定です。",
+          "romaji": "Shuumatsu wa kougen de haikingu o suru yotei desu.",
+          "hiragana": "しゅうまつはこうげんでハイキングをするよていです。",
+          "english": "I'm planning to go hiking in the highlands this weekend.",
+          "vietnamese": "Cuối tuần tôi dự định đi leo núi ở vùng cao nguyên."
+        }
+      ]
+    },
+    {
+      "id": "N1-15-008",
+      "japanese": "河口",
+      "hiragana": "かこう",
+      "romaji": "kakou",
+      "katakana": "カコウ",
+      "kanji": "河口",
+      "english": "river mouth; estuary",
+      "vietnamese": "cửa sông",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "河口付近では淡水と海水が混ざり、独特の生態系が形成されます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "河口の近くに野鳥を観察できる場所があります。",
+          "romaji": "Kakou no chikaku ni, yachou o kansatsu dekiru basho ga arimasu.",
+          "hiragana": "かこうのちかくにやちょうをかんさつできるばしょがあります。",
+          "english": "There is a place near the river mouth where you can observe wild birds.",
+          "vietnamese": "Gần cửa sông có một nơi có thể quan sát chim hoang dã."
+        }
+      ]
+    },
+    {
+      "id": "N1-15-009",
+      "japanese": "水源",
+      "hiragana": "すいげん",
+      "romaji": "suigen",
+      "katakana": "スイゲン",
+      "kanji": "水源",
+      "english": "water source",
+      "vietnamese": "nguồn nước",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "水源を保全するため、周辺の森林を適切に管理する必要があります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この川は町の重要な水源になっています。",
+          "romaji": "Kono kawa wa machi no juuyou na suigen ni natte imasu.",
+          "hiragana": "このかわはまちのじゅうようなすいげんになっています。",
+          "english": "This river is an important water source for the town.",
+          "vietnamese": "Con sông này là nguồn nước quan trọng của thị trấn."
+        }
+      ]
+    },
+    {
+      "id": "N1-15-010",
+      "japanese": "境界",
+      "hiragana": "きょうかい",
+      "romaji": "kyoukai",
+      "katakana": "キョウカイ",
+      "kanji": "境界",
+      "english": "boundary; border",
+      "vietnamese": "ranh giới",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "敷地の境界が不明確な場合は、登記簿などで確認してください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この塀が二つの敷地の境界です。",
+          "romaji": "Kono hei ga futatsu no shikichi no kyoukai desu.",
+          "hiragana": "このへいがふたつのしきちのきょうかいです。",
+          "english": "This wall marks the boundary between the two properties.",
+          "vietnamese": "Bức tường này đánh dấu ranh giới giữa hai khu đất."
+        }
+      ]
+    },
+    {
+      "id": "N1-15-011",
+      "japanese": "隣接地",
+      "hiragana": "りんせつち",
+      "romaji": "rinsetsuchi",
+      "katakana": "リンセツチ",
+      "kanji": "隣接地",
+      "english": "adjacent land",
+      "vietnamese": "đất liền kề",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "隣接地で工事が始まるため、騒音への配慮を求められました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "隣接地との境界をもう一度確認しておきましょう。",
+          "romaji": "Rinsetsuchi to no kyoukai o mou ichido kakunin shite okimashou.",
+          "hiragana": "りんせつちとのきょうかいをもういちどかくにんしておきましょう。",
+          "english": "Let's confirm the boundary with the adjacent property once more.",
+          "vietnamese": "Hãy kiểm tra lại ranh giới với khu đất liền kề."
+        }
+      ]
+    },
+    {
+      "id": "N1-15-012",
+      "japanese": "方角",
+      "hiragana": "ほうがく",
+      "romaji": "hougaku",
+      "katakana": "ホウガク",
+      "kanji": "方角",
+      "english": "direction; cardinal direction",
+      "vietnamese": "phương hướng",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "方角を正確に把握するには、地図と方位磁針を併用すると便利です。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "太陽が沈む方角は西ですよ。",
+          "romaji": "Taiyou ga shizumu hougaku wa nishi desu yo.",
+          "hiragana": "たいようがしずむほうがくはにしですよ。",
+          "english": "The direction in which the sun sets is west.",
+          "vietnamese": "Mặt trời lặn ở hướng tây đấy."
+        }
+      ]
+    },
+    {
+      "id": "N1-15-013",
+      "japanese": "方位",
+      "hiragana": "ほうい",
+      "romaji": "houi",
+      "katakana": "ホウイ",
+      "kanji": "方位",
+      "english": "bearing; direction",
+      "vietnamese": "phương vị",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "建物の方位によって、日当たりや室温に違いが生じます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この地図には方位が示されていますか。",
+          "romaji": "Kono chizu ni wa houi ga shimesarete imasu ka.",
+          "hiragana": "このちずにはほういがしめされていますか。",
+          "english": "Is the orientation indicated on this map?",
+          "vietnamese": "Trên bản đồ này có chỉ phương vị không?"
+        }
+      ]
+    },
+    {
+      "id": "N1-15-014",
+      "japanese": "北東",
+      "hiragana": "ほくとう",
+      "romaji": "hokutou",
+      "katakana": "ホクトウ",
+      "kanji": "北東",
+      "english": "northeast",
+      "vietnamese": "đông bắc",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "北東から湿った空気が流れ込み、広い範囲で雨となりました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "駅の北東に新しい図書館が建設されています。",
+          "romaji": "Eki no hokutou ni atarashii toshokan ga kensetsu sarete imasu.",
+          "hiragana": "えきのほくとうにあたらしいとしょかんがけんせつされています。",
+          "english": "A new library is being built northeast of the station.",
+          "vietnamese": "Một thư viện mới đang được xây dựng ở phía đông bắc nhà ga."
+        }
+      ]
+    },
+    {
+      "id": "N1-15-015",
+      "japanese": "南西",
+      "hiragana": "なんせい",
+      "romaji": "nansei",
+      "katakana": "ナンセイ",
+      "kanji": "南西",
+      "english": "southwest",
+      "vietnamese": "tây nam",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "南西の風が強まると、沿岸地域では波が高くなることがあります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "目的地はこの交差点から南西の方向です。",
+          "romaji": "Mokutekichi wa kono kousaten kara nansei no houkou desu.",
+          "hiragana": "もくてきちはこのこうさてんからなんせいのほうこうです。",
+          "english": "The destination is southwest of this intersection.",
+          "vietnamese": "Điểm đến nằm về phía tây nam giao lộ này."
+        }
+      ]
+    },
+    {
+      "id": "N1-15-016",
+      "japanese": "北上",
+      "hiragana": "ほくじょう",
+      "romaji": "hokujou",
+      "katakana": "ホクジョウ",
+      "kanji": "北上",
+      "english": "moving north; heading north",
+      "vietnamese": "tiến lên phía bắc",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "台風は勢力を保ったまま、ゆっくりと北上しています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "前線が北上しているので、気温も上がりそうです。",
+          "romaji": "Zensen ga hokujou shite iru node, kion mo agarisou desu.",
+          "hiragana": "ぜんせんがほくじょうしているので、きおんもあがりそうです。",
+          "english": "The front is moving north, so temperatures are likely to rise too.",
+          "vietnamese": "Mặt trận khí tượng đang dịch chuyển lên phía bắc nên nhiệt độ có thể tăng."
+        }
+      ]
+    },
+    {
+      "id": "N1-15-017",
+      "japanese": "南下",
+      "hiragana": "なんか",
+      "romaji": "nanka",
+      "katakana": "ナンカ",
+      "kanji": "南下",
+      "english": "moving south",
+      "vietnamese": "di chuyển xuống phía nam",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "寒気が南下すると、平地でも雪が降る可能性があります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "寒波が南下する前に、冬支度を済ませました。",
+          "romaji": "Kanpa ga nanka suru mae ni, fuyujitaku o sumasemashita.",
+          "hiragana": "かんぱがなんかするまえに、ふゆじたくをすませました。",
+          "english": "I finished preparing for winter before the cold wave moved south.",
+          "vietnamese": "Tôi đã chuẩn bị cho mùa đông trước khi đợt rét tràn xuống phía nam."
+        }
+      ]
+    },
+    {
+      "id": "N1-15-018",
+      "japanese": "迂回路",
+      "hiragana": "うかいろ",
+      "romaji": "ukairo",
+      "katakana": "ウカイロ",
+      "kanji": "迂回路",
+      "english": "detour route",
+      "vietnamese": "đường vòng",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "災害で幹線道路が寸断されたため、迂回路が設けられました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "工事中なので、迂回路を通ってください。",
+          "romaji": "Kouji chuu na node, ukairo o tootte kudasai.",
+          "hiragana": "こうじちゅうなので、うかいろをとおってください。",
+          "english": "Please take the detour because roadwork is underway.",
+          "vietnamese": "Vui lòng đi đường vòng vì đang có công trình thi công."
+        }
+      ]
+    },
+    {
+      "id": "N1-15-019",
+      "japanese": "分岐点",
+      "hiragana": "ぶんきてん",
+      "romaji": "bunkiten",
+      "katakana": "ブンキテン",
+      "kanji": "分岐点",
+      "english": "branching point; junction",
+      "vietnamese": "điểm phân nhánh",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "この登山道の分岐点には、案内標識が設置されています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "分岐点に着いたら、右側の道を選んでください。",
+          "romaji": "Bunkiten ni tsuitara, migigawa no michi o erande kudasai.",
+          "hiragana": "ぶんきてんについたら、みぎがわのみちをえらんでください。",
+          "english": "When you reach the junction, take the path on the right.",
+          "vietnamese": "Khi đến điểm phân nhánh, hãy chọn con đường bên phải."
+        }
+      ]
+    },
+    {
+      "id": "N1-15-020",
+      "japanese": "交差点",
+      "hiragana": "こうさてん",
+      "romaji": "kousaten",
+      "katakana": "コウサテン",
+      "kanji": "交差点",
+      "english": "intersection",
+      "vietnamese": "ngã tư; giao lộ",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "見通しの悪い交差点では、歩行者や自転車に十分注意しましょう。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "次の交差点を左に曲がってください。",
+          "romaji": "Tsugi no kousaten o hidari ni magatte kudasai.",
+          "hiragana": "つぎのこうさてんをひだりにまがってください。",
+          "english": "Please turn left at the next intersection.",
+          "vietnamese": "Hãy rẽ trái ở giao lộ tiếp theo."
+        }
+      ]
+    },
+    {
+      "id": "N1-15-021",
+      "japanese": "行き止まり",
+      "hiragana": "いきどまり",
+      "romaji": "ikidomari",
+      "katakana": "イキドマリ",
+      "kanji": "行き止まり",
+      "english": "dead end",
+      "vietnamese": "đường cụt",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "この先は行き止まりなので、手前の道に戻る必要があります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この道は行き止まりですか。",
+          "romaji": "Kono michi wa ikidomari desu ka.",
+          "hiragana": "このみちはいきどまりですか。",
+          "english": "Is this road a dead end?",
+          "vietnamese": "Con đường này là đường cụt phải không?"
+        }
+      ]
+    },
+    {
+      "id": "N1-15-022",
+      "japanese": "最寄り",
+      "hiragana": "もより",
+      "romaji": "moyori",
+      "katakana": "モヨリ",
+      "kanji": "最寄り",
+      "english": "nearest; closest",
+      "vietnamese": "gần nhất",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "最寄りの避難所は自治体のウェブサイトで確認できます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "最寄りの駅まで歩いて何分かかりますか。",
+          "romaji": "Moyori no eki made aruite nanpun kakarimasu ka.",
+          "hiragana": "もよりのえきまであるいてなんぷんかかりますか。",
+          "english": "How many minutes does it take to walk to the nearest station?",
+          "vietnamese": "Đi bộ đến ga gần nhất mất bao nhiêu phút?"
+        }
+      ]
+    },
+    {
+      "id": "N1-15-023",
+      "japanese": "周辺地域",
+      "hiragana": "しゅうへんちいき",
+      "romaji": "shuuhen chiiki",
+      "katakana": "シュウヘンチイキ",
+      "kanji": "周辺地域",
+      "english": "surrounding area",
+      "vietnamese": "khu vực xung quanh",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "周辺地域の交通網を整備する計画が発表されました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この公園の周辺地域には飲食店が多いですよ。",
+          "romaji": "Kono kouen no shuuhen chiiki ni wa inshokuten ga ooi desu yo.",
+          "hiragana": "このこうえんのしゅうへんちいきにはいんしょくてんがおおいですよ。",
+          "english": "There are many restaurants in the area around this park.",
+          "vietnamese": "Khu vực xung quanh công viên này có nhiều nhà hàng."
+        }
+      ]
+    },
+    {
+      "id": "N1-15-024",
+      "japanese": "所在地",
+      "hiragana": "しょざいち",
+      "romaji": "shozaichi",
+      "katakana": "ショザイチ",
+      "kanji": "所在地",
+      "english": "location; address",
+      "vietnamese": "địa điểm; địa chỉ",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "施設の所在地は、公式案内に記載されています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "申込書に会社の所在地を記入してください。",
+          "romaji": "Moushikomisho ni kaisha no shozaichi o kinyuu shite kudasai.",
+          "hiragana": "もうしこみしょにかいしゃのしょざいちをきにゅうしてください。",
+          "english": "Please enter the company's address on the application form.",
+          "vietnamese": "Vui lòng điền địa chỉ công ty vào đơn đăng ký."
+        }
+      ]
+    },
+    {
+      "id": "N1-15-025",
+      "japanese": "地理的条件",
+      "hiragana": "ちりてきじょうけん",
+      "romaji": "chiriteki jouken",
+      "katakana": "チリテキジョウケン",
+      "kanji": "地理的条件",
+      "english": "geographical conditions",
+      "vietnamese": "điều kiện địa lý",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "地理的条件を踏まえ、地域ごとに異なる防災対策を講じる必要があります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この町は地理的条件に恵まれ、港が発達しました。",
+          "romaji": "Kono machi wa chiriteki jouken ni megumare, minato ga hattatsu shimashita.",
+          "hiragana": "このまちはちりてきじょうけんにめぐまれ、みなとがはったつしました。",
+          "english": "This town benefited from favorable geographical conditions, allowing its port to develop.",
+          "vietnamese": "Thị trấn này có điều kiện địa lý thuận lợi nên cảng đã phát triển."
+        }
+      ]
+    }
+  ]
+}

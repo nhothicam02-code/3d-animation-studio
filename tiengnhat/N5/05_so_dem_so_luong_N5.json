@@ -1,0 +1,582 @@
+{
+  "topic_id": 5,
+  "topic": "Số đếm và số lượng",
+  "jlpt_level": "N5",
+  "vocabulary": [
+    {
+      "id": "N5_NUM_001",
+      "japanese": "零",
+      "romaji": "rei",
+      "hiragana": "れい",
+      "katakana": "レイ",
+      "kanji": "零",
+      "english": "zero",
+      "vietnamese": "số không",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Common reading for zero; ゼロ is also widely used.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "答えは零です。",
+          "romaji": "kotae wa rei desu",
+          "hiragana": "こたえはれいです",
+          "english": "The answer is zero.",
+          "vietnamese": "Đáp án là số không."
+        }
+      ]
+    },
+    {
+      "id": "N5_NUM_002",
+      "japanese": "一",
+      "romaji": "ichi",
+      "hiragana": "いち",
+      "katakana": "イチ",
+      "kanji": "一",
+      "english": "one",
+      "vietnamese": "một",
+      "word_type": "number",
+      "jlpt_level": "N5",
+      "usage_note": "Basic number; pronunciation changes in some counters.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "りんごを一つください。",
+          "romaji": "ringo o hitotsu kudasai",
+          "hiragana": "りんごをひとつください",
+          "english": "One apple, please.",
+          "vietnamese": "Cho tôi một quả táo."
+        }
+      ]
+    },
+    {
+      "id": "N5_NUM_003",
+      "japanese": "二",
+      "romaji": "ni",
+      "hiragana": "に",
+      "katakana": "ニ",
+      "kanji": "二",
+      "english": "two",
+      "vietnamese": "hai",
+      "word_type": "number",
+      "jlpt_level": "N5",
+      "usage_note": "Basic number.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "切符を二枚買いました。",
+          "romaji": "kippu o nimai kaimashita",
+          "hiragana": "きっぷをにまいかいました",
+          "english": "I bought two tickets.",
+          "vietnamese": "Tôi đã mua hai vé."
+        }
+      ]
+    },
+    {
+      "id": "N5_NUM_004",
+      "japanese": "三",
+      "romaji": "san",
+      "hiragana": "さん",
+      "katakana": "サン",
+      "kanji": "三",
+      "english": "three",
+      "vietnamese": "ba",
+      "word_type": "number",
+      "jlpt_level": "N5",
+      "usage_note": "Basic number.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "三人で昼ご飯を食べます。",
+          "romaji": "sannin de hirugohan o tabemasu",
+          "hiragana": "さんにんでひるごはんをたべます",
+          "english": "Three of us will have lunch together.",
+          "vietnamese": "Ba chúng tôi sẽ ăn trưa cùng nhau."
+        }
+      ]
+    },
+    {
+      "id": "N5_NUM_005",
+      "japanese": "四",
+      "romaji": "yon",
+      "hiragana": "よん",
+      "katakana": "ヨン",
+      "kanji": "四",
+      "english": "four",
+      "vietnamese": "bốn",
+      "word_type": "number",
+      "jlpt_level": "N5",
+      "usage_note": "よん is common in counting; し is another reading.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "四時に駅で会いましょう。",
+          "romaji": "yoji ni eki de aimashou",
+          "hiragana": "よじにえきであいましょう",
+          "english": "Let's meet at four o'clock at the station.",
+          "vietnamese": "Chúng ta gặp ở ga lúc bốn giờ nhé."
+        }
+      ]
+    },
+    {
+      "id": "N5_NUM_006",
+      "japanese": "五",
+      "romaji": "go",
+      "hiragana": "ご",
+      "katakana": "ゴ",
+      "kanji": "五",
+      "english": "five",
+      "vietnamese": "năm",
+      "word_type": "number",
+      "jlpt_level": "N5",
+      "usage_note": "Basic number.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "五分待ってください。",
+          "romaji": "gofun matte kudasai",
+          "hiragana": "ごふんまってください",
+          "english": "Please wait five minutes.",
+          "vietnamese": "Xin hãy đợi năm phút."
+        }
+      ]
+    },
+    {
+      "id": "N5_NUM_007",
+      "japanese": "六",
+      "romaji": "roku",
+      "hiragana": "ろく",
+      "katakana": "ロク",
+      "kanji": "六",
+      "english": "six",
+      "vietnamese": "sáu",
+      "word_type": "number",
+      "jlpt_level": "N5",
+      "usage_note": "Basic number.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "六時半に起きます。",
+          "romaji": "rokuji han ni okimasu",
+          "hiragana": "ろくじはんにおきます",
+          "english": "I get up at half past six.",
+          "vietnamese": "Tôi thức dậy lúc sáu giờ rưỡi."
+        }
+      ]
+    },
+    {
+      "id": "N5_NUM_008",
+      "japanese": "七",
+      "romaji": "nana",
+      "hiragana": "なな",
+      "katakana": "ナナ",
+      "kanji": "七",
+      "english": "seven",
+      "vietnamese": "bảy",
+      "word_type": "number",
+      "jlpt_level": "N5",
+      "usage_note": "なな is a clear common reading; しち also occurs.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "七月に日本へ行きます。",
+          "romaji": "shichigatsu ni nihon e ikimasu",
+          "hiragana": "しちがつににほんへいきます",
+          "english": "I will go to Japan in July.",
+          "vietnamese": "Tôi sẽ đi Nhật vào tháng Bảy."
+        }
+      ]
+    },
+    {
+      "id": "N5_NUM_009",
+      "japanese": "八",
+      "romaji": "hachi",
+      "hiragana": "はち",
+      "katakana": "ハチ",
+      "kanji": "八",
+      "english": "eight",
+      "vietnamese": "tám",
+      "word_type": "number",
+      "jlpt_level": "N5",
+      "usage_note": "Basic number.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "八時から授業が始まります。",
+          "romaji": "hachiji kara jugyou ga hajimarimasu",
+          "hiragana": "はちじからじゅぎょうがはじまります",
+          "english": "Class starts at eight.",
+          "vietnamese": "Lớp học bắt đầu lúc tám giờ."
+        }
+      ]
+    },
+    {
+      "id": "N5_NUM_010",
+      "japanese": "九",
+      "romaji": "kyuu",
+      "hiragana": "きゅう",
+      "katakana": "キュウ",
+      "kanji": "九",
+      "english": "nine",
+      "vietnamese": "chín",
+      "word_type": "number",
+      "jlpt_level": "N5",
+      "usage_note": "きゅう is common; く appears in some compounds.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "九人の学生がいます。",
+          "romaji": "kyuunin no gakusei ga imasu",
+          "hiragana": "きゅうにんのがくせいがいます",
+          "english": "There are nine students.",
+          "vietnamese": "Có chín học sinh."
+        }
+      ]
+    },
+    {
+      "id": "N5_NUM_011",
+      "japanese": "十",
+      "romaji": "juu",
+      "hiragana": "じゅう",
+      "katakana": "ジュウ",
+      "kanji": "十",
+      "english": "ten",
+      "vietnamese": "mười",
+      "word_type": "number",
+      "jlpt_level": "N5",
+      "usage_note": "Basic number.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "十ページ読んでください。",
+          "romaji": "juu peeji yonde kudasai",
+          "hiragana": "じゅっぺーじよんでください",
+          "english": "Please read ten pages.",
+          "vietnamese": "Xin hãy đọc mười trang."
+        }
+      ]
+    },
+    {
+      "id": "N5_NUM_012",
+      "japanese": "百",
+      "romaji": "hyaku",
+      "hiragana": "ひゃく",
+      "katakana": "ヒャク",
+      "kanji": "百",
+      "english": "hundred",
+      "vietnamese": "trăm",
+      "word_type": "number",
+      "jlpt_level": "N5",
+      "usage_note": "Sound changes occur in 300, 600, and 800.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この本は百円です。",
+          "romaji": "kono hon wa hyakuen desu",
+          "hiragana": "このほんはひゃくえんです",
+          "english": "This book costs 100 yen.",
+          "vietnamese": "Quyển sách này giá 100 yên."
+        }
+      ]
+    },
+    {
+      "id": "N5_NUM_013",
+      "japanese": "千",
+      "romaji": "sen",
+      "hiragana": "せん",
+      "katakana": "セン",
+      "kanji": "千",
+      "english": "thousand",
+      "vietnamese": "nghìn",
+      "word_type": "number",
+      "jlpt_level": "N5",
+      "usage_note": "Sound changes occur in 3000 and 8000.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "駅まで千メートルあります。",
+          "romaji": "eki made sen meetoru arimasu",
+          "hiragana": "えきまでせんめーとるあります",
+          "english": "It is one thousand meters to the station.",
+          "vietnamese": "Đến ga còn một nghìn mét."
+        }
+      ]
+    },
+    {
+      "id": "N5_NUM_014",
+      "japanese": "万",
+      "romaji": "man",
+      "hiragana": "まん",
+      "katakana": "マン",
+      "kanji": "万",
+      "english": "ten thousand",
+      "vietnamese": "mười nghìn",
+      "word_type": "number",
+      "jlpt_level": "N5",
+      "usage_note": "Japanese groups large numbers by ten-thousands.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この時計は一万円です。",
+          "romaji": "kono tokei wa ichiman en desu",
+          "hiragana": "このとけいはいちまんえんです",
+          "english": "This watch costs 10,000 yen.",
+          "vietnamese": "Chiếc đồng hồ này giá 10.000 yên."
+        }
+      ]
+    },
+    {
+      "id": "N5_NUM_015",
+      "japanese": "何",
+      "romaji": "nani",
+      "hiragana": "なに",
+      "katakana": "ナニ",
+      "kanji": "何",
+      "english": "what; how many",
+      "vietnamese": "cái gì; bao nhiêu",
+      "word_type": "interrogative",
+      "jlpt_level": "N5",
+      "usage_note": "何人, 何時, 何枚 etc. use specific counter readings.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "りんごは何個ありますか。",
+          "romaji": "ringo wa nanko arimasu ka",
+          "hiragana": "りんごはなんこありますか",
+          "english": "How many apples are there?",
+          "vietnamese": "Có bao nhiêu quả táo?"
+        }
+      ]
+    },
+    {
+      "id": "N5_NUM_016",
+      "japanese": "一つ",
+      "romaji": "hitotsu",
+      "hiragana": "ひとつ",
+      "katakana": "ヒトツ",
+      "kanji": "一つ",
+      "english": "one thing",
+      "vietnamese": "một cái",
+      "word_type": "counter",
+      "jlpt_level": "N5",
+      "usage_note": "General counter in the native Japanese counting series.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "ケーキを一つお願いします。",
+          "romaji": "keeki o hitotsu onegaishimasu",
+          "hiragana": "けーきをひとつおねがいします",
+          "english": "One cake, please.",
+          "vietnamese": "Cho tôi một chiếc bánh."
+        }
+      ]
+    },
+    {
+      "id": "N5_NUM_017",
+      "japanese": "二つ",
+      "romaji": "futatsu",
+      "hiragana": "ふたつ",
+      "katakana": "フタツ",
+      "kanji": "二つ",
+      "english": "two things",
+      "vietnamese": "hai cái",
+      "word_type": "counter",
+      "jlpt_level": "N5",
+      "usage_note": "General counter in the native Japanese counting series.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "質問が二つあります。",
+          "romaji": "shitsumon ga futatsu arimasu",
+          "hiragana": "しつもんがふたつあります",
+          "english": "I have two questions.",
+          "vietnamese": "Tôi có hai câu hỏi."
+        }
+      ]
+    },
+    {
+      "id": "N5_NUM_018",
+      "japanese": "三つ",
+      "romaji": "mittsu",
+      "hiragana": "みっつ",
+      "katakana": "ミッツ",
+      "kanji": "三つ",
+      "english": "three things",
+      "vietnamese": "ba cái",
+      "word_type": "counter",
+      "jlpt_level": "N5",
+      "usage_note": "General counter; used for many objects without a specific counter.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "箱が三つあります。",
+          "romaji": "hako ga mittsu arimasu",
+          "hiragana": "はこがみっつあります",
+          "english": "There are three boxes.",
+          "vietnamese": "Có ba cái hộp."
+        }
+      ]
+    },
+    {
+      "id": "N5_NUM_019",
+      "japanese": "一人",
+      "romaji": "hitori",
+      "hiragana": "ひとり",
+      "katakana": "ヒトリ",
+      "kanji": "一人",
+      "english": "one person",
+      "vietnamese": "một người",
+      "word_type": "counter",
+      "jlpt_level": "N5",
+      "usage_note": "Irregular native reading for one person.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今日は一人で行きます。",
+          "romaji": "kyou wa hitori de ikimasu",
+          "hiragana": "きょうはひとりでいきます",
+          "english": "I will go alone today.",
+          "vietnamese": "Hôm nay tôi đi một mình."
+        }
+      ]
+    },
+    {
+      "id": "N5_NUM_020",
+      "japanese": "二人",
+      "romaji": "futari",
+      "hiragana": "ふたり",
+      "katakana": "フタリ",
+      "kanji": "二人",
+      "english": "two people",
+      "vietnamese": "hai người",
+      "word_type": "counter",
+      "jlpt_level": "N5",
+      "usage_note": "Irregular native reading for two people.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "二人で映画を見ました。",
+          "romaji": "futari de eiga o mimashita",
+          "hiragana": "ふたりでえいがをみました",
+          "english": "The two of us watched a movie.",
+          "vietnamese": "Hai chúng tôi đã xem phim."
+        }
+      ]
+    },
+    {
+      "id": "N5_NUM_021",
+      "japanese": "三人",
+      "romaji": "sannin",
+      "hiragana": "さんにん",
+      "katakana": "サンニン",
+      "kanji": "三人",
+      "english": "three people",
+      "vietnamese": "ba người",
+      "word_type": "counter",
+      "jlpt_level": "N5",
+      "usage_note": "Regular 人 counter reading from three onward.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "家族は三人です。",
+          "romaji": "kazoku wa sannin desu",
+          "hiragana": "かぞくはさんにんです",
+          "english": "There are three people in my family.",
+          "vietnamese": "Gia đình tôi có ba người."
+        }
+      ]
+    },
+    {
+      "id": "N5_NUM_022",
+      "japanese": "枚",
+      "romaji": "mai",
+      "hiragana": "まい",
+      "katakana": "マイ",
+      "kanji": "枚",
+      "english": "counter for flat objects",
+      "vietnamese": "tờ; chiếc (vật mỏng)",
+      "word_type": "counter",
+      "jlpt_level": "N5",
+      "usage_note": "Used for paper, tickets, plates, and other flat items.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "写真を二枚撮りました。",
+          "romaji": "shashin o nimai torimashita",
+          "hiragana": "しゃしんをにまいとりました",
+          "english": "I took two photos.",
+          "vietnamese": "Tôi đã chụp hai tấm ảnh."
+        }
+      ]
+    },
+    {
+      "id": "N5_NUM_023",
+      "japanese": "本",
+      "romaji": "hon",
+      "hiragana": "ほん",
+      "katakana": "ホン",
+      "kanji": "本",
+      "english": "counter for long cylindrical objects",
+      "vietnamese": "cái; chai; cây (vật dài)",
+      "word_type": "counter",
+      "jlpt_level": "N5",
+      "usage_note": "Used for bottles, pens, trees, and other long objects; pronunciation changes by number.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "水を三本買いました。",
+          "romaji": "mizu o sanbon kaimashita",
+          "hiragana": "みずをさんぼんかいました",
+          "english": "I bought three bottles of water.",
+          "vietnamese": "Tôi đã mua ba chai nước."
+        }
+      ]
+    },
+    {
+      "id": "N5_NUM_024",
+      "japanese": "個",
+      "romaji": "ko",
+      "hiragana": "こ",
+      "katakana": "コ",
+      "kanji": "個",
+      "english": "counter for small items",
+      "vietnamese": "cái; quả",
+      "word_type": "counter",
+      "jlpt_level": "N5",
+      "usage_note": "General counter for small, separate objects; pronunciation changes in some numbers.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "卵を六個使います。",
+          "romaji": "tamago o rokko tsukaimasu",
+          "hiragana": "たまごをろっこつかいます",
+          "english": "I will use six eggs.",
+          "vietnamese": "Tôi sẽ dùng sáu quả trứng."
+        }
+      ]
+    },
+    {
+      "id": "N5_NUM_025",
+      "japanese": "全部",
+      "romaji": "zenbu",
+      "hiragana": "ぜんぶ",
+      "katakana": "ゼンブ",
+      "kanji": "全部",
+      "english": "all; the whole amount",
+      "vietnamese": "tất cả",
+      "word_type": "noun_adverb",
+      "jlpt_level": "N5",
+      "usage_note": "Can function as a noun or adverb meaning the whole amount.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "宿題は全部終わりました。",
+          "romaji": "shukudai wa zenbu owarimashita",
+          "hiragana": "しゅくだいはぜんぶおわりました",
+          "english": "I finished all the homework.",
+          "vietnamese": "Tôi đã hoàn thành toàn bộ bài tập."
+        }
+      ]
+    }
+  ]
+}

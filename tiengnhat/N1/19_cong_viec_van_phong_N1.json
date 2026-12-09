@@ -1,0 +1,589 @@
+{
+  "metadata": {
+    "id": "JP_19_N1",
+    "topic_number": 19,
+    "topic": "Công việc và văn phòng",
+    "topic_en": "Work and Office",
+    "jlpt_level": "N1",
+    "language": "Japanese",
+    "target_learners": "Vietnamese learners",
+    "vocabulary_count": 25
+  },
+  "vocabulary": [
+    {
+      "id": "JP_19_N1_001",
+      "japanese": "稟議",
+      "romaji": "ringi",
+      "hiragana": "りんぎ",
+      "katakana": "",
+      "kanji": "稟議",
+      "english": "internal approval process",
+      "vietnamese": "quy trình trình duyệt nội bộ",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "internal approval process。Dùng trong bối cảnh công việc và quản trị doanh nghiệp.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この設備購入について、稟議を回してください。",
+          "romaji": "Kono setsubi kounyuu ni tsuite, ringi o mawashite kudasai.",
+          "hiragana": "このせつびこうにゅうについて、りんぎをまわしてください。",
+          "english": "Please circulate an approval request for this equipment purchase.",
+          "vietnamese": "Vui lòng luân chuyển hồ sơ xin duyệt việc mua thiết bị này."
+        }
+      ]
+    },
+    {
+      "id": "JP_19_N1_002",
+      "japanese": "決裁",
+      "romaji": "kessai",
+      "hiragana": "けっさい",
+      "katakana": "",
+      "kanji": "決裁",
+      "english": "final approval; authorization",
+      "vietnamese": "phê duyệt cuối cùng",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "final approval; authorization。Dùng trong bối cảnh công việc và quản trị doanh nghiệp.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "契約は社長の決裁を得てから締結します。",
+          "romaji": "Keiyaku wa shachou no kessai o ete kara teiketsu shimasu.",
+          "hiragana": "けいやくはしゃちょうのけっさいをえてからていけつします。",
+          "english": "We will sign the contract after the president's approval.",
+          "vietnamese": "Chúng tôi sẽ ký hợp đồng sau khi được chủ tịch phê duyệt."
+        }
+      ]
+    },
+    {
+      "id": "JP_19_N1_003",
+      "japanese": "起案",
+      "romaji": "kian",
+      "hiragana": "きあん",
+      "katakana": "",
+      "kanji": "起案",
+      "english": "drafting a proposal",
+      "vietnamese": "soạn thảo đề án",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "drafting a proposal。Dùng trong bối cảnh công việc và quản trị doanh nghiệp.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "担当者が企画書を起案し、部長に提出しました。",
+          "romaji": "Tantousha ga kikakusho o kian shi, buchou ni teishutsu shimashita.",
+          "hiragana": "たんとうしゃがきかくしょをきあんし、ぶちょうにていしゅつしました。",
+          "english": "The person in charge drafted the proposal and submitted it to the manager.",
+          "vietnamese": "Người phụ trách đã soạn thảo đề án và trình trưởng phòng."
+        }
+      ]
+    },
+    {
+      "id": "JP_19_N1_004",
+      "japanese": "管轄",
+      "romaji": "kankatsu",
+      "hiragana": "かんかつ",
+      "katakana": "",
+      "kanji": "管轄",
+      "english": "jurisdiction; administrative control",
+      "vietnamese": "phạm vi quản lý; thẩm quyền",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "jurisdiction; administrative control。Dùng trong bối cảnh công việc và quản trị doanh nghiệp.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この案件は法務部の管轄です。",
+          "romaji": "Kono anken wa houmubu no kankatsu desu.",
+          "hiragana": "このあんけんはほうむぶのかんかつです。",
+          "english": "This matter falls under the legal department's jurisdiction.",
+          "vietnamese": "Vụ việc này thuộc phạm vi quản lý của phòng pháp chế."
+        }
+      ]
+    },
+    {
+      "id": "JP_19_N1_005",
+      "japanese": "業務委託",
+      "romaji": "gyoumu itaku",
+      "hiragana": "ぎょうむいたく",
+      "katakana": "",
+      "kanji": "業務委託",
+      "english": "business outsourcing; service contract",
+      "vietnamese": "ủy thác nghiệp vụ; thuê ngoài dịch vụ",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "business outsourcing; service contract。Dùng trong bối cảnh công việc và quản trị doanh nghiệp.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "データ入力は専門会社に業務委託しています。",
+          "romaji": "Deeta nyuuryoku wa senmon gaisha ni gyoumu itaku shite imasu.",
+          "hiragana": "でーたにゅうりょくはせんもんがいしゃにぎょうむいたくしています。",
+          "english": "We outsource data entry to a specialized company.",
+          "vietnamese": "Chúng tôi thuê một công ty chuyên môn bên ngoài nhập dữ liệu."
+        }
+      ]
+    },
+    {
+      "id": "JP_19_N1_006",
+      "japanese": "兼務",
+      "romaji": "kenmu",
+      "hiragana": "けんむ",
+      "katakana": "",
+      "kanji": "兼務",
+      "english": "holding concurrent positions",
+      "vietnamese": "kiêm nhiệm",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "holding concurrent positions。Dùng trong bối cảnh công việc và quản trị doanh nghiệp.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "彼は営業部長と海外事業責任者を兼務しています。",
+          "romaji": "Kare wa eigyou buchou to kaigai jigyou sekininsha o kenmu shite imasu.",
+          "hiragana": "かれはえいぎょうぶちょうとかいがいじぎょうせきにんしゃをけんむしています。",
+          "english": "He concurrently serves as sales director and head of overseas operations.",
+          "vietnamese": "Anh ấy kiêm nhiệm chức giám đốc kinh doanh và phụ trách hoạt động ở nước ngoài."
+        }
+      ]
+    },
+    {
+      "id": "JP_19_N1_007",
+      "japanese": "出向",
+      "romaji": "shukkou",
+      "hiragana": "しゅっこう",
+      "katakana": "",
+      "kanji": "出向",
+      "english": "secondment; temporary transfer",
+      "vietnamese": "biệt phái sang đơn vị khác",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "secondment; temporary transfer。Dùng trong bối cảnh công việc và quản trị doanh nghiệp.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "来月から関連会社へ二年間出向することになりました。",
+          "romaji": "Raigetsu kara kanrengaisha e ninenkan shukkou suru koto ni narimashita.",
+          "hiragana": "らいげつからかんれんがいしゃへにねんかんしゅっこうすることになりました。",
+          "english": "I will be seconded to an affiliated company for two years starting next month.",
+          "vietnamese": "Từ tháng sau, tôi sẽ được biệt phái sang công ty liên kết trong hai năm."
+        }
+      ]
+    },
+    {
+      "id": "JP_19_N1_008",
+      "japanese": "配属",
+      "romaji": "haizoku",
+      "hiragana": "はいぞく",
+      "katakana": "",
+      "kanji": "配属",
+      "english": "assignment to a department",
+      "vietnamese": "phân công về bộ phận",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "assignment to a department。Dùng trong bối cảnh công việc và quản trị doanh nghiệp.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "新入社員は研修後、各部署に配属されます。",
+          "romaji": "Shinnyuu shain wa kenshuu go, kaku busho ni haizoku saremasu.",
+          "hiragana": "しんにゅうしゃいんはけんしゅうご、かくぶしょにはいぞくされます。",
+          "english": "New employees are assigned to their departments after training.",
+          "vietnamese": "Nhân viên mới được phân về các phòng ban sau khóa đào tạo."
+        }
+      ]
+    },
+    {
+      "id": "JP_19_N1_009",
+      "japanese": "人事異動",
+      "romaji": "jinji idou",
+      "hiragana": "じんじいどう",
+      "katakana": "",
+      "kanji": "人事異動",
+      "english": "personnel transfer; staff reshuffle",
+      "vietnamese": "điều chuyển nhân sự",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "personnel transfer; staff reshuffle。Dùng trong bối cảnh công việc và quản trị doanh nghiệp.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "四月の人事異動で、彼女は本社勤務になりました。",
+          "romaji": "Shigatsu no jinji idou de, kanojo wa honsha kinmu ni narimashita.",
+          "hiragana": "しがつのじんじいどうで、かのじょはほんしゃきんむになりました。",
+          "english": "She was assigned to headquarters in the April personnel reshuffle.",
+          "vietnamese": "Trong đợt điều chuyển nhân sự tháng Tư, cô ấy được chuyển về trụ sở chính."
+        }
+      ]
+    },
+    {
+      "id": "JP_19_N1_010",
+      "japanese": "昇進",
+      "romaji": "shoushin",
+      "hiragana": "しょうしん",
+      "katakana": "",
+      "kanji": "昇進",
+      "english": "promotion to a higher position",
+      "vietnamese": "thăng chức",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "promotion to a higher position。Dùng trong bối cảnh công việc và quản trị doanh nghiệp.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "実績が評価され、課長に昇進しました。",
+          "romaji": "Jisseki ga hyouka sare, kachou ni shoushin shimashita.",
+          "hiragana": "じっせきがひょうかされ、かちょうにしょうしんしました。",
+          "english": "My performance was recognized, and I was promoted to section manager.",
+          "vietnamese": "Thành tích của tôi được ghi nhận và tôi đã được thăng chức trưởng ban."
+        }
+      ]
+    },
+    {
+      "id": "JP_19_N1_011",
+      "japanese": "昇格",
+      "romaji": "shoukaku",
+      "hiragana": "しょうかく",
+      "katakana": "",
+      "kanji": "昇格",
+      "english": "promotion in rank or grade",
+      "vietnamese": "nâng ngạch; tăng cấp bậc",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "promotion in rank or grade。Dùng trong bối cảnh công việc và quản trị doanh nghiệp.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "専門能力が認められ、上位等級に昇格しました。",
+          "romaji": "Senmon nouryoku ga mitomerare, joui toukyuu ni shoukaku shimashita.",
+          "hiragana": "せんもんのうりょくがみとめられ、じょういとうきゅうにしょうかくしました。",
+          "english": "My professional abilities were recognized, and I advanced to a higher grade.",
+          "vietnamese": "Năng lực chuyên môn được công nhận và tôi được nâng lên ngạch cao hơn."
+        }
+      ]
+    },
+    {
+      "id": "JP_19_N1_012",
+      "japanese": "降格",
+      "romaji": "koukaku",
+      "hiragana": "こうかく",
+      "katakana": "",
+      "kanji": "降格",
+      "english": "demotion; reduction in rank",
+      "vietnamese": "giáng chức; hạ bậc",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "demotion; reduction in rank。Dùng trong bối cảnh công việc và quản trị doanh nghiệp.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "規定違反により、管理職から降格となりました。",
+          "romaji": "Kitei ihan ni yori, kanrishoku kara koukaku to narimashita.",
+          "hiragana": "きていいはんにより、かんりしょくからこうかくとなりました。",
+          "english": "Due to a violation, the person was demoted from management.",
+          "vietnamese": "Do vi phạm quy định, người đó bị giáng khỏi vị trí quản lý."
+        }
+      ]
+    },
+    {
+      "id": "JP_19_N1_013",
+      "japanese": "人事考課",
+      "romaji": "jinji kouka",
+      "hiragana": "じんじこうか",
+      "katakana": "",
+      "kanji": "人事考課",
+      "english": "personnel appraisal; performance evaluation",
+      "vietnamese": "đánh giá nhân sự",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "personnel appraisal; performance evaluation。Dùng trong bối cảnh công việc và quản trị doanh nghiệp.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "人事考課の基準を全社員に公開する方針です。",
+          "romaji": "Jinji kouka no kijun o zen shain ni koukai suru houshin desu.",
+          "hiragana": "じんじこうかのきじゅんをぜんしゃいんにこうかいするほうしんです。",
+          "english": "The policy is to publish appraisal criteria to all employees.",
+          "vietnamese": "Chính sách là công khai tiêu chí đánh giá cho toàn thể nhân viên."
+        }
+      ]
+    },
+    {
+      "id": "JP_19_N1_014",
+      "japanese": "勤怠",
+      "romaji": "kintai",
+      "hiragana": "きんたい",
+      "katakana": "",
+      "kanji": "勤怠",
+      "english": "attendance and punctuality; attendance record",
+      "vietnamese": "chuyên cần; tình trạng đi làm",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "attendance and punctuality; attendance record。Dùng trong bối cảnh công việc và quản trị doanh nghiệp.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "勤怠データに誤りがないか、月末に確認してください。",
+          "romaji": "Kintai deeta ni ayamari ga nai ka, getsumatsu ni kakunin shite kudasai.",
+          "hiragana": "きんたいでーたにあやまりがないか、げつまつにかくにんしてください。",
+          "english": "Please check the attendance data for errors at the end of the month.",
+          "vietnamese": "Cuối tháng vui lòng kiểm tra dữ liệu chấm công."
+        }
+      ]
+    },
+    {
+      "id": "JP_19_N1_015",
+      "japanese": "就業規則",
+      "romaji": "shuugyou kisoku",
+      "hiragana": "しゅうぎょうきそく",
+      "katakana": "",
+      "kanji": "就業規則",
+      "english": "work rules; employment regulations",
+      "vietnamese": "nội quy lao động",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "work rules; employment regulations。Dùng trong bối cảnh công việc và quản trị doanh nghiệp.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "入社前に就業規則をよく読んでおいてください。",
+          "romaji": "Nyuusha mae ni shuugyou kisoku o yoku yonde oite kudasai.",
+          "hiragana": "にゅうしゃまえにしゅうぎょうきそくをよくよんでおいてください。",
+          "english": "Please read the employment regulations carefully before joining.",
+          "vietnamese": "Trước khi vào công ty, vui lòng đọc kỹ nội quy lao động."
+        }
+      ]
+    },
+    {
+      "id": "JP_19_N1_016",
+      "japanese": "労使",
+      "romaji": "roushi",
+      "hiragana": "ろうし",
+      "katakana": "",
+      "kanji": "労使",
+      "english": "labor and management",
+      "vietnamese": "quan hệ người lao động và người sử dụng lao động",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "labor and management。Dùng trong bối cảnh công việc và quản trị doanh nghiệp.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "労使双方が合意し、新しい勤務制度が導入されました。",
+          "romaji": "Roushi souhou ga goui shi, atarashii kinmu seido ga dounyuu saremashita.",
+          "hiragana": "ろうしそうほうがごういし、あたらしいきんむせいどがどうにゅうされました。",
+          "english": "Labor and management agreed, and a new work system was introduced.",
+          "vietnamese": "Hai bên đã đạt thỏa thuận và đưa vào áp dụng chế độ làm việc mới."
+        }
+      ]
+    },
+    {
+      "id": "JP_19_N1_017",
+      "japanese": "労務",
+      "romaji": "roumu",
+      "hiragana": "ろうむ",
+      "katakana": "",
+      "kanji": "労務",
+      "english": "labor affairs; labor management",
+      "vietnamese": "công tác lao động",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "labor affairs; labor management。Dùng trong bối cảnh công việc và quản trị doanh nghiệp.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "労務管理を専門とする担当者に相談しました。",
+          "romaji": "Roumu kanri o senmon to suru tantousha ni soudan shimashita.",
+          "hiragana": "ろうむかんりをせんもんとするたんとうしゃにそうだんしました。",
+          "english": "I consulted the staff member specializing in labor management.",
+          "vietnamese": "Tôi đã trao đổi với nhân viên chuyên trách quản lý lao động."
+        }
+      ]
+    },
+    {
+      "id": "JP_19_N1_018",
+      "japanese": "福利厚生",
+      "romaji": "fukuri kousei",
+      "hiragana": "ふくりこうせい",
+      "katakana": "",
+      "kanji": "福利厚生",
+      "english": "employee benefits; welfare programs",
+      "vietnamese": "phúc lợi nhân viên",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "employee benefits; welfare programs。Dùng trong bối cảnh công việc và quản trị doanh nghiệp.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "当社は育児支援を含む福利厚生を充実させています。",
+          "romaji": "Tousha wa ikuji shien o fukumu fukuri kousei o juujitsu sasete imasu.",
+          "hiragana": "とうしゃはいくじしえんをふくむふくりこうせいをじゅうじつさせています。",
+          "english": "Our company is expanding employee benefits, including childcare support.",
+          "vietnamese": "Công ty đang mở rộng phúc lợi nhân viên, bao gồm hỗ trợ chăm sóc trẻ em."
+        }
+      ]
+    },
+    {
+      "id": "JP_19_N1_019",
+      "japanese": "機密保持",
+      "romaji": "kimitsu hoji",
+      "hiragana": "きみつほじ",
+      "katakana": "",
+      "kanji": "機密保持",
+      "english": "confidentiality; protection of classified information",
+      "vietnamese": "bảo mật thông tin mật",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "confidentiality; protection of classified information。Dùng trong bối cảnh công việc và quản trị doanh nghiệp.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "外部の業者にも機密保持を徹底してもらいます。",
+          "romaji": "Gaibu no gyousha ni mo kimitsu hoji o tettei shite moraimasu.",
+          "hiragana": "がいぶのぎょうしゃにもきみつほじをてっていしてもらいます。",
+          "english": "We require external vendors to maintain strict confidentiality.",
+          "vietnamese": "Chúng tôi yêu cầu nhà cung cấp bên ngoài tuân thủ nghiêm việc bảo mật."
+        }
+      ]
+    },
+    {
+      "id": "JP_19_N1_020",
+      "japanese": "守秘義務",
+      "romaji": "shuhi gimu",
+      "hiragana": "しゅひぎむ",
+      "katakana": "",
+      "kanji": "守秘義務",
+      "english": "duty of confidentiality; obligation of secrecy",
+      "vietnamese": "nghĩa vụ bảo mật",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "duty of confidentiality; obligation of secrecy。Dùng trong bối cảnh công việc và quản trị doanh nghiệp.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "契約終了後も守秘義務は継続します。",
+          "romaji": "Keiyaku shuuryou go mo shuhi gimu wa keizoku shimasu.",
+          "hiragana": "けいやくしゅうりょうごもしゅひぎむはけいぞくします。",
+          "english": "The duty of confidentiality continues after the contract ends.",
+          "vietnamese": "Nghĩa vụ bảo mật vẫn tiếp tục sau khi hợp đồng kết thúc."
+        }
+      ]
+    },
+    {
+      "id": "JP_19_N1_021",
+      "japanese": "業務改善",
+      "romaji": "gyoumu kaizen",
+      "hiragana": "ぎょうむかいぜん",
+      "katakana": "",
+      "kanji": "業務改善",
+      "english": "business process improvement",
+      "vietnamese": "cải tiến nghiệp vụ",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "business process improvement。Dùng trong bối cảnh công việc và quản trị doanh nghiệp.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "現場の意見を取り入れて業務改善を進めましょう。",
+          "romaji": "Genba no iken o toriirete gyoumu kaizen o susumemashou.",
+          "hiragana": "げんばのいけんをとりいれてぎょうむかいぜんをすすめましょう。",
+          "english": "Let's improve operations by incorporating workplace feedback.",
+          "vietnamese": "Hãy thúc đẩy cải tiến nghiệp vụ bằng cách tiếp thu ý kiến tại nơi làm việc."
+        }
+      ]
+    },
+    {
+      "id": "JP_19_N1_022",
+      "japanese": "業績",
+      "romaji": "gyouseki",
+      "hiragana": "ぎょうせき",
+      "katakana": "",
+      "kanji": "業績",
+      "english": "business performance; achievements",
+      "vietnamese": "thành tích; kết quả kinh doanh",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "business performance; achievements。Dùng trong bối cảnh công việc và quản trị doanh nghiệp.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今期の業績は前年を大きく上回りました。",
+          "romaji": "Konki no gyouseki wa zennen o ookiku uwamawarimashita.",
+          "hiragana": "こんきのぎょうせきはぜんねんをおおきくうわまわりました。",
+          "english": "This term's business performance greatly exceeded last year's.",
+          "vietnamese": "Kết quả kinh doanh kỳ này vượt xa năm trước."
+        }
+      ]
+    },
+    {
+      "id": "JP_19_N1_023",
+      "japanese": "採算",
+      "romaji": "saisan",
+      "hiragana": "さいさん",
+      "katakana": "",
+      "kanji": "採算",
+      "english": "profitability; financial viability",
+      "vietnamese": "hiệu quả sinh lời; tính toán lãi lỗ",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "profitability; financial viability。Dùng trong bối cảnh công việc và quản trị doanh nghiệp.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "コストを見直さなければ、この事業は採算が取れません。",
+          "romaji": "Kosuto o minaosanakereba, kono jigyou wa saisan ga toremasen.",
+          "hiragana": "こすとをみなおさなければ、このじぎょうはさいさんがとれません。",
+          "english": "Unless we review costs, this business will not be profitable.",
+          "vietnamese": "Nếu không xem xét lại chi phí, dự án này sẽ không có lãi."
+        }
+      ]
+    },
+    {
+      "id": "JP_19_N1_024",
+      "japanese": "稼働率",
+      "romaji": "kadouritsu",
+      "hiragana": "かどうりつ",
+      "katakana": "",
+      "kanji": "稼働率",
+      "english": "operating rate; utilization rate",
+      "vietnamese": "tỷ lệ vận hành; công suất sử dụng",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "operating rate; utilization rate。Dùng trong bối cảnh công việc và quản trị doanh nghiệp.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "会議室の稼働率を分析し、予約方法を改善しました。",
+          "romaji": "Kaigishitsu no kadouritsu o bunseki shi, yoyaku houhou o kaizen shimashita.",
+          "hiragana": "かいぎしつのかどうりつをぶんせきし、よやくほうほうをかいぜんしました。",
+          "english": "We analyzed meeting-room utilization and improved the reservation process.",
+          "vietnamese": "Chúng tôi phân tích tỷ lệ sử dụng phòng họp và cải thiện cách đặt phòng."
+        }
+      ]
+    },
+    {
+      "id": "JP_19_N1_025",
+      "japanese": "引き継ぎ",
+      "romaji": "hikitsugi",
+      "hiragana": "ひきつぎ",
+      "katakana": "",
+      "kanji": "引き継ぎ",
+      "english": "handover; transfer of duties",
+      "vietnamese": "bàn giao công việc",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "handover; transfer of duties。Dùng trong bối cảnh công việc và quản trị doanh nghiệp.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "異動する前に、後任者への引き継ぎを完了させます。",
+          "romaji": "Idou suru mae ni, kouninsha e no hikitsugi o kanryou sasemasu.",
+          "hiragana": "いどうするまえに、こうにんしゃへのひきつぎをかんりょうさせます。",
+          "english": "Before transferring, I will complete the handover to my successor.",
+          "vietnamese": "Trước khi chuyển công tác, tôi sẽ hoàn tất việc bàn giao cho người kế nhiệm."
+        }
+      ]
+    }
+  ]
+}

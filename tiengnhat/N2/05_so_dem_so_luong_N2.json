@@ -1,0 +1,589 @@
+{
+  "metadata": {
+    "id": "JP_05_N2",
+    "topic_number": 5,
+    "topic": "Số đếm và số lượng",
+    "topic_en": "Numbers and Quantities",
+    "jlpt_level": "N2",
+    "language": "Japanese",
+    "target_learners": "Vietnamese learners",
+    "vocabulary_count": 25
+  },
+  "vocabulary": [
+    {
+      "id": "N2-05-001",
+      "japanese": "数量",
+      "romaji": "suuryou",
+      "hiragana": "すうりょう",
+      "katakana": "スウリョウ",
+      "kanji": "数量",
+      "english": "quantity; amount",
+      "vietnamese": "số lượng",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Lượng của một vật hoặc một nhóm đối tượng, thường được đo hoặc thống kê.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "注文する前に、必要な数量を確認してください。",
+          "romaji": "Chuumon suru mae ni, hitsuyou na suuryou o kakunin shite kudasai.",
+          "hiragana": "ちゅうもんするまえに、ひつようなすうりょうをかくにんしてください。",
+          "english": "Please check the required quantity before placing the order.",
+          "vietnamese": "Vui lòng kiểm tra số lượng cần thiết trước khi đặt hàng."
+        }
+      ]
+    },
+    {
+      "id": "N2-05-002",
+      "japanese": "数値",
+      "romaji": "suuchi",
+      "hiragana": "すうち",
+      "katakana": "スウチ",
+      "kanji": "数値",
+      "english": "numerical value",
+      "vietnamese": "giá trị số",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Giá trị được biểu thị bằng con số trong phép đo hoặc dữ liệu.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "表の数値に誤りがないか、もう一度調べました。",
+          "romaji": "Hyou no suuchi ni ayamari ga nai ka, mou ichido shirabemashita.",
+          "hiragana": "ひょうのすうちにあやまりがないか、もういちどしらべました。",
+          "english": "I checked the table again to see whether any numerical values were incorrect.",
+          "vietnamese": "Tôi đã kiểm tra lại bảng xem có giá trị số nào sai không."
+        }
+      ]
+    },
+    {
+      "id": "N2-05-003",
+      "japanese": "総数",
+      "romaji": "sousuu",
+      "hiragana": "そうすう",
+      "katakana": "ソウスウ",
+      "kanji": "総数",
+      "english": "total number",
+      "vietnamese": "tổng số",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Tất cả các đơn vị được tính trong một nhóm.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "参加者の総数は、予定より二十人多くなりました。",
+          "romaji": "Sankasha no sousuu wa, yotei yori nijuu-nin ooku narimashita.",
+          "hiragana": "さんかしゃのそうすうは、よていよりにじゅうにんおおくなりました。",
+          "english": "The total number of participants was twenty more than expected.",
+          "vietnamese": "Tổng số người tham gia nhiều hơn dự kiến hai mươi người."
+        }
+      ]
+    },
+    {
+      "id": "N2-05-004",
+      "japanese": "合計",
+      "romaji": "goukei",
+      "hiragana": "ごうけい",
+      "katakana": "ゴウケイ",
+      "kanji": "合計",
+      "english": "total; sum",
+      "vietnamese": "tổng cộng; tổng số",
+      "word_type": "Danh từ / Động từ",
+      "jlpt_level": "N2",
+      "usage_note": "Kết quả thu được khi cộng nhiều số hoặc khoản lại với nhau.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "交通費と宿泊費を合計すると、五万円になります。",
+          "romaji": "Koutsuuhi to shukuhakuha o goukei suru to, go-man en ni narimasu.",
+          "hiragana": "こうつうひとしゅくはくひをごうけいすると、ごまんえんになります。",
+          "english": "The transportation and accommodation costs add up to 50,000 yen.",
+          "vietnamese": "Cộng chi phí đi lại và lưu trú lại thì thành 50.000 yên."
+        }
+      ]
+    },
+    {
+      "id": "N2-05-005",
+      "japanese": "総額",
+      "romaji": "sougaku",
+      "hiragana": "そうがく",
+      "katakana": "ソウガク",
+      "kanji": "総額",
+      "english": "total amount; grand total",
+      "vietnamese": "tổng số tiền",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Tổng giá trị tiền bạc của nhiều khoản cộng lại.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "修理にかかった費用の総額を教えてください。",
+          "romaji": "Shuuri ni kakatta hiyou no sougaku o oshiete kudasai.",
+          "hiragana": "しゅうりにかかったひようのそうがくをおしえてください。",
+          "english": "Please tell me the total amount spent on the repairs.",
+          "vietnamese": "Vui lòng cho tôi biết tổng số tiền đã chi cho việc sửa chữa."
+        }
+      ]
+    },
+    {
+      "id": "N2-05-006",
+      "japanese": "割合",
+      "romaji": "wariai",
+      "hiragana": "わりあい",
+      "katakana": "ワリアイ",
+      "kanji": "割合",
+      "english": "proportion; percentage; ratio",
+      "vietnamese": "tỷ lệ; phần trăm",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Mức độ hoặc phần chiếm được so với toàn bộ.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今年は女性の応募者の割合が高くなっています。",
+          "romaji": "Kotoshi wa josei no oubosha no wariai ga takaku natte imasu.",
+          "hiragana": "ことしはじょせいのおうぼしゃのわりあいがたかくなっています。",
+          "english": "The proportion of female applicants has increased this year.",
+          "vietnamese": "Năm nay, tỷ lệ ứng viên nữ đang tăng lên."
+        }
+      ]
+    },
+    {
+      "id": "N2-05-007",
+      "japanese": "比率",
+      "romaji": "hiritsu",
+      "hiragana": "ひりつ",
+      "katakana": "ヒリツ",
+      "kanji": "比率",
+      "english": "ratio; rate",
+      "vietnamese": "tỷ suất; tỷ lệ",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Quan hệ so sánh về số lượng hoặc mức độ giữa các phần.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "売上に占める海外市場の比率が上昇しました。",
+          "romaji": "Uriage ni shimeru kaigai shijou no hiritsu ga joushou shimashita.",
+          "hiragana": "うりあげにしめるかいがいしじょうのひりつがじょうしょうしました。",
+          "english": "The ratio of overseas markets in total sales has risen.",
+          "vietnamese": "Tỷ trọng thị trường nước ngoài trong doanh thu đã tăng."
+        }
+      ]
+    },
+    {
+      "id": "N2-05-008",
+      "japanese": "倍率",
+      "romaji": "bairitsu",
+      "hiragana": "ばいりつ",
+      "katakana": "バイリツ",
+      "kanji": "倍率",
+      "english": "倍率; magnification; competition ratio",
+      "vietnamese": "hệ số; tỷ lệ cạnh tranh",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Số lần lớn hơn hoặc tỷ lệ giữa số người đăng ký và số suất được chọn.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今年の入学試験は、去年より倍率が高いそうです。",
+          "romaji": "Kotoshi no nyuugaku shiken wa, kyonen yori bairitsu ga takai sou desu.",
+          "hiragana": "ことしのにゅうがくしけんは、きょねんよりばいりつがたかいそうです。",
+          "english": "I hear this year's entrance exam is more competitive than last year's.",
+          "vietnamese": "Nghe nói kỳ thi tuyển sinh năm nay có tỷ lệ cạnh tranh cao hơn năm ngoái."
+        }
+      ]
+    },
+    {
+      "id": "N2-05-009",
+      "japanese": "半数",
+      "romaji": "hansuu",
+      "hiragana": "はんすう",
+      "katakana": "ハンスウ",
+      "kanji": "半数",
+      "english": "half the number; half",
+      "vietnamese": "một nửa số lượng",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Một phần bằng một nửa tổng số.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "アンケートに答えた人の半数が、在宅勤務を希望しました。",
+          "romaji": "Ankeeto ni kotaeta hito no hansuu ga, zaitaku kinmu o kibou shimashita.",
+          "hiragana": "あんけえとにこたえたひとのはんすうが、ざいたくきんむをきぼうしました。",
+          "english": "Half of the people who answered the survey preferred working from home.",
+          "vietnamese": "Một nửa số người trả lời khảo sát mong muốn làm việc tại nhà."
+        }
+      ]
+    },
+    {
+      "id": "N2-05-010",
+      "japanese": "過半数",
+      "romaji": "kahansuu",
+      "hiragana": "かはんすう",
+      "katakana": "カハンスウ",
+      "kanji": "過半数",
+      "english": "majority; more than half",
+      "vietnamese": "quá bán; đa số",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Số lượng vượt quá một nửa tổng số.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "その提案は、委員会の過半数の賛成を得ました。",
+          "romaji": "Sono teian wa, iinkai no kahansuu no sansei o emashita.",
+          "hiragana": "そのていあんは、いいんかいのかはんすうのさんせいをえました。",
+          "english": "The proposal received approval from a majority of the committee.",
+          "vietnamese": "Đề xuất đó nhận được sự đồng ý của quá bán thành viên ủy ban."
+        }
+      ]
+    },
+    {
+      "id": "N2-05-011",
+      "japanese": "少数",
+      "romaji": "shousuu",
+      "hiragana": "しょうすう",
+      "katakana": "ショウスウ",
+      "kanji": "少数",
+      "english": "minority; small number",
+      "vietnamese": "thiểu số; số ít",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Một nhóm hoặc lượng nhỏ hơn phần còn lại.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "少数の意見も、会議で十分に検討するべきです。",
+          "romaji": "Shousuu no iken mo, kaigi de juubun ni kentou suru beki desu.",
+          "hiragana": "しょうすうのいけんも、かいぎでじゅうぶんにけんとうするべきです。",
+          "english": "Minority opinions should also be carefully considered at the meeting.",
+          "vietnamese": "Những ý kiến thiểu số cũng cần được xem xét kỹ trong cuộc họp."
+        }
+      ]
+    },
+    {
+      "id": "N2-05-012",
+      "japanese": "多数",
+      "romaji": "tasuu",
+      "hiragana": "たすう",
+      "katakana": "タスウ",
+      "kanji": "多数",
+      "english": "large number; majority",
+      "vietnamese": "số đông; đa số",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Số lượng lớn người hoặc vật trong một tập hợp.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "多数の応募があったため、選考に時間がかかっています。",
+          "romaji": "Tasuu no oubo ga atta tame, senkou ni jikan ga kakatte imasu.",
+          "hiragana": "たすうのおうぼがあったため、せんこうにじかんがかかっています。",
+          "english": "Because there were many applications, the selection process is taking time.",
+          "vietnamese": "Do có nhiều hồ sơ ứng tuyển nên quá trình tuyển chọn đang mất thời gian."
+        }
+      ]
+    },
+    {
+      "id": "N2-05-013",
+      "japanese": "大半",
+      "romaji": "taihan",
+      "hiragana": "たいはん",
+      "katakana": "タイハン",
+      "kanji": "大半",
+      "english": "most; the greater part",
+      "vietnamese": "phần lớn; đại đa số",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Phần lớn của một tổng thể, thường chiếm hơn một nửa.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "作業の大半は終わりましたが、確認がまだ残っています。",
+          "romaji": "Sagyou no taihan wa owarimashita ga, kakunin ga mada nokotte imasu.",
+          "hiragana": "さぎょうのたいはんはおわりましたが、かくにんがまだのこっています。",
+          "english": "Most of the work is finished, but checking still remains.",
+          "vietnamese": "Phần lớn công việc đã xong, nhưng vẫn còn bước kiểm tra."
+        }
+      ]
+    },
+    {
+      "id": "N2-05-014",
+      "japanese": "余分",
+      "romaji": "yobun",
+      "hiragana": "よぶん",
+      "katakana": "ヨブン",
+      "kanji": "余分",
+      "english": "extra; excess",
+      "vietnamese": "dư thừa; thêm",
+      "word_type": "Danh từ / な-tính từ",
+      "jlpt_level": "N2",
+      "usage_note": "Phần vượt quá mức cần thiết hoặc dự định.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "念のため、余分に資料を十部印刷しておきました。",
+          "romaji": "Nen no tame, yobun ni shiryou o juubu insatsu shite okimashita.",
+          "hiragana": "ねんのため、よぶんにしりょうをじゅうぶいんさつしておきました。",
+          "english": "Just in case, I printed ten extra copies of the materials.",
+          "vietnamese": "Để đề phòng, tôi đã in dư thêm mười bộ tài liệu."
+        }
+      ]
+    },
+    {
+      "id": "N2-05-015",
+      "japanese": "不足",
+      "romaji": "fusoku",
+      "hiragana": "ふそく",
+      "katakana": "フソク",
+      "kanji": "不足",
+      "english": "shortage; insufficiency",
+      "vietnamese": "sự thiếu hụt; không đủ",
+      "word_type": "Danh từ / Động từ",
+      "jlpt_level": "N2",
+      "usage_note": "Trạng thái không đạt đến số lượng hoặc mức cần thiết.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "人手が不足しているため、作業が予定より遅れています。",
+          "romaji": "Hitode ga fusoku shite iru tame, sagyou ga yotei yori okurete imasu.",
+          "hiragana": "ひとでがふそくしているため、さぎょうがよていよりおくれています。",
+          "english": "The work is behind schedule because of a staff shortage.",
+          "vietnamese": "Công việc chậm hơn dự kiến vì thiếu nhân lực."
+        }
+      ]
+    },
+    {
+      "id": "N2-05-016",
+      "japanese": "余裕",
+      "romaji": "yoyuu",
+      "hiragana": "よゆう",
+      "katakana": "ヨユウ",
+      "kanji": "余裕",
+      "english": "margin; leeway; extra capacity",
+      "vietnamese": "khoảng dư; sự dư dả",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Phần thời gian, tiền bạc hoặc năng lực còn lại sau khi đáp ứng nhu cầu.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "締め切りの前日までに、余裕を持って提出してください。",
+          "romaji": "Shimekiri no zenjitsu made ni, yoyuu o motte teishutsu shite kudasai.",
+          "hiragana": "しめきりのぜんじつまでに、よゆうをもってていしゅつしてください。",
+          "english": "Please submit it with some time to spare, by the day before the deadline.",
+          "vietnamese": "Vui lòng nộp trước hạn một ngày để có thời gian dự phòng."
+        }
+      ]
+    },
+    {
+      "id": "N2-05-017",
+      "japanese": "限度",
+      "romaji": "gendo",
+      "hiragana": "げんど",
+      "katakana": "ゲンド",
+      "kanji": "限度",
+      "english": "limit; boundary",
+      "vietnamese": "giới hạn; mức tối đa",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Mức tối đa mà một việc hoặc trạng thái có thể đạt tới.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": " ખર્ચを抑えるにも限度があります。",
+          "romaji": "Shihi o osaeru ni mo gendo ga arimasu.",
+          "hiragana": "しひをおさえるにもげんどがあります。",
+          "english": "There is a limit to how much we can cut costs.",
+          "vietnamese": "Việc cắt giảm chi phí cũng có giới hạn."
+        }
+      ]
+    },
+    {
+      "id": "N2-05-018",
+      "japanese": "上限",
+      "romaji": "jougen",
+      "hiragana": "じょうげん",
+      "katakana": "ジョウゲン",
+      "kanji": "上限",
+      "english": "upper limit; maximum",
+      "vietnamese": "giới hạn trên; mức tối đa",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Mức cao nhất được phép hoặc có thể đạt tới.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "申し込み人数の上限は、各回三十名です。",
+          "romaji": "Moushikomi ninzuu no jougen wa, kakkai sanjuu-mei desu.",
+          "hiragana": "もうしこみにんずうのじょうげんは、かっかいさんじゅうめいです。",
+          "english": "The maximum number of applicants for each session is thirty.",
+          "vietnamese": "Số người đăng ký tối đa cho mỗi buổi là ba mươi người."
+        }
+      ]
+    },
+    {
+      "id": "N2-05-019",
+      "japanese": "下限",
+      "romaji": "kagen",
+      "hiragana": "かげん",
+      "katakana": "カゲン",
+      "kanji": "下限",
+      "english": "lower limit; minimum",
+      "vietnamese": "giới hạn dưới; mức tối thiểu",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Mức thấp nhất được quy định hoặc chấp nhận.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この商品の販売価格には、下限が設定されています。",
+          "romaji": "Kono shouhin no hanbaikakaku ni wa, kagen ga settei sarete imasu.",
+          "hiragana": "このしょうひんのはんばいかかくには、かげんがせっていされています。",
+          "english": "A minimum limit has been set for this product's selling price.",
+          "vietnamese": "Giá bán của sản phẩm này đã được đặt mức sàn."
+        }
+      ]
+    },
+    {
+      "id": "N2-05-020",
+      "japanese": "およそ",
+      "romaji": "oyoso",
+      "hiragana": "およそ",
+      "katakana": "オヨソ",
+      "kanji": "",
+      "english": "approximately; about",
+      "vietnamese": "khoảng; xấp xỉ",
+      "word_type": "Phó từ",
+      "jlpt_level": "N2",
+      "usage_note": "Dùng để biểu thị con số gần đúng, không hoàn toàn chính xác.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "会場にはおよそ五百人が集まりました。",
+          "romaji": "Kaijou ni wa oyoso gohyaku-nin ga atsumarimashita.",
+          "hiragana": "かいじょうにはおよそごひゃくにんがあつまりました。",
+          "english": "Approximately five hundred people gathered at the venue.",
+          "vietnamese": "Khoảng năm trăm người đã tập trung tại địa điểm tổ chức."
+        }
+      ]
+    },
+    {
+      "id": "N2-05-021",
+      "japanese": "約",
+      "romaji": "yaku",
+      "hiragana": "やく",
+      "katakana": "ヤク",
+      "kanji": "約",
+      "english": "approximately; about",
+      "vietnamese": "khoảng; xấp xỉ",
+      "word_type": "Tiền tố / Phó từ",
+      "jlpt_level": "N2",
+      "usage_note": "Đặt trước con số để biểu thị giá trị gần đúng.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この地域の人口は約十万人です。",
+          "romaji": "Kono chiiki no jinkou wa yaku juu-man nin desu.",
+          "hiragana": "このちいきのじんこうはやくじゅうまんにんです。",
+          "english": "The population of this area is about 100,000.",
+          "vietnamese": "Dân số khu vực này khoảng 100.000 người."
+        }
+      ]
+    },
+    {
+      "id": "N2-05-022",
+      "japanese": "数十",
+      "romaji": "suujuu",
+      "hiragana": "すうじゅう",
+      "katakana": "スウジュウ",
+      "kanji": "数十",
+      "english": "several tens; dozens",
+      "vietnamese": "vài chục",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Chỉ số lượng không xác định trong khoảng vài chục.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "説明会には数十社の企業が参加しました。",
+          "romaji": "Setsumeikai ni wa suujuu-sha no kigyou ga sanka shimashita.",
+          "hiragana": "せつめいかいにはすうじゅうしゃのきぎょうがさんかしました。",
+          "english": "Several dozen companies took part in the information session.",
+          "vietnamese": "Vài chục công ty đã tham gia buổi giới thiệu."
+        }
+      ]
+    },
+    {
+      "id": "N2-05-023",
+      "japanese": "数百",
+      "romaji": "suuhyaku",
+      "hiragana": "すうひゃく",
+      "katakana": "スウヒャク",
+      "kanji": "数百",
+      "english": "several hundred; hundreds",
+      "vietnamese": "vài trăm",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Chỉ số lượng không xác định trong khoảng vài trăm.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この博物館には数百点の資料が保存されています。",
+          "romaji": "Kono hakubutsukan ni wa suuhyakuten no shiryou ga hozon sarete imasu.",
+          "hiragana": "このはくぶつかんにはすうひゃくてんのしりょうがほぞんされています。",
+          "english": "Several hundred items are preserved in this museum.",
+          "vietnamese": "Vài trăm hiện vật được lưu giữ trong bảo tàng này."
+        }
+      ]
+    },
+    {
+      "id": "N2-05-024",
+      "japanese": "数千",
+      "romaji": "suusen",
+      "hiragana": "すうせん",
+      "katakana": "スウセン",
+      "kanji": "数千",
+      "english": "several thousand; thousands",
+      "vietnamese": "vài nghìn",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Chỉ số lượng không xác định trong khoảng vài nghìn.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "その祭りには毎年数千人の観光客が訪れます。",
+          "romaji": "Sono matsuri ni wa maitoshi suusen-nin no kankoukyaku ga otozuremasu.",
+          "hiragana": "そのまつりにはまいとしすうせんにんのかんこうきゃくがおとずれます。",
+          "english": "Several thousand tourists visit that festival every year.",
+          "vietnamese": "Lễ hội đó đón vài nghìn khách du lịch mỗi năm."
+        }
+      ]
+    },
+    {
+      "id": "N2-05-025",
+      "japanese": "数える",
+      "romaji": "kazoeru",
+      "hiragana": "かぞえる",
+      "katakana": "カゾエル",
+      "kanji": "数",
+      "english": "to count",
+      "vietnamese": "đếm",
+      "word_type": "Động từ nhóm 2",
+      "jlpt_level": "N2",
+      "usage_note": "Xác định số lượng bằng cách lần lượt tính từng đối tượng.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "正確な人数を数えるため、受付で番号札を配りました。",
+          "romaji": "Seikaku na ninzuu o kazoeru tame, uketsuke de bangoufuda o kubarimashita.",
+          "hiragana": "せいかくなにんずうをかぞえるため、うけつけでばんごうふだをくばりました。",
+          "english": "We handed out numbered tickets at reception to count the attendees accurately.",
+          "vietnamese": "Chúng tôi phát thẻ số ở quầy tiếp tân để đếm chính xác số người tham dự."
+        }
+      ]
+    }
+  ]
+}

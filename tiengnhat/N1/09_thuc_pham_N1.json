@@ -1,0 +1,589 @@
+{
+  "metadata": {
+    "id": "JP_09_N1",
+    "topic_number": 9,
+    "topic": "Thực phẩm",
+    "topic_en": "Food",
+    "jlpt_level": "N1",
+    "language": "Japanese",
+    "target_learners": "Vietnamese learners",
+    "vocabulary_count": 25
+  },
+  "vocabulary": [
+    {
+      "id": "N1-09-001",
+      "japanese": "食材",
+      "romaji": "shokuzai",
+      "hiragana": "しょくざい",
+      "katakana": "ショクザイ",
+      "kanji": "食材",
+      "english": "ingredients",
+      "vietnamese": "nguyên liệu thực phẩm",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "料理に使う食材は、できるだけ地元のものを選んでいます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "料理に使う食材は、できるだけ地元のものを選んでいます。",
+          "romaji": "Ryouri ni tsukau shokuzai wa, dekiru dake jimoto no mono o erande imasu.",
+          "hiragana": "りょうりにつかうしょくざいは、できるだけじもとのものをえらんでいます。",
+          "english": "We choose local ingredients whenever possible.",
+          "vietnamese": "nguyên liệu thực phẩm"
+        }
+      ]
+    },
+    {
+      "id": "N1-09-002",
+      "japanese": "旬",
+      "romaji": "shun",
+      "hiragana": "しゅん",
+      "katakana": "シュン",
+      "kanji": "旬",
+      "english": "seasonal peak",
+      "vietnamese": "đúng mùa; mùa ngon nhất",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "この魚は今が旬なので、脂がよくのっています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この魚は今が旬なので、脂がよくのっています。",
+          "romaji": "Kono sakana wa ima ga shun na node, abura ga yoku notte imasu.",
+          "hiragana": "このさかなはいまがしゅんなので、あぶらがよくのっています。",
+          "english": "This fish is in season now, so it is nicely fatty.",
+          "vietnamese": "đúng mùa; mùa ngon nhất"
+        }
+      ]
+    },
+    {
+      "id": "N1-09-003",
+      "japanese": "産地",
+      "romaji": "sanchi",
+      "hiragana": "さんち",
+      "katakana": "サンチ",
+      "kanji": "産地",
+      "english": "place of origin",
+      "vietnamese": "nơi sản xuất; vùng xuất xứ",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "野菜の産地を確認してから購入します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "野菜の産地を確認してから購入します。",
+          "romaji": "Yasai no sanchi o kakunin shite kara kounyuu shimasu.",
+          "hiragana": "やさいのさんちをかくにんしてからこうにゅうします。",
+          "english": "I check where the vegetables come from before buying them.",
+          "vietnamese": "nơi sản xuất; vùng xuất xứ"
+        }
+      ]
+    },
+    {
+      "id": "N1-09-004",
+      "japanese": "鮮度",
+      "romaji": "sendo",
+      "hiragana": "せんど",
+      "katakana": "センド",
+      "kanji": "鮮度",
+      "english": "freshness",
+      "vietnamese": "độ tươi",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "魚介類は鮮度が味を大きく左右します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "魚介類は鮮度が味を大きく左右します。",
+          "romaji": "Gyokairui wa sendo ga aji o ookiku sayuu shimasu.",
+          "hiragana": "ぎょかいるいはせんどがあじをおおきくさゆうします。",
+          "english": "Freshness greatly affects the taste of seafood.",
+          "vietnamese": "độ tươi"
+        }
+      ]
+    },
+    {
+      "id": "N1-09-005",
+      "japanese": "熟成",
+      "romaji": "jukusei",
+      "hiragana": "じゅくせい",
+      "katakana": "ジュクセイ",
+      "kanji": "熟成",
+      "english": "aging; maturation",
+      "vietnamese": "sự ủ; quá trình làm chín/ủ",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "このチーズは長期間熟成させています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "このチーズは長期間熟成させています。",
+          "romaji": "Kono chiizu wa chou kikan jukusei sasete imasu.",
+          "hiragana": "このちーずはちょうきかんじゅくせいさせています。",
+          "english": "This cheese has been aged for a long time.",
+          "vietnamese": "sự ủ; quá trình làm chín/ủ"
+        }
+      ]
+    },
+    {
+      "id": "N1-09-006",
+      "japanese": "発酵",
+      "romaji": "hakkou",
+      "hiragana": "はっこう",
+      "katakana": "ハッコウ",
+      "kanji": "発酵",
+      "english": "fermentation",
+      "vietnamese": "sự lên men",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "味噌は大豆を発酵させて作ります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "味噌は大豆を発酵させて作ります。",
+          "romaji": "Miso wa daizu o hakkou sasete tsukurimasu.",
+          "hiragana": "みそはだいずをはっこうさせてつくります。",
+          "english": "Miso is made by fermenting soybeans.",
+          "vietnamese": "sự lên men"
+        }
+      ]
+    },
+    {
+      "id": "N1-09-007",
+      "japanese": "腐敗",
+      "romaji": "fuhai",
+      "hiragana": "ふはい",
+      "katakana": "フハイ",
+      "kanji": "腐敗",
+      "english": "spoilage; decay",
+      "vietnamese": "sự ôi thiu; phân hủy",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "高温になると食品の腐敗が進みやすくなります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "高温になると食品の腐敗が進みやすくなります。",
+          "romaji": "Kouon ni naru to shokuhin no fuhai ga susumiyasuku narimasu.",
+          "hiragana": "こうおんになるとしょくひんのふはいがすすみやすくなります。",
+          "english": "Food spoils more easily at high temperatures.",
+          "vietnamese": "sự ôi thiu; phân hủy"
+        }
+      ]
+    },
+    {
+      "id": "N1-09-008",
+      "japanese": "保存料",
+      "romaji": "hozonryou",
+      "hiragana": "ほぞんりょう",
+      "katakana": "ホゾンリョウ",
+      "kanji": "保存料",
+      "english": "preservative",
+      "vietnamese": "chất bảo quản",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "この商品には保存料が使われていません。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この商品には保存料が使われていません。",
+          "romaji": "Kono shouhin ni wa hozonryou ga tsukawarete imasen.",
+          "hiragana": "このしょうひんにはほぞんりょうがつかわれていません。",
+          "english": "No preservatives are used in this product.",
+          "vietnamese": "chất bảo quản"
+        }
+      ]
+    },
+    {
+      "id": "N1-09-009",
+      "japanese": "添加物",
+      "romaji": "tenkabutsu",
+      "hiragana": "てんかぶつ",
+      "katakana": "テンカブツ",
+      "kanji": "添加物",
+      "english": "additive",
+      "vietnamese": "chất phụ gia",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "食品添加物の種類と用途を表示で確認しました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "食品添加物の種類と用途を表示で確認しました。",
+          "romaji": "Shokuhin tenkabutsu no shurui to you to o hyouji de kakunin shimashita.",
+          "hiragana": "しょくひんてんかぶつのしゅるいとようとをひょうじでかくにんしました。",
+          "english": "I checked the types and uses of the food additives on the label.",
+          "vietnamese": "chất phụ gia"
+        }
+      ]
+    },
+    {
+      "id": "N1-09-010",
+      "japanese": "無添加",
+      "romaji": "mutenka",
+      "hiragana": "むてんか",
+      "katakana": "ムテンカ",
+      "kanji": "無添加",
+      "english": "additive-free",
+      "vietnamese": "không phụ gia",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "無添加の商品でも原材料表示を読むことが大切です。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "無添加の商品でも原材料表示を読むことが大切です。",
+          "romaji": "Mut enka no shouhin demo genzairyou hyouji o yomu koto ga taisetsu desu.",
+          "hiragana": "むてんかのしょうひんでもげんざいりょうひょうじをよむことがたいせつです。",
+          "english": "It is important to read the ingredients even for additive-free products.",
+          "vietnamese": "không phụ gia"
+        }
+      ]
+    },
+    {
+      "id": "N1-09-011",
+      "japanese": "有機栽培",
+      "romaji": "yuuki saibai",
+      "hiragana": "ゆうきさいばい",
+      "katakana": "ユウキサイバイ",
+      "kanji": "有機栽培",
+      "english": "organic cultivation",
+      "vietnamese": "canh tác hữu cơ",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "この農園では農薬を抑えた有機栽培を行っています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この農園では農薬を抑えた有機栽培を行っています。",
+          "romaji": "Kono nouen de wa nouyaku o osaeta yuuki saibai o okonatte imasu.",
+          "hiragana": "こののうえんではのうやくをおさえたゆうきさいばいをおこなっています。",
+          "english": "This farm practices organic cultivation while limiting pesticides.",
+          "vietnamese": "canh tác hữu cơ"
+        }
+      ]
+    },
+    {
+      "id": "N1-09-012",
+      "japanese": "遺伝子組換え",
+      "romaji": "idenshi kumikae",
+      "hiragana": "いでんしくみかえ",
+      "katakana": "イデンシクミカエ",
+      "kanji": "遺伝子組換",
+      "english": "genetically modified",
+      "vietnamese": "biến đổi gen",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "遺伝子組換え原料の使用について表示を確認します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "遺伝子組換え原料の使用について表示を確認します。",
+          "romaji": "Idenshi kumikae genryou no shiyou ni tsuite hyouji o kakunin shimasu.",
+          "hiragana": "いでんしくみかえげんりょうのしようについてひょうじをかくにんします。",
+          "english": "I check the label for the use of genetically modified ingredients.",
+          "vietnamese": "biến đổi gen"
+        }
+      ]
+    },
+    {
+      "id": "N1-09-013",
+      "japanese": "栄養価",
+      "romaji": "eiyouka",
+      "hiragana": "えいようか",
+      "katakana": "エイヨウカ",
+      "kanji": "栄養価",
+      "english": "nutritional value",
+      "vietnamese": "giá trị dinh dưỡng",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "加熱方法によって野菜の栄養価が変わることがあります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "加熱方法によって野菜の栄養価が変わることがあります。",
+          "romaji": "Kanetsu houhou ni yotte yasai no eiyouka ga kawaru koto ga arimasu.",
+          "hiragana": "かねつほうほうによってやさいのえいようかがかわることがあります。",
+          "english": "The nutritional value of vegetables can vary depending on how they are cooked.",
+          "vietnamese": "giá trị dinh dưỡng"
+        }
+      ]
+    },
+    {
+      "id": "N1-09-014",
+      "japanese": "栄養素",
+      "romaji": "eiyouso",
+      "hiragana": "えいようそ",
+      "katakana": "エイヨウソ",
+      "kanji": "栄養素",
+      "english": "nutrient",
+      "vietnamese": "chất dinh dưỡng",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "不足しがちな栄養素を食事で補いましょう。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "不足しがちな栄養素を食事で補いましょう。",
+          "romaji": "Fusoku shi-gachi na eiyouso o shokuji de oganaimashou.",
+          "hiragana": "ふそくしがちなえいようそをしょくじでおぎないましょう。",
+          "english": "Let's get nutrients that we tend to lack through our meals.",
+          "vietnamese": "chất dinh dưỡng"
+        }
+      ]
+    },
+    {
+      "id": "N1-09-015",
+      "japanese": "摂取量",
+      "romaji": "sesshuryou",
+      "hiragana": "せっしゅりょう",
+      "katakana": "セッシュリョウ",
+      "kanji": "摂取量",
+      "english": "intake amount",
+      "vietnamese": "lượng hấp thụ",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "塩分の一日の摂取量を意識しています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "塩分の一日の摂取量を意識しています。",
+          "romaji": "Enbun no ichinichi no sesshuryou o ishiki shite imasu.",
+          "hiragana": "えんぶんのいちにちのせっしゅりょうをいしきしています。",
+          "english": "I pay attention to my daily salt intake.",
+          "vietnamese": "lượng hấp thụ"
+        }
+      ]
+    },
+    {
+      "id": "N1-09-016",
+      "japanese": "食物繊維",
+      "romaji": "shokumotsu sen'i",
+      "hiragana": "しょくもつせんい",
+      "katakana": "ショクモツセンイ",
+      "kanji": "食物繊維",
+      "english": "dietary fiber",
+      "vietnamese": "chất xơ",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "豆類には食物繊維が豊富に含まれています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "豆類には食物繊維が豊富に含まれています。",
+          "romaji": "Mamerui ni wa shokumotsu sen'i ga houfu ni fukumarete imasu.",
+          "hiragana": "まめるいにはしょくもつせんいがほうふにふくまれています。",
+          "english": "Beans contain plenty of dietary fiber.",
+          "vietnamese": "chất xơ"
+        }
+      ]
+    },
+    {
+      "id": "N1-09-017",
+      "japanese": "必須アミノ酸",
+      "romaji": "hissu amino-san",
+      "hiragana": "ひっすあみのさん",
+      "katakana": "必須アミノ酸",
+      "kanji": "必須酸",
+      "english": "essential amino acids",
+      "vietnamese": "axit amin thiết yếu",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "必須アミノ酸は食事から摂取する必要があります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "必須アミノ酸は食事から摂取する必要があります。",
+          "romaji": "Hissu amino-san wa shokuji kara sesshu suru hitsuyou ga arimasu.",
+          "hiragana": "ひっすあみのさんはしょくじからせっしゅするひつようがあります。",
+          "english": "Essential amino acids need to be obtained from food.",
+          "vietnamese": "axit amin thiết yếu"
+        }
+      ]
+    },
+    {
+      "id": "N1-09-018",
+      "japanese": "脂質",
+      "romaji": "shishitsu",
+      "hiragana": "ししつ",
+      "katakana": "シシツ",
+      "kanji": "脂質",
+      "english": "fat; lipids",
+      "vietnamese": "chất béo; lipid",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "脂質も体に必要な栄養素の一つです。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "脂質も体に必要な栄養素の一つです。",
+          "romaji": "Shishitsu mo karada ni hitsuyou na eiyouso no hitotsu desu.",
+          "hiragana": "ししつもからだにひつようなえいようそのひとつです。",
+          "english": "Fat is also one of the nutrients the body needs.",
+          "vietnamese": "chất béo; lipid"
+        }
+      ]
+    },
+    {
+      "id": "N1-09-019",
+      "japanese": "糖質",
+      "romaji": "toushitsu",
+      "hiragana": "とうしつ",
+      "katakana": "トウシツ",
+      "kanji": "糖質",
+      "english": "carbohydrates; sugars",
+      "vietnamese": "đường và tinh bột",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "糖質を極端に減らす前に食生活全体を見直しましょう。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "糖質を極端に減らす前に食生活全体を見直しましょう。",
+          "romaji": "Toushitsu o kyokutan ni herasu mae ni shokuseikatsu zentai o minaoshimashou.",
+          "hiragana": "とうしつをきょくたんにへらすまえにしょくせいかつぜんたいをみなおしましょう。",
+          "english": "Before drastically reducing carbohydrates, review your overall diet.",
+          "vietnamese": "đường và tinh bột"
+        }
+      ]
+    },
+    {
+      "id": "N1-09-020",
+      "japanese": "塩分",
+      "romaji": "enbun",
+      "hiragana": "えんぶん",
+      "katakana": "エンブン",
+      "kanji": "塩分",
+      "english": "salt content",
+      "vietnamese": "hàm lượng muối",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "加工食品は塩分が多い場合があるので注意が必要です。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "加工食品は塩分が多い場合があるので注意が必要です。",
+          "romaji": "Kakou shokuhin wa enbun ga ooi baai ga aru node chuui ga hitsuyou desu.",
+          "hiragana": "かこうしょくひんはえんぶんがおおいばあいがあるのでちゅういがひつようです。",
+          "english": "Processed foods can contain a lot of salt, so be careful.",
+          "vietnamese": "hàm lượng muối"
+        }
+      ]
+    },
+    {
+      "id": "N1-09-021",
+      "japanese": "アレルゲン",
+      "romaji": "arerugen",
+      "hiragana": "あれるげん",
+      "katakana": "アレルゲン",
+      "kanji": "",
+      "english": "allergen",
+      "vietnamese": "chất gây dị ứng",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "アレルゲンが含まれていないか原材料を確認してください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "アレルゲンが含まれていないか原材料を確認してください。",
+          "romaji": "Arerugen ga fukumarete inai ka genzairyou o kakunin shite kudasai.",
+          "hiragana": "あれるげんがふくまれていないかげんざいりょうをかくにんしてください。",
+          "english": "Please check the ingredients for potential allergens.",
+          "vietnamese": "chất gây dị ứng"
+        }
+      ]
+    },
+    {
+      "id": "N1-09-022",
+      "japanese": "食中毒",
+      "romaji": "shokuchuudoku",
+      "hiragana": "しょくちゅうどく",
+      "katakana": "ショクチュウドク",
+      "kanji": "食中毒",
+      "english": "food poisoning",
+      "vietnamese": "ngộ độc thực phẩm",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "食中毒を防ぐため、調理器具を清潔に保ちます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "食中毒を防ぐため、調理器具を清潔に保ちます。",
+          "romaji": "Shokuchuudoku o fusegu tame, chourikigu o seiketsu ni tamochimasu.",
+          "hiragana": "しょくちゅうどくをふせぐため、ちょうりきぐをせいけつにたもちます。",
+          "english": "We keep cooking utensils clean to prevent food poisoning.",
+          "vietnamese": "ngộ độc thực phẩm"
+        }
+      ]
+    },
+    {
+      "id": "N1-09-023",
+      "japanese": "衛生管理",
+      "romaji": "eisei kanri",
+      "hiragana": "えいせいかんり",
+      "katakana": "エイセイカンリ",
+      "kanji": "衛生管理",
+      "english": "hygiene management",
+      "vietnamese": "quản lý vệ sinh",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "飲食店では徹底した衛生管理が求められます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "飲食店では徹底した衛生管理が求められます。",
+          "romaji": "Inshokuten de wa tettei shita eisei kanri ga motomeraremasu.",
+          "hiragana": "いんしょくてんではてっていしたえいせいかんりがもとめられます。",
+          "english": "Thorough hygiene management is required in restaurants.",
+          "vietnamese": "quản lý vệ sinh"
+        }
+      ]
+    },
+    {
+      "id": "N1-09-024",
+      "japanese": "味付け",
+      "romaji": "ajitsuke",
+      "hiragana": "あじつけ",
+      "katakana": "アジツケ",
+      "kanji": "味付",
+      "english": "seasoning; flavoring",
+      "vietnamese": "cách nêm nếm",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "素材の味を生かすため、味付けは薄めにしました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "素材の味を生かすため、味付けは薄めにしました。",
+          "romaji": "Sozai no aji o ikasu tame, ajitsuke wa usume ni shimashita.",
+          "hiragana": "そざいのあじをいかすため、あじつけはうすめにしました。",
+          "english": "I kept the seasoning light to bring out the ingredients' natural flavor.",
+          "vietnamese": "cách nêm nếm"
+        }
+      ]
+    },
+    {
+      "id": "N1-09-025",
+      "japanese": "風味",
+      "romaji": "fuumi",
+      "hiragana": "ふうみ",
+      "katakana": "フウミ",
+      "kanji": "風味",
+      "english": "flavor; aroma",
+      "vietnamese": "hương vị",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "柚子の風味が料理全体を引き立てています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "柚子の風味が料理全体を引き立てています。",
+          "romaji": "Yuzu no fuumi ga ryouri zentai o hikitatete imasu.",
+          "hiragana": "ゆずのふうみがりょうりぜんたいをひきたてています。",
+          "english": "The aroma of yuzu enhances the whole dish.",
+          "vietnamese": "hương vị"
+        }
+      ]
+    }
+  ]
+}

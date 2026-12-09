@@ -1,0 +1,577 @@
+[
+  {
+    "id": "N1-05-001",
+    "japanese": "数値",
+    "romaji": "suuchi",
+    "hiragana": "すうち",
+    "katakana": "スウチ",
+    "kanji": "数値",
+    "english": "numerical value",
+    "vietnamese": "giá trị số",
+    "word_type": "Danh từ",
+    "jlpt_level": "N1",
+    "usage_note": "報告書の数値を原資料と照合してください。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "報告書の数値を原資料と照合してください。",
+        "romaji": "Houkokusho no suuchi o gen shiryou to shougou shite kudasai.",
+        "hiragana": "ほうこくしょのすうちをげんしりょうとしょうごうしてください。",
+        "english": "Please compare the figures in the report with the source material.",
+        "vietnamese": "Hãy đối chiếu số liệu trong báo cáo với tài liệu gốc."
+      }
+    ]
+  },
+  {
+    "id": "N1-05-002",
+    "japanese": "数量",
+    "romaji": "suuryou",
+    "hiragana": "すうりょう",
+    "katakana": "スウリョウ",
+    "kanji": "数量",
+    "english": "quantity; volume",
+    "vietnamese": "số lượng; khối lượng",
+    "word_type": "Danh từ",
+    "jlpt_level": "N1",
+    "usage_note": "発注数量を決める前に、在庫を再確認します。",
+    "dialogue": [
+      {
+        "speaker": "B",
+        "japanese": "発注数量を決める前に、在庫を再確認します。",
+        "romaji": "Hacchuu suuryou o kimeru mae ni, zaiko o saikakunin shimasu.",
+        "hiragana": "はっちゅうすうりょうをきめるまえに、ざいこをさいかくにんします。",
+        "english": "We will recheck the stock before deciding the order quantity.",
+        "vietnamese": "Chúng tôi sẽ kiểm tra lại tồn kho trước khi quyết định số lượng đặt hàng."
+      }
+    ]
+  },
+  {
+    "id": "N1-05-003",
+    "japanese": "総数",
+    "romaji": "sousuu",
+    "hiragana": "そうすう",
+    "katakana": "ソウスウ",
+    "kanji": "総数",
+    "english": "total number",
+    "vietnamese": "tổng số",
+    "word_type": "Danh từ",
+    "jlpt_level": "N1",
+    "usage_note": "応募者の総数は昨年度を大幅に上回りました。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "応募者の総数は昨年度を大幅に上回りました。",
+        "romaji": "Oubosha no sousuu wa sakunendo o oohaba ni uwamawarimashita.",
+        "hiragana": "おうぼしゃのそうすうはさくねんどをおおはばにうわまわりました。",
+        "english": "The total number of applicants greatly exceeded last year's figure.",
+        "vietnamese": "Tổng số người ứng tuyển đã vượt xa năm trước."
+      }
+    ]
+  },
+  {
+    "id": "N1-05-004",
+    "japanese": "実数",
+    "romaji": "jissuu",
+    "hiragana": "じっすう",
+    "katakana": "ジッスウ",
+    "kanji": "実数",
+    "english": "actual number",
+    "vietnamese": "số thực tế",
+    "word_type": "Danh từ",
+    "jlpt_level": "N1",
+    "usage_note": "割合だけでなく、対象者の実数も公表すべきです。",
+    "dialogue": [
+      {
+        "speaker": "B",
+        "japanese": "割合だけでなく、対象者の実数も公表すべきです。",
+        "romaji": "Wariai dake de naku, taishousha no jissuu mo kouhyou subeki desu.",
+        "hiragana": "わりあいだけでなく、たいしょうしゃのじっすうもこうひょうすべきです。",
+        "english": "The actual number should be published along with the percentage.",
+        "vietnamese": "Nên công bố số lượng thực tế bên cạnh tỷ lệ phần trăm."
+      }
+    ]
+  },
+  {
+    "id": "N1-05-005",
+    "japanese": "概数",
+    "romaji": "gaisuu",
+    "hiragana": "がいすう",
+    "katakana": "ガイスウ",
+    "kanji": "概数",
+    "english": "approximate number",
+    "vietnamese": "số lượng ước tính",
+    "word_type": "Danh từ",
+    "jlpt_level": "N1",
+    "usage_note": "現段階では概数しか把握できていません。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "現段階では概数しか把握できていません。",
+        "romaji": "Gen dankai de wa gaisuu shika haaku dekite imasen.",
+        "hiragana": "げんだんかいではがいすうしかはあくできていません。",
+        "english": "At this stage, we only know the approximate figure.",
+        "vietnamese": "Ở giai đoạn này, chúng tôi mới nắm được con số ước tính."
+      }
+    ]
+  },
+  {
+    "id": "N1-05-006",
+    "japanese": "定数",
+    "romaji": "teisuu",
+    "hiragana": "ていすう",
+    "katakana": "テイスウ",
+    "kanji": "定数",
+    "english": "constant; fixed number",
+    "vietnamese": "hằng số; số cố định",
+    "word_type": "Danh từ",
+    "jlpt_level": "N1",
+    "usage_note": "この式では定数と変数を区別して扱います。",
+    "dialogue": [
+      {
+        "speaker": "B",
+        "japanese": "この式では定数と変数を区別して扱います。",
+        "romaji": "Kono shiki de wa teisuu to hensuu o kubetsu shite atsukaimasu.",
+        "hiragana": "このしきではていすうとへんすうをくべつしてあつかいます。",
+        "english": "In this formula, constants and variables are treated separately.",
+        "vietnamese": "Trong công thức này, hằng số và biến số được xử lý riêng biệt."
+      }
+    ]
+  },
+  {
+    "id": "N1-05-007",
+    "japanese": "変数",
+    "romaji": "hensuu",
+    "hiragana": "へんすう",
+    "katakana": "ヘンスウ",
+    "kanji": "変数",
+    "english": "variable",
+    "vietnamese": "biến số",
+    "word_type": "Danh từ",
+    "jlpt_level": "N1",
+    "usage_note": "変数の値を変えると、計算結果も変化します。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "変数の値を変えると、計算結果も変化します。",
+        "romaji": "Hensuu no atai o kaeru to, keisan kekka mo henka shimasu.",
+        "hiragana": "へんすうのあたいをかえると、けいさんけっかもへんかします。",
+        "english": "Changing a variable's value also changes the calculation result.",
+        "vietnamese": "Khi thay đổi giá trị biến số, kết quả tính toán cũng thay đổi."
+      }
+    ]
+  },
+  {
+    "id": "N1-05-008",
+    "japanese": "分母",
+    "romaji": "bunbo",
+    "hiragana": "ぶんぼ",
+    "katakana": "ブンボ",
+    "kanji": "分母",
+    "english": "denominator",
+    "vietnamese": "mẫu số",
+    "word_type": "Danh từ",
+    "jlpt_level": "N1",
+    "usage_note": "分母が異なる割合を比べるには、基準をそろえます。",
+    "dialogue": [
+      {
+        "speaker": "B",
+        "japanese": "分母が異なる割合を比べるには、基準をそろえます。",
+        "romaji": "Bunbo ga kotonaru wariai o kuraberu ni wa, kijun o soroemasu.",
+        "hiragana": "ぶんぼがことなるわりあいをくらべるには、きじゅんをそろえます。",
+        "english": "To compare ratios with different denominators, standardize the basis.",
+        "vietnamese": "Để so sánh các tỷ lệ có mẫu số khác nhau, hãy thống nhất cơ sở so sánh."
+      }
+    ]
+  },
+  {
+    "id": "N1-05-009",
+    "japanese": "分子",
+    "romaji": "bunshi",
+    "hiragana": "ぶんし",
+    "katakana": "ブンシ",
+    "kanji": "分子",
+    "english": "numerator",
+    "vietnamese": "tử số",
+    "word_type": "Danh từ",
+    "jlpt_level": "N1",
+    "usage_note": "分子と分母を同じ数で割っても、分数の値は変わりません。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "分子と分母を同じ数で割っても、分数の値は変わりません。",
+        "romaji": "Bunshi to bunbo o onaji kazu de watte mo, bunsuu no atai wa kawarimasen.",
+        "hiragana": "ぶんしとぶんぼをおなじかずでわっても、ぶんすうのあたいはかわりません。",
+        "english": "Dividing the numerator and denominator by the same number does not change the fraction's value.",
+        "vietnamese": "Chia cả tử số và mẫu số cho cùng một số không làm thay đổi giá trị phân số."
+      }
+    ]
+  },
+  {
+    "id": "N1-05-010",
+    "japanese": "比率",
+    "romaji": "hiritsu",
+    "hiragana": "ひりつ",
+    "katakana": "ヒリツ",
+    "kanji": "比率",
+    "english": "ratio; proportion",
+    "vietnamese": "tỷ lệ; tỷ suất",
+    "word_type": "Danh từ",
+    "jlpt_level": "N1",
+    "usage_note": "海外事業が売上高に占める比率は年々高まっています。",
+    "dialogue": [
+      {
+        "speaker": "B",
+        "japanese": "海外事業が売上高に占める比率は年々高まっています。",
+        "romaji": "Kaigai jigyou ga uriagedaka ni shimeru hiritsu wa nennen takamatte imasu.",
+        "hiragana": "かいがいじぎょうがうりあげだかにしめるひりつはねんねんたかまっています。",
+        "english": "The share of sales from overseas operations is increasing each year.",
+        "vietnamese": "Tỷ trọng doanh thu từ hoạt động ở nước ngoài đang tăng hằng năm."
+      }
+    ]
+  },
+  {
+    "id": "N1-05-011",
+    "japanese": "割合",
+    "romaji": "wariai",
+    "hiragana": "わりあい",
+    "katakana": "ワリアイ",
+    "kanji": "割合",
+    "english": "proportion; percentage",
+    "vietnamese": "tỷ lệ; phần trăm",
+    "word_type": "Danh từ",
+    "jlpt_level": "N1",
+    "usage_note": "若年層の割合を地域別に分析しました。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "若年層の割合を地域別に分析しました。",
+        "romaji": "Jakunensou no wariai o chiikibetsu ni bunseki shimashita.",
+        "hiragana": "じゃくねんそうのわりあいをちいきべつにぶんせきしました。",
+        "english": "We analyzed the proportion of young people by region.",
+        "vietnamese": "Chúng tôi đã phân tích tỷ lệ người trẻ theo từng khu vực."
+      }
+    ]
+  },
+  {
+    "id": "N1-05-012",
+    "japanese": "比重",
+    "romaji": "hijuu",
+    "hiragana": "ひじゅう",
+    "katakana": "ヒジュウ",
+    "kanji": "比重",
+    "english": "relative weight; importance",
+    "vietnamese": "tầm quan trọng tương đối; tỷ trọng",
+    "word_type": "Danh từ",
+    "jlpt_level": "N1",
+    "usage_note": "近年は研究開発に置く比重が大きくなっています。",
+    "dialogue": [
+      {
+        "speaker": "B",
+        "japanese": "近年は研究開発に置く比重が大きくなっています。",
+        "romaji": "Kinnen wa kenkyuu kaihatsu ni oku hijuu ga ookiku natte imasu.",
+        "hiragana": "きんねんはけんきゅうかいはつにおくひじゅうがおおきくなっています。",
+        "english": "In recent years, greater emphasis has been placed on research and development.",
+        "vietnamese": "Những năm gần đây, tầm quan trọng dành cho nghiên cứu và phát triển ngày càng lớn."
+      }
+    ]
+  },
+  {
+    "id": "N1-05-013",
+    "japanese": "端数",
+    "romaji": "hasuu",
+    "hiragana": "はすう",
+    "katakana": "ハスウ",
+    "kanji": "端数",
+    "english": "fractional part; odd remainder",
+    "vietnamese": "phần lẻ; số dư lẻ",
+    "word_type": "Danh từ",
+    "jlpt_level": "N1",
+    "usage_note": "精算時には端数も規定に従って処理してください。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "精算時には端数も規定に従って処理してください。",
+        "romaji": "Seisanji ni wa hasuu mo kitei ni shitagatte shori shite kudasai.",
+        "hiragana": "せいさんじにははすうもきていにしたがってしょりしてください。",
+        "english": "Please handle fractional amounts according to the rules when settling the account.",
+        "vietnamese": "Khi quyết toán, hãy xử lý cả phần lẻ theo quy định."
+      }
+    ]
+  },
+  {
+    "id": "N1-05-014",
+    "japanese": "余剰",
+    "romaji": "yojou",
+    "hiragana": "よじょう",
+    "katakana": "ヨジョウ",
+    "kanji": "余剰",
+    "english": "surplus; excess",
+    "vietnamese": "phần dư thừa; thặng dư",
+    "word_type": "Danh từ",
+    "jlpt_level": "N1",
+    "usage_note": "余剰人員を新規事業に配置転換する案が検討されています。",
+    "dialogue": [
+      {
+        "speaker": "B",
+        "japanese": "余剰人員を新規事業に配置転換する案が検討されています。",
+        "romaji": "Yojou jin'in o shinki jigyou ni haichi tenkan suru an ga kentou sarete imasu.",
+        "hiragana": "よじょうじんいんをしんきじぎょうにはいちてんかんするあんがけんとうされています。",
+        "english": "A proposal to reassign surplus personnel to a new business is under consideration.",
+        "vietnamese": "Đề xuất điều chuyển nhân sự dư thừa sang dự án mới đang được xem xét."
+      }
+    ]
+  },
+  {
+    "id": "N1-05-015",
+    "japanese": "過不足",
+    "romaji": "kafusoku",
+    "hiragana": "かふそく",
+    "katakana": "カフソク",
+    "kanji": "過不足",
+    "english": "excess or deficiency",
+    "vietnamese": "thừa hoặc thiếu; chênh lệch",
+    "word_type": "Danh từ",
+    "jlpt_level": "N1",
+    "usage_note": "支給額に過不足があれば、担当部署へ申し出てください。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "支給額に過不足があれば、担当部署へ申し出てください。",
+        "romaji": "Shikyuugaku ni kafusoku ga areba, tantou busho e moushide te kudasai.",
+        "hiragana": "しきゅうがくにかふそくがあれば、たんとうぶしょへもうしでてください。",
+        "english": "If there is an overpayment or shortfall, notify the department in charge.",
+        "vietnamese": "Nếu khoản chi trả bị thừa hoặc thiếu, hãy báo cho bộ phận phụ trách."
+      }
+    ]
+  },
+  {
+    "id": "N1-05-016",
+    "japanese": "数え切れない",
+    "romaji": "kazoekirenai",
+    "hiragana": "かぞえきれない",
+    "katakana": "カゾエキレナイ",
+    "kanji": "数え切れない",
+    "english": "countless; too many to count",
+    "vietnamese": "không đếm xuể; vô số",
+    "word_type": "Động từ nhóm 2; thể khả năng phủ định",
+    "jlpt_level": "N1",
+    "usage_note": "この地域には数え切れないほどの史跡が残っています。",
+    "dialogue": [
+      {
+        "speaker": "B",
+        "japanese": "この地域には数え切れないほどの史跡が残っています。",
+        "romaji": "Kono chiiki ni wa kazoekirenai hodo no shiseki ga nokotte imasu.",
+        "hiragana": "このちいきにはかぞえきれないほどのしせきがのこっています。",
+        "english": "Countless historic sites remain in this region.",
+        "vietnamese": "Khu vực này còn lưu giữ vô số di tích lịch sử."
+      }
+    ]
+  },
+  {
+    "id": "N1-05-017",
+    "japanese": "数百",
+    "romaji": "suuhyaku",
+    "hiragana": "すうひゃく",
+    "katakana": "スウヒャク",
+    "kanji": "数百",
+    "english": "several hundred; hundreds",
+    "vietnamese": "vài trăm",
+    "word_type": "Danh từ; số lượng",
+    "jlpt_level": "N1",
+    "usage_note": "調査では数百件の回答が寄せられました。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "調査では数百件の回答が寄せられました。",
+        "romaji": "Chousa de wa suuhyakuken no kaitou ga yoseraremashita.",
+        "hiragana": "ちょうさではすうひゃっけんのかいとうがよせられました。",
+        "english": "The survey received several hundred responses.",
+        "vietnamese": "Cuộc khảo sát đã nhận được vài trăm câu trả lời."
+      }
+    ]
+  },
+  {
+    "id": "N1-05-018",
+    "japanese": "数千",
+    "romaji": "suusen",
+    "hiragana": "すうせん",
+    "katakana": "スウセン",
+    "kanji": "数千",
+    "english": "several thousand; thousands",
+    "vietnamese": "vài nghìn",
+    "word_type": "Danh từ; số lượng",
+    "jlpt_level": "N1",
+    "usage_note": "このシステムには数千人の利用者が登録されています。",
+    "dialogue": [
+      {
+        "speaker": "B",
+        "japanese": "このシステムには数千人の利用者が登録されています。",
+        "romaji": "Kono shisutemu ni wa suusen'nin no riyousha ga touroku sarete imasu.",
+        "hiragana": "このしすてむにはすうせんにんのりようしゃがとうろくされています。",
+        "english": "Several thousand users are registered in this system.",
+        "vietnamese": "Có vài nghìn người dùng đã đăng ký hệ thống này."
+      }
+    ]
+  },
+  {
+    "id": "N1-05-019",
+    "japanese": "数万",
+    "romaji": "suuman",
+    "hiragana": "すうまん",
+    "katakana": "スウマン",
+    "kanji": "数万",
+    "english": "tens of thousands",
+    "vietnamese": "vài chục nghìn",
+    "word_type": "Danh từ; số lượng",
+    "jlpt_level": "N1",
+    "usage_note": "祭りの期間中、数万人が会場を訪れる見込みです。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "祭りの期間中、数万人が会場を訪れる見込みです。",
+        "romaji": "Matsuri no kikanchuu, suuman'nin ga kaijou o otozureru mikomi desu.",
+        "hiragana": "まつりのきかんちゅう、すうまんにんがかいじょうをおとずれるみこみです。",
+        "english": "Tens of thousands are expected to visit during the festival.",
+        "vietnamese": "Dự kiến hàng chục nghìn người sẽ đến trong thời gian lễ hội."
+      }
+    ]
+  },
+  {
+    "id": "N1-05-020",
+    "japanese": "何割",
+    "romaji": "nanwari",
+    "hiragana": "なんわり",
+    "katakana": "ナンワリ",
+    "kanji": "何割",
+    "english": "what percentage; how many tenths",
+    "vietnamese": "bao nhiêu phần mười; bao nhiêu phần trăm",
+    "word_type": "Từ nghi vấn",
+    "jlpt_level": "N1",
+    "usage_note": "費用全体の何割を自治体が負担するのか未定です。",
+    "dialogue": [
+      {
+        "speaker": "B",
+        "japanese": "費用全体の何割を自治体が負担するのか未定です。",
+        "romaji": "Hiyou zentai no nanwari o jichitai ga futan suru no ka mitei desu.",
+        "hiragana": "ひようぜんたいのなんわりをじちたいがふたんするのかみていです。",
+        "english": "It is undecided what proportion of the total cost the local government will cover.",
+        "vietnamese": "Chưa quyết định chính quyền địa phương sẽ chịu bao nhiêu phần tổng chi phí."
+      }
+    ]
+  },
+  {
+    "id": "N1-05-021",
+    "japanese": "桁",
+    "romaji": "keta",
+    "hiragana": "けた",
+    "katakana": "ケタ",
+    "kanji": "桁",
+    "english": "digit; place value; order of magnitude",
+    "vietnamese": "chữ số; hàng số; bậc độ lớn",
+    "word_type": "Danh từ",
+    "jlpt_level": "N1",
+    "usage_note": "予算の桁を一つ間違えると、計画全体に影響します。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "予算の桁を一つ間違えると、計画全体に影響します。",
+        "romaji": "Yosan no keta o hitotsu machigaeru to, keikaku zentai ni eikyou shimasu.",
+        "hiragana": "よさんのけたをひとつまちがえると、けいかくぜんたいにえいきょうします。",
+        "english": "A one-digit error in the budget affects the entire plan.",
+        "vietnamese": "Sai một hàng số trong ngân sách sẽ ảnh hưởng đến toàn bộ kế hoạch."
+      }
+    ]
+  },
+  {
+    "id": "N1-05-022",
+    "japanese": "桁違い",
+    "romaji": "ketachigai",
+    "hiragana": "けたちがい",
+    "katakana": "ケタチガイ",
+    "kanji": "桁違い",
+    "english": "on a different scale; vastly different",
+    "vietnamese": "khác biệt một trời một vực",
+    "word_type": "Danh từ; Tính từ đuôi な",
+    "jlpt_level": "N1",
+    "usage_note": "新型設備の処理能力は従来機とは桁違いです。",
+    "dialogue": [
+      {
+        "speaker": "B",
+        "japanese": "新型設備の処理能力は従来機とは桁違いです。",
+        "romaji": "Shingata setsubi no shori nouryoku wa juuraiki to wa ketachigai desu.",
+        "hiragana": "しんがたせつびのしょりのうりょくはじゅうらいきとはけたちがいです。",
+        "english": "The new equipment's processing capacity is on a completely different scale.",
+        "vietnamese": "Năng lực xử lý của thiết bị mới vượt trội hoàn toàn so với mẫu cũ."
+      }
+    ]
+  },
+  {
+    "id": "N1-05-023",
+    "japanese": "概算",
+    "romaji": "gaisan",
+    "hiragana": "がいさん",
+    "katakana": "ガイサン",
+    "kanji": "概算",
+    "english": "rough estimate; approximate calculation",
+    "vietnamese": "ước tính sơ bộ",
+    "word_type": "Danh từ; する",
+    "jlpt_level": "N1",
+    "usage_note": "正式な見積もりの前に必要経費を概算しました。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "正式な見積もりの前に必要経費を概算しました。",
+        "romaji": "Seishiki na mitsumori no mae ni hitsuyou keihi o gaisan shimashita.",
+        "hiragana": "せいしきなみつもりのまえにひつようけいひをがいさんしました。",
+        "english": "We roughly estimated the necessary expenses before the formal quotation.",
+        "vietnamese": "Chúng tôi đã ước tính sơ bộ chi phí cần thiết trước khi lập báo giá chính thức."
+      }
+    ]
+  },
+  {
+    "id": "N1-05-024",
+    "japanese": "累計",
+    "romaji": "ruikei",
+    "hiragana": "るいけい",
+    "katakana": "ルイケイ",
+    "kanji": "累計",
+    "english": "cumulative total",
+    "vietnamese": "tổng lũy kế",
+    "word_type": "Danh từ; する",
+    "jlpt_level": "N1",
+    "usage_note": "今月の売上累計は前年同月の実績を超えています。",
+    "dialogue": [
+      {
+        "speaker": "B",
+        "japanese": "今月の売上累計は前年同月の実績を超えています。",
+        "romaji": "Kongetsu no uriage ruikei wa zennen dougetsu no jisseki o koete imasu.",
+        "hiragana": "こんげつのうりあげるいけいはぜんねんどうげつのじっせきをこえています。",
+        "english": "This month's cumulative sales have exceeded the same month last year.",
+        "vietnamese": "Tổng doanh thu lũy kế tháng này đã vượt cùng kỳ năm ngoái."
+      }
+    ]
+  },
+  {
+    "id": "N1-05-025",
+    "japanese": "内訳",
+    "romaji": "uchiwake",
+    "hiragana": "うちわけ",
+    "katakana": "ウチワケ",
+    "kanji": "内訳",
+    "english": "breakdown; itemization",
+    "vietnamese": "bảng phân chia chi tiết; khoản mục",
+    "word_type": "Danh từ",
+    "jlpt_level": "N1",
+    "usage_note": "請求書には費目ごとの内訳を明記してください。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "請求書には費目ごとの内訳を明記してください。",
+        "romaji": "Seikyuusho ni wa himoku goto no uchiwake o meiki shite kudasai.",
+        "hiragana": "せいきゅうしょにはひもくごとのうちわけをめいきしてください。",
+        "english": "Please itemize each expense category on the invoice.",
+        "vietnamese": "Vui lòng ghi rõ chi tiết từng khoản chi phí trên hóa đơn."
+      }
+    ]
+  }
+]

@@ -1,0 +1,584 @@
+{
+  "topic_number": 13,
+  "topic": "Cơ thể và sức khỏe",
+  "topic_slug": "co_the_suc_khoe",
+  "jlpt_level": "N5",
+  "vocabulary_count": 25,
+  "vocabulary": [
+    {
+      "id": "N5-13-001",
+      "japanese": "体",
+      "romaji": "karada",
+      "hiragana": "からだ",
+      "katakana": "",
+      "kanji": "体",
+      "english": "body",
+      "vietnamese": "cơ thể",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Danh từ chung chỉ cơ thể người hoặc động vật.",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "毎朝、体のために歩いています。",
+          "romaji": "Maiasa, karada no tame ni aruite imasu.",
+          "hiragana": "まいあさ、からだのためにあるいています。",
+          "english": "I walk every morning for my health.",
+          "vietnamese": "Mỗi sáng tôi đi bộ vì sức khỏe。"
+        }
+      ]
+    },
+    {
+      "id": "N5-13-002",
+      "japanese": "頭",
+      "romaji": "atama",
+      "hiragana": "あたま",
+      "katakana": "",
+      "kanji": "頭",
+      "english": "head",
+      "vietnamese": "đầu",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Chỉ phần đầu; cũng xuất hiện trong một số cách nói cố định.",
+      "dialogue": [
+        {
+          "speaker": "医者",
+          "japanese": "今日は頭が少し痛いです。",
+          "romaji": "Kyou wa atama ga sukoshi itai desu.",
+          "hiragana": "きょうはあたまがすこしいたいです。",
+          "english": "My head hurts a little today.",
+          "vietnamese": "Hôm nay tôi hơi đau đầu。"
+        }
+      ]
+    },
+    {
+      "id": "N5-13-003",
+      "japanese": "顔",
+      "romaji": "kao",
+      "hiragana": "かお",
+      "katakana": "",
+      "kanji": "顔",
+      "english": "face",
+      "vietnamese": "mặt; khuôn mặt",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Chỉ khuôn mặt; thường đi với 洗う.",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "朝、顔を洗ってから朝ご飯を食べます。",
+          "romaji": "Asa, kao o aratte kara asagohan o tabemasu.",
+          "hiragana": "あさ、かおをあらってからあさごはんをたべます。",
+          "english": "In the morning, I wash my face and then eat breakfast.",
+          "vietnamese": "Buổi sáng tôi rửa mặt rồi ăn sáng。"
+        }
+      ]
+    },
+    {
+      "id": "N5-13-004",
+      "japanese": "目",
+      "romaji": "me",
+      "hiragana": "め",
+      "katakana": "",
+      "kanji": "目",
+      "english": "eye",
+      "vietnamese": "mắt",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Bộ phận nhìn; số nhiều thường vẫn dùng 目.",
+      "dialogue": [
+        {
+          "speaker": "医者",
+          "japanese": "目が疲れたので、少し休みます。",
+          "romaji": "Me ga tsukareta node, sukoshi yasumimasu.",
+          "hiragana": "めがつかれたので、すこしやすみます。",
+          "english": "My eyes are tired, so I'll rest a little.",
+          "vietnamese": "Mắt tôi mỏi nên tôi sẽ nghỉ một lát。"
+        }
+      ]
+    },
+    {
+      "id": "N5-13-005",
+      "japanese": "耳",
+      "romaji": "mimi",
+      "hiragana": "みみ",
+      "katakana": "",
+      "kanji": "耳",
+      "english": "ear",
+      "vietnamese": "tai",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Bộ phận nghe.",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "右の耳が少し痛いです。",
+          "romaji": "Migi no mimi ga sukoshi itai desu.",
+          "hiragana": "みぎのみみがすこしいたいです。",
+          "english": "My right ear hurts a little.",
+          "vietnamese": "Tai phải của tôi hơi đau。"
+        }
+      ]
+    },
+    {
+      "id": "N5-13-006",
+      "japanese": "鼻",
+      "romaji": "hana",
+      "hiragana": "はな",
+      "katakana": "",
+      "kanji": "鼻",
+      "english": "nose",
+      "vietnamese": "mũi",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Bộ phận ngửi và thở.",
+      "dialogue": [
+        {
+          "speaker": "医者",
+          "japanese": "花粉で鼻がむずむずします。",
+          "romaji": "Kafun de hana ga muzumuzu shimasu.",
+          "hiragana": "かふんではながむずむずします。",
+          "english": "My nose feels itchy because of pollen.",
+          "vietnamese": "Mũi tôi ngứa ngáy vì phấn hoa。"
+        }
+      ]
+    },
+    {
+      "id": "N5-13-007",
+      "japanese": "口",
+      "romaji": "kuchi",
+      "hiragana": "くち",
+      "katakana": "",
+      "kanji": "口",
+      "english": "mouth",
+      "vietnamese": "miệng",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Bộ phận ăn, nói và uống.",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "口を大きく開けてください。",
+          "romaji": "Kuchi o ookiku akete kudasai.",
+          "hiragana": "くちをおおきくあけてください。",
+          "english": "Please open your mouth wide.",
+          "vietnamese": "Vui lòng há miệng to。"
+        }
+      ]
+    },
+    {
+      "id": "N5-13-008",
+      "japanese": "歯",
+      "romaji": "ha",
+      "hiragana": "は",
+      "katakana": "",
+      "kanji": "歯",
+      "english": "tooth",
+      "vietnamese": "răng",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Đọc là は; không nhầm với は trợ từ.",
+      "dialogue": [
+        {
+          "speaker": "医者",
+          "japanese": "毎晩、寝る前に歯を磨きます。",
+          "romaji": "Maiban, neru mae ni ha o migakimasu.",
+          "hiragana": "まいばん、ねるまえにはをみがきます。",
+          "english": "I brush my teeth before bed every night.",
+          "vietnamese": "Tối nào tôi cũng đánh răng trước khi ngủ。"
+        }
+      ]
+    },
+    {
+      "id": "N5-13-009",
+      "japanese": "手",
+      "romaji": "te",
+      "hiragana": "て",
+      "katakana": "",
+      "kanji": "手",
+      "english": "hand",
+      "vietnamese": "tay",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Chỉ bàn tay; 手を洗う là rửa tay.",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "食事の前に手を洗いましょう。",
+          "romaji": "Shokuji no mae ni te o araimashou.",
+          "hiragana": "しょくじのまえにてをあらいましょう。",
+          "english": "Let's wash our hands before eating.",
+          "vietnamese": "Chúng ta hãy rửa tay trước khi ăn。"
+        }
+      ]
+    },
+    {
+      "id": "N5-13-010",
+      "japanese": "足",
+      "romaji": "ashi",
+      "hiragana": "あし",
+      "katakana": "",
+      "kanji": "足",
+      "english": "foot; leg",
+      "vietnamese": "chân; bàn chân",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Có thể chỉ chân nói chung hoặc bàn chân tùy ngữ cảnh.",
+      "dialogue": [
+        {
+          "speaker": "医者",
+          "japanese": "長く歩いたので足が痛いです。",
+          "romaji": "Nagaku aruita node ashi ga itai desu.",
+          "hiragana": "ながくあるいたのであしがいたいです。",
+          "english": "My legs hurt because I walked for a long time.",
+          "vietnamese": "Tôi đau chân vì đã đi bộ lâu。"
+        }
+      ]
+    },
+    {
+      "id": "N5-13-011",
+      "japanese": "お腹",
+      "romaji": "onaka",
+      "hiragana": "おなか",
+      "katakana": "",
+      "kanji": "お腹",
+      "english": "stomach; belly",
+      "vietnamese": "bụng",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Cách nói thông dụng, lịch sự hơn 腹 trong hội thoại.",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "お腹がすいたので、何か食べたいです。",
+          "romaji": "Onaka ga suita node, nanika tabetai desu.",
+          "hiragana": "おなかがすいたので、なにかたべたいです。",
+          "english": "I'm hungry, so I want to eat something.",
+          "vietnamese": "Tôi đói bụng nên muốn ăn gì đó。"
+        }
+      ]
+    },
+    {
+      "id": "N5-13-012",
+      "japanese": "背中",
+      "romaji": "senaka",
+      "hiragana": "せなか",
+      "katakana": "",
+      "kanji": "背中",
+      "english": "back",
+      "vietnamese": "lưng",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Chỉ phần lưng phía sau cơ thể.",
+      "dialogue": [
+        {
+          "speaker": "医者",
+          "japanese": "重い荷物で背中が痛くなりました。",
+          "romaji": "Omoi nimotsu de senaka ga itaku narimashita.",
+          "hiragana": "おもいにもつでせなかがいたくなりました。",
+          "english": "My back started hurting from the heavy luggage.",
+          "vietnamese": "Lưng tôi bắt đầu đau vì hành lý nặng。"
+        }
+      ]
+    },
+    {
+      "id": "N5-13-013",
+      "japanese": "肩",
+      "romaji": "kata",
+      "hiragana": "かた",
+      "katakana": "",
+      "kanji": "肩",
+      "english": "shoulder",
+      "vietnamese": "vai",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Thường dùng trong câu 肩がこる.",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "パソコンを使いすぎて肩が痛いです。",
+          "romaji": "Pasokon o tsukaisugite kata ga itai desu.",
+          "hiragana": "ぱそこんをつかいすぎてかたがいたいです。",
+          "english": "My shoulders hurt from using the computer too much.",
+          "vietnamese": "Vai tôi đau vì dùng máy tính quá nhiều。"
+        }
+      ]
+    },
+    {
+      "id": "N5-13-014",
+      "japanese": "病気",
+      "romaji": "byouki",
+      "hiragana": "びょうき",
+      "katakana": "",
+      "kanji": "病気",
+      "english": "illness; sickness",
+      "vietnamese": "bệnh",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "病気になる: bị ốm; 病気です: đang bị bệnh.",
+      "dialogue": [
+        {
+          "speaker": "医者",
+          "japanese": "先週、病気で学校を休みました。",
+          "romaji": "Senshuu, byouki de gakkou o yasumimashita.",
+          "hiragana": "せんしゅう、びょうきでがっこうをやすみました。",
+          "english": "I missed school last week because I was sick.",
+          "vietnamese": "Tuần trước tôi nghỉ học vì bị ốm。"
+        }
+      ]
+    },
+    {
+      "id": "N5-13-015",
+      "japanese": "風邪",
+      "romaji": "kaze",
+      "hiragana": "かぜ",
+      "katakana": "",
+      "kanji": "風邪",
+      "english": "cold",
+      "vietnamese": "cảm lạnh",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "風邪をひく là bị cảm.",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "弟は風邪をひいて、家で寝ています。",
+          "romaji": "Otouto wa kaze o hiite, ie de nete imasu.",
+          "hiragana": "おとうとはかぜをひいて、いえでねています。",
+          "english": "My younger brother caught a cold and is sleeping at home.",
+          "vietnamese": "Em trai tôi bị cảm và đang ngủ ở nhà。"
+        }
+      ]
+    },
+    {
+      "id": "N5-13-016",
+      "japanese": "熱",
+      "romaji": "netsu",
+      "hiragana": "ねつ",
+      "katakana": "",
+      "kanji": "熱",
+      "english": "fever; heat",
+      "vietnamese": "sốt; nhiệt",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "熱がある: bị sốt; 熱を測る: đo nhiệt độ.",
+      "dialogue": [
+        {
+          "speaker": "医者",
+          "japanese": "熱があるので、今日は仕事を休みます。",
+          "romaji": "Netsu ga aru node, kyou wa shigoto o yasumimasu.",
+          "hiragana": "ねつがあるので、きょうはしごとをやすみます。",
+          "english": "I have a fever, so I'll take the day off work.",
+          "vietnamese": "Tôi bị sốt nên hôm nay sẽ nghỉ làm。"
+        }
+      ]
+    },
+    {
+      "id": "N5-13-017",
+      "japanese": "薬",
+      "romaji": "kusuri",
+      "hiragana": "くすり",
+      "katakana": "",
+      "kanji": "薬",
+      "english": "medicine",
+      "vietnamese": "thuốc",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Thuốc nói chung; 薬を飲む là uống thuốc.",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "この薬は食事の後で飲んでください。",
+          "romaji": "Kono kusuri wa shokuji no ato de nonde kudasai.",
+          "hiragana": "このくすりはしょくじのあとでのんでください。",
+          "english": "Please take this medicine after meals.",
+          "vietnamese": "Vui lòng uống thuốc này sau bữa ăn。"
+        }
+      ]
+    },
+    {
+      "id": "N5-13-018",
+      "japanese": "医者",
+      "romaji": "isha",
+      "hiragana": "いしゃ",
+      "katakana": "",
+      "kanji": "医者",
+      "english": "doctor",
+      "vietnamese": "bác sĩ",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Cách gọi bác sĩ; お医者さん là cách gọi thân thiện/lịch sự.",
+      "dialogue": [
+        {
+          "speaker": "医者",
+          "japanese": "明日、医者に行く予定です。",
+          "romaji": "Ashita, isha ni iku yotei desu.",
+          "hiragana": "あした、いしゃにいくよていです。",
+          "english": "I'm planning to go to the doctor tomorrow.",
+          "vietnamese": "Ngày mai tôi dự định đi khám bác sĩ。"
+        }
+      ]
+    },
+    {
+      "id": "N5-13-019",
+      "japanese": "病院",
+      "romaji": "byouin",
+      "hiragana": "びょういん",
+      "katakana": "",
+      "kanji": "病院",
+      "english": "hospital",
+      "vietnamese": "bệnh viện",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Nơi khám và điều trị bệnh.",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "駅の近くに大きい病院があります。",
+          "romaji": "Eki no chikaku ni ookii byouin ga arimasu.",
+          "hiragana": "えきのちかくにおおきいびょういんがあります。",
+          "english": "There is a large hospital near the station.",
+          "vietnamese": "Có một bệnh viện lớn gần nhà ga。"
+        }
+      ]
+    },
+    {
+      "id": "N5-13-020",
+      "japanese": "元気",
+      "romaji": "genki",
+      "hiragana": "げんき",
+      "katakana": "",
+      "kanji": "元気",
+      "english": "healthy; energetic",
+      "vietnamese": "khỏe mạnh; khỏe",
+      "word_type": "na-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "元気ですか là lời hỏi thăm phổ biến.",
+      "dialogue": [
+        {
+          "speaker": "医者",
+          "japanese": "おばあさんは毎日元気に歩いています。",
+          "romaji": "Obaasan wa mainichi genki ni aruite imasu.",
+          "hiragana": "おばあさんはまいにちげんきにあるいています。",
+          "english": "Grandmother walks energetically every day.",
+          "vietnamese": "Bà đi bộ khỏe khoắn mỗi ngày。"
+        }
+      ]
+    },
+    {
+      "id": "N5-13-021",
+      "japanese": "痛い",
+      "romaji": "itai",
+      "hiragana": "いたい",
+      "katakana": "",
+      "kanji": "痛い",
+      "english": "painful; hurts",
+      "vietnamese": "đau",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng với bộ phận cơ thể + が痛い.",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "走ると、ひざが痛いです。",
+          "romaji": "Hashiru to, hiza ga itai desu.",
+          "hiragana": "はしると、ひざがいたいです。",
+          "english": "My knee hurts when I run.",
+          "vietnamese": "Khi chạy, đầu gối tôi bị đau。"
+        }
+      ]
+    },
+    {
+      "id": "N5-13-022",
+      "japanese": "疲れる",
+      "romaji": "tsukareru",
+      "hiragana": "つかれる",
+      "katakana": "",
+      "kanji": "疲れる",
+      "english": "to get tired",
+      "vietnamese": "mệt",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Động từ nhóm る; 疲れました là tôi mệt rồi.",
+      "dialogue": [
+        {
+          "speaker": "医者",
+          "japanese": "今日はたくさん歩いて疲れました。",
+          "romaji": "Kyou wa takusan aruite tsukaremashita.",
+          "hiragana": "きょうはたくさんあるいてつかれました。",
+          "english": "I walked a lot today and got tired.",
+          "vietnamese": "Hôm nay tôi đi bộ nhiều nên đã mệt。"
+        }
+      ]
+    },
+    {
+      "id": "N5-13-023",
+      "japanese": "休む",
+      "romaji": "yasumu",
+      "hiragana": "やすむ",
+      "katakana": "",
+      "kanji": "休む",
+      "english": "to rest; to take a day off",
+      "vietnamese": "nghỉ ngơi; nghỉ học/làm",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Động từ nhóm う; có thể nghỉ ngơi hoặc xin nghỉ.",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "具合が悪いので、少し休みます。",
+          "romaji": "Guai ga warui node, sukoshi yasumimasu.",
+          "hiragana": "ぐあいがわるいので、すこしやすみます。",
+          "english": "I don't feel well, so I'll rest for a while.",
+          "vietnamese": "Tôi thấy không khỏe nên sẽ nghỉ một lát。"
+        }
+      ]
+    },
+    {
+      "id": "N5-13-024",
+      "japanese": "洗う",
+      "romaji": "arau",
+      "hiragana": "あらう",
+      "katakana": "",
+      "kanji": "洗う",
+      "english": "to wash",
+      "vietnamese": "rửa; giặt",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Động từ nhóm う; dùng với tay, mặt, tóc, quần áo.",
+      "dialogue": [
+        {
+          "speaker": "医者",
+          "japanese": "外から帰ったら、手を洗います。",
+          "romaji": "Soto kara kaettara, te o araimasu.",
+          "hiragana": "そとからかえったら、てをあらいます。",
+          "english": "When I get home, I wash my hands.",
+          "vietnamese": "Khi từ ngoài về, tôi rửa tay。"
+        }
+      ]
+    },
+    {
+      "id": "N5-13-025",
+      "japanese": "磨く",
+      "romaji": "migaku",
+      "hiragana": "みがく",
+      "katakana": "",
+      "kanji": "磨く",
+      "english": "to brush; to polish",
+      "vietnamese": "đánh (răng); chải",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "歯を磨く là đánh răng; 靴を磨く là đánh giày.",
+      "dialogue": [
+        {
+          "speaker": "患者",
+          "japanese": "寝る前に、忘れずに歯を磨いてね。",
+          "romaji": "Neru mae ni, wasurezu ni ha o migaite ne.",
+          "hiragana": "ねるまえに、わすれずにはをみがいてね。",
+          "english": "Don't forget to brush your teeth before bed.",
+          "vietnamese": "Đừng quên đánh răng trước khi ngủ nhé。"
+        }
+      ]
+    }
+  ]
+}

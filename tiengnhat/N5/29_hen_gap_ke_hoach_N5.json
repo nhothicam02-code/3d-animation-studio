@@ -1,0 +1,784 @@
+{
+  "topic_number": 29,
+  "topic": "Hẹn gặp và kế hoạch",
+  "topic_slug": "hen_gap_ke_hoach",
+  "jlpt_level": "N5",
+  "vocabulary_count": 25,
+  "vocabulary": [
+    {
+      "id": "N5-29-001",
+      "japanese": "約束",
+      "romaji": "yakusoku",
+      "hiragana": "やくそく",
+      "katakana": "ヤクソク",
+      "kanji": "約束",
+      "english": "promise; appointment",
+      "vietnamese": "lời hứa; cuộc hẹn",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "約束をする là hẹn hoặc hứa với ai.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "明日の約束を覚えていますか。",
+          "romaji": "ashita no yakusoku o oboete imasu ka",
+          "hiragana": "あしたのやくそくをおぼえていますか。",
+          "english": "Do you remember our plan for tomorrow?",
+          "vietnamese": "Bạn có nhớ cuộc hẹn ngày mai không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、三時ですね。",
+          "romaji": "hai, sanji desu ne",
+          "hiragana": "はい、さんじですね。",
+          "english": "Yes, at three o'clock.",
+          "vietnamese": "Có, lúc ba giờ nhỉ."
+        }
+      ]
+    },
+    {
+      "id": "N5-29-002",
+      "japanese": "予定",
+      "romaji": "yotei",
+      "hiragana": "よてい",
+      "katakana": "ヨテイ",
+      "kanji": "予定",
+      "english": "plan; schedule",
+      "vietnamese": "dự định; lịch trình",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "〜予定です diễn tả dự định.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "週末の予定はありますか。",
+          "romaji": "shuumatsu no yotei wa arimasu ka",
+          "hiragana": "しゅうまつのよていはありますか。",
+          "english": "Do you have plans for the weekend?",
+          "vietnamese": "Cuối tuần bạn có dự định gì không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "友達と映画を見る予定です。",
+          "romaji": "tomodachi to eiga o miru yotei desu",
+          "hiragana": "ともだちとえいがをみるよていです。",
+          "english": "I plan to watch a movie with a friend.",
+          "vietnamese": "Tôi dự định xem phim với bạn."
+        }
+      ]
+    },
+    {
+      "id": "N5-29-003",
+      "japanese": "計画",
+      "romaji": "keikaku",
+      "hiragana": "けいかく",
+      "katakana": "ケイカク",
+      "kanji": "計画",
+      "english": "plan; project",
+      "vietnamese": "kế hoạch",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "計画を立てる là lập kế hoạch.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "旅行の計画を立てましたか。",
+          "romaji": "ryokou no keikaku o tatemashita ka",
+          "hiragana": "りょこうのけいかくをたてましたか。",
+          "english": "Have you made a travel plan?",
+          "vietnamese": "Bạn đã lập kế hoạch du lịch chưa?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "まだ考えています。",
+          "romaji": "mada kangaete imasu",
+          "hiragana": "まだかんがえています。",
+          "english": "I'm still thinking about it.",
+          "vietnamese": "Tôi vẫn đang suy nghĩ."
+        }
+      ]
+    },
+    {
+      "id": "N5-29-004",
+      "japanese": "準備",
+      "romaji": "junbi",
+      "hiragana": "じゅんび",
+      "katakana": "ジュンビ",
+      "kanji": "準備",
+      "english": "preparation",
+      "vietnamese": "sự chuẩn bị",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "準備をする là chuẩn bị.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "パーティーの準備はできましたか。",
+          "romaji": "paatii no junbi wa dekimashita ka",
+          "hiragana": "パーティーのじゅんびはできましたか。",
+          "english": "Are the party preparations ready?",
+          "vietnamese": "Việc chuẩn bị tiệc xong chưa?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、全部できました。",
+          "romaji": "hai, zenbu dekimashita",
+          "hiragana": "はい、ぜんぶできました。",
+          "english": "Yes, everything is ready.",
+          "vietnamese": "Rồi, mọi thứ đã xong."
+        }
+      ]
+    },
+    {
+      "id": "N5-29-005",
+      "japanese": "予約",
+      "romaji": "yoyaku",
+      "hiragana": "よやく",
+      "katakana": "ヨヤク",
+      "kanji": "予約",
+      "english": "reservation; booking",
+      "vietnamese": "đặt trước; đặt chỗ",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "予約する dùng cho đặt bàn, vé hoặc lịch hẹn.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "レストランを予約しましたか。",
+          "romaji": "resutoran o yoyaku shimashita ka",
+          "hiragana": "レストランをよやくしましたか。",
+          "english": "Did you reserve a restaurant?",
+          "vietnamese": "Bạn đã đặt nhà hàng chưa?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、七時に予約しました。",
+          "romaji": "hai, shichiji ni yoyaku shimashita",
+          "hiragana": "はい、しちじによやくしました。",
+          "english": "Yes, I booked it for seven.",
+          "vietnamese": "Rồi, tôi đặt lúc bảy giờ."
+        }
+      ]
+    },
+    {
+      "id": "N5-29-006",
+      "japanese": "日程",
+      "romaji": "nittei",
+      "hiragana": "にってい",
+      "katakana": "ニッテイ",
+      "kanji": "日程",
+      "english": "schedule; itinerary",
+      "vietnamese": "lịch trình",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "日程 thường chỉ lịch trình đã sắp xếp.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "旅行の日程を教えてください。",
+          "romaji": "ryokou no nittei o oshiete kudasai",
+          "hiragana": "りょこうのにっていをおしえてください。",
+          "english": "Please tell me the travel schedule.",
+          "vietnamese": "Xin cho tôi biết lịch trình chuyến đi."
+        },
+        {
+          "speaker": "B",
+          "japanese": "月曜日に出発します。",
+          "romaji": "getsuyoubi ni shuppatsu shimasu",
+          "hiragana": "げつようびにしゅっぱつします。",
+          "english": "We leave on Monday.",
+          "vietnamese": "Chúng tôi khởi hành vào thứ Hai."
+        }
+      ]
+    },
+    {
+      "id": "N5-29-007",
+      "japanese": "集合",
+      "romaji": "shuugou",
+      "hiragana": "しゅうごう",
+      "katakana": "シュウゴウ",
+      "kanji": "集合",
+      "english": "meeting; gathering",
+      "vietnamese": "sự tập hợp; điểm tập trung",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "集合する là tập trung tại một địa điểm.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "駅に何時に集合しますか。",
+          "romaji": "eki ni nanji ni shuugou shimasu ka",
+          "hiragana": "えきになんじにしゅうごうしますか。",
+          "english": "What time shall we meet at the station?",
+          "vietnamese": "Chúng ta tập trung ở ga lúc mấy giờ?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "八時に集合しましょう。",
+          "romaji": "hachiji ni shuugou shimashou",
+          "hiragana": "はちじにしゅうごうしましょう。",
+          "english": "Let's meet at eight.",
+          "vietnamese": "Chúng ta tập trung lúc tám giờ nhé."
+        }
+      ]
+    },
+    {
+      "id": "N5-29-008",
+      "japanese": "出発",
+      "romaji": "shuppatsu",
+      "hiragana": "しゅっぱつ",
+      "katakana": "シュッパツ",
+      "kanji": "出発",
+      "english": "departure",
+      "vietnamese": "sự khởi hành",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "出発する là khởi hành.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "バスは何時に出発しますか。",
+          "romaji": "basu wa nanji ni shuppatsu shimasu ka",
+          "hiragana": "バスはなんじにしゅっぱつしますか。",
+          "english": "What time does the bus depart?",
+          "vietnamese": "Xe buýt khởi hành lúc mấy giờ?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "九時に出発します。",
+          "romaji": "kuji ni shuppatsu shimasu",
+          "hiragana": "くじにしゅっぱつします。",
+          "english": "It departs at nine.",
+          "vietnamese": "Xe khởi hành lúc chín giờ."
+        }
+      ]
+    },
+    {
+      "id": "N5-29-009",
+      "japanese": "到着",
+      "romaji": "touchaku",
+      "hiragana": "とうちゃく",
+      "katakana": "トウチャク",
+      "kanji": "到着",
+      "english": "arrival",
+      "vietnamese": "sự đến nơi",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "到着する là đến nơi; romaji là touchaku.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "何時に東京に到着しますか。",
+          "romaji": "nanji ni touちゃく shimasu ka",
+          "hiragana": "なんじにとうきょうにとうちゃくしますか。",
+          "english": "What time will you arrive in Tokyo?",
+          "vietnamese": "Bạn sẽ đến Tokyo lúc mấy giờ?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "午後五時です。",
+          "romaji": "gogo goji desu",
+          "hiragana": "ごごごじです。",
+          "english": "At five in the afternoon.",
+          "vietnamese": "Lúc năm giờ chiều."
+        }
+      ]
+    },
+    {
+      "id": "N5-29-010",
+      "japanese": "延期",
+      "romaji": "enki",
+      "hiragana": "えんき",
+      "katakana": "エンキ",
+      "kanji": "延期",
+      "english": "postponement",
+      "vietnamese": "sự hoãn lại",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "延期になる nghĩa là bị hoãn.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "会議は延期になりましたか。",
+          "romaji": "kaigi wa enki ni narimashita ka",
+          "hiragana": "かいぎはえんきになりましたか。",
+          "english": "Was the meeting postponed?",
+          "vietnamese": "Cuộc họp đã bị hoãn à?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、来週になりました。",
+          "romaji": "hai, raishuu ni narimashita",
+          "hiragana": "はい、らいしゅうになりました。",
+          "english": "Yes, it was moved to next week.",
+          "vietnamese": "Đúng, chuyển sang tuần sau."
+        }
+      ]
+    },
+    {
+      "id": "N5-29-011",
+      "japanese": "変更",
+      "romaji": "henkou",
+      "hiragana": "へんこう",
+      "katakana": "ヘンコウ",
+      "kanji": "変更",
+      "english": "change; alteration",
+      "vietnamese": "sự thay đổi",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "予定を変更する là thay đổi kế hoạch.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "時間を変更できますか。",
+          "romaji": "jikan o henkou dekimasu ka",
+          "hiragana": "じかんをへんこうできますか。",
+          "english": "Can we change the time?",
+          "vietnamese": "Chúng ta có thể đổi giờ không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、四時にしましょう。",
+          "romaji": "hai, yoji ni shimashou",
+          "hiragana": "はい、よじにしましょう。",
+          "english": "Yes, let's make it four.",
+          "vietnamese": "Được, vậy chuyển sang bốn giờ nhé."
+        }
+      ]
+    },
+    {
+      "id": "N5-29-012",
+      "japanese": "参加",
+      "romaji": "sanka",
+      "hiragana": "さんか",
+      "katakana": "サンカ",
+      "kanji": "参加",
+      "english": "participation",
+      "vietnamese": "sự tham gia",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "参加する là tham gia.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "パーティーに参加しますか。",
+          "romaji": "paatii ni sanka shimasu ka",
+          "hiragana": "パーティーにさんかしますか。",
+          "english": "Will you join the party?",
+          "vietnamese": "Bạn sẽ tham gia bữa tiệc chứ?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、ぜひ参加したいです。",
+          "romaji": "hai, zehi sanka shitai desu",
+          "hiragana": "はい、ぜひさんかしたいです。",
+          "english": "Yes, I'd love to join.",
+          "vietnamese": "Có, tôi rất muốn tham gia."
+        }
+      ]
+    },
+    {
+      "id": "N5-29-013",
+      "japanese": "誘う",
+      "romaji": "sasou",
+      "hiragana": "さそう",
+      "katakana": "サソウ",
+      "kanji": "誘う",
+      "english": "to invite",
+      "vietnamese": "mời; rủ",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "人を〜に誘う là rủ ai tham gia hoạt động.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "友達を映画に誘いました。",
+          "romaji": "tomodachi o eiga ni sasoimashita",
+          "hiragana": "ともだちをえいがにさそいました。",
+          "english": "I invited my friend to a movie.",
+          "vietnamese": "Tôi đã rủ bạn đi xem phim."
+        },
+        {
+          "speaker": "B",
+          "japanese": "いいですね。",
+          "romaji": "ii desu ne",
+          "hiragana": "いいですね。",
+          "english": "That sounds nice.",
+          "vietnamese": "Hay đấy."
+        }
+      ]
+    },
+    {
+      "id": "N5-29-014",
+      "japanese": "招待",
+      "romaji": "shoutai",
+      "hiragana": "しょうたい",
+      "katakana": "ショウタイ",
+      "kanji": "招待",
+      "english": "invitation",
+      "vietnamese": "lời mời",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "招待する là mời ai đến sự kiện.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "誕生日パーティーに招待されました。",
+          "romaji": "tanjoubi paatii ni shoutai saremashita",
+          "hiragana": "たんじょうびパーティーにしょうたいされました。",
+          "english": "I was invited to a birthday party.",
+          "vietnamese": "Tôi được mời đến tiệc sinh nhật."
+        },
+        {
+          "speaker": "B",
+          "japanese": "楽しそうですね。",
+          "romaji": "tanoshisou desu ne",
+          "hiragana": "たのしそうですね。",
+          "english": "That sounds fun.",
+          "vietnamese": "Nghe có vẻ vui nhỉ."
+        }
+      ]
+    },
+    {
+      "id": "N5-29-015",
+      "japanese": "都合",
+      "romaji": "tsugou",
+      "hiragana": "つごう",
+      "katakana": "ツゴウ",
+      "kanji": "都合",
+      "english": "convenience; availability",
+      "vietnamese": "sự thuận tiện; lịch có phù hợp",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "都合がいい／悪い nói lịch có thuận tiện hay không.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "明日の都合はどうですか。",
+          "romaji": "ashita no tsugou wa dou desu ka",
+          "hiragana": "あしたのつごうはどうですか。",
+          "english": "Are you available tomorrow?",
+          "vietnamese": "Ngày mai bạn có tiện không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "午後なら大丈夫です。",
+          "romaji": "gogo nara daijoubu desu",
+          "hiragana": "ごごならだいじょうぶです。",
+          "english": "The afternoon works for me.",
+          "vietnamese": "Buổi chiều thì tôi được."
+        }
+      ]
+    },
+    {
+      "id": "N5-29-016",
+      "japanese": "空く",
+      "romaji": "aku",
+      "hiragana": "あく",
+      "katakana": "アク",
+      "kanji": "空く",
+      "english": "to become free; to be available",
+      "vietnamese": "trống; rảnh",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "時間が空く là có thời gian trống.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "土曜日の午後は空いていますか。",
+          "romaji": "doyoubi no gogo wa aite imasu ka",
+          "hiragana": "どようびのごごはあいていますか。",
+          "english": "Are you free on Saturday afternoon?",
+          "vietnamese": "Chiều thứ Bảy bạn có rảnh không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、空いています。",
+          "romaji": "hai, aite imasu",
+          "hiragana": "はい、あいています。",
+          "english": "Yes, I'm free.",
+          "vietnamese": "Có, tôi rảnh."
+        }
+      ]
+    },
+    {
+      "id": "N5-29-017",
+      "japanese": "忙しい",
+      "romaji": "isogashii",
+      "hiragana": "いそがしい",
+      "katakana": "イソガシイ",
+      "kanji": "忙しい",
+      "english": "busy",
+      "vietnamese": "bận rộn",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "忙しい時は予定を確認しましょう.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今週は忙しいですか。",
+          "romaji": "konshuu wa isogashii desu ka",
+          "hiragana": "こんしゅうはいそがしいですか。",
+          "english": "Are you busy this week?",
+          "vietnamese": "Tuần này bạn có bận không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、仕事がたくさんあります。",
+          "romaji": "hai, shigoto ga takusan arimasu",
+          "hiragana": "はい、しごとがたくさんあります。",
+          "english": "Yes, I have a lot of work.",
+          "vietnamese": "Có, tôi có nhiều việc."
+        }
+      ]
+    },
+    {
+      "id": "N5-29-018",
+      "japanese": "都合がいい",
+      "romaji": "tsugou ga ii",
+      "hiragana": "つごうがいい",
+      "katakana": "ツゴウガイイ",
+      "kanji": "都合がいい",
+      "english": "convenient; suitable",
+      "vietnamese": "thuận tiện; phù hợp",
+      "word_type": "expression",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng để xác nhận thời gian phù hợp.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "金曜日は都合がいいですか。",
+          "romaji": "kin youbi wa tsugou ga ii desu ka",
+          "hiragana": "きんようびはつごうがいいですか。",
+          "english": "Is Friday convenient for you?",
+          "vietnamese": "Thứ Sáu có tiện cho bạn không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、その日は大丈夫です。",
+          "romaji": "hai, sono hi wa daijoubu desu",
+          "hiragana": "はい、そのひはだいじょうぶです。",
+          "english": "Yes, that day works.",
+          "vietnamese": "Có, ngày đó được."
+        }
+      ]
+    },
+    {
+      "id": "N5-29-019",
+      "japanese": "また今度",
+      "romaji": "mata kondo",
+      "hiragana": "またこんど",
+      "katakana": "マタコンド",
+      "kanji": "また今度",
+      "english": "another time",
+      "vietnamese": "để dịp khác",
+      "word_type": "expression",
+      "jlpt_level": "N5",
+      "usage_note": "Cách từ chối nhẹ nhàng và hẹn dịp khác.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今日は行けません。また今度。",
+          "romaji": "kyou wa ikemasen mata kondo",
+          "hiragana": "きょうはいけません。またこんど。",
+          "english": "I can't go today. Maybe another time.",
+          "vietnamese": "Hôm nay tôi không đi được. Để dịp khác nhé."
+        },
+        {
+          "speaker": "B",
+          "japanese": "わかりました。",
+          "romaji": "wakarimashita",
+          "hiragana": "わかりました。",
+          "english": "All right.",
+          "vietnamese": "Tôi hiểu rồi."
+        }
+      ]
+    },
+    {
+      "id": "N5-29-020",
+      "japanese": "楽しみ",
+      "romaji": "tanoshimi",
+      "hiragana": "たのしみ",
+      "katakana": "タノシミ",
+      "kanji": "楽しみ",
+      "english": "looking forward to; anticipation",
+      "vietnamese": "sự mong chờ; điều háo hức",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "〜が楽しみです diễn tả sự mong đợi.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "旅行が楽しみです。",
+          "romaji": "ryokou ga tanoshimi desu",
+          "hiragana": "りょこうがたのしみです。",
+          "english": "I'm looking forward to the trip.",
+          "vietnamese": "Tôi rất mong chờ chuyến đi."
+        },
+        {
+          "speaker": "B",
+          "japanese": "私もです。",
+          "romaji": "watashi mo desu",
+          "hiragana": "わたしもです。",
+          "english": "Me too.",
+          "vietnamese": "Tôi cũng vậy."
+        }
+      ]
+    },
+    {
+      "id": "N5-29-021",
+      "japanese": "間に合う",
+      "romaji": "maniau",
+      "hiragana": "まにあう",
+      "katakana": "マニアウ",
+      "kanji": "間に合う",
+      "english": "to be on time; make it",
+      "vietnamese": "kịp giờ",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "時間に間に合う là kịp giờ.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "六時の電車に間に合いますか。",
+          "romaji": "rokuji no densha ni maniaimasu ka",
+          "hiragana": "ろくじのでんしゃにまにあいますか。",
+          "english": "Can we catch the six o'clock train?",
+          "vietnamese": "Chúng ta có kịp chuyến tàu sáu giờ không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "急げば間に合います。",
+          "romaji": "isogeba maniaimasu",
+          "hiragana": "いそげばまにあいます。",
+          "english": "If we hurry, we'll make it.",
+          "vietnamese": "Nếu nhanh lên thì sẽ kịp."
+        }
+      ]
+    },
+    {
+      "id": "N5-29-022",
+      "japanese": "遅れる",
+      "romaji": "okureru",
+      "hiragana": "おくれる",
+      "katakana": "オクレル",
+      "kanji": "遅れる",
+      "english": "to be late; delayed",
+      "vietnamese": "đến muộn; bị trễ",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "約束の時間に遅れる là trễ giờ hẹn.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "少し遅れます。",
+          "romaji": "sukoshi okuremasu",
+          "hiragana": "すこしおくれます。",
+          "english": "I'll be a little late.",
+          "vietnamese": "Tôi sẽ đến muộn một chút."
+        },
+        {
+          "speaker": "B",
+          "japanese": "わかりました。先に待っています。",
+          "romaji": "wakarimashita saki ni matte imasu",
+          "hiragana": "わかりました。さきにまっています。",
+          "english": "Okay. I'll wait for you.",
+          "vietnamese": "Được. Tôi sẽ đợi trước."
+        }
+      ]
+    },
+    {
+      "id": "N5-29-023",
+      "japanese": "連絡",
+      "romaji": "renraku",
+      "hiragana": "れんらく",
+      "katakana": "レンラク",
+      "kanji": "連絡",
+      "english": "contact; communication",
+      "vietnamese": "liên lạc",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "連絡する là liên lạc.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "着いたら連絡してください。",
+          "romaji": "tsuitara renraku shite kudasai",
+          "hiragana": "ついたられんらくしてください。",
+          "english": "Please contact me when you arrive.",
+          "vietnamese": "Đến nơi thì hãy liên lạc với tôi."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、電話します。",
+          "romaji": "hai denwa shimasu",
+          "hiragana": "はい、でんわします。",
+          "english": "Okay, I'll call.",
+          "vietnamese": "Vâng, tôi sẽ gọi."
+        }
+      ]
+    },
+    {
+      "id": "N5-29-024",
+      "japanese": "待ち合わせ",
+      "romaji": "machiawase",
+      "hiragana": "まちあわせ",
+      "katakana": "マチアワセ",
+      "kanji": "待ち合わせ",
+      "english": "meeting up; rendezvous",
+      "vietnamese": "cuộc hẹn gặp",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "待ち合わせをする là hẹn gặp nhau.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "待ち合わせの場所はどこですか。",
+          "romaji": "machiawase no basho wa doko desu ka",
+          "hiragana": "まちあわせのばしょはどこですか。",
+          "english": "Where is our meeting place?",
+          "vietnamese": "Địa điểm chúng ta hẹn gặp ở đâu?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "駅の前にしましょう。",
+          "romaji": "eki no mae ni shimashou",
+          "hiragana": "えきのまえにしましょう。",
+          "english": "Let's meet in front of the station.",
+          "vietnamese": "Hãy gặp trước nhà ga nhé."
+        }
+      ]
+    },
+    {
+      "id": "N5-29-025",
+      "japanese": "決める",
+      "romaji": "kimeru",
+      "hiragana": "きめる",
+      "katakana": "キメル",
+      "kanji": "決める",
+      "english": "to decide",
+      "vietnamese": "quyết định; chọn",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "日や時間を決める là quyết định ngày hoặc giờ.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "旅行の日を決めましょう。",
+          "romaji": "ryokou no hi o kimemashou",
+          "hiragana": "りょこうのひをきめましょう。",
+          "english": "Let's decide the date of the trip.",
+          "vietnamese": "Chúng ta hãy quyết định ngày đi du lịch."
+        },
+        {
+          "speaker": "B",
+          "japanese": "来月の十日にしましょう。",
+          "romaji": "raigetsu no tooka ni shimashou",
+          "hiragana": "らいげつのとおかにしましょう。",
+          "english": "Let's make it the tenth of next month.",
+          "vietnamese": "Chọn ngày mười tháng sau nhé."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,589 @@
+{
+  "metadata": {
+    "id": "JP_30_N1",
+    "topic_number": 30,
+    "topic": "Tình huống giao tiếp tổng hợp",
+    "topic_en": "Integrated Communication Scenarios",
+    "jlpt_level": "N1",
+    "language": "Japanese",
+    "target_learners": "Vietnamese learners",
+    "vocabulary_count": 25
+  },
+  "vocabulary": [
+    {
+      "id": "JP_30_N1_001",
+      "japanese": "忘れ物",
+      "romaji": "wasuremono",
+      "hiragana": "わすれもの",
+      "katakana": "ワスレモノ",
+      "kanji": "忘れ物",
+      "english": "something left behind; lost item",
+      "vietnamese": "đồ bỏ quên",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "電車に傘の忘れ物をしたようです。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "電車に傘の忘れ物をしたようです。",
+          "romaji": "Densha ni kasa no wasuremono o shita you desu.",
+          "hiragana": "でんしゃにかさのわすれものをしたようです。",
+          "english": "I seem to have left my umbrella on the train.",
+          "vietnamese": "Có vẻ tôi đã bỏ quên ô trên tàu."
+        }
+      ]
+    },
+    {
+      "id": "JP_30_N1_002",
+      "japanese": "落とし物",
+      "romaji": "otoshimono",
+      "hiragana": "おとしもの",
+      "katakana": "オトシモノ",
+      "kanji": "落とし物",
+      "english": "lost property; dropped item",
+      "vietnamese": "đồ đánh rơi",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "駅で財布の落とし物を届けました。",
+      "dialogue": [
+        {
+          "speaker": "B",
+          "japanese": "駅で財布の落とし物を届けました。",
+          "romaji": "Eki de saifu no otoshimono o todokemashita.",
+          "hiragana": "えきでさいふのおとしものをとどけました。",
+          "english": "I handed in a wallet I found at the station.",
+          "vietnamese": "Tôi đã nộp chiếc ví nhặt được ở nhà ga."
+        }
+      ]
+    },
+    {
+      "id": "JP_30_N1_003",
+      "japanese": "紛失",
+      "romaji": "funshitsu",
+      "hiragana": "ふんしつ",
+      "katakana": "フンシツ",
+      "kanji": "紛失",
+      "english": "loss; misplacement",
+      "vietnamese": "sự thất lạc; mất",
+      "word_type": "Noun; する",
+      "jlpt_level": "N1",
+      "usage_note": "社員証を紛失したので、再発行をお願いします。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "社員証を紛失したので、再発行をお願いします。",
+          "romaji": "Shainshou o funshitsu shita node, sai hakkou o onegai shimasu.",
+          "hiragana": "しゃいんしょうをふんしつしたので、さいはっこうをおねがいします。",
+          "english": "I lost my employee ID, so I'd like a replacement.",
+          "vietnamese": "Tôi bị mất thẻ nhân viên nên xin cấp lại."
+        }
+      ]
+    },
+    {
+      "id": "JP_30_N1_004",
+      "japanese": "盗難",
+      "romaji": "tounan",
+      "hiragana": "とうなん",
+      "katakana": "トウナン",
+      "kanji": "盗難",
+      "english": "theft; robbery",
+      "vietnamese": "vụ trộm; sự mất cắp",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "自転車の盗難に遭い、警察に届け出ました。",
+      "dialogue": [
+        {
+          "speaker": "B",
+          "japanese": "自転車の盗難に遭い、警察に届け出ました。",
+          "romaji": "Jitensha no tounan ni ai, keisatsu ni todokedemashita.",
+          "hiragana": "じてんしゃのとうなんにあい、けいさつにとどけでました。",
+          "english": "My bicycle was stolen, and I reported it to the police.",
+          "vietnamese": "Xe đạp của tôi bị trộm và tôi đã trình báo cảnh sát."
+        }
+      ]
+    },
+    {
+      "id": "JP_30_N1_005",
+      "japanese": "故障",
+      "romaji": "koshou",
+      "hiragana": "こしょう",
+      "katakana": "コショウ",
+      "kanji": "故障",
+      "english": "breakdown; malfunction",
+      "vietnamese": "sự hỏng hóc",
+      "word_type": "Noun; する",
+      "jlpt_level": "N1",
+      "usage_note": "券売機が故障しているため、窓口をご利用ください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "券売機が故障しているため、窓口をご利用ください。",
+          "romaji": "Kenbaiki ga koshou shite iru tame, madoguchi o goriyou kudasai.",
+          "hiragana": "けんばいきがこしょうしているため、まどぐちをごりようください。",
+          "english": "The ticket machine is out of order, so please use the counter.",
+          "vietnamese": "Máy bán vé đang hỏng, vui lòng sử dụng quầy dịch vụ."
+        }
+      ]
+    },
+    {
+      "id": "JP_30_N1_006",
+      "japanese": "不具合",
+      "romaji": "fuguai",
+      "hiragana": "ふぐあい",
+      "katakana": "フギアイ",
+      "kanji": "不具合",
+      "english": "problem; defect; malfunction",
+      "vietnamese": "trục trặc; lỗi kỹ thuật",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "アプリに不具合がある場合は、再起動してください。",
+      "dialogue": [
+        {
+          "speaker": "B",
+          "japanese": "アプリに不具合がある場合は、再起動してください。",
+          "romaji": "Apuri ni fuguai ga aru baai wa, saikidou shite kudasai.",
+          "hiragana": "あぷりにふぐあいがあるばあいは、さいきどうしてください。",
+          "english": "If the app has a problem, please restart it.",
+          "vietnamese": "Nếu ứng dụng gặp trục trặc, vui lòng khởi động lại."
+        }
+      ]
+    },
+    {
+      "id": "JP_30_N1_007",
+      "japanese": "苦情",
+      "romaji": "kujou",
+      "hiragana": "くじょう",
+      "katakana": "クジョウ",
+      "kanji": "苦情",
+      "english": "complaint; grievance",
+      "vietnamese": "lời phàn nàn; khiếu nại",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "騒音について、近所の方から苦情がありました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "騒音について、近所の方から苦情がありました。",
+          "romaji": "Souon ni tsuite, kinjo no kata kara kujou ga arimashita.",
+          "hiragana": "そうおんについて、きんじょのかたからくじょうがありました。",
+          "english": "We received a complaint from a neighbor about the noise.",
+          "vietnamese": "Chúng tôi nhận được lời phàn nàn của hàng xóm về tiếng ồn."
+        }
+      ]
+    },
+    {
+      "id": "JP_30_N1_008",
+      "japanese": "返金",
+      "romaji": "henkin",
+      "hiragana": "へんきん",
+      "katakana": "ヘンキン",
+      "kanji": "返金",
+      "english": "refund",
+      "vietnamese": "hoàn tiền",
+      "word_type": "Noun; する",
+      "jlpt_level": "N1",
+      "usage_note": "商品に傷があったため、代金を返金してもらいました。",
+      "dialogue": [
+        {
+          "speaker": "B",
+          "japanese": "商品に傷があったため、代金を返金してもらいました。",
+          "romaji": "Shouhin ni kizu ga atta tame, daikin o henkin shite moraimashita.",
+          "hiragana": "しょうひんにきずがあったため、だいきんをへんきんしてもらいました。",
+          "english": "The item was damaged, so I got a refund.",
+          "vietnamese": "Vì sản phẩm bị trầy xước nên tôi đã được hoàn tiền."
+        }
+      ]
+    },
+    {
+      "id": "JP_30_N1_009",
+      "japanese": "交換",
+      "romaji": "koukan",
+      "hiragana": "こうかん",
+      "katakana": "コウカン",
+      "kanji": "交換",
+      "english": "exchange; replacement",
+      "vietnamese": "đổi; trao đổi",
+      "word_type": "Noun; する",
+      "jlpt_level": "N1",
+      "usage_note": "サイズが合わないので、別の商品と交換できますか。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "サイズが合わないので、別の商品と交換できますか。",
+          "romaji": "Saizu ga awanai node, betsu no shouhin to koukan dekimasu ka.",
+          "hiragana": "さいずがあわないので、べつのしょうひんとこうかんできますか。",
+          "english": "The size doesn't fit. Can I exchange it for another item?",
+          "vietnamese": "Kích cỡ không vừa, tôi có thể đổi sang sản phẩm khác không?"
+        }
+      ]
+    },
+    {
+      "id": "JP_30_N1_010",
+      "japanese": "返品",
+      "romaji": "henpin",
+      "hiragana": "へんぴん",
+      "katakana": "ヘンピン",
+      "kanji": "返品",
+      "english": "return of goods",
+      "vietnamese": "trả lại hàng",
+      "word_type": "Noun; する",
+      "jlpt_level": "N1",
+      "usage_note": "未使用であれば、七日以内に返品できます。",
+      "dialogue": [
+        {
+          "speaker": "B",
+          "japanese": "未使用であれば、七日以内に返品できます。",
+          "romaji": "Mishiyou de areba, nanoka inai ni henpin dekimasu.",
+          "hiragana": "みしようであれば、なのかいないにへんぴできます。",
+          "english": "If unused, it can be returned within seven days.",
+          "vietnamese": "Nếu chưa sử dụng, có thể trả hàng trong vòng bảy ngày."
+        }
+      ]
+    },
+    {
+      "id": "JP_30_N1_011",
+      "japanese": "代替",
+      "romaji": "daitai",
+      "hiragana": "だいたい",
+      "katakana": "ダイタイ",
+      "kanji": "代替",
+      "english": "substitute; alternative",
+      "vietnamese": "sự thay thế; phương án thay thế",
+      "word_type": "Noun; する",
+      "jlpt_level": "N1",
+      "usage_note": "電車が止まったため、代替バスが運行しています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "電車が止まったため、代替バスが運行しています。",
+          "romaji": "Densha ga tomatta tame, daitai basu ga unkou shite imasu.",
+          "hiragana": "でんしゃがとまったため、だいたいばすがうんこうしています。",
+          "english": "Because the trains have stopped, replacement buses are running.",
+          "vietnamese": "Do tàu dừng hoạt động nên xe buýt thay thế đang được vận hành."
+        }
+      ]
+    },
+    {
+      "id": "JP_30_N1_012",
+      "japanese": "事情",
+      "romaji": "jijou",
+      "hiragana": "じじょう",
+      "katakana": "ジジョウ",
+      "kanji": "事情",
+      "english": "circumstances; situation",
+      "vietnamese": "tình hình; hoàn cảnh",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "事情を説明すれば、担当者も理解してくれると思います。",
+      "dialogue": [
+        {
+          "speaker": "B",
+          "japanese": "事情を説明すれば、担当者も理解してくれると思います。",
+          "romaji": "Jijou o setsumei sureba, tantousha mo rikai shite kureru to omoimasu.",
+          "hiragana": "じじょうをせつめいすれば、たんとうしゃもりかいしてくれるとおもいます。",
+          "english": "I think the person in charge will understand if you explain the circumstances.",
+          "vietnamese": "Tôi nghĩ người phụ trách sẽ hiểu nếu bạn giải thích hoàn cảnh."
+        }
+      ]
+    },
+    {
+      "id": "JP_30_N1_013",
+      "japanese": "状況",
+      "romaji": "joukyou",
+      "hiragana": "じょうきょう",
+      "katakana": "ジョウキョウ",
+      "kanji": "状況",
+      "english": "situation; condition",
+      "vietnamese": "tình trạng; tình hình",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "現在の状況を確認してから、次の行動を決めましょう。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "現在の状況を確認してから、次の行動を決めましょう。",
+          "romaji": "Genzai no joukyou o kakunin shite kara, tsugi no koudou o kimemashou.",
+          "hiragana": "げんざいのじょうきょうをかくにんしてから、つぎのこうどうをきめましょう。",
+          "english": "Let's decide what to do next after checking the current situation.",
+          "vietnamese": "Hãy kiểm tra tình hình hiện tại rồi quyết định bước tiếp theo."
+        }
+      ]
+    },
+    {
+      "id": "JP_30_N1_014",
+      "japanese": "対処",
+      "romaji": "taisho",
+      "hiragana": "たいしょ",
+      "katakana": "タイショ",
+      "kanji": "対処",
+      "english": "handling; dealing with",
+      "vietnamese": "sự xử lý; đối phó",
+      "word_type": "Noun; する",
+      "jlpt_level": "N1",
+      "usage_note": "問題が起きたら、落ち着いて対処してください。",
+      "dialogue": [
+        {
+          "speaker": "B",
+          "japanese": "問題が起きたら、落ち着いて対処してください。",
+          "romaji": "Mondai ga okitara, ochitsuite taisho shite kudasai.",
+          "hiragana": "もんだいがおきたら、おちついてたいしょしてください。",
+          "english": "If a problem occurs, please deal with it calmly.",
+          "vietnamese": "Nếu xảy ra vấn đề, hãy bình tĩnh xử lý."
+        }
+      ]
+    },
+    {
+      "id": "JP_30_N1_015",
+      "japanese": "解決策",
+      "romaji": "kaiketsusaku",
+      "hiragana": "かいけつさく",
+      "katakana": "カイケツサク",
+      "kanji": "解決策",
+      "english": "solution; resolution",
+      "vietnamese": "giải pháp",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "全員で話し合い、現実的な解決策を探しました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "全員で話し合い、現実的な解決策を探しました。",
+          "romaji": "Zen'in de hanashiai, genjitsuteki na kaiketsusaku o sagashimashita.",
+          "hiragana": "ぜんいんではなしあい、げんじつてきなかいけつさくをさがしました。",
+          "english": "We discussed it together and looked for a practical solution.",
+          "vietnamese": "Mọi người cùng thảo luận và tìm giải pháp thực tế."
+        }
+      ]
+    },
+    {
+      "id": "JP_30_N1_016",
+      "japanese": "手順",
+      "romaji": "tejun",
+      "hiragana": "てじゅん",
+      "katakana": "テジュン",
+      "kanji": "手順",
+      "english": "procedure; sequence of steps",
+      "vietnamese": "trình tự; quy trình",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "安全のため、説明書の手順に従ってください。",
+      "dialogue": [
+        {
+          "speaker": "B",
+          "japanese": "安全のため、説明書の手順に従ってください。",
+          "romaji": "Anzen no tame, setsumeisho no tejun ni shitagatte kudasai.",
+          "hiragana": "あんぜんのため、せつめいしょのてじゅんにしたがってください。",
+          "english": "For safety, follow the steps in the manual.",
+          "vietnamese": "Để đảm bảo an toàn, hãy làm theo trình tự trong sách hướng dẫn."
+        }
+      ]
+    },
+    {
+      "id": "JP_30_N1_017",
+      "japanese": "応急処置",
+      "romaji": "oukyuu shochi",
+      "hiragana": "おうきゅうしょち",
+      "katakana": "オウキュウショチ",
+      "kanji": "応急処置",
+      "english": "first aid; emergency measure",
+      "vietnamese": "sơ cứu; biện pháp tạm thời",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "救急車が来るまで、傷口に応急処置をしました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "救急車が来るまで、傷口に応急処置をしました。",
+          "romaji": "Kyuukyuusha ga kuru made, kizuguchi ni oukyuu shochi o shimashita.",
+          "hiragana": "きゅうきゅうしゃがくるまで、きずぐちにおうきゅうしょちをしました。",
+          "english": "We gave first aid to the wound until the ambulance arrived.",
+          "vietnamese": "Chúng tôi đã sơ cứu vết thương trong lúc chờ xe cấp cứu."
+        }
+      ]
+    },
+    {
+      "id": "JP_30_N1_018",
+      "japanese": "緊急",
+      "romaji": "kinkyuu",
+      "hiragana": "きんきゅう",
+      "katakana": "キンキュウ",
+      "kanji": "緊急",
+      "english": "emergency; urgent",
+      "vietnamese": "khẩn cấp",
+      "word_type": "Noun; な-adjective",
+      "jlpt_level": "N1",
+      "usage_note": "緊急の場合は、この番号に電話してください。",
+      "dialogue": [
+        {
+          "speaker": "B",
+          "japanese": "緊急の場合は、この番号に電話してください。",
+          "romaji": "Kinkyuu no baai wa, kono bangou ni denwa shite kudasai.",
+          "hiragana": "きんきゅうのばあいは、このばんごうにでんわしてください。",
+          "english": "In an emergency, please call this number.",
+          "vietnamese": "Trong trường hợp khẩn cấp, vui lòng gọi số này."
+        }
+      ]
+    },
+    {
+      "id": "JP_30_N1_019",
+      "japanese": "至急",
+      "romaji": "shikyuu",
+      "hiragana": "しきゅう",
+      "katakana": "シキュウ",
+      "kanji": "至急",
+      "english": "as soon as possible; urgently",
+      "vietnamese": "khẩn trương; càng sớm càng tốt",
+      "word_type": "Adverb",
+      "jlpt_level": "N1",
+      "usage_note": "書類に不備があったので、至急修正してください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "書類に不備があったので、至急修正してください。",
+          "romaji": "Shorui ni fubi ga atta node, shikyuu shuusei shite kudasai.",
+          "hiragana": "しょるいにふびがあったので、しきゅうしゅうせいしてください。",
+          "english": "There was an error in the document, so please correct it urgently.",
+          "vietnamese": "Tài liệu có sai sót nên vui lòng sửa gấp."
+        }
+      ]
+    },
+    {
+      "id": "JP_30_N1_020",
+      "japanese": "万一",
+      "romaji": "man'ichi",
+      "hiragana": "まんいち",
+      "katakana": "マンイチ",
+      "kanji": "万一",
+      "english": "if by any chance; in the unlikely event",
+      "vietnamese": "lỡ như; phòng khi",
+      "word_type": "Adverb; Noun",
+      "jlpt_level": "N1",
+      "usage_note": "万一、道に迷ったら、この地図を見てください。",
+      "dialogue": [
+        {
+          "speaker": "B",
+          "japanese": "万一、道に迷ったら、この地図を見てください。",
+          "romaji": "Man'ichi, michi ni mayottara, kono chizu o mite kudasai.",
+          "hiragana": "まんいち、みちにまよったら、このちずをみてください。",
+          "english": "If you happen to get lost, please look at this map.",
+          "vietnamese": "Nếu chẳng may bị lạc đường, hãy xem bản đồ này."
+        }
+      ]
+    },
+    {
+      "id": "JP_30_N1_021",
+      "japanese": "念のため",
+      "romaji": "nen no tame",
+      "hiragana": "ねんのため",
+      "katakana": "ネンノタメ",
+      "kanji": "念のため",
+      "english": "just in case; to be safe",
+      "vietnamese": "để chắc chắn; phòng khi",
+      "word_type": "Expression",
+      "jlpt_level": "N1",
+      "usage_note": "念のため、予約確認メールを保存しておきます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "念のため、予約確認メールを保存しておきます。",
+          "romaji": "Nen no tame, yoyaku kakunin meeru o hozon shite okimasu.",
+          "hiragana": "ねんのため、よやくかくにんめえるをほぞんしておきます。",
+          "english": "I'll save the reservation confirmation email just in case.",
+          "vietnamese": "Để chắc chắn, tôi sẽ lưu email xác nhận đặt chỗ."
+        }
+      ]
+    },
+    {
+      "id": "JP_30_N1_022",
+      "japanese": "いざ",
+      "romaji": "iza",
+      "hiragana": "いざ",
+      "katakana": "イザ",
+      "kanji": "",
+      "english": "when the time comes; now then",
+      "vietnamese": "khi thực sự bắt đầu; đến lúc cần",
+      "word_type": "Adverb; Expression",
+      "jlpt_level": "N1",
+      "usage_note": "練習ではできたのに、いざ本番になると緊張しました。",
+      "dialogue": [
+        {
+          "speaker": "B",
+          "japanese": "練習ではできたのに、いざ本番になると緊張しました。",
+          "romaji": "Renshuu de wa dekita noni, iza honban ni naru to kinchou shimashita.",
+          "hiragana": "れんしゅうではできたのに、いざほんばんになるときんちょうしました。",
+          "english": "I could do it in practice, but I got nervous when it came to the real thing.",
+          "vietnamese": "Lúc luyện tập thì làm được, nhưng đến khi thi thật tôi lại căng thẳng."
+        }
+      ]
+    },
+    {
+      "id": "JP_30_N1_023",
+      "japanese": "せっかく",
+      "romaji": "sekkaku",
+      "hiragana": "せっかく",
+      "katakana": "セッカク",
+      "kanji": "",
+      "english": "with effort; taking the trouble; since an opportunity arose",
+      "vietnamese": "cất công; đã mất công; nhân dịp",
+      "word_type": "Adverb",
+      "jlpt_level": "N1",
+      "usage_note": "せっかく日本に来たのだから、地元の祭りを見たいです。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "せっかく日本に来たのだから、地元の祭りを見たいです。",
+          "romaji": "Sekkaku Nihon ni kita no dakara, jimoto no matsuri o mitai desu.",
+          "hiragana": "せっかくにほんにきたのだから、じもとのまつりをみたいです。",
+          "english": "Since I've come all this way to Japan, I'd like to see a local festival.",
+          "vietnamese": "Đã cất công đến Nhật rồi nên tôi muốn xem lễ hội địa phương."
+        }
+      ]
+    },
+    {
+      "id": "JP_30_N1_024",
+      "japanese": "おかげさまで",
+      "romaji": "okagesama de",
+      "hiragana": "おかげさまで",
+      "katakana": "オカゲサマデ",
+      "kanji": "",
+      "english": "thanks to you; fortunately",
+      "vietnamese": "nhờ ơn; may nhờ",
+      "word_type": "Expression",
+      "jlpt_level": "N1",
+      "usage_note": "おかげさまで、手術は無事に終わりました。",
+      "dialogue": [
+        {
+          "speaker": "B",
+          "japanese": "おかげさまで、手術は無事に終わりました。",
+          "romaji": "Okagesama de, shujutsu wa buji ni owarimashita.",
+          "hiragana": "おかげさまで、しゅじゅつはぶじにおわりました。",
+          "english": "Thanks to everyone's support, the operation went well.",
+          "vietnamese": "May nhờ mọi người giúp đỡ, ca phẫu thuật đã kết thúc tốt đẹp."
+        }
+      ]
+    },
+    {
+      "id": "JP_30_N1_025",
+      "japanese": "あいにく",
+      "romaji": "ainiku",
+      "hiragana": "あいにく",
+      "katakana": "アイニク",
+      "kanji": "",
+      "english": "unfortunately; regrettably",
+      "vietnamese": "đáng tiếc là; không may",
+      "word_type": "Adverb",
+      "jlpt_level": "N1",
+      "usage_note": "あいにく担当者は外出中ですので、戻り次第連絡させます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "あいにく担当者は外出中ですので、戻り次第連絡させます。",
+          "romaji": "Ainiku tantousha wa gaishutsuchuu desu node, modori shidai renraku sasemasu.",
+          "hiragana": "あいにくたんとうしゃはがいしゅつちゅうですので、もどりしだいれんらくさせます。",
+          "english": "Unfortunately, the person in charge is out; we'll have them contact you upon return.",
+          "vietnamese": "Rất tiếc, người phụ trách đang ra ngoài; khi trở về chúng tôi sẽ nhờ liên lạc lại."
+        }
+      ]
+    }
+  ]
+}

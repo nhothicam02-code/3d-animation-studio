@@ -1,0 +1,784 @@
+{
+  "topic_number": 23,
+  "topic": "Cảm xúc và tính cách",
+  "topic_slug": "cam_xuc_tinh_cach",
+  "jlpt_level": "N5",
+  "vocabulary_count": 25,
+  "vocabulary": [
+    {
+      "id": "N5-23-001",
+      "japanese": "気持ち",
+      "romaji": "kimochi",
+      "hiragana": "きもち",
+      "katakana": "キモチ",
+      "kanji": "気持ち",
+      "english": "feeling; mood",
+      "vietnamese": "cảm xúc; tâm trạng",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng để diễn tả cảm giác hoặc tâm trạng của một người.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今日は気持ちがいいです。",
+          "romaji": "kyou wa kimochi ga ii desu",
+          "hiragana": "きょうはきもちがいいです",
+          "english": "I feel good today.",
+          "vietnamese": "Hôm nay tôi cảm thấy dễ chịu."
+        },
+        {
+          "speaker": "B",
+          "japanese": "どこかへ行きますか。",
+          "romaji": "dokoka e ikimasu ka",
+          "hiragana": "どこかへいきますか",
+          "english": "Are you going somewhere?",
+          "vietnamese": "Bạn định đi đâu đó à?"
+        }
+      ]
+    },
+    {
+      "id": "N5-23-002",
+      "japanese": "心",
+      "romaji": "kokoro",
+      "hiragana": "こころ",
+      "katakana": "ココロ",
+      "kanji": "心",
+      "english": "heart; mind",
+      "vietnamese": "trái tim; tâm hồn",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Thường dùng trong các cách nói về cảm xúc, suy nghĩ và tấm lòng.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "心が温かくなりました。",
+          "romaji": "kokoro ga atatakaku narimashita",
+          "hiragana": "こころがあたたかくなりました",
+          "english": "My heart felt warm.",
+          "vietnamese": "Tôi cảm thấy ấm lòng."
+        },
+        {
+          "speaker": "B",
+          "japanese": "いい話ですね。",
+          "romaji": "ii hanashi desu ne",
+          "hiragana": "いいはなしですね",
+          "english": "That's a nice story.",
+          "vietnamese": "Câu chuyện hay quá nhỉ."
+        }
+      ]
+    },
+    {
+      "id": "N5-23-003",
+      "japanese": "嬉しい",
+      "romaji": "ureshii",
+      "hiragana": "うれしい",
+      "katakana": "ウレシイ",
+      "kanji": "嬉しい",
+      "english": "happy; glad",
+      "vietnamese": "vui; mừng",
+      "word_type": "い-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "Diễn tả niềm vui khi có chuyện tốt xảy ra.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "プレゼントをもらって嬉しいです。",
+          "romaji": "purezento o moratte ureshii desu",
+          "hiragana": "ぷれぜんとをもらってうれしいです",
+          "english": "I'm happy to receive a present.",
+          "vietnamese": "Tôi vui vì nhận được quà."
+        },
+        {
+          "speaker": "B",
+          "japanese": "何をもらいましたか。",
+          "romaji": "nani o moraimashita ka",
+          "hiragana": "なにをもらいましたか",
+          "english": "What did you receive?",
+          "vietnamese": "Bạn nhận được gì vậy?"
+        }
+      ]
+    },
+    {
+      "id": "N5-23-004",
+      "japanese": "悲しい",
+      "romaji": "kanashii",
+      "hiragana": "かなしい",
+      "katakana": "カナシイ",
+      "kanji": "悲しい",
+      "english": "sad",
+      "vietnamese": "buồn",
+      "word_type": "い-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng khi buồn vì một sự việc hoặc tình huống.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "映画を見て悲しくなりました。",
+          "romaji": "eiga o mite kanashiku narimashita",
+          "hiragana": "えいがをみてかなしくなりました",
+          "english": "I became sad watching the movie.",
+          "vietnamese": "Tôi xem phim mà thấy buồn."
+        },
+        {
+          "speaker": "B",
+          "japanese": "どんな映画でしたか。",
+          "romaji": "donna eiga deshita ka",
+          "hiragana": "どんなえいがでしたか",
+          "english": "What kind of movie was it?",
+          "vietnamese": "Đó là phim như thế nào?"
+        }
+      ]
+    },
+    {
+      "id": "N5-23-005",
+      "japanese": "楽しい",
+      "romaji": "tanoshii",
+      "hiragana": "たのしい",
+      "katakana": "タノシイ",
+      "kanji": "楽しい",
+      "english": "fun; enjoyable",
+      "vietnamese": "vui; thú vị",
+      "word_type": "い-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "Mô tả hoạt động hoặc thời gian đem lại niềm vui.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "友達と話すのは楽しいです。",
+          "romaji": "tomodachi to hanasu no wa tanoshii desu",
+          "hiragana": "ともだちとはなすのはたのしいです",
+          "english": "Talking with friends is fun.",
+          "vietnamese": "Nói chuyện với bạn bè rất vui."
+        },
+        {
+          "speaker": "B",
+          "japanese": "私もそう思います。",
+          "romaji": "watashi mo sou omoimasu",
+          "hiragana": "わたしもそうおもいます",
+          "english": "I think so too.",
+          "vietnamese": "Tôi cũng nghĩ vậy."
+        }
+      ]
+    },
+    {
+      "id": "N5-23-006",
+      "japanese": "寂しい",
+      "romaji": "sabishii",
+      "hiragana": "さびしい",
+      "katakana": "サビシイ",
+      "kanji": "寂しい",
+      "english": "lonely; lonely-feeling",
+      "vietnamese": "cô đơn; buồn vắng",
+      "word_type": "い-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "Diễn tả cảm giác cô đơn khi thiếu người thân quen.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "一人でいると寂しいです。",
+          "romaji": "hitori de iru to sabishii desu",
+          "hiragana": "ひとりでいるとさびしいです",
+          "english": "I feel lonely when I'm alone.",
+          "vietnamese": "Tôi thấy cô đơn khi ở một mình."
+        },
+        {
+          "speaker": "B",
+          "japanese": "友達に電話しましょう。",
+          "romaji": "tomodachi ni denwa shimashou",
+          "hiragana": "ともだちにでんわしましょう",
+          "english": "Let's call a friend.",
+          "vietnamese": "Chúng ta gọi cho bạn nhé."
+        }
+      ]
+    },
+    {
+      "id": "N5-23-007",
+      "japanese": "怖い",
+      "romaji": "kowai",
+      "hiragana": "こわい",
+      "katakana": "コワイ",
+      "kanji": "怖い",
+      "english": "scary; afraid",
+      "vietnamese": "đáng sợ; sợ",
+      "word_type": "い-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "Có thể mô tả sự vật đáng sợ hoặc cảm giác sợ hãi.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "暗い道は怖いです。",
+          "romaji": "kurai michi wa kowai desu",
+          "hiragana": "くらいみちはこわいです",
+          "english": "Dark roads are scary.",
+          "vietnamese": "Đường tối đáng sợ."
+        },
+        {
+          "speaker": "B",
+          "japanese": "一緒に帰りましょう。",
+          "romaji": "issho ni kaerimashou",
+          "hiragana": "いっしょにかえりましょう",
+          "english": "Let's go home together.",
+          "vietnamese": "Chúng ta cùng về nhé."
+        }
+      ]
+    },
+    {
+      "id": "N5-23-008",
+      "japanese": "心配",
+      "romaji": "shinpai",
+      "hiragana": "しんぱい",
+      "katakana": "シンパイ",
+      "kanji": "心配",
+      "english": "worry; concern",
+      "vietnamese": "lo lắng; sự lo âu",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "心配する là lo lắng cho ai hoặc điều gì.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "母は私を心配しています。",
+          "romaji": "haha wa watashi o shinpai shite imasu",
+          "hiragana": "はははわたしをしんぱいしています",
+          "english": "My mother is worried about me.",
+          "vietnamese": "Mẹ tôi đang lo cho tôi."
+        },
+        {
+          "speaker": "B",
+          "japanese": "あとで電話します。",
+          "romaji": "ato de denwa shimasu",
+          "hiragana": "あとででんわします",
+          "english": "I'll call later.",
+          "vietnamese": "Lát nữa tôi sẽ gọi điện."
+        }
+      ]
+    },
+    {
+      "id": "N5-23-009",
+      "japanese": "安心",
+      "romaji": "anshin",
+      "hiragana": "あんしん",
+      "katakana": "アンシン",
+      "kanji": "安心",
+      "english": "relief; peace of mind",
+      "vietnamese": "yên tâm; an tâm",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "安心する là cảm thấy yên tâm sau khi lo lắng.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "無事に着いて安心しました。",
+          "romaji": "buji ni tsuite anshin shimashita",
+          "hiragana": "ぶじについてあんしんしました",
+          "english": "I was relieved to arrive safely.",
+          "vietnamese": "Tôi yên tâm vì đã đến nơi an toàn."
+        },
+        {
+          "speaker": "B",
+          "japanese": "よかったですね。",
+          "romaji": "yokatta desu ne",
+          "hiragana": "よかったですね",
+          "english": "That's good.",
+          "vietnamese": "May quá nhỉ."
+        }
+      ]
+    },
+    {
+      "id": "N5-23-010",
+      "japanese": "怒る",
+      "romaji": "okoru",
+      "hiragana": "おこる",
+      "katakana": "オコル",
+      "kanji": "怒る",
+      "english": "to get angry",
+      "vietnamese": "tức giận",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Diễn tả hành động hoặc trạng thái nổi giận.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "父はあまり怒りません。",
+          "romaji": "chichi wa amari okorimasen",
+          "hiragana": "ちちはあまりおこりません",
+          "english": "My father doesn't get angry often.",
+          "vietnamese": "Bố tôi không thường nổi giận."
+        },
+        {
+          "speaker": "B",
+          "japanese": "優しい人ですね。",
+          "romaji": "yasashii hito desu ne",
+          "hiragana": "やさしいひとですね",
+          "english": "He is a kind person.",
+          "vietnamese": "Bố bạn là người hiền nhỉ."
+        }
+      ]
+    },
+    {
+      "id": "N5-23-011",
+      "japanese": "笑う",
+      "romaji": "warau",
+      "hiragana": "わらう",
+      "katakana": "ワラウ",
+      "kanji": "笑う",
+      "english": "to laugh; to smile",
+      "vietnamese": "cười",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng khi ai đó cười thành tiếng hoặc mỉm cười.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "赤ちゃんが笑っています。",
+          "romaji": "akachan ga waratte imasu",
+          "hiragana": "あかちゃんがわらっています",
+          "english": "The baby is smiling.",
+          "vietnamese": "Em bé đang cười."
+        },
+        {
+          "speaker": "B",
+          "japanese": "かわいいですね。",
+          "romaji": "kawaii desu ne",
+          "hiragana": "かわいいですね",
+          "english": "How cute.",
+          "vietnamese": "Dễ thương quá."
+        }
+      ]
+    },
+    {
+      "id": "N5-23-012",
+      "japanese": "泣く",
+      "romaji": "naku",
+      "hiragana": "なく",
+      "katakana": "ナク",
+      "kanji": "泣く",
+      "english": "to cry",
+      "vietnamese": "khóc",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng cho người hoặc động vật phát ra tiếng khóc.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "妹は悲しくて泣きました。",
+          "romaji": "imouto wa kanashikute nakimashita",
+          "hiragana": "いもうとはかなしくてなきました",
+          "english": "My younger sister cried because she was sad.",
+          "vietnamese": "Em gái tôi buồn nên đã khóc."
+        },
+        {
+          "speaker": "B",
+          "japanese": "今は元気ですか。",
+          "romaji": "ima wa genki desu ka",
+          "hiragana": "いまはげんきですか",
+          "english": "Is she okay now?",
+          "vietnamese": "Bây giờ em ấy ổn chưa?"
+        }
+      ]
+    },
+    {
+      "id": "N5-23-013",
+      "japanese": "喜ぶ",
+      "romaji": "yorokobu",
+      "hiragana": "よろこぶ",
+      "katakana": "ヨロコブ",
+      "kanji": "喜ぶ",
+      "english": "to be pleased; to rejoice",
+      "vietnamese": "vui mừng; vui thích",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Diễn tả phản ứng vui mừng khi nhận tin hoặc quà.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "母は花を見て喜びました。",
+          "romaji": "haha wa hana o mite yorokobimashita",
+          "hiragana": "ははははなをみてよろこびました",
+          "english": "My mother was pleased to see the flowers.",
+          "vietnamese": "Mẹ tôi vui khi nhìn thấy hoa."
+        },
+        {
+          "speaker": "B",
+          "japanese": "きれいな花ですね。",
+          "romaji": "kirei na hana desu ne",
+          "hiragana": "きれいなはなですね",
+          "english": "The flowers are beautiful.",
+          "vietnamese": "Hoa đẹp quá nhỉ."
+        }
+      ]
+    },
+    {
+      "id": "N5-23-014",
+      "japanese": "元気",
+      "romaji": "genki",
+      "hiragana": "げんき",
+      "katakana": "ゲンキ",
+      "kanji": "元気",
+      "english": "healthy; energetic",
+      "vietnamese": "khỏe mạnh; năng động",
+      "word_type": "な-adjective/noun",
+      "jlpt_level": "N5",
+      "usage_note": "元気ですか là lời hỏi thăm phổ biến.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今日は元気です。",
+          "romaji": "kyou wa genki desu",
+          "hiragana": "きょうはげんきです",
+          "english": "I'm energetic today.",
+          "vietnamese": "Hôm nay tôi khỏe."
+        },
+        {
+          "speaker": "B",
+          "japanese": "よかったです。",
+          "romaji": "yokatta desu",
+          "hiragana": "よかったです",
+          "english": "That's good.",
+          "vietnamese": "Thế thì tốt quá."
+        }
+      ]
+    },
+    {
+      "id": "N5-23-015",
+      "japanese": "優しい",
+      "romaji": "yasashii",
+      "hiragana": "やさしい",
+      "katakana": "ヤサシイ",
+      "kanji": "優しい",
+      "english": "kind; gentle",
+      "vietnamese": "dịu dàng; tốt bụng",
+      "word_type": "い-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "Mô tả người có cách cư xử nhẹ nhàng, tử tế.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "先生はとても優しいです。",
+          "romaji": "sensei wa totemo yasashii desu",
+          "hiragana": "せんせいはとてもやさしいです",
+          "english": "The teacher is very kind.",
+          "vietnamese": "Thầy cô rất tốt bụng."
+        },
+        {
+          "speaker": "B",
+          "japanese": "私も大好きな先生です。",
+          "romaji": "watashi mo daisuki na sensei desu",
+          "hiragana": "わたしもだいすきなせんせいです",
+          "english": "I like that teacher very much too.",
+          "vietnamese": "Tôi cũng rất quý thầy cô ấy."
+        }
+      ]
+    },
+    {
+      "id": "N5-23-016",
+      "japanese": "親切",
+      "romaji": "shinsetsu",
+      "hiragana": "しんせつ",
+      "katakana": "シンセツ",
+      "kanji": "親切",
+      "english": "kind; considerate",
+      "vietnamese": "tử tế; chu đáo",
+      "word_type": "な-adjective/noun",
+      "jlpt_level": "N5",
+      "usage_note": "親切な人 là người tử tế, hay giúp đỡ người khác.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "隣の人は親切です。",
+          "romaji": "tonari no hito wa shinsetsu desu",
+          "hiragana": "となりのひとはしんせつです",
+          "english": "The person next door is kind.",
+          "vietnamese": "Người hàng xóm rất tử tế."
+        },
+        {
+          "speaker": "B",
+          "japanese": "よく手伝ってくれます。",
+          "romaji": "yoku tetsudatte kuremasu",
+          "hiragana": "よくてつだってくれます",
+          "english": "They often help me.",
+          "vietnamese": "Họ thường giúp tôi."
+        }
+      ]
+    },
+    {
+      "id": "N5-23-017",
+      "japanese": "厳しい",
+      "romaji": "kibishii",
+      "hiragana": "きびしい",
+      "katakana": "キビシイ",
+      "kanji": "厳しい",
+      "english": "strict; severe",
+      "vietnamese": "nghiêm khắc",
+      "word_type": "い-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng để mô tả quy tắc, người quản lý hoặc cách dạy nghiêm.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "父は少し厳しいです。",
+          "romaji": "chichi wa sukoshi kibishii desu",
+          "hiragana": "ちちはすこしきびしいです",
+          "english": "My father is a little strict.",
+          "vietnamese": "Bố tôi hơi nghiêm khắc."
+        },
+        {
+          "speaker": "B",
+          "japanese": "でも、とても優しいです。",
+          "romaji": "demo totemo yasashii desu",
+          "hiragana": "でも、とてもやさしいです",
+          "english": "But he is very kind.",
+          "vietnamese": "Nhưng bố rất tốt bụng."
+        }
+      ]
+    },
+    {
+      "id": "N5-23-018",
+      "japanese": "真面目",
+      "romaji": "majime",
+      "hiragana": "まじめ",
+      "katakana": "マジメ",
+      "kanji": "真面目",
+      "english": "serious; diligent",
+      "vietnamese": "nghiêm túc; chăm chỉ",
+      "word_type": "な-adjective/noun",
+      "jlpt_level": "N5",
+      "usage_note": "真面目な人 chỉ người nghiêm túc, có trách nhiệm.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "兄は真面目な人です。",
+          "romaji": "ani wa majime na hito desu",
+          "hiragana": "あにはまじめなひとです",
+          "english": "My older brother is a serious person.",
+          "vietnamese": "Anh trai tôi là người nghiêm túc."
+        },
+        {
+          "speaker": "B",
+          "japanese": "毎日よく勉強します。",
+          "romaji": "mainichi yoku benkyou shimasu",
+          "hiragana": "まいにちよくべんきょうします",
+          "english": "He studies hard every day.",
+          "vietnamese": "Anh ấy học chăm chỉ mỗi ngày."
+        }
+      ]
+    },
+    {
+      "id": "N5-23-019",
+      "japanese": "元気な",
+      "romaji": "genki na",
+      "hiragana": "げんきな",
+      "katakana": "ゲンキナ",
+      "kanji": "元気な",
+      "english": "lively; energetic",
+      "vietnamese": "hoạt bát; tràn đầy năng lượng",
+      "word_type": "な-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "Dạng bổ nghĩa đứng trước danh từ: 元気な子。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "あの子は元気な子です。",
+          "romaji": "ano ko wa genki na ko desu",
+          "hiragana": "あのこはげんきなこです",
+          "english": "That child is lively.",
+          "vietnamese": "Đứa trẻ đó rất hoạt bát."
+        },
+        {
+          "speaker": "B",
+          "japanese": "毎日外で遊んでいます。",
+          "romaji": "mainichi soto de asonde imasu",
+          "hiragana": "まいにちそとであそんでいます",
+          "english": "They play outside every day.",
+          "vietnamese": "Ngày nào em ấy cũng chơi ngoài trời."
+        }
+      ]
+    },
+    {
+      "id": "N5-23-020",
+      "japanese": "静か",
+      "romaji": "shizuka",
+      "hiragana": "しずか",
+      "katakana": "シズカ",
+      "kanji": "静か",
+      "english": "quiet; calm",
+      "vietnamese": "yên tĩnh; trầm lặng",
+      "word_type": "な-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "静かな場所 là nơi yên tĩnh.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "彼女は静かな人です。",
+          "romaji": "kanojo wa shizuka na hito desu",
+          "hiragana": "かのじょはしずかなひとです",
+          "english": "She is a quiet person.",
+          "vietnamese": "Cô ấy là người trầm lặng."
+        },
+        {
+          "speaker": "B",
+          "japanese": "本を読むのが好きです。",
+          "romaji": "hon o yomu no ga suki desu",
+          "hiragana": "ほんをよむのがすきです",
+          "english": "She likes reading books.",
+          "vietnamese": "Cô ấy thích đọc sách."
+        }
+      ]
+    },
+    {
+      "id": "N5-23-021",
+      "japanese": "明るい",
+      "romaji": "akarui",
+      "hiragana": "あかるい",
+      "katakana": "アカルイ",
+      "kanji": "明るい",
+      "english": "cheerful; bright",
+      "vietnamese": "vui vẻ; sáng sủa",
+      "word_type": "い-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "明るい人 thường chỉ người vui vẻ, lạc quan.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "彼は明るい性格です。",
+          "romaji": "kare wa akarui seikaku desu",
+          "hiragana": "かれはあかるいせいかくです",
+          "english": "He has a cheerful personality.",
+          "vietnamese": "Anh ấy có tính cách vui vẻ."
+        },
+        {
+          "speaker": "B",
+          "japanese": "みんなとよく話します。",
+          "romaji": "minna to yoku hanashimasu",
+          "hiragana": "みんなとよくはなします",
+          "english": "He talks with everyone often.",
+          "vietnamese": "Anh ấy thường trò chuyện với mọi người."
+        }
+      ]
+    },
+    {
+      "id": "N5-23-022",
+      "japanese": "面白い",
+      "romaji": "omoshiroi",
+      "hiragana": "おもしろい",
+      "katakana": "オモシロイ",
+      "kanji": "面白い",
+      "english": "interesting; funny",
+      "vietnamese": "thú vị; hài hước",
+      "word_type": "い-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "Có thể mô tả người, câu chuyện, phim hoặc hoạt động.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "新しい友達は面白い人です。",
+          "romaji": "atarashii tomodachi wa omoshiroi hito desu",
+          "hiragana": "あたらしいともだちはおもしろいひとです",
+          "english": "My new friend is an interesting person.",
+          "vietnamese": "Người bạn mới của tôi rất thú vị."
+        },
+        {
+          "speaker": "B",
+          "japanese": "どんな話をしましたか。",
+          "romaji": "donna hanashi o shimashita ka",
+          "hiragana": "どんなはなしをしましたか",
+          "english": "What did you talk about?",
+          "vietnamese": "Hai bạn đã nói chuyện gì?"
+        }
+      ]
+    },
+    {
+      "id": "N5-23-023",
+      "japanese": "頑張る",
+      "romaji": "ganbaru",
+      "hiragana": "がんばる",
+      "katakana": "ガンバル",
+      "kanji": "頑張る",
+      "english": "to do one's best; to persevere",
+      "vietnamese": "cố gắng; nỗ lực",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng để động viên hoặc nói về sự nỗ lực của bản thân.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "試験のために頑張ります。",
+          "romaji": "shiken no tame ni ganbarimasu",
+          "hiragana": "しけんのためにがんばります",
+          "english": "I'll do my best for the exam.",
+          "vietnamese": "Tôi sẽ cố gắng vì kỳ thi."
+        },
+        {
+          "speaker": "B",
+          "japanese": "応援しています。",
+          "romaji": "ouen shite imasu",
+          "hiragana": "おうえんしています",
+          "english": "I'm cheering for you.",
+          "vietnamese": "Tôi cổ vũ cho bạn."
+        }
+      ]
+    },
+    {
+      "id": "N5-23-024",
+      "japanese": "疲れる",
+      "romaji": "tsukareru",
+      "hiragana": "つかれる",
+      "katakana": "ツカレル",
+      "kanji": "疲れる",
+      "english": "to get tired",
+      "vietnamese": "mệt mỏi",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "疲れた là cách nói thường gặp để diễn tả đã mệt.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今日は仕事で疲れました。",
+          "romaji": "kyou wa shigoto de tsukaremashita",
+          "hiragana": "きょうはしごとでつかれました",
+          "english": "I got tired from work today.",
+          "vietnamese": "Hôm nay tôi mệt vì công việc."
+        },
+        {
+          "speaker": "B",
+          "japanese": "早く休んでください。",
+          "romaji": "hayaku yasunde kudasai",
+          "hiragana": "はやくやすんでください",
+          "english": "Please rest early.",
+          "vietnamese": "Bạn hãy nghỉ sớm nhé."
+        }
+      ]
+    },
+    {
+      "id": "N5-23-025",
+      "japanese": "幸せ",
+      "romaji": "shiawase",
+      "hiragana": "しあわせ",
+      "katakana": "シアワセ",
+      "kanji": "幸せ",
+      "english": "happiness; happy",
+      "vietnamese": "hạnh phúc",
+      "word_type": "な-adjective/noun",
+      "jlpt_level": "N5",
+      "usage_note": "幸せな時間 là khoảng thời gian hạnh phúc.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "家族といると幸せです。",
+          "romaji": "kazoku to iru to shiawase desu",
+          "hiragana": "かぞくといるとしあわせです",
+          "english": "I am happy when I'm with my family.",
+          "vietnamese": "Tôi hạnh phúc khi ở bên gia đình."
+        },
+        {
+          "speaker": "B",
+          "japanese": "それが一番ですね。",
+          "romaji": "sore ga ichiban desu ne",
+          "hiragana": "それがいちばんですね",
+          "english": "That's what matters most.",
+          "vietnamese": "Đó là điều tuyệt vời nhất."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,584 @@
+{
+  "topic_number": 11,
+  "topic": "Mua sắm và thanh toán",
+  "topic_slug": "mua_sam_thanh_toan",
+  "jlpt_level": "N5",
+  "vocabulary_count": 25,
+  "vocabulary": [
+    {
+      "id": "N5-11-001",
+      "japanese": "買う",
+      "romaji": "kau",
+      "hiragana": "かう",
+      "katakana": "",
+      "kanji": "買う",
+      "english": "to buy",
+      "vietnamese": "mua",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Động từ nhóm う; dùng khi mua hàng.",
+      "dialogue": [
+        {
+          "speaker": "客",
+          "japanese": "この店でパンを買います。",
+          "romaji": "Kono mise de pan o kaimasu.",
+          "hiragana": "このみせでぱんをかいます。",
+          "english": "I buy bread at this shop.",
+          "vietnamese": "Tôi mua bánh mì ở cửa hàng này。"
+        }
+      ]
+    },
+    {
+      "id": "N5-11-002",
+      "japanese": "売る",
+      "romaji": "uru",
+      "hiragana": "うる",
+      "katakana": "",
+      "kanji": "売る",
+      "english": "to sell",
+      "vietnamese": "bán",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Động từ nhóm う; bán hàng hóa.",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "母は店で野菜を売っています。",
+          "romaji": "Haha wa mise de yasai o utte imasu.",
+          "hiragana": "はははみせでやさいをうっています。",
+          "english": "My mother sells vegetables at a shop.",
+          "vietnamese": "Mẹ tôi bán rau ở cửa hàng。"
+        }
+      ]
+    },
+    {
+      "id": "N5-11-003",
+      "japanese": "店",
+      "romaji": "mise",
+      "hiragana": "みせ",
+      "katakana": "",
+      "kanji": "店",
+      "english": "shop; store",
+      "vietnamese": "cửa hàng",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Danh từ chỉ nơi bán hàng.",
+      "dialogue": [
+        {
+          "speaker": "客",
+          "japanese": "駅の前に新しい店があります。",
+          "romaji": "Eki no mae ni atarashii mise ga arimasu.",
+          "hiragana": "えきのまえにあたらしいみせがあります。",
+          "english": "There is a new shop in front of the station.",
+          "vietnamese": "Có một cửa hàng mới trước nhà ga。"
+        }
+      ]
+    },
+    {
+      "id": "N5-11-004",
+      "japanese": "買い物",
+      "romaji": "kaimono",
+      "hiragana": "かいもの",
+      "katakana": "",
+      "kanji": "買い物",
+      "english": "shopping",
+      "vietnamese": "việc mua sắm",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Thường dùng với する: 買い物する.",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "日曜日に友達と買い物をします。",
+          "romaji": "Nichiyoubi ni tomodachi to kaimono o shimasu.",
+          "hiragana": "にちようびにともだちとかいものをします。",
+          "english": "I go shopping with a friend on Sunday.",
+          "vietnamese": "Chủ nhật tôi đi mua sắm với bạn。"
+        }
+      ]
+    },
+    {
+      "id": "N5-11-005",
+      "japanese": "値段",
+      "romaji": "nedan",
+      "hiragana": "ねだん",
+      "katakana": "",
+      "kanji": "値段",
+      "english": "price",
+      "vietnamese": "giá cả",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng để hỏi hoặc nói về giá.",
+      "dialogue": [
+        {
+          "speaker": "客",
+          "japanese": "このかばんの値段はいくらですか。",
+          "romaji": "Kono kaban no nedan wa ikura desu ka.",
+          "hiragana": "このかばんのねだんはいくらですか。",
+          "english": "How much is this bag?",
+          "vietnamese": "Chiếc túi này giá bao nhiêu?"
+        }
+      ]
+    },
+    {
+      "id": "N5-11-006",
+      "japanese": "安い",
+      "romaji": "yasui",
+      "hiragana": "やすい",
+      "katakana": "",
+      "kanji": "安い",
+      "english": "cheap; inexpensive",
+      "vietnamese": "rẻ",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "Chỉ mức giá thấp; trái nghĩa 高い.",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "このシャツは安くて丈夫です。",
+          "romaji": "Kono shatsu wa yasukute joubu desu.",
+          "hiragana": "このしゃつはやすくてじょうぶです。",
+          "english": "This shirt is cheap and durable.",
+          "vietnamese": "Chiếc áo này rẻ mà bền。"
+        }
+      ]
+    },
+    {
+      "id": "N5-11-007",
+      "japanese": "高い",
+      "romaji": "takai",
+      "hiragana": "たかい",
+      "katakana": "",
+      "kanji": "高い",
+      "english": "expensive; high",
+      "vietnamese": "đắt; cao",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "Nói về giá cao hoặc chiều cao.",
+      "dialogue": [
+        {
+          "speaker": "客",
+          "japanese": "この時計は少し高いですね。",
+          "romaji": "Kono tokei wa sukoshi takai desu ne.",
+          "hiragana": "このとけいはすこしたかいですね。",
+          "english": "This watch is a little expensive.",
+          "vietnamese": "Chiếc đồng hồ này hơi đắt nhỉ。"
+        }
+      ]
+    },
+    {
+      "id": "N5-11-008",
+      "japanese": "いくら",
+      "romaji": "ikura",
+      "hiragana": "いくら",
+      "katakana": "",
+      "kanji": "",
+      "english": "how much",
+      "vietnamese": "bao nhiêu tiền",
+      "word_type": "expression",
+      "jlpt_level": "N5",
+      "usage_note": "Từ để hỏi giá tiền.",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "すみません、このペンはいくらですか。",
+          "romaji": "Sumimasen, kono pen wa ikura desu ka.",
+          "hiragana": "すみません、このぺんはいくらですか。",
+          "english": "Excuse me, how much is this pen?",
+          "vietnamese": "Xin lỗi, cây bút này giá bao nhiêu?"
+        }
+      ]
+    },
+    {
+      "id": "N5-11-009",
+      "japanese": "円",
+      "romaji": "en",
+      "hiragana": "えん",
+      "katakana": "",
+      "kanji": "円",
+      "english": "yen",
+      "vietnamese": "yên",
+      "word_type": "counter",
+      "jlpt_level": "N5",
+      "usage_note": "Đơn vị tiền tệ Nhật Bản.",
+      "dialogue": [
+        {
+          "speaker": "客",
+          "japanese": "りんごは一つ百円です。",
+          "romaji": "Ringo wa hitotsu hyaku en desu.",
+          "hiragana": "りんごはひとつひゃくえんです。",
+          "english": "One apple is 100 yen.",
+          "vietnamese": "Một quả táo giá 100 yên。"
+        }
+      ]
+    },
+    {
+      "id": "N5-11-010",
+      "japanese": "お金",
+      "romaji": "okane",
+      "hiragana": "おかね",
+      "katakana": "",
+      "kanji": "お金",
+      "english": "money",
+      "vietnamese": "tiền",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Danh từ phổ biến chỉ tiền bạc.",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "今日はあまりお金を持っていません。",
+          "romaji": "Kyou wa amari okane o motte imasen.",
+          "hiragana": "きょうはあまりおかねをもっていません。",
+          "english": "I don't have much money with me today.",
+          "vietnamese": "Hôm nay tôi không mang nhiều tiền。"
+        }
+      ]
+    },
+    {
+      "id": "N5-11-011",
+      "japanese": "現金",
+      "romaji": "genkin",
+      "hiragana": "げんきん",
+      "katakana": "",
+      "kanji": "現金",
+      "english": "cash",
+      "vietnamese": "tiền mặt",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng khi phân biệt tiền mặt với thẻ.",
+      "dialogue": [
+        {
+          "speaker": "客",
+          "japanese": "この店は現金だけです。",
+          "romaji": "Kono mise wa genkin dake desu.",
+          "hiragana": "このみせはげんきんだけです。",
+          "english": "This shop accepts cash only.",
+          "vietnamese": "Cửa hàng này chỉ nhận tiền mặt。"
+        }
+      ]
+    },
+    {
+      "id": "N5-11-012",
+      "japanese": "カード",
+      "romaji": "kaado",
+      "hiragana": "かーど",
+      "katakana": "かーど",
+      "kanji": "",
+      "english": "card",
+      "vietnamese": "thẻ",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Từ mượn; thường chỉ thẻ thanh toán.",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "カードで払ってもいいですか。",
+          "romaji": "Kaado de haratte mo ii desu ka.",
+          "hiragana": "かーどではらってもいいですか。",
+          "english": "May I pay by card?",
+          "vietnamese": "Tôi thanh toán bằng thẻ được không?"
+        }
+      ]
+    },
+    {
+      "id": "N5-11-013",
+      "japanese": "払う",
+      "romaji": "harau",
+      "hiragana": "はらう",
+      "katakana": "",
+      "kanji": "払う",
+      "english": "to pay",
+      "vietnamese": "thanh toán; trả tiền",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Động từ nhóm う; trả tiền hàng hoặc hóa đơn.",
+      "dialogue": [
+        {
+          "speaker": "客",
+          "japanese": "昼ご飯は私が払います。",
+          "romaji": "Hirugohan wa watashi ga haraimasu.",
+          "hiragana": "ひるごはんはわたしがはらいます。",
+          "english": "I'll pay for lunch.",
+          "vietnamese": "Bữa trưa để tôi trả。"
+        }
+      ]
+    },
+    {
+      "id": "N5-11-014",
+      "japanese": "お釣り",
+      "romaji": "otsuri",
+      "hiragana": "おつり",
+      "katakana": "",
+      "kanji": "お釣り",
+      "english": "change",
+      "vietnamese": "tiền thừa",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Số tiền cửa hàng trả lại sau khi thanh toán.",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "お釣りを忘れずに受け取ってください。",
+          "romaji": "Otsuri o wasurezu ni uketotte kudasai.",
+          "hiragana": "おつりをわすれずにうけとってください。",
+          "english": "Please remember to take your change.",
+          "vietnamese": "Xin nhớ nhận lại tiền thừa。"
+        }
+      ]
+    },
+    {
+      "id": "N5-11-015",
+      "japanese": "レジ",
+      "romaji": "reji",
+      "hiragana": "れじ",
+      "katakana": "",
+      "kanji": "",
+      "english": "cash register; checkout",
+      "vietnamese": "quầy thu ngân",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Từ mượn; nơi tính tiền.",
+      "dialogue": [
+        {
+          "speaker": "客",
+          "japanese": "お支払いはあちらのレジでお願いします。",
+          "romaji": "Oshiharai wa achira no reji de onegaishimasu.",
+          "hiragana": "おしはらいはあちらのれじでおねがいします。",
+          "english": "Please pay at the register over there.",
+          "vietnamese": "Vui lòng thanh toán tại quầy thu ngân phía kia。"
+        }
+      ]
+    },
+    {
+      "id": "N5-11-016",
+      "japanese": "袋",
+      "romaji": "fukuro",
+      "hiragana": "ふくろ",
+      "katakana": "",
+      "kanji": "袋",
+      "english": "bag",
+      "vietnamese": "túi; bao",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Túi đựng hàng; có thể hỏi 袋はいりますか.",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "袋を一枚ください。",
+          "romaji": "Fukuro o ichimai kudasai.",
+          "hiragana": "ふくろをいちまいください。",
+          "english": "One bag, please.",
+          "vietnamese": "Cho tôi một chiếc túi。"
+        }
+      ]
+    },
+    {
+      "id": "N5-11-017",
+      "japanese": "商品",
+      "romaji": "shouhin",
+      "hiragana": "しょうひん",
+      "katakana": "",
+      "kanji": "商品",
+      "english": "商品; goods; product",
+      "vietnamese": "sản phẩm; hàng hóa",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Danh từ chỉ mặt hàng được bày bán.",
+      "dialogue": [
+        {
+          "speaker": "客",
+          "japanese": "この商品は人気があります。",
+          "romaji": "Kono shouhin wa ninki ga arimasu.",
+          "hiragana": "このしょうひんはにんきがあります。",
+          "english": "This product is popular.",
+          "vietnamese": "Sản phẩm này rất được ưa chuộng。"
+        }
+      ]
+    },
+    {
+      "id": "N5-11-018",
+      "japanese": "品物",
+      "romaji": "shinamono",
+      "hiragana": "しなもの",
+      "katakana": "",
+      "kanji": "品物",
+      "english": "article; item",
+      "vietnamese": "món hàng; đồ vật",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Chỉ đồ vật hoặc món hàng cụ thể.",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "買った品物をここに置いてください。",
+          "romaji": "Katta shinamono o koko ni oite kudasai.",
+          "hiragana": "かったしなものをここにおいてください。",
+          "english": "Please put the items you bought here.",
+          "vietnamese": "Vui lòng đặt những món hàng đã mua ở đây。"
+        }
+      ]
+    },
+    {
+      "id": "N5-11-019",
+      "japanese": "これ",
+      "romaji": "kore",
+      "hiragana": "これ",
+      "katakana": "",
+      "kanji": "",
+      "english": "this",
+      "vietnamese": "cái này",
+      "word_type": "pronoun",
+      "jlpt_level": "N5",
+      "usage_note": "Đại từ chỉ vật ở gần người nói.",
+      "dialogue": [
+        {
+          "speaker": "客",
+          "japanese": "これを二つください。",
+          "romaji": "Kore o futatsu kudasai.",
+          "hiragana": "これをふたつください。",
+          "english": "Two of these, please.",
+          "vietnamese": "Cho tôi hai cái này。"
+        }
+      ]
+    },
+    {
+      "id": "N5-11-020",
+      "japanese": "それ",
+      "romaji": "sore",
+      "hiragana": "それ",
+      "katakana": "",
+      "kanji": "",
+      "english": "that",
+      "vietnamese": "cái đó",
+      "word_type": "pronoun",
+      "jlpt_level": "N5",
+      "usage_note": "Đại từ chỉ vật gần người nghe.",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "それはセールの商品ですか。",
+          "romaji": "Sore wa seeru no shouhin desu ka.",
+          "hiragana": "それはせーるのしょうひんですか。",
+          "english": "Is that an item on sale?",
+          "vietnamese": "Đó có phải là mặt hàng đang giảm giá không?"
+        }
+      ]
+    },
+    {
+      "id": "N5-11-021",
+      "japanese": "あれ",
+      "romaji": "are",
+      "hiragana": "あれ",
+      "katakana": "",
+      "kanji": "",
+      "english": "that over there",
+      "vietnamese": "cái kia",
+      "word_type": "pronoun",
+      "jlpt_level": "N5",
+      "usage_note": "Chỉ vật ở xa cả người nói và người nghe.",
+      "dialogue": [
+        {
+          "speaker": "客",
+          "japanese": "あれと同じ色のものはありますか。",
+          "romaji": "Are to onaji iro no mono wa arimasu ka.",
+          "hiragana": "あれとおなじいろのものはありますか。",
+          "english": "Do you have one in the same color as that over there?",
+          "vietnamese": "Có món nào cùng màu với cái kia không?"
+        }
+      ]
+    },
+    {
+      "id": "N5-11-022",
+      "japanese": "見せる",
+      "romaji": "miseru",
+      "hiragana": "みせる",
+      "katakana": "",
+      "kanji": "見せる",
+      "english": "to show",
+      "vietnamese": "cho xem",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Động từ nhóm る; yêu cầu lịch sự 見せてください.",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "別のサイズも見せてください。",
+          "romaji": "Betsu no saizu mo misete kudasai.",
+          "hiragana": "べつのさいずもみせてください。",
+          "english": "Please show me another size too.",
+          "vietnamese": "Vui lòng cho tôi xem cỡ khác nữa。"
+        }
+      ]
+    },
+    {
+      "id": "N5-11-023",
+      "japanese": "選ぶ",
+      "romaji": "erabu",
+      "hiragana": "えらぶ",
+      "katakana": "",
+      "kanji": "選ぶ",
+      "english": "to choose",
+      "vietnamese": "chọn",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Động từ nhóm う; lựa chọn giữa nhiều thứ.",
+      "dialogue": [
+        {
+          "speaker": "客",
+          "japanese": "プレゼントを一緒に選びましょう。",
+          "romaji": "Purezento o issho ni erabimashou.",
+          "hiragana": "ぷれぜんとをいっしょにえらびましょう。",
+          "english": "Let's choose a present together.",
+          "vietnamese": "Chúng ta cùng chọn quà nhé。"
+        }
+      ]
+    },
+    {
+      "id": "N5-11-024",
+      "japanese": "試着する",
+      "romaji": "shichaku suru",
+      "hiragana": "しちゃくする",
+      "katakana": "",
+      "kanji": "試着する",
+      "english": "to try on clothes",
+      "vietnamese": "thử đồ",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng khi mặc thử quần áo trước khi mua.",
+      "dialogue": [
+        {
+          "speaker": "店員",
+          "japanese": "このコートを試着してもいいですか。",
+          "romaji": "Kono kooto o shichaku shite mo ii desu ka.",
+          "hiragana": "このこーとをしちゃくしてもいいですか。",
+          "english": "May I try on this coat?",
+          "vietnamese": "Tôi thử chiếc áo khoác này được không?"
+        }
+      ]
+    },
+    {
+      "id": "N5-11-025",
+      "japanese": "返品する",
+      "romaji": "henpin suru",
+      "hiragana": "へんぴんする",
+      "katakana": "",
+      "kanji": "返品する",
+      "english": "to return an item",
+      "vietnamese": "trả lại hàng",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng khi hoàn trả món hàng đã mua.",
+      "dialogue": [
+        {
+          "speaker": "客",
+          "japanese": "サイズが合わないので返品したいです。",
+          "romaji": "Saizu ga awanai node henpin shitai desu.",
+          "hiragana": "さいずがあわないのでへんぴんしたいです。",
+          "english": "The size doesn't fit, so I'd like to return it.",
+          "vietnamese": "Vì kích cỡ không vừa nên tôi muốn trả lại。"
+        }
+      ]
+    }
+  ]
+}

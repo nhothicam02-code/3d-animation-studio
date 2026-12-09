@@ -1,0 +1,584 @@
+{
+  "topic_number": 14,
+  "topic": "Thời tiết và mùa",
+  "topic_slug": "thoi_tiet_mua",
+  "jlpt_level": "N5",
+  "vocabulary_count": 25,
+  "vocabulary": [
+    {
+      "id": "N5-14-001",
+      "japanese": "天気",
+      "romaji": "tenki",
+      "hiragana": "てんき",
+      "katakana": "",
+      "kanji": "天気",
+      "english": "weather",
+      "vietnamese": "thời tiết",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng để nói về tình hình thời tiết.",
+      "dialogue": [
+        {
+          "speaker": "天気予報士",
+          "japanese": "今日はいい天気ですね。",
+          "romaji": "Kyou wa ii tenki desu ne.",
+          "hiragana": "きょうはいいてんきですね。",
+          "english": "The weather is nice today, isn't it?",
+          "vietnamese": "Hôm nay thời tiết đẹp nhỉ。"
+        }
+      ]
+    },
+    {
+      "id": "N5-14-002",
+      "japanese": "晴れ",
+      "romaji": "hare",
+      "hiragana": "はれ",
+      "katakana": "",
+      "kanji": "晴れ",
+      "english": "sunny weather; clear skies",
+      "vietnamese": "trời nắng; quang đãng",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "晴れです: trời nắng; 晴れる là động từ trời hửng nắng.",
+      "dialogue": [
+        {
+          "speaker": "友達",
+          "japanese": "明日は晴れの予報です。",
+          "romaji": "Ashita wa hare no yohou desu.",
+          "hiragana": "あしたははれのよほうです。",
+          "english": "The forecast says it will be sunny tomorrow.",
+          "vietnamese": "Dự báo ngày mai trời nắng。"
+        }
+      ]
+    },
+    {
+      "id": "N5-14-003",
+      "japanese": "晴れる",
+      "romaji": "hareru",
+      "hiragana": "はれる",
+      "katakana": "",
+      "kanji": "晴れる",
+      "english": "to clear up; to become sunny",
+      "vietnamese": "trời quang; tạnh nắng",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Động từ nhóm る; thường dùng với trời sau mưa.",
+      "dialogue": [
+        {
+          "speaker": "天気予報士",
+          "japanese": "午後には空が晴れるでしょう。",
+          "romaji": "Gogo ni wa sora ga hareru deshou.",
+          "hiragana": "ごごにはそらがはれるでしょう。",
+          "english": "The sky will probably clear up in the afternoon.",
+          "vietnamese": "Có lẽ trời sẽ quang vào buổi chiều。"
+        }
+      ]
+    },
+    {
+      "id": "N5-14-004",
+      "japanese": "曇り",
+      "romaji": "kumori",
+      "hiragana": "くもり",
+      "katakana": "",
+      "kanji": "曇り",
+      "english": "cloudy weather",
+      "vietnamese": "trời nhiều mây",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "曇りです: trời nhiều mây.",
+      "dialogue": [
+        {
+          "speaker": "友達",
+          "japanese": "今日は曇りですが、雨は降りません。",
+          "romaji": "Kyou wa kumori desu ga, ame wa furimasen.",
+          "hiragana": "きょうはくもりですが、あめはふりません。",
+          "english": "It's cloudy today, but it won't rain.",
+          "vietnamese": "Hôm nay trời nhiều mây nhưng không mưa。"
+        }
+      ]
+    },
+    {
+      "id": "N5-14-005",
+      "japanese": "曇る",
+      "romaji": "kumoru",
+      "hiragana": "くもる",
+      "katakana": "",
+      "kanji": "曇る",
+      "english": "to become cloudy",
+      "vietnamese": "trời chuyển nhiều mây",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Động từ nhóm う; cũng dùng khi kính bị mờ.",
+      "dialogue": [
+        {
+          "speaker": "天気予報士",
+          "japanese": "午後から空が曇ってきました。",
+          "romaji": "Gogo kara sora ga kumotte kimashita.",
+          "hiragana": "ごごからそらがくもってきました。",
+          "english": "The sky has become cloudy since the afternoon.",
+          "vietnamese": "Từ chiều trời bắt đầu nhiều mây。"
+        }
+      ]
+    },
+    {
+      "id": "N5-14-006",
+      "japanese": "雨",
+      "romaji": "ame",
+      "hiragana": "あめ",
+      "katakana": "",
+      "kanji": "雨",
+      "english": "rain",
+      "vietnamese": "mưa",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "雨が降る: trời mưa.",
+      "dialogue": [
+        {
+          "speaker": "友達",
+          "japanese": "雨が降っているので、傘を持っていきます。",
+          "romaji": "Ame ga futte iru node, kasa o motte ikimasu.",
+          "hiragana": "あめがふっているので、かさをもっていきます。",
+          "english": "It's raining, so I'll take an umbrella.",
+          "vietnamese": "Trời đang mưa nên tôi sẽ mang ô。"
+        }
+      ]
+    },
+    {
+      "id": "N5-14-007",
+      "japanese": "降る",
+      "romaji": "furu",
+      "hiragana": "ふる",
+      "katakana": "",
+      "kanji": "降る",
+      "english": "to fall (rain/snow)",
+      "vietnamese": "rơi; mưa; tuyết rơi",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng với mưa, tuyết; 雨が降る.",
+      "dialogue": [
+        {
+          "speaker": "天気予報士",
+          "japanese": "夜は雪が降るそうです。",
+          "romaji": "Yoru wa yuki ga furu sou desu.",
+          "hiragana": "よるはゆきがふるそうです。",
+          "english": "I hear it will snow tonight.",
+          "vietnamese": "Nghe nói tối nay sẽ có tuyết rơi。"
+        }
+      ]
+    },
+    {
+      "id": "N5-14-008",
+      "japanese": "雪",
+      "romaji": "yuki",
+      "hiragana": "ゆき",
+      "katakana": "",
+      "kanji": "雪",
+      "english": "snow",
+      "vietnamese": "tuyết",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "雪が降る: tuyết rơi.",
+      "dialogue": [
+        {
+          "speaker": "友達",
+          "japanese": "子どもたちは雪で遊んでいます。",
+          "romaji": "Kodomotachi wa yuki de asonde imasu.",
+          "hiragana": "こどもたちはゆきであそんでいます。",
+          "english": "The children are playing in the snow.",
+          "vietnamese": "Bọn trẻ đang chơi với tuyết。"
+        }
+      ]
+    },
+    {
+      "id": "N5-14-009",
+      "japanese": "風",
+      "romaji": "kaze",
+      "hiragana": "かぜ",
+      "katakana": "",
+      "kanji": "風",
+      "english": "wind",
+      "vietnamese": "gió",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "風が強い: gió mạnh.",
+      "dialogue": [
+        {
+          "speaker": "天気予報士",
+          "japanese": "今日は風が強いので、帽子に気をつけて。",
+          "romaji": "Kyou wa kaze ga tsuyoi node, boushi ni ki o tsukete.",
+          "hiragana": "きょうはかぜがつよいので、ぼうしにきをつけて。",
+          "english": "The wind is strong today, so be careful with your hat.",
+          "vietnamese": "Hôm nay gió mạnh nên hãy chú ý chiếc mũ nhé。"
+        }
+      ]
+    },
+    {
+      "id": "N5-14-010",
+      "japanese": "風が吹く",
+      "romaji": "kaze ga fuku",
+      "hiragana": "かぜがふく",
+      "katakana": "",
+      "kanji": "風が吹く",
+      "english": "the wind blows",
+      "vietnamese": "gió thổi",
+      "word_type": "expression",
+      "jlpt_level": "N5",
+      "usage_note": "吹く là động từ nhóm う, dùng cho gió thổi.",
+      "dialogue": [
+        {
+          "speaker": "友達",
+          "japanese": "海から涼しい風が吹いています。",
+          "romaji": "Umi kara suzushii kaze ga fuite imasu.",
+          "hiragana": "うみからすずしいかぜがふいています。",
+          "english": "A cool wind is blowing from the sea.",
+          "vietnamese": "Một làn gió mát đang thổi từ biển。"
+        }
+      ]
+    },
+    {
+      "id": "N5-14-011",
+      "japanese": "暑い",
+      "romaji": "atsui",
+      "hiragana": "あつい",
+      "katakana": "",
+      "kanji": "暑い",
+      "english": "hot (weather)",
+      "vietnamese": "nóng (thời tiết)",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng cho thời tiết hoặc môi trường nóng; khác 熱い cho vật nóng.",
+      "dialogue": [
+        {
+          "speaker": "天気予報士",
+          "japanese": "今日は暑いから、水をたくさん飲んでね。",
+          "romaji": "Kyou wa atsui kara, mizu o takusan nonde ne.",
+          "hiragana": "きょうはあついから、みずをたくさんのんでね。",
+          "english": "It's hot today, so drink plenty of water.",
+          "vietnamese": "Hôm nay nóng nên hãy uống nhiều nước nhé。"
+        }
+      ]
+    },
+    {
+      "id": "N5-14-012",
+      "japanese": "寒い",
+      "romaji": "samui",
+      "hiragana": "さむい",
+      "katakana": "",
+      "kanji": "寒い",
+      "english": "cold (weather)",
+      "vietnamese": "lạnh (thời tiết)",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng cho thời tiết hoặc không khí lạnh.",
+      "dialogue": [
+        {
+          "speaker": "友達",
+          "japanese": "朝は寒いので、上着を着ましょう。",
+          "romaji": "Asa wa samui node, uwagi o kimashou.",
+          "hiragana": "あさはさむいので、うわぎをきましょう。",
+          "english": "It's cold in the morning, so let's wear a jacket.",
+          "vietnamese": "Buổi sáng lạnh nên chúng ta mặc áo khoác nhé。"
+        }
+      ]
+    },
+    {
+      "id": "N5-14-013",
+      "japanese": "暖かい",
+      "romaji": "atatakai",
+      "hiragana": "あたたかい",
+      "katakana": "",
+      "kanji": "暖かい",
+      "english": "warm",
+      "vietnamese": "ấm áp",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng cho thời tiết, không khí hoặc đồ vật ấm.",
+      "dialogue": [
+        {
+          "speaker": "天気予報士",
+          "japanese": "今日は暖かくて、散歩にぴったりです。",
+          "romaji": "Kyou wa atatakakute, sanpo ni pittari desu.",
+          "hiragana": "きょうはあたたかくて、さんぽにぴったりです。",
+          "english": "It's warm today and perfect for a walk.",
+          "vietnamese": "Hôm nay trời ấm áp, rất thích hợp đi dạo。"
+        }
+      ]
+    },
+    {
+      "id": "N5-14-014",
+      "japanese": "涼しい",
+      "romaji": "suzushii",
+      "hiragana": "すずしい",
+      "katakana": "",
+      "kanji": "涼しい",
+      "english": "cool; refreshing",
+      "vietnamese": "mát mẻ",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "Thường chỉ không khí dễ chịu, không quá lạnh.",
+      "dialogue": [
+        {
+          "speaker": "友達",
+          "japanese": "夕方は涼しくなりました。",
+          "romaji": "Yuugata wa suzushiku narimashita.",
+          "hiragana": "ゆうがたはすずしくなりました。",
+          "english": "It became cool in the evening.",
+          "vietnamese": "Buổi chiều tối trời đã mát hơn。"
+        }
+      ]
+    },
+    {
+      "id": "N5-14-015",
+      "japanese": "寒さ",
+      "romaji": "samusa",
+      "hiragana": "さむさ",
+      "katakana": "",
+      "kanji": "寒さ",
+      "english": "cold; coldness",
+      "vietnamese": "cái lạnh",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Danh từ hóa từ 寒い; chỉ mức độ lạnh.",
+      "dialogue": [
+        {
+          "speaker": "天気予報士",
+          "japanese": "この町の冬の寒さは厳しいです。",
+          "romaji": "Kono machi no fuyu no samusa wa kibishii desu.",
+          "hiragana": "このまちのふゆのさむさはきびしいです。",
+          "english": "The winter cold in this town is severe.",
+          "vietnamese": "Cái lạnh mùa đông ở thị trấn này rất khắc nghiệt。"
+        }
+      ]
+    },
+    {
+      "id": "N5-14-016",
+      "japanese": "暑さ",
+      "romaji": "atsusa",
+      "hiragana": "あつさ",
+      "katakana": "",
+      "kanji": "暑さ",
+      "english": "heat; hotness",
+      "vietnamese": "cái nóng",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Danh từ hóa từ 暑い.",
+      "dialogue": [
+        {
+          "speaker": "友達",
+          "japanese": "今年は夏の暑さが長く続きました。",
+          "romaji": "Kotoshi wa natsu no atsusa ga nagaku tsuzukimashita.",
+          "hiragana": "ことしはなつのあつさがながくつづきました。",
+          "english": "The summer heat lasted a long time this year.",
+          "vietnamese": "Năm nay cái nóng mùa hè kéo dài。"
+        }
+      ]
+    },
+    {
+      "id": "N5-14-017",
+      "japanese": "春",
+      "romaji": "haru",
+      "hiragana": "はる",
+      "katakana": "",
+      "kanji": "春",
+      "english": "spring",
+      "vietnamese": "mùa xuân",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Mùa xuân ở Nhật thường gắn với hoa anh đào.",
+      "dialogue": [
+        {
+          "speaker": "天気予報士",
+          "japanese": "春になると、桜が咲きます。",
+          "romaji": "Haru ni naru to, sakura ga sakimasu.",
+          "hiragana": "はるになると、さくらがさきます。",
+          "english": "When spring comes, cherry blossoms bloom.",
+          "vietnamese": "Khi mùa xuân đến, hoa anh đào nở。"
+        }
+      ]
+    },
+    {
+      "id": "N5-14-018",
+      "japanese": "夏",
+      "romaji": "natsu",
+      "hiragana": "なつ",
+      "katakana": "",
+      "kanji": "夏",
+      "english": "summer",
+      "vietnamese": "mùa hè",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Mùa nóng nhất trong năm ở nhiều vùng Nhật Bản.",
+      "dialogue": [
+        {
+          "speaker": "友達",
+          "japanese": "夏休みに海へ行くつもりです。",
+          "romaji": "Natsuyasumi ni umi e iku tsumori desu.",
+          "hiragana": "なつやすみにうみへいくつもりです。",
+          "english": "I plan to go to the sea during summer vacation.",
+          "vietnamese": "Tôi định đi biển vào kỳ nghỉ hè。"
+        }
+      ]
+    },
+    {
+      "id": "N5-14-019",
+      "japanese": "秋",
+      "romaji": "aki",
+      "hiragana": "あき",
+      "katakana": "",
+      "kanji": "秋",
+      "english": "autumn; fall",
+      "vietnamese": "mùa thu",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Mùa lá đổi màu ở Nhật.",
+      "dialogue": [
+        {
+          "speaker": "天気予報士",
+          "japanese": "秋は涼しくて、食べ物もおいしいです。",
+          "romaji": "Aki wa suzushikute, tabemono mo oishii desu.",
+          "hiragana": "あきはすずしくて、たべものもおいしいです。",
+          "english": "Autumn is cool, and the food is delicious too.",
+          "vietnamese": "Mùa thu mát mẻ và đồ ăn cũng ngon。"
+        }
+      ]
+    },
+    {
+      "id": "N5-14-020",
+      "japanese": "冬",
+      "romaji": "fuyu",
+      "hiragana": "ふゆ",
+      "katakana": "",
+      "kanji": "冬",
+      "english": "winter",
+      "vietnamese": "mùa đông",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Mùa lạnh; nhiều vùng có tuyết.",
+      "dialogue": [
+        {
+          "speaker": "友達",
+          "japanese": "冬は毎朝、温かいお茶を飲みます。",
+          "romaji": "Fuyu wa maiasa, atatakai ocha o nomimasu.",
+          "hiragana": "ふゆはまいあさ、あたたかいおちゃをのみます。",
+          "english": "In winter, I drink warm tea every morning.",
+          "vietnamese": "Mùa đông, sáng nào tôi cũng uống trà nóng。"
+        }
+      ]
+    },
+    {
+      "id": "N5-14-021",
+      "japanese": "季節",
+      "romaji": "kisetsu",
+      "hiragana": "きせつ",
+      "katakana": "",
+      "kanji": "季節",
+      "english": "season",
+      "vietnamese": "mùa",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Chỉ một trong bốn mùa hoặc mùa trong năm.",
+      "dialogue": [
+        {
+          "speaker": "天気予報士",
+          "japanese": "日本には四つの季節があります。",
+          "romaji": "Nihon ni wa yottsu no kisetsu ga arimasu.",
+          "hiragana": "にほんにはよっつのきせつがあります。",
+          "english": "Japan has four seasons.",
+          "vietnamese": "Nhật Bản có bốn mùa。"
+        }
+      ]
+    },
+    {
+      "id": "N5-14-022",
+      "japanese": "台風",
+      "romaji": "taifuu",
+      "hiragana": "たいふう",
+      "katakana": "",
+      "kanji": "台風",
+      "english": "typhoon",
+      "vietnamese": "bão",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Bão nhiệt đới; thường xuất hiện vào mùa hè và thu.",
+      "dialogue": [
+        {
+          "speaker": "友達",
+          "japanese": "台風が来るので、電車が止まるかもしれません。",
+          "romaji": "Taifuu ga kuru node, densha ga tomaru kamoshiremasen.",
+          "hiragana": "たいふうがくるので、でんしゃがとまるかもしれません。",
+          "english": "A typhoon is coming, so trains may stop.",
+          "vietnamese": "Bão đang đến nên tàu điện có thể ngừng chạy。"
+        }
+      ]
+    },
+    {
+      "id": "N5-14-023",
+      "japanese": "気温",
+      "romaji": "kion",
+      "hiragana": "きおん",
+      "katakana": "",
+      "kanji": "気温",
+      "english": "air temperature",
+      "vietnamese": "nhiệt độ không khí",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng khi nói về nhiệt độ ngoài trời.",
+      "dialogue": [
+        {
+          "speaker": "天気予報士",
+          "japanese": "今日の気温は三十度です。",
+          "romaji": "Kyou no kion wa sanjuu-do desu.",
+          "hiragana": "きょうのきおんはさんじゅうどです。",
+          "english": "Today's air temperature is 30 degrees.",
+          "vietnamese": "Nhiệt độ hôm nay là 30 độ。"
+        }
+      ]
+    },
+    {
+      "id": "N5-14-024",
+      "japanese": "天気予報",
+      "romaji": "tenkiyohou",
+      "hiragana": "てんきよほう",
+      "katakana": "",
+      "kanji": "天気予報",
+      "english": "weather forecast",
+      "vietnamese": "dự báo thời tiết",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Chương trình hoặc thông tin dự báo thời tiết.",
+      "dialogue": [
+        {
+          "speaker": "友達",
+          "japanese": "出かける前に天気予報を見ます。",
+          "romaji": "Dekakeru mae ni tenki yohou o mimasu.",
+          "hiragana": "でかけるまえにてんきよほうをみます。",
+          "english": "I check the weather forecast before going out.",
+          "vietnamese": "Tôi xem dự báo thời tiết trước khi ra ngoài。"
+        }
+      ]
+    },
+    {
+      "id": "N5-14-025",
+      "japanese": "虹",
+      "romaji": "niji",
+      "hiragana": "にじ",
+      "katakana": "",
+      "kanji": "虹",
+      "english": "rainbow",
+      "vietnamese": "cầu vồng",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Thường xuất hiện sau mưa khi có ánh nắng.",
+      "dialogue": [
+        {
+          "speaker": "天気予報士",
+          "japanese": "雨の後、空に大きな虹が出ました。",
+          "romaji": "Ame no ato, sora ni ookina niji ga demashita.",
+          "hiragana": "あめのあと、そらにおおきなにじがでました。",
+          "english": "A big rainbow appeared in the sky after the rain.",
+          "vietnamese": "Sau cơn mưa, một cầu vồng lớn xuất hiện trên trời。"
+        }
+      ]
+    }
+  ]
+}

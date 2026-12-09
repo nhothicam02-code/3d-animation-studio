@@ -1,0 +1,784 @@
+{
+  "topic_number": 21,
+  "topic": "Điện thoại và Internet",
+  "topic_slug": "dien_thoai_internet",
+  "jlpt_level": "N5",
+  "vocabulary_count": 25,
+  "vocabulary": [
+    {
+      "id": "N5-21-001",
+      "japanese": "電話",
+      "romaji": "denwa",
+      "hiragana": "でんわ",
+      "katakana": "デンワ",
+      "kanji": "電話",
+      "english": "telephone; phone",
+      "vietnamese": "điện thoại",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng cho điện thoại hoặc cuộc gọi nói chung.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "電話をします。",
+          "romaji": "denwa o shimasu",
+          "hiragana": "でんわをします",
+          "english": "I will make a phone call.",
+          "vietnamese": "Tôi sẽ gọi điện."
+        },
+        {
+          "speaker": "B",
+          "japanese": "あとで電話します。",
+          "romaji": "ato de denwa shimasu",
+          "hiragana": "あとででんわします",
+          "english": "I'll call you later.",
+          "vietnamese": "Lát nữa tôi sẽ gọi cho bạn."
+        }
+      ]
+    },
+    {
+      "id": "N5-21-002",
+      "japanese": "携帯電話",
+      "romaji": "keitai denwa",
+      "hiragana": "けいたいでんわ",
+      "katakana": "ケイタイデンワ",
+      "kanji": "携帯電話",
+      "english": "mobile phone",
+      "vietnamese": "điện thoại di động",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Cách gọi đầy đủ; trong hội thoại thường rút gọn thành 携帯。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "携帯電話を持っていますか。",
+          "romaji": "keitai denwa o motte imasu ka",
+          "hiragana": "けいたいでんわをもっていますか",
+          "english": "Do you have a mobile phone?",
+          "vietnamese": "Bạn có điện thoại di động không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、毎日使っています。",
+          "romaji": "hai, mainichi tsukatte imasu",
+          "hiragana": "はい、まいにちつかっています",
+          "english": "Yes, I use it every day.",
+          "vietnamese": "Có, ngày nào tôi cũng dùng."
+        }
+      ]
+    },
+    {
+      "id": "N5-21-003",
+      "japanese": "スマートフォン",
+      "romaji": "sumaatofon",
+      "hiragana": "すまーとふぉん",
+      "katakana": "スマートフォン",
+      "kanji": "スマートフォン",
+      "english": "smartphone",
+      "vietnamese": "điện thoại thông minh",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Thường được rút gọn thành スマホ trong hội thoại.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "新しいスマートフォンです。",
+          "romaji": "atarashii sumaatofon desu",
+          "hiragana": "あたらしいすまーとふぉんです",
+          "english": "It is a new smartphone.",
+          "vietnamese": "Đây là điện thoại thông minh mới."
+        },
+        {
+          "speaker": "B",
+          "japanese": "写真を撮ってもいいですか。",
+          "romaji": "shashin o totte mo ii desu ka",
+          "hiragana": "しゃしんをとってもいいですか",
+          "english": "May I take a photo?",
+          "vietnamese": "Tôi chụp ảnh được không?"
+        }
+      ]
+    },
+    {
+      "id": "N5-21-004",
+      "japanese": "電話番号",
+      "romaji": "denwa bangou",
+      "hiragana": "でんわばんごう",
+      "katakana": "デンワバンゴウ",
+      "kanji": "電話番号",
+      "english": "phone number",
+      "vietnamese": "số điện thoại",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "ばんごう là số; dùng khi hỏi hoặc ghi số liên lạc.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "電話番号を教えてください。",
+          "romaji": "denwa bangou o oshiete kudasai",
+          "hiragana": "でんわばんごうをおしえてください",
+          "english": "Please tell me your phone number.",
+          "vietnamese": "Xin hãy cho tôi biết số điện thoại."
+        },
+        {
+          "speaker": "B",
+          "japanese": "メモしますね。",
+          "romaji": "memo shimasu ne",
+          "hiragana": "めもしますね",
+          "english": "I'll write it down.",
+          "vietnamese": "Tôi ghi lại nhé."
+        }
+      ]
+    },
+    {
+      "id": "N5-21-005",
+      "japanese": "電話する",
+      "romaji": "denwa suru",
+      "hiragana": "でんわする",
+      "katakana": "デンワスル",
+      "kanji": "電話する",
+      "english": "to call; to telephone",
+      "vietnamese": "gọi điện",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Mẫu thông dụng: 人に電話する。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "母に電話します。",
+          "romaji": "haha ni denwa shimasu",
+          "hiragana": "ははにでんわします",
+          "english": "I'll call my mother.",
+          "vietnamese": "Tôi sẽ gọi cho mẹ."
+        },
+        {
+          "speaker": "B",
+          "japanese": "今、家にいますか。",
+          "romaji": "ima, ie ni imasu ka",
+          "hiragana": "いま、いえにいますか",
+          "english": "Are you at home now?",
+          "vietnamese": "Bây giờ bạn có ở nhà không?"
+        }
+      ]
+    },
+    {
+      "id": "N5-21-006",
+      "japanese": "かける",
+      "romaji": "kakeru",
+      "hiragana": "かける",
+      "katakana": "カケル",
+      "kanji": "掛ける",
+      "english": "to make (a call)",
+      "vietnamese": "gọi (điện thoại)",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "電話をかける là cách nói tự nhiên để diễn đạt gọi điện.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "友達に電話をかけました。",
+          "romaji": "tomodachi ni denwa o kakemashita",
+          "hiragana": "ともだちにでんわをかけました",
+          "english": "I called my friend.",
+          "vietnamese": "Tôi đã gọi cho bạn."
+        },
+        {
+          "speaker": "B",
+          "japanese": "でも、出ませんでした。",
+          "romaji": "demo, demasen deshita",
+          "hiragana": "でも、でませんでした",
+          "english": "But they didn't answer.",
+          "vietnamese": "Nhưng bạn ấy không nghe máy."
+        }
+      ]
+    },
+    {
+      "id": "N5-21-007",
+      "japanese": "出る",
+      "romaji": "deru",
+      "hiragana": "でる",
+      "katakana": "デル",
+      "kanji": "出る",
+      "english": "to answer; to pick up",
+      "vietnamese": "nghe máy; trả lời",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "電話に出る nghĩa là nghe máy.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "電話に出てください。",
+          "romaji": "denwa ni dete kudasai",
+          "hiragana": "でんわにでてください",
+          "english": "Please answer the phone.",
+          "vietnamese": "Xin hãy nghe điện thoại."
+        },
+        {
+          "speaker": "B",
+          "japanese": "すみません、今は出られません。",
+          "romaji": "sumimasen, ima wa deraremasen",
+          "hiragana": "すみません、いまはでられません",
+          "english": "Sorry, I can't answer now.",
+          "vietnamese": "Xin lỗi, bây giờ tôi không thể nghe máy."
+        }
+      ]
+    },
+    {
+      "id": "N5-21-008",
+      "japanese": "切る",
+      "romaji": "kiru",
+      "hiragana": "きる",
+      "katakana": "キル",
+      "kanji": "切る",
+      "english": "to hang up; to cut off",
+      "vietnamese": "ngắt; cúp máy",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "電話を切る là kết thúc cuộc gọi.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "電話を切ってもいいですか。",
+          "romaji": "denwa o kitte mo ii desu ka",
+          "hiragana": "でんわをきってもいいですか",
+          "english": "May I hang up?",
+          "vietnamese": "Tôi cúp máy được không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、またあとで話しましょう。",
+          "romaji": "hai, mata ato de hanashimashou",
+          "hiragana": "はい、またあとではなしましょう",
+          "english": "Sure, let's talk again later.",
+          "vietnamese": "Được, lát nữa chúng ta nói chuyện tiếp nhé."
+        }
+      ]
+    },
+    {
+      "id": "N5-21-009",
+      "japanese": "もしもし",
+      "romaji": "moshi moshi",
+      "hiragana": "もしもし",
+      "katakana": "モシモシ",
+      "kanji": "もしもし",
+      "english": "hello (on the phone)",
+      "vietnamese": "a lô",
+      "word_type": "expression",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng khi bắt đầu cuộc gọi hoặc kiểm tra người bên kia có nghe không.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "もしもし、田中さんですか。",
+          "romaji": "moshi moshi, Tanaka-san desu ka",
+          "hiragana": "もしもし、たなかさんですか",
+          "english": "Hello, is this Mr. Tanaka?",
+          "vietnamese": "A lô, có phải anh Tanaka không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、そうです。",
+          "romaji": "hai, sou desu",
+          "hiragana": "はい、そうです",
+          "english": "Yes, speaking.",
+          "vietnamese": "Vâng, tôi đây."
+        }
+      ]
+    },
+    {
+      "id": "N5-21-010",
+      "japanese": "留守番電話",
+      "romaji": "rusuban denwa",
+      "hiragana": "るすばんでんわ",
+      "katakana": "ルスバンデンワ",
+      "kanji": "留守番電話",
+      "english": "answering machine; voicemail",
+      "vietnamese": "hộp thư thoại",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Chỉ hệ thống ghi lại lời nhắn khi không có người nghe máy.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "留守番電話にメッセージを残しました。",
+          "romaji": "rusuban denwa ni messeeji o nokoshimashita",
+          "hiragana": "るすばんでんわにめっせーじをのこしました",
+          "english": "I left a message on the answering machine.",
+          "vietnamese": "Tôi đã để lại lời nhắn trong hộp thư thoại."
+        },
+        {
+          "speaker": "B",
+          "japanese": "あとで聞いてください。",
+          "romaji": "ato de kiite kudasai",
+          "hiragana": "あとできいてください",
+          "english": "Please listen to it later.",
+          "vietnamese": "Lát nữa hãy nghe nhé."
+        }
+      ]
+    },
+    {
+      "id": "N5-21-011",
+      "japanese": "メッセージ",
+      "romaji": "messeeji",
+      "hiragana": "めっせーじ",
+      "katakana": "メッセージ",
+      "kanji": "メッセージ",
+      "english": "message",
+      "vietnamese": "tin nhắn; lời nhắn",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng cho tin nhắn văn bản hoặc lời nhắn thoại tùy ngữ cảnh.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "メッセージを送りました。",
+          "romaji": "messeeji o okurimashita",
+          "hiragana": "めっせーじをおくりました",
+          "english": "I sent a message.",
+          "vietnamese": "Tôi đã gửi tin nhắn."
+        },
+        {
+          "speaker": "B",
+          "japanese": "見てください。",
+          "romaji": "mite kudasai",
+          "hiragana": "みてください",
+          "english": "Please check it.",
+          "vietnamese": "Bạn xem nhé."
+        }
+      ]
+    },
+    {
+      "id": "N5-21-012",
+      "japanese": "送る",
+      "romaji": "okuru",
+      "hiragana": "おくる",
+      "katakana": "オクル",
+      "kanji": "送る",
+      "english": "to send",
+      "vietnamese": "gửi",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Có thể dùng với メール、写真、メッセージ。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "写真を送ります。",
+          "romaji": "shashin o okurimasu",
+          "hiragana": "しゃしんをおくります",
+          "english": "I'll send the photo.",
+          "vietnamese": "Tôi sẽ gửi ảnh."
+        },
+        {
+          "speaker": "B",
+          "japanese": "ありがとうございます。",
+          "romaji": "arigatou gozaimasu",
+          "hiragana": "ありがとうございます",
+          "english": "Thank you very much.",
+          "vietnamese": "Cảm ơn bạn."
+        }
+      ]
+    },
+    {
+      "id": "N5-21-013",
+      "japanese": "メール",
+      "romaji": "meeru",
+      "hiragana": "めーる",
+      "katakana": "メール",
+      "kanji": "メール",
+      "english": "email",
+      "vietnamese": "thư điện tử; email",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Có thể chỉ email; メールする là gửi email.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "メールを読みました。",
+          "romaji": "meeru o yomimashita",
+          "hiragana": "めーるをよみました",
+          "english": "I read the email.",
+          "vietnamese": "Tôi đã đọc email."
+        },
+        {
+          "speaker": "B",
+          "japanese": "返事は明日します。",
+          "romaji": "henji wa ashita shimasu",
+          "hiragana": "へんじはあしたします",
+          "english": "I'll reply tomorrow.",
+          "vietnamese": "Ngày mai tôi sẽ trả lời."
+        }
+      ]
+    },
+    {
+      "id": "N5-21-014",
+      "japanese": "電子メール",
+      "romaji": "denshi meeru",
+      "hiragana": "でんしめーる",
+      "katakana": "デンシメール",
+      "kanji": "電子メール",
+      "english": "electronic mail; email",
+      "vietnamese": "thư điện tử",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Cách gọi trang trọng hoặc đầy đủ hơn メール.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "電子メールで知らせます。",
+          "romaji": "denshi meeru de shirasemasu",
+          "hiragana": "でんしめーるでしらせます",
+          "english": "I'll let you know by email.",
+          "vietnamese": "Tôi sẽ báo cho bạn qua email."
+        },
+        {
+          "speaker": "B",
+          "japanese": "わかりました。",
+          "romaji": "wakarimashita",
+          "hiragana": "わかりました",
+          "english": "Understood.",
+          "vietnamese": "Tôi hiểu rồi."
+        }
+      ]
+    },
+    {
+      "id": "N5-21-015",
+      "japanese": "インターネット",
+      "romaji": "intaanetto",
+      "hiragana": "いんたーねっと",
+      "katakana": "インターネット",
+      "kanji": "インターネット",
+      "english": "internet",
+      "vietnamese": "Internet; mạng Internet",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Thường đi với 使う、見る、つなぐ。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "家でインターネットを使います。",
+          "romaji": "ie de intaanetto o tsukaimasu",
+          "hiragana": "いえでいんたーねっとをつかいます",
+          "english": "I use the internet at home.",
+          "vietnamese": "Tôi sử dụng Internet ở nhà."
+        },
+        {
+          "speaker": "B",
+          "japanese": "何を見ますか。",
+          "romaji": "nani o mimasu ka",
+          "hiragana": "なにをみますか",
+          "english": "What do you look at?",
+          "vietnamese": "Bạn xem gì?"
+        }
+      ]
+    },
+    {
+      "id": "N5-21-016",
+      "japanese": "ウェブサイト",
+      "romaji": "webusaito",
+      "hiragana": "うぇぶさいと",
+      "katakana": "ウェブサイト",
+      "kanji": "ウェブサイト",
+      "english": "website",
+      "vietnamese": "trang web",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Chỉ một trang hoặc địa chỉ nội dung trên web.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "このウェブサイトは便利です。",
+          "romaji": "kono webusaito wa benri desu",
+          "hiragana": "このうぇぶさいとはべんりです",
+          "english": "This website is useful.",
+          "vietnamese": "Trang web này tiện lợi."
+        },
+        {
+          "speaker": "B",
+          "japanese": "私もよく使います。",
+          "romaji": "watashi mo yoku tsukaimasu",
+          "hiragana": "わたしもよくつかいます",
+          "english": "I use it often too.",
+          "vietnamese": "Tôi cũng thường dùng."
+        }
+      ]
+    },
+    {
+      "id": "N5-21-017",
+      "japanese": "ページ",
+      "romaji": "peeji",
+      "hiragana": "ぺーじ",
+      "katakana": "ページ",
+      "kanji": "ページ",
+      "english": "page; web page",
+      "vietnamese": "trang; trang web",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng cho trang sách hoặc trang trên website.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "次のページを見てください。",
+          "romaji": "tsugi no peeji o mite kudasai",
+          "hiragana": "つぎのぺーじをみてください",
+          "english": "Please look at the next page.",
+          "vietnamese": "Xin hãy xem trang tiếp theo."
+        },
+        {
+          "speaker": "B",
+          "japanese": "ここに答えがあります。",
+          "romaji": "koko ni kotae ga arimasu",
+          "hiragana": "ここにこたえがあります",
+          "english": "The answer is here.",
+          "vietnamese": "Đáp án ở đây."
+        }
+      ]
+    },
+    {
+      "id": "N5-21-018",
+      "japanese": "検索",
+      "romaji": "kensaku",
+      "hiragana": "けんさく",
+      "katakana": "ケンサク",
+      "kanji": "検索",
+      "english": "search; search query",
+      "vietnamese": "tìm kiếm",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "検索する là tìm kiếm thông tin trên mạng hoặc hệ thống.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "駅の名前を検索します。",
+          "romaji": "eki no namae o kensaku shimasu",
+          "hiragana": "えきのなまえをけんさくします",
+          "english": "I'll search for the station name.",
+          "vietnamese": "Tôi sẽ tìm tên nhà ga."
+        },
+        {
+          "speaker": "B",
+          "japanese": "地図が出ました。",
+          "romaji": "chizu ga demashita",
+          "hiragana": "ちずがでました",
+          "english": "A map came up.",
+          "vietnamese": "Bản đồ hiện ra rồi."
+        }
+      ]
+    },
+    {
+      "id": "N5-21-019",
+      "japanese": "調べる",
+      "romaji": "shiraberu",
+      "hiragana": "しらべる",
+      "katakana": "シラベル",
+      "kanji": "調べる",
+      "english": "to look up; to check",
+      "vietnamese": "tra cứu; kiểm tra",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng khi tìm hiểu thông tin hoặc xác minh điều gì.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "インターネットで調べます。",
+          "romaji": "intaanetto de shirabemasu",
+          "hiragana": "いんたーねっとでしらべます",
+          "english": "I'll look it up on the internet.",
+          "vietnamese": "Tôi sẽ tra cứu trên Internet."
+        },
+        {
+          "speaker": "B",
+          "japanese": "いいですね。",
+          "romaji": "ii desu ne",
+          "hiragana": "いいですね",
+          "english": "Sounds good.",
+          "vietnamese": "Hay đấy."
+        }
+      ]
+    },
+    {
+      "id": "N5-21-020",
+      "japanese": "写真",
+      "romaji": "shashin",
+      "hiragana": "しゃしん",
+      "katakana": "シャシン",
+      "kanji": "写真",
+      "english": "photo; photograph",
+      "vietnamese": "ảnh; bức ảnh",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Có thể gửi, lưu hoặc tải ảnh lên mạng.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "写真を送ってください。",
+          "romaji": "shashin o okutte kudasai",
+          "hiragana": "しゃしんをおくってください",
+          "english": "Please send me the photo.",
+          "vietnamese": "Hãy gửi ảnh cho tôi nhé."
+        },
+        {
+          "speaker": "B",
+          "japanese": "今送ります。",
+          "romaji": "ima okurimasu",
+          "hiragana": "いまおくります",
+          "english": "I'll send it now.",
+          "vietnamese": "Tôi gửi ngay đây."
+        }
+      ]
+    },
+    {
+      "id": "N5-21-021",
+      "japanese": "動画",
+      "romaji": "douga",
+      "hiragana": "どうが",
+      "katakana": "ドウガ",
+      "kanji": "動画",
+      "english": "video; moving image",
+      "vietnamese": "video; đoạn phim",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Chỉ nội dung hình ảnh chuyển động, thường xem trên mạng.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この動画を見ましたか。",
+          "romaji": "kono douga o mimashita ka",
+          "hiragana": "このどうがをみましたか",
+          "english": "Have you watched this video?",
+          "vietnamese": "Bạn đã xem video này chưa?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、とても面白かったです。",
+          "romaji": "hai, totemo omoshirokatta desu",
+          "hiragana": "はい、とてもおもしろかったです",
+          "english": "Yes, it was very interesting.",
+          "vietnamese": "Rồi, rất thú vị."
+        }
+      ]
+    },
+    {
+      "id": "N5-21-022",
+      "japanese": "音",
+      "romaji": "oto",
+      "hiragana": "おと",
+      "katakana": "オト",
+      "kanji": "音",
+      "english": "sound",
+      "vietnamese": "âm thanh",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "音が聞こえる、音を消すなどと使う。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "音が小さいです。",
+          "romaji": "oto ga chiisai desu",
+          "hiragana": "おとがちいさいです",
+          "english": "The sound is quiet.",
+          "vietnamese": "Âm thanh nhỏ quá."
+        },
+        {
+          "speaker": "B",
+          "japanese": "大きくしてください。",
+          "romaji": "ookiku shite kudasai",
+          "hiragana": "おおきくしてください",
+          "english": "Please turn it up.",
+          "vietnamese": "Xin hãy tăng âm lượng."
+        }
+      ]
+    },
+    {
+      "id": "N5-21-023",
+      "japanese": "電源",
+      "romaji": "dengen",
+      "hiragana": "でんげん",
+      "katakana": "デンゲン",
+      "kanji": "電源",
+      "english": "power; power supply",
+      "vietnamese": "nguồn điện; nút nguồn",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "電源を入れる／切る là bật／tắt nguồn.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "電源を入れてください。",
+          "romaji": "dengen o irete kudasai",
+          "hiragana": "でんげんをいれてください",
+          "english": "Please turn on the power.",
+          "vietnamese": "Xin hãy bật nguồn."
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、つきました。",
+          "romaji": "hai, tsukimashita",
+          "hiragana": "はい、つきました",
+          "english": "Yes, it's on.",
+          "vietnamese": "Vâng, đã bật rồi."
+        }
+      ]
+    },
+    {
+      "id": "N5-21-024",
+      "japanese": "充電",
+      "romaji": "juuden",
+      "hiragana": "じゅうでん",
+      "katakana": "ジュウデン",
+      "kanji": "充電",
+      "english": "charging; recharging",
+      "vietnamese": "sạc pin",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "充電する là sạc thiết bị; 充電がない là hết pin (cách nói khẩu ngữ).",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "スマートフォンを充電します。",
+          "romaji": "sumaatofon o juuden shimasu",
+          "hiragana": "すまーとふぉんをじゅうでんします",
+          "english": "I'll charge my smartphone.",
+          "vietnamese": "Tôi sẽ sạc điện thoại."
+        },
+        {
+          "speaker": "B",
+          "japanese": "電池が少ないですね。",
+          "romaji": "denchi ga sukunai desu ne",
+          "hiragana": "でんちがすくないですね",
+          "english": "The battery is low, isn't it?",
+          "vietnamese": "Pin yếu rồi nhỉ."
+        }
+      ]
+    },
+    {
+      "id": "N5-21-025",
+      "japanese": "パスワード",
+      "romaji": "pasuwaado",
+      "hiragana": "ぱすわーど",
+      "katakana": "パスワード",
+      "kanji": "パスワード",
+      "english": "password",
+      "vietnamese": "mật khẩu",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Không chia sẻ mật khẩu cá nhân; パスワードを入力する là nhập mật khẩu.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "パスワードを忘れました。",
+          "romaji": "pasuwaado o wasuremashita",
+          "hiragana": "ぱすわーどをわすれました",
+          "english": "I forgot my password.",
+          "vietnamese": "Tôi quên mật khẩu rồi."
+        },
+        {
+          "speaker": "B",
+          "japanese": "新しいものを作りましょう。",
+          "romaji": "atarashii mono o tsukurimashou",
+          "hiragana": "あたらしいものをつくりましょう",
+          "english": "Let's create a new one.",
+          "vietnamese": "Chúng ta tạo mật khẩu mới nhé."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,584 @@
+{
+  "topic_number": 17,
+  "topic": "Du lịch và khách sạn",
+  "topic_slug": "du_lich_khach_san",
+  "jlpt_level": "N5",
+  "vocabulary_count": 25,
+  "vocabulary": [
+    {
+      "id": "N5-17-001",
+      "japanese": "旅行",
+      "romaji": "ryokou",
+      "hiragana": "りょこう",
+      "katakana": "",
+      "kanji": "旅行",
+      "english": "travel; trip",
+      "vietnamese": "du lịch; chuyến đi",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Danh từ chỉ việc đi xa để tham quan hoặc nghỉ ngơi.",
+      "dialogue": [
+        {
+          "speaker": "旅行者",
+          "japanese": "来月、家族と旅行します。",
+          "romaji": "Raigetsu, kazoku to ryokou shimasu.",
+          "hiragana": "らいげつ、かぞくとりょこうします。",
+          "english": "I'm traveling with my family next month.",
+          "vietnamese": "Tháng sau tôi sẽ đi du lịch cùng gia đình。"
+        }
+      ]
+    },
+    {
+      "id": "N5-17-002",
+      "japanese": "観光",
+      "romaji": "kankou",
+      "hiragana": "かんこう",
+      "katakana": "",
+      "kanji": "観光",
+      "english": "sightseeing",
+      "vietnamese": "tham quan; ngắm cảnh",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Thường dùng trong 観光する hoặc 観光地.",
+      "dialogue": [
+        {
+          "speaker": "ホテルの人",
+          "japanese": "京都でお寺を観光しました。",
+          "romaji": "Kyouto de otera o kankou shimashita.",
+          "hiragana": "きょうとでおてらをかんこうしました。",
+          "english": "I went sightseeing at temples in Kyoto.",
+          "vietnamese": "Tôi đã tham quan các ngôi chùa ở Kyoto。"
+        }
+      ]
+    },
+    {
+      "id": "N5-17-003",
+      "japanese": "ホテル",
+      "romaji": "hoteru",
+      "hiragana": "ほてる",
+      "katakana": "",
+      "kanji": "",
+      "english": "hotel",
+      "vietnamese": "khách sạn",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Từ mượn katakana chỉ khách sạn.",
+      "dialogue": [
+        {
+          "speaker": "旅行者",
+          "japanese": "駅の近くのホテルに泊まります。",
+          "romaji": "Eki no chikaku no hoteru ni tomarimasu.",
+          "hiragana": "えきのちかくのほてるにとまります。",
+          "english": "I'll stay at a hotel near the station.",
+          "vietnamese": "Tôi sẽ nghỉ tại khách sạn gần nhà ga。"
+        }
+      ]
+    },
+    {
+      "id": "N5-17-004",
+      "japanese": "旅館",
+      "romaji": "ryokan",
+      "hiragana": "りょかん",
+      "katakana": "",
+      "kanji": "旅館",
+      "english": "Japanese inn",
+      "vietnamese": "nhà trọ kiểu Nhật; ryokan",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Nhà nghỉ truyền thống Nhật Bản, thường có tatami và bữa ăn kiểu Nhật.",
+      "dialogue": [
+        {
+          "speaker": "ホテルの人",
+          "japanese": "日本の旅館に一度泊まりたいです。",
+          "romaji": "Nihon no ryokan ni ichido tomaritai desu.",
+          "hiragana": "にほんのりょかんにいちどとまりたいです。",
+          "english": "I'd like to stay at a Japanese inn once.",
+          "vietnamese": "Tôi muốn thử nghỉ tại nhà trọ kiểu Nhật một lần。"
+        }
+      ]
+    },
+    {
+      "id": "N5-17-005",
+      "japanese": "部屋",
+      "romaji": "heya",
+      "hiragana": "へや",
+      "katakana": "",
+      "kanji": "部屋",
+      "english": "room",
+      "vietnamese": "phòng",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Chỉ phòng trong nhà hoặc khách sạn.",
+      "dialogue": [
+        {
+          "speaker": "旅行者",
+          "japanese": "予約した部屋は二階です。",
+          "romaji": "Yoyaku shita heya wa nikai desu.",
+          "hiragana": "よやくしたへやはにかいです。",
+          "english": "The room I reserved is on the second floor.",
+          "vietnamese": "Phòng tôi đã đặt ở tầng hai。"
+        }
+      ]
+    },
+    {
+      "id": "N5-17-006",
+      "japanese": "予約",
+      "romaji": "yoyaku",
+      "hiragana": "よやく",
+      "katakana": "",
+      "kanji": "予約",
+      "english": "reservation; booking",
+      "vietnamese": "sự đặt trước; đặt chỗ",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "予約する: đặt trước phòng, vé hoặc chỗ.",
+      "dialogue": [
+        {
+          "speaker": "ホテルの人",
+          "japanese": "電話でホテルを予約しました。",
+          "romaji": "Denwa de hoteru o yoyaku shimashita.",
+          "hiragana": "でんわでほてるをよやくしました。",
+          "english": "I booked the hotel by phone.",
+          "vietnamese": "Tôi đã đặt khách sạn qua điện thoại。"
+        }
+      ]
+    },
+    {
+      "id": "N5-17-007",
+      "japanese": "泊まる",
+      "romaji": "tomaru",
+      "hiragana": "とまる",
+      "katakana": "",
+      "kanji": "泊まる",
+      "english": "to stay overnight",
+      "vietnamese": "nghỉ lại qua đêm",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Động từ nhóm る; 泊まります là thể lịch sự.",
+      "dialogue": [
+        {
+          "speaker": "旅行者",
+          "japanese": "友達の家に一晩泊まりました。",
+          "romaji": "Tomodachi no ie ni hitoban tomarimashita.",
+          "hiragana": "ともだちのいえにひとばんとまりました。",
+          "english": "I stayed overnight at my friend's house.",
+          "vietnamese": "Tôi đã nghỉ qua đêm ở nhà bạn。"
+        }
+      ]
+    },
+    {
+      "id": "N5-17-008",
+      "japanese": "チェックイン",
+      "romaji": "chekkuin",
+      "hiragana": "ちぇっくいん",
+      "katakana": "",
+      "kanji": "",
+      "english": "check-in",
+      "vietnamese": "làm thủ tục nhận phòng",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Từ mượn dùng khi đăng ký nhận phòng khách sạn.",
+      "dialogue": [
+        {
+          "speaker": "ホテルの人",
+          "japanese": "チェックインは午後三時からです。",
+          "romaji": "Chekkuin wa gogo san-ji kara desu.",
+          "hiragana": "ちぇっくいんはごごさんじからです。",
+          "english": "Check-in starts at 3 p.m.",
+          "vietnamese": "Thủ tục nhận phòng bắt đầu từ 3 giờ chiều。"
+        }
+      ]
+    },
+    {
+      "id": "N5-17-009",
+      "japanese": "チェックアウト",
+      "romaji": "chekkuauto",
+      "hiragana": "ちぇっくあうと",
+      "katakana": "",
+      "kanji": "",
+      "english": "check-out",
+      "vietnamese": "làm thủ tục trả phòng",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Từ mượn dùng khi trả phòng khách sạn.",
+      "dialogue": [
+        {
+          "speaker": "旅行者",
+          "japanese": "チェックアウトは午前十一時です。",
+          "romaji": "Chekkuauto wa gozen juuichi-ji desu.",
+          "hiragana": "ちぇっくあうとはごぜんじゅういちじです。",
+          "english": "Check-out is at 11 a.m.",
+          "vietnamese": "Thủ tục trả phòng là lúc 11 giờ sáng。"
+        }
+      ]
+    },
+    {
+      "id": "N5-17-010",
+      "japanese": "荷物",
+      "romaji": "nimotsu",
+      "hiragana": "にもつ",
+      "katakana": "",
+      "kanji": "荷物",
+      "english": "luggage; baggage",
+      "vietnamese": "hành lý; đồ đạc",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Chỉ hành lý mang theo khi đi xa.",
+      "dialogue": [
+        {
+          "speaker": "ホテルの人",
+          "japanese": "荷物を部屋に置いてください。",
+          "romaji": "Nimotsu o heya ni oite kudasai.",
+          "hiragana": "にもつをへやにおいてください。",
+          "english": "Please put your luggage in the room.",
+          "vietnamese": "Vui lòng để hành lý trong phòng。"
+        }
+      ]
+    },
+    {
+      "id": "N5-17-011",
+      "japanese": "パスポート",
+      "romaji": "pasupooto",
+      "hiragana": "ぱすぽーと",
+      "katakana": "",
+      "kanji": "",
+      "english": "passport",
+      "vietnamese": "hộ chiếu",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Giấy tờ tùy thân cần thiết khi đi nước ngoài.",
+      "dialogue": [
+        {
+          "speaker": "旅行者",
+          "japanese": "パスポートを忘れないでください。",
+          "romaji": "Pasupooto o wasurenaide kudasai.",
+          "hiragana": "ぱすぽーとをわすれないでください。",
+          "english": "Please don't forget your passport.",
+          "vietnamese": "Đừng quên hộ chiếu nhé。"
+        }
+      ]
+    },
+    {
+      "id": "N5-17-012",
+      "japanese": "飛行機",
+      "romaji": "hikouki",
+      "hiragana": "ひこうき",
+      "katakana": "",
+      "kanji": "飛行機",
+      "english": "airplane",
+      "vietnamese": "máy bay",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Phương tiện thường dùng cho chuyến đi xa.",
+      "dialogue": [
+        {
+          "speaker": "ホテルの人",
+          "japanese": "明日の朝、飛行機に乗ります。",
+          "romaji": "Ashita no asa, hikouki ni norimasu.",
+          "hiragana": "あしたのあさ、ひこうきにのります。",
+          "english": "I'll board the plane tomorrow morning.",
+          "vietnamese": "Sáng mai tôi sẽ lên máy bay。"
+        }
+      ]
+    },
+    {
+      "id": "N5-17-013",
+      "japanese": "空港",
+      "romaji": "kuukou",
+      "hiragana": "くうこう",
+      "katakana": "",
+      "kanji": "空港",
+      "english": "airport",
+      "vietnamese": "sân bay",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Nơi máy bay khởi hành và đến.",
+      "dialogue": [
+        {
+          "speaker": "旅行者",
+          "japanese": "空港に二時間前に着きました。",
+          "romaji": "Kuukou ni nijikan-mae ni tsukimashita.",
+          "hiragana": "くうこうににじかんまえにつきました。",
+          "english": "I arrived at the airport two hours early.",
+          "vietnamese": "Tôi đã đến sân bay trước hai tiếng。"
+        }
+      ]
+    },
+    {
+      "id": "N5-17-014",
+      "japanese": "出発",
+      "romaji": "shuppatsu",
+      "hiragana": "しゅっぱつ",
+      "katakana": "",
+      "kanji": "出発",
+      "english": "departure",
+      "vietnamese": "khởi hành",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "出発する: khởi hành, xuất phát.",
+      "dialogue": [
+        {
+          "speaker": "ホテルの人",
+          "japanese": "バスは朝六時に出発します。",
+          "romaji": "Basu wa asa roku-ji ni shuppatsu shimasu.",
+          "hiragana": "ばすはあさろくじにしゅっぱつします。",
+          "english": "The bus departs at six in the morning.",
+          "vietnamese": "Xe buýt khởi hành lúc sáu giờ sáng。"
+        }
+      ]
+    },
+    {
+      "id": "N5-17-015",
+      "japanese": "到着",
+      "romaji": "touchaku",
+      "hiragana": "とうちゃく",
+      "katakana": "",
+      "kanji": "到着",
+      "english": "arrival",
+      "vietnamese": "đến nơi; sự đến",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "到着する: đến nơi.",
+      "dialogue": [
+        {
+          "speaker": "旅行者",
+          "japanese": "ホテルには午後四時に到着します。",
+          "romaji": "Hoteru ni wa gogo yo-ji ni touchaku shimasu.",
+          "hiragana": "ほてるにはごごよじにとうちゃくします。",
+          "english": "I'll arrive at the hotel at 4 p.m.",
+          "vietnamese": "Tôi sẽ đến khách sạn lúc 4 giờ chiều。"
+        }
+      ]
+    },
+    {
+      "id": "N5-17-016",
+      "japanese": "地図",
+      "romaji": "chizu",
+      "hiragana": "ちず",
+      "katakana": "",
+      "kanji": "地図",
+      "english": "map",
+      "vietnamese": "bản đồ",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Dùng để tìm đường và địa điểm du lịch.",
+      "dialogue": [
+        {
+          "speaker": "ホテルの人",
+          "japanese": "観光案内所で地図をもらいました。",
+          "romaji": "Kankou annaijo de chizu o moraimashita.",
+          "hiragana": "かんこうあんないじょでちずをもらいました。",
+          "english": "I got a map at the tourist information center.",
+          "vietnamese": "Tôi đã nhận bản đồ ở trung tâm thông tin du lịch。"
+        }
+      ]
+    },
+    {
+      "id": "N5-17-017",
+      "japanese": "写真",
+      "romaji": "shashin",
+      "hiragana": "しゃしん",
+      "katakana": "",
+      "kanji": "写真",
+      "english": "photograph; picture",
+      "vietnamese": "ảnh; bức ảnh",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "写真を撮る: chụp ảnh.",
+      "dialogue": [
+        {
+          "speaker": "旅行者",
+          "japanese": "海の前で家族の写真を撮りました。",
+          "romaji": "Umi no mae de kazoku no shashin o torimashita.",
+          "hiragana": "うみのまえでかぞくのしゃしんをとりました。",
+          "english": "I took a family photo in front of the sea.",
+          "vietnamese": "Tôi đã chụp ảnh gia đình trước biển。"
+        }
+      ]
+    },
+    {
+      "id": "N5-17-018",
+      "japanese": "お土産",
+      "romaji": "omiyage",
+      "hiragana": "おみやげ",
+      "katakana": "",
+      "kanji": "お土産",
+      "english": "souvenir; gift",
+      "vietnamese": "quà lưu niệm; quà đặc sản",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Quà mua về sau chuyến đi để tặng người khác.",
+      "dialogue": [
+        {
+          "speaker": "ホテルの人",
+          "japanese": "友達に京都のお土産を買いました。",
+          "romaji": "Tomodachi ni Kyouto no omiyage o kaimashita.",
+          "hiragana": "ともだちにきょうとのおみやげをかいました。",
+          "english": "I bought a souvenir from Kyoto for my friend.",
+          "vietnamese": "Tôi đã mua quà Kyoto cho bạn。"
+        }
+      ]
+    },
+    {
+      "id": "N5-17-019",
+      "japanese": "温泉",
+      "romaji": "onsen",
+      "hiragana": "おんせん",
+      "katakana": "",
+      "kanji": "温泉",
+      "english": "hot spring",
+      "vietnamese": "suối nước nóng",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Suối nước nóng tự nhiên, phổ biến trong du lịch Nhật.",
+      "dialogue": [
+        {
+          "speaker": "旅行者",
+          "japanese": "旅行の最後に温泉に入りました。",
+          "romaji": "Ryokou no saigo ni onsen ni hairimashita.",
+          "hiragana": "りょこうのさいごにおんせんにはいりました。",
+          "english": "I went to a hot spring at the end of the trip.",
+          "vietnamese": "Cuối chuyến du lịch tôi đã tắm suối nước nóng。"
+        }
+      ]
+    },
+    {
+      "id": "N5-17-020",
+      "japanese": "海",
+      "romaji": "umi",
+      "hiragana": "うみ",
+      "katakana": "",
+      "kanji": "海",
+      "english": "sea; ocean",
+      "vietnamese": "biển",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Địa điểm du lịch và nghỉ dưỡng phổ biến.",
+      "dialogue": [
+        {
+          "speaker": "ホテルの人",
+          "japanese": "夏休みに海へ行きたいです。",
+          "romaji": "Natsuyasumi ni umi e ikitai desu.",
+          "hiragana": "なつやすみにうみへいきたいです。",
+          "english": "I want to go to the sea during summer vacation.",
+          "vietnamese": "Tôi muốn đi biển vào kỳ nghỉ hè。"
+        }
+      ]
+    },
+    {
+      "id": "N5-17-021",
+      "japanese": "山",
+      "romaji": "yama",
+      "hiragana": "やま",
+      "katakana": "",
+      "kanji": "山",
+      "english": "mountain",
+      "vietnamese": "núi",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Địa điểm tham quan hoặc leo núi.",
+      "dialogue": [
+        {
+          "speaker": "旅行者",
+          "japanese": "日曜日に山を見に行きます。",
+          "romaji": "Nichiyoubi ni yama o mi ni ikimasu.",
+          "hiragana": "にちようびにやまをみにいきます。",
+          "english": "I'll go to see the mountains on Sunday.",
+          "vietnamese": "Chủ nhật tôi sẽ đi ngắm núi。"
+        }
+      ]
+    },
+    {
+      "id": "N5-17-022",
+      "japanese": "有名",
+      "romaji": "yuumei",
+      "hiragana": "ゆうめい",
+      "katakana": "",
+      "kanji": "有名",
+      "english": "famous",
+      "vietnamese": "nổi tiếng",
+      "word_type": "na-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "有名な場所: địa điểm nổi tiếng.",
+      "dialogue": [
+        {
+          "speaker": "ホテルの人",
+          "japanese": "この町は古いお寺で有名です。",
+          "romaji": "Kono machi wa furui otera de yuumei desu.",
+          "hiragana": "このまちはふるいおてらでゆうめいです。",
+          "english": "This town is famous for its old temples.",
+          "vietnamese": "Thị trấn này nổi tiếng với những ngôi chùa cổ。"
+        }
+      ]
+    },
+    {
+      "id": "N5-17-023",
+      "japanese": "楽しい",
+      "romaji": "tanoshii",
+      "hiragana": "たのしい",
+      "katakana": "",
+      "kanji": "楽しい",
+      "english": "fun; enjoyable",
+      "vietnamese": "vui; thú vị",
+      "word_type": "i-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "Miêu tả trải nghiệm hoặc hoạt động đem lại niềm vui.",
+      "dialogue": [
+        {
+          "speaker": "旅行者",
+          "japanese": "友達との旅行はとても楽しかったです。",
+          "romaji": "Tomodachi to no ryokou wa totemo tanoshikatta desu.",
+          "hiragana": "ともだちとのりょこうはとてもたのしかったです。",
+          "english": "The trip with my friends was a lot of fun.",
+          "vietnamese": "Chuyến đi cùng bạn bè rất vui。"
+        }
+      ]
+    },
+    {
+      "id": "N5-17-024",
+      "japanese": "便利",
+      "romaji": "benri",
+      "hiragana": "べんり",
+      "katakana": "",
+      "kanji": "便利",
+      "english": "convenient",
+      "vietnamese": "tiện lợi",
+      "word_type": "na-adjective",
+      "jlpt_level": "N5",
+      "usage_note": "便利なホテル: khách sạn thuận tiện.",
+      "dialogue": [
+        {
+          "speaker": "ホテルの人",
+          "japanese": "このホテルは駅に近くて便利です。",
+          "romaji": "Kono hoteru wa eki ni chikakute benri desu.",
+          "hiragana": "このほてるはえきにちかくてべんりです。",
+          "english": "This hotel is convenient because it's near the station.",
+          "vietnamese": "Khách sạn này thuận tiện vì gần nhà ga。"
+        }
+      ]
+    },
+    {
+      "id": "N5-17-025",
+      "japanese": "受付",
+      "romaji": "uketsuke",
+      "hiragana": "うけつけ",
+      "katakana": "",
+      "kanji": "受付",
+      "english": "reception; front desk",
+      "vietnamese": "quầy lễ tân",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Nơi tiếp nhận khách và hỗ trợ thủ tục tại khách sạn.",
+      "dialogue": [
+        {
+          "speaker": "旅行者",
+          "japanese": "受付で名前を言ってください。",
+          "romaji": "Uketsuke de namae o itte kudasai.",
+          "hiragana": "うけつけでなまえをいってください。",
+          "english": "Please give your name at the front desk.",
+          "vietnamese": "Vui lòng cho biết tên tại quầy lễ tân。"
+        }
+      ]
+    }
+  ]
+}

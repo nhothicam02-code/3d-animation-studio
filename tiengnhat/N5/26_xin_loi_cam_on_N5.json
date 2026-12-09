@@ -1,0 +1,784 @@
+{
+  "topic_number": 26,
+  "topic": "Xin lỗi và cảm ơn",
+  "topic_slug": "xin_loi_cam_on",
+  "jlpt_level": "N5",
+  "vocabulary_count": 25,
+  "vocabulary": [
+    {
+      "id": "N5-26-001",
+      "japanese": "謝る",
+      "romaji": "ayamaru",
+      "hiragana": "あやまる",
+      "katakana": "アヤマル",
+      "kanji": "謝る",
+      "english": "to apologize",
+      "vietnamese": "xin lỗi",
+      "word_type": "daijoubu desu yo",
+      "jlpt_level": "N5",
+      "usage_note": "だいじょうぶですよ",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "verb",
+          "romaji": "謝る là động từ diễn tả hành động xin lỗi.",
+          "hiragana": "verb",
+          "english": "遅れてすみません。",
+          "vietnamese": "okurete sumimasen"
+        },
+        {
+          "speaker": "B",
+          "japanese": "おくれてすみません",
+          "romaji": "I'm sorry I'm late.",
+          "hiragana": "おくれてすみません",
+          "english": "Xin lỗi vì tôi đến muộn.",
+          "vietnamese": "大丈夫ですよ。"
+        }
+      ]
+    },
+    {
+      "id": "N5-26-002",
+      "japanese": "謝罪",
+      "romaji": "shazai",
+      "hiragana": "しゃざい",
+      "katakana": "シャザイ",
+      "kanji": "謝罪",
+      "english": "apology",
+      "vietnamese": "lời xin lỗi; sự xin lỗi",
+      "word_type": "wakarimashita",
+      "jlpt_level": "N5",
+      "usage_note": "わかりました",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "noun",
+          "romaji": "謝罪する là xin lỗi một cách trang trọng.",
+          "hiragana": "noun",
+          "english": "先ほどのことを謝罪します。",
+          "vietnamese": "sakihodo no koto o shazai shimasu"
+        },
+        {
+          "speaker": "B",
+          "japanese": "さきほどのことをしゃざいします",
+          "romaji": "I apologize for what happened earlier.",
+          "hiragana": "さきほどのことをしゃざいします",
+          "english": "Tôi xin lỗi về chuyện vừa rồi.",
+          "vietnamese": "わかりました。"
+        }
+      ]
+    },
+    {
+      "id": "N5-26-003",
+      "japanese": "ごめんなさい",
+      "romaji": "gomen nasai",
+      "hiragana": "ごめんなさい",
+      "katakana": "ゴメンナサイ",
+      "kanji": "ごめんなさい",
+      "english": "I'm sorry",
+      "vietnamese": "xin lỗi",
+      "word_type": "ii desu yo",
+      "jlpt_level": "N5",
+      "usage_note": "いいですよ",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "expression",
+          "romaji": "Cách xin lỗi thông dụng, thân mật hơn 申し訳ありません.",
+          "hiragana": "expression",
+          "english": "ごめんなさい、忘れました。",
+          "vietnamese": "gomen nasai wasuremashita"
+        },
+        {
+          "speaker": "B",
+          "japanese": "ごめんなさい、わすれました",
+          "romaji": "I'm sorry, I forgot.",
+          "hiragana": "ごめんなさい、わすれました",
+          "english": "Xin lỗi, tôi quên mất.",
+          "vietnamese": "いいですよ。"
+        }
+      ]
+    },
+    {
+      "id": "N5-26-004",
+      "japanese": "すみません",
+      "romaji": "sumimasen",
+      "hiragana": "すみません",
+      "katakana": "スミマセン",
+      "kanji": "すみません",
+      "english": "excuse me; I'm sorry",
+      "vietnamese": "xin lỗi; làm phiền",
+      "word_type": "hai achira desu",
+      "jlpt_level": "N5",
+      "usage_note": "はい、あちらです",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "expression",
+          "romaji": "Dùng để xin lỗi, gọi người khác hoặc cảm ơn nhẹ trong một số tình huống.",
+          "hiragana": "expression",
+          "english": "すみません、道を教えてください。",
+          "vietnamese": "sumimasen michi o oshiete kudasai"
+        },
+        {
+          "speaker": "B",
+          "japanese": "すみません、みちをおしえてください",
+          "romaji": "Excuse me, please tell me the way.",
+          "hiragana": "すみません、みちをおしえてください",
+          "english": "Xin lỗi, hãy chỉ đường giúp tôi.",
+          "vietnamese": "はい、あちらです。"
+        }
+      ]
+    },
+    {
+      "id": "N5-26-005",
+      "japanese": "申し訳ない",
+      "romaji": "moushiwake nai",
+      "hiragana": "もうしわけない",
+      "katakana": "モウシワケナイ",
+      "kanji": "申し訳ない",
+      "english": "inexcusable; very sorry",
+      "vietnamese": "thật đáng xin lỗi",
+      "word_type": "ki ni shinaide kudasai",
+      "jlpt_level": "N5",
+      "usage_note": "きにしないでください",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "expression",
+          "romaji": "申し訳ありません là dạng lịch sự thường dùng; 申し訳ない là dạng ngắn hơn.",
+          "hiragana": "expression",
+          "english": "ご迷惑をかけて申し訳ありません。",
+          "vietnamese": "gomeiwaku o kakete moushiwake arimasen"
+        },
+        {
+          "speaker": "B",
+          "japanese": "ごめいわくをかけてもうしわけありません",
+          "romaji": "I'm sorry for causing you trouble.",
+          "hiragana": "ごめいわくをかけてもうしわけありません",
+          "english": "Tôi xin lỗi vì đã gây phiền phức.",
+          "vietnamese": "気にしないでください。"
+        }
+      ]
+    },
+    {
+      "id": "N5-26-006",
+      "japanese": "ありがとう",
+      "romaji": "arigatou",
+      "hiragana": "ありがとう",
+      "katakana": "アリガトウ",
+      "kanji": "ありがとう",
+      "english": "thank you",
+      "vietnamese": "cảm ơn",
+      "word_type": "dou itashimashite",
+      "jlpt_level": "N5",
+      "usage_note": "どういたしまして",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "expression",
+          "romaji": "Cách cảm ơn thân mật; dùng ありがとうございます trong tình huống lịch sự.",
+          "hiragana": "expression",
+          "english": "手伝ってくれてありがとう。",
+          "vietnamese": "tetsudatte kurete arigatou"
+        },
+        {
+          "speaker": "B",
+          "japanese": "てつだってくれてありがとう",
+          "romaji": "Thank you for helping me.",
+          "hiragana": "てつだってくれてありがとう",
+          "english": "Cảm ơn bạn đã giúp tôi.",
+          "vietnamese": "どういたしまして。"
+        }
+      ]
+    },
+    {
+      "id": "N5-26-007",
+      "japanese": "ありがとうございます",
+      "romaji": "arigatou gozaimasu",
+      "hiragana": "ありがとうございます",
+      "katakana": "アリガトウゴザイマス",
+      "kanji": "ありがとうございます",
+      "english": "thank you (polite)",
+      "vietnamese": "xin cảm ơn",
+      "word_type": "dou itashimashite",
+      "jlpt_level": "N5",
+      "usage_note": "どういたしまして",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "expression",
+          "romaji": "Cách cảm ơn lịch sự, dùng rộng rãi trong giao tiếp.",
+          "hiragana": "expression",
+          "english": "プレゼントをありがとうございます。",
+          "vietnamese": "purezento o arigatou gozaimasu"
+        },
+        {
+          "speaker": "B",
+          "japanese": "ぷれぜんとをありがとうございます",
+          "romaji": "Thank you for the present.",
+          "hiragana": "ぷれぜんとをありがとうございます",
+          "english": "Cảm ơn bạn vì món quà.",
+          "vietnamese": "どういたしまして。"
+        }
+      ]
+    },
+    {
+      "id": "N5-26-008",
+      "japanese": "どうも",
+      "romaji": "doumo",
+      "hiragana": "どうも",
+      "katakana": "ドウモ",
+      "kanji": "どうも",
+      "english": "thanks; very",
+      "vietnamese": "cảm ơn; rất",
+      "word_type": "yokatta desu",
+      "jlpt_level": "N5",
+      "usage_note": "よかったです",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "expression",
+          "romaji": "どうも có thể là lời cảm ơn ngắn, thân mật.",
+          "hiragana": "expression",
+          "english": "どうも、助かりました。",
+          "vietnamese": "doumo tasukarimashita"
+        },
+        {
+          "speaker": "B",
+          "japanese": "どうも、たすかりました",
+          "romaji": "Thanks, that was a great help.",
+          "hiragana": "どうも、たすかりました",
+          "english": "Cảm ơn, bạn đã giúp tôi rất nhiều.",
+          "vietnamese": "よかったです。"
+        }
+      ]
+    },
+    {
+      "id": "N5-26-009",
+      "japanese": "どういたしまして",
+      "romaji": "dou itashimashite",
+      "hiragana": "どういたしまして",
+      "katakana": "ドウイタシマシテ",
+      "kanji": "どういたしまして",
+      "english": "you're welcome",
+      "vietnamese": "không có gì",
+      "word_type": "dou itashimashite",
+      "jlpt_level": "N5",
+      "usage_note": "どういたしまして",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "expression",
+          "romaji": "Đáp lại lời cảm ơn; trong hội thoại thân mật cũng có thể nói いいえ。",
+          "hiragana": "expression",
+          "english": "ありがとうございました。",
+          "vietnamese": "arigatou gozaimashita"
+        },
+        {
+          "speaker": "B",
+          "japanese": "ありがとうございました",
+          "romaji": "Thank you very much.",
+          "hiragana": "ありがとうございました",
+          "english": "Cảm ơn bạn rất nhiều.",
+          "vietnamese": "どういたしまして。"
+        }
+      ]
+    },
+    {
+      "id": "N5-26-010",
+      "japanese": "お礼",
+      "romaji": "orei",
+      "hiragana": "おれい",
+      "katakana": "オレイ",
+      "kanji": "お礼",
+      "english": "thanks; expression of gratitude",
+      "vietnamese": "lời cảm ơn; sự biết ơn",
+      "word_type": "sore wa yokatta desu ne",
+      "jlpt_level": "N5",
+      "usage_note": "それはよかったですね",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "noun",
+          "romaji": "お礼を言う nghĩa là nói lời cảm ơn.",
+          "hiragana": "noun",
+          "english": "先生にお礼を言いました。",
+          "vietnamese": "sensei ni orei o iimashita"
+        },
+        {
+          "speaker": "B",
+          "japanese": "せんせいにおれいをいいました",
+          "romaji": "I thanked the teacher.",
+          "hiragana": "せんせいにおれいをいいました",
+          "english": "Tôi đã cảm ơn thầy/cô.",
+          "vietnamese": "それはよかったですね。"
+        }
+      ]
+    },
+    {
+      "id": "N5-26-011",
+      "japanese": "感謝",
+      "romaji": "kansha",
+      "hiragana": "かんしゃ",
+      "katakana": "カンシャ",
+      "kanji": "感謝",
+      "english": "gratitude; appreciation",
+      "vietnamese": "lòng biết ơn",
+      "word_type": "kochira koso",
+      "jlpt_level": "N5",
+      "usage_note": "こちらこそ",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "noun",
+          "romaji": "感謝しています là cách diễn đạt trang trọng về lòng biết ơn.",
+          "hiragana": "noun",
+          "english": "いつも感謝しています。",
+          "vietnamese": "itsumo kansha shite imasu"
+        },
+        {
+          "speaker": "B",
+          "japanese": "いつもかんしゃしています",
+          "romaji": "I'm always grateful.",
+          "hiragana": "いつもかんしゃしています",
+          "english": "Tôi luôn biết ơn bạn.",
+          "vietnamese": "こちらこそ。"
+        }
+      ]
+    },
+    {
+      "id": "N5-26-012",
+      "japanese": "助かる",
+      "romaji": "tasukaru",
+      "hiragana": "たすかる",
+      "katakana": "タスカル",
+      "kanji": "助かる",
+      "english": "to be helped; be saved",
+      "vietnamese": "được giúp đỡ; thoát nạn",
+      "word_type": "itsudemo itte kudasai",
+      "jlpt_level": "N5",
+      "usage_note": "いつでもいってください",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "verb",
+          "romaji": "助かりました là lời cảm ơn khi được giúp đỡ.",
+          "hiragana": "verb",
+          "english": "荷物を持ってくれて助かりました。",
+          "vietnamese": "nimotsu o motte kurete tasukarimashita"
+        },
+        {
+          "speaker": "B",
+          "japanese": "にもつをもってくれてたすかりました",
+          "romaji": "It really helped that you carried my bags.",
+          "hiragana": "にもつをもってくれてたすかりました",
+          "english": "Bạn xách hành lý giúp tôi, thật cảm ơn.",
+          "vietnamese": "いつでも言ってください。"
+        }
+      ]
+    },
+    {
+      "id": "N5-26-013",
+      "japanese": "悪い",
+      "romaji": "warui",
+      "hiragana": "わるい",
+      "katakana": "ワルイ",
+      "kanji": "悪い",
+      "english": "bad; sorry",
+      "vietnamese": "xấu; có lỗi",
+      "word_type": "zenzen ii yo",
+      "jlpt_level": "N5",
+      "usage_note": "ぜんぜんいいよ",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "い-adjective",
+          "romaji": "悪いね là cách xin lỗi hoặc cảm ơn thân mật vì đã làm phiền.",
+          "hiragana": "い-adjective",
+          "english": "待たせて悪いね。",
+          "vietnamese": "matasete warui ne"
+        },
+        {
+          "speaker": "B",
+          "japanese": "またせてわるいね",
+          "romaji": "Sorry to keep you waiting.",
+          "hiragana": "またせてわるいね",
+          "english": "Xin lỗi đã để bạn chờ.",
+          "vietnamese": "全然いいよ。"
+        }
+      ]
+    },
+    {
+      "id": "N5-26-014",
+      "japanese": "失礼",
+      "romaji": "shitsurei",
+      "hiragana": "しつれい",
+      "katakana": "シツレイ",
+      "kanji": "失礼",
+      "english": "rudeness; excuse",
+      "vietnamese": "thất lễ; xin phép",
+      "word_type": "ki ni shinaide kudasai",
+      "jlpt_level": "N5",
+      "usage_note": "きにしないでください",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "noun",
+          "romaji": "失礼しました dùng để xin lỗi vì hành động hoặc lời nói thất lễ.",
+          "hiragana": "noun",
+          "english": "先ほどは失礼しました。",
+          "vietnamese": "sakihodo wa shitsurei shimashita"
+        },
+        {
+          "speaker": "B",
+          "japanese": "さきほどはしつれいしました",
+          "romaji": "I'm sorry for my earlier behavior.",
+          "hiragana": "さきほどはしつれいしました",
+          "english": "Xin lỗi vì hành động lúc nãy.",
+          "vietnamese": "気にしないでください。"
+        }
+      ]
+    },
+    {
+      "id": "N5-26-015",
+      "japanese": "気にする",
+      "romaji": "ki ni suru",
+      "hiragana": "きにする",
+      "katakana": "キニスル",
+      "kanji": "気にする",
+      "english": "to worry about; mind",
+      "vietnamese": "bận tâm; để ý",
+      "word_type": "ki ni shinaide kudasai",
+      "jlpt_level": "N5",
+      "usage_note": "きにしないでください",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "verb",
+          "romaji": "気にしないでください là lời trấn an: đừng bận tâm.",
+          "hiragana": "verb",
+          "english": "本当にすみません。",
+          "vietnamese": "hontou ni sumimasen"
+        },
+        {
+          "speaker": "B",
+          "japanese": "ほんとうにすみません",
+          "romaji": "I'm really sorry.",
+          "hiragana": "ほんとうにすみません",
+          "english": "Tôi thật sự xin lỗi.",
+          "vietnamese": "気にしないでください。"
+        }
+      ]
+    },
+    {
+      "id": "N5-26-016",
+      "japanese": "忘れる",
+      "romaji": "wasureru",
+      "hiragana": "わすれる",
+      "katakana": "ワスレル",
+      "kanji": "忘れる",
+      "english": "to forget",
+      "vietnamese": "quên",
+      "word_type": "tsugi wa wasurenaide ne",
+      "jlpt_level": "N5",
+      "usage_note": "つぎはわすれないでね",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "verb",
+          "romaji": "Dùng để nói lý do xin lỗi khi quên việc gì.",
+          "hiragana": "verb",
+          "english": "約束を忘れてごめんなさい。",
+          "vietnamese": "yakusoku o wasurete gomen nasai"
+        },
+        {
+          "speaker": "B",
+          "japanese": "やくそくをわすれてごめんなさい",
+          "romaji": "I'm sorry I forgot our promise.",
+          "hiragana": "やくそくをわすれてごめんなさい",
+          "english": "Xin lỗi vì tôi đã quên lời hứa.",
+          "vietnamese": "次は忘れないでね。"
+        }
+      ]
+    },
+    {
+      "id": "N5-26-017",
+      "japanese": "遅れる",
+      "romaji": "okureru",
+      "hiragana": "おくれる",
+      "katakana": "オクレル",
+      "kanji": "遅れる",
+      "english": "to be late",
+      "vietnamese": "đến muộn; chậm trễ",
+      "word_type": "mada hajimatte imasen yo",
+      "jlpt_level": "N5",
+      "usage_note": "まだはじまっていませんよ",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "verb",
+          "romaji": "遅れてすみません là lời xin lỗi khi đến trễ.",
+          "hiragana": "verb",
+          "english": "会議に遅れてすみません。",
+          "vietnamese": "kaigi ni okurete sumimasen"
+        },
+        {
+          "speaker": "B",
+          "japanese": "かいぎにおくれてすみません",
+          "romaji": "I'm sorry I'm late for the meeting.",
+          "hiragana": "かいぎにおくれてすみません",
+          "english": "Xin lỗi vì tôi đến muộn cuộc họp.",
+          "vietnamese": "まだ始まっていませんよ。"
+        }
+      ]
+    },
+    {
+      "id": "N5-26-018",
+      "japanese": "迷惑",
+      "romaji": "meiwaku",
+      "hiragana": "めいわく",
+      "katakana": "メイワク",
+      "kanji": "迷惑",
+      "english": "trouble; inconvenience",
+      "vietnamese": "phiền toái; sự làm phiền",
+      "word_type": "daijoubu desu",
+      "jlpt_level": "N5",
+      "usage_note": "だいじょうぶです",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "noun",
+          "romaji": "迷惑をかける là gây phiền phức cho người khác.",
+          "hiragana": "noun",
+          "english": "ご迷惑をかけてすみません。",
+          "vietnamese": "gomeiwaku o kakete sumimasen"
+        },
+        {
+          "speaker": "B",
+          "japanese": "ごめいわくをかけてすみません",
+          "romaji": "I'm sorry for causing you trouble.",
+          "hiragana": "ごめいわくをかけてすみません",
+          "english": "Xin lỗi vì đã gây phiền cho bạn.",
+          "vietnamese": "大丈夫です。"
+        }
+      ]
+    },
+    {
+      "id": "N5-26-019",
+      "japanese": "間違い",
+      "romaji": "machigai",
+      "hiragana": "まちがい",
+      "katakana": "マチガイ",
+      "kanji": "間違い",
+      "english": "mistake",
+      "vietnamese": "lỗi; sai sót",
+      "word_type": "sugu naoshimasu",
+      "jlpt_level": "N5",
+      "usage_note": "すぐなおします",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "noun",
+          "romaji": "間違いがありました là cách thừa nhận có lỗi.",
+          "hiragana": "noun",
+          "english": "名前に間違いがありました。",
+          "vietnamese": "namae ni machigai ga arimashita"
+        },
+        {
+          "speaker": "B",
+          "japanese": "なまえにまちがいがありました",
+          "romaji": "There was a mistake in the name.",
+          "hiragana": "なまえにまちがいがありました",
+          "english": "Tên đã bị ghi sai.",
+          "vietnamese": "すぐ直します。"
+        }
+      ]
+    },
+    {
+      "id": "N5-26-020",
+      "japanese": "直す",
+      "romaji": "naosu",
+      "hiragana": "なおす",
+      "katakana": "ナオス",
+      "kanji": "直す",
+      "english": "to fix; correct",
+      "vietnamese": "sửa; chỉnh lại",
+      "word_type": "dou itashimashite",
+      "jlpt_level": "N5",
+      "usage_note": "どういたしまして",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "verb",
+          "romaji": "間違いを直す nghĩa là sửa lỗi.",
+          "hiragana": "verb",
+          "english": "間違いを直してくれてありがとう。",
+          "vietnamese": "machigai o naoshite kurete arigatou"
+        },
+        {
+          "speaker": "B",
+          "japanese": "まちがいをなおしてくれてありがとう",
+          "romaji": "Thank you for correcting the mistake.",
+          "hiragana": "まちがいをなおしてくれてありがとう",
+          "english": "Cảm ơn bạn đã sửa lỗi.",
+          "vietnamese": "どういたしまして。"
+        }
+      ]
+    },
+    {
+      "id": "N5-26-021",
+      "japanese": "親切",
+      "romaji": "shinsetsu",
+      "hiragana": "しんせつ",
+      "katakana": "シンセツ",
+      "kanji": "親切",
+      "english": "kind; kindness",
+      "vietnamese": "tốt bụng; sự tử tế",
+      "word_type": "kochira koso arigatou",
+      "jlpt_level": "N5",
+      "usage_note": "こちらこそありがとう",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "な-adjective",
+          "romaji": "親切にしてくれてありがとう là cảm ơn vì sự tử tế.",
+          "hiragana": "な-adjective",
+          "english": "親切にしてくれてありがとう。",
+          "vietnamese": "shinsetsu ni shite kurete arigatou"
+        },
+        {
+          "speaker": "B",
+          "japanese": "しんせつにしてくれてありがとう",
+          "romaji": "Thank you for being kind to me.",
+          "hiragana": "しんせつにしてくれてありがとう",
+          "english": "Cảm ơn bạn đã tốt bụng với tôi.",
+          "vietnamese": "こちらこそありがとう。"
+        }
+      ]
+    },
+    {
+      "id": "N5-26-022",
+      "japanese": "おかげ",
+      "romaji": "okage",
+      "hiragana": "おかげ",
+      "katakana": "オカゲ",
+      "kanji": "おかげ",
+      "english": "thanks to; owing to",
+      "vietnamese": "nhờ có; nhờ vào",
+      "word_type": "yokatta desu ne",
+      "jlpt_level": "N5",
+      "usage_note": "よかったですね",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "noun",
+          "romaji": "おかげで diễn tả kết quả tốt nhờ ai hoặc điều gì.",
+          "hiragana": "noun",
+          "english": "あなたのおかげでできました。",
+          "vietnamese": "anata no okage de dekimashita"
+        },
+        {
+          "speaker": "B",
+          "japanese": "あなたのおかげでできました",
+          "romaji": "I was able to do it thanks to you.",
+          "hiragana": "あなたのおかげでできました",
+          "english": "Nhờ có bạn mà tôi đã làm được.",
+          "vietnamese": "よかったですね。"
+        }
+      ]
+    },
+    {
+      "id": "N5-26-023",
+      "japanese": "本当に",
+      "romaji": "hontou ni",
+      "hiragana": "ほんとうに",
+      "katakana": "ホントウニ",
+      "kanji": "本当に",
+      "english": "really; truly",
+      "vietnamese": "thật sự; thực sự",
+      "word_type": "iie tondemonai desu",
+      "jlpt_level": "N5",
+      "usage_note": "いいえ、とんでもないです",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "adverb",
+          "romaji": "本当にありがとうございます nhấn mạnh lời cảm ơn.",
+          "hiragana": "adverb",
+          "english": "本当にありがとうございます。",
+          "vietnamese": "hontou ni arigatou gozaimasu"
+        },
+        {
+          "speaker": "B",
+          "japanese": "ほんとうにありがとうございます",
+          "romaji": "Thank you very much indeed.",
+          "hiragana": "ほんとうにありがとうございます",
+          "english": "Thật sự cảm ơn bạn rất nhiều.",
+          "vietnamese": "いいえ、とんでもないです。"
+        }
+      ]
+    },
+    {
+      "id": "N5-26-024",
+      "japanese": "とんでもない",
+      "romaji": "tondemonai",
+      "hiragana": "とんでもない",
+      "katakana": "トンデモナイ",
+      "kanji": "とんでもない",
+      "english": "not at all; certainly not",
+      "vietnamese": "không có gì; đâu có",
+      "word_type": "tondemonai desu",
+      "jlpt_level": "N5",
+      "usage_note": "とんでもないです",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "い-adjective",
+          "romaji": "とんでもないです là cách đáp khiêm nhường trước lời cảm ơn hoặc khen.",
+          "hiragana": "い-adjective",
+          "english": "助けてくれてありがとうございました。",
+          "vietnamese": "tasukete kurete arigatou gozaimashita"
+        },
+        {
+          "speaker": "B",
+          "japanese": "たすけてくれてありがとうございました",
+          "romaji": "Thank you for helping me.",
+          "hiragana": "たすけてくれてありがとうございました",
+          "english": "Cảm ơn bạn đã giúp tôi.",
+          "vietnamese": "とんでもないです。"
+        }
+      ]
+    },
+    {
+      "id": "N5-26-025",
+      "japanese": "お世話",
+      "romaji": "osewa",
+      "hiragana": "おせわ",
+      "katakana": "オセワ",
+      "kanji": "お世話",
+      "english": "care; assistance",
+      "vietnamese": "sự giúp đỡ; chăm sóc",
+      "word_type": "kochira koso arigatou gozaimashita",
+      "jlpt_level": "N5",
+      "usage_note": "こちらこそ、ありがとうございました",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "noun",
+          "romaji": "お世話になりました là lời cảm ơn vì đã nhận được sự giúp đỡ.",
+          "hiragana": "noun",
+          "english": "いろいろお世話になりました。",
+          "vietnamese": "iroiro osewa ni narimashita"
+        },
+        {
+          "speaker": "B",
+          "japanese": "いろいろおせわになりました",
+          "romaji": "Thank you for all your help.",
+          "hiragana": "いろいろおせわになりました",
+          "english": "Cảm ơn bạn vì đã giúp đỡ tôi rất nhiều.",
+          "vietnamese": "こちらこそ、ありがとうございました。"
+        }
+      ]
+    }
+  ]
+}

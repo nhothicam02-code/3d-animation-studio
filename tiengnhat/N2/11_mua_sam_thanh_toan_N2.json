@@ -1,0 +1,577 @@
+[
+  {
+    "id": "N2-11-001",
+    "japanese": "販売",
+    "romaji": "hanbai",
+    "hiragana": "はんばい",
+    "katakana": "ハンバイ",
+    "kanji": "販売",
+    "english": "sales",
+    "vietnamese": "việc bán hàng",
+    "word_type": "Danh từ・Động từする",
+    "jlpt_level": "N2",
+    "usage_note": "この店では地元の商品を販売しています。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "こちらの商品は販売されていますか。",
+        "romaji": "Kochira no shouhin wa hanbai sarete imasu ka.",
+        "hiragana": "こちらのしょうひんははんばいされていますか。",
+        "english": "Is this product available for sale?",
+        "vietnamese": "Sản phẩm này hiện có được bán không?"
+      }
+    ]
+  },
+  {
+    "id": "N2-11-002",
+    "japanese": "購入",
+    "romaji": "kounyuu",
+    "hiragana": "こうにゅう",
+    "katakana": "コウニュウ",
+    "kanji": "購入",
+    "english": "purchase",
+    "vietnamese": "việc mua",
+    "word_type": "Danh từ・Động từする",
+    "jlpt_level": "N2",
+    "usage_note": "購入する前に保証内容を確認してください。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "この商品をオンラインで購入しました。",
+        "romaji": "Kono shouhin o onrain de kounyuu shimashita.",
+        "hiragana": "このしょうひんをおんらいんでこうにゅうしました。",
+        "english": "I purchased this product online.",
+        "vietnamese": "Tôi đã mua sản phẩm này qua mạng."
+      }
+    ]
+  },
+  {
+    "id": "N2-11-003",
+    "japanese": "支払い",
+    "romaji": "shiharai",
+    "hiragana": "しはらい",
+    "katakana": "シハライ",
+    "kanji": "支払い",
+    "english": "payment",
+    "vietnamese": "việc thanh toán",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "支払いは現金とカードから選べます。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "支払いは別々にできますか。",
+        "romaji": "Shiharai wa betsubetsu ni dekimasu ka.",
+        "hiragana": "しはらいはべつべつにできますか。",
+        "english": "Can we pay separately?",
+        "vietnamese": "Chúng tôi có thể thanh toán riêng được không?"
+      }
+    ]
+  },
+  {
+    "id": "N2-11-004",
+    "japanese": "現金",
+    "romaji": "genkin",
+    "hiragana": "げんきん",
+    "katakana": "ゲンキン",
+    "kanji": "現金",
+    "english": "cash",
+    "vietnamese": "tiền mặt",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "現金で支払う場合はレジでお知らせください。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "現金でも大丈夫ですか。",
+        "romaji": "Genkin demo daijoubu desu ka.",
+        "hiragana": "げんきんでもだいじょうぶですか。",
+        "english": "Is cash also acceptable?",
+        "vietnamese": "Thanh toán bằng tiền mặt có được không?"
+      }
+    ]
+  },
+  {
+    "id": "N2-11-005",
+    "japanese": "小銭",
+    "romaji": "kozeni",
+    "hiragana": "こぜに",
+    "katakana": "コゼニ",
+    "kanji": "小銭",
+    "english": "coins; small change",
+    "vietnamese": "tiền lẻ",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "小銭が足りないので両替してもらいました。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "小銭を使ってもいいですか。",
+        "romaji": "Kozeni o tsukatte mo ii desu ka.",
+        "hiragana": "こぜにをつかってもいいですか。",
+        "english": "May I use coins?",
+        "vietnamese": "Tôi dùng tiền xu được không?"
+      }
+    ]
+  },
+  {
+    "id": "N2-11-006",
+    "japanese": "お釣り",
+    "romaji": "otsuri",
+    "hiragana": "おつり",
+    "katakana": "オツリ",
+    "kanji": "お釣り",
+    "english": "change (money returned)",
+    "vietnamese": "tiền thối lại",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "お釣りを受け取ったら金額を確認しましょう。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "お釣りをいただいていません。",
+        "romaji": "Otsuri o itadaite imasen.",
+        "hiragana": "おつりをいただいていません。",
+        "english": "I haven't received my change.",
+        "vietnamese": "Tôi chưa nhận được tiền thối lại."
+      }
+    ]
+  },
+  {
+    "id": "N2-11-007",
+    "japanese": "釣り銭",
+    "romaji": "tsurisen",
+    "hiragana": "つりせん",
+    "katakana": "ツリセン",
+    "kanji": "釣り銭",
+    "english": "change; cash float",
+    "vietnamese": "tiền thối",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "レジの釣り銭を十分に用意しておきます。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "釣り銭が不足しています。",
+        "romaji": "Tsurisen ga fusoku shite imasu.",
+        "hiragana": "つりせんがふそくしています。",
+        "english": "We are short of change.",
+        "vietnamese": "Chúng tôi đang thiếu tiền lẻ để thối."
+      }
+    ]
+  },
+  {
+    "id": "N2-11-008",
+    "japanese": "代金",
+    "romaji": "daikin",
+    "hiragana": "だいきん",
+    "katakana": "ダイキン",
+    "kanji": "代金",
+    "english": "price; payment for goods",
+    "vietnamese": "tiền hàng",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "商品を受け取るときに代金を支払います。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "代金は先に払う必要がありますか。",
+        "romaji": "Daikin wa saki ni harau hitsuyou ga arimasu ka.",
+        "hiragana": "だいきんはさきにはらうひつようがありますか。",
+        "english": "Do I need to pay for the goods in advance?",
+        "vietnamese": "Tôi có cần thanh toán tiền hàng trước không?"
+      }
+    ]
+  },
+  {
+    "id": "N2-11-009",
+    "japanese": "税込み",
+    "romaji": "zeikomi",
+    "hiragana": "ぜいこみ",
+    "katakana": "ゼイコミ",
+    "kanji": "税込み",
+    "english": "tax included",
+    "vietnamese": "đã bao gồm thuế",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "表示価格は税込みの金額です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "この値段は税込みですか。",
+        "romaji": "Kono nedan wa zeikomi desu ka.",
+        "hiragana": "このねだんはぜいこみですか。",
+        "english": "Does this price include tax?",
+        "vietnamese": "Giá này đã bao gồm thuế chưa?"
+      }
+    ]
+  },
+  {
+    "id": "N2-11-010",
+    "japanese": "税抜き",
+    "romaji": "zeinuki",
+    "hiragana": "ぜいぬき",
+    "katakana": "ゼイヌキ",
+    "kanji": "税抜き",
+    "english": "tax excluded",
+    "vietnamese": "chưa bao gồm thuế",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "税抜き価格の横に消費税が表示されています。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "税抜きだといくらになりますか。",
+        "romaji": "Zeinuki da to ikura ni narimasu ka.",
+        "hiragana": "ぜいぬきだといくらになりますか。",
+        "english": "How much is it before tax?",
+        "vietnamese": "Nếu chưa tính thuế thì giá là bao nhiêu?"
+      }
+    ]
+  },
+  {
+    "id": "N2-11-011",
+    "japanese": "割引",
+    "romaji": "waribiki",
+    "hiragana": "わりびき",
+    "katakana": "ワリビキ",
+    "kanji": "割引",
+    "english": "discount",
+    "vietnamese": "giảm giá",
+    "word_type": "Danh từ・Động từする",
+    "jlpt_level": "N2",
+    "usage_note": "会員になると商品が五パーセント割引になります。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "学生割引は利用できますか。",
+        "romaji": "Gakusei waribiki wa riyou dekimasu ka.",
+        "hiragana": "がくせいわりびきはりようできますか。",
+        "english": "Can I use the student discount?",
+        "vietnamese": "Tôi có thể sử dụng ưu đãi sinh viên không?"
+      }
+    ]
+  },
+  {
+    "id": "N2-11-012",
+    "japanese": "値引き",
+    "romaji": "nebiki",
+    "hiragana": "ねびき",
+    "katakana": "ネビキ",
+    "kanji": "値引き",
+    "english": "price reduction; markdown",
+    "vietnamese": "giảm giá trực tiếp",
+    "word_type": "Danh từ・Động từする",
+    "jlpt_level": "N2",
+    "usage_note": "まとめて買うと値引きしてもらえることがあります。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "少し値引きしていただけませんか。",
+        "romaji": "Sukoshi nebiki shite itadakemasen ka.",
+        "hiragana": "すこしねびきしていただけませんか。",
+        "english": "Could you lower the price a little?",
+        "vietnamese": "Bạn có thể giảm giá một chút được không?"
+      }
+    ]
+  },
+  {
+    "id": "N2-11-013",
+    "japanese": "特売",
+    "romaji": "tokubai",
+    "hiragana": "とくばい",
+    "katakana": "トクバイ",
+    "kanji": "特売",
+    "english": "special sale",
+    "vietnamese": "đợt bán giá đặc biệt",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "週末には野菜の特売が行われます。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "今日は卵が特売になっています。",
+        "romaji": "Kyou wa tamago ga tokubai ni natte imasu.",
+        "hiragana": "きょうはたまごがとくばいになっています。",
+        "english": "Eggs are on special today.",
+        "vietnamese": "Hôm nay trứng đang được bán giá đặc biệt."
+      }
+    ]
+  },
+  {
+    "id": "N2-11-014",
+    "japanese": "割引券",
+    "romaji": "waribikiken",
+    "hiragana": "わりびきけん",
+    "katakana": "ワリビキケン",
+    "kanji": "割引券",
+    "english": "discount coupon",
+    "vietnamese": "phiếu giảm giá",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "割引券は会計の前に店員へ渡してください。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "この割引券はいつまで使えますか。",
+        "romaji": "Kono waribikiken wa itsu made tsukaemasu ka.",
+        "hiragana": "このわりびきけんはいつまでつかえますか。",
+        "english": "Until when can I use this coupon?",
+        "vietnamese": "Phiếu giảm giá này dùng được đến khi nào?"
+      }
+    ]
+  },
+  {
+    "id": "N2-11-015",
+    "japanese": "返品",
+    "romaji": "henpin",
+    "hiragana": "へんぴん",
+    "katakana": "ヘンピン",
+    "kanji": "返品",
+    "english": "return of goods",
+    "vietnamese": "trả hàng",
+    "word_type": "Danh từ・Động từする",
+    "jlpt_level": "N2",
+    "usage_note": "開封後は返品できない場合があります。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "サイズが合わないので返品したいです。",
+        "romaji": "Saizu ga awanai node henpin shitai desu.",
+        "hiragana": "サイズがあわないのでへんぴんしたいです。",
+        "english": "I'd like to return it because the size doesn't fit.",
+        "vietnamese": "Tôi muốn trả hàng vì kích cỡ không vừa."
+      }
+    ]
+  },
+  {
+    "id": "N2-11-016",
+    "japanese": "交換",
+    "romaji": "koukan",
+    "hiragana": "こうかん",
+    "katakana": "コウカン",
+    "kanji": "交換",
+    "english": "exchange",
+    "vietnamese": "đổi hàng",
+    "word_type": "Danh từ・Động từする",
+    "jlpt_level": "N2",
+    "usage_note": "不良品は新しい商品と交換できます。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "別の色に交換していただけますか。",
+        "romaji": "Betsu no iro ni koukan shite itadakemasu ka.",
+        "hiragana": "べつのいろにこうかんしていただけますか。",
+        "english": "Could you exchange it for another color?",
+        "vietnamese": "Bạn có thể đổi sang màu khác cho tôi không?"
+      }
+    ]
+  },
+  {
+    "id": "N2-11-017",
+    "japanese": "返金",
+    "romaji": "henkin",
+    "hiragana": "へんきん",
+    "katakana": "ヘンキン",
+    "kanji": "返金",
+    "english": "refund",
+    "vietnamese": "hoàn tiền",
+    "word_type": "Danh từ・Động từする",
+    "jlpt_level": "N2",
+    "usage_note": "返品が認められた場合は返金されます。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "返金には何日かかりますか。",
+        "romaji": "Henkin ni wa nannichi kakarimasu ka.",
+        "hiragana": "へんきんにはなんにちかかりますか。",
+        "english": "How many days does a refund take?",
+        "vietnamese": "Việc hoàn tiền mất bao nhiêu ngày?"
+      }
+    ]
+  },
+  {
+    "id": "N2-11-018",
+    "japanese": "領収書",
+    "romaji": "ryoushuusho",
+    "hiragana": "りょうしゅうしょ",
+    "katakana": "リョウシュウショ",
+    "kanji": "領収書",
+    "english": "receipt",
+    "vietnamese": "biên lai",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "経費として申請するため領収書を保管します。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "領収書を発行してください。",
+        "romaji": "Ryoushuusho o hakkou shite kudasai.",
+        "hiragana": "りょうしゅうしょをはっこうしてください。",
+        "english": "Please issue a receipt.",
+        "vietnamese": "Vui lòng xuất biên lai."
+      }
+    ]
+  },
+  {
+    "id": "N2-11-019",
+    "japanese": "レシート",
+    "romaji": "reshiito",
+    "hiragana": "れしいと",
+    "katakana": "レシート",
+    "kanji": "レシート",
+    "english": "receipt",
+    "vietnamese": "hóa đơn bán lẻ",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "レシートには購入した商品の一覧が記載されます。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "レシートを袋に入れてください。",
+        "romaji": "Reshiito o fukuro ni irete kudasai.",
+        "hiragana": "レシートをふくろにいれてください。",
+        "english": "Please put the receipt in the bag.",
+        "vietnamese": "Vui lòng bỏ hóa đơn vào túi."
+      }
+    ]
+  },
+  {
+    "id": "N2-11-020",
+    "japanese": "保証書",
+    "romaji": "hoshousho",
+    "hiragana": "ほしょうしょ",
+    "katakana": "ホショウショ",
+    "kanji": "保証書",
+    "english": "warranty certificate",
+    "vietnamese": "phiếu bảo hành",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "保証書は修理を依頼するときに必要です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "保証書をなくしてしまいました。",
+        "romaji": "Hoshousho o nakushite shimaimashita.",
+        "hiragana": "ほしょうしょをなくしてしまいました。",
+        "english": "I've lost the warranty certificate.",
+        "vietnamese": "Tôi đã làm mất phiếu bảo hành."
+      }
+    ]
+  },
+  {
+    "id": "N2-11-021",
+    "japanese": "在庫",
+    "romaji": "zaiko",
+    "hiragana": "ざいこ",
+    "katakana": "ザイコ",
+    "kanji": "在庫",
+    "english": "stock; inventory",
+    "vietnamese": "hàng tồn kho",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "人気商品は在庫が少なくなっています。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "この色の在庫はありますか。",
+        "romaji": "Kono iro no zaiko wa arimasu ka.",
+        "hiragana": "このいろのざいこはありますか。",
+        "english": "Do you have this color in stock?",
+        "vietnamese": "Màu này còn hàng không?"
+      }
+    ]
+  },
+  {
+    "id": "N2-11-022",
+    "japanese": "品切れ",
+    "romaji": "shinagire",
+    "hiragana": "しなぎれ",
+    "katakana": "シナギレ",
+    "kanji": "品切れ",
+    "english": "out of stock; sold out",
+    "vietnamese": "hết hàng",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "人気のため現在この商品は品切れです。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "品切れの商品はいつ入荷しますか。",
+        "romaji": "Shinagire no shouhin wa itsu nyuuka shimasu ka.",
+        "hiragana": "しなぎれのしょうひんはいつにゅうかしますか。",
+        "english": "When will the sold-out item be restocked?",
+        "vietnamese": "Mặt hàng đã hết sẽ được nhập lại khi nào?"
+      }
+    ]
+  },
+  {
+    "id": "N2-11-023",
+    "japanese": "取り寄せ",
+    "romaji": "toriyose",
+    "hiragana": "とりよせ",
+    "katakana": "トリヨセ",
+    "kanji": "取り寄せ",
+    "english": "special order; obtaining from another branch",
+    "vietnamese": "đặt hàng từ nơi khác",
+    "word_type": "Danh từ・Động từする",
+    "jlpt_level": "N2",
+    "usage_note": "店にない商品は取り寄せてもらえます。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "別の店舗から取り寄せできますか。",
+        "romaji": "Betsu no tenpo kara toriyose dekimasu ka.",
+        "hiragana": "べつのてんぽからとりよせできますか。",
+        "english": "Can you order it from another branch?",
+        "vietnamese": "Bạn có thể đặt hàng từ chi nhánh khác không?"
+      }
+    ]
+  },
+  {
+    "id": "N2-11-024",
+    "japanese": "送料",
+    "romaji": "souryou",
+    "hiragana": "そうりょう",
+    "katakana": "ソウリョウ",
+    "kanji": "送料",
+    "english": "shipping fee",
+    "vietnamese": "phí vận chuyển",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "一定金額以上の購入で送料が無料になります。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "送料はいくらかかりますか。",
+        "romaji": "Souryou wa ikura kakarimasu ka.",
+        "hiragana": "そうりょうはいくらかかりますか。",
+        "english": "How much is the shipping fee?",
+        "vietnamese": "Phí vận chuyển là bao nhiêu?"
+      }
+    ]
+  },
+  {
+    "id": "N2-11-025",
+    "japanese": "分割払い",
+    "romaji": "bunkatsu barai",
+    "hiragana": "ぶんかつばらい",
+    "katakana": "ブンカツバライ",
+    "kanji": "分割払い",
+    "english": "installment payment",
+    "vietnamese": "thanh toán trả góp",
+    "word_type": "Danh từ",
+    "jlpt_level": "N2",
+    "usage_note": "高額な商品は分割払いを選ぶこともできます。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "分割払いに変更できますか。",
+        "romaji": "Bunkatsu barai ni henkou dekimasu ka.",
+        "hiragana": "ぶんかつばらいにへんこうできますか。",
+        "english": "Can I change to installment payments?",
+        "vietnamese": "Tôi có thể chuyển sang thanh toán trả góp không?"
+      }
+    ]
+  }
+]

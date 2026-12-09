@@ -1,0 +1,582 @@
+{
+  "topic_id": 7,
+  "topic": "Hoạt động hằng ngày",
+  "jlpt_level": "N5",
+  "vocabulary": [
+    {
+      "id": "N5_DAILY_001",
+      "japanese": "起きる",
+      "romaji": "okiru",
+      "hiragana": "おきる",
+      "katakana": "オキル",
+      "kanji": "起きる",
+      "english": "to wake up; to get up",
+      "vietnamese": "thức dậy",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Ichidan verb; 起きる時間 marks the time someone gets up.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "毎朝六時に起きます。",
+          "romaji": "maiasa rokuji ni okimasu",
+          "hiragana": "まいあさろくじにおきます",
+          "english": "I get up at six every morning.",
+          "vietnamese": "Sáng nào tôi cũng thức dậy lúc sáu giờ."
+        }
+      ]
+    },
+    {
+      "id": "N5_DAILY_002",
+      "japanese": "寝る",
+      "romaji": "neru",
+      "hiragana": "ねる",
+      "katakana": "ネル",
+      "kanji": "寝る",
+      "english": "to sleep; to go to bed",
+      "vietnamese": "ngủ; đi ngủ",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Ichidan verb; 寝る前に means before going to bed.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "疲れたので、早く寝ます。",
+          "romaji": "tsukareta node hayaku nemasu",
+          "hiragana": "つかれたのではやくねます",
+          "english": "I'm tired, so I'll go to bed early.",
+          "vietnamese": "Vì mệt nên tôi sẽ đi ngủ sớm."
+        }
+      ]
+    },
+    {
+      "id": "N5_DAILY_003",
+      "japanese": "働く",
+      "romaji": "hataraku",
+      "hiragana": "はたらく",
+      "katakana": "ハタラク",
+      "kanji": "働く",
+      "english": "to work",
+      "vietnamese": "làm việc",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Godan verb; often used with 場所で for workplace.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "父は銀行で働いています。",
+          "romaji": "chichi wa ginkou de hataraite imasu",
+          "hiragana": "ちちはぎんこうではたらいています",
+          "english": "My father works at a bank.",
+          "vietnamese": "Bố tôi làm việc ở ngân hàng."
+        }
+      ]
+    },
+    {
+      "id": "N5_DAILY_004",
+      "japanese": "休む",
+      "romaji": "yasumu",
+      "hiragana": "やすむ",
+      "katakana": "ヤスム",
+      "kanji": "休む",
+      "english": "to rest; to take a day off",
+      "vietnamese": "nghỉ ngơi; nghỉ làm",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Godan verb; 学校を休む means to be absent from school.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "日曜日は家で休みます。",
+          "romaji": "nichiyoubi wa ie de yasumimasu",
+          "hiragana": "にちようびはいえでやすみます",
+          "english": "I rest at home on Sundays.",
+          "vietnamese": "Chủ nhật tôi nghỉ ngơi ở nhà."
+        }
+      ]
+    },
+    {
+      "id": "N5_DAILY_005",
+      "japanese": "勉強する",
+      "romaji": "benkyou suru",
+      "hiragana": "べんきょうする",
+      "katakana": "ベンキョウスル",
+      "kanji": "勉強する",
+      "english": "to study",
+      "vietnamese": "học",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "する-verb; a subject can be marked with を.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "図書館で日本語を勉強します。",
+          "romaji": "toshokan de nihongo o benkyou shimasu",
+          "hiragana": "としょかんでにほんごをべんきょうします",
+          "english": "I study Japanese at the library.",
+          "vietnamese": "Tôi học tiếng Nhật ở thư viện."
+        }
+      ]
+    },
+    {
+      "id": "N5_DAILY_006",
+      "japanese": "働きます",
+      "romaji": "hatarakimasu",
+      "hiragana": "はたらきます",
+      "katakana": "ハタラキマス",
+      "kanji": "働く",
+      "english": "to work (polite)",
+      "vietnamese": "làm việc (lịch sự)",
+      "word_type": "verb_polite",
+      "jlpt_level": "N5",
+      "usage_note": "Polite ます form of 働く; use in everyday polite conversation.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "姉は月曜日から金曜日まで働きます。",
+          "romaji": "ane wa getsuyoubi kara kinyoubi made hatarakimasu",
+          "hiragana": "あねはげつようびからきんようびまではたらきます",
+          "english": "My older sister works from Monday to Friday.",
+          "vietnamese": "Chị tôi làm việc từ thứ Hai đến thứ Sáu."
+        }
+      ]
+    },
+    {
+      "id": "N5_DAILY_007",
+      "japanese": "洗う",
+      "romaji": "arau",
+      "hiragana": "あらう",
+      "katakana": "アラウ",
+      "kanji": "洗う",
+      "english": "to wash",
+      "vietnamese": "rửa; giặt",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Godan verb; object is marked with を.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "食事の前に手を洗います。",
+          "romaji": "shokuji no mae ni te o araimasu",
+          "hiragana": "しょくじのまえにてをあらいます",
+          "english": "I wash my hands before meals.",
+          "vietnamese": "Tôi rửa tay trước bữa ăn."
+        }
+      ]
+    },
+    {
+      "id": "N5_DAILY_008",
+      "japanese": "掃除する",
+      "romaji": "souji suru",
+      "hiragana": "そうじする",
+      "katakana": "ソウジスル",
+      "kanji": "掃除する",
+      "english": "to clean",
+      "vietnamese": "dọn dẹp",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "する-verb; 掃除をする is also natural.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "毎週土曜日に部屋を掃除します。",
+          "romaji": "maishuu doyoubi ni heya o souji shimasu",
+          "hiragana": "まいしゅうどようびにへやをそうじします",
+          "english": "I clean my room every Saturday.",
+          "vietnamese": "Thứ Bảy hằng tuần tôi dọn phòng."
+        }
+      ]
+    },
+    {
+      "id": "N5_DAILY_009",
+      "japanese": "料理する",
+      "romaji": "ryouri suru",
+      "hiragana": "りょうりする",
+      "katakana": "リョウリスル",
+      "kanji": "料理する",
+      "english": "to cook",
+      "vietnamese": "nấu ăn",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "する-verb; 料理をする is another common form.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今日は家族のために料理します。",
+          "romaji": "kyou wa kazoku no tame ni ryouri shimasu",
+          "hiragana": "きょうはかぞくのためにりょうりします",
+          "english": "Today I will cook for my family.",
+          "vietnamese": "Hôm nay tôi sẽ nấu ăn cho gia đình."
+        }
+      ]
+    },
+    {
+      "id": "N5_DAILY_010",
+      "japanese": "食べる",
+      "romaji": "taberu",
+      "hiragana": "たべる",
+      "katakana": "タベル",
+      "kanji": "食べる",
+      "english": "to eat",
+      "vietnamese": "ăn",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Ichidan verb; meal names can be marked with を.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "朝ご飯にパンを食べます。",
+          "romaji": "asagohan ni pan o tabemasu",
+          "hiragana": "あさごはんにぱんをたべます",
+          "english": "I eat bread for breakfast.",
+          "vietnamese": "Tôi ăn bánh mì vào bữa sáng."
+        }
+      ]
+    },
+    {
+      "id": "N5_DAILY_011",
+      "japanese": "飲む",
+      "romaji": "nomu",
+      "hiragana": "のむ",
+      "katakana": "ノム",
+      "kanji": "飲む",
+      "english": "to drink",
+      "vietnamese": "uống",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Godan verb; drinks are marked with を.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "仕事の後で水をたくさん飲みます。",
+          "romaji": "shigoto no ato de mizu o takusan nomimasu",
+          "hiragana": "しごとのあとでみずをたくさんのみます",
+          "english": "I drink a lot of water after work.",
+          "vietnamese": "Sau giờ làm tôi uống nhiều nước."
+        }
+      ]
+    },
+    {
+      "id": "N5_DAILY_012",
+      "japanese": "出かける",
+      "romaji": "dekakeru",
+      "hiragana": "でかける",
+      "katakana": "デカケル",
+      "kanji": "出かける",
+      "english": "to go out",
+      "vietnamese": "ra ngoài",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Ichidan verb; 出かける前に means before going out.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "朝八時に家を出て、会社へ出かけます。",
+          "romaji": "asa hachiji ni ie o dete kaisha e dekakemasu",
+          "hiragana": "あさはちじにいえをでて、かいしゃへでかけます",
+          "english": "I leave home at eight and head to work.",
+          "vietnamese": "Tám giờ sáng tôi rời nhà và đi làm."
+        }
+      ]
+    },
+    {
+      "id": "N5_DAILY_013",
+      "japanese": "帰る",
+      "romaji": "kaeru",
+      "hiragana": "かえる",
+      "katakana": "カエル",
+      "kanji": "帰る",
+      "english": "to return; to go home",
+      "vietnamese": "trở về; về nhà",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Godan verb; 家に帰る is a common collocation.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今日は七時ごろ家に帰ります。",
+          "romaji": "kyou wa shichiji goro ie ni kaerimasu",
+          "hiragana": "きょうはしちじごろいえにかえります",
+          "english": "I'll get home around seven today.",
+          "vietnamese": "Hôm nay khoảng bảy giờ tôi sẽ về nhà."
+        }
+      ]
+    },
+    {
+      "id": "N5_DAILY_014",
+      "japanese": "歩く",
+      "romaji": "aruku",
+      "hiragana": "あるく",
+      "katakana": "アルク",
+      "kanji": "歩く",
+      "english": "to walk",
+      "vietnamese": "đi bộ",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Godan verb; destination or route can be marked with を.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "駅まで毎日歩きます。",
+          "romaji": "eki made mainichi arukimasu",
+          "hiragana": "えきまでまいにちあるきます",
+          "english": "I walk to the station every day.",
+          "vietnamese": "Ngày nào tôi cũng đi bộ đến ga."
+        }
+      ]
+    },
+    {
+      "id": "N5_DAILY_015",
+      "japanese": "走る",
+      "romaji": "hashiru",
+      "hiragana": "はしる",
+      "katakana": "ハシル",
+      "kanji": "走る",
+      "english": "to run",
+      "vietnamese": "chạy",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Godan verb; often used for exercise or catching transport.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "健康のために朝公園を走ります。",
+          "romaji": "kenkou no tame ni asa kouen o hashirimasu",
+          "hiragana": "けんこうのためにあさこうえんをはしります",
+          "english": "I run in the park in the morning for my health.",
+          "vietnamese": "Tôi chạy trong công viên buổi sáng để giữ sức khỏe."
+        }
+      ]
+    },
+    {
+      "id": "N5_DAILY_016",
+      "japanese": "見る",
+      "romaji": "miru",
+      "hiragana": "みる",
+      "katakana": "ミル",
+      "kanji": "見る",
+      "english": "to watch; to see",
+      "vietnamese": "xem; nhìn",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Ichidan verb; TV and movies are commonly marked with を.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "晩ご飯の後でテレビを見ます。",
+          "romaji": "bangohan no ato de terebi o mimasu",
+          "hiragana": "ばんごはんのあとでてれびをみます",
+          "english": "I watch TV after dinner.",
+          "vietnamese": "Tôi xem TV sau bữa tối."
+        }
+      ]
+    },
+    {
+      "id": "N5_DAILY_017",
+      "japanese": "聞く",
+      "romaji": "kiku",
+      "hiragana": "きく",
+      "katakana": "キク",
+      "kanji": "聞く",
+      "english": "to listen; to ask",
+      "vietnamese": "nghe; hỏi",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Godan verb; 音楽を聞く means listen to music; 人に聞く means ask someone.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "通勤中に音楽を聞きます。",
+          "romaji": "tsuukin chuu ni ongaku o kikimasu",
+          "hiragana": "つうきんちゅうにおんがくをききます",
+          "english": "I listen to music during my commute.",
+          "vietnamese": "Tôi nghe nhạc trên đường đi làm."
+        }
+      ]
+    },
+    {
+      "id": "N5_DAILY_018",
+      "japanese": "読む",
+      "romaji": "yomu",
+      "hiragana": "よむ",
+      "katakana": "ヨム",
+      "kanji": "読む",
+      "english": "to read",
+      "vietnamese": "đọc",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Godan verb; book/newspaper is marked with を.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "寝る前に本を読みます。",
+          "romaji": "neru mae ni hon o yomimasu",
+          "hiragana": "ねるまえにほんをよみます",
+          "english": "I read a book before bed.",
+          "vietnamese": "Tôi đọc sách trước khi ngủ."
+        }
+      ]
+    },
+    {
+      "id": "N5_DAILY_019",
+      "japanese": "書く",
+      "romaji": "kaku",
+      "hiragana": "かく",
+      "katakana": "カク",
+      "kanji": "書く",
+      "english": "to write",
+      "vietnamese": "viết",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "Godan verb; diary, memo, and letters take を.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "毎晩、日記を書いています。",
+          "romaji": "maiban nikki o kaite imasu",
+          "hiragana": "まいばんにっきをかいています",
+          "english": "I write in my diary every night.",
+          "vietnamese": "Tối nào tôi cũng viết nhật ký."
+        }
+      ]
+    },
+    {
+      "id": "N5_DAILY_020",
+      "japanese": "買い物する",
+      "romaji": "kaimono suru",
+      "hiragana": "かいものする",
+      "katakana": "カイモノスル",
+      "kanji": "買い物する",
+      "english": "to go shopping",
+      "vietnamese": "đi mua sắm",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "する-verb; 買い物に行く is also very common.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "仕事の帰りにスーパーで買い物します。",
+          "romaji": "shigoto no kaeri ni suupaa de kaimono shimasu",
+          "hiragana": "しごとのかえりにすーぱーでかいものします",
+          "english": "I shop at the supermarket on my way home from work.",
+          "vietnamese": "Tôi mua sắm ở siêu thị trên đường đi làm về."
+        }
+      ]
+    },
+    {
+      "id": "N5_DAILY_021",
+      "japanese": "洗濯する",
+      "romaji": "sentaku suru",
+      "hiragana": "せんたくする",
+      "katakana": "センタクスル",
+      "kanji": "洗濯する",
+      "english": "to do laundry",
+      "vietnamese": "giặt quần áo",
+      "word_type": "verb",
+      "jlpt_level": "N5",
+      "usage_note": "する-verb; 洗濯物 means laundry/clothes to be washed.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "週末にまとめて洗濯します。",
+          "romaji": "shuumatsu ni matomete sentaku shimasu",
+          "hiragana": "しゅうまつにまとめてせんたくします",
+          "english": "I do all my laundry at once on the weekend.",
+          "vietnamese": "Cuối tuần tôi giặt quần áo một lượt."
+        }
+      ]
+    },
+    {
+      "id": "N5_DAILY_022",
+      "japanese": "シャワー",
+      "romaji": "shawaa",
+      "hiragana": "しゃわー",
+      "katakana": "シャワー",
+      "kanji": "",
+      "english": "shower",
+      "vietnamese": "vòi sen; tắm vòi sen",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "シャワーを浴びる is the natural collocation.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "朝、シャワーを浴びてから朝ご飯を食べます。",
+          "romaji": "asa shawaa o abite kara asagohan o tabemasu",
+          "hiragana": "あさしゃわーをあびてからあさごはんをたべます",
+          "english": "I take a shower and then eat breakfast.",
+          "vietnamese": "Buổi sáng tôi tắm vòi sen rồi ăn sáng."
+        }
+      ]
+    },
+    {
+      "id": "N5_DAILY_023",
+      "japanese": "歯",
+      "romaji": "ha",
+      "hiragana": "は",
+      "katakana": "ハ",
+      "kanji": "歯",
+      "english": "tooth; teeth",
+      "vietnamese": "răng",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "歯を磨く means to brush one's teeth.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "毎朝、歯を磨きます。",
+          "romaji": "maiasa ha o migakimasu",
+          "hiragana": "まいあさはをみがきます",
+          "english": "I brush my teeth every morning.",
+          "vietnamese": "Sáng nào tôi cũng đánh răng."
+        }
+      ]
+    },
+    {
+      "id": "N5_DAILY_024",
+      "japanese": "顔",
+      "romaji": "kao",
+      "hiragana": "かお",
+      "katakana": "カオ",
+      "kanji": "顔",
+      "english": "face",
+      "vietnamese": "mặt",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "顔を洗う means to wash one's face.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "起きたら、まず顔を洗います。",
+          "romaji": "okitara mazu kao o araimasu",
+          "hiragana": "おきたら、まずかおをあらいます",
+          "english": "When I get up, I wash my face first.",
+          "vietnamese": "Sau khi thức dậy, trước tiên tôi rửa mặt."
+        }
+      ]
+    },
+    {
+      "id": "N5_DAILY_025",
+      "japanese": "朝ご飯",
+      "romaji": "asagohan",
+      "hiragana": "あさごはん",
+      "katakana": "アサゴハン",
+      "kanji": "朝ご飯",
+      "english": "breakfast",
+      "vietnamese": "bữa sáng",
+      "word_type": "noun",
+      "jlpt_level": "N5",
+      "usage_note": "Everyday word for breakfast; 朝食 is more formal.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "家族と朝ご飯を食べるのが好きです。",
+          "romaji": "kazoku to asagohan o taberu no ga suki desu",
+          "hiragana": "かぞくとあさごはんをたべるのがすきです",
+          "english": "I like having breakfast with my family.",
+          "vietnamese": "Tôi thích ăn sáng cùng gia đình."
+        }
+      ]
+    }
+  ]
+}

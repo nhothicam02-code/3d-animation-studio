@@ -1,0 +1,589 @@
+{
+  "metadata": {
+    "id": "JP_11_N1",
+    "topic_number": 11,
+    "topic": "Mua sắm",
+    "topic_en": "Shopping",
+    "jlpt_level": "N1",
+    "language": "Japanese",
+    "target_learners": "Vietnamese learners",
+    "vocabulary_count": 25
+  },
+  "vocabulary": [
+    {
+      "id": "N1-11-001",
+      "japanese": "陳列",
+      "romaji": "chinretsu",
+      "hiragana": "ちんれつ",
+      "katakana": "チンレツ",
+      "kanji": "陳列",
+      "english": "display; arrangement",
+      "vietnamese": "sự trưng bày; sắp xếp hàng",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "商品は種類ごとに分けて陳列されています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "商品は種類ごとに分けて陳列されています。",
+          "romaji": "Shouhin wa shurui goto ni wakete chinretsu sarete imasu.",
+          "hiragana": "しょうひんはしゅるいごとにわけてちんれつされています。",
+          "english": "Products are displayed by category.",
+          "vietnamese": "sự trưng bày; sắp xếp hàng"
+        }
+      ]
+    },
+    {
+      "id": "N1-11-002",
+      "japanese": "品揃え",
+      "romaji": "shinazoroe",
+      "hiragana": "しなぞろえ",
+      "katakana": "シナゾロエ",
+      "kanji": "品揃",
+      "english": "product selection; assortment",
+      "vietnamese": "chủng loại hàng hóa",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "この店は専門用品の品揃えが豊富です。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この店は専門用品の品揃えが豊富です。",
+          "romaji": "Kono mise wa senmon youhin no shinazoroe ga houfu desu.",
+          "hiragana": "このみせはせんもんようひんのしなぞろえがほうふです。",
+          "english": "This store has a wide selection of specialty goods.",
+          "vietnamese": "chủng loại hàng hóa"
+        }
+      ]
+    },
+    {
+      "id": "N1-11-003",
+      "japanese": "在庫管理",
+      "romaji": "zaiko kanri",
+      "hiragana": "ざいこかんり",
+      "katakana": "ザイコカンリ",
+      "kanji": "在庫管理",
+      "english": "inventory management",
+      "vietnamese": "quản lý tồn kho",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "在庫管理を徹底して欠品を防いでいます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "在庫管理を徹底して欠品を防いでいます。",
+          "romaji": "Zaiko kanri o tettei shite keppin o fuseide imasu.",
+          "hiragana": "ざいこかんりをてっていしてけっぴんをふせいでいます。",
+          "english": "We manage inventory thoroughly to prevent stockouts.",
+          "vietnamese": "quản lý tồn kho"
+        }
+      ]
+    },
+    {
+      "id": "N1-11-004",
+      "japanese": "棚卸し",
+      "romaji": "tanaoroshi",
+      "hiragana": "たなおろし",
+      "katakana": "タナオロシ",
+      "kanji": "棚卸",
+      "english": "stocktaking",
+      "vietnamese": "kiểm kê hàng tồn kho",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "月末に全店舗で棚卸しを実施します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "月末に全店舗で棚卸しを実施します。",
+          "romaji": "Getsumatsu ni zentenpo de tanaoroshi o jisshi shimasu.",
+          "hiragana": "げつまつにぜんてんぽでたなおろしをじっしします。",
+          "english": "We conduct stocktaking at all stores at the end of the month.",
+          "vietnamese": "kiểm kê hàng tồn kho"
+        }
+      ]
+    },
+    {
+      "id": "N1-11-005",
+      "japanese": "欠品",
+      "romaji": "keppin",
+      "hiragana": "けっぴん",
+      "katakana": "ケッピン",
+      "kanji": "欠品",
+      "english": "out of stock; stockout",
+      "vietnamese": "tình trạng hết hàng",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "人気商品は欠品が続いており、入荷待ちです。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "人気商品は欠品が続いており、入荷待ちです。",
+          "romaji": "Ninki shouhin wa keppin ga tsuzuite ori, nyuuka machi desu.",
+          "hiragana": "にんきしょうひんはけっぴんがつづいており、にゅうかまちです。",
+          "english": "The popular item remains out of stock, and we are waiting for a delivery.",
+          "vietnamese": "tình trạng hết hàng"
+        }
+      ]
+    },
+    {
+      "id": "N1-11-006",
+      "japanese": "入荷",
+      "romaji": "nyuuka",
+      "hiragana": "にゅうか",
+      "katakana": "ニュウカ",
+      "kanji": "入荷",
+      "english": "arrival of goods",
+      "vietnamese": "hàng nhập về",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "新色は来週入荷する予定です。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "新色は来週入荷する予定です。",
+          "romaji": "Shinshoku wa raishuu nyuuka suru yotei desu.",
+          "hiragana": "しんしょくはらいしゅうにゅうかするよていです。",
+          "english": "The new color is scheduled to arrive next week.",
+          "vietnamese": "hàng nhập về"
+        }
+      ]
+    },
+    {
+      "id": "N1-11-007",
+      "japanese": "取り寄せ",
+      "romaji": "toriyose",
+      "hiragana": "とりよせ",
+      "katakana": "トリヨセ",
+      "kanji": "取寄",
+      "english": "special order; procurement",
+      "vietnamese": "đặt hàng từ nơi khác",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "店頭にないサイズは他店から取り寄せできます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "店頭にないサイズは他店から取り寄せできます。",
+          "romaji": "Tentou ni nai saizu wa taten kara toriyose dekimasu.",
+          "hiragana": "てんとうにないさいずはたてんからとりよせできます。",
+          "english": "We can order a size from another branch if it isn't in stock.",
+          "vietnamese": "đặt hàng từ nơi khác"
+        }
+      ]
+    },
+    {
+      "id": "N1-11-008",
+      "japanese": "予約販売",
+      "romaji": "yoyaku hanbai",
+      "hiragana": "よやくはんばい",
+      "katakana": "ヨヤクハンバイ",
+      "kanji": "予約販売",
+      "english": "pre-order sales",
+      "vietnamese": "bán hàng đặt trước",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "限定モデルは予約販売のみとなっています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "限定モデルは予約販売のみとなっています。",
+          "romaji": "Gentei moderu wa yoyaku hanbai nomi to natte imasu.",
+          "hiragana": "げんていもでるはよやくはんばいのみとなっています。",
+          "english": "The limited model is available by pre-order only.",
+          "vietnamese": "bán hàng đặt trước"
+        }
+      ]
+    },
+    {
+      "id": "N1-11-009",
+      "japanese": "先行販売",
+      "romaji": "senkou hanbai",
+      "hiragana": "せんこうはんばい",
+      "katakana": "センコウハンバイ",
+      "kanji": "先行販売",
+      "english": "early sale; advance release",
+      "vietnamese": "mở bán sớm",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "会員向けに新商品を先行販売します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "会員向けに新商品を先行販売します。",
+          "romaji": "Kaiin-muke ni shinshouhin o senkou hanbai shimasu.",
+          "hiragana": "かいいんむけにしんしょうひんをせんこうはんばいします。",
+          "english": "The new product will be offered early to members.",
+          "vietnamese": "mở bán sớm"
+        }
+      ]
+    },
+    {
+      "id": "N1-11-010",
+      "japanese": "限定品",
+      "romaji": "genteihin",
+      "hiragana": "げんていひん",
+      "katakana": "ゲンテイヒン",
+      "kanji": "限定品",
+      "english": "limited-edition item",
+      "vietnamese": "hàng phiên bản giới hạn",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "こちらは地域限定品のため、他店では販売していません。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "こちらは地域限定品のため、他店では販売していません。",
+          "romaji": "Kochira wa chiiki genteihin no tame, taten de wa hanbai shite imasen.",
+          "hiragana": "こちらはちいきげんていひんのため、たてんでははんばいしていません。",
+          "english": "This is a regional limited-edition item and is not sold at other stores.",
+          "vietnamese": "hàng phiên bản giới hạn"
+        }
+      ]
+    },
+    {
+      "id": "N1-11-011",
+      "japanese": "特価",
+      "romaji": "tokka",
+      "hiragana": "とっか",
+      "katakana": "トッカ",
+      "kanji": "特価",
+      "english": "special price; bargain price",
+      "vietnamese": "giá đặc biệt; giá ưu đãi",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "展示品に限り、通常より安い特価で販売します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "展示品に限り、通常より安い特価で販売します。",
+          "romaji": "Tenjihin ni kagiri, tsuujou yori yasui tokka de hanbai shimasu.",
+          "hiragana": "てんじひんにかぎり、つうじょうよりやすいとっかではんばいします。",
+          "english": "Display models are being sold at a special price below the usual rate.",
+          "vietnamese": "giá đặc biệt; giá ưu đãi"
+        }
+      ]
+    },
+    {
+      "id": "N1-11-012",
+      "japanese": "値引き",
+      "romaji": "nebiki",
+      "hiragana": "ねびき",
+      "katakana": "ネビキ",
+      "kanji": "値引",
+      "english": "price reduction; discount",
+      "vietnamese": "giảm giá",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "まとめて購入する場合は値引きが可能です。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "まとめて購入する場合は値引きが可能です。",
+          "romaji": "Matomete kounyuu suru baai wa nebiki ga kanou desu.",
+          "hiragana": "まとめてこうにゅうするばあいはねびきがかのうです。",
+          "english": "A discount is possible if you purchase several items together.",
+          "vietnamese": "giảm giá"
+        }
+      ]
+    },
+    {
+      "id": "N1-11-013",
+      "japanese": "割引率",
+      "romaji": "waribikiritsu",
+      "hiragana": "わりびきりつ",
+      "katakana": "ワリビキリツ",
+      "kanji": "割引率",
+      "english": "discount rate",
+      "vietnamese": "tỷ lệ giảm giá",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "割引率は商品によって異なります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "割引率は商品によって異なります。",
+          "romaji": "Waribikiritsu wa shouhin ni yotte kotonarimasu.",
+          "hiragana": "わりびきりつはしょうひんによってことなります。",
+          "english": "The discount rate varies by product.",
+          "vietnamese": "tỷ lệ giảm giá"
+        }
+      ]
+    },
+    {
+      "id": "N1-11-014",
+      "japanese": "定価",
+      "romaji": "teika",
+      "hiragana": "ていか",
+      "katakana": "テイカ",
+      "kanji": "定価",
+      "english": "list price; retail price",
+      "vietnamese": "giá niêm yết",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "定価と販売価格の違いを確認してください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "定価と販売価格の違いを確認してください。",
+          "romaji": "Teika to hanbai kakaku no chigai o kakunin shite kudasai.",
+          "hiragana": "ていかとはんばいかかくのちがいをかくにんしてください。",
+          "english": "Please check the difference between the list price and the selling price.",
+          "vietnamese": "giá niêm yết"
+        }
+      ]
+    },
+    {
+      "id": "N1-11-015",
+      "japanese": "原価",
+      "romaji": "genka",
+      "hiragana": "げんか",
+      "katakana": "ゲンカ",
+      "kanji": "原価",
+      "english": "cost price",
+      "vietnamese": "giá vốn",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "原価を考慮して販売価格を設定します。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "原価を考慮して販売価格を設定します。",
+          "romaji": "Genka o kouryo shite hanbai kakaku o settei shimasu.",
+          "hiragana": "げんかをこうりょしてはんばいかかくをせっていします。",
+          "english": "We set the selling price after considering the cost price.",
+          "vietnamese": "giá vốn"
+        }
+      ]
+    },
+    {
+      "id": "N1-11-016",
+      "japanese": "粗利益",
+      "romaji": "ararieki",
+      "hiragana": "あらりえき",
+      "katakana": "アラリエキ",
+      "kanji": "粗利益",
+      "english": "gross profit",
+      "vietnamese": "lợi nhuận gộp",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "粗利益を確保するため、仕入れ条件を見直しました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "粗利益を確保するため、仕入れ条件を見直しました。",
+          "romaji": "Ararieki o kakuho suru tame, shiire jouken o minaoshimashita.",
+          "hiragana": "あらりえきをかくほするため、しいれじょうけんをみなおしました。",
+          "english": "We reviewed purchasing terms to secure gross profit.",
+          "vietnamese": "lợi nhuận gộp"
+        }
+      ]
+    },
+    {
+      "id": "N1-11-017",
+      "japanese": "決済",
+      "romaji": "kessai",
+      "hiragana": "けっさい",
+      "katakana": "ケッサイ",
+      "kanji": "決済",
+      "english": "payment; settlement",
+      "vietnamese": "thanh toán",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "オンライン決済にも対応しています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "オンライン決済にも対応しています。",
+          "romaji": "Onrain kessai ni mo taiou shite imasu.",
+          "hiragana": "おんらいんけっさいにもたいおうしています。",
+          "english": "We also support online payments.",
+          "vietnamese": "thanh toán"
+        }
+      ]
+    },
+    {
+      "id": "N1-11-018",
+      "japanese": "分割払い",
+      "romaji": "bunkatsu barai",
+      "hiragana": "ぶんかつばらい",
+      "katakana": "ブンカツバライ",
+      "kanji": "分割払",
+      "english": "installment payment",
+      "vietnamese": "trả góp",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "高額商品は分割払いを選ぶこともできます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "高額商品は分割払いを選ぶこともできます。",
+          "romaji": "Kougaku shouhin wa bunkatsu barai o erabu koto mo dekimasu.",
+          "hiragana": "こうがくしょうひんはぶんかつばらいをえらぶこともできます。",
+          "english": "You can also choose to pay for expensive items in installments.",
+          "vietnamese": "trả góp"
+        }
+      ]
+    },
+    {
+      "id": "N1-11-019",
+      "japanese": "一括払い",
+      "romaji": "ikkatsu barai",
+      "hiragana": "いっかつばらい",
+      "katakana": "イッカツバライ",
+      "kanji": "一括払",
+      "english": "lump-sum payment",
+      "vietnamese": "thanh toán một lần",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "一括払いなら手数料はかかりません。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "一括払いなら手数料はかかりません。",
+          "romaji": "Ikkatsu barai nara tesuuryou wa kakarimasen.",
+          "hiragana": "いっかつばらいならてすうりょうはかかりません。",
+          "english": "There is no fee if you pay in a lump sum.",
+          "vietnamese": "thanh toán một lần"
+        }
+      ]
+    },
+    {
+      "id": "N1-11-020",
+      "japanese": "返品",
+      "romaji": "henpin",
+      "hiragana": "へんぴん",
+      "katakana": "ヘンピン",
+      "kanji": "返品",
+      "english": "return of goods",
+      "vietnamese": "trả hàng",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "未使用品に限り、購入後七日以内なら返品できます。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "未使用品に限り、購入後七日以内なら返品できます。",
+          "romaji": "Mishiyouhin ni kagiri, kounyuugo nanoka inai nara henpin dekimasu.",
+          "hiragana": "みしようひんにかぎり、こうにゅうごなのかいないならへんぴんできます。",
+          "english": "Unused items can be returned within seven days of purchase.",
+          "vietnamese": "trả hàng"
+        }
+      ]
+    },
+    {
+      "id": "N1-11-021",
+      "japanese": "交換",
+      "romaji": "koukan",
+      "hiragana": "こうかん",
+      "katakana": "コウカン",
+      "kanji": "交換",
+      "english": "exchange",
+      "vietnamese": "đổi hàng",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "サイズが合わない場合は交換を承ります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "サイズが合わない場合は交換を承ります。",
+          "romaji": "Saizu ga awanai baai wa koukan o uketamawarimasu.",
+          "hiragana": "さいずがあわないばあいはこうかんをうけたまわります。",
+          "english": "We accept exchanges if the size doesn't fit.",
+          "vietnamese": "đổi hàng"
+        }
+      ]
+    },
+    {
+      "id": "N1-11-022",
+      "japanese": "保証期間",
+      "romaji": "hoshou kikan",
+      "hiragana": "ほしょうきかん",
+      "katakana": "ホショウキカン",
+      "kanji": "保証期間",
+      "english": "warranty period",
+      "vietnamese": "thời hạn bảo hành",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "保証期間は購入日から一年間です。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "保証期間は購入日から一年間です。",
+          "romaji": "Hoshou kikan wa kounyuubi kara ichinenkan desu.",
+          "hiragana": "ほしょうきかんはこうにゅうびからいちねんかんです。",
+          "english": "The warranty period is one year from the purchase date.",
+          "vietnamese": "thời hạn bảo hành"
+        }
+      ]
+    },
+    {
+      "id": "N1-11-023",
+      "japanese": "保証書",
+      "romaji": "hoshousho",
+      "hiragana": "ほしょうしょ",
+      "katakana": "ホショウショ",
+      "kanji": "保証書",
+      "english": "warranty certificate",
+      "vietnamese": "phiếu bảo hành",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "修理の際には保証書をご提示ください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "修理の際には保証書をご提示ください。",
+          "romaji": "Shuuri no sai ni wa hoshousho o teiji kudasai.",
+          "hiragana": "しゅうりのさいにはほしょうしょをごていじください。",
+          "english": "Please present your warranty certificate when requesting repairs.",
+          "vietnamese": "phiếu bảo hành"
+        }
+      ]
+    },
+    {
+      "id": "N1-11-024",
+      "japanese": "苦情",
+      "romaji": "kujou",
+      "hiragana": "くじょう",
+      "katakana": "クジョウ",
+      "kanji": "苦情",
+      "english": "complaint; grievance",
+      "vietnamese": "lời phàn nàn; khiếu nại",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "商品の品質に関する苦情が寄せられました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "商品の品質に関する苦情が寄せられました。",
+          "romaji": "Shouhin no hinshitsu ni kansuru kujou ga yoseraremashita.",
+          "hiragana": "しょうひんのひんしつにかんするくじょうがよせられました。",
+          "english": "We received a complaint about the product's quality.",
+          "vietnamese": "lời phàn nàn; khiếu nại"
+        }
+      ]
+    },
+    {
+      "id": "N1-11-025",
+      "japanese": "顧客満足度",
+      "romaji": "kokyaku manzokudo",
+      "hiragana": "こきゃくまんぞくど",
+      "katakana": "コキャクマンゾクド",
+      "kanji": "顧客満足度",
+      "english": "customer satisfaction",
+      "vietnamese": "mức độ hài lòng của khách hàng",
+      "word_type": "Noun",
+      "jlpt_level": "N1",
+      "usage_note": "顧客満足度を高めるため、接客方法を改善しています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "顧客満足度を高めるため、接客方法を改善しています。",
+          "romaji": "Kokyaku manzokudo o takameru tame, sekkyaku houhou o kaizen shite imasu.",
+          "hiragana": "こきゃくまんぞくどをたかめるため、せっきゃくほうほうをかいぜんしています。",
+          "english": "We are improving customer service to raise customer satisfaction.",
+          "vietnamese": "mức độ hài lòng của khách hàng"
+        }
+      ]
+    }
+  ]
+}

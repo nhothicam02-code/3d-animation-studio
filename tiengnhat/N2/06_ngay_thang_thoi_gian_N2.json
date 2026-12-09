@@ -1,0 +1,589 @@
+{
+  "metadata": {
+    "id": "JP_06_N2",
+    "topic_number": 6,
+    "topic": "Ngày tháng và thời gian",
+    "topic_en": "Dates and Time",
+    "jlpt_level": "N2",
+    "language": "Japanese",
+    "target_learners": "Vietnamese learners",
+    "vocabulary_count": 25
+  },
+  "vocabulary": [
+    {
+      "id": "N2-06-001",
+      "japanese": "日程",
+      "romaji": "nittei",
+      "hiragana": "にってい",
+      "katakana": "ニッテイ",
+      "kanji": "日程",
+      "english": "schedule; itinerary",
+      "vietnamese": "lịch trình",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Kế hoạch sắp xếp các công việc hoặc sự kiện theo ngày và giờ.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "来週の日程が決まったら、全員にメールで知らせます。",
+          "romaji": "Raishuu no nittei ga kimattara, zen'in ni meeru de shirasemasu.",
+          "hiragana": "らいしゅうのにっていがきまったら、ぜんいんにめえるでしらせます。",
+          "english": "Once next week's schedule is set, I'll inform everyone by email.",
+          "vietnamese": "Khi lịch tuần sau được quyết định, tôi sẽ thông báo cho mọi người qua email."
+        }
+      ]
+    },
+    {
+      "id": "N2-06-002",
+      "japanese": "予定",
+      "romaji": "yotei",
+      "hiragana": "よてい",
+      "katakana": "ヨテイ",
+      "kanji": "予定",
+      "english": "plan; schedule",
+      "vietnamese": "dự định; kế hoạch",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Việc đã dự tính sẽ thực hiện trong tương lai.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "午後は予定が入っているので、午前中に会いましょう。",
+          "romaji": "Gogo wa yotei ga haitte iru node, gozenchuu ni aimashou.",
+          "hiragana": "ごごはよていがはいっているので、ごぜんちゅうにあいましょう。",
+          "english": "I have plans in the afternoon, so let's meet in the morning.",
+          "vietnamese": "Buổi chiều tôi có lịch rồi nên chúng ta gặp nhau vào buổi sáng nhé."
+        }
+      ]
+    },
+    {
+      "id": "N2-06-003",
+      "japanese": "期限",
+      "romaji": "kigen",
+      "hiragana": "きげん",
+      "katakana": "キゲン",
+      "kanji": "期限",
+      "english": "deadline; time limit; expiry date",
+      "vietnamese": "thời hạn; hạn chót",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Thời điểm cuối cùng được phép hoàn thành hoặc sử dụng một việc gì.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "申請書の提出期限は今月の二十日です。",
+          "romaji": "Shinseisho no teishutsu kigen wa kongetsu no hatsuka desu.",
+          "hiragana": "しんせいしょのていしゅつきげんはこんげつのはつかです。",
+          "english": "The deadline for submitting the application is the twentieth of this month.",
+          "vietnamese": "Hạn nộp đơn đăng ký là ngày 20 tháng này."
+        }
+      ]
+    },
+    {
+      "id": "N2-06-004",
+      "japanese": "締め切り",
+      "romaji": "shimekiri",
+      "hiragana": "しめきり",
+      "katakana": "シメキリ",
+      "kanji": "締切",
+      "english": "deadline; closing date",
+      "vietnamese": "hạn chót; thời hạn cuối",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Ngày hoặc giờ cuối cùng để nhận bài, đơn hay đăng ký.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "原稿の締め切りを三日延ばしてもらえませんか。",
+          "romaji": "Genkou no shimekiri o mikka nobashite moraemasen ka.",
+          "hiragana": "げんこうのしめきりをみっかのばしてもらえませんか。",
+          "english": "Could you extend the manuscript deadline by three days?",
+          "vietnamese": "Bạn có thể gia hạn nộp bản thảo thêm ba ngày được không?"
+        }
+      ]
+    },
+    {
+      "id": "N2-06-005",
+      "japanese": "期間",
+      "romaji": "kikan",
+      "hiragana": "きかん",
+      "katakana": "キカン",
+      "kanji": "期間",
+      "english": "period; duration",
+      "vietnamese": "khoảng thời gian; thời hạn",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Khoảng thời gian kéo dài từ một mốc bắt đầu đến một mốc kết thúc.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "研修期間は来月の初めから三か月間です。",
+          "romaji": "Kenshuu kikan wa raigetsu no hajime kara sankagetsukan desu.",
+          "hiragana": "けんしゅうきかんはらいげつのはじめからさんかげつかんです。",
+          "english": "The training period lasts three months from the beginning of next month.",
+          "vietnamese": "Thời gian đào tạo kéo dài ba tháng kể từ đầu tháng sau."
+        }
+      ]
+    },
+    {
+      "id": "N2-06-006",
+      "japanese": "長期間",
+      "romaji": "chou kikan",
+      "hiragana": "ちょうきかん",
+      "katakana": "チョウキカン",
+      "kanji": "長期間",
+      "english": "long period; extended period",
+      "vietnamese": "thời gian dài; dài hạn",
+      "word_type": "Danh từ / Phó từ",
+      "jlpt_level": "N2",
+      "usage_note": "Khoảng thời gian kéo dài đáng kể.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この機械を長期間使う場合は、定期的な点検が必要です。",
+          "romaji": "Kono kikai o chou kikan tsukau baai wa, teikiteki na tenken ga hitsuyou desu.",
+          "hiragana": "このきかいをちょうきかんつかうばあいは、ていきてきなてんけんがひつようです。",
+          "english": "If this machine is used for a long period, regular inspections are necessary.",
+          "vietnamese": "Nếu sử dụng máy này trong thời gian dài, cần kiểm tra định kỳ."
+        }
+      ]
+    },
+    {
+      "id": "N2-06-007",
+      "japanese": "短期間",
+      "romaji": "tanki kan",
+      "hiragana": "たんきかん",
+      "katakana": "タンキカン",
+      "kanji": "短期間",
+      "english": "short period; brief term",
+      "vietnamese": "thời gian ngắn; ngắn hạn",
+      "word_type": "Danh từ / Phó từ",
+      "jlpt_level": "N2",
+      "usage_note": "Khoảng thời gian không kéo dài.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "短期間で成果を出すには、目標を明確にすることが大切です。",
+          "romaji": "Tanki kan de seika o dasu ni wa, mokuhyou o meikaku ni suru koto ga taisetsu desu.",
+          "hiragana": "たんきかんでせいかをだすには、もくひょうをめいかくにすることがたいせつです。",
+          "english": "To achieve results in a short period, it is important to set clear goals.",
+          "vietnamese": "Để đạt kết quả trong thời gian ngắn, việc xác định mục tiêu rõ ràng rất quan trọng."
+        }
+      ]
+    },
+    {
+      "id": "N2-06-008",
+      "japanese": "延期",
+      "romaji": "enki",
+      "hiragana": "えんき",
+      "katakana": "エンキ",
+      "kanji": "延期",
+      "english": "postponement; extension",
+      "vietnamese": "sự hoãn lại; trì hoãn",
+      "word_type": "Danh từ / Động từ",
+      "jlpt_level": "N2",
+      "usage_note": "Chuyển một sự kiện hoặc thời hạn sang thời điểm muộn hơn.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "台風の影響で、会議は来週に延期されました。",
+          "romaji": "Taifuu no eikyou de, kaigi wa raishuu ni enki saremashita.",
+          "hiragana": "たいふうのえいきょうで、かいぎはらいしゅうにえんきされました。",
+          "english": "Due to the typhoon, the meeting was postponed until next week.",
+          "vietnamese": "Do ảnh hưởng của bão, cuộc họp đã được hoãn sang tuần sau."
+        }
+      ]
+    },
+    {
+      "id": "N2-06-009",
+      "japanese": "前倒し",
+      "romaji": "maedaoshi",
+      "hiragana": "まえdaoshi",
+      "katakana": "マエdaoshi",
+      "kanji": "前倒",
+      "english": "moving forward; bringing forward",
+      "vietnamese": "đẩy sớm; đưa lên trước",
+      "word_type": "Danh từ / Động từ",
+      "jlpt_level": "N2",
+      "usage_note": "Thực hiện một kế hoạch hoặc thời điểm sớm hơn dự kiến.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "準備が順調なので、発売日を一週間前倒しすることになりました。",
+          "romaji": "Junbi ga junchou na node, hatsubaibi o isshuukan maedaoshi suru koto ni narimashita.",
+          "hiragana": "じゅんびがじゅんちょうなので、はつばいびをいっしゅうかんまえだおしすることになりました。",
+          "english": "Preparations are going smoothly, so the release date will be moved forward by a week.",
+          "vietnamese": "Việc chuẩn bị thuận lợi nên ngày phát hành sẽ được đẩy sớm một tuần."
+        }
+      ]
+    },
+    {
+      "id": "N2-06-010",
+      "japanese": "早朝",
+      "romaji": "souchou",
+      "hiragana": "そうちょう",
+      "katakana": "ソウチョウ",
+      "kanji": "早朝",
+      "english": "early morning",
+      "vietnamese": "sáng sớm",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Khoảng thời gian rất sớm vào buổi sáng.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "早朝に出発すれば、渋滞を避けられると思います。",
+          "romaji": "Souchou ni shuppatsu sureba, juutai o sakerareru to omoimasu.",
+          "hiragana": "そうちょうにしゅっぱつすれば、じゅうたいをさけられるとおもいます。",
+          "english": "I think we can avoid traffic if we leave early in the morning.",
+          "vietnamese": "Tôi nghĩ nếu xuất phát sáng sớm thì có thể tránh được tắc đường."
+        }
+      ]
+    },
+    {
+      "id": "N2-06-011",
+      "japanese": "深夜",
+      "romaji": "shin'ya",
+      "hiragana": "しんや",
+      "katakana": "シンヤ",
+      "kanji": "深夜",
+      "english": "late at night; midnight hours",
+      "vietnamese": "đêm khuya",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Khoảng thời gian rất muộn vào ban đêm.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "深夜に大きな音を立てないようにしてください。",
+          "romaji": "Shin'ya ni ookina oto o tatena you ni shite kudasai.",
+          "hiragana": "しんやにおおきなおとをたてないようにしてください。",
+          "english": "Please avoid making loud noises late at night.",
+          "vietnamese": "Vui lòng tránh gây tiếng ồn lớn vào đêm khuya."
+        }
+      ]
+    },
+    {
+      "id": "N2-06-012",
+      "japanese": "夜明け",
+      "romaji": "yoake",
+      "hiragana": "よあけ",
+      "katakana": "ヨアケ",
+      "kanji": "夜明",
+      "english": "dawn; daybreak",
+      "vietnamese": "bình minh; rạng đông",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Thời điểm trời bắt đầu sáng sau đêm tối.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "夜明け前に出発して、山頂で日の出を見る予定です。",
+          "romaji": "Yoake mae ni shuppatsu shite, sanchou de hinode o miru yotei desu.",
+          "hiragana": "よあけまえにしゅっぱつして、さんちょうでひのでをみるよていです。",
+          "english": "We plan to leave before dawn and watch the sunrise from the summit.",
+          "vietnamese": "Chúng tôi dự định khởi hành trước bình minh và ngắm mặt trời mọc từ đỉnh núi."
+        }
+      ]
+    },
+    {
+      "id": "N2-06-013",
+      "japanese": "日の出",
+      "romaji": "hinode",
+      "hiragana": "ひので",
+      "katakana": "ヒノデ",
+      "kanji": "日出",
+      "english": "sunrise",
+      "vietnamese": "mặt trời mọc",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Thời điểm mặt trời xuất hiện ở đường chân trời vào buổi sáng.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この海岸は日の出が美しいことで有名です。",
+          "romaji": "Kono kaigan wa hinode ga utsukushii koto de yuumei desu.",
+          "hiragana": "このかいがんはひのでがうつくしいことでゆうめいです。",
+          "english": "This coast is famous for its beautiful sunrise.",
+          "vietnamese": "Bờ biển này nổi tiếng vì cảnh mặt trời mọc tuyệt đẹp."
+        }
+      ]
+    },
+    {
+      "id": "N2-06-014",
+      "japanese": "日没",
+      "romaji": "nichibotsu",
+      "hiragana": "にちぼつ",
+      "katakana": "ニチボツ",
+      "kanji": "日没",
+      "english": "sunset; sundown",
+      "vietnamese": "hoàng hôn; mặt trời lặn",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Thời điểm mặt trời khuất dưới đường chân trời.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "日没後は道が暗くなるので、早めに戻りましょう。",
+          "romaji": "Nichibotsu-go wa michi ga kuraku naru node, hayame ni modorimashou.",
+          "hiragana": "にちぼつごはみちがくらくなるので、はやめにもどりましょう。",
+          "english": "The roads become dark after sunset, so let's return early.",
+          "vietnamese": "Đường sẽ tối sau khi mặt trời lặn, vì vậy chúng ta hãy quay về sớm."
+        }
+      ]
+    },
+    {
+      "id": "N2-06-015",
+      "japanese": "正午",
+      "romaji": "shougo",
+      "hiragana": "しょうご",
+      "katakana": "ショウゴ",
+      "kanji": "正午",
+      "english": "noon; midday",
+      "vietnamese": "chính ngọ; buổi trưa",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Thời điểm giữa trưa, khoảng 12 giờ.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "正午までに会場へ到着するようにしてください。",
+          "romaji": "Shougo made ni kaijou e touchaku suru you ni shite kudasai.",
+          "hiragana": "しょうごまでにかいじょうへとうちゃくするようにしてください。",
+          "english": "Please make sure to arrive at the venue by noon.",
+          "vietnamese": "Vui lòng đến địa điểm tổ chức trước buổi trưa."
+        }
+      ]
+    },
+    {
+      "id": "N2-06-016",
+      "japanese": "真夜中",
+      "romaji": "mayonaka",
+      "hiragana": "まよなか",
+      "katakana": "マヨナカ",
+      "kanji": "真夜中",
+      "english": "middle of the night",
+      "vietnamese": "nửa đêm",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Khoảng thời gian ở giữa đêm, thường khi mọi người đang ngủ.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "真夜中に電話が鳴ったので、何かあったのかと心配しました。",
+          "romaji": "Mayonaka ni denwa ga natta node, nanika atta no ka to shinpai shimashita.",
+          "hiragana": "まよなかにでんわがなったので、なにかあったのかとしんぱいしました。",
+          "english": "The phone rang in the middle of the night, so I worried that something had happened.",
+          "vietnamese": "Điện thoại reo lúc nửa đêm nên tôi lo không biết có chuyện gì xảy ra."
+        }
+      ]
+    },
+    {
+      "id": "N2-06-017",
+      "japanese": "瞬間",
+      "romaji": "shunkan",
+      "hiragana": "しゅんかん",
+      "katakana": "シュンカン",
+      "kanji": "瞬間",
+      "english": "instant; moment",
+      "vietnamese": "khoảnh khắc; tức thì",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Một khoảng thời gian cực ngắn, gần như không thể chia nhỏ.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "彼の顔を見た瞬間、誰なのか思い出しました。",
+          "romaji": "Kare no kao o mita shunkan, dare na no ka omoidasimashita.",
+          "hiragana": "かれのかおをみたしゅんかん、だれなのかおもいだしました。",
+          "english": "The moment I saw his face, I remembered who he was.",
+          "vietnamese": "Ngay khoảnh khắc nhìn thấy mặt anh ấy, tôi đã nhớ ra anh ấy là ai."
+        }
+      ]
+    },
+    {
+      "id": "N2-06-018",
+      "japanese": "一瞬",
+      "romaji": "isshun",
+      "hiragana": "いっしゅん",
+      "katakana": "イッシュン",
+      "kanji": "一瞬",
+      "english": "a moment; an instant",
+      "vietnamese": "trong chốc lát",
+      "word_type": "Danh từ / Phó từ",
+      "jlpt_level": "N2",
+      "usage_note": "Khoảng thời gian rất ngắn, thường chỉ một thoáng.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "一瞬迷いましたが、思い切って申し込むことにしました。",
+          "romaji": "Isshun mayoimashita ga, omoikitte moushikomu koto ni shimashita.",
+          "hiragana": "いっしゅんまよいましたが、おもいきってもうしこむことにしました。",
+          "english": "I hesitated for a moment, but decided to go ahead and apply.",
+          "vietnamese": "Tôi đã do dự trong giây lát, nhưng cuối cùng quyết định mạnh dạn đăng ký."
+        }
+      ]
+    },
+    {
+      "id": "N2-06-019",
+      "japanese": "同時",
+      "romaji": "douji",
+      "hiragana": "どうじ",
+      "katakana": "ドウジ",
+      "kanji": "同時",
+      "english": "simultaneous; at the same time",
+      "vietnamese": "đồng thời; cùng lúc",
+      "word_type": "Danh từ / な-tính từ",
+      "jlpt_level": "N2",
+      "usage_note": "Hai hoặc nhiều việc xảy ra hoặc được thực hiện cùng một thời điểm.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "二つの作業を同時に進めるのは難しいです。",
+          "romaji": "Futatsu no sagyou o douji ni susumeru no wa muzukashii desu.",
+          "hiragana": "ふたつのさぎょうをどうじにすすめるのはむずかしいです。",
+          "english": "It is difficult to carry out two tasks at the same time.",
+          "vietnamese": "Thật khó để tiến hành hai công việc cùng một lúc."
+        }
+      ]
+    },
+    {
+      "id": "N2-06-020",
+      "japanese": "直後",
+      "romaji": "chokugo",
+      "hiragana": "ちょくご",
+      "katakana": "チョクゴ",
+      "kanji": "直後",
+      "english": "immediately after; right after",
+      "vietnamese": "ngay sau đó",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Khoảng thời gian hoặc thời điểm ngay sau một sự kiện.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "地震の直後は、エレベーターを使わないでください。",
+          "romaji": "Jishin no chokugo wa, erebeetaa o tsukawanaide kudasai.",
+          "hiragana": "じしんのちょくごは、えれべえたあをつかわないでください。",
+          "english": "Do not use the elevator immediately after an earthquake.",
+          "vietnamese": "Ngay sau động đất, xin đừng sử dụng thang máy."
+        }
+      ]
+    },
+    {
+      "id": "N2-06-021",
+      "japanese": "直前",
+      "romaji": "chokuzen",
+      "hiragana": "ちょくぜん",
+      "katakana": "チョクゼン",
+      "kanji": "直前",
+      "english": "just before; immediately prior",
+      "vietnamese": "ngay trước",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Thời điểm sát ngay trước khi một sự việc xảy ra.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "出発の直前に、パスポートを忘れたことに気づきました。",
+          "romaji": "Shuppatsu no chokuzen ni, pasupooto o wasureta koto ni kizukimashita.",
+          "hiragana": "しゅっぱつのちょくぜんに、ぱすぽおとをわすれたことにきづきました。",
+          "english": "Just before departure, I realized I had forgotten my passport.",
+          "vietnamese": "Ngay trước lúc khởi hành, tôi nhận ra mình đã quên hộ chiếu."
+        }
+      ]
+    },
+    {
+      "id": "N2-06-022",
+      "japanese": "当日",
+      "romaji": "toujitsu",
+      "hiragana": "とうじつ",
+      "katakana": "トウジツ",
+      "kanji": "当日",
+      "english": "the day itself; that day",
+      "vietnamese": "ngày hôm đó; đúng ngày",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Ngày mà một sự kiện hoặc cuộc hẹn được tổ chức.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "当日は受付でこのメールを見せてください。",
+          "romaji": "Toujitsu wa uketsuke de kono meeru o misete kudasai.",
+          "hiragana": "とうじつはうけつけでこのめえるをみせてください。",
+          "english": "Please show this email at reception on the day.",
+          "vietnamese": "Vào đúng ngày hôm đó, vui lòng xuất trình email này tại quầy tiếp tân."
+        }
+      ]
+    },
+    {
+      "id": "N2-06-023",
+      "japanese": "翌日",
+      "romaji": "yokujitsu",
+      "hiragana": "よくじつ",
+      "katakana": "ヨクジツ",
+      "kanji": "翌日",
+      "english": "the following day; next day",
+      "vietnamese": "ngày hôm sau",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Ngày liền sau ngày được nhắc đến.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "会議の翌日に、決定事項をまとめた資料が届きました。",
+          "romaji": "Kaigi no yokujitsu ni, kettei jikou o matometa shiryou ga todokimashita.",
+          "hiragana": "かいぎのよくじつに、けっていじこうをまとめたしりょうがとどきました。",
+          "english": "The day after the meeting, I received a document summarizing the decisions.",
+          "vietnamese": "Ngày sau cuộc họp, tôi nhận được tài liệu tổng hợp các quyết định."
+        }
+      ]
+    },
+    {
+      "id": "N2-06-024",
+      "japanese": "前日",
+      "romaji": "zenjitsu",
+      "hiragana": "ぜんじつ",
+      "katakana": "ゼンジツ",
+      "kanji": "前日",
+      "english": "the previous day; day before",
+      "vietnamese": "ngày hôm trước",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Ngày liền trước một ngày hoặc sự kiện được nhắc đến.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "試験の前日は、早く寝るようにしています。",
+          "romaji": "Shiken no zenjitsu wa, hayaku neru you ni shite imasu.",
+          "hiragana": "しけんのぜんじつは、はやくねるようにしています。",
+          "english": "I make a point of going to bed early on the day before an exam.",
+          "vietnamese": "Tôi thường cố gắng đi ngủ sớm vào ngày trước kỳ thi."
+        }
+      ]
+    },
+    {
+      "id": "N2-06-025",
+      "japanese": "月末",
+      "romaji": "getsumatsu",
+      "hiragana": "げつまつ",
+      "katakana": "ゲツマツ",
+      "kanji": "月末",
+      "english": "end of the month",
+      "vietnamese": "cuối tháng",
+      "word_type": "Danh từ",
+      "jlpt_level": "N2",
+      "usage_note": "Những ngày cuối cùng của một tháng.",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "月末までに報告書を提出しなければなりません。",
+          "romaji": "Getsumatsu made ni houkokusho o teishutsu shinakereba narimasen.",
+          "hiragana": "げつまつまでにほうこくしょをていしゅつしなければなりません。",
+          "english": "I have to submit the report by the end of the month.",
+          "vietnamese": "Tôi phải nộp báo cáo trước cuối tháng."
+        }
+      ]
+    }
+  ]
+}
