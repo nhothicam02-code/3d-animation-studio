@@ -2,7 +2,7 @@
  "id": "fi0zv0fju",
  "name": "N5_ chào hỏi",
  "created": 1796799282618,
- "updated": 1796806489637,
+ "updated": 1796806930066,
  "scenes": [
   {
    "id": "iuevgcfju",
@@ -367,6 +367,63 @@
     {
      "id": "jm7lxu5d6",
      "items": []
+    },
+    {
+     "id": "6ztr8rz0x",
+     "items": [
+      {
+       "id": "04vx7uz0x",
+       "type": "expr",
+       "start": 0,
+       "ch": "9duwz5rr9",
+       "expr": "ex-mxf0fp4jpya",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2.4
+      },
+      {
+       "id": "tbpqw2dht",
+       "type": "expr",
+       "start": 2.4,
+       "ch": "9duwz5rr9",
+       "expr": "ex-mxf0g40w8si",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "brvo5qlrj",
+       "type": "expr",
+       "start": 4.733333333333333,
+       "ch": "9duwz5rr9",
+       "expr": "ex-mxf0fk9r0hy",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "6lq4snqcx",
+       "type": "expr",
+       "start": 7,
+       "ch": "9duwz5rr9",
+       "expr": "ex-mxf0f233nih",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      }
+     ]
     }
    ],
    "lights": [
@@ -407,7 +464,7 @@
   {
    "id": "vm6egqrxs",
    "name": "Cảnh 2",
-   "duration": 7.66667,
+   "duration": 7.633333333333334,
    "bg": "#171923",
    "cam": null,
    "chars": [
@@ -438,13 +495,13 @@
        "id": "nt88it64t",
        "clip": "noi-chuyen-soi-noi",
        "start": 0,
-       "dur": 2.27,
+       "dur": 2.2333,
        "loop": true
       },
       {
        "id": "pol2yx2v8",
        "clip": "dung-tho-don-trong-tam",
-       "start": 2.5,
+       "start": 2.466666666666667,
        "dur": 5.1,
        "loop": true
       }
@@ -483,7 +540,7 @@
        "fxi": 1,
        "tin": 0,
        "tout": 0,
-       "dur": 7.66667
+       "dur": 7.6333
       }
      ]
     },
@@ -517,7 +574,7 @@
        "y": 22.99,
        "rot": 0,
        "opacity": 1,
-       "dur": 7.66667,
+       "dur": 7.6333,
        "bold": true
       }
      ]
@@ -536,12 +593,12 @@
        "rest": 0,
        "mamp": 0.5,
        "blink": true,
-       "dur": 2.3
+       "dur": 2.2667
       },
       {
        "id": "jkwifqnh0",
        "type": "expr",
-       "start": 2.4,
+       "start": 2.3666666666666667,
        "ch": "0uz8vjyea",
        "expr": "ex-mxf0fef9sdx",
        "amt": 1,
@@ -554,7 +611,7 @@
       {
        "id": "rulin5tv6",
        "type": "expr",
-       "start": 4.6,
+       "start": 4.566666666666666,
        "ch": "0uz8vjyea",
        "expr": "ex-mxf0fp4jpya",
        "amt": 1,
@@ -596,7 +653,7 @@
        "y": 46.46,
        "rot": 0,
        "opacity": 1,
-       "dur": 7.66667,
+       "dur": 7.6333,
        "bold": false
       }
      ]
@@ -631,7 +688,7 @@
        "y": 64.66,
        "rot": 0,
        "opacity": 1,
-       "dur": 7.66667,
+       "dur": 7.6333,
        "bold": false,
        "italic": false
       }
@@ -667,20 +724,16 @@
        "y": 84.95,
        "rot": 0,
        "opacity": 1,
-       "dur": 7.66667,
+       "dur": 7.6333,
        "bold": false
       }
      ]
     },
     {
-     "id": "o00wacjfp",
-     "items": []
-    },
-    {
-     "id": "v8yiyhghb",
+     "id": "czpaikqkz",
      "items": [
       {
-       "id": "i7ju0eghb",
+       "id": "yiwaacqky",
        "type": "tts",
        "start": 0,
        "text": "おはよう",
@@ -690,8 +743,52 @@
        "rate": 1,
        "pitch": 1,
        "vol": 1,
-       "dur": 7.66667,
-       "media": "qn0g8whd2",
+       "dur": 1.9,
+       "media": "pvzzg2tm7",
+       "off": 0,
+       "baked": {
+        "rate": 1,
+        "pitch": 1,
+        "eng": "edge",
+        "text": "おはよう",
+        "voice": "edge:ja-JP-NanamiNeural"
+       }
+      },
+      {
+       "id": "buvmyg0bi",
+       "type": "tts",
+       "start": 1.9333333333333333,
+       "text": "おはよう",
+       "lang": "ja",
+       "voice": "edge:ja-JP-NanamiNeural",
+       "ch": "",
+       "rate": 1,
+       "pitch": 1,
+       "vol": 1,
+       "dur": 1.9,
+       "media": "pvzzg2tm7",
+       "off": 0,
+       "baked": {
+        "rate": 1,
+        "pitch": 1,
+        "eng": "edge",
+        "text": "おはよう",
+        "voice": "edge:ja-JP-NanamiNeural"
+       }
+      },
+      {
+       "id": "a0qo0z3hw",
+       "type": "tts",
+       "start": 3.933333333333333,
+       "text": "おはよう",
+       "lang": "ja",
+       "voice": "edge:ja-JP-NanamiNeural",
+       "ch": "",
+       "rate": 1,
+       "pitch": 1,
+       "vol": 1,
+       "dur": 1.93,
+       "media": "pvzzg2tm7",
        "off": 0,
        "baked": {
         "rate": 1,
