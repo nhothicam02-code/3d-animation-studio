@@ -128,7 +128,7 @@ File thay đổi: js/skin-kit.js, skins.html, studio.html.
 
 ## Tự động nháy mắt xuyên suốt cảnh
 Nhân vật tự nháy mắt lâu lâu suốt cảnh, biểu cảm và nhép miệng vẫn chạy như cũ (vùng mắt và vùng miệng độc lập nhau).
-- Trang Kho skin → mỗi biểu cảm có thêm nút "👁 Mắt": kéo chuột khoanh vùng quanh **cả hai mắt** (chừa lông mày, đừng khoanh dính miệng), chỉnh đường mi khép / độ khép / độ mềm viền, kéo "Độ mở" xem thử. "Lưu làm mặc định cả skin" cho biểu cảm chưa khoanh riêng. Mắt trong ảnh biểu cảm là mắt MỞ; khi nháy, vùng này co dọc về đường mi.
+- Trang Kho skin → mỗi biểu cảm có hai nút **"👁 Mắt trái"** và **"👁 Mắt phải"**: khoanh riêng từng mắt (mắt còn lại hiện khung xám nét đứt để đối chiếu, xem thử co cả hai), nên texture có mũi / miệng nằm ngang tầm mắt cũng không bị kéo méo khi nháy. Chừa lông mày, đừng khoanh dính mũi hay miệng, chỉnh đường mi khép / độ khép / độ mềm viền, kéo "Độ mở" xem thử. "Lưu làm mặc định cả skin" cho biểu cảm chưa khoanh riêng. Mắt trong ảnh biểu cảm là mắt MỞ; khi nháy, vùng này co dọc về đường mi.
 - Studio → chọn nhân vật → tab Thuộc tính: "Tự động nháy mắt cả cảnh" (mặc định bật) và "Nháy trung bình mỗi (giây)" (mặc định 4). Skin chưa khoanh vùng mắt thì không nháy.
 - Clip biểu cảm có ô "Tự nháy mắt trong clip này": tắt cho biểu cảm đã nhắm mắt / cười híp để khỏi nháy chồng lên.
 - Nhịp nháy tính theo thời gian và id nhân vật (thỉnh thoảng nháy đúp), nên tua và xuất video cho kết quả giống hệt xem trước.
@@ -405,3 +405,9 @@ File thay đổi: js/sheet-kit.js (MỚI), skins.html.
 - Ảnh gần vuông tự lấy lưới 3 × 3.
 - Căn ô trên điện thoại: **1 ngón** dời · **2 ngón** chụm / xoè để phóng, xoay hai ngón để xoay, kéo hai ngón để dời. Máy tính: kéo dời, lăn chuột phóng, Shift + kéo xoay. Có thêm thanh “Xoay” (±180°), lưu cùng phép căn.
 - **Che ảnh nền quanh mặt** (mặc định 90): nếu ảnh nền của skin đã vẽ sẵn mắt / mày / miệng / má, ảnh biểu cảm trong suốt sẽ để chúng lọt qua → bị chồng hai lớp mắt. Mục này phủ màu nền của ô lên vùng quanh mặt (viền mờ) để che chúng. Ảnh nền đã xóa sạch mặt (chỉ còn da) thì đặt 0 để tránh lộ vệt elip khi màu nền hai ảnh lệch nhau. Cách gốc rễ: dùng 🖌 Vẽ xóa mắt / mày / miệng trên ảnh nền.
+
+## Vùng mắt trái / phải (skin)
+- Dữ liệu skin / biểu cảm có thêm `eyeL` (mắt trái) và `eyeR` (mắt phải), cùng định dạng `{x, y, w, h, a, min, f}` như vùng miệng. Mỗi mắt co độc lập khi nháy.
+- Thứ tự ưu tiên cho một biểu cảm: `eyeL` / `eyeR` của biểu cảm → `eyeL` / `eyeR` mặc định của skin → (dữ liệu cũ) `eye` một vùng chung. Skin cũ chỉ có `eye` vẫn nháy bình thường; nút "👁 Mắt (cũ)" chỉ hiện khi biểu cảm còn vùng cũ để bạn xem / xóa. Khoanh `eyeL` / `eyeR` cho biểu cảm thì vùng cũ của biểu cảm đó không còn được dùng.
+- Nhớ khoanh **đủ hai bên** (có thể "Lưu làm mặc định cả skin" cho mỗi bên). Mới khoanh một bên thì chỉ mắt đó nháy.
+- Sau khi cập nhật bấm ↻ Làm mới thư viện ở Studio. Các trang đã đổi `skin-kit.js?v=uv3` để trình duyệt tải bản mới.

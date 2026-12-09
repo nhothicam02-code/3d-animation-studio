@@ -69,7 +69,7 @@ import * as K from './js/character-kit.js?v=phys14';
 import * as FX from './js/fx-kit.js?v=toon1';
 import * as SKIT from './js/script-kit.js?v=ai12';
 import * as AK from './js/action-kit.js?v=ak1';
-import * as SK from './js/skin-kit.js?v=uv2';
+import * as SK from './js/skin-kit.js?v=uv3';
 import * as BS from './js/body-shape.js?v=shape2';
 import * as ENVK from './js/env-kit.js?v=toon1';
 const $=id=>document.getElementById(id),KEY='3dis.projects',LW=130,esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1718,7 +1718,7 @@ function voiceEnv(u){const e=VENV[u];if(e&&e!=='x')return e;if(!VENVP[u])loadEnv
 const bHash=(id,j,k)=>{let h=2166136261^(j*374761393)^(k*668265263);for(let i=0;i<id.length;i++){h^=id.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>13;h=Math.imul(h,1274126177);h^=h>>>16;return(h>>>0)/4294967296};
 const bShape=u=>u<0||u>=.2?0:u<.05?u/.05:u<.08?1:1-(u-.08)/.12;
 function blinkHint(ch){const r=R[ch.id],k=r&&r.skin;
- return '<div class="hint" style="margin-top:6px">'+(!k?'⚠ Nhân vật này chưa gắn skin (gán skin ở trang Custom) nên chưa nháy mắt được.':!k.hasEye?'⚠ Skin “'+esc((k.skin&&k.skin.name)||'')+'” chưa có vùng mắt — vào Kho skin, bấm “👁 Mắt” ở một biểu cảm, khoanh hai mắt rồi “Lưu làm mặc định cả skin”, sau đó bấm ↻ Làm mới thư viện.':'✓ Skin đã có vùng mắt — nhân vật tự nháy khi đang có biểu cảm (clip biểu cảm hoặc biểu cảm “Bình thường” của skin).')+'</div>'}
+ return '<div class="hint" style="margin-top:6px">'+(!k?'⚠ Nhân vật này chưa gắn skin (gán skin ở trang Custom) nên chưa nháy mắt được.':!k.hasEye?'⚠ Skin “'+esc((k.skin&&k.skin.name)||'')+'” chưa có vùng mắt — vào Kho skin, bấm “👁 Mắt trái” rồi “👁 Mắt phải” ở một biểu cảm, khoanh từng mắt và bấm “Lưu làm mặc định cả skin” cho mỗi bên, sau đó bấm ↻ Làm mới thư viện.':'✓ Skin đã có vùng mắt — nhân vật tự nháy khi đang có biểu cảm (clip biểu cảm hoặc biểu cảm “Bình thường” của skin).')+'</div>'}
 /** Nháy mắt khi chuyển biểu cảm: tại mỗi clip biểu cảm bắt đầu mà biểu cảm hiển thị thay đổi, nhân vật nháy MỘT cái, mắt nhắm hẳn đúng lúc đổi ảnh (giấu cú đổi). Tính thuần theo thời gian nên tua / xuất video khớp. */
 function transBlink(s,ch,tt){let m=0;
  for(const tr of s.tracks)for(const x of tr.items){if(x.type!=='expr'||x.ch!==ch.id||!x.expr||x.start<=0||x.tblink===false||x.blink===false)continue;
@@ -1780,7 +1780,7 @@ async function refreshLib(){
   const n=await loadLib(true);
   const freshSkins=P?await getSkins():null;if(P){renderPanel();const s=sc();
    // nhân vật Custom đang có trong cảnh mà đã được sửa/lưu lại → dựng lại bản mới nhất
-   const skSig=l=>(l||[]).map(e=>e.id+'|'+e.file+'|'+(e.mouth?1:0)+(e.eye?1:0)).join(','),fsk=s&&s.chars.some(c=>{const r=R[c.id],k=r&&r.skin&&r.skin.skin;return k&&skSig(k.expressions)!==skSig(((freshSkins||[]).find(x=>x.id===k.id)||{}).expressions)});
+   const skSig=l=>(l||[]).map(e=>e.id+'|'+e.file+'|'+(e.mouth?1:0)+(e.eye?1:0)+(e.eyeL?1:0)+(e.eyeR?1:0)).join(','),fsk=s&&s.chars.some(c=>{const r=R[c.id],k=r&&r.skin&&r.skin.skin;return k&&skSig(k.expressions)!==skSig(((freshSkins||[]).find(x=>x.id===k.id)||{}).expressions)});
    if(s&&!playing&&(fsk||s.chars.some(c=>c.custom&&R[c.id]&&R[c.id].ver!==((custom.find(x=>x.id===c.custom.id)||{}).updatedAt||'')))){const t0=t;await loadScene();t=t0;syncTp();apply()}}
   const msg='Đã làm mới: '+Object.keys(manifest.characters).length+' nhân vật gốc · '+custom.length+' Custom · '+manifest.animations.length+' clip'+(n>=0?' · '+media.filter(x=>x.lib).length+' nguồn media':' (không tải được kho media)');
   say(msg);setTimeout(()=>{if($('say').textContent===msg)say('')},5000);

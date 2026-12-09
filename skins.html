@@ -45,7 +45,7 @@ h1,h2{margin:0 0 10px}h1{font-size:20px}h2{font-size:15px}
 <input type="file" id="fileRep" accept="image/*" class="hide">
 <script type="module">
 import * as K from './js/character-kit.js';
-import * as SK from './js/skin-kit.js?v=uv2';
+import * as SK from './js/skin-kit.js?v=uv3';
 import * as PK from './js/paint-kit.js?v=pk1';
 import * as SH from './js/sheet-kit.js?v=sh1';
 const $ = id => document.getElementById(id);
@@ -81,7 +81,7 @@ function renderDetail() {
     '<div class="muted">Thêm nhanh theo tên rồi chọn ảnh, hoặc chọn nhiều ảnh một lần (tên file thành tên biểu cảm).</div>' +
     '<div class="chips">' + SK.PRESET_EXPRS.map(n => '<button class="chip" data-add="' + esc(n) + '"' + (have.has(n.toLowerCase()) ? ' disabled title="Đã có"' : '') + '>＋ ' + esc(n) + '</button>').join('') + '</div>' +
     '<div class="row"><input type="text" id="exName" maxlength="40" placeholder="Tên biểu cảm khác…"><button id="exAdd">＋ Thêm</button><button id="exMulti">🖼 Chọn nhiều ảnh</button><button id="exSheet" class="primary" title="Một ảnh chứa nhiều biểu cảm xếp lưới → tự cắt, xóa nền, căn vào khuôn mặt">🧩 Nhập ảnh gộp</button>' + (missingThumbs(s) ? '<button id="skThumbs">⚡ Tạo thumbnail (' + missingThumbs(s) + ' ảnh)</button>' : '') + '</div><div class="status" id="status"></div></div>' +
-    (s.expressions.length ? '<div class="grid">' + s.expressions.map(e => '<div class="ex" data-ex="' + esc(e.id) + '"><img ' + imgAttr(e.thumb || e.file) + ' alt=""><input type="text" data-rn="' + esc(e.id) + '" value="' + esc(e.name) + '" maxlength="40"><div class="bt"><button data-paint="' + esc(e.id) + '" title="Vẽ lên ảnh biểu cảm này rồi ghi đè bản cũ">🖌 Vẽ</button><button data-mouth="' + esc(e.id) + '" title="Khoanh vùng miệng để nhép theo thoại">🗣 Miệng' + (e.mouth ? ' ✓' : '') + '</button><button data-eye="' + esc(e.id) + '" title="Khoanh vùng mắt để tự nháy mắt (không ảnh hưởng miệng)">👁 Mắt' + (e.eye ? ' ✓' : '') + '</button><button data-rep="' + esc(e.id) + '">Thay ảnh</button><button class="danger" data-rm="' + esc(e.id) + '">Xóa</button></div></div>').join('') + '</div>'
+    (s.expressions.length ? '<div class="grid">' + s.expressions.map(e => '<div class="ex" data-ex="' + esc(e.id) + '"><img ' + imgAttr(e.thumb || e.file) + ' alt=""><input type="text" data-rn="' + esc(e.id) + '" value="' + esc(e.name) + '" maxlength="40"><div class="bt"><button data-paint="' + esc(e.id) + '" title="Vẽ lên ảnh biểu cảm này rồi ghi đè bản cũ">🖌 Vẽ</button><button data-mouth="' + esc(e.id) + '" title="Khoanh vùng miệng để nhép theo thoại">🗣 Miệng' + (e.mouth ? ' ✓' : '') + '</button><button data-eye="' + esc(e.id) + '" data-side="eyeL" title="Khoanh riêng mắt trái (bên trái người nhìn ảnh) để nháy — không dính mũi / miệng">👁 Mắt trái' + (e.eyeL ? ' ✓' : '') + '</button><button data-eye="' + esc(e.id) + '" data-side="eyeR" title="Khoanh riêng mắt phải (bên phải người nhìn ảnh) để nháy">👁 Mắt phải' + (e.eyeR ? ' ✓' : '') + '</button>' + (e.eye ? '<button data-eye="' + esc(e.id) + '" data-side="eye" title="Vùng mắt kiểu cũ (một vùng chung cả hai mắt) — chỉ dùng khi chưa khoanh mắt trái / phải">👁 Mắt (cũ) ✓</button>' : '') + '<button data-rep="' + esc(e.id) + '">Thay ảnh</button><button class="danger" data-rm="' + esc(e.id) + '">Xóa</button></div></div>').join('') + '</div>'
       : '<div class="empty">Skin này chưa có biểu cảm nào.</div>');
   hydrate(d);
   mountMouth();
@@ -89,14 +89,18 @@ function renderDetail() {
 function renderAll() { renderList(); renderDetail(); }
 
 /* ---------------- Khoanh miệng (nhép theo thoại) ---------------- */
-const ME = {m: null, k: 1, base: null, ex: null, cv: null, tmp: document.createElement('canvas'), drag: null, tok: 0};
+const ME = {m: null, other: null, k: 1, base: null, ex: null, cv: null, tmp: document.createElement('canvas'), drag: null, tok: 0};
 const mClean = m => m && ({x: +m.x.toFixed(4), y: +m.y.toFixed(4), w: +m.w.toFixed(4), h: +m.h.toFixed(4), a: +(+m.a).toFixed(3), min: +(+m.min).toFixed(3), f: +(+m.f).toFixed(3)});
 function meDraw() {
   const cv = ME.cv; if (!cv || !ME.base || !ME.ex) return; const ctx = cv.getContext('2d'), W = cv.width, H = cv.height, m = ME.m;
   ctx.clearRect(0, 0, W, H); ctx.drawImage(ME.base, 0, 0, W, H); ctx.drawImage(ME.ex, 0, 0, W, H);
   if (m && ME.k < 0.995) {   // xem thử: ảnh ghép (miệng mở) làm nguồn, vẽ lại vùng miệng đã co
     const src = document.createElement('canvas'); src.width = W; src.height = H; const sx = src.getContext('2d'); sx.drawImage(ME.base, 0, 0, W, H); sx.drawImage(ME.ex, 0, 0, W, H);
-    SK.squashMouth(ctx, src, ME.base, m, ME.k, ME.tmp, St.mk === 'eye');
+    SK.squashMouth(ctx, src, ME.base, m, ME.k, ME.tmp, St.mk !== 'mouth');
+    if (ME.other) SK.squashMouth(ctx, src, ME.base, ME.other, ME.k, ME.tmp, true);   // xem thử cả mắt còn lại (đã lưu) co cùng lúc
+  }
+  if (ME.other) {   // mắt còn lại: khung xám nét đứt, chỉ để đối chiếu
+    const o = ME.other; ctx.lineWidth = Math.max(2, W / 400); ctx.strokeStyle = 'rgba(190,190,205,.85)'; ctx.setLineDash([4, 5]); ctx.strokeRect(o.x * W, o.y * H, o.w * W, o.h * H); ctx.setLineDash([]);
   }
   if (m) {
     const x = m.x * W, y = m.y * H, w = m.w * W, h = m.h * H;
@@ -111,7 +115,7 @@ function meSync() {
   for (const k of ['X', 'Y', 'W', 'H']) { const key = k.toLowerCase(); $('me' + k).value = m ? Math.round(m[key] * 1000) : (k === 'W' || k === 'H' ? 10 : 0); $('me' + k + 'v').textContent = m ? (m[key] * 100).toFixed(1) + '%' : '—'; }
   $('meSave').disabled = !m;
 }
-const rdef = () => St.mk === 'eye' ? {x: 0.3, y: 0.3, w: 0.4, h: 0.1, a: 0.5, min: 0.05, f: 0.2} : {x: 0.4, y: 0.6, w: 0.2, h: 0.12, a: 0.4, min: 0.06, f: 0.18};   // vùng mặc định theo loại (miệng / mắt)
+const rdef = () => St.mk === 'eyeL' ? {x: 0.28, y: 0.3, w: 0.18, h: 0.1, a: 0.5, min: 0.05, f: 0.2} : St.mk === 'eyeR' ? {x: 0.54, y: 0.3, w: 0.18, h: 0.1, a: 0.5, min: 0.05, f: 0.2} : St.mk === 'eye' ? {x: 0.3, y: 0.3, w: 0.4, h: 0.1, a: 0.5, min: 0.05, f: 0.2} : {x: 0.4, y: 0.6, w: 0.2, h: 0.12, a: 0.4, min: 0.06, f: 0.18};   // vùng mặc định theo loại (miệng / mắt)
 const meBox = () => ME.m || (ME.m = rdef());
 function meSet(key, v) {   // đặt x / y / w / h, giữ vùng nằm trong ảnh
   const m = meBox(); m[key] = Math.max(0, Math.min(1, v));
@@ -122,18 +126,19 @@ function meSet(key, v) {   // đặt x / y / w / h, giữ vùng nằm trong ản
 async function mountMouth() {
   const s = cur(), e = s && s.expressions.find(x => x.id === St.me);
   if (!e) { St.me = ''; return; }
-  const kd = St.mk === 'eye' ? 'eye' : 'mouth', isEye = kd === 'eye';
+  const kd = ['eyeL', 'eyeR', 'eye'].includes(St.mk) ? St.mk : 'mouth', isEye = kd !== 'mouth', sideVn = kd === 'eyeL' ? 'mắt trái' : kd === 'eyeR' ? 'mắt phải' : 'cả hai mắt';
   const my = ++ME.tok, card = document.createElement('div'); card.className = 'card'; card.id = 'mouthEd';
-  card.innerHTML = '<h2>' + (isEye ? '👁 Mắt nháy · ' : '🗣 Miệng nhép · ') + esc(e.name) + '</h2><div class="muted" style="margin-bottom:10px">' + (isEye ? 'Mắt trong ảnh biểu cảm là mắt <b>mở</b>. Kéo chuột trên ảnh để khoanh vùng quanh <b>cả hai mắt</b> (<b>chừa lông mày và da xung quanh, đừng khoanh dính miệng</b>). Khi tự nháy mắt, vùng này co theo chiều dọc về <span style="color:var(--green)">đường mi khép</span> (nét xanh lá) rồi mở lại. Kéo thanh “Độ mở” để xem thử.' : 'Miệng trong ảnh biểu cảm là miệng <b>mở</b>. Kéo chuột trên ảnh để khoanh vùng quanh miệng (<b>khoanh rộng hơn miệng một chút, chừa da xung quanh</b>). Khi nói, vùng này co theo chiều dọc về <span style="color:var(--green)">đường môi khép</span> (nét xanh lá), khép lại rồi mở ra theo giọng. Kéo thanh “Độ mở” để xem thử.') + '</div><canvas id="meCv"></canvas>' +
+  card.innerHTML = '<h2>' + (isEye ? '👁 Nháy ' + sideVn + ' · ' : '🗣 Miệng nhép · ') + esc(e.name) + '</h2><div class="muted" style="margin-bottom:10px">' + (isEye ? 'Mắt trong ảnh biểu cảm là mắt <b>mở</b>. Kéo chuột trên ảnh để khoanh vùng quanh ' + (kd === 'eye' ? '<b>cả hai mắt</b>' : '<b>' + sideVn + '</b> (mỗi mắt một vùng riêng nên không dính mũi / miệng ở giữa; mắt còn lại hiện khung xám nét đứt để đối chiếu)') + ' (<b>chừa lông mày và da xung quanh, đừng khoanh dính mũi hay miệng</b>). Khi tự nháy mắt, vùng này co theo chiều dọc về <span style="color:var(--green)">đường mi khép</span> (nét xanh lá) rồi mở lại. Kéo thanh “Độ mở” để xem thử.' : 'Miệng trong ảnh biểu cảm là miệng <b>mở</b>. Kéo chuột trên ảnh để khoanh vùng quanh miệng (<b>khoanh rộng hơn miệng một chút, chừa da xung quanh</b>). Khi nói, vùng này co theo chiều dọc về <span style="color:var(--green)">đường môi khép</span> (nét xanh lá), khép lại rồi mở ra theo giọng. Kéo thanh “Độ mở” để xem thử.') + '</div><canvas id="meCv"></canvas>' +
     '<div class="muted" style="margin:10px 0 0">📱 Trên điện thoại: dùng 4 thanh dưới đây để đặt vùng (tự tạo vùng khi bạn kéo thanh đầu tiên), hoặc kéo ngón tay trên ảnh.</div><div class="me3"><div><label>Vị trí ngang (X) <b id="meXv"></b></label><input type="range" id="meX" min="0" max="1000"></div><div><label>Vị trí dọc (Y) <b id="meYv"></b></label><input type="range" id="meY" min="0" max="1000"></div><div><label>Rộng <b id="meWv"></b></label><input type="range" id="meW" min="10" max="1000"></div><div><label>Cao <b id="meHv"></b></label><input type="range" id="meH" min="10" max="1000"></div></div>' +
     '<div class="me3"><div><label>Độ mở (xem thử) <b id="meKv"></b></label><input type="range" id="meK" min="0" max="100" value="' + Math.round(ME.k * 100) + '"></div>' +
     '<div><label>' + (isEye ? 'Đường mi khép' : 'Đường môi khép') + ' <b id="meAv"></b></label><input type="range" id="meA" min="0" max="100"></div>' +
     '<div><label>Độ khép tối đa (còn lại) <b id="meMinv"></b></label><input type="range" id="meMin" min="0" max="40"></div>' +
     '<div><label>Độ mềm viền <b id="meFv"></b></label><input type="range" id="meF" min="0" max="45"></div></div>' +
     '<div class="row"><button class="primary" id="meSave">Lưu cho biểu cảm này</button><button id="meAll" title="Biểu cảm nào chưa khoanh riêng sẽ dùng vùng này">Lưu làm mặc định cả skin</button><button class="danger" id="meClr">Xóa vùng</button><button class="quiet" id="meClose">Đóng</button></div>' +
-    '<div class="muted" style="margin-top:8px">Vùng riêng của biểu cảm được ưu tiên; không có thì dùng vùng mặc định của skin. Miệng mỗi biểu cảm ở chỗ khác nhau thì khoanh riêng từng cái.</div>';
+    '<div class="muted" style="margin-top:8px">Vùng riêng của biểu cảm được ưu tiên; không có thì dùng vùng mặc định của skin. Miệng / mắt mỗi biểu cảm ở chỗ khác nhau thì khoanh riêng từng cái.' + (isEye && kd !== 'eye' ? ' Nhớ khoanh đủ <b>cả mắt trái và mắt phải</b> (hai nút riêng ở mỗi biểu cảm).' : '') + '</div>';
   const d = $('detail'); d.insertBefore(card, d.children[1] || null);
   ME.m = e[kd] ? {...e[kd]} : (s[kd] ? {...s[kd], own: 0} : null); if (ME.m) delete ME.m.own;
+  const ok = kd === 'eyeL' ? 'eyeR' : kd === 'eyeR' ? 'eyeL' : '', om = ok && (e[ok] || s[ok]); ME.other = om ? {...om} : null;
   ME.cv = $('meCv'); ME.base = ME.ex = null;
   try {
     const [b, x] = await Promise.all([SK.loadImage(s.base), SK.loadImage(e.file)]);
@@ -158,7 +163,7 @@ async function mountMouth() {
 }
 async function mouthAction(id) {
   const s = cur(), exId = St.me; if (!s || !exId) return;
-  const kd = St.mk === 'eye' ? 'eye' : 'mouth', vn = kd === 'eye' ? 'mắt' : 'miệng';
+  const kd = ['eyeL', 'eyeR', 'eye'].includes(St.mk) ? St.mk : 'mouth', vn = kd === 'eyeL' ? 'mắt trái' : kd === 'eyeR' ? 'mắt phải' : kd === 'eye' ? 'mắt' : 'miệng';
   if (id === 'meClose') { St.me = ''; return renderDetail(); }
   if (id === 'meSave' || id === 'meAll') {
     if (!ME.m) return; const m = mClean(ME.m);
@@ -244,7 +249,7 @@ async function addExprs(items) {   // items: [{name, file}]
 $('detail').onclick = async e => {
   const s = cur(); if (!s) return; const t = e.target.closest('button'); if (!t) return;
   if (t.dataset.mouth) { St.me = t.dataset.mouth; St.mk = 'mouth'; ME.k = 1; return renderDetail(); }
-  if (t.dataset.eye) { St.me = t.dataset.eye; St.mk = 'eye'; ME.k = 1; return renderDetail(); }
+  if (t.dataset.eye) { St.me = t.dataset.eye; St.mk = t.dataset.side || 'eyeL'; ME.k = 1; return renderDetail(); }
   if (['meSave', 'meAll', 'meClr', 'meClose'].includes(t.id)) return mouthAction(t.id);
   if (t.id === 'skPaint') return paintOpen('');
   if (t.dataset.paint) return paintOpen(t.dataset.paint);
