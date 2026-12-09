@@ -173,10 +173,11 @@ const FILM_SCHEMA = `{
    Mỗi câu thoại được dựng thành một "khung học" nhiều lớp, mỗi lớp một màu + một vị trí cố định (dễ phân biệt, dễ tập trung):
      dưới màn hình : câu gốc (trắng, to) → cách đọc (vàng) → phiên âm romaji (xanh lơ) → nghĩa tiếng Anh (xanh lá) → nghĩa tiếng Việt (tím, tuỳ chọn)
      bảng phải     : 📐 cấu trúc câu (công thức + từng từ / trợ từ + vai trò)
-     bảng trái     : 🔤 các loại chữ (kanji / hiragana / katakana) + chữ Hán mới
+     bảng trái     : 🔤 các loại chữ (kanji / hiragana / katakana — tiếng Nhật) hoặc chữ Hán mới (kèm pinyin + âm Hán Việt — tiếng Trung)
      huy hiệu giữa : 🔊 bình thường → 🐢 chậm → 🗣 nhắc lại (khoảng lặng cho người học đọc theo)
    Giọng đọc: mỗi câu đọc 2 lần (bình thường, rồi chậm). Mỗi cảnh mở bằng thẻ mục tiêu và kết bằng bảng từ vựng.
-   Thêm ngôn ngữ mới = thêm một mục vào LEARN (name, label, native, secPerChar, script, scripts, levels, level{}, culture, tipsText, voices). */
+   Thêm ngôn ngữ mới = thêm một mục vào LEARN (name, label, native, secPerChar, script, scripts, levels, level{}, culture, check, tipsText, voices)
+   + các trường riêng từng ngôn ngữ: romaji (false = không có lớp phiên âm), charKey, lettersTitle, not, roles, ex{}, rules{}, schema{}, ui{} — xem mục ja / zh bên dưới. */
 export const KINDS = [['story', '🎬 Kịch bản / phim'], ['lang', '📚 Học ngôn ngữ']];
 export const LEARN = {
   ja: {
@@ -194,6 +195,42 @@ export const LEARN = {
     check: 'mọi từ / ngữ pháp đều nằm trong phạm vi trình độ?',
     tipsText: 'dùng dấu 、。？ để giọng đọc ngắt nhịp, kanji đúng chuẩn; KHÔNG viết romaji, tiếng Anh / Việt, ngoặc chú thích hay emoji vào "text"',
     voices: ['', 'edge:ja-JP-KeitaNeural'],   // '' = giọng mặc định của Studio cho ja (Nanami, nữ); luân phiên theo nhân vật
+    romaji: true, charKey: 'kanji', lettersTitle: '🔤 CÁC LOẠI CHỮ',
+    roles: 'topic | subject | object | verb | adjective | noun | pronoun | particle | adverb | copula | auxiliary | other',
+    ex: { pattern: 'N1 は N2 です', en: 'N1 is N2', sym: 'N = danh từ, V = động từ, Adj = tính từ', goal: 'Ordering with ～をください', names: '田中 → Cô Mai; ケン → Hero' },
+    rules: {
+      reading: '"reading": cách đọc của cả câu bằng hiragana (phần không phải kanji giữ nguyên) — bắt buộc cho MỌI câu có kanji.',
+      romaji: '"romaji": phiên âm Hepburn của cả câu.',
+      chars: '"kanji": tối đa 3 chữ Hán MỚI / quan trọng trong câu, mỗi chữ { "k": chữ, "r": âm đọc (on / kun phù hợp trong câu), "en": nghĩa tiếng Anh }; câu không có kanji thì bỏ trống [].',
+    },
+    schema: { reading: '<cách đọc hiragana>', romaji: '<phiên âm>', chars: '"kanji": [ { "k": "<chữ Hán>", "r": "<âm đọc>", "en": "<nghĩa>" } ]', vocabReading: '<cách đọc>' },
+    ui: { reading: 'Cách đọc (hiragana)', romaji: 'Phiên âm romaji', letters: '🔤 Loại chữ (kanji / hiragana / katakana) + chữ Hán mới' },
+  },
+  zh: {
+    name: 'tiếng Trung', label: '🇨🇳 Tiếng Trung', native: '中文', secPerChar: .22, script: /[\u4e00-\u9fff]/, not: /[\u3040-\u30ff]/,   // not: có kana → là tiếng Nhật, không phải tiếng Trung
+    scripts: [],   // tiếng Trung chỉ có một loại chữ → bảng trái chỉ hiện chữ Hán MỚI (kèm pinyin + âm Hán Việt)
+    levels: [['HSK1', 'HSK 1 — mới bắt đầu'], ['HSK2', 'HSK 2 — sơ cấp'], ['HSK3', 'HSK 3 — sơ trung cấp'], ['HSK4', 'HSK 4 — trung cấp'], ['HSK5', 'HSK 5 — trung cao cấp'], ['HSK6', 'HSK 6 — cao cấp']],
+    level: {
+      HSK1: 'HSK 1 (~150 từ cơ bản): chỉ dùng từ và mẫu câu nhập môn — 我 / 你 / 他, 是, 有, 没有, 不, 吗, 呢, 的, 很, 也, 都, 在, 想, 要, 去, 来, 喜欢, 叫, 什么, 谁, 哪儿, 几, 多少钱, số đếm, giờ giấc, ngày tháng, lượng từ cơ bản (个, 口). Mỗi câu MỘT ý, ≤ ~10 chữ. KHÔNG dùng 把 / 被, bổ ngữ, câu phức, thành ngữ.',
+      HSK2: 'HSK 2 (~300 từ): thêm 了 (hoàn thành), 过, 在 / 正在 + động từ, 要…了, 比, 一起, 还, 吧, 可以 / 会 / 能, 因为…所以…, 一下, 得 + bổ ngữ trạng thái đơn giản, 从…到…, 离, 给, hỏi đường cơ bản. Câu ≤ ~15 chữ; chưa dùng 把 / 被.',
+      HSK3: 'HSK 3 (~600 từ): 把 cơ bản, 被, 虽然…但是…, 如果…就…, 一边…一边…, 越来越, 先…然后…, bổ ngữ kết quả (完 / 好 / 到 / 见) và bổ ngữ xu hướng (上来 / 下去), 才 / 就, 刚, 对…感兴趣, 为了, 或者 / 还是. Câu có thể có 2 mệnh đề, ≤ ~25 chữ.',
+      HSK4: 'HSK 4 (~1200 từ): 把 / 被 thành thạo, 不但…而且…, 除了…以外, 只要…就…, 只有…才…, 即使…也…, 既然…就…, 尽管…还是…, 关于 / 对于, 难道, 其实 / 竟然, bổ ngữ khả năng (听得懂 / 看不见), 连…都…; văn nói tự nhiên và vài thành ngữ phổ biến.',
+      HSK5: 'HSK 5 (~2500 từ): cả khẩu ngữ lẫn 书面语 tự nhiên, 与其…不如…, 无论…都…, 否则, 何况, 反而, 居然, 未必, 以至于, 即便, 难免, thành ngữ quen thuộc (四字成语), tình huống công việc (邮件, 会议, 谈判) và đời sống phức tạp hơn.',
+      HSK6: 'HSK 6 (~5000 từ): tiếng Trung tự nhiên không hạn chế ngữ pháp — 成语, 书面语 / văn báo chí, 之所以…是因为…, 固然, 乃至, 以便, 何尝, 莫非, từ trang trọng, sắc thái ngầm; cả khẩu ngữ đời thường (儿化, 嘛, 呗) lẫn văn bản công sở.',
+    },
+    culture: 'Văn hóa: chào hỏi 你好 / 您好 (người lớn tuổi, cấp trên dùng 您); gọi nhau bằng họ + chức danh (王老师, 李经理) hoặc 小 / 老 + họ giữa người quen; ưu tiên tình huống thật ở Trung Quốc đại lục như quán ăn / quán trà sữa, chợ và siêu thị, thanh toán bằng WeChat Pay / Alipay, tàu điện ngầm và tàu cao tốc (高铁), trường học, văn phòng, bệnh viện; dùng 请 / 谢谢 / 不客气 / 麻烦你 đúng chỗ; giọng Phổ thông (普通话).',
+    check: 'mọi từ / ngữ pháp đều nằm trong phạm vi trình độ HSK, và toàn bộ là chữ GIẢN THỂ?',
+    tipsText: 'dùng chữ GIẢN THỂ (简体字) và dấu ，。？！ để giọng đọc ngắt nhịp; KHÔNG viết pinyin, tiếng Anh / Việt, ngoặc chú thích hay emoji vào "text"',
+    voices: ['', 'edge:zh-CN-YunxiNeural'],   // '' = giọng mặc định của Studio cho zh (Xiaoxiao, nữ); luân phiên theo nhân vật
+    romaji: false, charKey: 'hanzi', lettersTitle: '🔤 CHỮ HÁN MỚI',
+    roles: 'subject | verb | object | noun | pronoun | adjective | adverb | measure | complement | preposition | conjunction | particle | other',
+    ex: { pattern: 'N1 是 N2', en: 'N1 is N2', sym: 'N = danh từ, V = động từ, Adj = tính từ, M = lượng từ', goal: 'Ordering with 我要…', names: '王明 → Cô Mai; 小李 → Hero' },
+    rules: {
+      reading: '"reading": pinyin CÓ DẤU THANH của cả câu (vd "Nǐ hǎo, wǒ jiào Xiǎo Lǐ."), viết liền các âm tiết trong cùng một từ và tách giữa các từ, viết hoa chữ đầu câu / tên riêng, giữ dấu câu; biến điệu 不 / 一 ghi theo cách đọc thực tế như sách giáo khoa; thanh nhẹ không ghi dấu — bắt buộc cho MỌI câu.',
+      chars: '"hanzi": tối đa 3 chữ Hán MỚI / quan trọng trong câu, mỗi chữ { "k": chữ, "r": pinyin có dấu thanh của chữ đó, "hv": âm Hán Việt (chữ thường, vd 学 → "học"; để "" nếu không có âm Hán Việt thông dụng), "en": nghĩa tiếng Anh }; câu không có chữ nào đáng chú ý thì bỏ trống [].',
+    },
+    schema: { reading: '<pinyin có dấu thanh>', chars: '"hanzi": [ { "k": "<chữ Hán>", "r": "<pinyin>", "hv": "<âm Hán Việt>", "en": "<nghĩa>" } ]', vocabReading: '<pinyin>' },
+    ui: { reading: 'Pinyin (phiên âm có dấu thanh)', letters: '🔤 Chữ Hán mới (pinyin · âm Hán Việt · nghĩa)' },
   },
 };
 export const LEARN_TOPICS = [['', 'AI tự chọn theo ý tưởng'], ['chào hỏi và giới thiệu bản thân', 'Chào hỏi · giới thiệu bản thân'], ['mua sắm và hỏi giá', 'Mua sắm · hỏi giá'], ['gọi món ở nhà hàng, quán cà phê', 'Nhà hàng · quán cà phê'], ['hỏi đường và đi tàu điện', 'Hỏi đường · đi tàu'], ['trường học và bạn bè', 'Trường học · bạn bè'], ['công việc và văn phòng', 'Công việc · văn phòng'], ['gia đình và sinh hoạt hằng ngày', 'Gia đình · sinh hoạt'], ['du lịch, khách sạn, sân bay', 'Du lịch · khách sạn'], ['sức khỏe, đi bệnh viện', 'Sức khỏe · bệnh viện'], ['hẹn gặp, gọi điện thoại, nhắn tin', 'Hẹn gặp · điện thoại']];
@@ -218,11 +255,11 @@ export const BADGE = { normal: ['🔊 Bình thường', '#ffffff'], slow: ['🐢
 const S_ = v => String(v ?? '').replace(/\s*\n\s*/g, ' ').trim();
 
 /* Các lớp chữ phía dưới của một câu thoại (chỉ những lớp người dùng bật và AI có trả về), theo thứ tự trên → dưới. */
-export function learnLines(sp, learn) {
-  const t = S_(sp && sp.text), r = S_(sp && (sp.reading ?? sp.kana)), ro = S_(sp && sp.romaji), en = S_(sp && (sp.en ?? sp.english)), vi = S_(sp && (sp.vi ?? sp.vietnamese ?? sp.meaning));
+export function learnLines(sp, learn, C) {
+  const t = S_(sp && sp.text), r = S_(sp && (sp.reading ?? sp.kana ?? sp.pinyin)), ro = S_(sp && sp.romaji), en = S_(sp && (sp.en ?? sp.english)), vi = S_(sp && (sp.vi ?? sp.vietnamese ?? sp.meaning));
   const out = [];
   if (learn.reading !== false && r && r !== t) out.push(['reading', r]);
-  if (learn.romaji && ro) out.push(['romaji', ro]);
+  if (learn.romaji && ro && !(C && C.romaji === false)) out.push(['romaji', ro]);
   if (learn.en !== false && en) out.push(['en', en]);
   if (learn.vi && vi) out.push(['vi', vi]);
   return out;
@@ -242,36 +279,36 @@ export function structBoard(sp, parts) {
 /* 🔤 Bảng các loại chữ (bên trái): nhóm theo loại chữ (tự phân tích từ câu gốc, ưu tiên theo từng từ AI đã tách) + chữ Hán mới. */
 export function lettersBoard(sp, parts, C) {
   if (!C || !C.scripts) return '';
-  const text = S_(sp && sp.text), words = parts.length ? parts.map(p => p.w) : (text.match(/[\u4e00-\u9fff々]+|[\u3041-\u309f]+|[\u30a0-\u30ff]+/g) || []);
+  const text = S_(sp && sp.text), words = parts.length ? parts.map(p => p.w) : (text.match(C.wordRe || /[\u4e00-\u9fff々]+|[\u3041-\u309f]+|[\u30a0-\u30ff]+/g) || []);
   const g = new Map(C.scripts.map(s => [s[0], []]));
   for (const w of words) { const s = C.scripts.find(x => x[2].test(w)); if (s && !g.get(s[0]).includes(w)) g.get(s[0]).push(w); }   // từ lẫn chữ Hán + kana (食べる) tính vào chữ Hán
-  const L = ['🔤 CÁC LOẠI CHỮ'];
+  const L = [C.lettersTitle || '🔤 CÁC LOẠI CHỮ'];
   for (const s of C.scripts) { const a = g.get(s[0]); if (a.length) L.push(s[1] + ': ' + a.join(' · ')); }
-  const kj = (Array.isArray(sp && sp.kanji) ? sp.kanji : []).map(k => ({ k: S_(k && k.k), r: S_(k && k.r), en: S_(k && k.en) })).filter(k => k.k).slice(0, 3);
-  if (kj.length) { L.push('────────'); for (const k of kj) L.push(k.k + (k.r ? ' (' + k.r + ')' : '') + (k.en ? ' = ' + k.en : '')); }
+  const src = sp && (sp[C.charKey || 'kanji'] ?? sp.kanji ?? sp.hanzi), kj = (Array.isArray(src) ? src : []).map(k => ({ k: S_(k && k.k), r: S_(k && k.r), hv: S_(k && k.hv), en: S_(k && k.en) })).filter(k => k.k).slice(0, 3);
+  if (kj.length) { L.push('────────'); for (const k of kj) L.push(k.k + (k.r || k.hv ? ' (' + [k.r, k.hv].filter(Boolean).join(' · ') + ')' : '') + (k.en ? ' = ' + k.en : '')); }
   return L.length > 1 ? L.join('\n') : '';
 }
 
 function learnRule(learn, C) {
   const lvl = learn.level || C.levels[0][0], topic = String(learn.topic || '').trim(), slow = learn.slow !== false;
   const fl = [];
-  if (learn.reading !== false) fl.push('  • "reading": cách đọc của cả câu bằng hiragana (phần không phải kanji giữ nguyên) — bắt buộc cho MỌI câu có kanji.');
-  if (learn.romaji) fl.push('  • "romaji": phiên âm Hepburn của cả câu.');
+  if (learn.reading !== false) fl.push('  • ' + C.rules.reading);
+  if (learn.romaji && C.rules.romaji) fl.push('  • ' + C.rules.romaji);
   if (learn.en !== false) fl.push('  • "en": nghĩa TIẾNG ANH tự nhiên của câu (dịch ý, không dịch từng từ; đúng sắc thái lịch sự / thân mật).');
   if (learn.vi) fl.push('  • "vi": nghĩa tiếng Việt tự nhiên của câu.');
-  if (learn.struct !== false) fl.push('  • CẤU TRÚC CÂU: "pattern" = công thức câu bằng ký hiệu ngắn (N = danh từ, V = động từ, Adj = tính từ; vd "N1 は N2 です"); "pattern_en" = nghĩa công thức bằng tiếng Anh (vd "N1 is N2"); "parts" = tách câu thành TỪNG TỪ / TRỢ TỪ theo đúng thứ tự trong câu, mỗi mục { "w": từ, "role": một trong topic | subject | object | verb | adjective | noun | pronoun | particle | adverb | copula | auxiliary | other } (tối đa 7 mục; ghép lại phải đúng bằng câu gốc).');
-  if (learn.letters !== false) fl.push('  • "kanji": tối đa 3 chữ Hán MỚI / quan trọng trong câu, mỗi chữ { "k": chữ, "r": âm đọc (on / kun phù hợp trong câu), "en": nghĩa tiếng Anh }; câu không có kanji thì bỏ trống [].');
+  if (learn.struct !== false) fl.push(`  • CẤU TRÚC CÂU: "pattern" = công thức câu bằng ký hiệu ngắn (${C.ex.sym}; vd "${C.ex.pattern}"); "pattern_en" = nghĩa công thức bằng tiếng Anh (vd "${C.ex.en}"); "parts" = tách câu thành TỪNG TỪ / TRỢ TỪ theo đúng thứ tự trong câu, mỗi mục { "w": từ, "role": một trong ${C.roles} } (tối đa 7 mục; ghép lại phải đúng bằng câu gốc).`);
+  if (learn.letters !== false) fl.push('  • ' + C.rules.chars);
   return `1) BÀI HỌC ${C.name.toUpperCase()} — bạn là GIÁO VIÊN ${C.name} kiêm biên kịch: mỗi cảnh là một mẩu hội thoại đời thường dạy đúng những gì người học trình độ ${lvl} cần. Người xem là người học, chưa chắc đã biết ${C.name}; video phải DỄ NHÌN, DỄ PHÂN BIỆT, DỄ TẬP TRUNG và DỄ NHỚ.
   • TRÌNH ĐỘ ${lvl} — ${C.level[lvl] || ''} Thoại vượt trình độ (từ khó, ngữ pháp cao hơn) là KHÔNG ĐẠT; dễ hơn một chút thì được.
   • Ý TƯỞNG bên dưới là CHỦ ĐỀ / TÌNH HUỐNG để dạy, không phải cốt truyện phải chuyển thể: tự dựng bối cảnh và hội thoại ngắn, tự nhiên, có thể xảy ra ngoài đời.${topic ? ` Chủ đề bắt buộc: ${topic}.` : ''}
-  • MỖI CẢNH = MỘT BÀI NHỎ: (a) một tình huống rõ ràng (ai, ở đâu, cần gì); (b) 3–5 câu thoại luân phiên giữa các nhân vật để người học nghe được cả hai phía — Studio đọc MỖI câu ${slow ? 'hai lần (bình thường rồi chậm) ' : ''}và hiện khung học, nên câu phải NGẮN, mỗi câu MỘT ý; (c) 2–4 CỤM TRỌNG TÂM (từ mới / mẫu câu) nằm trong thoại — ghi vào "vocab"; (d) "goal": mục tiêu của bài bằng tiếng Anh, ≤ 60 ký tự (vd "Ordering with ～をください"); (e) "grammar": giải thích mẫu ngữ pháp chính bằng tiếng Anh, 1–2 câu kèm ví dụ.
+  • MỖI CẢNH = MỘT BÀI NHỎ: (a) một tình huống rõ ràng (ai, ở đâu, cần gì); (b) 3–5 câu thoại luân phiên giữa các nhân vật để người học nghe được cả hai phía — Studio đọc MỖI câu ${slow ? 'hai lần (bình thường rồi chậm) ' : ''}và hiện khung học, nên câu phải NGẮN, mỗi câu MỘT ý; (c) 2–4 CỤM TRỌNG TÂM (từ mới / mẫu câu) nằm trong thoại — ghi vào "vocab"; (d) "goal": mục tiêu của bài bằng tiếng Anh, ≤ 60 ký tự (vd "${C.ex.goal}"); (e) "grammar": giải thích mẫu ngữ pháp chính bằng tiếng Anh, 1–2 câu kèm ví dụ.
   • LẶP LẠI ĐỂ NHỚ: mỗi cảnh có ≥ 1 cụm trọng tâm xuất hiện ≥ 2 lần (người khác nhắc lại hoặc dùng ở câu sau); cảnh sau dùng lại cụm đã học ở cảnh trước. Cảnh đầu dễ nhất, các cảnh sau khó dần (từ mới, độ dài câu).
   • LỜI THOẠI ("speech[].text") viết 100% bằng ${C.name} (${C.native}), như người bản xứ nói; ${C.tipsText}. Giọng đọc (TTS) đọc NGUYÊN chuỗi "text" nên không được lẫn gì khác vào đó. Giữ nhất quán mức lịch sự giữa cùng một cặp nhân vật.
   • MỖI CÂU THOẠI kèm các trường sau để Studio dựng khung học (đừng bỏ trường nào được yêu cầu):
 ${fl.join('\n')}
   • "vocab": 2–4 mục { "word", "reading", "en"${learn.vi ? ', "vi"' : ''} } đúng các cụm trọng tâm của cảnh đó (không đưa từ không xuất hiện trong thoại).
   • ${C.culture}
-  • Đặt cho mỗi vai một tên ${C.name} ngắn dùng trong thoại; ghi bảng "tên trong thoại → nhân vật thư viện" vào "note" cảnh đầu (vd "田中 → Cô Mai; ケン → Hero").
+  • Đặt cho mỗi vai một tên ${C.name} ngắn dùng trong thoại; ghi bảng "tên trong thoại → nhân vật thư viện" vào "note" cảnh đầu (vd "${C.ex.names}").
 `;
 }
 const LEARN_CAST = `2) PHÂN VAI: chọn các nhân vật KHÁC NHAU trong DANH SÁCH NHÂN VẬT (ưu tiên nhân vật CÓ trong DANH SÁCH BIỂU CẢM, rồi mới hợp giới tính / tuổi của vai). Mỗi cảnh 2–3 nhân vật; giữ nguyên vai của từng nhân vật ở mọi cảnh. Người nghe luôn có phản ứng (gật đầu, nét mặt) khi người kia nói.
@@ -282,15 +319,15 @@ function learnWorld(learn, C) {
 }
 function learnSchema(learn, C) {
   const f = [];
-  if (learn.reading !== false) f.push('"reading": "<cách đọc hiragana>"');
-  if (learn.romaji) f.push('"romaji": "<phiên âm>"');
+  if (learn.reading !== false) f.push('"reading": "' + C.schema.reading + '"');
+  if (learn.romaji && C.schema.romaji) f.push('"romaji": "' + C.schema.romaji + '"');
   if (learn.en !== false) f.push('"en": "<English meaning>"');
   if (learn.vi) f.push('"vi": "<nghĩa tiếng Việt>"');
-  if (learn.struct !== false) f.push('"pattern": "<vd N1 は N2 です>"', '"pattern_en": "<vd N1 is N2>"', '"parts": [ { "w": "<từ>", "role": "<topic|subject|object|verb|adjective|noun|pronoun|particle|adverb|copula|auxiliary|other>" } ]');
-  if (learn.letters !== false) f.push('"kanji": [ { "k": "<chữ Hán>", "r": "<âm đọc>", "en": "<nghĩa>" } ]');
+  if (learn.struct !== false) f.push('"pattern": "<vd ' + C.ex.pattern + '>"', '"pattern_en": "<vd ' + C.ex.en + '>"', '"parts": [ { "w": "<từ>", "role": "<' + C.roles.replace(/ \| /g, '|') + '>" } ]');
+  if (learn.letters !== false) f.push(C.schema.chars);
   const sp = `"speech": [ { "who": "A", "text": "<câu ${C.name}>", ${f.length ? f.join(', ') + ', ' : ''}"dummy": 0 } ],`.replace(', "dummy": 0', '');
   return SCHEMA.replace('"title": "tên phim"', '"title": "tên bài học"').replace('"name": "tên cảnh"', '"name": "tên tình huống"')
-    .replace(/"speech": \[.*\],/, `${sp}\n      "vocab": [ { "word": "<từ / cụm ${C.name}>", "reading": "<cách đọc>", "en": "<English>"${learn.vi ? ', "vi": "<nghĩa>"' : ''} } ],\n      "goal": "<mục tiêu bài, tiếng Anh, ≤ 60 ký tự>",\n      "grammar": "<mẫu ngữ pháp chính, tiếng Anh, kèm ví dụ>",`);
+    .replace(/"speech": \[.*\],/, `${sp}\n      "vocab": [ { "word": "<từ / cụm ${C.name}>", "reading": "${C.schema.vocabReading}", "en": "<English>"${learn.vi ? ', "vi": "<nghĩa>"' : ''} } ],\n      "goal": "<mục tiêu bài, tiếng Anh, ≤ 60 ký tự>",\n      "grammar": "<mẫu ngữ pháp chính, tiếng Anh, kèm ví dụ>",`);
 }
 
 /** Lọc clip theo từ khóa (không phân biệt hoa-thường / dấu; khớp tên hoặc id).
@@ -385,6 +422,7 @@ export function buildPrompt(brief, cat, { scenes = 3, total = 0, lang = 'vi', ma
   brief = tagged.length ? stripMentions(brief, cat) : brief;
   const withEx = chars.filter(c => c.exprs && c.exprs.length), hasEx = withEx.length > 0;
   const LN = kind === 'lang' && learn ? learnCfg(learn) : null, film = mode === 'film' && !LN, plan = filmPlan(scenes, AUTO_MAX_SCENES), hum = Math.min(AUTO_MAX_HUMOR, Math.max(1, Math.round(+humor) || 3));
+  if (LN && LN.romaji === false && learn) learn = { ...learn, romaji: false };   // ngôn ngữ không có lớp romaji (vd tiếng Trung: pinyin đã là cách đọc)
   const head = LN
     ? `Bạn là giáo viên ${LN.name} kiêm biên kịch và đạo diễn phim hoạt hình 3D. Hãy biến ý tưởng / chủ đề dưới đây thành KỊCH BẢN JSON gồm các mẩu hội thoại dạy ${LN.name} cho người Việt ở trình độ ${learn.level || LN.levels[0][0]}, để nạp vào phần mềm Film Studio.`
     : film
@@ -408,7 +446,7 @@ ${first}
 
 ${LN ? learnRule(learn, LN) + LEARN_CAST : ADAPT_RULE + CAST_RULE}${STAGE_RULE}${CAMERA_RULE}${hasEx ? EXPR_RULE + '\n' : ''}${WORLD_RULE(lang, LN && learn, LN)}
 
-TỰ KIỂM TRA TRƯỚC KHI TRẢ LỜI: ${LN ? `(1) ${LN.check} (2) mỗi cảnh có 3–5 câu thoại ngắn và có cụm trọng tâm lặp ≥ 2 lần? (3) mọi câu thoại có đủ các trường đã yêu cầu (${['text', learn.reading !== false && 'reading', learn.romaji && 'romaji', learn.en !== false && 'en', learn.vi && 'vi', learn.struct !== false && 'pattern / pattern_en / parts', learn.letters !== false && 'kanji'].filter(Boolean).join(', ')}) và mỗi cảnh có "vocab", "goal", "grammar"? (4) camera chính diện người nói, không có wide? (5) mọi id đều lấy đúng từ DANH SÁCH?` : `(1) mọi sự kiện của Ý TƯỞNG đều đã có trong phim? (2) mỗi cảnh có thoại / lời kể, không có cảnh câm lia máy? (3) camera đang chính diện người nói, không có wide? (4) mọi id đều lấy đúng từ DANH SÁCH?`} Thiếu mục nào thì sửa rồi mới trả.
+TỰ KIỂM TRA TRƯỚC KHI TRẢ LỜI: ${LN ? `(1) ${LN.check} (2) mỗi cảnh có 3–5 câu thoại ngắn và có cụm trọng tâm lặp ≥ 2 lần? (3) mọi câu thoại có đủ các trường đã yêu cầu (${['text', learn.reading !== false && 'reading', learn.romaji && 'romaji', learn.en !== false && 'en', learn.vi && 'vi', learn.struct !== false && 'pattern / pattern_en / parts', learn.letters !== false && LN.charKey].filter(Boolean).join(', ')}) và mỗi cảnh có "vocab", "goal", "grammar"? (4) camera chính diện người nói, không có wide? (5) mọi id đều lấy đúng từ DANH SÁCH?` : `(1) mọi sự kiện của Ý TƯỞNG đều đã có trong phim? (2) mỗi cảnh có thoại / lời kể, không có cảnh câm lia máy? (3) camera đang chính diện người nói, không có wide? (4) mọi id đều lấy đúng từ DANH SÁCH?`} Thiếu mục nào thì sửa rồi mới trả.
 Chỉ trả về MỘT khối JSON hợp lệ theo mẫu, không giải thích thêm.
 
 MẪU JSON:
@@ -591,8 +629,8 @@ export function normalize(raw, cat, ctx) {
         const c = ch(sp.who), gid = uid();
         let voice = '';
         if (c && LN.voices && LN.voices.length) { if (!voiceOfName.has(c.name)) voiceOfName.set(c.name, LN.voices[voiceOfName.size % LN.voices.length]); voice = voiceOfName.get(c.name); }
-        if (LN.script && !LN.script.test(text)) badScript++;
-        const lines = learnLines(sp, L), parts = L.struct !== false ? learnParts(sp) : [];
+        if (LN.script && (!LN.script.test(text) || (LN.not && LN.not.test(text)))) badScript++;
+        const lines = learnLines(sp, L, LN), parts = L.struct !== false ? learnParts(sp) : [];
         if (L.en !== false && !lines.some(x => x[0] === 'en')) noEn++;
         if (L.struct !== false && !parts.length && !S_(sp.pattern)) noStruct++;
         const d1 = ctx.estDur(text, 1), t1 = cur, t2 = t1 + d1 + (slow ? .4 : 0), d2 = slow ? ctx.estDur(text, sr) : 0;
