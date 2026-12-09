@@ -2,12 +2,12 @@
  "id": "rgja8q0nd",
  "name": "N5_ chào hỏi",
  "created": 1796799282618,
- "updated": 1796810390169,
+ "updated": 1796812215347,
  "scenes": [
   {
    "id": "iuevgcfju",
    "name": "Cảnh 1 - Giới thiệu chủ đề",
-   "duration": 3.73333,
+   "duration": 3.8,
    "bg": "#171923",
    "cam": null,
    "chars": [
@@ -38,7 +38,7 @@
        "id": "clip-iuevgcfju",
        "clip": "dung-tho-tay-tha",
        "start": 0,
-       "dur": 3.73333,
+       "dur": 3.7667,
        "loop": true
       }
      ]
@@ -46,76 +46,6 @@
    ],
    "props": [],
    "tracks": [
-    {
-     "id": "trk-024",
-     "items": [
-      {
-       "id": "dlg-024",
-       "type": "dlg",
-       "start": 0,
-       "rx": 0,
-       "ry": 0,
-       "zi": 0,
-       "sx": 1,
-       "sy": 1,
-       "lock": true,
-       "nm": true,
-       "anim": "none",
-       "animd": 0.35,
-       "lang": "ja",
-       "voice": "edge:ja-JP-NanamiNeural",
-       "rate": 1,
-       "pitch": 1,
-       "vol": 1,
-       "who": "Kanji + Hiragana",
-       "font": "Be Vietnam Pro",
-       "text": "日本語のあいさつ",
-       "size": 75,
-       "color": "#ffff00",
-       "x": 91.47,
-       "y": 56.83,
-       "rot": 0,
-       "opacity": 1,
-       "dur": 3.73333,
-       "bold": true
-      }
-     ]
-    },
-    {
-     "id": "trk-017",
-     "items": [
-      {
-       "id": "dlg-017",
-       "type": "dlg",
-       "start": 0,
-       "rx": 0,
-       "ry": 0,
-       "zi": 0,
-       "sx": 1,
-       "sy": 1,
-       "lock": true,
-       "nm": true,
-       "anim": "none",
-       "animd": 0.35,
-       "lang": "ja",
-       "voice": "edge:ja-JP-NanamiNeural",
-       "rate": 1,
-       "pitch": 1,
-       "vol": 1,
-       "who": "Hiragana",
-       "font": "Be Vietnam Pro",
-       "text": "にほんごのあいさつ",
-       "size": 52,
-       "color": "#ffffff",
-       "x": 104.44,
-       "y": 12.86,
-       "rot": 0,
-       "opacity": 1,
-       "dur": 3.73333,
-       "bold": false
-      }
-     ]
-    },
     {
      "id": "trk-017",
      "items": [
@@ -142,11 +72,11 @@
        "text": "ニホンゴノアイサツ",
        "size": 55,
        "color": "#ffffff",
-       "x": 39,
-       "y": 79,
+       "x": 51.7,
+       "y": 77.88,
        "rot": 0,
        "opacity": 1,
-       "dur": 3.73333,
+       "dur": 3.7667,
        "bold": false
       }
      ]
@@ -177,11 +107,11 @@
        "text": "Nihongo no aisatsu",
        "size": 55,
        "color": "#ffffff",
-       "x": 37,
-       "y": 92,
+       "x": 51.96,
+       "y": 90.88,
        "rot": 0,
        "opacity": 1,
-       "dur": 3.73333,
+       "dur": 3.7667,
        "bold": false
       }
      ]
@@ -216,7 +146,7 @@
        "y": 19,
        "rot": 0,
        "opacity": 1,
-       "dur": 3.73333,
+       "dur": 3.7667,
        "bold": false
       }
      ]
@@ -251,7 +181,7 @@
        "fxi": 1,
        "tin": 0,
        "tout": 0,
-       "dur": 3.73333
+       "dur": 3.7667
       }
      ]
     },
@@ -270,7 +200,7 @@
        "pitch": 1,
        "vol": 1,
        "dur": 2.3666666666666667,
-       "media": "fj9o8gdgm",
+       "media": "pl143u1kr",
        "off": 0,
        "baked": {
         "rate": 1,
@@ -296,7 +226,20 @@
        "rest": 0,
        "mamp": 0.5,
        "blink": true,
-       "dur": 1.46667
+       "dur": 1.5
+      },
+      {
+       "id": "6bpemagyr",
+       "type": "expr",
+       "start": 0,
+       "ch": "char-iuevgcfju",
+       "expr": "ex-mxf0f83t7ja",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 1.5
       }
      ]
     }
@@ -339,7 +282,7 @@
   {
    "id": "n5-vocab-03",
    "name": "Cảnh 3 - Từ vựng 01-08",
-   "duration": 54,
+   "duration": 54.3,
    "bg": "#171923",
    "cam": null,
    "chars": [
@@ -370,7 +313,42 @@
        "id": "char-n5-vocab-03-breath-1",
        "clip": "dung-tho-tay-tha",
        "start": 0,
-       "dur": 54,
+       "dur": 54.3,
+       "loop": true
+      },
+      {
+       "id": "or3ephfm1",
+       "clip": "noi-chuyen-nhe-nhang",
+       "start": 6.466666666666667,
+       "dur": 6,
+       "loop": true
+      },
+      {
+       "id": "yuvs5plft",
+       "clip": "dung-tho-tay-tha",
+       "start": 14.033333333333333,
+       "dur": 8,
+       "loop": true
+      },
+      {
+       "id": "djpq6pu5k",
+       "clip": "nghe-gat-dau",
+       "start": 25.333333333333332,
+       "dur": 6,
+       "loop": true
+      },
+      {
+       "id": "o7xuto090",
+       "clip": "noi-chuyen-nhe-nhang",
+       "start": 33.233333333333334,
+       "dur": 6,
+       "loop": true
+      },
+      {
+       "id": "dpnua9a14",
+       "clip": "dung-tho-chap-tay",
+       "start": 45.9,
+       "dur": 8,
        "loop": true
       }
      ]
@@ -408,13 +386,13 @@
        "y": 31,
        "rot": 0,
        "opacity": 1,
-       "dur": 1.9,
+       "dur": 1.9333,
        "bold": true
       },
       {
        "id": "text-n5-vocab-03-0-japanese-repeat-2",
        "type": "dlg",
-       "start": 2.2,
+       "start": 2.2333333333333334,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -438,13 +416,13 @@
        "y": 31,
        "rot": 0,
        "opacity": 1,
-       "dur": 1.9,
+       "dur": 1.9333,
        "bold": true
       },
       {
        "id": "text-n5-vocab-03-0-japanese-repeat-3",
        "type": "dlg",
-       "start": 4.4,
+       "start": 4.466666666666667,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -468,7 +446,7 @@
        "y": 31,
        "rot": 0,
        "opacity": 1,
-       "dur": 1.9,
+       "dur": 1.9333,
        "bold": true
       }
      ]
@@ -503,13 +481,13 @@
        "y": 47,
        "rot": 0,
        "opacity": 1,
-       "dur": 1.9,
+       "dur": 1.9333,
        "bold": true
       },
       {
        "id": "text-n5-vocab-03-0-hiragana-repeat-2",
        "type": "dlg",
-       "start": 2.2,
+       "start": 2.2333333333333334,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -533,13 +511,13 @@
        "y": 47,
        "rot": 0,
        "opacity": 1,
-       "dur": 1.9,
+       "dur": 1.9333,
        "bold": true
       },
       {
        "id": "text-n5-vocab-03-0-hiragana-repeat-3",
        "type": "dlg",
-       "start": 4.4,
+       "start": 4.466666666666667,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -563,7 +541,7 @@
        "y": 47,
        "rot": 0,
        "opacity": 1,
-       "dur": 1.9,
+       "dur": 1.9333,
        "bold": true
       }
      ]
@@ -598,13 +576,13 @@
        "y": 62,
        "rot": 0,
        "opacity": 1,
-       "dur": 1.9,
+       "dur": 1.9333,
        "bold": false
       },
       {
        "id": "text-n5-vocab-03-0-romaji-repeat-2",
        "type": "dlg",
-       "start": 2.2,
+       "start": 2.2333333333333334,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -628,13 +606,13 @@
        "y": 62,
        "rot": 0,
        "opacity": 1,
-       "dur": 1.9,
+       "dur": 1.9333,
        "bold": false
       },
       {
        "id": "text-n5-vocab-03-0-romaji-repeat-3",
        "type": "dlg",
-       "start": 4.4,
+       "start": 4.466666666666667,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -658,7 +636,7 @@
        "y": 62,
        "rot": 0,
        "opacity": 1,
-       "dur": 1.9,
+       "dur": 1.9333,
        "bold": false
       }
      ]
@@ -693,13 +671,13 @@
        "y": 77,
        "rot": 0,
        "opacity": 1,
-       "dur": 1.9,
+       "dur": 1.9333,
        "bold": false
       },
       {
        "id": "text-n5-vocab-03-0-english-repeat-2",
        "type": "dlg",
-       "start": 2.2,
+       "start": 2.2333333333333334,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -723,13 +701,13 @@
        "y": 77,
        "rot": 0,
        "opacity": 1,
-       "dur": 1.9,
+       "dur": 1.9333,
        "bold": false
       },
       {
        "id": "text-n5-vocab-03-0-english-repeat-3",
        "type": "dlg",
-       "start": 4.4,
+       "start": 4.466666666666667,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -753,7 +731,7 @@
        "y": 77,
        "rot": 0,
        "opacity": 1,
-       "dur": 1.9,
+       "dur": 1.9333,
        "bold": false
       }
      ]
@@ -788,13 +766,13 @@
        "y": 91,
        "rot": 0,
        "opacity": 1,
-       "dur": 1.9,
+       "dur": 1.9333,
        "bold": false
       },
       {
        "id": "text-n5-vocab-03-0-note-repeat-2",
        "type": "dlg",
-       "start": 2.2,
+       "start": 2.2333333333333334,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -818,13 +796,13 @@
        "y": 91,
        "rot": 0,
        "opacity": 1,
-       "dur": 1.9,
+       "dur": 1.9333,
        "bold": false
       },
       {
        "id": "text-n5-vocab-03-0-note-repeat-3",
        "type": "dlg",
-       "start": 4.4,
+       "start": 4.466666666666667,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -848,7 +826,7 @@
        "y": 91,
        "rot": 0,
        "opacity": 1,
-       "dur": 1.9,
+       "dur": 1.9333,
        "bold": false
       }
      ]
@@ -859,7 +837,7 @@
       {
        "id": "text-n5-vocab-03-1-japanese-repeat-1",
        "type": "dlg",
-       "start": 6.6,
+       "start": 6.7,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -883,13 +861,13 @@
        "y": 31,
        "rot": 0,
        "opacity": 1,
-       "dur": 2.2,
+       "dur": 2.2333,
        "bold": true
       },
       {
        "id": "text-n5-vocab-03-1-japanese-repeat-2",
        "type": "dlg",
-       "start": 9.1,
+       "start": 9.233333333333333,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -913,13 +891,13 @@
        "y": 31,
        "rot": 0,
        "opacity": 1,
-       "dur": 2.2,
+       "dur": 2.2333,
        "bold": true
       },
       {
        "id": "text-n5-vocab-03-1-japanese-repeat-3",
        "type": "dlg",
-       "start": 11.6,
+       "start": 11.766666666666667,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -943,7 +921,7 @@
        "y": 31,
        "rot": 0,
        "opacity": 1,
-       "dur": 2.2,
+       "dur": 2.2333,
        "bold": true
       }
      ]
@@ -954,7 +932,7 @@
       {
        "id": "text-n5-vocab-03-1-hiragana-repeat-1",
        "type": "dlg",
-       "start": 6.6,
+       "start": 6.7,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -978,13 +956,13 @@
        "y": 47,
        "rot": 0,
        "opacity": 1,
-       "dur": 2.2,
+       "dur": 2.2333,
        "bold": true
       },
       {
        "id": "text-n5-vocab-03-1-hiragana-repeat-2",
        "type": "dlg",
-       "start": 9.1,
+       "start": 9.233333333333333,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -1008,13 +986,13 @@
        "y": 47,
        "rot": 0,
        "opacity": 1,
-       "dur": 2.2,
+       "dur": 2.2333,
        "bold": true
       },
       {
        "id": "text-n5-vocab-03-1-hiragana-repeat-3",
        "type": "dlg",
-       "start": 11.6,
+       "start": 11.766666666666667,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -1038,7 +1016,7 @@
        "y": 47,
        "rot": 0,
        "opacity": 1,
-       "dur": 2.2,
+       "dur": 2.2333,
        "bold": true
       }
      ]
@@ -1049,7 +1027,7 @@
       {
        "id": "text-n5-vocab-03-1-romaji-repeat-1",
        "type": "dlg",
-       "start": 6.6,
+       "start": 6.7,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -1073,13 +1051,13 @@
        "y": 62,
        "rot": 0,
        "opacity": 1,
-       "dur": 2.2,
+       "dur": 2.2333,
        "bold": false
       },
       {
        "id": "text-n5-vocab-03-1-romaji-repeat-2",
        "type": "dlg",
-       "start": 9.1,
+       "start": 9.233333333333333,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -1103,13 +1081,13 @@
        "y": 62,
        "rot": 0,
        "opacity": 1,
-       "dur": 2.2,
+       "dur": 2.2333,
        "bold": false
       },
       {
        "id": "text-n5-vocab-03-1-romaji-repeat-3",
        "type": "dlg",
-       "start": 11.6,
+       "start": 11.766666666666667,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -1133,7 +1111,7 @@
        "y": 62,
        "rot": 0,
        "opacity": 1,
-       "dur": 2.2,
+       "dur": 2.2333,
        "bold": false
       }
      ]
@@ -1144,7 +1122,7 @@
       {
        "id": "text-n5-vocab-03-1-english-repeat-1",
        "type": "dlg",
-       "start": 6.6,
+       "start": 6.7,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -1168,13 +1146,13 @@
        "y": 77,
        "rot": 0,
        "opacity": 1,
-       "dur": 2.2,
+       "dur": 2.2333,
        "bold": false
       },
       {
        "id": "text-n5-vocab-03-1-english-repeat-2",
        "type": "dlg",
-       "start": 9.1,
+       "start": 9.233333333333333,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -1198,13 +1176,13 @@
        "y": 77,
        "rot": 0,
        "opacity": 1,
-       "dur": 2.2,
+       "dur": 2.2333,
        "bold": false
       },
       {
        "id": "text-n5-vocab-03-1-english-repeat-3",
        "type": "dlg",
-       "start": 11.6,
+       "start": 11.766666666666667,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -1228,7 +1206,7 @@
        "y": 77,
        "rot": 0,
        "opacity": 1,
-       "dur": 2.2,
+       "dur": 2.2333,
        "bold": false
       }
      ]
@@ -1239,7 +1217,7 @@
       {
        "id": "text-n5-vocab-03-1-note-repeat-1",
        "type": "dlg",
-       "start": 6.6,
+       "start": 6.7,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -1263,13 +1241,13 @@
        "y": 91,
        "rot": 0,
        "opacity": 1,
-       "dur": 2.2,
+       "dur": 2.2333,
        "bold": false
       },
       {
        "id": "text-n5-vocab-03-1-note-repeat-2",
        "type": "dlg",
-       "start": 9.1,
+       "start": 9.233333333333333,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -1293,13 +1271,13 @@
        "y": 91,
        "rot": 0,
        "opacity": 1,
-       "dur": 2.2,
+       "dur": 2.2333,
        "bold": false
       },
       {
        "id": "text-n5-vocab-03-1-note-repeat-3",
        "type": "dlg",
-       "start": 11.6,
+       "start": 11.766666666666667,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -1323,7 +1301,7 @@
        "y": 91,
        "rot": 0,
        "opacity": 1,
-       "dur": 2.2,
+       "dur": 2.2333,
        "bold": false
       }
      ]
@@ -1334,7 +1312,7 @@
       {
        "id": "text-n5-vocab-03-2-japanese-repeat-1",
        "type": "dlg",
-       "start": 14.1,
+       "start": 14.3,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -1358,13 +1336,13 @@
        "y": 31,
        "rot": 0,
        "opacity": 1,
-       "dur": 1.9,
+       "dur": 1.9333,
        "bold": true
       },
       {
        "id": "text-n5-vocab-03-2-japanese-repeat-2",
        "type": "dlg",
-       "start": 16.3,
+       "start": 16.533333333333335,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -1388,13 +1366,13 @@
        "y": 31,
        "rot": 0,
        "opacity": 1,
-       "dur": 1.9,
+       "dur": 1.9333,
        "bold": true
       },
       {
        "id": "text-n5-vocab-03-2-japanese-repeat-3",
        "type": "dlg",
-       "start": 18.5,
+       "start": 18.766666666666666,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -1418,7 +1396,7 @@
        "y": 31,
        "rot": 0,
        "opacity": 1,
-       "dur": 1.9,
+       "dur": 1.9333,
        "bold": true
       }
      ]
@@ -1429,7 +1407,7 @@
       {
        "id": "text-n5-vocab-03-2-hiragana-repeat-1",
        "type": "dlg",
-       "start": 14.1,
+       "start": 14.3,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -1453,13 +1431,13 @@
        "y": 47,
        "rot": 0,
        "opacity": 1,
-       "dur": 1.9,
+       "dur": 1.9333,
        "bold": true
       },
       {
        "id": "text-n5-vocab-03-2-hiragana-repeat-2",
        "type": "dlg",
-       "start": 16.3,
+       "start": 16.533333333333335,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -1483,13 +1461,13 @@
        "y": 47,
        "rot": 0,
        "opacity": 1,
-       "dur": 1.9,
+       "dur": 1.9333,
        "bold": true
       },
       {
        "id": "text-n5-vocab-03-2-hiragana-repeat-3",
        "type": "dlg",
-       "start": 18.5,
+       "start": 18.766666666666666,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -1513,7 +1491,7 @@
        "y": 47,
        "rot": 0,
        "opacity": 1,
-       "dur": 1.9,
+       "dur": 1.9333,
        "bold": true
       }
      ]
@@ -1524,7 +1502,7 @@
       {
        "id": "text-n5-vocab-03-2-romaji-repeat-1",
        "type": "dlg",
-       "start": 14.1,
+       "start": 14.3,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -1548,13 +1526,13 @@
        "y": 62,
        "rot": 0,
        "opacity": 1,
-       "dur": 1.9,
+       "dur": 1.9333,
        "bold": false
       },
       {
        "id": "text-n5-vocab-03-2-romaji-repeat-2",
        "type": "dlg",
-       "start": 16.3,
+       "start": 16.533333333333335,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -1578,13 +1556,13 @@
        "y": 62,
        "rot": 0,
        "opacity": 1,
-       "dur": 1.9,
+       "dur": 1.9333,
        "bold": false
       },
       {
        "id": "text-n5-vocab-03-2-romaji-repeat-3",
        "type": "dlg",
-       "start": 18.5,
+       "start": 18.766666666666666,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -1608,7 +1586,7 @@
        "y": 62,
        "rot": 0,
        "opacity": 1,
-       "dur": 1.9,
+       "dur": 1.9333,
        "bold": false
       }
      ]
@@ -1619,7 +1597,7 @@
       {
        "id": "text-n5-vocab-03-2-english-repeat-1",
        "type": "dlg",
-       "start": 14.1,
+       "start": 14.3,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -1643,13 +1621,13 @@
        "y": 77,
        "rot": 0,
        "opacity": 1,
-       "dur": 1.9,
+       "dur": 1.9333,
        "bold": false
       },
       {
        "id": "text-n5-vocab-03-2-english-repeat-2",
        "type": "dlg",
-       "start": 16.3,
+       "start": 16.533333333333335,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -1673,13 +1651,13 @@
        "y": 77,
        "rot": 0,
        "opacity": 1,
-       "dur": 1.9,
+       "dur": 1.9333,
        "bold": false
       },
       {
        "id": "text-n5-vocab-03-2-english-repeat-3",
        "type": "dlg",
-       "start": 18.5,
+       "start": 18.766666666666666,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -1703,7 +1681,7 @@
        "y": 77,
        "rot": 0,
        "opacity": 1,
-       "dur": 1.9,
+       "dur": 1.9333,
        "bold": false
       }
      ]
@@ -1714,7 +1692,7 @@
       {
        "id": "text-n5-vocab-03-2-note-repeat-1",
        "type": "dlg",
-       "start": 14.1,
+       "start": 14.3,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -1738,13 +1716,13 @@
        "y": 91,
        "rot": 0,
        "opacity": 1,
-       "dur": 1.9,
+       "dur": 1.9333,
        "bold": false
       },
       {
        "id": "text-n5-vocab-03-2-note-repeat-2",
        "type": "dlg",
-       "start": 16.3,
+       "start": 16.533333333333335,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -1768,13 +1746,13 @@
        "y": 91,
        "rot": 0,
        "opacity": 1,
-       "dur": 1.9,
+       "dur": 1.9333,
        "bold": false
       },
       {
        "id": "text-n5-vocab-03-2-note-repeat-3",
        "type": "dlg",
-       "start": 18.5,
+       "start": 18.766666666666666,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -1798,7 +1776,7 @@
        "y": 91,
        "rot": 0,
        "opacity": 1,
-       "dur": 1.9,
+       "dur": 1.9333,
        "bold": false
       }
      ]
@@ -1809,7 +1787,7 @@
       {
        "id": "text-n5-vocab-03-3-japanese-repeat-1",
        "type": "dlg",
-       "start": 20.7,
+       "start": 21,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -1839,7 +1817,7 @@
       {
        "id": "text-n5-vocab-03-3-japanese-repeat-2",
        "type": "dlg",
-       "start": 22.9,
+       "start": 23.2,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -1869,7 +1847,7 @@
       {
        "id": "text-n5-vocab-03-3-japanese-repeat-3",
        "type": "dlg",
-       "start": 25.1,
+       "start": 25.4,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -1904,7 +1882,7 @@
       {
        "id": "text-n5-vocab-03-3-hiragana-repeat-1",
        "type": "dlg",
-       "start": 20.7,
+       "start": 21,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -1934,7 +1912,7 @@
       {
        "id": "text-n5-vocab-03-3-hiragana-repeat-2",
        "type": "dlg",
-       "start": 22.9,
+       "start": 23.2,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -1964,7 +1942,7 @@
       {
        "id": "text-n5-vocab-03-3-hiragana-repeat-3",
        "type": "dlg",
-       "start": 25.1,
+       "start": 25.4,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -1999,7 +1977,7 @@
       {
        "id": "text-n5-vocab-03-3-romaji-repeat-1",
        "type": "dlg",
-       "start": 20.7,
+       "start": 21,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -2029,7 +2007,7 @@
       {
        "id": "text-n5-vocab-03-3-romaji-repeat-2",
        "type": "dlg",
-       "start": 22.9,
+       "start": 23.2,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -2059,7 +2037,7 @@
       {
        "id": "text-n5-vocab-03-3-romaji-repeat-3",
        "type": "dlg",
-       "start": 25.1,
+       "start": 25.4,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -2094,7 +2072,7 @@
       {
        "id": "text-n5-vocab-03-3-english-repeat-1",
        "type": "dlg",
-       "start": 20.7,
+       "start": 21,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -2124,7 +2102,7 @@
       {
        "id": "text-n5-vocab-03-3-english-repeat-2",
        "type": "dlg",
-       "start": 22.9,
+       "start": 23.2,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -2154,7 +2132,7 @@
       {
        "id": "text-n5-vocab-03-3-english-repeat-3",
        "type": "dlg",
-       "start": 25.1,
+       "start": 25.4,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -2189,7 +2167,7 @@
       {
        "id": "text-n5-vocab-03-3-note-repeat-1",
        "type": "dlg",
-       "start": 20.7,
+       "start": 21,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -2219,7 +2197,7 @@
       {
        "id": "text-n5-vocab-03-3-note-repeat-2",
        "type": "dlg",
-       "start": 22.9,
+       "start": 23.2,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -2249,7 +2227,7 @@
       {
        "id": "text-n5-vocab-03-3-note-repeat-3",
        "type": "dlg",
-       "start": 25.1,
+       "start": 25.4,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -2284,7 +2262,7 @@
       {
        "id": "text-n5-vocab-03-4-japanese-repeat-1",
        "type": "dlg",
-       "start": 27.3,
+       "start": 27.6,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -2314,7 +2292,7 @@
       {
        "id": "text-n5-vocab-03-4-japanese-repeat-2",
        "type": "dlg",
-       "start": 29.5,
+       "start": 29.8,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -2344,7 +2322,7 @@
       {
        "id": "text-n5-vocab-03-4-japanese-repeat-3",
        "type": "dlg",
-       "start": 31.7,
+       "start": 32,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -2379,7 +2357,7 @@
       {
        "id": "text-n5-vocab-03-4-hiragana-repeat-1",
        "type": "dlg",
-       "start": 27.3,
+       "start": 27.6,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -2409,7 +2387,7 @@
       {
        "id": "text-n5-vocab-03-4-hiragana-repeat-2",
        "type": "dlg",
-       "start": 29.5,
+       "start": 29.8,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -2439,7 +2417,7 @@
       {
        "id": "text-n5-vocab-03-4-hiragana-repeat-3",
        "type": "dlg",
-       "start": 31.7,
+       "start": 32,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -2474,7 +2452,7 @@
       {
        "id": "text-n5-vocab-03-4-romaji-repeat-1",
        "type": "dlg",
-       "start": 27.3,
+       "start": 27.6,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -2504,7 +2482,7 @@
       {
        "id": "text-n5-vocab-03-4-romaji-repeat-2",
        "type": "dlg",
-       "start": 29.5,
+       "start": 29.8,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -2534,7 +2512,7 @@
       {
        "id": "text-n5-vocab-03-4-romaji-repeat-3",
        "type": "dlg",
-       "start": 31.7,
+       "start": 32,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -2569,7 +2547,7 @@
       {
        "id": "text-n5-vocab-03-4-english-repeat-1",
        "type": "dlg",
-       "start": 27.3,
+       "start": 27.6,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -2599,7 +2577,7 @@
       {
        "id": "text-n5-vocab-03-4-english-repeat-2",
        "type": "dlg",
-       "start": 29.5,
+       "start": 29.8,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -2629,7 +2607,7 @@
       {
        "id": "text-n5-vocab-03-4-english-repeat-3",
        "type": "dlg",
-       "start": 31.7,
+       "start": 32,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -2664,7 +2642,7 @@
       {
        "id": "text-n5-vocab-03-4-note-repeat-1",
        "type": "dlg",
-       "start": 27.3,
+       "start": 27.6,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -2694,7 +2672,7 @@
       {
        "id": "text-n5-vocab-03-4-note-repeat-2",
        "type": "dlg",
-       "start": 29.5,
+       "start": 29.8,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -2724,7 +2702,7 @@
       {
        "id": "text-n5-vocab-03-4-note-repeat-3",
        "type": "dlg",
-       "start": 31.7,
+       "start": 32,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -2759,7 +2737,7 @@
       {
        "id": "text-n5-vocab-03-5-japanese-repeat-1",
        "type": "dlg",
-       "start": 33.9,
+       "start": 34.2,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -2789,7 +2767,7 @@
       {
        "id": "text-n5-vocab-03-5-japanese-repeat-2",
        "type": "dlg",
-       "start": 36.2,
+       "start": 36.5,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -2819,7 +2797,7 @@
       {
        "id": "text-n5-vocab-03-5-japanese-repeat-3",
        "type": "dlg",
-       "start": 38.5,
+       "start": 38.8,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -2854,7 +2832,7 @@
       {
        "id": "text-n5-vocab-03-5-hiragana-repeat-1",
        "type": "dlg",
-       "start": 33.9,
+       "start": 34.2,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -2884,7 +2862,7 @@
       {
        "id": "text-n5-vocab-03-5-hiragana-repeat-2",
        "type": "dlg",
-       "start": 36.2,
+       "start": 36.5,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -2914,7 +2892,7 @@
       {
        "id": "text-n5-vocab-03-5-hiragana-repeat-3",
        "type": "dlg",
-       "start": 38.5,
+       "start": 38.8,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -2949,7 +2927,7 @@
       {
        "id": "text-n5-vocab-03-5-romaji-repeat-1",
        "type": "dlg",
-       "start": 33.9,
+       "start": 34.2,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -2979,7 +2957,7 @@
       {
        "id": "text-n5-vocab-03-5-romaji-repeat-2",
        "type": "dlg",
-       "start": 36.2,
+       "start": 36.5,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -3009,7 +2987,7 @@
       {
        "id": "text-n5-vocab-03-5-romaji-repeat-3",
        "type": "dlg",
-       "start": 38.5,
+       "start": 38.8,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -3044,7 +3022,7 @@
       {
        "id": "text-n5-vocab-03-5-english-repeat-1",
        "type": "dlg",
-       "start": 33.9,
+       "start": 34.2,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -3074,7 +3052,7 @@
       {
        "id": "text-n5-vocab-03-5-english-repeat-2",
        "type": "dlg",
-       "start": 36.2,
+       "start": 36.5,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -3104,7 +3082,7 @@
       {
        "id": "text-n5-vocab-03-5-english-repeat-3",
        "type": "dlg",
-       "start": 38.5,
+       "start": 38.8,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -3139,7 +3117,7 @@
       {
        "id": "text-n5-vocab-03-5-note-repeat-1",
        "type": "dlg",
-       "start": 33.9,
+       "start": 34.2,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -3169,7 +3147,7 @@
       {
        "id": "text-n5-vocab-03-5-note-repeat-2",
        "type": "dlg",
-       "start": 36.2,
+       "start": 36.5,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -3199,7 +3177,7 @@
       {
        "id": "text-n5-vocab-03-5-note-repeat-3",
        "type": "dlg",
-       "start": 38.5,
+       "start": 38.8,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -3234,7 +3212,7 @@
       {
        "id": "text-n5-vocab-03-6-japanese-repeat-1",
        "type": "dlg",
-       "start": 40.8,
+       "start": 41.1,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -3264,7 +3242,7 @@
       {
        "id": "text-n5-vocab-03-6-japanese-repeat-2",
        "type": "dlg",
-       "start": 43,
+       "start": 43.3,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -3294,7 +3272,7 @@
       {
        "id": "text-n5-vocab-03-6-japanese-repeat-3",
        "type": "dlg",
-       "start": 45.2,
+       "start": 45.5,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -3329,7 +3307,7 @@
       {
        "id": "text-n5-vocab-03-6-hiragana-repeat-1",
        "type": "dlg",
-       "start": 40.8,
+       "start": 41.1,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -3359,7 +3337,7 @@
       {
        "id": "text-n5-vocab-03-6-hiragana-repeat-2",
        "type": "dlg",
-       "start": 43,
+       "start": 43.3,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -3389,7 +3367,7 @@
       {
        "id": "text-n5-vocab-03-6-hiragana-repeat-3",
        "type": "dlg",
-       "start": 45.2,
+       "start": 45.5,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -3424,7 +3402,7 @@
       {
        "id": "text-n5-vocab-03-6-romaji-repeat-1",
        "type": "dlg",
-       "start": 40.8,
+       "start": 41.1,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -3454,7 +3432,7 @@
       {
        "id": "text-n5-vocab-03-6-romaji-repeat-2",
        "type": "dlg",
-       "start": 43,
+       "start": 43.3,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -3484,7 +3462,7 @@
       {
        "id": "text-n5-vocab-03-6-romaji-repeat-3",
        "type": "dlg",
-       "start": 45.2,
+       "start": 45.5,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -3519,7 +3497,7 @@
       {
        "id": "text-n5-vocab-03-6-english-repeat-1",
        "type": "dlg",
-       "start": 40.8,
+       "start": 41.1,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -3549,7 +3527,7 @@
       {
        "id": "text-n5-vocab-03-6-english-repeat-2",
        "type": "dlg",
-       "start": 43,
+       "start": 43.3,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -3579,7 +3557,7 @@
       {
        "id": "text-n5-vocab-03-6-english-repeat-3",
        "type": "dlg",
-       "start": 45.2,
+       "start": 45.5,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -3614,7 +3592,7 @@
       {
        "id": "text-n5-vocab-03-6-note-repeat-1",
        "type": "dlg",
-       "start": 40.8,
+       "start": 41.1,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -3644,7 +3622,7 @@
       {
        "id": "text-n5-vocab-03-6-note-repeat-2",
        "type": "dlg",
-       "start": 43,
+       "start": 43.3,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -3674,7 +3652,7 @@
       {
        "id": "text-n5-vocab-03-6-note-repeat-3",
        "type": "dlg",
-       "start": 45.2,
+       "start": 45.5,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -3709,7 +3687,7 @@
       {
        "id": "text-n5-vocab-03-7-japanese-repeat-1",
        "type": "dlg",
-       "start": 47.4,
+       "start": 47.7,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -3739,7 +3717,7 @@
       {
        "id": "text-n5-vocab-03-7-japanese-repeat-2",
        "type": "dlg",
-       "start": 49.6,
+       "start": 49.9,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -3769,7 +3747,7 @@
       {
        "id": "text-n5-vocab-03-7-japanese-repeat-3",
        "type": "dlg",
-       "start": 51.8,
+       "start": 52.1,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -3804,7 +3782,7 @@
       {
        "id": "text-n5-vocab-03-7-hiragana-repeat-1",
        "type": "dlg",
-       "start": 47.4,
+       "start": 47.7,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -3834,7 +3812,7 @@
       {
        "id": "text-n5-vocab-03-7-hiragana-repeat-2",
        "type": "dlg",
-       "start": 49.6,
+       "start": 49.9,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -3864,7 +3842,7 @@
       {
        "id": "text-n5-vocab-03-7-hiragana-repeat-3",
        "type": "dlg",
-       "start": 51.8,
+       "start": 52.1,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -3899,7 +3877,7 @@
       {
        "id": "text-n5-vocab-03-7-romaji-repeat-1",
        "type": "dlg",
-       "start": 47.4,
+       "start": 47.7,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -3929,7 +3907,7 @@
       {
        "id": "text-n5-vocab-03-7-romaji-repeat-2",
        "type": "dlg",
-       "start": 49.6,
+       "start": 49.9,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -3959,7 +3937,7 @@
       {
        "id": "text-n5-vocab-03-7-romaji-repeat-3",
        "type": "dlg",
-       "start": 51.8,
+       "start": 52.1,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -3994,7 +3972,7 @@
       {
        "id": "text-n5-vocab-03-7-english-repeat-1",
        "type": "dlg",
-       "start": 47.4,
+       "start": 47.7,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -4024,7 +4002,7 @@
       {
        "id": "text-n5-vocab-03-7-english-repeat-2",
        "type": "dlg",
-       "start": 49.6,
+       "start": 49.9,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -4054,7 +4032,7 @@
       {
        "id": "text-n5-vocab-03-7-english-repeat-3",
        "type": "dlg",
-       "start": 51.8,
+       "start": 52.1,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -4089,7 +4067,7 @@
       {
        "id": "text-n5-vocab-03-7-note-repeat-1",
        "type": "dlg",
-       "start": 47.4,
+       "start": 47.7,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -4119,7 +4097,7 @@
       {
        "id": "text-n5-vocab-03-7-note-repeat-2",
        "type": "dlg",
-       "start": 49.6,
+       "start": 49.9,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -4149,7 +4127,7 @@
       {
        "id": "text-n5-vocab-03-7-note-repeat-3",
        "type": "dlg",
-       "start": 51.8,
+       "start": 52.1,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -4201,12 +4179,12 @@
         "text": "おはよう",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "7kr8khofz"
+       "media": "9cj3yj2u7"
       },
       {
        "id": "audio-n5-vocab-03-0-repeat-2",
        "type": "tts",
-       "start": 2.2,
+       "start": 2.2333333333333334,
        "text": "おはよう",
        "lang": "ja",
        "voice": "edge:ja-JP-NanamiNeural",
@@ -4223,12 +4201,12 @@
         "text": "おはよう",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "egw8lwfjf"
+       "media": "h4mmut39b"
       },
       {
        "id": "audio-n5-vocab-03-0-repeat-3",
        "type": "tts",
-       "start": 4.4,
+       "start": 4.466666666666667,
        "text": "おはよう",
        "lang": "ja",
        "voice": "edge:ja-JP-NanamiNeural",
@@ -4245,12 +4223,12 @@
         "text": "おはよう",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "14qnn7ge9"
+       "media": "2891iq3xs"
       },
       {
        "id": "audio-n5-vocab-03-1-repeat-1",
        "type": "tts",
-       "start": 6.6,
+       "start": 6.7,
        "text": "おはようございます",
        "lang": "ja",
        "voice": "edge:ja-JP-NanamiNeural",
@@ -4267,12 +4245,12 @@
         "text": "おはようございます",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "mht7gdh4a"
+       "media": "5efg0m5a6"
       },
       {
        "id": "audio-n5-vocab-03-1-repeat-2",
        "type": "tts",
-       "start": 9.1,
+       "start": 9.233333333333333,
        "text": "おはようございます",
        "lang": "ja",
        "voice": "edge:ja-JP-NanamiNeural",
@@ -4289,12 +4267,12 @@
         "text": "おはようございます",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "4kw74pi61"
+       "media": "138d7h67h"
       },
       {
        "id": "audio-n5-vocab-03-1-repeat-3",
        "type": "tts",
-       "start": 11.6,
+       "start": 11.766666666666667,
        "text": "おはようございます",
        "lang": "ja",
        "voice": "edge:ja-JP-NanamiNeural",
@@ -4311,12 +4289,12 @@
         "text": "おはようございます",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "3lv76xjg3"
+       "media": "t766st7ky"
       },
       {
        "id": "audio-n5-vocab-03-2-repeat-1",
        "type": "tts",
-       "start": 14.1,
+       "start": 14.3,
        "text": "こんにちは",
        "lang": "ja",
        "voice": "edge:ja-JP-NanamiNeural",
@@ -4333,12 +4311,12 @@
         "text": "こんにちは",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "h0pb4jk6g"
+       "media": "3kojyn84u"
       },
       {
        "id": "audio-n5-vocab-03-2-repeat-2",
        "type": "tts",
-       "start": 16.3,
+       "start": 16.533333333333335,
        "text": "こんにちは",
        "lang": "ja",
        "voice": "edge:ja-JP-NanamiNeural",
@@ -4355,12 +4333,12 @@
         "text": "こんにちは",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "fos3rukpq"
+       "media": "5kieah8uc"
       },
       {
        "id": "audio-n5-vocab-03-2-repeat-3",
        "type": "tts",
-       "start": 18.5,
+       "start": 18.766666666666666,
        "text": "こんにちは",
        "lang": "ja",
        "voice": "edge:ja-JP-NanamiNeural",
@@ -4377,12 +4355,12 @@
         "text": "こんにちは",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "d23j0rlg1"
+       "media": "v0f88aa6n"
       },
       {
        "id": "audio-n5-vocab-03-3-repeat-1",
        "type": "tts",
-       "start": 20.7,
+       "start": 21,
        "text": "こんばんは",
        "lang": "ja",
        "voice": "edge:ja-JP-NanamiNeural",
@@ -4399,12 +4377,12 @@
         "text": "こんばんは",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "vakm29mtu"
+       "media": "g60ff3q0s"
       },
       {
        "id": "audio-n5-vocab-03-3-repeat-2",
        "type": "tts",
-       "start": 22.9,
+       "start": 23.2,
        "text": "こんばんは",
        "lang": "ja",
        "voice": "edge:ja-JP-NanamiNeural",
@@ -4421,12 +4399,12 @@
         "text": "こんばんは",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "pepv6andr"
+       "media": "94ktzfqsr"
       },
       {
        "id": "audio-n5-vocab-03-3-repeat-3",
        "type": "tts",
-       "start": 25.1,
+       "start": 25.4,
        "text": "こんばんは",
        "lang": "ja",
        "voice": "edge:ja-JP-NanamiNeural",
@@ -4443,12 +4421,12 @@
         "text": "こんばんは",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "qthicwo93"
+       "media": "fknlhprlv"
       },
       {
        "id": "audio-n5-vocab-03-4-repeat-1",
        "type": "tts",
-       "start": 27.3,
+       "start": 27.6,
        "text": "おやすみ",
        "lang": "ja",
        "voice": "edge:ja-JP-NanamiNeural",
@@ -4465,12 +4443,12 @@
         "text": "おやすみ",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "t936wnp61"
+       "media": "llemgnsgv"
       },
       {
        "id": "audio-n5-vocab-03-4-repeat-2",
        "type": "tts",
-       "start": 29.5,
+       "start": 29.8,
        "text": "おやすみ",
        "lang": "ja",
        "voice": "edge:ja-JP-NanamiNeural",
@@ -4487,12 +4465,12 @@
         "text": "おやすみ",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "jml2x3pyc"
+       "media": "md5mwdtar"
       },
       {
        "id": "audio-n5-vocab-03-4-repeat-3",
        "type": "tts",
-       "start": 31.7,
+       "start": 32,
        "text": "おやすみ",
        "lang": "ja",
        "voice": "edge:ja-JP-NanamiNeural",
@@ -4509,12 +4487,12 @@
         "text": "おやすみ",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "4cc67zqrh"
+       "media": "i2isqtu73"
       },
       {
        "id": "audio-n5-vocab-03-5-repeat-1",
        "type": "tts",
-       "start": 33.9,
+       "start": 34.2,
        "text": "おやすみなさい",
        "lang": "ja",
        "voice": "edge:ja-JP-NanamiNeural",
@@ -4531,12 +4509,12 @@
         "text": "おやすみなさい",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "efgle6rpu"
+       "media": "zai0youwc"
       },
       {
        "id": "audio-n5-vocab-03-5-repeat-2",
        "type": "tts",
-       "start": 36.2,
+       "start": 36.5,
        "text": "おやすみなさい",
        "lang": "ja",
        "voice": "edge:ja-JP-NanamiNeural",
@@ -4553,12 +4531,12 @@
         "text": "おやすみなさい",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "sbgiotshb"
+       "media": "59suzcvpx"
       },
       {
        "id": "audio-n5-vocab-03-5-repeat-3",
        "type": "tts",
-       "start": 38.5,
+       "start": 38.8,
        "text": "おやすみなさい",
        "lang": "ja",
        "voice": "edge:ja-JP-NanamiNeural",
@@ -4575,12 +4553,12 @@
         "text": "おやすみなさい",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "2x5oubt9i"
+       "media": "ufumkawi2"
       },
       {
        "id": "audio-n5-vocab-03-6-repeat-1",
        "type": "tts",
-       "start": 40.8,
+       "start": 41.1,
        "text": "さようなら",
        "lang": "ja",
        "voice": "edge:ja-JP-NanamiNeural",
@@ -4597,12 +4575,12 @@
         "text": "さようなら",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "tzqxqcuhb"
+       "media": "haaoocx7o"
       },
       {
        "id": "audio-n5-vocab-03-6-repeat-2",
        "type": "tts",
-       "start": 43,
+       "start": 43.3,
        "text": "さようなら",
        "lang": "ja",
        "voice": "edge:ja-JP-NanamiNeural",
@@ -4619,12 +4597,12 @@
         "text": "さようなら",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "3r0uveuya"
+       "media": "yhzhtrybm"
       },
       {
        "id": "audio-n5-vocab-03-6-repeat-3",
        "type": "tts",
-       "start": 45.2,
+       "start": 45.5,
        "text": "さようなら",
        "lang": "ja",
        "voice": "edge:ja-JP-NanamiNeural",
@@ -4641,12 +4619,12 @@
         "text": "さようなら",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "lb4w1qw7r"
+       "media": "7ouiqvzi6"
       },
       {
        "id": "audio-n5-vocab-03-7-repeat-1",
        "type": "tts",
-       "start": 47.4,
+       "start": 47.7,
        "text": "またね",
        "lang": "ja",
        "voice": "edge:ja-JP-NanamiNeural",
@@ -4663,12 +4641,12 @@
         "text": "またね",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "5dpp52wup"
+       "media": "a9yn2604x"
       },
       {
        "id": "audio-n5-vocab-03-7-repeat-2",
        "type": "tts",
-       "start": 49.6,
+       "start": 49.9,
        "text": "またね",
        "lang": "ja",
        "voice": "edge:ja-JP-NanamiNeural",
@@ -4685,12 +4663,12 @@
         "text": "またね",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "3eko1qxmr"
+       "media": "o7wbku0wk"
       },
       {
        "id": "audio-n5-vocab-03-7-repeat-3",
        "type": "tts",
-       "start": 51.8,
+       "start": 52.1,
        "text": "またね",
        "lang": "ja",
        "voice": "edge:ja-JP-NanamiNeural",
@@ -4707,7 +4685,7 @@
         "text": "またね",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "0o2h9pymu"
+       "media": "r57vv11mw"
       }
      ]
     },
@@ -4741,7 +4719,7 @@
        "fxi": 1,
        "tin": 0,
        "tout": 0,
-       "dur": 54
+       "dur": 54.3
       }
      ]
     },
@@ -4759,12 +4737,12 @@
        "rest": 0,
        "mamp": 0.5,
        "blink": true,
-       "dur": 2
+       "dur": 2.0333
       },
       {
        "id": "pjo5cn8e3",
        "type": "expr",
-       "start": 4.4,
+       "start": 4.466666666666667,
        "ch": "char-n5-vocab-03",
        "expr": "ex-mxf0fto9b1g",
        "amt": 1,
@@ -4772,12 +4750,12 @@
        "rest": 0,
        "mamp": 0.5,
        "blink": true,
-       "dur": 2
+       "dur": 2.0333
       },
       {
        "id": "9co422ido",
        "type": "expr",
-       "start": 9.166666666666666,
+       "start": 9.3,
        "ch": "char-n5-vocab-03",
        "expr": "ex-mxf0fp4jpya",
        "amt": 1,
@@ -4785,12 +4763,12 @@
        "rest": 0,
        "mamp": 0.5,
        "blink": true,
-       "dur": 2
+       "dur": 2.0333
       },
       {
        "id": "crosuarn9",
        "type": "expr",
-       "start": 12.1,
+       "start": 12.266666666666667,
        "ch": "char-n5-vocab-03",
        "expr": "ex-mxf0f83t7ja",
        "amt": 1,
@@ -4798,12 +4776,12 @@
        "rest": 0,
        "mamp": 0.5,
        "blink": true,
-       "dur": 2
+       "dur": 2.0333
       },
       {
        "id": "s6dzoe3gq",
        "type": "expr",
-       "start": 15.966666666666667,
+       "start": 16.2,
        "ch": "char-n5-vocab-03",
        "expr": "ex-mxf0fp4jpya",
        "amt": 1,
@@ -4811,12 +4789,12 @@
        "rest": 0,
        "mamp": 0.5,
        "blink": true,
-       "dur": 2
+       "dur": 2.0333
       },
       {
        "id": "zieab0llp",
        "type": "expr",
-       "start": 18.666666666666668,
+       "start": 18.933333333333334,
        "ch": "char-n5-vocab-03",
        "expr": "ex-mxf0lbjzdet",
        "amt": 1,
@@ -4824,12 +4802,12 @@
        "rest": 0,
        "mamp": 0.5,
        "blink": true,
-       "dur": 2
+       "dur": 2.0333
       },
       {
        "id": "t6x0xxxtn",
        "type": "expr",
-       "start": 24.066666666666666,
+       "start": 24.366666666666667,
        "ch": "char-n5-vocab-03",
        "expr": "ex-mxf0fef9sdx",
        "amt": 1,
@@ -4842,7 +4820,7 @@
       {
        "id": "4ut7ddafb",
        "type": "expr",
-       "start": 32,
+       "start": 32.3,
        "ch": "char-n5-vocab-03",
        "expr": "ex-mxf0fto9b1g",
        "amt": 1,
@@ -4855,7 +4833,7 @@
       {
        "id": "e4zh5zqyn",
        "type": "expr",
-       "start": 36.3,
+       "start": 36.6,
        "ch": "char-n5-vocab-03",
        "expr": "ex-mxf0m2jm9rs",
        "amt": 1,
@@ -4868,7 +4846,7 @@
       {
        "id": "07gdpszh0",
        "type": "expr",
-       "start": 45.46666666666667,
+       "start": 45.766666666666666,
        "ch": "char-n5-vocab-03",
        "expr": "ex-mxf0g8rkseq",
        "amt": 1,
@@ -4881,7 +4859,7 @@
       {
        "id": "rkym5z4gq",
        "type": "expr",
-       "start": 51.63333333333333,
+       "start": 51.93333333333333,
        "ch": "char-n5-vocab-03",
        "expr": "ex-mxf0fp4jpya",
        "amt": 1,
@@ -4899,7 +4877,7 @@
       {
        "id": "7k230hxnv",
        "type": "expr",
-       "start": 1.9333333333333333,
+       "start": 1.9666666666666666,
        "ch": "char-n5-vocab-03",
        "expr": "ex-mxf0fef9sdx",
        "amt": 1,
@@ -4907,7 +4885,7 @@
        "rest": 0,
        "mamp": 0.5,
        "blink": true,
-       "dur": 2
+       "dur": 2.0333
       }
      ]
     }
@@ -4950,7 +4928,7 @@
   {
    "id": "n5-vocab-04",
    "name": "Cảnh 4 - Từ vựng 09-16",
-   "duration": 57.2,
+   "duration": 61,
    "bg": "#171923",
    "cam": null,
    "chars": [
@@ -4981,7 +4959,56 @@
        "id": "char-n5-vocab-04-breath-1",
        "clip": "dung-tho-tay-tha",
        "start": 0,
-       "dur": 57.2,
+       "dur": 57.2333,
+       "loop": true
+      },
+      {
+       "id": "3mqsoto11",
+       "clip": "noi-chuyen-nhe-nhang",
+       "start": 8.2,
+       "dur": 6,
+       "loop": true
+      },
+      {
+       "id": "qve0kwupr",
+       "clip": "noi-chuyen-soi-noi",
+       "start": 16.866666666666667,
+       "dur": 8,
+       "loop": true
+      },
+      {
+       "id": "3x09090it",
+       "clip": "dung-tho-chap-tay",
+       "start": 24.366666666666667,
+       "dur": 8,
+       "loop": true
+      },
+      {
+       "id": "gkkimt5rw",
+       "clip": "dung-tho-tay-tha",
+       "start": 31.2,
+       "dur": 8,
+       "loop": true
+      },
+      {
+       "id": "lwirm6big",
+       "clip": "noi-chuyen-nhe-nhang",
+       "start": 38.63333333333333,
+       "dur": 6,
+       "loop": true
+      },
+      {
+       "id": "ucwtsmhlv",
+       "clip": "dung-tho-chap-tay",
+       "start": 46.53333333333333,
+       "dur": 8,
+       "loop": true
+      },
+      {
+       "id": "jlbg9emia",
+       "clip": "dung-tho-tay-tha",
+       "start": 52.86666666666667,
+       "dur": 8,
        "loop": true
       }
      ]
@@ -7869,13 +7896,13 @@
        "y": 31,
        "rot": 0,
        "opacity": 1,
-       "dur": 3.9,
+       "dur": 3.9333,
        "bold": true
       },
       {
        "id": "text-n5-vocab-04-6-japanese-repeat-2",
        "type": "dlg",
-       "start": 45.4,
+       "start": 45.43333333333333,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -7905,7 +7932,7 @@
       {
        "id": "text-n5-vocab-04-6-japanese-repeat-3",
        "type": "dlg",
-       "start": 47.6,
+       "start": 47.63333333333333,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -7964,13 +7991,13 @@
        "y": 47,
        "rot": 0,
        "opacity": 1,
-       "dur": 3.9,
+       "dur": 3.9333,
        "bold": true
       },
       {
        "id": "text-n5-vocab-04-6-hiragana-repeat-2",
        "type": "dlg",
-       "start": 45.4,
+       "start": 45.43333333333333,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -8000,7 +8027,7 @@
       {
        "id": "text-n5-vocab-04-6-hiragana-repeat-3",
        "type": "dlg",
-       "start": 47.6,
+       "start": 47.63333333333333,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -8059,13 +8086,13 @@
        "y": 62,
        "rot": 0,
        "opacity": 1,
-       "dur": 3.9,
+       "dur": 3.9333,
        "bold": false
       },
       {
        "id": "text-n5-vocab-04-6-romaji-repeat-2",
        "type": "dlg",
-       "start": 45.4,
+       "start": 45.43333333333333,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -8095,7 +8122,7 @@
       {
        "id": "text-n5-vocab-04-6-romaji-repeat-3",
        "type": "dlg",
-       "start": 47.6,
+       "start": 47.63333333333333,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -8154,13 +8181,13 @@
        "y": 77,
        "rot": 0,
        "opacity": 1,
-       "dur": 3.9,
+       "dur": 3.9333,
        "bold": false
       },
       {
        "id": "text-n5-vocab-04-6-english-repeat-2",
        "type": "dlg",
-       "start": 45.4,
+       "start": 45.43333333333333,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -8190,7 +8217,7 @@
       {
        "id": "text-n5-vocab-04-6-english-repeat-3",
        "type": "dlg",
-       "start": 47.6,
+       "start": 47.63333333333333,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -8249,13 +8276,13 @@
        "y": 91,
        "rot": 0,
        "opacity": 1,
-       "dur": 3.9,
+       "dur": 3.9333,
        "bold": false
       },
       {
        "id": "text-n5-vocab-04-6-note-repeat-2",
        "type": "dlg",
-       "start": 45.4,
+       "start": 45.43333333333333,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -8285,7 +8312,7 @@
       {
        "id": "text-n5-vocab-04-6-note-repeat-3",
        "type": "dlg",
-       "start": 47.6,
+       "start": 47.63333333333333,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -8320,7 +8347,7 @@
       {
        "id": "text-n5-vocab-04-7-japanese-repeat-1",
        "type": "dlg",
-       "start": 49.8,
+       "start": 49.833333333333336,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -8350,7 +8377,7 @@
       {
        "id": "text-n5-vocab-04-7-japanese-repeat-2",
        "type": "dlg",
-       "start": 52.266666666666666,
+       "start": 52.3,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -8380,7 +8407,7 @@
       {
        "id": "text-n5-vocab-04-7-japanese-repeat-3",
        "type": "dlg",
-       "start": 54.733333333333334,
+       "start": 54.766666666666666,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -8415,7 +8442,7 @@
       {
        "id": "text-n5-vocab-04-7-hiragana-repeat-1",
        "type": "dlg",
-       "start": 49.8,
+       "start": 49.833333333333336,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -8445,7 +8472,7 @@
       {
        "id": "text-n5-vocab-04-7-hiragana-repeat-2",
        "type": "dlg",
-       "start": 52.266666666666666,
+       "start": 52.3,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -8475,7 +8502,7 @@
       {
        "id": "text-n5-vocab-04-7-hiragana-repeat-3",
        "type": "dlg",
-       "start": 54.733333333333334,
+       "start": 54.766666666666666,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -8510,7 +8537,7 @@
       {
        "id": "text-n5-vocab-04-7-romaji-repeat-1",
        "type": "dlg",
-       "start": 49.8,
+       "start": 49.833333333333336,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -8540,7 +8567,7 @@
       {
        "id": "text-n5-vocab-04-7-romaji-repeat-2",
        "type": "dlg",
-       "start": 52.266666666666666,
+       "start": 52.3,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -8570,7 +8597,7 @@
       {
        "id": "text-n5-vocab-04-7-romaji-repeat-3",
        "type": "dlg",
-       "start": 54.733333333333334,
+       "start": 54.766666666666666,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -8605,7 +8632,7 @@
       {
        "id": "text-n5-vocab-04-7-english-repeat-1",
        "type": "dlg",
-       "start": 49.8,
+       "start": 49.833333333333336,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -8635,7 +8662,7 @@
       {
        "id": "text-n5-vocab-04-7-english-repeat-2",
        "type": "dlg",
-       "start": 52.266666666666666,
+       "start": 52.3,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -8665,7 +8692,7 @@
       {
        "id": "text-n5-vocab-04-7-english-repeat-3",
        "type": "dlg",
-       "start": 54.733333333333334,
+       "start": 54.766666666666666,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -8700,7 +8727,7 @@
       {
        "id": "text-n5-vocab-04-7-note-repeat-1",
        "type": "dlg",
-       "start": 49.8,
+       "start": 49.833333333333336,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -8730,7 +8757,7 @@
       {
        "id": "text-n5-vocab-04-7-note-repeat-2",
        "type": "dlg",
-       "start": 52.266666666666666,
+       "start": 52.3,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -8760,7 +8787,7 @@
       {
        "id": "text-n5-vocab-04-7-note-repeat-3",
        "type": "dlg",
-       "start": 54.733333333333334,
+       "start": 54.766666666666666,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -8812,7 +8839,7 @@
         "text": "また明日",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "hxsioszt5"
+       "media": "kqz5fr2da"
       },
       {
        "id": "audio-n5-vocab-04-0-repeat-2",
@@ -8834,7 +8861,7 @@
         "text": "また明日",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "1fjn580os"
+       "media": "zmdctm357"
       },
       {
        "id": "audio-n5-vocab-04-0-repeat-3",
@@ -8856,7 +8883,7 @@
         "text": "また明日",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "4cd2j41e4"
+       "media": "krkcx641y"
       },
       {
        "id": "audio-n5-vocab-04-1-repeat-1",
@@ -8878,7 +8905,7 @@
         "text": "じゃあね",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "2vprv31wf"
+       "media": "oc4osb4xc"
       },
       {
        "id": "audio-n5-vocab-04-1-repeat-2",
@@ -8900,7 +8927,7 @@
         "text": "じゃあね",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "3u82ch2za"
+       "media": "6f2jkr5lh"
       },
       {
        "id": "audio-n5-vocab-04-1-repeat-3",
@@ -8922,7 +8949,7 @@
         "text": "じゃあね",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "tn78gu3yh"
+       "media": "9njcx26dn"
       },
       {
        "id": "audio-n5-vocab-04-2-repeat-1",
@@ -8944,7 +8971,7 @@
         "text": "初めまして",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "8iboxl4n7"
+       "media": "57ykb3761"
       },
       {
        "id": "audio-n5-vocab-04-2-repeat-2",
@@ -8966,7 +8993,7 @@
         "text": "初めまして",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "yl459a5gx"
+       "media": "og5yly7vo"
       },
       {
        "id": "audio-n5-vocab-04-2-repeat-3",
@@ -8988,7 +9015,7 @@
         "text": "初めまして",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "01zk456qj"
+       "media": "8vge5n8o2"
       },
       {
        "id": "audio-n5-vocab-04-3-repeat-1",
@@ -9010,7 +9037,7 @@
         "text": "よろしく",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "ujemu8781"
+       "media": "cbvyao9e0"
       },
       {
        "id": "audio-n5-vocab-04-3-repeat-2",
@@ -9032,7 +9059,7 @@
         "text": "よろしく",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "txqjxq8ar"
+       "media": "3gujrxa67"
       },
       {
        "id": "audio-n5-vocab-04-3-repeat-3",
@@ -9054,7 +9081,7 @@
         "text": "よろしく",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "0iaj3q93r"
+       "media": "5xo4qxavr"
       },
       {
        "id": "audio-n5-vocab-04-4-repeat-1",
@@ -9076,7 +9103,7 @@
         "text": "よろしくお願いします",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "9c7r2z9s4"
+       "media": "h0imvgbo7"
       },
       {
        "id": "audio-n5-vocab-04-4-repeat-2",
@@ -9098,7 +9125,7 @@
         "text": "よろしくお願いします",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "wxd20vabt"
+       "media": "5saz50ce6"
       },
       {
        "id": "audio-n5-vocab-04-4-repeat-3",
@@ -9120,7 +9147,7 @@
         "text": "よろしくお願いします",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "gfe22db0z"
+       "media": "f1m89ad3h"
       },
       {
        "id": "audio-n5-vocab-04-5-repeat-1",
@@ -9142,7 +9169,7 @@
         "text": "こちらこそ",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "s1fmazbqx"
+       "media": "shzsy6dkh"
       },
       {
        "id": "audio-n5-vocab-04-5-repeat-2",
@@ -9164,7 +9191,7 @@
         "text": "こちらこそ",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "e61y63cgk"
+       "media": "7244saf5b"
       },
       {
        "id": "audio-n5-vocab-04-5-repeat-3",
@@ -9186,7 +9213,7 @@
         "text": "こちらこそ",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "j66pqmdea"
+       "media": "rlmzaig60"
       },
       {
        "id": "audio-n5-vocab-04-6-repeat-1",
@@ -9199,7 +9226,7 @@
        "rate": 1,
        "pitch": 1,
        "vol": 1,
-       "dur": 1.87,
+       "dur": 1.9,
        "off": 0,
        "baked": {
         "rate": 1,
@@ -9208,12 +9235,12 @@
         "text": "どうぞ",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "c2wn19h38"
+       "media": "dq4cxigux"
       },
       {
        "id": "audio-n5-vocab-04-6-repeat-2",
        "type": "tts",
-       "start": 45.4,
+       "start": 45.43333333333333,
        "text": "どうぞ",
        "lang": "ja",
        "voice": "edge:ja-JP-NanamiNeural",
@@ -9230,12 +9257,12 @@
         "text": "どうぞ",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "5znhvpf3a"
+       "media": "sv9mnbhm7"
       },
       {
        "id": "audio-n5-vocab-04-6-repeat-3",
        "type": "tts",
-       "start": 47.6,
+       "start": 47.63333333333333,
        "text": "どうぞ",
        "lang": "ja",
        "voice": "edge:ja-JP-NanamiNeural",
@@ -9252,12 +9279,12 @@
         "text": "どうぞ",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "090u27g8p"
+       "media": "q1hysriec"
       },
       {
        "id": "audio-n5-vocab-04-7-repeat-1",
        "type": "tts",
-       "start": 49.8,
+       "start": 49.833333333333336,
        "text": "どういたしまして",
        "lang": "ja",
        "voice": "edge:ja-JP-NanamiNeural",
@@ -9274,12 +9301,12 @@
         "text": "どういたしまして",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "ju5zkvh52"
+       "media": "s1k3k3jbj"
       },
       {
        "id": "audio-n5-vocab-04-7-repeat-2",
        "type": "tts",
-       "start": 52.266666666666666,
+       "start": 52.3,
        "text": "どういたしまして",
        "lang": "ja",
        "voice": "edge:ja-JP-NanamiNeural",
@@ -9296,12 +9323,12 @@
         "text": "どういたしまして",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "xnwfathm9"
+       "media": "7idlcxk4b"
       },
       {
        "id": "audio-n5-vocab-04-7-repeat-3",
        "type": "tts",
-       "start": 54.733333333333334,
+       "start": 54.766666666666666,
        "text": "どういたしまして",
        "lang": "ja",
        "voice": "edge:ja-JP-NanamiNeural",
@@ -9318,7 +9345,7 @@
         "text": "どういたしまして",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "xlzflhi45"
+       "media": "lgso74kuc"
       }
      ]
     },
@@ -9352,7 +9379,129 @@
        "fxi": 1,
        "tin": 0,
        "tout": 0,
-       "dur": 57.2
+       "dur": 57.2333
+      }
+     ]
+    },
+    {
+     "id": "r9qzpys37",
+     "items": [
+      {
+       "id": "yay3qjs37",
+       "type": "expr",
+       "start": 4.533333333333333,
+       "ch": "char-n5-vocab-04",
+       "expr": "ex-mxf0fef9sdx",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "w0cxjwve8",
+       "type": "expr",
+       "start": 8.833333333333334,
+       "ch": "char-n5-vocab-04",
+       "expr": "ex-mxf0fk9r0hy",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "jdvxviz9b",
+       "type": "expr",
+       "start": 13.833333333333334,
+       "ch": "char-n5-vocab-04",
+       "expr": "ex-mxf0fp4jpya",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "z20o772j1",
+       "type": "expr",
+       "start": 18.066666666666666,
+       "ch": "char-n5-vocab-04",
+       "expr": "ex-mxf0g8rkseq",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "pdk6sm7da",
+       "type": "expr",
+       "start": 24.333333333333332,
+       "ch": "char-n5-vocab-04",
+       "expr": "ex-mxf0hjjgc91",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "03d5mhe8w",
+       "type": "expr",
+       "start": 33.233333333333334,
+       "ch": "char-n5-vocab-04",
+       "expr": "ex-mxf0jz5yep6",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "7lsc8vj9t",
+       "type": "expr",
+       "start": 39.766666666666666,
+       "ch": "char-n5-vocab-04",
+       "expr": "ex-mxf0kebyres",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "qv5kqzo7c",
+       "type": "expr",
+       "start": 46.13333333333333,
+       "ch": "char-n5-vocab-04",
+       "expr": "ex-mxf0fp4jpya",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "sgdbaivcv",
+       "type": "expr",
+       "start": 55.43333333333333,
+       "ch": "char-n5-vocab-04",
+       "expr": "ex-mxf0h8vgzqz",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
       }
      ]
     }
@@ -9395,7 +9544,7 @@
   {
    "id": "n5-vocab-05",
    "name": "Cảnh 5 - Từ vựng 17-24",
-   "duration": 55.9,
+   "duration": 55.93333333333333,
    "bg": "#171923",
    "cam": null,
    "chars": [
@@ -9426,7 +9575,7 @@
        "id": "char-n5-vocab-05-breath-1",
        "clip": "dung-tho-tay-tha",
        "start": 0,
-       "dur": 55.9,
+       "dur": 55.9333,
        "loop": true
       }
      ]
@@ -12849,7 +12998,7 @@
        "y": 31,
        "rot": 0,
        "opacity": 1,
-       "dur": 3.9,
+       "dur": 3.9333,
        "bold": true
       }
      ]
@@ -12944,7 +13093,7 @@
        "y": 47,
        "rot": 0,
        "opacity": 1,
-       "dur": 3.9,
+       "dur": 3.9333,
        "bold": true
       }
      ]
@@ -13039,7 +13188,7 @@
        "y": 62,
        "rot": 0,
        "opacity": 1,
-       "dur": 3.9,
+       "dur": 3.9333,
        "bold": false
       }
      ]
@@ -13134,7 +13283,7 @@
        "y": 77,
        "rot": 0,
        "opacity": 1,
-       "dur": 3.9,
+       "dur": 3.9333,
        "bold": false
       }
      ]
@@ -13162,7 +13311,7 @@
         "text": "ありがとう",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "udoohjiyk"
+       "media": "6msx7hlmn"
       },
       {
        "id": "audio-n5-vocab-05-0-repeat-2",
@@ -13184,7 +13333,7 @@
         "text": "ありがとう",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "kxciqnjmi"
+       "media": "gfexw3mo7"
       },
       {
        "id": "audio-n5-vocab-05-0-repeat-3",
@@ -13206,7 +13355,7 @@
         "text": "ありがとう",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "i5pxgekgj"
+       "media": "h1kgwrnad"
       },
       {
        "id": "audio-n5-vocab-05-1-repeat-1",
@@ -13228,7 +13377,7 @@
         "text": "ありがとうございます",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "6708j7l92"
+       "media": "02se22o07"
       },
       {
        "id": "audio-n5-vocab-05-1-repeat-2",
@@ -13250,7 +13399,7 @@
         "text": "ありがとうございます",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "72rnsilzq"
+       "media": "c2diqhopw"
       },
       {
        "id": "audio-n5-vocab-05-1-repeat-3",
@@ -13272,7 +13421,7 @@
         "text": "ありがとうございます",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "30jbn8n5i"
+       "media": "8n8qmhpf4"
       },
       {
        "id": "audio-n5-vocab-05-2-repeat-1",
@@ -13294,7 +13443,7 @@
         "text": "すみません",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "tscc5xo5i"
+       "media": "w1cr2hqlw"
       },
       {
        "id": "audio-n5-vocab-05-2-repeat-2",
@@ -13316,7 +13465,7 @@
         "text": "すみません",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "phl635ovs"
+       "media": "i847smrjx"
       },
       {
        "id": "audio-n5-vocab-05-2-repeat-3",
@@ -13338,7 +13487,7 @@
         "text": "すみません",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "b0tbw7pmj"
+       "media": "r9oty2sxz"
       },
       {
        "id": "audio-n5-vocab-05-3-repeat-1",
@@ -13360,7 +13509,7 @@
         "text": "ごめんなさい",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "qi7rlaqfi"
+       "media": "ns49bcu5s"
       },
       {
        "id": "audio-n5-vocab-05-3-repeat-2",
@@ -13382,7 +13531,7 @@
         "text": "ごめんなさい",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "nvdgobrcs"
+       "media": "ssynoauuy"
       },
       {
        "id": "audio-n5-vocab-05-3-repeat-3",
@@ -13404,7 +13553,7 @@
         "text": "ごめんなさい",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "qqah94sby"
+       "media": "nm9fxvviq"
       },
       {
        "id": "audio-n5-vocab-05-4-repeat-1",
@@ -13426,7 +13575,7 @@
         "text": "はい",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "lk26bstm0"
+       "media": "c2smg3wap"
       },
       {
        "id": "audio-n5-vocab-05-4-repeat-2",
@@ -13448,7 +13597,7 @@
         "text": "はい",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "2zc2liu3k"
+       "media": "4o6ngrx8x"
       },
       {
        "id": "audio-n5-vocab-05-4-repeat-3",
@@ -13470,7 +13619,7 @@
         "text": "はい",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "6bpvw1v0v"
+       "media": "bh3y3exx1"
       },
       {
        "id": "audio-n5-vocab-05-5-repeat-1",
@@ -13492,7 +13641,7 @@
         "text": "いいえ",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "f28ybtvxn"
+       "media": "k7u2pxylx"
       },
       {
        "id": "audio-n5-vocab-05-5-repeat-2",
@@ -13514,7 +13663,7 @@
         "text": "いいえ",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "y0bru2wiu"
+       "media": "5xypvezan"
       },
       {
        "id": "audio-n5-vocab-05-5-repeat-3",
@@ -13558,7 +13707,7 @@
         "text": "私",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "whgz0wxvl"
+       "media": "7q65s813z"
       },
       {
        "id": "audio-n5-vocab-05-6-repeat-2",
@@ -13580,7 +13729,7 @@
         "text": "私",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "wr1pqiyjm"
+       "media": "z7nyu11qr"
       },
       {
        "id": "audio-n5-vocab-05-6-repeat-3",
@@ -13602,7 +13751,7 @@
         "text": "私",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "vqmhuizd5"
+       "media": "xp3vqg2bg"
       },
       {
        "id": "audio-n5-vocab-05-7-repeat-1",
@@ -13624,7 +13773,7 @@
         "text": "名前",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "jj8c7e06p"
+       "media": "7bff572vx"
       },
       {
        "id": "audio-n5-vocab-05-7-repeat-2",
@@ -13646,7 +13795,7 @@
         "text": "名前",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "d6dtg010l"
+       "media": "rhdbb43if"
       },
       {
        "id": "audio-n5-vocab-05-7-repeat-3",
@@ -13659,7 +13808,7 @@
        "rate": 1,
        "pitch": 1,
        "vol": 1,
-       "dur": 1.87,
+       "dur": 1.9,
        "off": 0,
        "baked": {
         "rate": 1,
@@ -13668,7 +13817,7 @@
         "text": "名前",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "zg345li35"
+       "media": "5vpg1p4jz"
       }
      ]
     },
@@ -13702,7 +13851,116 @@
        "fxi": 1,
        "tin": 0,
        "tout": 0,
-       "dur": 55.9
+       "dur": 55.9333
+      }
+     ]
+    },
+    {
+     "id": "lomcn1cpc",
+     "items": [
+      {
+       "id": "c15kpzcpc",
+       "type": "expr",
+       "start": 0,
+       "ch": "char-n5-vocab-05",
+       "expr": "ex-mxf0fef9sdx",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "cppql2l6i",
+       "type": "expr",
+       "start": 9.2,
+       "ch": "char-n5-vocab-05",
+       "expr": "ex-mxf0fp4jpya",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "vg7iimoeo",
+       "type": "expr",
+       "start": 13.4,
+       "ch": "char-n5-vocab-05",
+       "expr": "ex-mxf0fto9b1g",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "vby9q1s8u",
+       "type": "expr",
+       "start": 18.366666666666667,
+       "ch": "char-n5-vocab-05",
+       "expr": "ex-mxf0g40w8si",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "obl0ouw9m",
+       "type": "expr",
+       "start": 23.566666666666666,
+       "ch": "char-n5-vocab-05",
+       "expr": "ex-mxf0fp4jpya",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "rnmjcq2gt",
+       "type": "expr",
+       "start": 31.633333333333333,
+       "ch": "char-n5-vocab-05",
+       "expr": "ex-mxf0hjjgc91",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "gzml7o6zh",
+       "type": "expr",
+       "start": 37.46666666666667,
+       "ch": "char-n5-vocab-05",
+       "expr": "ex-mxf0huazq1v",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "oae6r1gla",
+       "type": "expr",
+       "start": 49.93333333333333,
+       "ch": "char-n5-vocab-05",
+       "expr": "ex-mxf0fp4jpya",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
       }
      ]
     }
@@ -16942,7 +17200,7 @@
         "text": "人",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "ohoi002yp"
+       "media": "zuxmd04xa"
       },
       {
        "id": "audio-n5-vocab-06-0-repeat-2",
@@ -16964,7 +17222,7 @@
         "text": "人",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "6wr0l03yc"
+       "media": "vvxa9w5h1"
       },
       {
        "id": "audio-n5-vocab-06-0-repeat-3",
@@ -16986,7 +17244,7 @@
         "text": "人",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "e2iee44qx"
+       "media": "2uurd56df"
       },
       {
        "id": "audio-n5-vocab-06-1-repeat-1",
@@ -17008,7 +17266,7 @@
         "text": "友達",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "l7btez5j2"
+       "media": "rn7e3e73p"
       },
       {
        "id": "audio-n5-vocab-06-1-repeat-2",
@@ -17030,7 +17288,7 @@
         "text": "友達",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "7f5myi6dl"
+       "media": "mr7rs97jk"
       },
       {
        "id": "audio-n5-vocab-06-1-repeat-3",
@@ -17052,7 +17310,7 @@
         "text": "友達",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "awtnlv6vv"
+       "media": "q7mub48dw"
       },
       {
        "id": "audio-n5-vocab-06-2-repeat-1",
@@ -17074,7 +17332,7 @@
         "text": "学生",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "cyreq67mq"
+       "media": "0zhlsl966"
       },
       {
        "id": "audio-n5-vocab-06-2-repeat-2",
@@ -17096,7 +17354,7 @@
         "text": "学生",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "362prb8dy"
+       "media": "dyvhi49yn"
       },
       {
        "id": "audio-n5-vocab-06-2-repeat-3",
@@ -17118,7 +17376,7 @@
         "text": "学生",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "zenupj96h"
+       "media": "0mok82aof"
       },
       {
        "id": "audio-n5-vocab-06-3-repeat-1",
@@ -17140,7 +17398,7 @@
         "text": "先生",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "pbb4raa53"
+       "media": "fpl0kbbo0"
       },
       {
        "id": "audio-n5-vocab-06-3-repeat-2",
@@ -17162,7 +17420,7 @@
         "text": "先生",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "83slhibmj"
+       "media": "bojy77ceu"
       },
       {
        "id": "audio-n5-vocab-06-3-repeat-3",
@@ -17184,7 +17442,7 @@
         "text": "先生",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "4srdnacgz"
+       "media": "t8dhpcd0b"
       },
       {
        "id": "audio-n5-vocab-06-4-repeat-1",
@@ -17206,7 +17464,7 @@
         "text": "日本",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "pxzhjbd3w"
+       "media": "sfvfqndnq"
       },
       {
        "id": "audio-n5-vocab-06-4-repeat-2",
@@ -17228,7 +17486,7 @@
         "text": "日本",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "fmg987dnh"
+       "media": "27qpl5eb0"
       },
       {
        "id": "audio-n5-vocab-06-4-repeat-3",
@@ -17250,7 +17508,7 @@
         "text": "日本",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "87cv7zec3"
+       "media": "tjbqs3f24"
       },
       {
        "id": "audio-n5-vocab-06-5-repeat-1",
@@ -17272,7 +17530,7 @@
         "text": "ベトナム",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "xemc1zf1e"
+       "media": "3zp5jafs0"
       },
       {
        "id": "audio-n5-vocab-06-5-repeat-2",
@@ -17294,7 +17552,7 @@
         "text": "ベトナム",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "5kukr3fpy"
+       "media": "v1f6w2gxu"
       },
       {
        "id": "audio-n5-vocab-06-5-repeat-3",
@@ -17316,7 +17574,7 @@
         "text": "ベトナム",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "ys9utfgxq"
+       "media": "bbl3hphl0"
       },
       {
        "id": "audio-n5-vocab-06-6-repeat-1",
@@ -17338,7 +17596,7 @@
         "text": "国",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "3wiwrjhlv"
+       "media": "c1wq2cihf"
       },
       {
        "id": "audio-n5-vocab-06-6-repeat-2",
@@ -17360,7 +17618,7 @@
         "text": "国",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "88t2a1icn"
+       "media": "lyfvt1j4p"
       },
       {
        "id": "audio-n5-vocab-06-6-repeat-3",
@@ -17382,7 +17640,7 @@
         "text": "国",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "trlyq0izy"
+       "media": "ans4pejoy"
       },
       {
        "id": "audio-n5-vocab-06-7-repeat-1",
@@ -17404,7 +17662,7 @@
         "text": "明日",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "pu7cuxjp7"
+       "media": "rq9jblkiw"
       },
       {
        "id": "audio-n5-vocab-06-7-repeat-2",
@@ -17426,7 +17684,7 @@
         "text": "明日",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "85ce9zkfz"
+       "media": "yb5llhkwp"
       },
       {
        "id": "audio-n5-vocab-06-7-repeat-3",
@@ -17448,7 +17706,7 @@
         "text": "明日",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "9ubnyflec"
+       "media": "tblqi6lln"
       }
      ]
     },
@@ -17483,6 +17741,128 @@
        "tin": 0,
        "tout": 0,
        "dur": 52.8
+      }
+     ]
+    },
+    {
+     "id": "alqic9u06",
+     "items": [
+      {
+       "id": "aoqop3u06",
+       "type": "expr",
+       "start": 0,
+       "ch": "char-n5-vocab-06",
+       "expr": "ex-mxf0fef9sdx",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "jk70lsxt2",
+       "type": "expr",
+       "start": 2.466666666666667,
+       "ch": "char-n5-vocab-06",
+       "expr": "ex-mxf0fk9r0hy",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "kxpt3y3gu",
+       "type": "expr",
+       "start": 9.8,
+       "ch": "char-n5-vocab-06",
+       "expr": "ex-mxf0fp4jpya",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "lnmw3feis",
+       "type": "expr",
+       "start": 24.133333333333333,
+       "ch": "char-n5-vocab-06",
+       "expr": "ex-mxf0fp4jpya",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "3lg3hlgpl",
+       "type": "expr",
+       "start": 26.966666666666665,
+       "ch": "char-n5-vocab-06",
+       "expr": "ex-mxf0fk9r0hy",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "2o8kncjz2",
+       "type": "expr",
+       "start": 31.2,
+       "ch": "char-n5-vocab-06",
+       "expr": "ex-mxf0f83t7ja",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "kxl5wims4",
+       "type": "expr",
+       "start": 34.833333333333336,
+       "ch": "char-n5-vocab-06",
+       "expr": "ex-mxf0fp4jpya",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "mlhvpgqpy",
+       "type": "expr",
+       "start": 39.93333333333333,
+       "ch": "char-n5-vocab-06",
+       "expr": "ex-mxf0fto9b1g",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "zd09b2ube",
+       "type": "expr",
+       "start": 44.6,
+       "ch": "char-n5-vocab-06",
+       "expr": "ex-mxf0fp4jpya",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
       }
      ]
     }
@@ -20912,7 +21292,7 @@
         "text": "朝",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "lxzepily4"
+       "media": "bdygknmgn"
       },
       {
        "id": "audio-n5-vocab-07-0-repeat-2",
@@ -20934,7 +21314,7 @@
         "text": "朝",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "xddelsmtq"
+       "media": "0i4da7n0x"
       },
       {
        "id": "audio-n5-vocab-07-0-repeat-3",
@@ -20956,7 +21336,7 @@
         "text": "朝",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "h2pjvwnhw"
+       "media": "1wme52nl0"
       },
       {
        "id": "audio-n5-vocab-07-1-repeat-1",
@@ -20978,7 +21358,7 @@
         "text": "昼",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "x55zm0o70"
+       "media": "0h3crjo6m"
       },
       {
        "id": "audio-n5-vocab-07-1-repeat-2",
@@ -21000,7 +21380,7 @@
         "text": "昼",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "6gcbt4ovr"
+       "media": "te3b7bpd2"
       },
       {
        "id": "audio-n5-vocab-07-1-repeat-3",
@@ -21022,7 +21402,7 @@
         "text": "昼",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "w2tfd8pnz"
+       "media": "wy7s1pq68"
       },
       {
        "id": "audio-n5-vocab-07-2-repeat-1",
@@ -21044,7 +21424,7 @@
         "text": "夜",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "nctnztqhx"
+       "media": "xf75hjr11"
       },
       {
        "id": "audio-n5-vocab-07-2-repeat-2",
@@ -21066,7 +21446,7 @@
         "text": "夜",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "yffseorbg"
+       "media": "mduy7lrs7"
       },
       {
        "id": "audio-n5-vocab-07-2-repeat-3",
@@ -21088,7 +21468,7 @@
         "text": "夜",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "iiu9mvs1r"
+       "media": "06rua2skv"
       },
       {
        "id": "audio-n5-vocab-07-3-repeat-1",
@@ -21110,7 +21490,7 @@
         "text": "今日",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "z740cbsrm"
+       "media": "2l97nfu1m"
       },
       {
        "id": "audio-n5-vocab-07-3-repeat-2",
@@ -21132,7 +21512,7 @@
         "text": "今日",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "zgj6oztv9"
+       "media": "7bcsmzuxx"
       },
       {
        "id": "audio-n5-vocab-07-3-repeat-3",
@@ -21154,7 +21534,7 @@
         "text": "今日",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "5zvrb6uk6"
+       "media": "aml3a5vjo"
       },
       {
        "id": "audio-n5-vocab-07-4-repeat-1",
@@ -21176,7 +21556,7 @@
         "text": "何",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "xj6e6hv92"
+       "media": "ri90j9w4n"
       },
       {
        "id": "audio-n5-vocab-07-4-repeat-2",
@@ -21198,7 +21578,7 @@
         "text": "何",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "0gv70hvw2"
+       "media": "pdvkkaxoi"
       },
       {
        "id": "audio-n5-vocab-07-4-repeat-3",
@@ -21220,7 +21600,7 @@
         "text": "何",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "01pju0wlf"
+       "media": "3tksvmya3"
       },
       {
        "id": "audio-n5-vocab-07-5-repeat-1",
@@ -21242,7 +21622,7 @@
         "text": "誰",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "6vpisuxac"
+       "media": "11ze7wyph"
       },
       {
        "id": "audio-n5-vocab-07-5-repeat-2",
@@ -21264,7 +21644,7 @@
         "text": "誰",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "41enxvy2l"
+       "media": "1700c7zbx"
       },
       {
        "id": "audio-n5-vocab-07-5-repeat-3",
@@ -21286,7 +21666,7 @@
         "text": "誰",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "bouul7yly"
+       "media": "hv1wkdzxx"
       },
       {
        "id": "audio-n5-vocab-07-6-repeat-1",
@@ -21308,7 +21688,7 @@
         "text": "田中",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "1q027bz9i"
+       "media": "1hoixm11e"
       },
       {
        "id": "audio-n5-vocab-07-6-repeat-2",
@@ -21330,7 +21710,7 @@
         "text": "田中",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "rg5ixq02j"
+       "media": "j1bbfp1o5"
       },
       {
        "id": "audio-n5-vocab-07-6-repeat-3",
@@ -21352,7 +21732,7 @@
         "text": "田中",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "txxsxk0sd"
+       "media": "bi40e1246"
       },
       {
        "id": "audio-n5-vocab-07-7-repeat-1",
@@ -21374,7 +21754,7 @@
         "text": "アンナ",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "y02r0e1kd"
+       "media": "9ftt7f2op"
       },
       {
        "id": "audio-n5-vocab-07-7-repeat-2",
@@ -21396,7 +21776,7 @@
         "text": "アンナ",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "gxpc5l2ta"
+       "media": "k3aljg3bz"
       },
       {
        "id": "audio-n5-vocab-07-7-repeat-3",
@@ -21418,7 +21798,7 @@
         "text": "アンナ",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "vcfaou3el"
+       "media": "wb519v3ww"
       }
      ]
     },
@@ -21453,6 +21833,115 @@
        "tin": 0,
        "tout": 0,
        "dur": 52.8
+      }
+     ]
+    },
+    {
+     "id": "nqefzofzk",
+     "items": [
+      {
+       "id": "nn289rfzk",
+       "type": "expr",
+       "start": 0,
+       "ch": "char-n5-vocab-07",
+       "expr": "ex-mxf0f83t7ja",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "r3bivgkn7",
+       "type": "expr",
+       "start": 4.333333333333333,
+       "ch": "char-n5-vocab-07",
+       "expr": "ex-mxf0fk9r0hy",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "ns7dq0nac",
+       "type": "expr",
+       "start": 7.766666666666667,
+       "ch": "char-n5-vocab-07",
+       "expr": "ex-mxf0fef9sdx",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "09belwqw6",
+       "type": "expr",
+       "start": 12.433333333333334,
+       "ch": "char-n5-vocab-07",
+       "expr": "ex-mxf0fp4jpya",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "g6cocjusf",
+       "type": "expr",
+       "start": 17.466666666666665,
+       "ch": "char-n5-vocab-07",
+       "expr": "ex-mxf0g8rkseq",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "cxmy3805p",
+       "type": "expr",
+       "start": 24.433333333333334,
+       "ch": "char-n5-vocab-07",
+       "expr": "ex-mxf0h8vgzqz",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "5gowyn46p",
+       "type": "expr",
+       "start": 29.666666666666668,
+       "ch": "char-n5-vocab-07",
+       "expr": "ex-mxf0fp4jpya",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "7if99sjca",
+       "type": "expr",
+       "start": 49.3,
+       "ch": "char-n5-vocab-07",
+       "expr": "ex-mxf0hjjgc91",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
       }
      ]
     }
@@ -25167,7 +25656,7 @@
         "text": "ゆき",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "q8epv448f"
+       "media": "v9jczd4ph"
       },
       {
        "id": "audio-n5-vocab-08-0-repeat-2",
@@ -25189,7 +25678,7 @@
         "text": "ゆき",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "1rvr5a4un"
+       "media": "c6708v5do"
       },
       {
        "id": "audio-n5-vocab-08-0-repeat-3",
@@ -25211,7 +25700,7 @@
         "text": "ゆき",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "em9txc5kc"
+       "media": "7pmqb063s"
       },
       {
        "id": "audio-n5-vocab-08-1-repeat-1",
@@ -25233,7 +25722,7 @@
         "text": "あなた",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "bozvyx6b4"
+       "media": "qv1b7o6pz"
       },
       {
        "id": "audio-n5-vocab-08-1-repeat-2",
@@ -25255,7 +25744,7 @@
         "text": "あなた",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "83jo5n6ys"
+       "media": "3y3ne67ft"
       },
       {
        "id": "audio-n5-vocab-08-1-repeat-3",
@@ -25277,7 +25766,7 @@
         "text": "あなた",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "u6c5zc7pn"
+       "media": "rqhs8w81h"
       },
       {
        "id": "audio-n5-vocab-08-2-repeat-1",
@@ -25299,7 +25788,7 @@
         "text": "日本人",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "ndxz3x857"
+       "media": "b89n2g8tt"
       },
       {
        "id": "audio-n5-vocab-08-2-repeat-2",
@@ -25321,7 +25810,7 @@
         "text": "日本人",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "kaottu8qe"
+       "media": "2aypru9cj"
       },
       {
        "id": "audio-n5-vocab-08-2-repeat-3",
@@ -25343,7 +25832,7 @@
         "text": "日本人",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "yk8egd9j4"
+       "media": "72ysh39xt"
       },
       {
        "id": "audio-n5-vocab-08-3-repeat-1",
@@ -25365,7 +25854,7 @@
         "text": "ベトナム人",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "ln4o20aoi"
+       "media": "n8sytjagz"
       },
       {
        "id": "audio-n5-vocab-08-3-repeat-2",
@@ -25387,7 +25876,7 @@
         "text": "ベトナム人",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "99rfzpbfx"
+       "media": "axylj8b2h"
       },
       {
        "id": "audio-n5-vocab-08-3-repeat-3",
@@ -25409,7 +25898,7 @@
         "text": "ベトナム人",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "8n1pyzck2"
+       "media": "crewztbsu"
       },
       {
        "id": "audio-n5-vocab-08-4-repeat-1",
@@ -25431,7 +25920,7 @@
         "text": "元気",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "dbhntzd31"
+       "media": "e4m3x0c9l"
       },
       {
        "id": "audio-n5-vocab-08-4-repeat-2",
@@ -25453,7 +25942,7 @@
         "text": "元気",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "utlb8zdv2"
+       "media": "bqi921cxt"
       },
       {
        "id": "audio-n5-vocab-08-4-repeat-3",
@@ -25475,7 +25964,7 @@
         "text": "元気",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "7uw68felt"
+       "media": "dmt2mgdz5"
       },
       {
        "id": "audio-n5-vocab-08-5-repeat-1",
@@ -25497,7 +25986,7 @@
         "text": "大丈夫",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "jck84bfcs"
+       "media": "h168k6ejz"
       },
       {
        "id": "audio-n5-vocab-08-5-repeat-2",
@@ -25519,7 +26008,7 @@
         "text": "大丈夫",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "pbjgmtg2o"
+       "media": "2ia24if5z"
       },
       {
        "id": "audio-n5-vocab-08-5-repeat-3",
@@ -25541,7 +26030,7 @@
         "text": "大丈夫",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "43rwmxh6x"
+       "media": "9ss274fss"
       },
       {
        "id": "audio-n5-vocab-08-6-repeat-1",
@@ -25563,7 +26052,7 @@
         "text": "新しい",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "ghhd3yhy2"
+       "media": "vwn3tzgf8"
       },
       {
        "id": "audio-n5-vocab-08-6-repeat-2",
@@ -25585,7 +26074,7 @@
         "text": "新しい",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "h4xxopipm"
+       "media": "8dr7qwhgo"
       },
       {
        "id": "audio-n5-vocab-08-6-repeat-3",
@@ -25607,7 +26096,7 @@
         "text": "新しい",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "0p1owgjtf"
+       "media": "8z7uf6i2a"
       },
       {
        "id": "audio-n5-vocab-08-7-repeat-1",
@@ -25629,7 +26118,7 @@
         "text": "よかった",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "46ccz1kkt"
+       "media": "7hgy73igz"
       },
       {
        "id": "audio-n5-vocab-08-7-repeat-2",
@@ -25651,7 +26140,7 @@
         "text": "よかった",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "myhp9qlda"
+       "media": "tkvfdkj1w"
       },
       {
        "id": "audio-n5-vocab-08-7-repeat-3",
@@ -25673,7 +26162,7 @@
         "text": "よかった",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "gf37kgm2t"
+       "media": "7126j1k2j"
       }
      ]
     },
@@ -25708,6 +26197,167 @@
        "tin": 0,
        "tout": 0,
        "dur": 52.9
+      }
+     ]
+    },
+    {
+     "id": "x44syivn2",
+     "items": [
+      {
+       "id": "ugctg2vn2",
+       "type": "expr",
+       "start": 0.43333333333333335,
+       "ch": "char-n5-vocab-08",
+       "expr": "ex-mxf0fef9sdx",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "fl7fim10f",
+       "type": "expr",
+       "start": 5.2,
+       "ch": "char-n5-vocab-08",
+       "expr": "ex-mxf0fk9r0hy",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "fj7vax8g6",
+       "type": "expr",
+       "start": 14.833333333333334,
+       "ch": "char-n5-vocab-08",
+       "expr": "ex-mxf0fef9sdx",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "xixei2bov",
+       "type": "expr",
+       "start": 19.033333333333335,
+       "ch": "char-n5-vocab-08",
+       "expr": "ex-mxf0fk9r0hy",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "w0ar6yf3x",
+       "type": "expr",
+       "start": 23.466666666666665,
+       "ch": "char-n5-vocab-08",
+       "expr": "ex-mxf0fto9b1g",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "h84xvkj2l",
+       "type": "expr",
+       "start": 28.6,
+       "ch": "char-n5-vocab-08",
+       "expr": "ex-mxf0f83t7ja",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "c159emlz0",
+       "type": "expr",
+       "start": 32.36666666666667,
+       "ch": "char-n5-vocab-08",
+       "expr": "ex-mxf0fp4jpya",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "xvpozxq6e",
+       "type": "expr",
+       "start": 37.8,
+       "ch": "char-n5-vocab-08",
+       "expr": "ex-mxf0g8rkseq",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "a8wihmsjg",
+       "type": "expr",
+       "start": 40.86666666666667,
+       "ch": "char-n5-vocab-08",
+       "expr": "ex-mxf0fef9sdx",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "syjwngv3m",
+       "type": "expr",
+       "start": 44.2,
+       "ch": "char-n5-vocab-08",
+       "expr": "ex-mxf0fk9r0hy",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "spvoymxm4",
+       "type": "expr",
+       "start": 47.43333333333333,
+       "ch": "char-n5-vocab-08",
+       "expr": "ex-mxf0fef9sdx",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "vn6uqnzn9",
+       "type": "expr",
+       "start": 50.06666666666667,
+       "ch": "char-n5-vocab-08",
+       "expr": "ex-mxf0fto9b1g",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
       }
      ]
     }
@@ -25750,7 +26400,7 @@
   {
    "id": "n5-vocab-09",
    "name": "Cảnh 9 - Từ vựng 49-56",
-   "duration": 53.1,
+   "duration": 55,
    "bg": "#171923",
    "cam": null,
    "chars": [
@@ -29232,7 +29882,7 @@
         "text": "話す",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "4cidqdmsz"
+       "media": "1o932bkmg"
       },
       {
        "id": "audio-n5-vocab-09-0-repeat-2",
@@ -29254,7 +29904,7 @@
         "text": "話す",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "w1c610nb2"
+       "media": "paogfylat"
       },
       {
        "id": "audio-n5-vocab-09-0-repeat-3",
@@ -29276,7 +29926,7 @@
         "text": "話す",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "f5o6f4o8q"
+       "media": "upwsmvm03"
       },
       {
        "id": "audio-n5-vocab-09-1-repeat-1",
@@ -29298,7 +29948,7 @@
         "text": "お願いします",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "tir6p7p1p"
+       "media": "jlfd9dmia"
       },
       {
        "id": "audio-n5-vocab-09-1-repeat-2",
@@ -29320,7 +29970,7 @@
         "text": "お願いします",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "dtfrswpry"
+       "media": "5qf7kgmzv"
       },
       {
        "id": "audio-n5-vocab-09-1-repeat-3",
@@ -29342,7 +29992,7 @@
         "text": "お願いします",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "9kcrrnqk6"
+       "media": "7zkwevnjx"
       },
       {
        "id": "audio-n5-vocab-09-2-repeat-1",
@@ -29364,7 +30014,7 @@
         "text": "わかりました",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "24va7yrij"
+       "media": "e7vjpho4m"
       },
       {
        "id": "audio-n5-vocab-09-2-repeat-2",
@@ -29386,7 +30036,7 @@
         "text": "わかりました",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "sz2ad8s8q"
+       "media": "fj4p85opg"
       },
       {
        "id": "audio-n5-vocab-09-2-repeat-3",
@@ -29408,7 +30058,7 @@
         "text": "わかりました",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "1hdzqqt7t"
+       "media": "c46r0hpa8"
       },
       {
        "id": "audio-n5-vocab-09-3-repeat-1",
@@ -29430,7 +30080,7 @@
         "text": "です",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "ryp1a0u17"
+       "media": "jwyxodpyq"
       },
       {
        "id": "audio-n5-vocab-09-3-repeat-2",
@@ -29452,7 +30102,7 @@
         "text": "です",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "7ycq59urj"
+       "media": "ccwt3xqut"
       },
       {
        "id": "audio-n5-vocab-09-3-repeat-3",
@@ -29474,7 +30124,7 @@
         "text": "です",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "96dgx2vht"
+       "media": "ze4xigr9p"
       },
       {
        "id": "audio-n5-vocab-09-4-repeat-1",
@@ -29496,7 +30146,7 @@
         "text": "ございます",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "5ogpaawa0"
+       "media": "skbt8jrxb"
       },
       {
        "id": "audio-n5-vocab-09-4-repeat-2",
@@ -29518,7 +30168,7 @@
         "text": "ございます",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "wbsu1jwua"
+       "media": "kzakc1sii"
       },
       {
        "id": "audio-n5-vocab-09-4-repeat-3",
@@ -29540,7 +30190,7 @@
         "text": "ございます",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "upq91cy2k"
+       "media": "ajzpk8t19"
       },
       {
        "id": "audio-n5-vocab-09-5-repeat-1",
@@ -29562,7 +30212,7 @@
         "text": "そう",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "hrg1leyoq"
+       "media": "797sg4tod"
       },
       {
        "id": "audio-n5-vocab-09-5-repeat-2",
@@ -29584,7 +30234,7 @@
         "text": "そう",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "tu0vspzgm"
+       "media": "fl2z3ouc1"
       },
       {
        "id": "audio-n5-vocab-09-5-repeat-3",
@@ -29606,7 +30256,7 @@
         "text": "そう",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "t9h3fi0em"
+       "media": "dbzocovb9"
       },
       {
        "id": "audio-n5-vocab-09-6-repeat-1",
@@ -29628,7 +30278,7 @@
         "text": "ゆっくり",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "a4q1ze13k"
+       "media": "ohhqtpvs7"
       },
       {
        "id": "audio-n5-vocab-09-6-repeat-2",
@@ -29650,7 +30300,7 @@
         "text": "ゆっくり",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "eszovs1t1"
+       "media": "4pmiwuw6x"
       },
       {
        "id": "audio-n5-vocab-09-6-repeat-3",
@@ -29672,7 +30322,7 @@
         "text": "ゆっくり",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "ev1t6k2zl"
+       "media": "b69hvnwwa"
       },
       {
        "id": "audio-n5-vocab-09-7-repeat-1",
@@ -29694,7 +30344,7 @@
         "text": "もう一度",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "zcuh4w3wq"
+       "media": "yxc8q9xks"
       },
       {
        "id": "audio-n5-vocab-09-7-repeat-2",
@@ -29716,7 +30366,7 @@
         "text": "もう一度",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "57c3984oz"
+       "media": "99km5ty7f"
       },
       {
        "id": "audio-n5-vocab-09-7-repeat-3",
@@ -29738,7 +30388,7 @@
         "text": "もう一度",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "0o10bz5li"
+       "media": "ma3vo8yu1"
       }
      ]
     },
@@ -29773,6 +30423,154 @@
        "tin": 0,
        "tout": 0,
        "dur": 53.1
+      }
+     ]
+    },
+    {
+     "id": "nebs3bac4",
+     "items": [
+      {
+       "id": "v2ik6hac4",
+       "type": "expr",
+       "start": 3.5,
+       "ch": "char-n5-vocab-09",
+       "expr": "ex-mxf0fef9sdx",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "yv90pjd47",
+       "type": "expr",
+       "start": 7.1,
+       "ch": "char-n5-vocab-09",
+       "expr": "ex-mxf0fk9r0hy",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "zyxnq0fkt",
+       "type": "expr",
+       "start": 10.3,
+       "ch": "char-n5-vocab-09",
+       "expr": "ex-mxf0f83t7ja",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "ntdlnyi9p",
+       "type": "expr",
+       "start": 13.766666666666667,
+       "ch": "char-n5-vocab-09",
+       "expr": "ex-mxf0fp4jpya",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "tddgn3nrt",
+       "type": "expr",
+       "start": 20.9,
+       "ch": "char-n5-vocab-09",
+       "expr": "ex-mxf0fto9b1g",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "7nxbu7q1k",
+       "type": "expr",
+       "start": 23.866666666666667,
+       "ch": "char-n5-vocab-09",
+       "expr": "ex-mxf0fef9sdx",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "o25nlxso3",
+       "type": "expr",
+       "start": 27.266666666666666,
+       "ch": "char-n5-vocab-09",
+       "expr": "ex-mxf0f83t7ja",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "vaqmhl07u",
+       "type": "expr",
+       "start": 37.03333333333333,
+       "ch": "char-n5-vocab-09",
+       "expr": "ex-mxf0fp4jpya",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "twhxuh3bw",
+       "type": "expr",
+       "start": 41.06666666666667,
+       "ch": "char-n5-vocab-09",
+       "expr": "ex-mxf0fef9sdx",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "gwqgee5k2",
+       "type": "expr",
+       "start": 43.96666666666667,
+       "ch": "char-n5-vocab-09",
+       "expr": "ex-mxf0fk9r0hy",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "32jk1dc36",
+       "type": "expr",
+       "start": 52.43333333333333,
+       "ch": "char-n5-vocab-09",
+       "expr": "ex-mxf0fef9sdx",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
       }
      ]
     }
@@ -33392,7 +34190,7 @@
         "text": "どこ",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "sonfcd69v"
+       "media": "8t8ilqzij"
       },
       {
        "id": "audio-n5-vocab-10-0-repeat-2",
@@ -33414,7 +34212,7 @@
         "text": "どこ",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "thfgah77v"
+       "media": "2tsd460du"
       },
       {
        "id": "audio-n5-vocab-10-0-repeat-3",
@@ -33436,7 +34234,7 @@
         "text": "どこ",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "gu0psf8ca"
+       "media": "9nes6o1fe"
       },
       {
        "id": "audio-n5-vocab-10-1-repeat-1",
@@ -33458,7 +34256,7 @@
         "text": "は",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "qlvh8092d"
+       "media": "kj51wu2bh"
       },
       {
        "id": "audio-n5-vocab-10-1-repeat-2",
@@ -33480,7 +34278,7 @@
         "text": "は",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "18oqk59sg"
+       "media": "4ntrvo3dm"
       },
       {
        "id": "audio-n5-vocab-10-1-repeat-3",
@@ -33502,7 +34300,7 @@
         "text": "は",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "w84g4papm"
+       "media": "vrivyy3rq"
       },
       {
        "id": "audio-n5-vocab-10-2-repeat-1",
@@ -33524,7 +34322,7 @@
         "text": "も",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "okeg1obgq"
+       "media": "xvl65t4v0"
       },
       {
        "id": "audio-n5-vocab-10-2-repeat-2",
@@ -33546,7 +34344,7 @@
         "text": "も",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "ihvvnac4w"
+       "media": "tfb86a5lw"
       },
       {
        "id": "audio-n5-vocab-10-2-repeat-3",
@@ -33568,7 +34366,7 @@
         "text": "も",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "dvxim6cti"
+       "media": "3nejvj6cl"
       },
       {
        "id": "audio-n5-vocab-10-3-repeat-1",
@@ -33590,7 +34388,7 @@
         "text": "の",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "lryzsqdkd"
+       "media": "u6ry8674a"
       },
       {
        "id": "audio-n5-vocab-10-3-repeat-2",
@@ -33612,7 +34410,7 @@
         "text": "の",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "qhoci6eg8"
+       "media": "k3kgaf7ik"
       },
       {
        "id": "audio-n5-vocab-10-3-repeat-3",
@@ -33634,7 +34432,7 @@
         "text": "の",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "exkcf2f5b"
+       "media": "fojnvb82v"
       },
       {
        "id": "audio-n5-vocab-10-4-repeat-1",
@@ -33656,7 +34454,7 @@
         "text": "か",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "ddloyvfyb"
+       "media": "q5v9pt8gf"
       },
       {
        "id": "audio-n5-vocab-10-4-repeat-2",
@@ -33678,7 +34476,7 @@
         "text": "か",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "yliphwh3b"
+       "media": "kh87ry90g"
       },
       {
        "id": "audio-n5-vocab-10-4-repeat-3",
@@ -33700,7 +34498,7 @@
         "text": "か",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "o2rvdsi0i"
+       "media": "xg6g9v9kd"
       },
       {
        "id": "audio-n5-vocab-10-5-repeat-1",
@@ -33722,7 +34520,7 @@
         "text": "を",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "t5ath3irb"
+       "media": "m52z2tab8"
       },
       {
        "id": "audio-n5-vocab-10-5-repeat-2",
@@ -33744,7 +34542,7 @@
         "text": "を",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "1awa75k0e"
+       "media": "5p6pbrb2e"
       },
       {
        "id": "audio-n5-vocab-10-5-repeat-3",
@@ -33766,7 +34564,7 @@
         "text": "を",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "n30c6ukox"
+       "media": "8wougkbw9"
       },
       {
        "id": "audio-n5-vocab-10-6-repeat-1",
@@ -33788,7 +34586,7 @@
         "text": "さん",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "n60raaleg"
+       "media": "3aludcctp"
       },
       {
        "id": "audio-n5-vocab-10-6-repeat-2",
@@ -33810,7 +34608,7 @@
         "text": "さん",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "cc5xhtma7"
+       "media": "cl5x4tdp9"
       },
       {
        "id": "audio-n5-vocab-10-6-repeat-3",
@@ -33832,7 +34630,7 @@
         "text": "さん",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "kubat0ndp"
+       "media": "99qkmde68"
       },
       {
        "id": "audio-n5-vocab-10-7-repeat-1",
@@ -33854,7 +34652,7 @@
         "text": "人（じん）",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "gtq7bxnve"
+       "media": "rrmn4tf8u"
       },
       {
        "id": "audio-n5-vocab-10-7-repeat-2",
@@ -33876,7 +34674,7 @@
         "text": "人（じん）",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "mwjvydood"
+       "media": "kdm59bg30"
       },
       {
        "id": "audio-n5-vocab-10-7-repeat-3",
@@ -33898,7 +34696,7 @@
         "text": "人（じん）",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "a08hexp9k"
+       "media": "22rxqpgny"
       }
      ]
     },
@@ -33933,6 +34731,128 @@
        "tin": 0,
        "tout": 0,
        "dur": 52.8
+      }
+     ]
+    },
+    {
+     "id": "5h71s9lje",
+     "items": [
+      {
+       "id": "fo74tdlje",
+       "type": "expr",
+       "start": 2.9,
+       "ch": "char-n5-vocab-10",
+       "expr": "ex-mxf0f83t7ja",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "ef6rz5pfl",
+       "type": "expr",
+       "start": 6.7,
+       "ch": "char-n5-vocab-10",
+       "expr": "ex-mxf0fp4jpya",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "2a1078tc9",
+       "type": "expr",
+       "start": 11.766666666666667,
+       "ch": "char-n5-vocab-10",
+       "expr": "ex-mxf0g8rkseq",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "7wl8a0xki",
+       "type": "expr",
+       "start": 17.233333333333334,
+       "ch": "char-n5-vocab-10",
+       "expr": "ex-mxf0fef9sdx",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "ntuipf10q",
+       "type": "expr",
+       "start": 21.7,
+       "ch": "char-n5-vocab-10",
+       "expr": "ex-mxf0g8rkseq",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "mjre8d5n7",
+       "type": "expr",
+       "start": 27.7,
+       "ch": "char-n5-vocab-10",
+       "expr": "ex-mxf0fz2m3d9",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "mfs1nh8xe",
+       "type": "expr",
+       "start": 31.933333333333334,
+       "ch": "char-n5-vocab-10",
+       "expr": "ex-mxf0fef9sdx",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "7551r2c0y",
+       "type": "expr",
+       "start": 35.96666666666667,
+       "ch": "char-n5-vocab-10",
+       "expr": "ex-mxf0fk9r0hy",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "1xwj3mgke",
+       "type": "expr",
+       "start": 41.86666666666667,
+       "ch": "char-n5-vocab-10",
+       "expr": "ex-mxf0fp4jpya",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
       }
      ]
     }
@@ -33975,7 +34895,7 @@
   {
    "id": "n5-vocab-11",
    "name": "Cảnh 11 - Từ vựng 65-72",
-   "duration": 56.4,
+   "duration": 58,
    "bg": "#171923",
    "cam": null,
    "chars": [
@@ -37742,7 +38662,7 @@
         "text": "お元気ですか",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "7r2n7zpxp"
+       "media": "201uluhar"
       },
       {
        "id": "audio-n5-vocab-11-0-repeat-2",
@@ -37764,7 +38684,7 @@
         "text": "お元気ですか",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "72qk1iqmz"
+       "media": "oro7q9hwj"
       },
       {
        "id": "audio-n5-vocab-11-0-repeat-3",
@@ -37786,7 +38706,7 @@
         "text": "お元気ですか",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "i4l0pmrbt"
+       "media": "2hgtgwik1"
       },
       {
        "id": "audio-n5-vocab-11-1-repeat-1",
@@ -37808,7 +38728,7 @@
         "text": "元気です",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "vuteyks1y"
+       "media": "5es30tjim"
       },
       {
        "id": "audio-n5-vocab-11-1-repeat-2",
@@ -37830,7 +38750,7 @@
         "text": "元気です",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "kbhad1sri"
+       "media": "ljduflkbe"
       },
       {
        "id": "audio-n5-vocab-11-1-repeat-3",
@@ -37852,7 +38772,7 @@
         "text": "元気です",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "k1qrcdtqc"
+       "media": "qdmp0gl71"
       },
       {
        "id": "audio-n5-vocab-11-2-repeat-1",
@@ -37874,7 +38794,7 @@
         "text": "お名前は何ですか",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "fe68qhujd"
+       "media": "h8oh9hlo1"
       },
       {
        "id": "audio-n5-vocab-11-2-repeat-2",
@@ -37896,7 +38816,7 @@
         "text": "お名前は何ですか",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "lfqofrvfx"
+       "media": "6cbsfamcp"
       },
       {
        "id": "audio-n5-vocab-11-2-repeat-3",
@@ -37918,7 +38838,7 @@
         "text": "お名前は何ですか",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "0yks8cw8o"
+       "media": "onrexomxl"
       },
       {
        "id": "audio-n5-vocab-11-3-repeat-1",
@@ -37940,7 +38860,7 @@
         "text": "お名前は",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "qlzil9x3j"
+       "media": "d8i07no28"
       },
       {
        "id": "audio-n5-vocab-11-3-repeat-2",
@@ -37962,7 +38882,7 @@
         "text": "お名前は",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "5mdr0ey0r"
+       "media": "399itgolj"
       },
       {
        "id": "audio-n5-vocab-11-3-repeat-3",
@@ -37984,7 +38904,7 @@
         "text": "お名前は",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "sj0ri8yy4"
+       "media": "8aq7lxoz3"
       },
       {
        "id": "audio-n5-vocab-11-4-repeat-1",
@@ -38006,7 +38926,7 @@
         "text": "私は～です",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "8qzimjzs4"
+       "media": "285pttpob"
       },
       {
        "id": "audio-n5-vocab-11-4-repeat-2",
@@ -38028,7 +38948,7 @@
         "text": "私は～です",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "joebsz0po"
+       "media": "l3bawbq8e"
       },
       {
        "id": "audio-n5-vocab-11-4-repeat-3",
@@ -38050,7 +38970,7 @@
         "text": "私は～です",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "aq4jvh1h2"
+       "media": "taph8xqya"
       },
       {
        "id": "audio-n5-vocab-11-5-repeat-1",
@@ -38072,7 +38992,7 @@
         "text": "AはBですか",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "uanm6f2br"
+       "media": "64yxs0rjz"
       },
       {
        "id": "audio-n5-vocab-11-5-repeat-2",
@@ -38094,7 +39014,7 @@
         "text": "AはBですか",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "8pfoy431j"
+       "media": "57qvjts5e"
       },
       {
        "id": "audio-n5-vocab-11-5-repeat-3",
@@ -38116,7 +39036,7 @@
         "text": "AはBですか",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "pejuaq3ub"
+       "media": "t0inoqtcr"
       },
       {
        "id": "audio-n5-vocab-11-6-repeat-1",
@@ -38138,7 +39058,7 @@
         "text": "AもBです",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "ewuqga4sx"
+       "media": "gkh0xdtqx"
       },
       {
        "id": "audio-n5-vocab-11-6-repeat-2",
@@ -38160,7 +39080,7 @@
         "text": "AもBです",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "bvuid55j8"
+       "media": "7mml8cu67"
       },
       {
        "id": "audio-n5-vocab-11-6-repeat-3",
@@ -38182,7 +39102,7 @@
         "text": "AもBです",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "dsox8h69v"
+       "media": "yh95bnunf"
       },
       {
        "id": "audio-n5-vocab-11-7-repeat-1",
@@ -38204,7 +39124,7 @@
         "text": "私の名前",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "pknio87gr"
+       "media": "qi22t2vpa"
       },
       {
        "id": "audio-n5-vocab-11-7-repeat-2",
@@ -38226,7 +39146,7 @@
         "text": "私の名前",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "aneh1486b"
+       "media": "iflomhw6h"
       },
       {
        "id": "audio-n5-vocab-11-7-repeat-3",
@@ -38248,7 +39168,7 @@
         "text": "私の名前",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "86eitv8zu"
+       "media": "kp2x7mwqu"
       }
      ]
     },
@@ -38283,6 +39203,141 @@
        "tin": 0,
        "tout": 0,
        "dur": 56.4
+      }
+     ]
+    },
+    {
+     "id": "5xbhxqwyz",
+     "items": [
+      {
+       "id": "d4sqo8wyz",
+       "type": "expr",
+       "start": 8.7,
+       "ch": "char-n5-vocab-11",
+       "expr": "ex-mxf0fef9sdx",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "4tdvlbzed",
+       "type": "expr",
+       "start": 11.866666666666667,
+       "ch": "char-n5-vocab-11",
+       "expr": "ex-mxf0fp4jpya",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "mb36fh3hy",
+       "type": "expr",
+       "start": 17.166666666666668,
+       "ch": "char-n5-vocab-11",
+       "expr": "ex-mxf0f83t7ja",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "qj3l6064i",
+       "type": "expr",
+       "start": 20.566666666666666,
+       "ch": "char-n5-vocab-11",
+       "expr": "ex-mxf0fef9sdx",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "xd0aet8q0",
+       "type": "expr",
+       "start": 23.966666666666665,
+       "ch": "char-n5-vocab-11",
+       "expr": "ex-mxf0fp4jpya",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "t1am3bhif",
+       "type": "expr",
+       "start": 35.333333333333336,
+       "ch": "char-n5-vocab-11",
+       "expr": "ex-mxf0fto9b1g",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "4woad4m8i",
+       "type": "expr",
+       "start": 41.46666666666667,
+       "ch": "char-n5-vocab-11",
+       "expr": "ex-mxf0fp4jpya",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "4gjmobr48",
+       "type": "expr",
+       "start": 47.8,
+       "ch": "char-n5-vocab-11",
+       "expr": "ex-mxf0h8vgzqz",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "f1nk4guf2",
+       "type": "expr",
+       "start": 52.06666666666667,
+       "ch": "char-n5-vocab-11",
+       "expr": "ex-mxf0g8rkseq",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "9owxdaxcs",
+       "type": "expr",
+       "start": 55.86666666666667,
+       "ch": "char-n5-vocab-11",
+       "expr": "ex-mxf0f83t7ja",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
       }
      ]
     }
@@ -41712,7 +42767,7 @@
         "text": "私の友達",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "xv025u9hr"
+       "media": "5pggqfxff"
       },
       {
        "id": "audio-n5-vocab-12-0-repeat-2",
@@ -41734,7 +42789,7 @@
         "text": "私の友達",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "4khhv1ad2"
+       "media": "479j34y7w"
       },
       {
        "id": "audio-n5-vocab-12-0-repeat-3",
@@ -41756,7 +42811,7 @@
         "text": "私の友達",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "vbg92hbco"
+       "media": "rec99ez5i"
       },
       {
        "id": "audio-n5-vocab-12-1-repeat-1",
@@ -41778,7 +42833,7 @@
         "text": "どこの国の人ですか",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "uy6frnc6i"
+       "media": "qwsalmzk3"
       },
       {
        "id": "audio-n5-vocab-12-1-repeat-2",
@@ -41800,7 +42855,7 @@
         "text": "どこの国の人ですか",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "2bpasdcya"
+       "media": "hgz4bd05w"
       },
       {
        "id": "audio-n5-vocab-12-1-repeat-3",
@@ -41822,7 +42877,7 @@
         "text": "どこの国の人ですか",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "vdwqo0dg8"
+       "media": "9vzyqp0pb"
       },
       {
        "id": "audio-n5-vocab-12-2-repeat-1",
@@ -41844,7 +42899,7 @@
         "text": "ベトナム人です",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "ve542ne5n"
+       "media": "ewvpqj1do"
       },
       {
        "id": "audio-n5-vocab-12-2-repeat-2",
@@ -41866,7 +42921,7 @@
         "text": "ベトナム人です",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "9imjzzev1"
+       "media": "8keaqg22z"
       },
       {
        "id": "audio-n5-vocab-12-2-repeat-3",
@@ -41888,7 +42943,7 @@
         "text": "ベトナム人です",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "bxqv7efn9"
+       "media": "i3hciu2p7"
       },
       {
        "id": "audio-n5-vocab-12-3-repeat-1",
@@ -41910,7 +42965,7 @@
         "text": "学生ですか",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "8ienymgjg"
+       "media": "jtluht3fl"
       },
       {
        "id": "audio-n5-vocab-12-3-repeat-2",
@@ -41932,7 +42987,7 @@
         "text": "学生ですか",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "k0jltahsb"
+       "media": "94ylw343g"
       },
       {
        "id": "audio-n5-vocab-12-3-repeat-3",
@@ -41954,7 +43009,7 @@
         "text": "学生ですか",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "y6f3pkibi"
+       "media": "oqv0154vn"
       },
       {
        "id": "audio-n5-vocab-12-4-repeat-1",
@@ -41976,7 +43031,7 @@
         "text": "私も学生です",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "me1bxojde"
+       "media": "3lmrwn5f4"
       },
       {
        "id": "audio-n5-vocab-12-4-repeat-2",
@@ -41998,7 +43053,7 @@
         "text": "私も学生です",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "kbrla7kum"
+       "media": "8ri79263s"
       },
       {
        "id": "audio-n5-vocab-12-4-repeat-3",
@@ -42020,7 +43075,7 @@
         "text": "私も学生です",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "aofkx2let"
+       "media": "hn63wh6pa"
       },
       {
        "id": "audio-n5-vocab-12-5-repeat-1",
@@ -42042,7 +43097,7 @@
         "text": "もう一度お願いします",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "5ofuxom7x"
+       "media": "u33w4d7aj"
       },
       {
        "id": "audio-n5-vocab-12-5-repeat-2",
@@ -42064,7 +43119,7 @@
         "text": "もう一度お願いします",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "pegkbvn14"
+       "media": "rg7v777w7"
       },
       {
        "id": "audio-n5-vocab-12-5-repeat-3",
@@ -42086,7 +43141,7 @@
         "text": "もう一度お願いします",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "1jtvkdnwr"
+       "media": "pv6mbh91x"
       },
       {
        "id": "audio-n5-vocab-12-6-repeat-1",
@@ -42108,7 +43163,7 @@
         "text": "ゆっくり話してください",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "iv5ddtoqb"
+       "media": "hp9kdca97"
       },
       {
        "id": "audio-n5-vocab-12-6-repeat-2",
@@ -42130,7 +43185,7 @@
         "text": "ゆっくり話してください",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "pga2frpf7"
+       "media": "v8iw8mbdd"
       },
       {
        "id": "audio-n5-vocab-12-6-repeat-3",
@@ -42152,7 +43207,7 @@
         "text": "ゆっくり話してください",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "y0a3zwq6v"
+       "media": "1yhrr5co1"
       },
       {
        "id": "audio-n5-vocab-12-7-repeat-1",
@@ -42174,7 +43229,7 @@
         "text": "はい、元気です",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "qhabqmrjy"
+       "media": "ll63xid7u"
       },
       {
        "id": "audio-n5-vocab-12-7-repeat-2",
@@ -42196,7 +43251,7 @@
         "text": "はい、元気です",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "y475yus3d"
+       "media": "zbr5y8eig"
       },
       {
        "id": "audio-n5-vocab-12-7-repeat-3",
@@ -42218,7 +43273,7 @@
         "text": "はい、元気です",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "qc17xzsut"
+       "media": "s5a4rdf9c"
       }
      ]
     },
@@ -42253,6 +43308,115 @@
        "tin": 0,
        "tout": 0,
        "dur": 63.9
+      }
+     ]
+    },
+    {
+     "id": "a9c51g8b6",
+     "items": [
+      {
+       "id": "q8cjht8b6",
+       "type": "expr",
+       "start": 3.1,
+       "ch": "char-n5-vocab-12",
+       "expr": "ex-mxf0f83t7ja",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "02s89ec9t",
+       "type": "expr",
+       "start": 7.133333333333334,
+       "ch": "char-n5-vocab-12",
+       "expr": "ex-mxf0fp4jpya",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "v3pgp0mp5",
+       "type": "expr",
+       "start": 20.633333333333333,
+       "ch": "char-n5-vocab-12",
+       "expr": "ex-mxf0fef9sdx",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "6ihb4moxb",
+       "type": "expr",
+       "start": 23.533333333333335,
+       "ch": "char-n5-vocab-12",
+       "expr": "ex-mxf0fk9r0hy",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "0eh6nir08",
+       "type": "expr",
+       "start": 26.2,
+       "ch": "char-n5-vocab-12",
+       "expr": "ex-mxf0f233nih",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "xaaxf1tmg",
+       "type": "expr",
+       "start": 29.6,
+       "ch": "char-n5-vocab-12",
+       "expr": "ex-mxf0fef9sdx",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "qjsl1swxr",
+       "type": "expr",
+       "start": 33.9,
+       "ch": "char-n5-vocab-12",
+       "expr": "ex-mxf0f233nih",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "ohdowtyvo",
+       "type": "expr",
+       "start": 36.43333333333333,
+       "ch": "char-n5-vocab-12",
+       "expr": "ex-mxf0fp4jpya",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
       }
      ]
     }
@@ -44732,7 +45896,7 @@
         "text": "こちらこそ、よろしくお願いします",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "f4w6a3tmz"
+       "media": "uausi2gor"
       },
       {
        "id": "audio-n5-vocab-13-0-repeat-2",
@@ -44754,7 +45918,7 @@
         "text": "こちらこそ、よろしくお願いします",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "rwpsubufz"
+       "media": "ei9qrghek"
       },
       {
        "id": "audio-n5-vocab-13-0-repeat-3",
@@ -44776,7 +45940,7 @@
         "text": "こちらこそ、よろしくお願いします",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "bucwn5v7d"
+       "media": "j0r7tki9m"
       },
       {
        "id": "audio-n5-vocab-13-1-repeat-1",
@@ -44798,7 +45962,7 @@
         "text": "また明日",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "n7bw3mw0q"
+       "media": "h0rpxhj5t"
       },
       {
        "id": "audio-n5-vocab-13-1-repeat-2",
@@ -44820,7 +45984,7 @@
         "text": "また明日",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "ea53fzx3m"
+       "media": "evp9xtjky"
       },
       {
        "id": "audio-n5-vocab-13-1-repeat-3",
@@ -44842,7 +46006,7 @@
         "text": "また明日",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "4mv8aly5x"
+       "media": "jjdb9ek5f"
       },
       {
        "id": "audio-n5-vocab-13-2-repeat-1",
@@ -44864,7 +46028,7 @@
         "text": "そうですか",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "fkcqwvyyd"
+       "media": "kjjrb5kqo"
       },
       {
        "id": "audio-n5-vocab-13-2-repeat-2",
@@ -44886,7 +46050,7 @@
         "text": "そうですか",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "bt4ixvzng"
+       "media": "nebpc2lfe"
       },
       {
        "id": "audio-n5-vocab-13-2-repeat-3",
@@ -44908,7 +46072,7 @@
         "text": "そうですか",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "afw8ry09y"
+       "media": "i1x15nm2l"
       },
       {
        "id": "audio-n5-vocab-13-3-repeat-1",
@@ -44930,7 +46094,7 @@
         "text": "よかったです",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "kzk9601gl"
+       "media": "fgkowwmom"
       },
       {
        "id": "audio-n5-vocab-13-3-repeat-2",
@@ -44952,7 +46116,7 @@
         "text": "よかったです",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "taqyee26a"
+       "media": "6tc2k7nau"
       },
       {
        "id": "audio-n5-vocab-13-3-repeat-3",
@@ -44974,7 +46138,7 @@
         "text": "よかったです",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "5ktolk2nv"
+       "media": "iuwj8rnx2"
       },
       {
        "id": "audio-n5-vocab-13-4-repeat-1",
@@ -44996,7 +46160,7 @@
         "text": "新しい学生",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "4bpx1o3ql"
+       "media": "kas084omi"
       },
       {
        "id": "audio-n5-vocab-13-4-repeat-2",
@@ -45018,7 +46182,7 @@
         "text": "新しい学生",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "pf2n854k3"
+       "media": "ojq9f9p8r"
       },
       {
        "id": "audio-n5-vocab-13-4-repeat-3",
@@ -45040,7 +46204,7 @@
         "text": "新しい学生",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "yn8oyt5d3"
+       "media": "qhdbmcq1j"
       },
       {
        "id": "audio-n5-vocab-13-5-repeat-1",
@@ -45062,7 +46226,7 @@
         "text": "先生",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "xz8fbh64g"
+       "media": "b3t5zvqqn"
       },
       {
        "id": "audio-n5-vocab-13-5-repeat-2",
@@ -45084,7 +46248,7 @@
         "text": "先生",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "o9v7p46xc"
+       "media": "atnunorgn"
       },
       {
        "id": "audio-n5-vocab-13-5-repeat-3",
@@ -45106,7 +46270,7 @@
         "text": "先生",
         "voice": "edge:ja-JP-NanamiNeural"
        },
-       "media": "6bo6887qh"
+       "media": "u4xvcbrwk"
       }
      ]
     },
