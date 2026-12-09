@@ -411,3 +411,8 @@ File thay đổi: js/sheet-kit.js (MỚI), skins.html.
 - Thứ tự ưu tiên cho một biểu cảm: `eyeL` / `eyeR` của biểu cảm → `eyeL` / `eyeR` mặc định của skin → (dữ liệu cũ) `eye` một vùng chung. Skin cũ chỉ có `eye` vẫn nháy bình thường; nút "👁 Mắt (cũ)" chỉ hiện khi biểu cảm còn vùng cũ để bạn xem / xóa. Khoanh `eyeL` / `eyeR` cho biểu cảm thì vùng cũ của biểu cảm đó không còn được dùng.
 - Nhớ khoanh **đủ hai bên** (có thể "Lưu làm mặc định cả skin" cho mỗi bên). Mới khoanh một bên thì chỉ mắt đó nháy.
 - Sau khi cập nhật bấm ↻ Làm mới thư viện ở Studio. Các trang đã đổi `skin-kit.js?v=uv3` để trình duyệt tải bản mới.
+
+## Đổi nhân vật trong studio
+Studio → tab **Nhân vật** → mục "Trong cảnh" → bấm **⇄ Đổi** cạnh nhân vật cần thay → bấm một nhân vật khác (Custom hoặc gốc) trong danh sách. Model được thay tại chỗ, giữ nguyên vị trí, xoay, tỉ lệ, clip, keyframe, khối giọng đọc / biểu cảm. Tên được đổi theo nhân vật mới trừ khi bạn đã tự đặt tên. Bấm "Huỷ" để thoát chế độ đổi. Biểu cảm chỉ hiện nếu nhân vật mới có skin.
+
+File thay đổi: studio.html.
