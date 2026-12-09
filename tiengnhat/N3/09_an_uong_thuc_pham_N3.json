@@ -1,0 +1,777 @@
+[
+  {
+    "id": "N3-09-001",
+    "japanese": "栄養",
+    "romaji": "eiyou",
+    "hiragana": "えいよう",
+    "katakana": "エイヨウ",
+    "kanji": "栄養",
+    "english": "nutrition",
+    "vietnamese": "dinh dưỡng",
+    "word_type": "Danh từ",
+    "jlpt_level": "N3",
+    "usage_note": "栄養のバランスを考えて食事を選びましょう。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "栄養について、もう少し教えてください。",
+        "romaji": "eiyou ni tsuite, mou sukoshi oshiete kudasai.",
+        "hiragana": "えいようについて、もうすこしおしえてください。",
+        "english": "Please tell me a little more about nutrition.",
+        "vietnamese": "Hãy nói thêm cho tôi một chút về dinh dưỡng."
+      },
+      {
+        "speaker": "B",
+        "japanese": "栄養のバランスを考えて食事を選びましょう。",
+        "romaji": "eiyou wa shokuji de taisetsu desu.",
+        "hiragana": "えいようはしょくじでたいせつです。",
+        "english": "nutrition is important in meals.",
+        "vietnamese": "dinh dưỡng rất quan trọng trong bữa ăn."
+      }
+    ]
+  },
+  {
+    "id": "N3-09-002",
+    "japanese": "栄養素",
+    "romaji": "eiyouso",
+    "hiragana": "えいようそ",
+    "katakana": "エイヨウソ",
+    "kanji": "栄養素",
+    "english": "nutrient",
+    "vietnamese": "chất dinh dưỡng",
+    "word_type": "Danh từ",
+    "jlpt_level": "N3",
+    "usage_note": "体に必要な栄養素を食事から取り入れます。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "栄養素について、もう少し教えてください。",
+        "romaji": "eiyouso ni tsuite, mou sukoshi oshiete kudasai.",
+        "hiragana": "えいようそについて、もうすこしおしえてください。",
+        "english": "Please tell me a little more about nutrient.",
+        "vietnamese": "Hãy nói thêm cho tôi một chút về chất dinh dưỡng."
+      },
+      {
+        "speaker": "B",
+        "japanese": "体に必要な栄養素を食事から取り入れます。",
+        "romaji": "eiyouso wa shokuji de taisetsu desu.",
+        "hiragana": "えいようそはしょくじでたいせつです。",
+        "english": "nutrient is important in meals.",
+        "vietnamese": "chất dinh dưỡng rất quan trọng trong bữa ăn."
+      }
+    ]
+  },
+  {
+    "id": "N3-09-003",
+    "japanese": "たんぱく質",
+    "romaji": "tanpakushitsu",
+    "hiragana": "たんぱくしつ",
+    "katakana": "タンパクシツ",
+    "kanji": "たんぱく質",
+    "english": "protein",
+    "vietnamese": "chất đạm",
+    "word_type": "Danh từ",
+    "jlpt_level": "N3",
+    "usage_note": "たんぱく質は筋肉を作る材料になります。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "たんぱく質について、もう少し教えてください。",
+        "romaji": "tanpakushitsu ni tsuite, mou sukoshi oshiete kudasai.",
+        "hiragana": "たんぱくしつについて、もうすこしおしえてください。",
+        "english": "Please tell me a little more about protein.",
+        "vietnamese": "Hãy nói thêm cho tôi một chút về chất đạm."
+      },
+      {
+        "speaker": "B",
+        "japanese": "たんぱく質は筋肉を作る材料になります。",
+        "romaji": "tanpakushitsu wa shokuji de taisetsu desu.",
+        "hiragana": "たんぱくしつはしょくじでたいせつです。",
+        "english": "protein is important in meals.",
+        "vietnamese": "chất đạm rất quan trọng trong bữa ăn."
+      }
+    ]
+  },
+  {
+    "id": "N3-09-004",
+    "japanese": "脂質",
+    "romaji": "shishitsu",
+    "hiragana": "ししつ",
+    "katakana": "シシツ",
+    "kanji": "脂質",
+    "english": "fat; lipid",
+    "vietnamese": "chất béo",
+    "word_type": "Danh từ",
+    "jlpt_level": "N3",
+    "usage_note": "脂質も体に必要ですが、取り過ぎには注意しましょう。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "脂質について、もう少し教えてください。",
+        "romaji": "shishitsu ni tsuite, mou sukoshi oshiete kudasai.",
+        "hiragana": "ししつについて、もうすこしおしえてください。",
+        "english": "Please tell me a little more about fat; lipid.",
+        "vietnamese": "Hãy nói thêm cho tôi một chút về chất béo."
+      },
+      {
+        "speaker": "B",
+        "japanese": "脂質も体に必要ですが、取り過ぎには注意しましょう。",
+        "romaji": "shishitsu wa shokuji de taisetsu desu.",
+        "hiragana": "ししつはしょくじでたいせつです。",
+        "english": "fat; lipid is important in meals.",
+        "vietnamese": "chất béo rất quan trọng trong bữa ăn."
+      }
+    ]
+  },
+  {
+    "id": "N3-09-005",
+    "japanese": "炭水化物",
+    "romaji": "tansuikabutsu",
+    "hiragana": "たんすいかぶつ",
+    "katakana": "タンスイカブツ",
+    "kanji": "炭水化物",
+    "english": "carbohydrate",
+    "vietnamese": "chất bột đường",
+    "word_type": "Danh từ",
+    "jlpt_level": "N3",
+    "usage_note": "炭水化物は体を動かすエネルギー源です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "炭水化物について、もう少し教えてください。",
+        "romaji": "tansuikabutsu ni tsuite, mou sukoshi oshiete kudasai.",
+        "hiragana": "たんすいかぶつについて、もうすこしおしえてください。",
+        "english": "Please tell me a little more about carbohydrate.",
+        "vietnamese": "Hãy nói thêm cho tôi một chút về chất bột đường."
+      },
+      {
+        "speaker": "B",
+        "japanese": "炭水化物は体を動かすエネルギー源です。",
+        "romaji": "tansuikabutsu wa shokuji de taisetsu desu.",
+        "hiragana": "たんすいかぶつはしょくじでたいせつです。",
+        "english": "carbohydrate is important in meals.",
+        "vietnamese": "chất bột đường rất quan trọng trong bữa ăn."
+      }
+    ]
+  },
+  {
+    "id": "N3-09-006",
+    "japanese": "食物繊維",
+    "romaji": "shokumotsu sen'i",
+    "hiragana": "しょくもつせんい",
+    "katakana": "ショクモツセンイ",
+    "kanji": "食物繊維",
+    "english": "dietary fiber",
+    "vietnamese": "chất xơ",
+    "word_type": "Danh từ",
+    "jlpt_level": "N3",
+    "usage_note": "食物繊維は野菜や豆に多く含まれています。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "食物繊維について、もう少し教えてください。",
+        "romaji": "shokumotsu sen'i ni tsuite, mou sukoshi oshiete kudasai.",
+        "hiragana": "しょくもつせんいについて、もうすこしおしえてください。",
+        "english": "Please tell me a little more about dietary fiber.",
+        "vietnamese": "Hãy nói thêm cho tôi một chút về chất xơ."
+      },
+      {
+        "speaker": "B",
+        "japanese": "食物繊維は野菜や豆に多く含まれています。",
+        "romaji": "shokumotsu sen'i wa shokuji de taisetsu desu.",
+        "hiragana": "しょくもつせんいはしょくじでたいせつです。",
+        "english": "dietary fiber is important in meals.",
+        "vietnamese": "chất xơ rất quan trọng trong bữa ăn."
+      }
+    ]
+  },
+  {
+    "id": "N3-09-007",
+    "japanese": "塩分",
+    "romaji": "enbun",
+    "hiragana": "えんぶん",
+    "katakana": "エンブン",
+    "kanji": "塩分",
+    "english": "salt content",
+    "vietnamese": "hàm lượng muối",
+    "word_type": "Danh từ",
+    "jlpt_level": "N3",
+    "usage_note": "塩分を控えるために調味料の量を調整します。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "塩分について、もう少し教えてください。",
+        "romaji": "enbun ni tsuite, mou sukoshi oshiete kudasai.",
+        "hiragana": "えんぶんについて、もうすこしおしえてください。",
+        "english": "Please tell me a little more about salt content.",
+        "vietnamese": "Hãy nói thêm cho tôi một chút về hàm lượng muối."
+      },
+      {
+        "speaker": "B",
+        "japanese": "塩分を控えるために調味料の量を調整します。",
+        "romaji": "enbun wa shokuji de taisetsu desu.",
+        "hiragana": "えんぶんはしょくじでたいせつです。",
+        "english": "salt content is important in meals.",
+        "vietnamese": "hàm lượng muối rất quan trọng trong bữa ăn."
+      }
+    ]
+  },
+  {
+    "id": "N3-09-008",
+    "japanese": "糖分",
+    "romaji": "toubun",
+    "hiragana": "とうぶん",
+    "katakana": "トウブン",
+    "kanji": "糖分",
+    "english": "sugar content",
+    "vietnamese": "lượng đường",
+    "word_type": "Danh từ",
+    "jlpt_level": "N3",
+    "usage_note": "飲み物に含まれる糖分にも気を付けています。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "糖分について、もう少し教えてください。",
+        "romaji": "toubun ni tsuite, mou sukoshi oshiete kudasai.",
+        "hiragana": "とうぶんについて、もうすこしおしえてください。",
+        "english": "Please tell me a little more about sugar content.",
+        "vietnamese": "Hãy nói thêm cho tôi một chút về lượng đường."
+      },
+      {
+        "speaker": "B",
+        "japanese": "飲み物に含まれる糖分にも気を付けています。",
+        "romaji": "toubun wa shokuji de taisetsu desu.",
+        "hiragana": "とうぶんはしょくじでたいせつです。",
+        "english": "sugar content is important in meals.",
+        "vietnamese": "lượng đường rất quan trọng trong bữa ăn."
+      }
+    ]
+  },
+  {
+    "id": "N3-09-009",
+    "japanese": "新鮮",
+    "romaji": "shinsen",
+    "hiragana": "しんせん",
+    "katakana": "シンセン",
+    "kanji": "新鮮",
+    "english": "fresh",
+    "vietnamese": "tươi mới",
+    "word_type": "Danh từ",
+    "jlpt_level": "N3",
+    "usage_note": "新鮮な魚は目やにおいを確認して選びます。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "新鮮について、もう少し教えてください。",
+        "romaji": "shinsen ni tsuite, mou sukoshi oshiete kudasai.",
+        "hiragana": "しんせんについて、もうすこしおしえてください。",
+        "english": "Please tell me a little more about fresh.",
+        "vietnamese": "Hãy nói thêm cho tôi một chút về tươi mới."
+      },
+      {
+        "speaker": "B",
+        "japanese": "新鮮な魚は目やにおいを確認して選びます。",
+        "romaji": "shinsen wa shokuji de taisetsu desu.",
+        "hiragana": "しんせんはしょくじでたいせつです。",
+        "english": "fresh is important in meals.",
+        "vietnamese": "tươi mới rất quan trọng trong bữa ăn."
+      }
+    ]
+  },
+  {
+    "id": "N3-09-010",
+    "japanese": "旬",
+    "romaji": "shun",
+    "hiragana": "しゅん",
+    "katakana": "シュン",
+    "kanji": "旬",
+    "english": "in season; peak season",
+    "vietnamese": "đang mùa ngon nhất",
+    "word_type": "Danh từ",
+    "jlpt_level": "N3",
+    "usage_note": "旬の食材は味がよく、安く買えることがあります。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "旬について、もう少し教えてください。",
+        "romaji": "shun ni tsuite, mou sukoshi oshiete kudasai.",
+        "hiragana": "しゅんについて、もうすこしおしえてください。",
+        "english": "Please tell me a little more about in season; peak season.",
+        "vietnamese": "Hãy nói thêm cho tôi một chút về đang mùa ngon nhất."
+      },
+      {
+        "speaker": "B",
+        "japanese": "旬の食材は味がよく、安く買えることがあります。",
+        "romaji": "shun wa shokuji de taisetsu desu.",
+        "hiragana": "しゅんはしょくじでたいせつです。",
+        "english": "in season; peak season is important in meals.",
+        "vietnamese": "đang mùa ngon nhất rất quan trọng trong bữa ăn."
+      }
+    ]
+  },
+  {
+    "id": "N3-09-011",
+    "japanese": "産地",
+    "romaji": "sanchi",
+    "hiragana": "さんち",
+    "katakana": "サンチ",
+    "kanji": "産地",
+    "english": "place of origin",
+    "vietnamese": "nơi xuất xứ",
+    "word_type": "Danh từ",
+    "jlpt_level": "N3",
+    "usage_note": "食品を買うときは産地表示も確認しています。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "産地について、もう少し教えてください。",
+        "romaji": "sanchi ni tsuite, mou sukoshi oshiete kudasai.",
+        "hiragana": "さんちについて、もうすこしおしえてください。",
+        "english": "Please tell me a little more about place of origin.",
+        "vietnamese": "Hãy nói thêm cho tôi một chút về nơi xuất xứ."
+      },
+      {
+        "speaker": "B",
+        "japanese": "食品を買うときは産地表示も確認しています。",
+        "romaji": "sanchi wa shokuji de taisetsu desu.",
+        "hiragana": "さんちはしょくじでたいせつです。",
+        "english": "place of origin is important in meals.",
+        "vietnamese": "nơi xuất xứ rất quan trọng trong bữa ăn."
+      }
+    ]
+  },
+  {
+    "id": "N3-09-012",
+    "japanese": "加工食品",
+    "romaji": "kakou shokuhin",
+    "hiragana": "かこうしょくひん",
+    "katakana": "カコウショクヒン",
+    "kanji": "加工食品",
+    "english": "processed food",
+    "vietnamese": "thực phẩm chế biến",
+    "word_type": "Danh từ",
+    "jlpt_level": "N3",
+    "usage_note": "加工食品を選ぶときは原材料表示を確認しましょう。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "加工食品について、もう少し教えてください。",
+        "romaji": "kakou shokuhin ni tsuite, mou sukoshi oshiete kudasai.",
+        "hiragana": "かこうしょくひんについて、もうすこしおしえてください。",
+        "english": "Please tell me a little more about processed food.",
+        "vietnamese": "Hãy nói thêm cho tôi một chút về thực phẩm chế biến."
+      },
+      {
+        "speaker": "B",
+        "japanese": "加工食品を選ぶときは原材料表示を確認しましょう。",
+        "romaji": "kakou shokuhin wa shokuji de taisetsu desu.",
+        "hiragana": "かこうしょくひんはしょくじでたいせつです。",
+        "english": "processed food is important in meals.",
+        "vietnamese": "thực phẩm chế biến rất quan trọng trong bữa ăn."
+      }
+    ]
+  },
+  {
+    "id": "N3-09-013",
+    "japanese": "保存料",
+    "romaji": "hozonryou",
+    "hiragana": "ほぞんりょう",
+    "katakana": "ホゾンリョウ",
+    "kanji": "保存料",
+    "english": "preservative",
+    "vietnamese": "chất bảo quản",
+    "word_type": "Danh từ",
+    "jlpt_level": "N3",
+    "usage_note": "保存料の有無は原材料表示で確認できます。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "保存料について、もう少し教えてください。",
+        "romaji": "hozonryou ni tsuite, mou sukoshi oshiete kudasai.",
+        "hiragana": "ほぞんりょうについて、もうすこしおしえてください。",
+        "english": "Please tell me a little more about preservative.",
+        "vietnamese": "Hãy nói thêm cho tôi một chút về chất bảo quản."
+      },
+      {
+        "speaker": "B",
+        "japanese": "保存料の有無は原材料表示で確認できます。",
+        "romaji": "hozonryou wa shokuji de taisetsu desu.",
+        "hiragana": "ほぞんりょうはしょくじでたいせつです。",
+        "english": "preservative is important in meals.",
+        "vietnamese": "chất bảo quản rất quan trọng trong bữa ăn."
+      }
+    ]
+  },
+  {
+    "id": "N3-09-014",
+    "japanese": "原材料",
+    "romaji": "genzairyou",
+    "hiragana": "げんざいりょう",
+    "katakana": "ゲンザイリョウ",
+    "kanji": "原材料",
+    "english": "ingredients; raw materials",
+    "vietnamese": "nguyên liệu",
+    "word_type": "Danh từ",
+    "jlpt_level": "N3",
+    "usage_note": "原材料は使用量が多い順に表示されます。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "原材料について、もう少し教えてください。",
+        "romaji": "genzairyou ni tsuite, mou sukoshi oshiete kudasai.",
+        "hiragana": "げんざいりょうについて、もうすこしおしえてください。",
+        "english": "Please tell me a little more about ingredients; raw materials.",
+        "vietnamese": "Hãy nói thêm cho tôi một chút về nguyên liệu."
+      },
+      {
+        "speaker": "B",
+        "japanese": "原材料は使用量が多い順に表示されます。",
+        "romaji": "genzairyou wa shokuji de taisetsu desu.",
+        "hiragana": "げんざいりょうはしょくじでたいせつです。",
+        "english": "ingredients; raw materials is important in meals.",
+        "vietnamese": "nguyên liệu rất quan trọng trong bữa ăn."
+      }
+    ]
+  },
+  {
+    "id": "N3-09-015",
+    "japanese": "賞味期限",
+    "romaji": "shoumikigen",
+    "hiragana": "しょうみきげん",
+    "katakana": "ショウミキゲン",
+    "kanji": "賞味期限",
+    "english": "best-before date",
+    "vietnamese": "hạn dùng ngon nhất",
+    "word_type": "Danh từ",
+    "jlpt_level": "N3",
+    "usage_note": "賞味期限はおいしく食べられる期間の目安です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "賞味期限について、もう少し教えてください。",
+        "romaji": "shoumikigen ni tsuite, mou sukoshi oshiete kudasai.",
+        "hiragana": "しょうみきげんについて、もうすこしおしえてください。",
+        "english": "Please tell me a little more about best-before date.",
+        "vietnamese": "Hãy nói thêm cho tôi một chút về hạn dùng ngon nhất."
+      },
+      {
+        "speaker": "B",
+        "japanese": "賞味期限はおいしく食べられる期間の目安です。",
+        "romaji": "shoumikigen wa shokuji de taisetsu desu.",
+        "hiragana": "しょうみきげんはしょくじでたいせつです。",
+        "english": "best-before date is important in meals.",
+        "vietnamese": "hạn dùng ngon nhất rất quan trọng trong bữa ăn."
+      }
+    ]
+  },
+  {
+    "id": "N3-09-016",
+    "japanese": "消費期限",
+    "romaji": "shouhikigen",
+    "hiragana": "しょうひきげん",
+    "katakana": "ショウヒキゲン",
+    "kanji": "消費期限",
+    "english": "use-by date",
+    "vietnamese": "hạn sử dụng",
+    "word_type": "Danh từ",
+    "jlpt_level": "N3",
+    "usage_note": "消費期限を過ぎた食品は食べないようにしましょう。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "消費期限について、もう少し教えてください。",
+        "romaji": "shouhikigen ni tsuite, mou sukoshi oshiete kudasai.",
+        "hiragana": "しょうひきげんについて、もうすこしおしえてください。",
+        "english": "Please tell me a little more about use-by date.",
+        "vietnamese": "Hãy nói thêm cho tôi một chút về hạn sử dụng."
+      },
+      {
+        "speaker": "B",
+        "japanese": "消費期限を過ぎた食品は食べないようにしましょう。",
+        "romaji": "shouhikigen wa shokuji de taisetsu desu.",
+        "hiragana": "しょうひきげんはしょくじでたいせつです。",
+        "english": "use-by date is important in meals.",
+        "vietnamese": "hạn sử dụng rất quan trọng trong bữa ăn."
+      }
+    ]
+  },
+  {
+    "id": "N3-09-017",
+    "japanese": "冷凍保存",
+    "romaji": "reitou hozon",
+    "hiragana": "れいとうほぞん",
+    "katakana": "レイトウホゾン",
+    "kanji": "冷凍保存",
+    "english": "freezer storage",
+    "vietnamese": "bảo quản đông lạnh",
+    "word_type": "Danh từ",
+    "jlpt_level": "N3",
+    "usage_note": "肉や魚は小分けにして冷凍保存すると便利です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "冷凍保存について、もう少し教えてください。",
+        "romaji": "reitou hozon ni tsuite, mou sukoshi oshiete kudasai.",
+        "hiragana": "れいとうほぞんについて、もうすこしおしえてください。",
+        "english": "Please tell me a little more about freezer storage.",
+        "vietnamese": "Hãy nói thêm cho tôi một chút về bảo quản đông lạnh."
+      },
+      {
+        "speaker": "B",
+        "japanese": "肉や魚は小分けにして冷凍保存すると便利です。",
+        "romaji": "reitou hozon wa shokuji de taisetsu desu.",
+        "hiragana": "れいとうほぞんはしょくじでたいせつです。",
+        "english": "freezer storage is important in meals.",
+        "vietnamese": "bảo quản đông lạnh rất quan trọng trong bữa ăn."
+      }
+    ]
+  },
+  {
+    "id": "N3-09-018",
+    "japanese": "解凍",
+    "romaji": "kaitou",
+    "hiragana": "かいとう",
+    "katakana": "カイトウ",
+    "kanji": "解凍",
+    "english": "thawing; defrosting",
+    "vietnamese": "rã đông",
+    "word_type": "Danh từ",
+    "jlpt_level": "N3",
+    "usage_note": "冷凍食品は適切な方法で解凍してください。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "解凍について、もう少し教えてください。",
+        "romaji": "kaitou ni tsuite, mou sukoshi oshiete kudasai.",
+        "hiragana": "かいとうについて、もうすこしおしえてください。",
+        "english": "Please tell me a little more about thawing; defrosting.",
+        "vietnamese": "Hãy nói thêm cho tôi một chút về rã đông."
+      },
+      {
+        "speaker": "B",
+        "japanese": "冷凍食品は適切な方法で解凍してください。",
+        "romaji": "kaitou wa shokuji de taisetsu desu.",
+        "hiragana": "かいとうはしょくじでたいせつです。",
+        "english": "thawing; defrosting is important in meals.",
+        "vietnamese": "rã đông rất quan trọng trong bữa ăn."
+      }
+    ]
+  },
+  {
+    "id": "N3-09-019",
+    "japanese": "発酵",
+    "romaji": "hakkou",
+    "hiragana": "はっこう",
+    "katakana": "ハッコウ",
+    "kanji": "発酵",
+    "english": "fermentation",
+    "vietnamese": "lên men",
+    "word_type": "Danh từ",
+    "jlpt_level": "N3",
+    "usage_note": "発酵によって食品の風味や保存性が変わります。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "発酵について、もう少し教えてください。",
+        "romaji": "hakkou ni tsuite, mou sukoshi oshiete kudasai.",
+        "hiragana": "はっこうについて、もうすこしおしえてください。",
+        "english": "Please tell me a little more about fermentation.",
+        "vietnamese": "Hãy nói thêm cho tôi một chút về lên men."
+      },
+      {
+        "speaker": "B",
+        "japanese": "発酵によって食品の風味や保存性が変わります。",
+        "romaji": "hakkou wa shokuji de taisetsu desu.",
+        "hiragana": "はっこうはしょくじでたいせつです。",
+        "english": "fermentation is important in meals.",
+        "vietnamese": "lên men rất quan trọng trong bữa ăn."
+      }
+    ]
+  },
+  {
+    "id": "N3-09-020",
+    "japanese": "熟成",
+    "romaji": "jukusei",
+    "hiragana": "じゅくせい",
+    "katakana": "ジュクセイ",
+    "kanji": "熟成",
+    "english": "aging; maturation",
+    "vietnamese": "ủ chín",
+    "word_type": "Danh từ",
+    "jlpt_level": "N3",
+    "usage_note": "肉やチーズは熟成によって味わいが深くなります。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "熟成について、もう少し教えてください。",
+        "romaji": "jukusei ni tsuite, mou sukoshi oshiete kudasai.",
+        "hiragana": "じゅくせいについて、もうすこしおしえてください。",
+        "english": "Please tell me a little more about aging; maturation.",
+        "vietnamese": "Hãy nói thêm cho tôi một chút về ủ chín."
+      },
+      {
+        "speaker": "B",
+        "japanese": "肉やチーズは熟成によって味わいが深くなります。",
+        "romaji": "jukusei wa shokuji de taisetsu desu.",
+        "hiragana": "じゅくせいはしょくじでたいせつです。",
+        "english": "aging; maturation is important in meals.",
+        "vietnamese": "ủ chín rất quan trọng trong bữa ăn."
+      }
+    ]
+  },
+  {
+    "id": "N3-09-021",
+    "japanese": "無添加",
+    "romaji": "mutenka",
+    "hiragana": "むてんか",
+    "katakana": "ムテンカ",
+    "kanji": "無添加",
+    "english": "additive-free",
+    "vietnamese": "không phụ gia",
+    "word_type": "Danh từ",
+    "jlpt_level": "N3",
+    "usage_note": "無添加と書かれていても原材料を確認しましょう。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "無添加について、もう少し教えてください。",
+        "romaji": "mutenka ni tsuite, mou sukoshi oshiete kudasai.",
+        "hiragana": "むてんかについて、もうすこしおしえてください。",
+        "english": "Please tell me a little more about additive-free.",
+        "vietnamese": "Hãy nói thêm cho tôi một chút về không phụ gia."
+      },
+      {
+        "speaker": "B",
+        "japanese": "無添加と書かれていても原材料を確認しましょう。",
+        "romaji": "mutenka wa shokuji de taisetsu desu.",
+        "hiragana": "むてんかはしょくじでたいせつです。",
+        "english": "additive-free is important in meals.",
+        "vietnamese": "không phụ gia rất quan trọng trong bữa ăn."
+      }
+    ]
+  },
+  {
+    "id": "N3-09-022",
+    "japanese": "食中毒",
+    "romaji": "shokuchuudoku",
+    "hiragana": "しょくちゅうどく",
+    "katakana": "ショクチュウドク",
+    "kanji": "食中毒",
+    "english": "food poisoning",
+    "vietnamese": "ngộ độc thực phẩm",
+    "word_type": "Danh từ",
+    "jlpt_level": "N3",
+    "usage_note": "食中毒を防ぐには手洗いと十分な加熱が重要です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "食中毒について、もう少し教えてください。",
+        "romaji": "shokuchuudoku ni tsuite, mou sukoshi oshiete kudasai.",
+        "hiragana": "しょくちゅうどくについて、もうすこしおしえてください。",
+        "english": "Please tell me a little more about food poisoning.",
+        "vietnamese": "Hãy nói thêm cho tôi một chút về ngộ độc thực phẩm."
+      },
+      {
+        "speaker": "B",
+        "japanese": "食中毒を防ぐには手洗いと十分な加熱が重要です。",
+        "romaji": "shokuchuudoku wa shokuji de taisetsu desu.",
+        "hiragana": "しょくちゅうどくはしょくじでたいせつです。",
+        "english": "food poisoning is important in meals.",
+        "vietnamese": "ngộ độc thực phẩm rất quan trọng trong bữa ăn."
+      }
+    ]
+  },
+  {
+    "id": "N3-09-023",
+    "japanese": "食欲",
+    "romaji": "shokuyoku",
+    "hiragana": "しょくよく",
+    "katakana": "ショクヨク",
+    "kanji": "食欲",
+    "english": "appetite",
+    "vietnamese": "cảm giác thèm ăn",
+    "word_type": "Danh từ",
+    "jlpt_level": "N3",
+    "usage_note": "暑い日は食欲が落ちることがあります。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "食欲について、もう少し教えてください。",
+        "romaji": "shokuyoku ni tsuite, mou sukoshi oshiete kudasai.",
+        "hiragana": "しょくよくについて、もうすこしおしえてください。",
+        "english": "Please tell me a little more about appetite.",
+        "vietnamese": "Hãy nói thêm cho tôi một chút về cảm giác thèm ăn."
+      },
+      {
+        "speaker": "B",
+        "japanese": "暑い日は食欲が落ちることがあります。",
+        "romaji": "shokuyoku wa shokuji de taisetsu desu.",
+        "hiragana": "しょくよくはしょくじでたいせつです。",
+        "english": "appetite is important in meals.",
+        "vietnamese": "cảm giác thèm ăn rất quan trọng trong bữa ăn."
+      }
+    ]
+  },
+  {
+    "id": "N3-09-024",
+    "japanese": "満腹",
+    "romaji": "manpuku",
+    "hiragana": "まんぷく",
+    "katakana": "マンプク",
+    "kanji": "満腹",
+    "english": "fullness; being full",
+    "vietnamese": "no bụng",
+    "word_type": "Danh từ",
+    "jlpt_level": "N3",
+    "usage_note": "満腹になる前に食事を終えると食べ過ぎを防げます。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "満腹について、もう少し教えてください。",
+        "romaji": "manpuku ni tsuite, mou sukoshi oshiete kudasai.",
+        "hiragana": "まんぷくについて、もうすこしおしえてください。",
+        "english": "Please tell me a little more about fullness; being full.",
+        "vietnamese": "Hãy nói thêm cho tôi một chút về no bụng."
+      },
+      {
+        "speaker": "B",
+        "japanese": "満腹になる前に食事を終えると食べ過ぎを防げます。",
+        "romaji": "manpuku wa shokuji de taisetsu desu.",
+        "hiragana": "まんぷくはしょくじでたいせつです。",
+        "english": "fullness; being full is important in meals.",
+        "vietnamese": "no bụng rất quan trọng trong bữa ăn."
+      }
+    ]
+  },
+  {
+    "id": "N3-09-025",
+    "japanese": "味覚",
+    "romaji": "mikaku",
+    "hiragana": "みかく",
+    "katakana": "ミカク",
+    "kanji": "味覚",
+    "english": "sense of taste",
+    "vietnamese": "vị giác",
+    "word_type": "Danh từ",
+    "jlpt_level": "N3",
+    "usage_note": "味覚は年齢や体調によって変化することがあります。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "味覚について、もう少し教えてください。",
+        "romaji": "mikaku ni tsuite, mou sukoshi oshiete kudasai.",
+        "hiragana": "みかくについて、もうすこしおしえてください。",
+        "english": "Please tell me a little more about sense of taste.",
+        "vietnamese": "Hãy nói thêm cho tôi một chút về vị giác."
+      },
+      {
+        "speaker": "B",
+        "japanese": "味覚は年齢や体調によって変化することがあります。",
+        "romaji": "mikaku wa shokuji de taisetsu desu.",
+        "hiragana": "みかくはしょくじでたいせつです。",
+        "english": "sense of taste is important in meals.",
+        "vietnamese": "vị giác rất quan trọng trong bữa ăn."
+      }
+    ]
+  }
+]

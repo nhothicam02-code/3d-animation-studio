@@ -1,0 +1,777 @@
+[
+  {
+    "id": "N3-11-001",
+    "japanese": "値引き",
+    "romaji": "nebiki",
+    "hiragana": "ねびき",
+    "katakana": "ネビキ",
+    "kanji": "値引き",
+    "english": "discount",
+    "vietnamese": "giảm giá",
+    "word_type": "Danh từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "「値引き」は買い物や支払いの場面で使う表現です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "この商品は値引きされていますか。",
+        "romaji": "Kono shouhin wa nebiki sarete imasu ka.",
+        "hiragana": "このしょうひんはねびきされていますか。",
+        "english": "Has this item been discounted?",
+        "vietnamese": "Mặt hàng này đã giảm giá chưa?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "はい、二割安くなっています。",
+        "romaji": "Hai, niwari yasuku natte imasu.",
+        "hiragana": "はい、にわりやすくなっています。",
+        "english": "Yes, it is 20 percent cheaper.",
+        "vietnamese": "Vâng, mặt hàng này rẻ hơn 20 phần trăm."
+      }
+    ]
+  },
+  {
+    "id": "N3-11-002",
+    "japanese": "割引",
+    "romaji": "waribiki",
+    "hiragana": "わりびき",
+    "katakana": "ワリビキ",
+    "kanji": "割引",
+    "english": "discount",
+    "vietnamese": "chiết khấu",
+    "word_type": "Danh từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "「割引」は買い物や支払いの場面で使う表現です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "学生割引はありますか。",
+        "romaji": "Gakusei waribiki wa arimasu ka.",
+        "hiragana": "がくせいわりびきはありますか。",
+        "english": "Is there a student discount?",
+        "vietnamese": "Có giảm giá cho sinh viên không?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "学生証があれば一割引です。",
+        "romaji": "Gakuseishou ga areba ichiwari biki desu.",
+        "hiragana": "がくせいしょうがあればいちわりびきです。",
+        "english": "You get 10 percent off with a student ID.",
+        "vietnamese": "Có thẻ sinh viên thì được giảm 10 phần trăm."
+      }
+    ]
+  },
+  {
+    "id": "N3-11-003",
+    "japanese": "半額",
+    "romaji": "hangaku",
+    "hiragana": "はんがく",
+    "katakana": "ハンガク",
+    "kanji": "半額",
+    "english": "half price",
+    "vietnamese": "nửa giá",
+    "word_type": "Danh từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "「半額」は買い物や支払いの場面で使う表現です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "この商品は半額ですか。",
+        "romaji": "Kono shouhin wa hangaku desu ka.",
+        "hiragana": "このしょうひんははんがくですか。",
+        "english": "Is this item half price?",
+        "vietnamese": "Món hàng này có giá nửa không?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "はい、表示価格の半額です。",
+        "romaji": "Hai, hyouji kakaku no hangaku desu.",
+        "hiragana": "はい、ひょうじかかくのはんがくです。",
+        "english": "Yes, it is half the displayed price.",
+        "vietnamese": "Vâng, giá bằng một nửa giá niêm yết."
+      }
+    ]
+  },
+  {
+    "id": "N3-11-004",
+    "japanese": "税込価格",
+    "romaji": "zeikomi kakaku",
+    "hiragana": "ぜいこみかかく",
+    "katakana": "ゼイコミカカク",
+    "kanji": "税込価格",
+    "english": "tax-inclusive price",
+    "vietnamese": "giá đã gồm thuế",
+    "word_type": "Danh từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "「税込価格」は買い物や支払いの場面で使う表現です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "税込価格はいくらですか。",
+        "romaji": "Zeikomi kakaku wa ikura desu ka.",
+        "hiragana": "ぜいこみかかくはいくらですか。",
+        "english": "What is the price including tax?",
+        "vietnamese": "Giá đã gồm thuế là bao nhiêu?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "税込みで千百円です。",
+        "romaji": "Zeikomi de sen hyaku en desu.",
+        "hiragana": "ぜいこみでせんひゃくえんです。",
+        "english": "It is 1,100 yen including tax.",
+        "vietnamese": "Giá gồm thuế là 1.100 yên."
+      }
+    ]
+  },
+  {
+    "id": "N3-11-005",
+    "japanese": "税抜価格",
+    "romaji": "zeinuki kakaku",
+    "hiragana": "ぜいぬきかかく",
+    "katakana": "ゼイヌキカカク",
+    "kanji": "税抜価格",
+    "english": "price before tax",
+    "vietnamese": "giá chưa thuế",
+    "word_type": "Danh từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "「税抜価格」は買い物や支払いの場面で使う表現です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "これは税抜価格ですか。",
+        "romaji": "Kore wa zeinuki kakaku desu ka.",
+        "hiragana": "これはぜいぬきかかくですか。",
+        "english": "Is this the price before tax?",
+        "vietnamese": "Đây là giá chưa thuế phải không?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "はい、レジで税金が加算されます。",
+        "romaji": "Hai, reji de zeikin ga kasan saremasu.",
+        "hiragana": "はい、れじでぜいきんがかさんされます。",
+        "english": "Yes, tax is added at the register.",
+        "vietnamese": "Vâng, thuế sẽ được cộng tại quầy."
+      }
+    ]
+  },
+  {
+    "id": "N3-11-006",
+    "japanese": "合計金額",
+    "romaji": "goukei kingaku",
+    "hiragana": "ごうけいきんがく",
+    "katakana": "ゴウケイキンガク",
+    "kanji": "合計金額",
+    "english": "total amount",
+    "vietnamese": "tổng số tiền",
+    "word_type": "Danh từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "「合計金額」は買い物や支払いの場面で使う表現です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "合計金額を教えてください。",
+        "romaji": "Goukei kingaku o oshiete kudasai.",
+        "hiragana": "ごうけいきんがくをおしえてください。",
+        "english": "Please tell me the total amount.",
+        "vietnamese": "Xin cho tôi biết tổng số tiền."
+      },
+      {
+        "speaker": "B",
+        "japanese": "合計で三千円です。",
+        "romaji": "Goukei de sanzen en desu.",
+        "hiragana": "ごうけいでさんぜんえんです。",
+        "english": "The total is 3,000 yen.",
+        "vietnamese": "Tổng cộng là 3.000 yên."
+      }
+    ]
+  },
+  {
+    "id": "N3-11-007",
+    "japanese": "お釣り",
+    "romaji": "otsuri",
+    "hiragana": "おつり",
+    "katakana": "オツリ",
+    "kanji": "お釣り",
+    "english": "change",
+    "vietnamese": "tiền thối",
+    "word_type": "Danh từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "「お釣り」は買い物や支払いの場面で使う表現です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "五千円札で払います。",
+        "romaji": "Gosen en satsu de haraimasu.",
+        "hiragana": "ごせんえんさつではらいます。",
+        "english": "I'll pay with a 5,000-yen bill.",
+        "vietnamese": "Tôi trả bằng tờ 5.000 yên."
+      },
+      {
+        "speaker": "B",
+        "japanese": "二千円のお釣りです。",
+        "romaji": "Nisen en no otsuri desu.",
+        "hiragana": "にせんえんのおつりです。",
+        "english": "Here is 2,000 yen in change.",
+        "vietnamese": "Đây là 2.000 yên tiền thối."
+      }
+    ]
+  },
+  {
+    "id": "N3-11-008",
+    "japanese": "小銭",
+    "romaji": "kozeni",
+    "hiragana": "こぜに",
+    "katakana": "コゼニ",
+    "kanji": "小銭",
+    "english": "coins; small change",
+    "vietnamese": "tiền lẻ",
+    "word_type": "Danh từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "「小銭」は買い物や支払いの場面で使う表現です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "小銭を使ってもいいですか。",
+        "romaji": "Kozeni o tsukatte mo ii desu ka.",
+        "hiragana": "こぜにをつかってもいいですか。",
+        "english": "May I use coins?",
+        "vietnamese": "Tôi dùng tiền xu được không?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "はい、こちらに入れてください。",
+        "romaji": "Hai, kochira ni irete kudasai.",
+        "hiragana": "はい、こちらにいれてください。",
+        "english": "Yes, please put them in here.",
+        "vietnamese": "Được, xin hãy bỏ vào đây."
+      }
+    ]
+  },
+  {
+    "id": "N3-11-009",
+    "japanese": "紙幣",
+    "romaji": "shihei",
+    "hiragana": "しへい",
+    "katakana": "シヘイ",
+    "kanji": "紙幣",
+    "english": "banknote",
+    "vietnamese": "tiền giấy",
+    "word_type": "Danh từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "「紙幣」は買い物や支払いの場面で使う表現です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "一万円の紙幣は使えますか。",
+        "romaji": "Ichiman en no shihei wa tsukaemasu ka.",
+        "hiragana": "いちまんえんのしへいはつかえますか。",
+        "english": "Can I use a 10,000-yen banknote?",
+        "vietnamese": "Tôi dùng tờ 10.000 yên được không?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "はい、ご利用いただけます。",
+        "romaji": "Hai, goriyou itadakemasu.",
+        "hiragana": "はい、ごりよういただけます。",
+        "english": "Yes, you can use it.",
+        "vietnamese": "Vâng, quý khách có thể sử dụng."
+      }
+    ]
+  },
+  {
+    "id": "N3-11-010",
+    "japanese": "現金払い",
+    "romaji": "genkin barai",
+    "hiragana": "げんきんばらい",
+    "katakana": "ゲンキンバライ",
+    "kanji": "現金払い",
+    "english": "cash payment",
+    "vietnamese": "thanh toán tiền mặt",
+    "word_type": "Danh từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "「現金払い」は買い物や支払いの場面で使う表現です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "現金払いだけですか。",
+        "romaji": "Genkin barai dake desu ka.",
+        "hiragana": "げんきんばらいだけですか。",
+        "english": "Is cash the only payment method?",
+        "vietnamese": "Chỉ nhận tiền mặt thôi sao?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "いいえ、カードも使えます。",
+        "romaji": "Iie, kaado mo tsukaemasu.",
+        "hiragana": "いいえ、かーどもつかえます。",
+        "english": "No, cards are also accepted.",
+        "vietnamese": "Không, cửa hàng cũng nhận thẻ."
+      }
+    ]
+  },
+  {
+    "id": "N3-11-011",
+    "japanese": "分割払い",
+    "romaji": "bunkatsu barai",
+    "hiragana": "ぶんかつばらい",
+    "katakana": "ブンカツバライ",
+    "kanji": "分割払い",
+    "english": "installment payment",
+    "vietnamese": "trả góp",
+    "word_type": "Danh từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "「分割払い」は買い物や支払いの場面で使う表現です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "分割払いにできますか。",
+        "romaji": "Bunkatsu barai ni dekimasu ka.",
+        "hiragana": "ぶんかつばらいにできますか。",
+        "english": "Can I pay in installments?",
+        "vietnamese": "Tôi có thể trả góp không?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "カード会社に確認してください。",
+        "romaji": "Kaado gaisha ni kakunin shite kudasai.",
+        "hiragana": "かーどがいしゃにかくにんしてください。",
+        "english": "Please check with your card issuer.",
+        "vietnamese": "Xin hãy xác nhận với công ty phát hành thẻ."
+      }
+    ]
+  },
+  {
+    "id": "N3-11-012",
+    "japanese": "一括払い",
+    "romaji": "ikkatsu barai",
+    "hiragana": "いっかつばらい",
+    "katakana": "イッカツバライ",
+    "kanji": "一括払い",
+    "english": "lump-sum payment",
+    "vietnamese": "trả một lần",
+    "word_type": "Danh từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "「一括払い」は買い物や支払いの場面で使う表現です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "一括払いでお願いします。",
+        "romaji": "Ikkatsu barai de onegaishimasu.",
+        "hiragana": "いっかつばらいでおねがいします。",
+        "english": "I'd like to pay in full.",
+        "vietnamese": "Tôi muốn thanh toán một lần."
+      },
+      {
+        "speaker": "B",
+        "japanese": "かしこまりました。カードをどうぞ。",
+        "romaji": "Kashikomarimashita. Kaado o douzo.",
+        "hiragana": "かしこまりました。かーどをどうぞ。",
+        "english": "Certainly. Your card, please.",
+        "vietnamese": "Vâng ạ. Xin mời đưa thẻ."
+      }
+    ]
+  },
+  {
+    "id": "N3-11-013",
+    "japanese": "電子マネー",
+    "romaji": "denshi manee",
+    "hiragana": "でんしまねえ",
+    "katakana": "デンシマネエ",
+    "kanji": "電子マネー",
+    "english": "electronic money",
+    "vietnamese": "tiền điện tử",
+    "word_type": "Danh từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "「電子マネー」は買い物や支払いの場面で使う表現です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "電子マネーは使えますか。",
+        "romaji": "Denshi manee wa tsukaemasu ka.",
+        "hiragana": "でんしまねえはつかえますか。",
+        "english": "Can I use electronic money?",
+        "vietnamese": "Tôi có thể dùng tiền điện tử không?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "はい、この端末にかざしてください。",
+        "romaji": "Hai, kono tanmatsu ni kazashite kudasai.",
+        "hiragana": "はい、このたんまつにかざしてください。",
+        "english": "Yes, please tap it on this terminal.",
+        "vietnamese": "Được, xin hãy chạm vào thiết bị này."
+      }
+    ]
+  },
+  {
+    "id": "N3-11-014",
+    "japanese": "キャッシュレス",
+    "romaji": "kyasshuresu",
+    "hiragana": "きゃっしゅれす",
+    "katakana": "キャッシュレス",
+    "kanji": "キャッシュレス",
+    "english": "cashless",
+    "vietnamese": "không tiền mặt",
+    "word_type": "Danh từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "「キャッシュレス」は買い物や支払いの場面で使う表現です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "キャッシュレス決済に対応していますか。",
+        "romaji": "Kyasshuresu kessai ni taiou shite imasu ka.",
+        "hiragana": "きゃっしゅれすけっさいにたいおうしていますか。",
+        "english": "Do you accept cashless payments?",
+        "vietnamese": "Cửa hàng có hỗ trợ thanh toán không tiền mặt không?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "はい、複数の方法が使えます。",
+        "romaji": "Hai, fukusuu no houhou ga tsukaemasu.",
+        "hiragana": "はい、ふくすうのほうほうがつかえます。",
+        "english": "Yes, several methods are accepted.",
+        "vietnamese": "Có, cửa hàng chấp nhận nhiều phương thức."
+      }
+    ]
+  },
+  {
+    "id": "N3-11-015",
+    "japanese": "決済",
+    "romaji": "kessai",
+    "hiragana": "けっさい",
+    "katakana": "ケッサイ",
+    "kanji": "決済",
+    "english": "payment; settlement",
+    "vietnamese": "thanh toán",
+    "word_type": "Danh từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "「決済」は買い物や支払いの場面で使う表現です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "決済が完了したか確認できますか。",
+        "romaji": "Kessai ga kanryou shita ka kakunin dekimasu ka.",
+        "hiragana": "けっさいがかんりょうしたかかくにんできますか。",
+        "english": "Can you check whether the payment went through?",
+        "vietnamese": "Có thể kiểm tra giao dịch đã hoàn tất chưa?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "はい、画面で確認いたします。",
+        "romaji": "Hai, gamen de kakunin itashimasu.",
+        "hiragana": "はい、がめんでかくにんいたします。",
+        "english": "Yes, I'll check the screen.",
+        "vietnamese": "Vâng, tôi sẽ kiểm tra trên màn hình."
+      }
+    ]
+  },
+  {
+    "id": "N3-11-016",
+    "japanese": "返品",
+    "romaji": "henpin",
+    "hiragana": "へんぴん",
+    "katakana": "ヘンピン",
+    "kanji": "返品",
+    "english": "return",
+    "vietnamese": "trả hàng",
+    "word_type": "Danh từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "「返品」は買い物や支払いの場面で使う表現です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "サイズが合わないので返品したいです。",
+        "romaji": "Saizu ga awanai node henpin shitai desu.",
+        "hiragana": "さいずがあわないのでへんぴんしたいです。",
+        "english": "I'd like to return it because it doesn't fit.",
+        "vietnamese": "Tôi muốn trả hàng vì không vừa kích cỡ."
+      },
+      {
+        "speaker": "B",
+        "japanese": "レシートをお持ちください。",
+        "romaji": "Reshiito o omochi kudasai.",
+        "hiragana": "れしーとをおもちください。",
+        "english": "Please bring your receipt.",
+        "vietnamese": "Xin hãy mang theo hóa đơn."
+      }
+    ]
+  },
+  {
+    "id": "N3-11-017",
+    "japanese": "交換",
+    "romaji": "koukan",
+    "hiragana": "こうかん",
+    "katakana": "コウカン",
+    "kanji": "交換",
+    "english": "exchange",
+    "vietnamese": "đổi hàng",
+    "word_type": "Danh từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "「交換」は買い物や支払いの場面で使う表現です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "別のサイズに交換できますか。",
+        "romaji": "Betsu no saizu ni koukan dekimasu ka.",
+        "hiragana": "べつのさいずにこうかんできますか。",
+        "english": "Can I exchange it for another size?",
+        "vietnamese": "Tôi đổi sang kích cỡ khác được không?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "在庫があれば交換できます。",
+        "romaji": "Zaiko ga areba koukan dekimasu.",
+        "hiragana": "ざいこがあればこうかんできます。",
+        "english": "We can exchange it if it's in stock.",
+        "vietnamese": "Nếu còn hàng, chúng tôi có thể đổi."
+      }
+    ]
+  },
+  {
+    "id": "N3-11-018",
+    "japanese": "返金",
+    "romaji": "henkin",
+    "hiragana": "へんきん",
+    "katakana": "ヘンキン",
+    "kanji": "返金",
+    "english": "refund",
+    "vietnamese": "hoàn tiền",
+    "word_type": "Danh từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "「返金」は買い物や支払いの場面で使う表現です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "返金はいつになりますか。",
+        "romaji": "Henkin wa itsu ni narimasu ka.",
+        "hiragana": "へんきんはいつになりますか。",
+        "english": "When will I receive the refund?",
+        "vietnamese": "Khi nào tôi nhận được tiền hoàn lại?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "通常、数日ほどかかります。",
+        "romaji": "Tsuujou, suujitsu hodo kakarimasu.",
+        "hiragana": "つうじょう、すうじつほどかかります。",
+        "english": "It usually takes a few days.",
+        "vietnamese": "Thông thường mất vài ngày."
+      }
+    ]
+  },
+  {
+    "id": "N3-11-019",
+    "japanese": "保証書",
+    "romaji": "hoshousho",
+    "hiragana": "ほしょうしょ",
+    "katakana": "ホショウショ",
+    "kanji": "保証書",
+    "english": "warranty certificate",
+    "vietnamese": "phiếu bảo hành",
+    "word_type": "Danh từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "「保証書」は買い物や支払いの場面で使う表現です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "保証書は箱に入っていますか。",
+        "romaji": "Hoshousho wa hako ni haitte imasu ka.",
+        "hiragana": "ほしょうしょははこにはいっていますか。",
+        "english": "Is the warranty in the box?",
+        "vietnamese": "Phiếu bảo hành có trong hộp không?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "はい、説明書と一緒に入っています。",
+        "romaji": "Hai, setsumeisho to issho ni haitte imasu.",
+        "hiragana": "はい、せつめいしょといっしょにはいっています。",
+        "english": "Yes, it's inside with the manual.",
+        "vietnamese": "Có, phiếu nằm cùng sách hướng dẫn."
+      }
+    ]
+  },
+  {
+    "id": "N3-11-020",
+    "japanese": "在庫",
+    "romaji": "zaiko",
+    "hiragana": "ざいこ",
+    "katakana": "ザイコ",
+    "kanji": "在庫",
+    "english": "stock; inventory",
+    "vietnamese": "hàng tồn kho",
+    "word_type": "Danh từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "「在庫」は買い物や支払いの場面で使う表現です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "この色の在庫はありますか。",
+        "romaji": "Kono iro no zaiko wa arimasu ka.",
+        "hiragana": "このいろのざいこはありますか。",
+        "english": "Do you have this color in stock?",
+        "vietnamese": "Màu này còn hàng không?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "申し訳ありません、今は在庫がありません。",
+        "romaji": "Moushiwake arimasen, ima wa zaiko ga arimasen.",
+        "hiragana": "もうしわけありません、いまはざいこがありません。",
+        "english": "Sorry, it's currently out of stock.",
+        "vietnamese": "Xin lỗi, hiện tại màu này đã hết hàng."
+      }
+    ]
+  },
+  {
+    "id": "N3-11-021",
+    "japanese": "取り寄せ",
+    "romaji": "toriyose",
+    "hiragana": "とりよせ",
+    "katakana": "トリヨセ",
+    "kanji": "取り寄せ",
+    "english": "special order",
+    "vietnamese": "đặt hàng từ nơi khác",
+    "word_type": "Danh từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "「取り寄せ」は買い物や支払いの場面で使う表現です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "別の店から取り寄せできますか。",
+        "romaji": "Betsu no mise kara toriyose dekimasu ka.",
+        "hiragana": "べつのみせからとりよせできますか。",
+        "english": "Can you order it from another store?",
+        "vietnamese": "Có thể đặt hàng từ cửa hàng khác không?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "通常は三日ほどかかります。",
+        "romaji": "Tsuujou wa mikka hodo kakarimasu.",
+        "hiragana": "つうじょうはみっかほどかかります。",
+        "english": "It usually takes about three days.",
+        "vietnamese": "Thông thường mất khoảng ba ngày."
+      }
+    ]
+  },
+  {
+    "id": "N3-11-022",
+    "japanese": "品番",
+    "romaji": "hinban",
+    "hiragana": "ひんばん",
+    "katakana": "ヒンバン",
+    "kanji": "品番",
+    "english": "product number",
+    "vietnamese": "mã sản phẩm",
+    "word_type": "Danh từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "「品番」は買い物や支払いの場面で使う表現です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "品番はどこに書いてありますか。",
+        "romaji": "Hinban wa doko ni kaite arimasu ka.",
+        "hiragana": "ひんばんはどこにかいてありますか。",
+        "english": "Where is the product number written?",
+        "vietnamese": "Mã sản phẩm được ghi ở đâu?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "箱の側面にあります。",
+        "romaji": "Hako no sokumen ni arimasu.",
+        "hiragana": "はこのそくめんにあります。",
+        "english": "It's on the side of the box.",
+        "vietnamese": "Nó nằm ở mặt bên của hộp."
+      }
+    ]
+  },
+  {
+    "id": "N3-11-023",
+    "japanese": "試着",
+    "romaji": "shichaku",
+    "hiragana": "しちゃく",
+    "katakana": "シチャク",
+    "kanji": "試着",
+    "english": "trying on clothes",
+    "vietnamese": "thử quần áo",
+    "word_type": "Danh từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "「試着」は買い物や支払いの場面で使う表現です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "こちらを試着してもいいですか。",
+        "romaji": "Kochira o shichaku shite mo ii desu ka.",
+        "hiragana": "こちらをしちゃくしてもいいですか。",
+        "english": "May I try this on?",
+        "vietnamese": "Tôi có thể thử món này không?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "はい、試着室は奥にあります。",
+        "romaji": "Hai, shichakushitsu wa oku ni arimasu.",
+        "hiragana": "はい、しちゃくしつはおくにあります。",
+        "english": "Yes, the fitting rooms are at the back.",
+        "vietnamese": "Được, phòng thử đồ ở phía trong."
+      }
+    ]
+  },
+  {
+    "id": "N3-11-024",
+    "japanese": "比較",
+    "romaji": "hikaku",
+    "hiragana": "ひかく",
+    "katakana": "ヒカク",
+    "kanji": "比較",
+    "english": "comparison",
+    "vietnamese": "sự so sánh",
+    "word_type": "Danh từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "「比較」は買い物や支払いの場面で使う表現です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "二つの商品を比較したいです。",
+        "romaji": "Futatsu no shouhin o hikaku shitai desu.",
+        "hiragana": "ふたつのしょうひんをひかくしたいです。",
+        "english": "I'd like to compare these two products.",
+        "vietnamese": "Tôi muốn so sánh hai sản phẩm này."
+      },
+      {
+        "speaker": "B",
+        "japanese": "機能と価格を説明いたします。",
+        "romaji": "Kinou to kakaku o setsumei itashimasu.",
+        "hiragana": "きのうとかかくをせつめいいたします。",
+        "english": "I'll explain their features and prices.",
+        "vietnamese": "Tôi sẽ giải thích tính năng và giá cả."
+      }
+    ]
+  },
+  {
+    "id": "N3-11-025",
+    "japanese": "購入",
+    "romaji": "kounyuu",
+    "hiragana": "こうにゅう",
+    "katakana": "コウニュウ",
+    "kanji": "購入",
+    "english": "purchase",
+    "vietnamese": "việc mua hàng",
+    "word_type": "Danh từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "「購入」は買い物や支払いの場面で使う表現です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "購入する前に条件を確認しました。",
+        "romaji": "Kounyuu suru mae ni jouken o kakunin shimashita.",
+        "hiragana": "こうにゅうするまえにじょうけんをかくにんしました。",
+        "english": "I checked the terms before purchasing.",
+        "vietnamese": "Tôi đã kiểm tra điều kiện trước khi mua."
+      },
+      {
+        "speaker": "B",
+        "japanese": "ご不明な点があればお尋ねください。",
+        "romaji": "Gofumei na ten ga areba otazune kudasai.",
+        "hiragana": "ごふめいなてんがあればおたずねください。",
+        "english": "Please ask if you have any questions.",
+        "vietnamese": "Nếu có điểm nào chưa rõ, xin cứ hỏi."
+      }
+    ]
+  }
+]

@@ -1,0 +1,777 @@
+[
+  {
+    "id": "N3-02-001",
+    "japanese": "自己紹介",
+    "romaji": "jikoshoukai",
+    "hiragana": "じこしょうかい",
+    "katakana": "ジコショウカイ",
+    "kanji": "自己紹介",
+    "english": "self-introduction",
+    "vietnamese": "tự giới thiệu",
+    "word_type": "noun",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: まず、簡単に自己紹介をお願いします。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "まず、簡単に自己紹介をお願いします。",
+        "romaji": "Mazu, kantan ni jikoshoukai o onegaishimasu.",
+        "hiragana": "まず、かんたんにじこしょうかいをおねがいします。",
+        "english": "First, please briefly introduce yourself.",
+        "vietnamese": "Trước tiên, xin hãy giới thiệu ngắn gọn về bản thân."
+      },
+      {
+        "speaker": "B",
+        "japanese": "はい。私はリンと申します。",
+        "romaji": "Hai. Watashi wa Rin to moushimasu.",
+        "hiragana": "はい。わたしはりんともうします。",
+        "english": "Certainly. My name is Rin.",
+        "vietnamese": "Vâng. Tôi tên là Rin."
+      }
+    ]
+  },
+  {
+    "id": "N3-02-002",
+    "japanese": "申す",
+    "romaji": "mousu",
+    "hiragana": "もうす",
+    "katakana": "モウス",
+    "kanji": "申す",
+    "english": "to say; be called (humble)",
+    "vietnamese": "nói; tên là (khiêm nhường)",
+    "word_type": "verb",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 田中と申します。どうぞよろしくお願いします。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "田中と申します。どうぞよろしくお願いします。",
+        "romaji": "Tanaka to moushimasu. Douzo yoroshiku onegaishimasu.",
+        "hiragana": "たなかともうします。どうぞよろしくおねがいします。",
+        "english": "My name is Tanaka. It's a pleasure to meet you.",
+        "vietnamese": "Tôi tên là Tanaka. Rất mong được giúp đỡ."
+      },
+      {
+        "speaker": "B",
+        "japanese": "こちらこそ、よろしくお願いいたします。",
+        "romaji": "Kochira koso, yoroshiku onegai itashimasu.",
+        "hiragana": "こちらこそ、よろしくおねがいいたします。",
+        "english": "Likewise. I look forward to working with you.",
+        "vietnamese": "Tôi cũng vậy, mong được hợp tác."
+      }
+    ]
+  },
+  {
+    "id": "N3-02-003",
+    "japanese": "出身",
+    "romaji": "shusshin",
+    "hiragana": "しゅっしん",
+    "katakana": "シュッシン",
+    "kanji": "出身",
+    "english": "hometown; place of origin",
+    "vietnamese": "quê quán; nơi xuất thân",
+    "word_type": "noun",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: ご出身はどちらですか。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "ご出身はどちらですか。",
+        "romaji": "Goshusshin wa dochira desu ka.",
+        "hiragana": "ごしゅっしんはどちらですか。",
+        "english": "Where are you from?",
+        "vietnamese": "Bạn đến từ đâu?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "ベトナムのハノイ出身です。",
+        "romaji": "Betonamu no Hanoi shusshin desu.",
+        "hiragana": "べとなむのはのいしゅっしんです。",
+        "english": "I'm from Hanoi, Vietnam.",
+        "vietnamese": "Tôi đến từ Hà Nội, Việt Nam."
+      }
+    ]
+  },
+  {
+    "id": "N3-02-004",
+    "japanese": "所属",
+    "romaji": "shozoku",
+    "hiragana": "しょぞく",
+    "katakana": "ショゾク",
+    "kanji": "所属",
+    "english": "affiliation; belonging",
+    "vietnamese": "đơn vị trực thuộc; tổ chức",
+    "word_type": "noun",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 現在は営業部に所属しています。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "現在は営業部に所属しています。",
+        "romaji": "Genzai wa eigyou-bu ni shozoku shite imasu.",
+        "hiragana": "げんざいはえいぎょうぶにしょぞくしています。",
+        "english": "I currently belong to the sales department.",
+        "vietnamese": "Hiện tại tôi thuộc phòng kinh doanh."
+      },
+      {
+        "speaker": "B",
+        "japanese": "そうですか。私は企画部です。",
+        "romaji": "Sou desu ka. Watashi wa kikaku-bu desu.",
+        "hiragana": "そうですか。わたしはきかくぶです。",
+        "english": "I see. I'm in the planning department.",
+        "vietnamese": "Vậy à. Tôi thuộc phòng kế hoạch."
+      }
+    ]
+  },
+  {
+    "id": "N3-02-005",
+    "japanese": "担当",
+    "romaji": "tantou",
+    "hiragana": "たんとう",
+    "katakana": "タントウ",
+    "kanji": "担当",
+    "english": "person in charge; responsibility",
+    "vietnamese": "phụ trách; người đảm nhiệm",
+    "word_type": "noun",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 私は海外向けの販売を担当しています。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "私は海外向けの販売を担当しています。",
+        "romaji": "Watashi wa kaigai-muke no hanbai o tantou shite imasu.",
+        "hiragana": "わたしはかいがいむけのはんばいをたんとうしています。",
+        "english": "I'm in charge of overseas sales.",
+        "vietnamese": "Tôi phụ trách kinh doanh ở thị trường nước ngoài."
+      },
+      {
+        "speaker": "B",
+        "japanese": "何かあれば、私にご連絡ください。",
+        "romaji": "Nanika areba, watashi ni gorenraku kudasai.",
+        "hiragana": "なにかあれば、わたしにごれんらくください。",
+        "english": "Please contact me if you need anything.",
+        "vietnamese": "Nếu cần gì, xin hãy liên hệ với tôi."
+      }
+    ]
+  },
+  {
+    "id": "N3-02-006",
+    "japanese": "専門",
+    "romaji": "senmon",
+    "hiragana": "せんもん",
+    "katakana": "センモン",
+    "kanji": "専門",
+    "english": "specialty; field of expertise",
+    "vietnamese": "chuyên môn; lĩnh vực chuyên sâu",
+    "word_type": "noun",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 大学では経済学を専門に勉強しました。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "大学では経済学を専門に勉強しました。",
+        "romaji": "Daigaku de wa keizaigaku o senmon ni benkyou shimashita.",
+        "hiragana": "だいがくではけいざいがくをせんもんにべんきょうしました。",
+        "english": "I specialized in economics at university.",
+        "vietnamese": "Ở đại học tôi học chuyên ngành kinh tế."
+      },
+      {
+        "speaker": "B",
+        "japanese": "今の仕事にも役立っていますか。",
+        "romaji": "Ima no shigoto ni mo yakudatte imasu ka.",
+        "hiragana": "いまのしごとにもやくだっていますか。",
+        "english": "Does it help with your current job too?",
+        "vietnamese": "Nó có ích cho công việc hiện tại không?"
+      }
+    ]
+  },
+  {
+    "id": "N3-02-007",
+    "japanese": "経験",
+    "romaji": "keiken",
+    "hiragana": "けいけん",
+    "katakana": "ケイケン",
+    "kanji": "経験",
+    "english": "experience",
+    "vietnamese": "kinh nghiệm",
+    "word_type": "noun",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 接客の経験が五年あります。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "接客の経験が五年あります。",
+        "romaji": "Sekkyaku no keiken ga go-nen arimasu.",
+        "hiragana": "せっきゃくのけいけんがごねんあります。",
+        "english": "I have five years of customer service experience.",
+        "vietnamese": "Tôi có năm năm kinh nghiệm phục vụ khách hàng."
+      },
+      {
+        "speaker": "B",
+        "japanese": "それは心強いですね。",
+        "romaji": "Sore wa kokorozuyoi desu ne.",
+        "hiragana": "それはこころづよいですね。",
+        "english": "That's reassuring.",
+        "vietnamese": "Như vậy thật đáng tin cậy."
+      }
+    ]
+  },
+  {
+    "id": "N3-02-008",
+    "japanese": "経歴",
+    "romaji": "keireki",
+    "hiragana": "けいれき",
+    "katakana": "ケイレキ",
+    "kanji": "経歴",
+    "english": "career history; background",
+    "vietnamese": "quá trình công tác; lý lịch",
+    "word_type": "noun",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: これまでの経歴を簡単に説明します。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "これまでの経歴を簡単に説明します。",
+        "romaji": "Kore made no keireki o kantan ni setsumei shimasu.",
+        "hiragana": "これまでのけいれきをかんたんにせつめいします。",
+        "english": "I'll briefly explain my career history.",
+        "vietnamese": "Tôi xin trình bày ngắn gọn quá trình công tác."
+      },
+      {
+        "speaker": "B",
+        "japanese": "ぜひお聞かせください。",
+        "romaji": "Zehi okikase kudasai.",
+        "hiragana": "ぜひおきかせください。",
+        "english": "Please do tell me.",
+        "vietnamese": "Xin hãy chia sẻ."
+      }
+    ]
+  },
+  {
+    "id": "N3-02-009",
+    "japanese": "資格",
+    "romaji": "shikaku",
+    "hiragana": "しかく",
+    "katakana": "シカク",
+    "kanji": "資格",
+    "english": "qualification; certification",
+    "vietnamese": "bằng cấp; chứng chỉ",
+    "word_type": "noun",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 日本語能力試験の資格を持っています。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "日本語能力試験の資格を持っています。",
+        "romaji": "Nihongo nouryoku shiken no shikaku o motte imasu.",
+        "hiragana": "にほんごのうりょくしけんのしかくをもっています。",
+        "english": "I have a Japanese-Language Proficiency Test certificate.",
+        "vietnamese": "Tôi có chứng chỉ năng lực tiếng Nhật."
+      },
+      {
+        "speaker": "B",
+        "japanese": "何級に合格しましたか。",
+        "romaji": "Nan-kyuu ni goukaku shimashita ka.",
+        "hiragana": "なんきゅうにごうかくしましたか。",
+        "english": "Which level did you pass?",
+        "vietnamese": "Bạn đã đỗ cấp độ nào?"
+      }
+    ]
+  },
+  {
+    "id": "N3-02-010",
+    "japanese": "得意",
+    "romaji": "tokui",
+    "hiragana": "とくい",
+    "katakana": "トクイ",
+    "kanji": "得意",
+    "english": "good at; strong point",
+    "vietnamese": "giỏi; sở trường",
+    "word_type": "な-adjective",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 人と話すことが得意です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "人と話すことが得意です。",
+        "romaji": "Hito to hanasu koto ga tokui desu.",
+        "hiragana": "ひととはなすことがとくいです。",
+        "english": "I'm good at talking with people.",
+        "vietnamese": "Tôi giỏi giao tiếp với mọi người."
+      },
+      {
+        "speaker": "B",
+        "japanese": "それは仕事で役立ちそうですね。",
+        "romaji": "Sore wa shigoto de yakudachisou desu ne.",
+        "hiragana": "それはしごとでやくだちそうですね。",
+        "english": "That should be useful at work.",
+        "vietnamese": "Điều đó chắc sẽ hữu ích trong công việc."
+      }
+    ]
+  },
+  {
+    "id": "N3-02-011",
+    "japanese": "苦手",
+    "romaji": "nigate",
+    "hiragana": "にがて",
+    "katakana": "ニガテ",
+    "kanji": "苦手",
+    "english": "not good at; weak point",
+    "vietnamese": "không giỏi; điểm yếu",
+    "word_type": "な-adjective",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 人前で話すのは少し苦手です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "人前で話すのは少し苦手です。",
+        "romaji": "Hitomae de hanasu no wa sukoshi nigate desu.",
+        "hiragana": "ひとまえではなすのはすこしにがてです。",
+        "english": "I'm not very good at speaking in front of people.",
+        "vietnamese": "Tôi hơi kém khi nói trước đám đông."
+      },
+      {
+        "speaker": "B",
+        "japanese": "練習すれば、きっと上手になりますよ。",
+        "romaji": "Renshuu sureba, kitto jouzu ni narimasu yo.",
+        "hiragana": "れんしゅうすれば、きっとじょうずになりますよ。",
+        "english": "If you practice, you'll surely improve.",
+        "vietnamese": "Nếu luyện tập, chắc chắn bạn sẽ tiến bộ."
+      }
+    ]
+  },
+  {
+    "id": "N3-02-012",
+    "japanese": "関心",
+    "romaji": "kanshin",
+    "hiragana": "かんしん",
+    "katakana": "カンシン",
+    "kanji": "関心",
+    "english": "interest; concern",
+    "vietnamese": "sự quan tâm; hứng thú",
+    "word_type": "noun",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 環境問題に強い関心があります。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "環境問題に強い関心があります。",
+        "romaji": "Kankyou mondai ni tsuyoi kanshin ga arimasu.",
+        "hiragana": "かんきょうもんだいにつよいかんしんがあります。",
+        "english": "I'm very interested in environmental issues.",
+        "vietnamese": "Tôi rất quan tâm đến các vấn đề môi trường."
+      },
+      {
+        "speaker": "B",
+        "japanese": "私も最近よく調べています。",
+        "romaji": "Watashi mo saikin yoku shirabete imasu.",
+        "hiragana": "わたしもさいきんよくしらべています。",
+        "english": "I've been researching them lately too.",
+        "vietnamese": "Gần đây tôi cũng thường tìm hiểu."
+      }
+    ]
+  },
+  {
+    "id": "N3-02-013",
+    "japanese": "目標",
+    "romaji": "mokuhyou",
+    "hiragana": "もくひょう",
+    "katakana": "モクヒョウ",
+    "kanji": "目標",
+    "english": "goal; objective",
+    "vietnamese": "mục tiêu",
+    "word_type": "noun",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 将来の目標は通訳になることです。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "将来の目標は通訳になることです。",
+        "romaji": "Shourai no mokuhyou wa tsuuyaku ni naru koto desu.",
+        "hiragana": "しょうらいのもくひょうはつうやくになることです。",
+        "english": "My future goal is to become an interpreter.",
+        "vietnamese": "Mục tiêu tương lai của tôi là trở thành phiên dịch viên."
+      },
+      {
+        "speaker": "B",
+        "japanese": "素晴らしい目標ですね。",
+        "romaji": "Subarashii mokuhyou desu ne.",
+        "hiragana": "すばらしいもくひょうですね。",
+        "english": "That's a wonderful goal.",
+        "vietnamese": "Đó là một mục tiêu tuyệt vời."
+      }
+    ]
+  },
+  {
+    "id": "N3-02-014",
+    "japanese": "将来",
+    "romaji": "shourai",
+    "hiragana": "しょうらい",
+    "katakana": "ショウライ",
+    "kanji": "将来",
+    "english": "future",
+    "vietnamese": "tương lai",
+    "word_type": "noun",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 将来は日本で働きたいと思っています。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "将来は日本で働きたいと思っています。",
+        "romaji": "Shourai wa Nihon de hatarakitai to omotte imasu.",
+        "hiragana": "しょうらいはにほんではたらきたいとおもっています。",
+        "english": "I hope to work in Japan in the future.",
+        "vietnamese": "Tôi hy vọng sẽ làm việc ở Nhật trong tương lai."
+      },
+      {
+        "speaker": "B",
+        "japanese": "そのために日本語を勉強しているんですね。",
+        "romaji": "Sono tame ni Nihongo o benkyou shite iru n desu ne.",
+        "hiragana": "そのためににほんごをべんきょうしているんですね。",
+        "english": "So that's why you're studying Japanese.",
+        "vietnamese": "Vì vậy bạn đang học tiếng Nhật phải không."
+      }
+    ]
+  },
+  {
+    "id": "N3-02-015",
+    "japanese": "志望",
+    "romaji": "shibou",
+    "hiragana": "しぼう",
+    "katakana": "シボウ",
+    "kanji": "志望",
+    "english": "aspiration; desired choice",
+    "vietnamese": "nguyện vọng; mong muốn",
+    "word_type": "noun",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 志望する理由を聞かせてください。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "志望する理由を聞かせてください。",
+        "romaji": "Shibou suru riyuu o kikasete kudasai.",
+        "hiragana": "しぼうするりゆうをきかせてください。",
+        "english": "Please tell me why you are applying.",
+        "vietnamese": "Xin hãy cho biết lý do bạn ứng tuyển."
+      },
+      {
+        "speaker": "B",
+        "japanese": "御社の製品に以前から興味がありました。",
+        "romaji": "Onsha no seihin ni izen kara kyoumi ga arimashita.",
+        "hiragana": "おんしゃのせいひんにいぜんからきょうみがありました。",
+        "english": "I've been interested in your company's products for some time.",
+        "vietnamese": "Tôi đã quan tâm đến sản phẩm của quý công ty từ trước."
+      }
+    ]
+  },
+  {
+    "id": "N3-02-016",
+    "japanese": "応募する",
+    "romaji": "oubo suru",
+    "hiragana": "おうぼする",
+    "katakana": "オウボスル",
+    "kanji": "応募する",
+    "english": "to apply",
+    "vietnamese": "ứng tuyển; đăng ký",
+    "word_type": "verb",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: この会社の営業職に応募しました。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "この会社の営業職に応募しました。",
+        "romaji": "Kono kaisha no eigyou-shoku ni oubo shimashita.",
+        "hiragana": "このかいしゃのえいぎょうしょくにおうぼしました。",
+        "english": "I applied for a sales position at this company.",
+        "vietnamese": "Tôi đã ứng tuyển vị trí kinh doanh ở công ty này."
+      },
+      {
+        "speaker": "B",
+        "japanese": "面接で詳しくお話ししましょう。",
+        "romaji": "Mensetsu de kuwashiku ohanashi shimashou.",
+        "hiragana": "めんせつでくわしくおはなししましょう。",
+        "english": "Let's discuss it in detail at the interview.",
+        "vietnamese": "Chúng ta hãy trao đổi kỹ hơn trong buổi phỏng vấn."
+      }
+    ]
+  },
+  {
+    "id": "N3-02-017",
+    "japanese": "長所",
+    "romaji": "chousho",
+    "hiragana": "ちょうしょ",
+    "katakana": "チョウショ",
+    "kanji": "長所",
+    "english": "strength; strong point",
+    "vietnamese": "ưu điểm; thế mạnh",
+    "word_type": "noun",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 私の長所は最後まで責任を持つことです。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "私の長所は最後まで責任を持つことです。",
+        "romaji": "Watashi no chousho wa saigo made sekinin o motsu koto desu.",
+        "hiragana": "わたしのちょうしょはさいごまでせきにんをもつことです。",
+        "english": "My strength is seeing things through responsibly.",
+        "vietnamese": "Ưu điểm của tôi là luôn có trách nhiệm đến cùng."
+      },
+      {
+        "speaker": "B",
+        "japanese": "具体的な例はありますか。",
+        "romaji": "Gutaiteki na rei wa arimasu ka.",
+        "hiragana": "ぐたいてきなれいはありますか。",
+        "english": "Do you have a specific example?",
+        "vietnamese": "Bạn có ví dụ cụ thể không?"
+      }
+    ]
+  },
+  {
+    "id": "N3-02-018",
+    "japanese": "短所",
+    "romaji": "tansho",
+    "hiragana": "たんしょ",
+    "katakana": "タンショ",
+    "kanji": "短所",
+    "english": "weakness; shortcoming",
+    "vietnamese": "nhược điểm",
+    "word_type": "noun",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 短所は慎重になりすぎるところです。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "短所は慎重になりすぎるところです。",
+        "romaji": "Tansho wa shinchou ni narisugiru tokoro desu.",
+        "hiragana": "たんしょはしんちょうになりすぎるところです。",
+        "english": "My weakness is being overly cautious.",
+        "vietnamese": "Nhược điểm của tôi là đôi khi quá thận trọng."
+      },
+      {
+        "speaker": "B",
+        "japanese": "改善するために何をしていますか。",
+        "romaji": "Kaizen suru tame ni nani o shite imasu ka.",
+        "hiragana": "かいぜんするためになにをしていますか。",
+        "english": "What are you doing to improve it?",
+        "vietnamese": "Bạn đang làm gì để cải thiện điều đó?"
+      }
+    ]
+  },
+  {
+    "id": "N3-02-019",
+    "japanese": "性格",
+    "romaji": "seikaku",
+    "hiragana": "せいかく",
+    "katakana": "セイカク",
+    "kanji": "性格",
+    "english": "personality; character",
+    "vietnamese": "tính cách",
+    "word_type": "noun",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 自分では明るい性格だと思います。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "自分では明るい性格だと思います。",
+        "romaji": "Jibun de wa akarui seikaku da to omoimasu.",
+        "hiragana": "じぶんではあかるいせいかくだとおもいます。",
+        "english": "I think I have a cheerful personality.",
+        "vietnamese": "Tôi nghĩ mình có tính cách vui vẻ."
+      },
+      {
+        "speaker": "B",
+        "japanese": "周りの人もそう言いますか。",
+        "romaji": "Mawari no hito mo sou iimasu ka.",
+        "hiragana": "まわりのひともそういいますか。",
+        "english": "Do people around you say that too?",
+        "vietnamese": "Những người xung quanh cũng nói vậy chứ?"
+      }
+    ]
+  },
+  {
+    "id": "N3-02-020",
+    "japanese": "人柄",
+    "romaji": "hitogara",
+    "hiragana": "ひとがら",
+    "katakana": "ヒトガラ",
+    "kanji": "人柄",
+    "english": "personality; personal character",
+    "vietnamese": "nhân cách; phẩm chất con người",
+    "word_type": "noun",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 仕事の能力だけでなく、人柄も大切です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "仕事の能力だけでなく、人柄も大切です。",
+        "romaji": "Shigoto no nouryoku dake de naku, hitogara mo taisetsu desu.",
+        "hiragana": "しごとののうりょくだけでなく、ひとがらもたいせつです。",
+        "english": "Not only ability but also character matters at work.",
+        "vietnamese": "Trong công việc, nhân cách cũng quan trọng không kém năng lực."
+      },
+      {
+        "speaker": "B",
+        "japanese": "私もそう思います。",
+        "romaji": "Watashi mo sou omoimasu.",
+        "hiragana": "わたしもそうおもいます。",
+        "english": "I think so too.",
+        "vietnamese": "Tôi cũng nghĩ vậy."
+      }
+    ]
+  },
+  {
+    "id": "N3-02-021",
+    "japanese": "協調性",
+    "romaji": "kyouchousei",
+    "hiragana": "きょうちょうせい",
+    "katakana": "キョウチョウセイ",
+    "kanji": "協調性",
+    "english": "cooperativeness; teamwork",
+    "vietnamese": "khả năng phối hợp; tinh thần hợp tác",
+    "word_type": "noun",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 協調性を大切にして働いています。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "協調性を大切にして働いています。",
+        "romaji": "Kyouchousei o taisetsu ni shite hataraite imasu.",
+        "hiragana": "きょうちょうせいをたいせつにしてはたらいています。",
+        "english": "I value teamwork in my work.",
+        "vietnamese": "Tôi coi trọng tinh thần hợp tác khi làm việc."
+      },
+      {
+        "speaker": "B",
+        "japanese": "チームで働く経験はありますか。",
+        "romaji": "Chiimu de hataraku keiken wa arimasu ka.",
+        "hiragana": "ちーむではたらくけいけんはありますか。",
+        "english": "Do you have experience working in a team?",
+        "vietnamese": "Bạn có kinh nghiệm làm việc nhóm không?"
+      }
+    ]
+  },
+  {
+    "id": "N3-02-022",
+    "japanese": "柔軟",
+    "romaji": "juunan",
+    "hiragana": "じゅうなん",
+    "katakana": "ジュウナン",
+    "kanji": "柔軟",
+    "english": "flexible; adaptable",
+    "vietnamese": "linh hoạt",
+    "word_type": "な-adjective",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 状況に応じて柔軟に対応できます。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "状況に応じて柔軟に対応できます。",
+        "romaji": "Joukyou ni oujite juunan ni taiou dekimasu.",
+        "hiragana": "じょうきょうにおうじてじゅうなんにたいおうできます。",
+        "english": "I can respond flexibly depending on the situation.",
+        "vietnamese": "Tôi có thể ứng phó linh hoạt tùy tình huống."
+      },
+      {
+        "speaker": "B",
+        "japanese": "それは大きな強みですね。",
+        "romaji": "Sore wa ookina tsuyomi desu ne.",
+        "hiragana": "それはおおきなつよみですね。",
+        "english": "That's a great strength.",
+        "vietnamese": "Đó là một thế mạnh lớn."
+      }
+    ]
+  },
+  {
+    "id": "N3-02-023",
+    "japanese": "積極的",
+    "romaji": "sekkyokuteki",
+    "hiragana": "せっきょくてき",
+    "katakana": "セッキョクテキ",
+    "kanji": "積極的",
+    "english": "proactive; positive",
+    "vietnamese": "chủ động; tích cực",
+    "word_type": "な-adjective",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 新しい仕事にも積極的に挑戦します。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "新しい仕事にも積極的に挑戦します。",
+        "romaji": "Atarashii shigoto ni mo sekkyokuteki ni chousen shimasu.",
+        "hiragana": "あたらしいしごとにもせっきょくてきにちょうせんします。",
+        "english": "I proactively take on new tasks.",
+        "vietnamese": "Tôi chủ động thử sức với công việc mới."
+      },
+      {
+        "speaker": "B",
+        "japanese": "その姿勢は大切だと思います。",
+        "romaji": "Sono shisei wa taisetsu da to omoimasu.",
+        "hiragana": "そのしせいはたいせつだとおもいます。",
+        "english": "I think that attitude is important.",
+        "vietnamese": "Tôi nghĩ thái độ đó rất quan trọng."
+      }
+    ]
+  },
+  {
+    "id": "N3-02-024",
+    "japanese": "自己PR",
+    "romaji": "jiko pii aaru",
+    "hiragana": "じこぴーあーる",
+    "katakana": "ジコピーアール",
+    "kanji": "自己PR",
+    "english": "personal pitch; self-promotion",
+    "vietnamese": "phần tự giới thiệu thế mạnh bản thân",
+    "word_type": "noun",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 一分で自己PRをしてください。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "一分で自己PRをしてください。",
+        "romaji": "Ippun de jiko pii aaru o shite kudasai.",
+        "hiragana": "いっぷんでじこぴーあーるをしてください。",
+        "english": "Please give a one-minute self-presentation.",
+        "vietnamese": "Xin hãy giới thiệu điểm mạnh bản thân trong một phút."
+      },
+      {
+        "speaker": "B",
+        "japanese": "私は粘り強く課題に取り組むことができます。",
+        "romaji": "Watashi wa nebari tsuyoku kadai ni torikumu koto ga dekimasu.",
+        "hiragana": "わたしはねばりづよくかだいにとりくむことができます。",
+        "english": "I can tackle challenges persistently.",
+        "vietnamese": "Tôi có thể kiên trì giải quyết các thử thách."
+      }
+    ]
+  },
+  {
+    "id": "N3-02-025",
+    "japanese": "抱負",
+    "romaji": "houfu",
+    "hiragana": "ほうふ",
+    "katakana": "ホウフ",
+    "kanji": "抱負",
+    "english": "aspiration; ambition; resolution",
+    "vietnamese": "khát vọng; mục tiêu phấn đấu",
+    "word_type": "noun",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 入社後の抱負を教えてください。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "入社後の抱負を教えてください。",
+        "romaji": "Nyuusha-go no houfu o oshiete kudasai.",
+        "hiragana": "にゅうしゃごのほうふをおしえてください。",
+        "english": "Please tell us your aspirations after joining the company.",
+        "vietnamese": "Xin hãy cho biết dự định sau khi vào công ty."
+      },
+      {
+        "speaker": "B",
+        "japanese": "早く仕事を覚え、チームに貢献したいです。",
+        "romaji": "Hayaku shigoto o oboe, chiimu ni kouken shitai desu.",
+        "hiragana": "はやくしごとをおぼえ、ちーむにこうけんしたいです。",
+        "english": "I want to learn the job quickly and contribute to the team.",
+        "vietnamese": "Tôi muốn nhanh chóng học việc và đóng góp cho nhóm."
+      }
+    ]
+  }
+]

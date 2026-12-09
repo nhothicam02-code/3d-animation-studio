@@ -1,0 +1,777 @@
+[
+  {
+    "id": "N3-12-001",
+    "japanese": "素材",
+    "romaji": "sozai",
+    "hiragana": "そざい",
+    "katakana": "ソザイ",
+    "kanji": "素材",
+    "english": "material; fabric",
+    "vietnamese": "chất liệu",
+    "word_type": "Danh từ / tính từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "素材は衣服やファッションについて話すときに使います。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "この服の素材は何ですか。",
+        "romaji": "Kono fuku no sozai wa nan desu ka.",
+        "hiragana": "このふくのそざいはなんですか。",
+        "english": "What material is this garment made of?",
+        "vietnamese": "Bộ quần áo này làm từ chất liệu gì?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "綿とポリエステルを使っています。",
+        "romaji": "Men to poriesuteru o tsukatte imasu.",
+        "hiragana": "めんとぽりえすてるをつかっています。",
+        "english": "It's made of cotton and polyester.",
+        "vietnamese": "Sản phẩm được làm từ cotton và polyester."
+      }
+    ]
+  },
+  {
+    "id": "N3-12-002",
+    "japanese": "綿",
+    "romaji": "men",
+    "hiragana": "めん",
+    "katakana": "メン",
+    "kanji": "綿",
+    "english": "cotton",
+    "vietnamese": "vải cotton",
+    "word_type": "Danh từ / tính từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "綿は衣服やファッションについて話すときに使います。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "綿の服は洗いやすいですか。",
+        "romaji": "Men no fuku wa araiyasui desu ka.",
+        "hiragana": "めんのふくはあらいやすいですか。",
+        "english": "Are cotton clothes easy to wash?",
+        "vietnamese": "Quần áo cotton có dễ giặt không?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "はい、洗濯表示を確認してください。",
+        "romaji": "Hai, sentaku hyouji o kakunin shite kudasai.",
+        "hiragana": "はい、せんたくひょうじをかくにんしてください。",
+        "english": "Yes, please check the care label.",
+        "vietnamese": "Có, hãy kiểm tra nhãn hướng dẫn giặt."
+      }
+    ]
+  },
+  {
+    "id": "N3-12-003",
+    "japanese": "絹",
+    "romaji": "kinu",
+    "hiragana": "きぬ",
+    "katakana": "キヌ",
+    "kanji": "絹",
+    "english": "silk",
+    "vietnamese": "lụa",
+    "word_type": "Danh từ / tính từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "絹は衣服やファッションについて話すときに使います。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "このスカーフは絹ですか。",
+        "romaji": "Kono sukaafu wa kinu desu ka.",
+        "hiragana": "このすかーふはきぬですか。",
+        "english": "Is this scarf made of silk?",
+        "vietnamese": "Chiếc khăn này làm bằng lụa phải không?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "はい、天然の絹を使っています。",
+        "romaji": "Hai, tennen no kinu o tsukatte imasu.",
+        "hiragana": "はい、てんねんのきぬをつかっています。",
+        "english": "Yes, it uses natural silk.",
+        "vietnamese": "Vâng, sản phẩm sử dụng lụa tự nhiên."
+      }
+    ]
+  },
+  {
+    "id": "N3-12-004",
+    "japanese": "合成皮革",
+    "romaji": "gousei hikaku",
+    "hiragana": "ごうせいひかく",
+    "katakana": "ゴウセイヒカク",
+    "kanji": "合成皮革",
+    "english": "synthetic leather",
+    "vietnamese": "da tổng hợp",
+    "word_type": "Danh từ / tính từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "合成皮革は衣服やファッションについて話すときに使います。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "これは本革ではなく合成皮革ですか。",
+        "romaji": "Kore wa honkawa dewa naku gousei hikaku desu ka.",
+        "hiragana": "これはほんかわではなくごうせいひかくですか。",
+        "english": "Is this synthetic rather than genuine leather?",
+        "vietnamese": "Đây là da tổng hợp chứ không phải da thật phải không?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "はい、お手入れが比較的簡単です。",
+        "romaji": "Hai, otearе ga hikakuteki kantan desu.",
+        "hiragana": "はい、おていれがひかくてきかんたんです。",
+        "english": "Yes, it's relatively easy to care for.",
+        "vietnamese": "Vâng, sản phẩm tương đối dễ bảo quản."
+      }
+    ]
+  },
+  {
+    "id": "N3-12-005",
+    "japanese": "通気性",
+    "romaji": "tsuukisei",
+    "hiragana": "つうきせい",
+    "katakana": "ツウキセイ",
+    "kanji": "通気性",
+    "english": "breathability",
+    "vietnamese": "độ thoáng khí",
+    "word_type": "Danh từ / tính từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "通気性は衣服やファッションについて話すときに使います。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "この生地は通気性がありますか。",
+        "romaji": "Kono kiji wa tsuukisei ga arimasu ka.",
+        "hiragana": "このきじはつうきせいがありますか。",
+        "english": "Is this fabric breathable?",
+        "vietnamese": "Loại vải này có thoáng khí không?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "はい、風が通りやすい素材です。",
+        "romaji": "Hai, kaze ga tooriyasui sozai desu.",
+        "hiragana": "はい、かぜがとおりやすいそざいです。",
+        "english": "Yes, air passes through it easily.",
+        "vietnamese": "Có, đây là chất liệu dễ lưu thông không khí."
+      }
+    ]
+  },
+  {
+    "id": "N3-12-006",
+    "japanese": "伸縮性",
+    "romaji": "shinshukusei",
+    "hiragana": "しんしゅくせい",
+    "katakana": "シンシュクセイ",
+    "kanji": "伸縮性",
+    "english": "stretchability",
+    "vietnamese": "độ co giãn",
+    "word_type": "Danh từ / tính từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "伸縮性は衣服やファッションについて話すときに使います。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "このズボンには伸縮性がありますか。",
+        "romaji": "Kono zubon ni wa shinshukusei ga arimasu ka.",
+        "hiragana": "このずぼんにはしんしゅくせいがありますか。",
+        "english": "Do these trousers have stretch?",
+        "vietnamese": "Chiếc quần này có độ co giãn không?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "はい、少し伸びる生地です。",
+        "romaji": "Hai, sukoshi nobiru kiji desu.",
+        "hiragana": "はい、すこしのびるきじです。",
+        "english": "Yes, the fabric stretches a little.",
+        "vietnamese": "Có, vải có thể co giãn một chút."
+      }
+    ]
+  },
+  {
+    "id": "N3-12-007",
+    "japanese": "防水",
+    "romaji": "bousui",
+    "hiragana": "ぼうすい",
+    "katakana": "ボウスイ",
+    "kanji": "防水",
+    "english": "waterproof",
+    "vietnamese": "chống nước",
+    "word_type": "Danh từ / tính từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "防水は衣服やファッションについて話すときに使います。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "この上着は防水ですか。",
+        "romaji": "Kono uwagi wa bousui desu ka.",
+        "hiragana": "このうわぎはぼうすいですか。",
+        "english": "Is this jacket waterproof?",
+        "vietnamese": "Áo khoác này có chống nước không?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "はい、小雨なら問題ありません。",
+        "romaji": "Hai, kosame nara mondai arimasen.",
+        "hiragana": "はい、こさめならもんだいありません。",
+        "english": "Yes, it's fine in light rain.",
+        "vietnamese": "Có, áo phù hợp khi mưa nhỏ."
+      }
+    ]
+  },
+  {
+    "id": "N3-12-008",
+    "japanese": "裏地",
+    "romaji": "uraji",
+    "hiragana": "うらじ",
+    "katakana": "ウラジ",
+    "kanji": "裏地",
+    "english": "lining",
+    "vietnamese": "lớp lót",
+    "word_type": "Danh từ / tính từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "裏地は衣服やファッションについて話すときに使います。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "裏地の素材も確認できますか。",
+        "romaji": "Uraji no sozai mo kakunin dekimasu ka.",
+        "hiragana": "うらじのそざいもかくにんできますか。",
+        "english": "Can I check the lining material too?",
+        "vietnamese": "Tôi có thể kiểm tra cả chất liệu lớp lót không?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "はい、こちらの表示をご覧ください。",
+        "romaji": "Hai, kochira no hyouji o goran kudasai.",
+        "hiragana": "はい、こちらのひょうじをごらんください。",
+        "english": "Yes, please look at this label.",
+        "vietnamese": "Được, xin hãy xem nhãn này."
+      }
+    ]
+  },
+  {
+    "id": "N3-12-009",
+    "japanese": "縫い目",
+    "romaji": "nuime",
+    "hiragana": "ぬいめ",
+    "katakana": "ヌイメ",
+    "kanji": "縫い目",
+    "english": "seam; stitching",
+    "vietnamese": "đường may",
+    "word_type": "Danh từ / tính từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "縫い目は衣服やファッションについて話すときに使います。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "縫い目に問題はありませんか。",
+        "romaji": "Nuime ni mondai wa arimasen ka.",
+        "hiragana": "ぬいめにもんだいはありませんか。",
+        "english": "Are there any problems with the seams?",
+        "vietnamese": "Đường may có vấn đề gì không?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "一緒に全体を確認いたしましょう。",
+        "romaji": "Issho ni zentai o kakunin itashimashou.",
+        "hiragana": "いっしょにぜんたいをかくにんいたしましょう。",
+        "english": "Let's inspect the whole item together.",
+        "vietnamese": "Chúng ta cùng kiểm tra toàn bộ nhé."
+      }
+    ]
+  },
+  {
+    "id": "N3-12-010",
+    "japanese": "裾",
+    "romaji": "suso",
+    "hiragana": "すそ",
+    "katakana": "スソ",
+    "kanji": "裾",
+    "english": "hem; bottom edge",
+    "vietnamese": "gấu áo; gấu quần",
+    "word_type": "Danh từ / tính từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "裾は衣服やファッションについて話すときに使います。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "ズボンの裾が長いので、短くしてもらいました。",
+        "romaji": "Zubon no suso ga nagai node, mijikaku shite moraimashita.",
+        "hiragana": "ずぼんのすそがながいので、みじかくしてもらいました。",
+        "english": "The trouser hems were too long, so I had them shortened.",
+        "vietnamese": "Gấu quần dài nên tôi đã nhờ cắt ngắn."
+      },
+      {
+        "speaker": "B",
+        "japanese": "裾上げは三日ほどかかります。",
+        "romaji": "Susoage wa mikka hodo kakarimasu.",
+        "hiragana": "すそあげはみっかほどかかります。",
+        "english": "Hemming takes about three days.",
+        "vietnamese": "Việc lên gấu mất khoảng ba ngày."
+      }
+    ]
+  },
+  {
+    "id": "N3-12-011",
+    "japanese": "袖丈",
+    "romaji": "sodetake",
+    "hiragana": "そでたけ",
+    "katakana": "ソデタケ",
+    "kanji": "袖丈",
+    "english": "sleeve length",
+    "vietnamese": "chiều dài tay áo",
+    "word_type": "Danh từ / tính từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "袖丈は衣服やファッションについて話すときに使います。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "このシャツの袖丈は調整できますか。",
+        "romaji": "Kono shatsu no sodetake wa chousei dekimasu ka.",
+        "hiragana": "このしゃつのそでたけはちょうせいできますか。",
+        "english": "Can the sleeve length of this shirt be adjusted?",
+        "vietnamese": "Có thể chỉnh chiều dài tay áo sơ mi này không?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "商品によってはお直しが可能です。",
+        "romaji": "Shouhin ni yotte wa onaoshi ga kanou desu.",
+        "hiragana": "しょうひんによってはおなおしがかのうです。",
+        "english": "Alterations are possible for some products.",
+        "vietnamese": "Một số sản phẩm có thể được chỉnh sửa."
+      }
+    ]
+  },
+  {
+    "id": "N3-12-012",
+    "japanese": "着丈",
+    "romaji": "kitake",
+    "hiragana": "きたけ",
+    "katakana": "キタケ",
+    "kanji": "着丈",
+    "english": "garment length",
+    "vietnamese": "chiều dài áo",
+    "word_type": "Danh từ / tính từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "着丈は衣服やファッションについて話すときに使います。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "この二着は着丈が違いますか。",
+        "romaji": "Kono nichaku wa kitake ga chigaimasu ka.",
+        "hiragana": "このにちゃくはきたけがちがいますか。",
+        "english": "Are these two garments different in length?",
+        "vietnamese": "Hai chiếc áo này có khác nhau về chiều dài không?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "はい、こちらの方が五センチ長いです。",
+        "romaji": "Hai, kochira no hou ga go senchi nagai desu.",
+        "hiragana": "はい、こちらのほうがごせんちながいです。",
+        "english": "Yes, this one is five centimeters longer.",
+        "vietnamese": "Có, chiếc này dài hơn năm centimet."
+      }
+    ]
+  },
+  {
+    "id": "N3-12-013",
+    "japanese": "寸法",
+    "romaji": "sunpou",
+    "hiragana": "すんぽう",
+    "katakana": "スンポウ",
+    "kanji": "寸法",
+    "english": "measurements; dimensions",
+    "vietnamese": "số đo; kích thước",
+    "word_type": "Danh từ / tính từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "寸法は衣服やファッションについて話すときに使います。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "詳しい寸法を教えてください。",
+        "romaji": "Kuwashii sunpou o oshiete kudasai.",
+        "hiragana": "くわしいすんぽうをおしえてください。",
+        "english": "Please tell me the detailed measurements.",
+        "vietnamese": "Xin hãy cho tôi biết số đo chi tiết."
+      },
+      {
+        "speaker": "B",
+        "japanese": "肩幅と身幅はこちらに記載されています。",
+        "romaji": "Katahaba to mihaba wa kochira ni kisai sarete imasu.",
+        "hiragana": "かたはばとみはばはこちらにきさいされています。",
+        "english": "The shoulder and chest measurements are listed here.",
+        "vietnamese": "Số đo vai và ngang ngực được ghi ở đây."
+      }
+    ]
+  },
+  {
+    "id": "N3-12-014",
+    "japanese": "標準サイズ",
+    "romaji": "hyoujun saizu",
+    "hiragana": "ひょうじゅんさいず",
+    "katakana": "ヒョウジュンサイズ",
+    "kanji": "標準サイズ",
+    "english": "standard size",
+    "vietnamese": "kích cỡ tiêu chuẩn",
+    "word_type": "Danh từ / tính từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "標準サイズは衣服やファッションについて話すときに使います。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "これは標準サイズですか。",
+        "romaji": "Kore wa hyoujun saizu desu ka.",
+        "hiragana": "これはひょうじゅんさいずですか。",
+        "english": "Is this a standard size?",
+        "vietnamese": "Đây có phải kích cỡ tiêu chuẩn không?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "はい。ただし、少し細めの作りです。",
+        "romaji": "Hai. Tadashi, sukoshi hosome no tsukuri desu.",
+        "hiragana": "はい。ただし、すこしほそめのつくりです。",
+        "english": "Yes, but it has a slightly slim fit.",
+        "vietnamese": "Đúng, nhưng thiết kế hơi ôm."
+      }
+    ]
+  },
+  {
+    "id": "N3-12-015",
+    "japanese": "ゆったり",
+    "romaji": "yuttari",
+    "hiragana": "ゆったり",
+    "katakana": "ユッタリ",
+    "kanji": "ゆったり",
+    "english": "loose-fitting; roomy",
+    "vietnamese": "rộng rãi; thoải mái",
+    "word_type": "Danh từ / tính từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "ゆったりは衣服やファッションについて話すときに使います。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "もっとゆったりしたサイズはありますか。",
+        "romaji": "Motto yuttari shita saizu wa arimasu ka.",
+        "hiragana": "もっとゆったりしたさいずはありますか。",
+        "english": "Do you have a roomier size?",
+        "vietnamese": "Có cỡ nào rộng rãi hơn không?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "一つ上のサイズをお試しください。",
+        "romaji": "Hitotsu ue no saizu o otameshi kudasai.",
+        "hiragana": "ひとつうえのさいずをおためしください。",
+        "english": "Please try the next size up.",
+        "vietnamese": "Xin hãy thử cỡ lớn hơn một size."
+      }
+    ]
+  },
+  {
+    "id": "N3-12-016",
+    "japanese": "細身",
+    "romaji": "hosomi",
+    "hiragana": "ほそみ",
+    "katakana": "ホソミ",
+    "kanji": "細身",
+    "english": "slim fit; narrow cut",
+    "vietnamese": "dáng ôm; dáng nhỏ",
+    "word_type": "Danh từ / tính từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "細身は衣服やファッションについて話すときに使います。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "細身のデザインを探しています。",
+        "romaji": "Hosomi no dezain o sagashite imasu.",
+        "hiragana": "ほそみのでざいんをさがしています。",
+        "english": "I'm looking for a slim-fit design.",
+        "vietnamese": "Tôi đang tìm kiểu dáng ôm."
+      },
+      {
+        "speaker": "B",
+        "japanese": "こちらの商品はいかがでしょうか。",
+        "romaji": "Kochira no shouhin wa ikaga deshou ka.",
+        "hiragana": "こちらのしょうひんはいかがでしょうか。",
+        "english": "How about this item?",
+        "vietnamese": "Bạn thấy sản phẩm này thế nào?"
+      }
+    ]
+  },
+  {
+    "id": "N3-12-017",
+    "japanese": "重ね着",
+    "romaji": "kasanegi",
+    "hiragana": "かさねぎ",
+    "katakana": "カサネギ",
+    "kanji": "重ね着",
+    "english": "layering clothes",
+    "vietnamese": "mặc nhiều lớp",
+    "word_type": "Danh từ / tính từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "重ね着は衣服やファッションについて話すときに使います。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "重ね着しやすい服はありますか。",
+        "romaji": "Kasanegi shiyasui fuku wa arimasu ka.",
+        "hiragana": "かさねぎしやすいふくはありますか。",
+        "english": "Do you have clothes that are easy to layer?",
+        "vietnamese": "Có quần áo nào dễ mặc nhiều lớp không?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "薄手のカーディガンがおすすめです。",
+        "romaji": "Usude no kaadigan ga osusume desu.",
+        "hiragana": "うすでのかーでぃがんがおすすめです。",
+        "english": "I recommend a lightweight cardigan.",
+        "vietnamese": "Tôi đề xuất áo cardigan mỏng."
+      }
+    ]
+  },
+  {
+    "id": "N3-12-018",
+    "japanese": "着回し",
+    "romaji": "kimawashi",
+    "hiragana": "きまわし",
+    "katakana": "キマワシ",
+    "kanji": "着回し",
+    "english": "mix-and-match versatility",
+    "vietnamese": "khả năng phối nhiều kiểu",
+    "word_type": "Danh từ / tính từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "着回しは衣服やファッションについて話すときに使います。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "着回しやすい色は何ですか。",
+        "romaji": "Kimawashiyasui iro wa nan desu ka.",
+        "hiragana": "きまわしやすいいろはなんですか。",
+        "english": "What colors are easy to mix and match?",
+        "vietnamese": "Màu nào dễ phối với nhiều trang phục?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "黒や紺は合わせやすいですよ。",
+        "romaji": "Kuro ya kon wa awaseyasui desu yo.",
+        "hiragana": "くろやこんはあわせやすいですよ。",
+        "english": "Black and navy are easy to coordinate.",
+        "vietnamese": "Màu đen và xanh navy rất dễ phối."
+      }
+    ]
+  },
+  {
+    "id": "N3-12-019",
+    "japanese": "流行",
+    "romaji": "ryuukou",
+    "hiragana": "りゅうこう",
+    "katakana": "リュウコウ",
+    "kanji": "流行",
+    "english": "fashion trend",
+    "vietnamese": "xu hướng thời trang",
+    "word_type": "Danh từ / tính từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "流行は衣服やファッションについて話すときに使います。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "今はどんな色が流行していますか。",
+        "romaji": "Ima wa donna iro ga ryuukou shite imasu ka.",
+        "hiragana": "いまはどんないろがりゅうこうしていますか。",
+        "english": "What colors are fashionable now?",
+        "vietnamese": "Hiện nay màu nào đang thịnh hành?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "落ち着いた自然な色が人気です。",
+        "romaji": "Ochitsuita shizen na iro ga ninki desu.",
+        "hiragana": "おちついたしぜんないろがにんきです。",
+        "english": "Muted natural colors are popular.",
+        "vietnamese": "Các màu tự nhiên, dịu đang được ưa chuộng."
+      }
+    ]
+  },
+  {
+    "id": "N3-12-020",
+    "japanese": "正装",
+    "romaji": "seisou",
+    "hiragana": "せいそう",
+    "katakana": "セイソウ",
+    "kanji": "正装",
+    "english": "formal attire",
+    "vietnamese": "trang phục trang trọng",
+    "word_type": "Danh từ / tính từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "正装は衣服やファッションについて話すときに使います。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "この会場では正装が必要ですか。",
+        "romaji": "Kono kaijou dewa seisou ga hitsuyou desu ka.",
+        "hiragana": "このかいじょうではせいそうがひつようですか。",
+        "english": "Is formal attire required at this venue?",
+        "vietnamese": "Địa điểm này có yêu cầu trang phục trang trọng không?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "はい、落ち着いた服装でお越しください。",
+        "romaji": "Hai, ochitsuita fukusou de okoshi kudasai.",
+        "hiragana": "はい、おちついたふくそうでおこしください。",
+        "english": "Yes, please come in understated formal clothing.",
+        "vietnamese": "Có, xin hãy đến trong trang phục trang nhã."
+      }
+    ]
+  },
+  {
+    "id": "N3-12-021",
+    "japanese": "礼服",
+    "romaji": "reifuku",
+    "hiragana": "れいふく",
+    "katakana": "レイフク",
+    "kanji": "礼服",
+    "english": "formal suit; ceremonial wear",
+    "vietnamese": "lễ phục",
+    "word_type": "Danh từ / tính từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "礼服は衣服やファッションについて話すときに使います。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "礼服の売り場はどこですか。",
+        "romaji": "Reifuku no uriba wa doko desu ka.",
+        "hiragana": "れいふくのうりばはどこですか。",
+        "english": "Where is the formalwear section?",
+        "vietnamese": "Quầy bán lễ phục ở đâu?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "二階の奥にございます。",
+        "romaji": "Nikai no oku ni gozaimasu.",
+        "hiragana": "にかいのおくにございます。",
+        "english": "It's at the back of the second floor.",
+        "vietnamese": "Ở phía trong tầng hai."
+      }
+    ]
+  },
+  {
+    "id": "N3-12-022",
+    "japanese": "普段着",
+    "romaji": "fudangi",
+    "hiragana": "ふだんぎ",
+    "katakana": "フダンギ",
+    "kanji": "普段着",
+    "english": "everyday clothes",
+    "vietnamese": "quần áo thường ngày",
+    "word_type": "Danh từ / tính từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "普段着は衣服やファッションについて話すときに使います。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "普段着に合う靴を探しています。",
+        "romaji": "Fudangi ni au kutsu o sagashite imasu.",
+        "hiragana": "ふだんぎにあうくつをさがしています。",
+        "english": "I'm looking for shoes that go with casual clothes.",
+        "vietnamese": "Tôi đang tìm giày hợp với quần áo thường ngày."
+      },
+      {
+        "speaker": "B",
+        "japanese": "こちらのスニーカーはいかがですか。",
+        "romaji": "Kochira no suniikaa wa ikaga desu ka.",
+        "hiragana": "こちらのすにーかーはいかがですか。",
+        "english": "How about these sneakers?",
+        "vietnamese": "Bạn thấy đôi giày thể thao này thế nào?"
+      }
+    ]
+  },
+  {
+    "id": "N3-12-023",
+    "japanese": "装飾品",
+    "romaji": "soushokuhin",
+    "hiragana": "そうしょくひん",
+    "katakana": "ソウショクヒン",
+    "kanji": "装飾品",
+    "english": "ornaments; accessories",
+    "vietnamese": "đồ trang sức; phụ kiện",
+    "word_type": "Danh từ / tính từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "装飾品は衣服やファッションについて話すときに使います。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "シンプルな装飾品はありますか。",
+        "romaji": "Shinpuru na soushokuhin wa arimasu ka.",
+        "hiragana": "しんぷるなそうしょくひんはありますか。",
+        "english": "Do you have simple accessories?",
+        "vietnamese": "Có phụ kiện đơn giản không?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "こちらの小さなペンダントが人気です。",
+        "romaji": "Kochira no chiisana pendanto ga ninki desu.",
+        "hiragana": "こちらのちいさなぺんだんとがにんきです。",
+        "english": "This small pendant is popular.",
+        "vietnamese": "Chiếc mặt dây chuyền nhỏ này rất được ưa chuộng."
+      }
+    ]
+  },
+  {
+    "id": "N3-12-024",
+    "japanese": "手入れ",
+    "romaji": "teire",
+    "hiragana": "ていれ",
+    "katakana": "テイレ",
+    "kanji": "手入れ",
+    "english": "care; maintenance",
+    "vietnamese": "sự chăm sóc; bảo quản",
+    "word_type": "Danh từ / tính từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "手入れは衣服やファッションについて話すときに使います。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "この素材は手入れが難しいですか。",
+        "romaji": "Kono sozai wa teire ga muzukashii desu ka.",
+        "hiragana": "このそざいはていれがむずかしいですか。",
+        "english": "Is this material difficult to care for?",
+        "vietnamese": "Chất liệu này có khó bảo quản không?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "専用の布で軽く拭くだけで大丈夫です。",
+        "romaji": "Senyou no nuno de karuku fuku dake de daijoubu desu.",
+        "hiragana": "せんようのぬのでかるくふくだけでだいじょうぶです。",
+        "english": "Just wipe it gently with a special cloth.",
+        "vietnamese": "Chỉ cần lau nhẹ bằng khăn chuyên dụng là được."
+      }
+    ]
+  },
+  {
+    "id": "N3-12-025",
+    "japanese": "色落ち",
+    "romaji": "iroochi",
+    "hiragana": "いろおち",
+    "katakana": "イロオチ",
+    "kanji": "色落ち",
+    "english": "color fading",
+    "vietnamese": "phai màu",
+    "word_type": "Danh từ / tính từ / cụm từ",
+    "jlpt_level": "N3",
+    "usage_note": "色落ちは衣服やファッションについて話すときに使います。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "この服は色落ちしやすいですか。",
+        "romaji": "Kono fuku wa iroochi shiyasui desu ka.",
+        "hiragana": "このふくはいろおちしやすいですか。",
+        "english": "Does this garment fade easily?",
+        "vietnamese": "Bộ quần áo này có dễ phai màu không?"
+      },
+      {
+        "speaker": "B",
+        "japanese": "初めはほかの服と分けて洗ってください。",
+        "romaji": "Hajime wa hoka no fuku to wakete aratte kudasai.",
+        "hiragana": "はじめはほかのふくとわけてあらってください。",
+        "english": "Please wash it separately at first.",
+        "vietnamese": "Ban đầu hãy giặt riêng với quần áo khác."
+      }
+    ]
+  }
+]

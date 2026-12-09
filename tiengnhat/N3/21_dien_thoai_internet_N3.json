@@ -1,0 +1,783 @@
+{
+  "level": "N3",
+  "topic_number": 21,
+  "topic": "Điện thoại và Internet nâng cao",
+  "vocabulary_count": 25,
+  "vocabulary": [
+    {
+      "id": "N3-21-001",
+      "japanese": "携帯電話",
+      "romaji": "keitai denwa",
+      "hiragana": "けいたいでんわ",
+      "katakana": "ケイタイデンワ",
+      "kanji": "携帯電話",
+      "english": "mobile phone",
+      "vietnamese": "điện thoại di động",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "持ち運んで使える電話。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "携帯電話の番号を教えてもらえますか。",
+          "romaji": "Keitai denwa no bangou o oshiete moraemasu ka.",
+          "hiragana": "けいたいでんわのばんごうをおしえてもらえますか。",
+          "english": "Could you give me your mobile number?",
+          "vietnamese": "Bạn cho tôi xin số điện thoại di động được không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、こちらに書いておきます。",
+          "romaji": "Hai, kochira ni kaite okimasu.",
+          "hiragana": "はい、こちらにかいておきます。",
+          "english": "Sure, I'll write it here.",
+          "vietnamese": "Được, tôi sẽ ghi ở đây."
+        }
+      ]
+    },
+    {
+      "id": "N3-21-002",
+      "japanese": "充電",
+      "romaji": "juuden",
+      "hiragana": "じゅうでん",
+      "katakana": "ジュウデン",
+      "kanji": "充電",
+      "english": "charging",
+      "vietnamese": "sạc điện",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "電池に電気をためること。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "もう充電が終わりましたか。",
+          "romaji": "Mou juuden ga owarimashita ka.",
+          "hiragana": "もうじゅうでんがおわりましたか。",
+          "english": "Has it finished charging?",
+          "vietnamese": "Sạc xong chưa?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "いいえ、あと二十分ほどかかります。",
+          "romaji": "Iie, ato nijuppun hodo kakarimasu.",
+          "hiragana": "いいえ、あとにじゅっぷんほどかかります。",
+          "english": "No, it'll take about twenty more minutes.",
+          "vietnamese": "Chưa, còn khoảng hai mươi phút nữa."
+        }
+      ]
+    },
+    {
+      "id": "N3-21-003",
+      "japanese": "電池",
+      "romaji": "denchi",
+      "hiragana": "でんち",
+      "katakana": "デンチ",
+      "kanji": "電池",
+      "english": "battery",
+      "vietnamese": "pin",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "電気を蓄えたり供給したりする装置。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "電池が切れそうです。",
+          "romaji": "Denchi ga kiresou desu.",
+          "hiragana": "でんちがきれそうです。",
+          "english": "My battery is about to run out.",
+          "vietnamese": "Pin sắp hết rồi."
+        },
+        {
+          "speaker": "B",
+          "japanese": "近くに充電できる場所がありますよ。",
+          "romaji": "Chikaku ni juuden dekiru basho ga arimasu yo.",
+          "hiragana": "ちかくにじゅうでんできるばしょがありますよ。",
+          "english": "There's a place nearby where you can charge it.",
+          "vietnamese": "Gần đây có chỗ sạc đấy."
+        }
+      ]
+    },
+    {
+      "id": "N3-21-004",
+      "japanese": "着信",
+      "romaji": "chakushin",
+      "hiragana": "ちゃくしん",
+      "katakana": "チャクシン",
+      "kanji": "着信",
+      "english": "incoming call",
+      "vietnamese": "cuộc gọi đến",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "電話がかかってくること。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "さっき着信があったようですね。",
+          "romaji": "Sakki chakushin ga atta you desu ne.",
+          "hiragana": "さっきちゃくしんがあったようですね。",
+          "english": "It looks like you had an incoming call earlier.",
+          "vietnamese": "Hình như lúc nãy bạn có cuộc gọi đến."
+        },
+        {
+          "speaker": "B",
+          "japanese": "会議中だったので出られませんでした。",
+          "romaji": "Kaigichuu datta node deraremasen deshita.",
+          "hiragana": "かいぎちゅうだったのででられませんでした。",
+          "english": "I couldn't answer because I was in a meeting.",
+          "vietnamese": "Tôi không nghe máy được vì đang họp."
+        }
+      ]
+    },
+    {
+      "id": "N3-21-005",
+      "japanese": "通話",
+      "romaji": "tsuuwa",
+      "hiragana": "つうわ",
+      "katakana": "ツウワ",
+      "kanji": "通話",
+      "english": "phone conversation",
+      "vietnamese": "cuộc đàm thoại",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "電話などを使って相手と話すこと。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "海外との通話は高いですか。",
+          "romaji": "Kaigai to no tsuuwa wa takai desu ka.",
+          "hiragana": "かいがいとのつうわはたかいですか。",
+          "english": "Are calls overseas expensive?",
+          "vietnamese": "Gọi điện ra nước ngoài có đắt không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "プランによって料金が違います。",
+          "romaji": "Puran ni yotte ryoukin ga chigaimasu.",
+          "hiragana": "ぷらんによってりょうきんがちがいます。",
+          "english": "The rates differ depending on the plan.",
+          "vietnamese": "Chi phí khác nhau tùy gói cước."
+        }
+      ]
+    },
+    {
+      "id": "N3-21-006",
+      "japanese": "留守番電話",
+      "romaji": "rusuban denwa",
+      "hiragana": "るすばんでんわ",
+      "katakana": "ルスバンデンワ",
+      "kanji": "留守番電話",
+      "english": "voicemail",
+      "vietnamese": "hộp thư thoại",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "電話に出られないとき、相手のメッセージを録音する機能。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "留守番電話にメッセージを残しました。",
+          "romaji": "Rusuban denwa ni messeeji o nokoshimashita.",
+          "hiragana": "るすばんでんわにめっせーじをのこしました。",
+          "english": "I left a message on your voicemail.",
+          "vietnamese": "Tôi đã để lại lời nhắn trong hộp thư thoại."
+        },
+        {
+          "speaker": "B",
+          "japanese": "後で確認して折り返します。",
+          "romaji": "Ato de kakunin shite orikaeshimasu.",
+          "hiragana": "あとでかくにんしておりかえします。",
+          "english": "I'll check it later and call you back.",
+          "vietnamese": "Tôi sẽ kiểm tra rồi gọi lại sau."
+        }
+      ]
+    },
+    {
+      "id": "N3-21-007",
+      "japanese": "通信",
+      "romaji": "tsuushin",
+      "hiragana": "つうしん",
+      "katakana": "ツウシン",
+      "kanji": "通信",
+      "english": "data communication",
+      "vietnamese": "truyền thông, liên lạc",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "電話やネットワークで情報を送受信すること。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "地下では通信が不安定になります。",
+          "romaji": "Chika de wa tsuushin ga fuantei ni narimasu.",
+          "hiragana": "ちかではつうしんがふあんていになります。",
+          "english": "The connection becomes unstable underground.",
+          "vietnamese": "Ở dưới tầng hầm, kết nối thường không ổn định."
+        },
+        {
+          "speaker": "B",
+          "japanese": "地上に出ればつながると思います。",
+          "romaji": "Chijou ni dereba tsunagaru to omoimasu.",
+          "hiragana": "ちじょうにでればつながるとおもいます。",
+          "english": "I think it'll connect above ground.",
+          "vietnamese": "Tôi nghĩ lên mặt đất sẽ kết nối được."
+        }
+      ]
+    },
+    {
+      "id": "N3-21-008",
+      "japanese": "電波",
+      "romaji": "denpa",
+      "hiragana": "でんぱ",
+      "katakana": "デンパ",
+      "kanji": "電波",
+      "english": "radio signal",
+      "vietnamese": "sóng",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "無線で情報を送るための信号。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "ここは電波が弱いですね。",
+          "romaji": "Koko wa denpa ga yowai desu ne.",
+          "hiragana": "ここはでんぱがよわいですね。",
+          "english": "The signal is weak here.",
+          "vietnamese": "Ở đây sóng yếu nhỉ."
+        },
+        {
+          "speaker": "B",
+          "japanese": "窓の近くなら少し良くなります。",
+          "romaji": "Mado no chikaku nara sukoshi yoku narimasu.",
+          "hiragana": "まどのちかくならすこしよくなります。",
+          "english": "It gets a little better near the window.",
+          "vietnamese": "Gần cửa sổ thì sẽ khá hơn một chút."
+        }
+      ]
+    },
+    {
+      "id": "N3-21-009",
+      "japanese": "接続",
+      "romaji": "setsuzoku",
+      "hiragana": "せつぞく",
+      "katakana": "セツゾク",
+      "kanji": "接続",
+      "english": "connection",
+      "vietnamese": "kết nối",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "機器やネットワークをつなぐこと。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "プリンターに接続できません。",
+          "romaji": "Purintaa ni setsuzoku dekimasen.",
+          "hiragana": "ぷりんたーにせつぞくできません。",
+          "english": "I can't connect to the printer.",
+          "vietnamese": "Tôi không kết nối được với máy in."
+        },
+        {
+          "speaker": "B",
+          "japanese": "ケーブルを一度抜いてみてください。",
+          "romaji": "Keeburu o ichido nuite mite kudasai.",
+          "hiragana": "けーぶるをいちどぬいてみてください。",
+          "english": "Please try unplugging the cable once.",
+          "vietnamese": "Bạn thử rút dây cáp ra một lần nhé."
+        }
+      ]
+    },
+    {
+      "id": "N3-21-010",
+      "japanese": "設定",
+      "romaji": "settei",
+      "hiragana": "せってい",
+      "katakana": "セッテイ",
+      "kanji": "設定",
+      "english": "settings",
+      "vietnamese": "cài đặt",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "機器やソフトの動作条件を決めること。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "通知の設定を変更したいです。",
+          "romaji": "Tsuuchi no settei o henkou shitai desu.",
+          "hiragana": "つうちのせっていをへんこうしたいです。",
+          "english": "I'd like to change the notification settings.",
+          "vietnamese": "Tôi muốn thay đổi cài đặt thông báo."
+        },
+        {
+          "speaker": "B",
+          "japanese": "アプリの画面から変更できます。",
+          "romaji": "Apuri no gamen kara henkou dekimasu.",
+          "hiragana": "あぷりのがめんからへんこうできます。",
+          "english": "You can change them in the app.",
+          "vietnamese": "Bạn có thể đổi trong ứng dụng."
+        }
+      ]
+    },
+    {
+      "id": "N3-21-011",
+      "japanese": "登録",
+      "romaji": "touroku",
+      "hiragana": "とうろく",
+      "katakana": "トウロク",
+      "kanji": "登録",
+      "english": "registration",
+      "vietnamese": "đăng ký",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "情報や利用者のデータを記録すること。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "新しいアカウントを登録しましたか。",
+          "romaji": "Atarashii akaunto o touroku shimashita ka.",
+          "hiragana": "あたらしいあかうんとをとうろくしましたか。",
+          "english": "Have you registered a new account?",
+          "vietnamese": "Bạn đã đăng ký tài khoản mới chưa?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、メールアドレスで登録しました。",
+          "romaji": "Hai, meeru adoresu de touroku shimashita.",
+          "hiragana": "はい、めーるあどれすでとうろくしました。",
+          "english": "Yes, I registered with my email address.",
+          "vietnamese": "Rồi, tôi đăng ký bằng địa chỉ email."
+        }
+      ]
+    },
+    {
+      "id": "N3-21-012",
+      "japanese": "更新",
+      "romaji": "koushin",
+      "hiragana": "こうしん",
+      "katakana": "コウシン",
+      "kanji": "更新",
+      "english": "update",
+      "vietnamese": "cập nhật",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "情報やソフトウェアを新しい状態にすること。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "アプリを最新の状態に更新してください。",
+          "romaji": "Apuri o saishin no joutai ni koushin shite kudasai.",
+          "hiragana": "あぷりをさいしんのじょうたいにこうしんしてください。",
+          "english": "Please update the app to the latest version.",
+          "vietnamese": "Vui lòng cập nhật ứng dụng lên phiên bản mới nhất."
+        },
+        {
+          "speaker": "B",
+          "japanese": "分かりました。今すぐ確認します。",
+          "romaji": "Wakarimashita. Ima sugu kakunin shimasu.",
+          "hiragana": "わかりました。いますぐかくにんします。",
+          "english": "Understood. I'll check it now.",
+          "vietnamese": "Tôi hiểu rồi. Tôi sẽ kiểm tra ngay."
+        }
+      ]
+    },
+    {
+      "id": "N3-21-013",
+      "japanese": "保存",
+      "romaji": "hozon",
+      "hiragana": "ほぞん",
+      "katakana": "ホゾン",
+      "kanji": "保存",
+      "english": "save / storage",
+      "vietnamese": "lưu trữ",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "データやファイルを後で使えるように残すこと。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "編集した内容を保存しましたか。",
+          "romaji": "Henshuu shita naiyou o hozon shimashita ka.",
+          "hiragana": "へんしゅうしたないようをほぞんしましたか。",
+          "english": "Did you save the changes?",
+          "vietnamese": "Bạn đã lưu nội dung chỉnh sửa chưa?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、自動で保存されました。",
+          "romaji": "Hai, jidou de hozon saremashita.",
+          "hiragana": "はい、じどうでほぞんされました。",
+          "english": "Yes, they were saved automatically.",
+          "vietnamese": "Rồi, chúng đã được tự động lưu."
+        }
+      ]
+    },
+    {
+      "id": "N3-21-014",
+      "japanese": "削除",
+      "romaji": "sakujo",
+      "hiragana": "さくじょ",
+      "katakana": "サクジョ",
+      "kanji": "削除",
+      "english": "deletion",
+      "vietnamese": "xóa",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "不要なデータやファイルを取り除くこと。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "古い写真を削除してもいいですか。",
+          "romaji": "Furui shashin o sakujo shite mo ii desu ka.",
+          "hiragana": "ふるいしゃしんをさくじょしてもいいですか。",
+          "english": "Can I delete the old photos?",
+          "vietnamese": "Tôi xóa ảnh cũ được không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "バックアップを取ってからにしましょう。",
+          "romaji": "Bakkuappu o totte kara ni shimashou.",
+          "hiragana": "ばっくあっぷをとってからにしましょう。",
+          "english": "Let's back them up first.",
+          "vietnamese": "Hãy sao lưu trước đã."
+        }
+      ]
+    },
+    {
+      "id": "N3-21-015",
+      "japanese": "検索",
+      "romaji": "kensaku",
+      "hiragana": "けんさく",
+      "katakana": "ケンサク",
+      "kanji": "検索",
+      "english": "search",
+      "vietnamese": "tìm kiếm",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "必要な情報やデータを探すこと。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この言葉をネットで検索してみます。",
+          "romaji": "Kono kotoba o netto de kensaku shite mimasu.",
+          "hiragana": "このことばをねっとでけんさくしてみます。",
+          "english": "I'll search for this word online.",
+          "vietnamese": "Tôi sẽ thử tìm từ này trên mạng."
+        },
+        {
+          "speaker": "B",
+          "japanese": "意味がすぐに分かると思います。",
+          "romaji": "Imi ga sugu ni wakaru to omoimasu.",
+          "hiragana": "いみがすぐにわかるとおもいます。",
+          "english": "I think you'll find its meaning right away.",
+          "vietnamese": "Tôi nghĩ bạn sẽ tìm được nghĩa ngay."
+        }
+      ]
+    },
+    {
+      "id": "N3-21-016",
+      "japanese": "閲覧",
+      "romaji": "etsuran",
+      "hiragana": "えつらん",
+      "katakana": "エツラン",
+      "kanji": "閲覧",
+      "english": "browsing / viewing",
+      "vietnamese": "xem, duyệt",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "ウェブサイトや資料などを見て内容を確認すること。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "このページは誰でも閲覧できますか。",
+          "romaji": "Kono peeji wa dare demo etsuran dekimasu ka.",
+          "hiragana": "このぺーじはだれでもえつらんできますか。",
+          "english": "Can anyone view this page?",
+          "vietnamese": "Ai cũng xem được trang này chứ?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "登録しなくても見られます。",
+          "romaji": "Touroku shinakute mo miraremasu.",
+          "hiragana": "とうろくしなくてもみられます。",
+          "english": "You can see it without registering.",
+          "vietnamese": "Không cần đăng ký vẫn xem được."
+        }
+      ]
+    },
+    {
+      "id": "N3-21-017",
+      "japanese": "投稿",
+      "romaji": "toukou",
+      "hiragana": "とうこう",
+      "katakana": "トウコウ",
+      "kanji": "投稿",
+      "english": "post / submission",
+      "vietnamese": "bài đăng",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "文章や写真などをウェブ上に公開すること。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "写真をSNSに投稿しました。",
+          "romaji": "Shashin o esu enu esu ni toukou shimashita.",
+          "hiragana": "しゃしんをえすえぬえすにとうこうしました。",
+          "english": "I posted a photo on social media.",
+          "vietnamese": "Tôi đã đăng ảnh lên mạng xã hội."
+        },
+        {
+          "speaker": "B",
+          "japanese": "反応がたくさん来るといいですね。",
+          "romaji": "Hannou ga takusan kuru to ii desu ne.",
+          "hiragana": "はんのうがたくさんくるといいですね。",
+          "english": "I hope you get lots of responses.",
+          "vietnamese": "Hy vọng bạn nhận được nhiều phản hồi."
+        }
+      ]
+    },
+    {
+      "id": "N3-21-018",
+      "japanese": "共有",
+      "romaji": "kyouyuu",
+      "hiragana": "きょうゆう",
+      "katakana": "キョウユウ",
+      "kanji": "共有",
+      "english": "sharing",
+      "vietnamese": "chia sẻ",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "情報やファイルを複数の人で利用できるようにすること。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "資料をチーム全員と共有してください。",
+          "romaji": "Shiryou o chiimu zen'in to kyouyuu shite kudasai.",
+          "hiragana": "しりょうをちーむぜんいんときょうゆうしてください。",
+          "english": "Please share the document with the whole team.",
+          "vietnamese": "Vui lòng chia sẻ tài liệu với cả nhóm."
+        },
+        {
+          "speaker": "B",
+          "japanese": "リンクを送っておきます。",
+          "romaji": "Rinku o okutte okimasu.",
+          "hiragana": "りんくをおくっておきます。",
+          "english": "I'll send you the link.",
+          "vietnamese": "Tôi sẽ gửi đường dẫn cho bạn."
+        }
+      ]
+    },
+    {
+      "id": "N3-21-019",
+      "japanese": "添付",
+      "romaji": "tenpu",
+      "hiragana": "てんぷ",
+      "katakana": "テンプ",
+      "kanji": "添付",
+      "english": "attachment",
+      "vietnamese": "đính kèm",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "メールなどにファイルを付けること。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "メールに資料を添付しましたか。",
+          "romaji": "Meeru ni shiryou o tenpu shimashita ka.",
+          "hiragana": "めーるにしりょうをてんぷしましたか。",
+          "english": "Did you attach the document to the email?",
+          "vietnamese": "Bạn đã đính kèm tài liệu vào email chưa?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、PDFファイルを付けました。",
+          "romaji": "Hai, pii dii efu fairu o tsukemashita.",
+          "hiragana": "はい、ぴーでぃーえふふぁいるをつけました。",
+          "english": "Yes, I attached a PDF file.",
+          "vietnamese": "Rồi, tôi đã đính kèm tệp PDF."
+        }
+      ]
+    },
+    {
+      "id": "N3-21-020",
+      "japanese": "迷惑メール",
+      "romaji": "meiwaku meeru",
+      "hiragana": "めいわくめーる",
+      "katakana": "メイワクメール",
+      "kanji": "迷惑ー",
+      "english": "spam email",
+      "vietnamese": "thư rác",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "受信者が望んでいない広告や不審なメール。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "迷惑メールが毎日届いて困っています。",
+          "romaji": "Meiwaku meeru ga mainichi todoite komatte imasu.",
+          "hiragana": "めいわくめーるがまいにちとどいてこまっています。",
+          "english": "I'm troubled by daily spam emails.",
+          "vietnamese": "Tôi phiền vì ngày nào cũng nhận thư rác."
+        },
+        {
+          "speaker": "B",
+          "japanese": "フィルターを設定すると減らせますよ。",
+          "romaji": "Firutaa o settei suru to herasemasu yo.",
+          "hiragana": "ふぃるたーをせっていするとへらせますよ。",
+          "english": "You can reduce them by setting a filter.",
+          "vietnamese": "Bạn có thể giảm chúng bằng cách cài bộ lọc."
+        }
+      ]
+    },
+    {
+      "id": "N3-21-021",
+      "japanese": "暗証番号",
+      "romaji": "anshou bangou",
+      "hiragana": "あんしょうばんごう",
+      "katakana": "アンショウバンゴウ",
+      "kanji": "暗証番号",
+      "english": "PIN",
+      "vietnamese": "mã PIN",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "本人確認のために使う秘密の数字。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "暗証番号を忘れてしまいました。",
+          "romaji": "Anshou bangou o wasurete shimaimashita.",
+          "hiragana": "あんしょうばんごうをわすれてしまいました。",
+          "english": "I've forgotten my PIN.",
+          "vietnamese": "Tôi lỡ quên mã PIN rồi."
+        },
+        {
+          "speaker": "B",
+          "japanese": "窓口で再設定できるか確認してください。",
+          "romaji": "Madoguchi de sa सेटtei dekiru ka kakunin shite kudasai.",
+          "hiragana": "まどぐちでさいせっていできるかかくにんしてください。",
+          "english": "Please ask whether you can reset it at the desk.",
+          "vietnamese": "Hãy kiểm tra xem có thể đặt lại tại quầy không."
+        }
+      ]
+    },
+    {
+      "id": "N3-21-022",
+      "japanese": "個人情報",
+      "romaji": "kojin jouhou",
+      "hiragana": "こじんじょうほう",
+      "katakana": "コジンジョウホウ",
+      "kanji": "個人情報",
+      "english": "personal information",
+      "vietnamese": "thông tin cá nhân",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "氏名や住所など、個人を特定できる情報。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "個人情報をネットに載せないでください。",
+          "romaji": "Kojin jouhou o netto ni nosenaide kudasai.",
+          "hiragana": "こじんじょうほうをねっとにのせないでください。",
+          "english": "Please don't put personal information online.",
+          "vietnamese": "Đừng đăng thông tin cá nhân lên mạng."
+        },
+        {
+          "speaker": "B",
+          "japanese": "公開範囲にも注意します。",
+          "romaji": "Koukai han'i ni mo chuui shimasu.",
+          "hiragana": "こうかいはんいにもちゅういします。",
+          "english": "I'll also check the audience settings.",
+          "vietnamese": "Tôi cũng sẽ chú ý phạm vi công khai."
+        }
+      ]
+    },
+    {
+      "id": "N3-21-023",
+      "japanese": "安全性",
+      "romaji": "anzen sei",
+      "hiragana": "あんぜんせい",
+      "katakana": "アンゼンセイ",
+      "kanji": "安全性",
+      "english": "security / safety",
+      "vietnamese": "tính an toàn, bảo mật",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "危険がなく安心して利用できる性質。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "このサイトの安全性を確認しましたか。",
+          "romaji": "Kono saito no anzen sei o kakunin shimashita ka.",
+          "hiragana": "このさいとのあんぜんせいをかくにんしましたか。",
+          "english": "Have you checked this site's security?",
+          "vietnamese": "Bạn đã kiểm tra độ an toàn của trang web này chưa?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "運営者と接続方法を調べました。",
+          "romaji": "Uneisha to setsuzoku houhou o shirabemashita.",
+          "hiragana": "うんえいしゃとせつぞくほうほうをしらべました。",
+          "english": "I checked its operator and connection method.",
+          "vietnamese": "Tôi đã tìm hiểu đơn vị vận hành và cách kết nối."
+        }
+      ]
+    },
+    {
+      "id": "N3-21-024",
+      "japanese": "障害",
+      "romaji": "shougai",
+      "hiragana": "しょうがい",
+      "katakana": "ショウガイ",
+      "kanji": "障害",
+      "english": "system failure / outage",
+      "vietnamese": "sự cố, gián đoạn",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "システムや通信などが正常に動かなくなること。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "現在、サーバーに障害が発生しています。",
+          "romaji": "Genzai, saabaa ni shougai ga hassei shite imasu.",
+          "hiragana": "げんざい、さーばーにしょうがいがはっせいしています。",
+          "english": "The server is currently experiencing an outage.",
+          "vietnamese": "Hiện tại máy chủ đang gặp sự cố."
+        },
+        {
+          "speaker": "B",
+          "japanese": "復旧まで少しお待ちください。",
+          "romaji": "Fukkyuu made sukoshi omachi kudasai.",
+          "hiragana": "ふっきゅうまですこしおまちください。",
+          "english": "Please wait until service is restored.",
+          "vietnamese": "Vui lòng đợi đến khi dịch vụ được khôi phục."
+        }
+      ]
+    },
+    {
+      "id": "N3-21-025",
+      "japanese": "暗号化",
+      "romaji": "angouka",
+      "hiragana": "あんごうか",
+      "katakana": "アンゴウカ",
+      "kanji": "暗号化",
+      "english": "encryption",
+      "vietnamese": "mã hóa",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "データを第三者に読まれない形式に変換すること。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この通信は暗号化されていますか。",
+          "romaji": "Kono tsuushin wa angouka sarete imasu ka.",
+          "hiragana": "このつうしんはあんごうかされていますか。",
+          "english": "Is this communication encrypted?",
+          "vietnamese": "Kết nối này có được mã hóa không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、送信内容は保護されています。",
+          "romaji": "Hai, soushin naiyou wa hogo sarete imasu.",
+          "hiragana": "はい、そうしんないようはほごされています。",
+          "english": "Yes, the transmitted content is protected.",
+          "vietnamese": "Có, nội dung truyền đi được bảo vệ."
+        }
+      ]
+    }
+  ]
+}

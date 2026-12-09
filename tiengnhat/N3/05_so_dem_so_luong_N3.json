@@ -1,0 +1,777 @@
+[
+  {
+    "id": "N3-05-001",
+    "japanese": "数量",
+    "romaji": "suuryou",
+    "hiragana": "すうりょう",
+    "katakana": "スウリョウ",
+    "kanji": "数量",
+    "english": "quantity; amount",
+    "vietnamese": "số lượng",
+    "word_type": "注文した商品の数量を確認してください。",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 注文した商品の数量を確認してください。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "注文した商品の数量を確認してください。",
+        "romaji": "Chuumon shita shouhin no suuryou o kakunin shite kudasai.",
+        "hiragana": "ちゅうもんしたしょうひんのすうりょうをかくにんしてください。",
+        "english": "Please check the quantity of the ordered items.",
+        "vietnamese": "Xin hãy kiểm tra số lượng hàng đã đặt."
+      },
+      {
+        "speaker": "B",
+        "japanese": "全部で二十個あります。",
+        "romaji": "Zenbu de nijukko arimasu.",
+        "hiragana": "ぜんぶでにじゅっこあります。",
+        "english": "There are twenty in total.",
+        "vietnamese": "Tổng cộng có hai mươi cái。"
+      }
+    ]
+  },
+  {
+    "id": "N3-05-002",
+    "japanese": "数値",
+    "romaji": "suuchi",
+    "hiragana": "すうち",
+    "katakana": "スウチ",
+    "kanji": "数値",
+    "english": "numerical value",
+    "vietnamese": "giá trị số",
+    "word_type": "表の数値に間違いがないか調べました。",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 表の数値に間違いがないか調べました。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "表の数値に間違いがないか調べました。",
+        "romaji": "Hyou no suuchi ni machigai ga nai ka shirabemashita.",
+        "hiragana": "ひょうのすうちにまちがいがないかしらべました。",
+        "english": "I checked the numerical values in the table.",
+        "vietnamese": "Tôi đã kiểm tra các giá trị số trong bảng."
+      },
+      {
+        "speaker": "B",
+        "japanese": "もう一度計算してみましょう。",
+        "romaji": "Mou ichido keisan shite mimashou.",
+        "hiragana": "もういちどけいさんしてみましょう。",
+        "english": "Let's calculate them one more time.",
+        "vietnamese": "Hãy tính toán lại một lần nữa."
+      }
+    ]
+  },
+  {
+    "id": "N3-05-003",
+    "japanese": "数える",
+    "romaji": "kazoeru",
+    "hiragana": "かぞえる",
+    "katakana": "カゾエル",
+    "kanji": "数える",
+    "english": "to count",
+    "vietnamese": "đếm",
+    "word_type": "参加者の人数を数えています。",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 参加者の人数を数えています。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "参加者の人数を数えています。",
+        "romaji": "Sankasha no ninzuu o kazoete imasu.",
+        "hiragana": "さんかしゃのにんずうをかぞえています。",
+        "english": "I'm counting the number of participants.",
+        "vietnamese": "Tôi đang đếm số người tham gia."
+      },
+      {
+        "speaker": "B",
+        "japanese": "名簿と比べて確認しましょう。",
+        "romaji": "Meibo to kurabete kakunin shimashou.",
+        "hiragana": "めいぼとくらべてかくにんしましょう。",
+        "english": "Let's check it against the attendance list.",
+        "vietnamese": "Hãy đối chiếu với danh sách."
+      }
+    ]
+  },
+  {
+    "id": "N3-05-004",
+    "japanese": "合計",
+    "romaji": "goukei",
+    "hiragana": "ごうけい",
+    "katakana": "ゴウケイ",
+    "kanji": "合計",
+    "english": "total; sum",
+    "vietnamese": "tổng cộng; tổng số",
+    "word_type": "三人分の料金の合計を出してください。",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 三人分の料金の合計を出してください。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "三人分の料金の合計を出してください。",
+        "romaji": "Sannin bun no ryoukin no goukei o dashite kudasai.",
+        "hiragana": "さんにんぶんのりょうきんのごうけいをだしてください。",
+        "english": "Please calculate the total cost for three people.",
+        "vietnamese": "Xin hãy tính tổng chi phí cho ba người."
+      },
+      {
+        "speaker": "B",
+        "japanese": "合計は六千円になります。",
+        "romaji": "Goukei wa rokusen en ni narimasu.",
+        "hiragana": "ごうけいはろくせんえんになります。",
+        "english": "The total comes to six thousand yen.",
+        "vietnamese": "Tổng cộng là sáu nghìn yên."
+      }
+    ]
+  },
+  {
+    "id": "N3-05-005",
+    "japanese": "平均",
+    "romaji": "heikin",
+    "hiragana": "へいきん",
+    "katakana": "ヘイキン",
+    "kanji": "平均",
+    "english": "average",
+    "vietnamese": "trung bình",
+    "word_type": "今月の平均気温は去年より高いです。",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 今月の平均気温は去年より高いです。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "今月の平均気温は去年より高いです。",
+        "romaji": "Kongetsu no heikin kion wa kyonen yori takai desu.",
+        "hiragana": "こんげつのへいきんきおんはきょねんよりたかいです。",
+        "english": "The average temperature this month is higher than last year.",
+        "vietnamese": "Nhiệt độ trung bình tháng này cao hơn năm ngoái."
+      },
+      {
+        "speaker": "B",
+        "japanese": "何度ぐらい上がりましたか。",
+        "romaji": "Nando gurai agarimashita ka.",
+        "hiragana": "なんどぐらいあがりましたか。",
+        "english": "About how many degrees did it rise?",
+        "vietnamese": "Nó tăng khoảng bao nhiêu độ?"
+      }
+    ]
+  },
+  {
+    "id": "N3-05-006",
+    "japanese": "割合",
+    "romaji": "wariai",
+    "hiragana": "わりあい",
+    "katakana": "ワリアイ",
+    "kanji": "割合",
+    "english": "ratio; proportion",
+    "vietnamese": "tỷ lệ",
+    "word_type": "女性の割合が少し増えています。",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 女性の割合が少し増えています。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "女性の割合が少し増えています。",
+        "romaji": "Josei no wariai ga sukoshi fuete imasu.",
+        "hiragana": "じょせいのわりあいがすこしふえています。",
+        "english": "The proportion of women is increasing slightly.",
+        "vietnamese": "Tỷ lệ nữ giới đang tăng nhẹ."
+      },
+      {
+        "speaker": "B",
+        "japanese": "全体の何パーセントですか。",
+        "romaji": "Zentai no nan paasento desu ka.",
+        "hiragana": "ぜんたいのなんぱあせんとですか。",
+        "english": "What percentage of the whole is that?",
+        "vietnamese": "Chiếm bao nhiêu phần trăm tổng số?"
+      }
+    ]
+  },
+  {
+    "id": "N3-05-007",
+    "japanese": "倍",
+    "romaji": "bai",
+    "hiragana": "ばい",
+    "katakana": "バイ",
+    "kanji": "倍",
+    "english": "times; -fold",
+    "vietnamese": "lần; gấp",
+    "word_type": "今年の売り上げは去年の二倍です。",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 今年の売り上げは去年の二倍です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "今年の売り上げは去年の二倍です。",
+        "romaji": "Kotoshi no uriage wa kyonen no nibai desu.",
+        "hiragana": "ことしのうりあげはきょねんのにばいです。",
+        "english": "This year's sales are twice last year's.",
+        "vietnamese": "Doanh thu năm nay gấp đôi năm ngoái."
+      },
+      {
+        "speaker": "B",
+        "japanese": "大きく伸びましたね。",
+        "romaji": "Ookiku nobimashita ne.",
+        "hiragana": "おおきくのびましたね。",
+        "english": "That's a significant increase.",
+        "vietnamese": "Tăng trưởng đáng kể nhỉ."
+      }
+    ]
+  },
+  {
+    "id": "N3-05-008",
+    "japanese": "半分",
+    "romaji": "hanbun",
+    "hiragana": "はんぶん",
+    "katakana": "ハンブン",
+    "kanji": "半分",
+    "english": "half",
+    "vietnamese": "một nửa",
+    "word_type": "ケーキを半分に分けましょう。",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: ケーキを半分に分けましょう。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "ケーキを半分に分けましょう。",
+        "romaji": "Keeki o hanbun ni wakemashou.",
+        "hiragana": "けえきをはんぶんにわけましょう。",
+        "english": "Let's divide the cake in half.",
+        "vietnamese": "Chúng ta hãy chia đôi chiếc bánh."
+      },
+      {
+        "speaker": "B",
+        "japanese": "残りは明日に取っておきます。",
+        "romaji": "Nokori wa ashita ni totte okimasu.",
+        "hiragana": "のこりはあしたにとっておきます。",
+        "english": "I'll save the rest for tomorrow.",
+        "vietnamese": "Tôi sẽ để dành phần còn lại cho ngày mai."
+      }
+    ]
+  },
+  {
+    "id": "N3-05-009",
+    "japanese": "三分の一",
+    "romaji": "sanbun no ichi",
+    "hiragana": "さんぶんのいち",
+    "katakana": "サンブンノイチ",
+    "kanji": "三分の一",
+    "english": "one third",
+    "vietnamese": "một phần ba",
+    "word_type": "予算の三分の一を交通費に使いました。",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 予算の三分の一を交通費に使いました。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "予算の三分の一を交通費に使いました。",
+        "romaji": "Yosan no sanbun no ichi o koutsuuhi ni tsukaimashita.",
+        "hiragana": "よさんのさんぶんのいちをこうつうひにつかいました。",
+        "english": "I spent one third of the budget on transportation.",
+        "vietnamese": "Tôi đã dùng một phần ba ngân sách cho chi phí đi lại."
+      },
+      {
+        "speaker": "B",
+        "japanese": "残りは何に使う予定ですか。",
+        "romaji": "Nokori wa nani ni tsukau yotei desu ka.",
+        "hiragana": "のこりはなににつかうよていですか。",
+        "english": "What do you plan to use the rest for?",
+        "vietnamese": "Bạn định dùng phần còn lại vào việc gì?"
+      }
+    ]
+  },
+  {
+    "id": "N3-05-010",
+    "japanese": "整数",
+    "romaji": "seisuu",
+    "hiragana": "せいすう",
+    "katakana": "セイスウ",
+    "kanji": "整数",
+    "english": "integer; whole number",
+    "vietnamese": "số nguyên",
+    "word_type": "答えは整数で書いてください。",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 答えは整数で書いてください。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "答えは整数で書いてください。",
+        "romaji": "Kotae wa seisuu de kaite kudasai.",
+        "hiragana": "こたえはせいすうでかいてください。",
+        "english": "Please write the answer as an integer.",
+        "vietnamese": "Hãy viết đáp án dưới dạng số nguyên."
+      },
+      {
+        "speaker": "B",
+        "japanese": "小数は使わないんですね。",
+        "romaji": "Shousuu wa tsukawanai n desu ne.",
+        "hiragana": "しょうすうはつかわないんですね。",
+        "english": "So we shouldn't use decimals.",
+        "vietnamese": "Vậy là không dùng số thập phân nhỉ."
+      }
+    ]
+  },
+  {
+    "id": "N3-05-011",
+    "japanese": "小数",
+    "romaji": "shousuu",
+    "hiragana": "しょうすう",
+    "katakana": "ショウスウ",
+    "kanji": "小数",
+    "english": "decimal; decimal fraction",
+    "vietnamese": "số thập phân",
+    "word_type": "小数点以下二桁まで計算します。",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 小数点以下二桁まで計算します。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "小数点以下二桁まで計算します。",
+        "romaji": "Shousuuten ika niketa made keisan shimasu.",
+        "hiragana": "しょうすうてんいかにけたまでけいさんします。",
+        "english": "Calculate to two decimal places.",
+        "vietnamese": "Hãy tính đến hai chữ số sau dấu thập phân."
+      },
+      {
+        "speaker": "B",
+        "japanese": "最後に四捨五入してください。",
+        "romaji": "Saigo ni shishagonyuu shite kudasai.",
+        "hiragana": "さいごにししゃごにゅうしてください。",
+        "english": "Please round it off at the end.",
+        "vietnamese": "Cuối cùng hãy làm tròn số."
+      }
+    ]
+  },
+  {
+    "id": "N3-05-012",
+    "japanese": "分数",
+    "romaji": "bunsuu",
+    "hiragana": "ぶんすう",
+    "katakana": "ブンスウ",
+    "kanji": "分数",
+    "english": "fraction",
+    "vietnamese": "phân số",
+    "word_type": "この分数を簡単な形に直してください。",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: この分数を簡単な形に直してください。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "この分数を簡単な形に直してください。",
+        "romaji": "Kono bunsuu o kantan na katachi ni naoshite kudasai.",
+        "hiragana": "このぶんすうをかんたんなかたちになおしてください。",
+        "english": "Please simplify this fraction.",
+        "vietnamese": "Hãy rút gọn phân số này."
+      },
+      {
+        "speaker": "B",
+        "japanese": "分子と分母を同じ数で割ります。",
+        "romaji": "Bunshi to bunbo o onaji kazu de warimasu.",
+        "hiragana": "ぶんしとぶんぼをおなじかずでわります。",
+        "english": "Divide the numerator and denominator by the same number.",
+        "vietnamese": "Chia tử số và mẫu số cho cùng một số."
+      }
+    ]
+  },
+  {
+    "id": "N3-05-013",
+    "japanese": "桁",
+    "romaji": "keta",
+    "hiragana": "けた",
+    "katakana": "ケタ",
+    "kanji": "桁",
+    "english": "digit; place",
+    "vietnamese": "chữ số; hàng số",
+    "word_type": "入力する数字の桁を間違えました。",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 入力する数字の桁を間違えました。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "入力する数字の桁を間違えました。",
+        "romaji": "Nyuuryoku suru suuji no keta o machigaemashita.",
+        "hiragana": "にゅうりょくするすうじのけたをまちがえました。",
+        "english": "I entered the wrong number of digits.",
+        "vietnamese": "Tôi đã nhập sai số chữ số."
+      },
+      {
+        "speaker": "B",
+        "japanese": "一桁多く入力していますよ。",
+        "romaji": "Hitoketa ooku nyuuryoku shite imasu yo.",
+        "hiragana": "ひとけたおおくにゅうりょくしていますよ。",
+        "english": "You've entered one digit too many.",
+        "vietnamese": "Bạn đã nhập thừa một chữ số."
+      }
+    ]
+  },
+  {
+    "id": "N3-05-014",
+    "japanese": "概数",
+    "romaji": "gaisuu",
+    "hiragana": "がいすう",
+    "katakana": "ガイスウ",
+    "kanji": "概数",
+    "english": "approximate number",
+    "vietnamese": "số gần đúng",
+    "word_type": "概数でいいので、参加者を教えてください。",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 概数でいいので、参加者を教えてください。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "概数でいいので、参加者を教えてください。",
+        "romaji": "Gaisuu de ii node, sankasha o oshiete kudasai.",
+        "hiragana": "がいすうでいいので、さんかしゃをおしえてください。",
+        "english": "An approximate number is fine; please tell me the number of participants.",
+        "vietnamese": "Chỉ cần con số ước lượng, hãy cho tôi biết số người tham gia."
+      },
+      {
+        "speaker": "B",
+        "japanese": "およそ百人です。",
+        "romaji": "Oyoso hyakunin desu.",
+        "hiragana": "およそひゃくにんです。",
+        "english": "About one hundred people.",
+        "vietnamese": "Khoảng một trăm người."
+      }
+    ]
+  },
+  {
+    "id": "N3-05-015",
+    "japanese": "約",
+    "romaji": "yaku",
+    "hiragana": "やく",
+    "katakana": "ヤク",
+    "kanji": "約",
+    "english": "approximately; about",
+    "vietnamese": "khoảng; xấp xỉ",
+    "word_type": "駅まで約十分かかります。",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 駅まで約十分かかります。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "駅まで約十分かかります。",
+        "romaji": "Eki made yaku juppun kakarimasu.",
+        "hiragana": "えきまでやくじゅっぷんかかります。",
+        "english": "It takes about ten minutes to get to the station.",
+        "vietnamese": "Mất khoảng mười phút để đến ga."
+      },
+      {
+        "speaker": "B",
+        "japanese": "歩いて行ける距離ですね。",
+        "romaji": "Aruite ikeru kyori desu ne.",
+        "hiragana": "あるいていけるきょりですね。",
+        "english": "That's within walking distance.",
+        "vietnamese": "Khoảng cách đó có thể đi bộ được nhỉ."
+      }
+    ]
+  },
+  {
+    "id": "N3-05-016",
+    "japanese": "以内",
+    "romaji": "inai",
+    "hiragana": "いない",
+    "katakana": "イナイ",
+    "kanji": "以内",
+    "english": "within; no more than",
+    "vietnamese": "trong phạm vi; không quá",
+    "word_type": "申し込みは三日以内にお願いします。",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 申し込みは三日以内にお願いします。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "申し込みは三日以内にお願いします。",
+        "romaji": "Moushikomi wa mikka inai ni onegai shimasu.",
+        "hiragana": "もうしこみはみっかいないにおねがいします。",
+        "english": "Please apply within three days.",
+        "vietnamese": "Xin hãy đăng ký trong vòng ba ngày."
+      },
+      {
+        "speaker": "B",
+        "japanese": "期限を過ぎないようにします。",
+        "romaji": "Kigen o suginai you ni shimasu.",
+        "hiragana": "きげんをすぎないようにします。",
+        "english": "I'll make sure not to miss the deadline.",
+        "vietnamese": "Tôi sẽ chú ý không để quá hạn."
+      }
+    ]
+  },
+  {
+    "id": "N3-05-017",
+    "japanese": "以上",
+    "romaji": "ijou",
+    "hiragana": "いじょう",
+    "katakana": "イジョウ",
+    "kanji": "以上",
+    "english": "or more; at least",
+    "vietnamese": "trở lên; ít nhất",
+    "word_type": "この商品は五千円以上で送料無料です。",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: この商品は五千円以上で送料無料です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "この商品は五千円以上で送料無料です。",
+        "romaji": "Kono shouhin wa gosen en ijou de souryou muryou desu.",
+        "hiragana": "このしょうひんはごせんえんいじょうでそうりょうむりょうです。",
+        "english": "Shipping is free for orders of 5,000 yen or more.",
+        "vietnamese": "Sản phẩm này được miễn phí vận chuyển với đơn từ 5.000 yên trở lên."
+      },
+      {
+        "speaker": "B",
+        "japanese": "あと少し買えば条件を満たします。",
+        "romaji": "Ato sukoshi kaeba jouken o mitashimasu.",
+        "hiragana": "あとすこしかえばじょうけんをみたします。",
+        "english": "If we buy a little more, we'll meet the requirement.",
+        "vietnamese": "Mua thêm một chút nữa là đủ điều kiện."
+      }
+    ]
+  },
+  {
+    "id": "N3-05-018",
+    "japanese": "未満",
+    "romaji": "miman",
+    "hiragana": "みまん",
+    "katakana": "ミマン",
+    "kanji": "未満",
+    "english": "less than; under",
+    "vietnamese": "dưới; chưa đến",
+    "word_type": "対象は十八歳未満の人です。",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 対象は十八歳未満の人です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "対象は十八歳未満の人です。",
+        "romaji": "Taishou wa juuhassai miman no hito desu.",
+        "hiragana": "たいしょうはじゅうはっさいみまんのひとです。",
+        "english": "The eligible people are those under eighteen.",
+        "vietnamese": "Đối tượng là người chưa đủ mười tám tuổi."
+      },
+      {
+        "speaker": "B",
+        "japanese": "年齢を確認する必要がありますね。",
+        "romaji": "Nenrei o kakunin suru hitsuyou ga arimasu ne.",
+        "hiragana": "ねんれいをかくにんするひつようがありますね。",
+        "english": "We need to check their ages.",
+        "vietnamese": "Chúng ta cần xác nhận độ tuổi."
+      }
+    ]
+  },
+  {
+    "id": "N3-05-019",
+    "japanese": "最大",
+    "romaji": "saidai",
+    "hiragana": "さいだい",
+    "katakana": "サイダイ",
+    "kanji": "最大",
+    "english": "maximum; largest",
+    "vietnamese": "tối đa; lớn nhất",
+    "word_type": "一度に最大五人まで入れます。",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 一度に最大五人まで入れます。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "一度に最大五人まで入れます。",
+        "romaji": "Ichido ni saidai gonin made hairemasu.",
+        "hiragana": "いちどにさいだいごにんまではいれます。",
+        "english": "Up to five people can enter at one time.",
+        "vietnamese": "Mỗi lượt có thể vào tối đa năm người."
+      },
+      {
+        "speaker": "B",
+        "japanese": "六人の場合は二回に分けましょう。",
+        "romaji": "Rokunin no baai wa nikai ni wakemashou.",
+        "hiragana": "ろくにんのばあいはにかいにわけましょう。",
+        "english": "For six people, let's split into two groups.",
+        "vietnamese": "Nếu có sáu người, hãy chia thành hai lượt."
+      }
+    ]
+  },
+  {
+    "id": "N3-05-020",
+    "japanese": "最小",
+    "romaji": "saishou",
+    "hiragana": "さいしょう",
+    "katakana": "サイショウ",
+    "kanji": "最小",
+    "english": "minimum; smallest",
+    "vietnamese": "tối thiểu; nhỏ nhất",
+    "word_type": "この機械は最小の設定でも音が大きいです。",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: この機械は最小の設定でも音が大きいです。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "この機械は最小の設定でも音が大きいです。",
+        "romaji": "Kono kikai wa saishou no settei demo oto ga ookii desu.",
+        "hiragana": "このきかいはさいしょうのせっていでもおとがおおきいです。",
+        "english": "This machine is loud even at its minimum setting.",
+        "vietnamese": "Máy này vẫn ồn ngay cả ở mức cài đặt thấp nhất."
+      },
+      {
+        "speaker": "B",
+        "japanese": "静かな場所では使いにくいですね。",
+        "romaji": "Shizuka na basho de wa tsukai nikui desu ne.",
+        "hiragana": "しずかなばしょではつかいにくいですね。",
+        "english": "It's difficult to use in quiet places.",
+        "vietnamese": "Khó sử dụng ở những nơi yên tĩnh nhỉ."
+      }
+    ]
+  },
+  {
+    "id": "N3-05-021",
+    "japanese": "増加",
+    "romaji": "zouka",
+    "hiragana": "ぞうか",
+    "katakana": "ゾウカ",
+    "kanji": "増加",
+    "english": "increase; growth",
+    "vietnamese": "sự gia tăng",
+    "word_type": "利用者の数が急に増加しました。",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 利用者の数が急に増加しました。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "利用者の数が急に増加しました。",
+        "romaji": "Riyousha no kazu ga kyuu ni zouka shimashita.",
+        "hiragana": "りようしゃのかずがきゅうにぞうかしました。",
+        "english": "The number of users increased suddenly.",
+        "vietnamese": "Số lượng người dùng đã tăng đột ngột."
+      },
+      {
+        "speaker": "B",
+        "japanese": "原因を調べる必要があります。",
+        "romaji": "Genin o shiraberu hitsuyou ga arimasu.",
+        "hiragana": "げんいんをしらべるひつようがあります。",
+        "english": "We need to investigate the cause.",
+        "vietnamese": "Chúng ta cần tìm hiểu nguyên nhân."
+      }
+    ]
+  },
+  {
+    "id": "N3-05-022",
+    "japanese": "減少",
+    "romaji": "genshou",
+    "hiragana": "げんしょう",
+    "katakana": "ゲンショウ",
+    "kanji": "減少",
+    "english": "decrease; reduction",
+    "vietnamese": "sự suy giảm",
+    "word_type": "今年は事故の件数が減少しています。",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 今年は事故の件数が減少しています。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "今年は事故の件数が減少しています。",
+        "romaji": "Kotoshi wa jiko no kensuu ga genshou shite imasu.",
+        "hiragana": "ことしはじこのけんすうがげんしょうしています。",
+        "english": "The number of accidents has decreased this year.",
+        "vietnamese": "Số vụ tai nạn năm nay đang giảm."
+      },
+      {
+        "speaker": "B",
+        "japanese": "安全対策の効果かもしれません。",
+        "romaji": "Anzen taisaku no kouka kamo shiremasen.",
+        "hiragana": "あんぜんたいさくのこうかかもしれません。",
+        "english": "It may be the effect of safety measures.",
+        "vietnamese": "Có thể đó là hiệu quả của các biện pháp an toàn."
+      }
+    ]
+  },
+  {
+    "id": "N3-05-023",
+    "japanese": "差",
+    "romaji": "sa",
+    "hiragana": "さ",
+    "katakana": "サ",
+    "kanji": "差",
+    "english": "difference; gap",
+    "vietnamese": "sự chênh lệch; khác biệt",
+    "word_type": "二つの商品の価格の差は五百円です。",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 二つの商品の価格の差は五百円です。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "二つの商品の価格の差は五百円です。",
+        "romaji": "Futatsu no shouhin no kakaku no sa wa gohyaku en desu.",
+        "hiragana": "ふたつのしょうひんのかかくのさはごひゃくえんです。",
+        "english": "The price difference between the two products is 500 yen.",
+        "vietnamese": "Chênh lệch giá giữa hai sản phẩm là 500 yên."
+      },
+      {
+        "speaker": "B",
+        "japanese": "品質にも違いがありますか。",
+        "romaji": "Hinshitsu ni mo chigai ga arimasu ka.",
+        "hiragana": "ひんしつにもちがいがありますか。",
+        "english": "Is there a difference in quality too?",
+        "vietnamese": "Chất lượng cũng có khác biệt không?"
+      }
+    ]
+  },
+  {
+    "id": "N3-05-024",
+    "japanese": "総数",
+    "romaji": "sousuu",
+    "hiragana": "そうすう",
+    "katakana": "ソウスウ",
+    "kanji": "総数",
+    "english": "total number",
+    "vietnamese": "tổng số",
+    "word_type": "応募者の総数を発表しました。",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 応募者の総数を発表しました。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "応募者の総数を発表しました。",
+        "romaji": "Oubosha no sousuu o happyou shimashita.",
+        "hiragana": "おうぼしゃのそうすうをはっぴょうしました。",
+        "english": "We announced the total number of applicants.",
+        "vietnamese": "Chúng tôi đã công bố tổng số người ứng tuyển."
+      },
+      {
+        "speaker": "B",
+        "japanese": "去年より多かったですか。",
+        "romaji": "Kyonen yori ookatta desu ka.",
+        "hiragana": "きょねんよりおおかったですか。",
+        "english": "Was it more than last year?",
+        "vietnamese": "Có nhiều hơn năm ngoái không?"
+      }
+    ]
+  },
+  {
+    "id": "N3-05-025",
+    "japanese": "個数",
+    "romaji": "kosuu",
+    "hiragana": "こすう",
+    "katakana": "コスウ",
+    "kanji": "個数",
+    "english": "number of individual items",
+    "vietnamese": "số lượng món/cái",
+    "word_type": "箱に入っている商品の個数を数えます。",
+    "jlpt_level": "N3",
+    "usage_note": "Cách dùng: 箱に入っている商品の個数を数えます。",
+    "dialogue": [
+      {
+        "speaker": "A",
+        "japanese": "箱に入っている商品の個数を数えます。",
+        "romaji": "Hako ni haitte iru shouhin no kosuu o kazoemasu.",
+        "hiragana": "はこにはいっているしょうひんのこすうをかぞえます。",
+        "english": "I'll count the number of products in the box.",
+        "vietnamese": "Tôi sẽ đếm số sản phẩm trong hộp."
+      },
+      {
+        "speaker": "B",
+        "japanese": "ラベルには二十四個と書いてあります。",
+        "romaji": "Raberu ni wa nijuu yonko to kaite arimasu.",
+        "hiragana": "らべるにはにじゅうよんことかいてあります。",
+        "english": "The label says there are twenty-four.",
+        "vietnamese": "Trên nhãn ghi có hai mươi bốn cái."
+      }
+    ]
+  }
+]

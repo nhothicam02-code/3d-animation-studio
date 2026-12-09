@@ -1,0 +1,783 @@
+{
+  "level": "N3",
+  "topic_number": 20,
+  "topic": "Bạn bè và các mối quan hệ nâng cao",
+  "vocabulary_count": 25,
+  "vocabulary": [
+    {
+      "id": "N3-20-001",
+      "japanese": "交友関係",
+      "romaji": "kouyuu kankei",
+      "hiragana": "こうゆうかんけい",
+      "katakana": "コウユウカンケイ",
+      "kanji": "交友関係",
+      "english": "social circle",
+      "vietnamese": "các mối quan hệ bạn bè",
+      "word_type": "Danh từ / cụm từ",
+      "jlpt_level": "N3",
+      "usage_note": "友人や知人との付き合いの範囲。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "大学に入って交友関係が広がりましたか。",
+          "romaji": "Daigaku ni haitte kouyuu kankei ga hirogarimashita ka.",
+          "hiragana": "だいがくにはいってこうゆうかんけいがひろがりましたか。",
+          "english": "Has your social circle expanded since entering university?",
+          "vietnamese": "Từ khi vào đại học, quan hệ bạn bè của bạn có rộng hơn không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、サークルで多くの人と知り合いました。",
+          "romaji": "Hai, saakuru de ooku no hito to shiriaimashita.",
+          "hiragana": "はい、さーくるでおおくのひととしりあいました。",
+          "english": "Yes, I met many people through a club.",
+          "vietnamese": "Có, tôi quen nhiều người qua câu lạc bộ."
+        }
+      ]
+    },
+    {
+      "id": "N3-20-002",
+      "japanese": "親友",
+      "romaji": "shin'yuu",
+      "hiragana": "しんゆう",
+      "katakana": "シンユウ",
+      "kanji": "親友",
+      "english": "close friend",
+      "vietnamese": "bạn thân",
+      "word_type": "Danh từ / cụm từ",
+      "jlpt_level": "N3",
+      "usage_note": "特に親しく、深い信頼関係にある友人。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "彼とはいつから親友なんですか。",
+          "romaji": "Kare to wa itsu kara shin'yuu nan desu ka.",
+          "hiragana": "かれとはいつからしんゆうなんですか。",
+          "english": "How long have you been close friends?",
+          "vietnamese": "Bạn thân với anh ấy từ khi nào?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "高校時代からずっと仲がいいんです。",
+          "romaji": "Koukou jidai kara zutto naka ga ii n desu.",
+          "hiragana": "こうこうじだいからずっとなかがいいんです。",
+          "english": "We've been close since high school.",
+          "vietnamese": "Chúng tôi thân nhau từ hồi cấp ba."
+        }
+      ]
+    },
+    {
+      "id": "N3-20-003",
+      "japanese": "幼なじみ",
+      "romaji": "osananajimi",
+      "hiragana": "おさななじみ",
+      "katakana": "オサナナジミ",
+      "kanji": "幼",
+      "english": "childhood friend",
+      "vietnamese": "bạn thuở nhỏ",
+      "word_type": "Danh từ / cụm từ",
+      "jlpt_level": "N3",
+      "usage_note": "幼いころから知り合いで親しくしている人。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "彼女は私の幼なじみです。",
+          "romaji": "Kanojo wa watashi no osananajimi desu.",
+          "hiragana": "かのじょはわたしのおさななじみです。",
+          "english": "She is my childhood friend.",
+          "vietnamese": "Cô ấy là bạn thuở nhỏ của tôi."
+        },
+        {
+          "speaker": "B",
+          "japanese": "子どものころから同じ町に住んでいました。",
+          "romaji": "Kodomo no koro kara onaji machi ni sunde imashita.",
+          "hiragana": "こどものころからおなじまちにすんでいました。",
+          "english": "We've lived in the same town since childhood.",
+          "vietnamese": "Chúng tôi sống cùng thị trấn từ bé."
+        }
+      ]
+    },
+    {
+      "id": "N3-20-004",
+      "japanese": "知り合い",
+      "romaji": "shiriai",
+      "hiragana": "しりあい",
+      "katakana": "シリアイ",
+      "kanji": "知合",
+      "english": "acquaintance",
+      "vietnamese": "người quen",
+      "word_type": "Danh từ / cụm từ",
+      "jlpt_level": "N3",
+      "usage_note": "顔や名前を知っていて面識がある人。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この人を知っていますか。",
+          "romaji": "Kono hito o shitte imasu ka.",
+          "hiragana": "このひとをしっていますか。",
+          "english": "Do you know this person?",
+          "vietnamese": "Bạn biết người này không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "ええ、仕事で一度会った知り合いです。",
+          "romaji": "Ee, shigoto de ichido atta shiriai desu.",
+          "hiragana": "ええ、しごとでいちどあったしりあいです。",
+          "english": "Yes, an acquaintance I met at work.",
+          "vietnamese": "Có, người quen tôi từng gặp trong công việc."
+        }
+      ]
+    },
+    {
+      "id": "N3-20-005",
+      "japanese": "人脈",
+      "romaji": "jinmyaku",
+      "hiragana": "じんみゃく",
+      "katakana": "ジンミャク",
+      "kanji": "人脈",
+      "english": "network of contacts",
+      "vietnamese": "mạng lưới quan hệ",
+      "word_type": "Danh từ / cụm từ",
+      "jlpt_level": "N3",
+      "usage_note": "仕事や活動を通じて築いた人とのつながり。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この業界では人脈が大切です。",
+          "romaji": "Kono gyoukai de wa jinmyaku ga taisetsu desu.",
+          "hiragana": "このぎょうかいではじんみゃくがたいせつです。",
+          "english": "Connections matter in this industry.",
+          "vietnamese": "Trong ngành này, mạng lưới quan hệ rất quan trọng."
+        },
+        {
+          "speaker": "B",
+          "japanese": "交流会に参加して少しずつ広げています。",
+          "romaji": "Kouryuukai ni sanka shite sukoshi zutsu hirogete imasu.",
+          "hiragana": "こうりゅうかいにさんかしてすこしずつひろげています。",
+          "english": "I'm expanding mine through networking events.",
+          "vietnamese": "Tôi đang mở rộng dần qua các buổi giao lưu."
+        }
+      ]
+    },
+    {
+      "id": "N3-20-006",
+      "japanese": "信頼関係",
+      "romaji": "shinrai kankei",
+      "hiragana": "しんらいかんけい",
+      "katakana": "シンライカンケイ",
+      "kanji": "信頼関係",
+      "english": "relationship of trust",
+      "vietnamese": "mối quan hệ tin cậy",
+      "word_type": "Danh từ / cụm từ",
+      "jlpt_level": "N3",
+      "usage_note": "互いを信じ、安心して付き合える関係。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "チーム内の信頼関係を築きたいです。",
+          "romaji": "Chiimu nai no shinrai kankei o kizukitai desu.",
+          "hiragana": "ちーむないのしんらいかんけいをきずきたいです。",
+          "english": "I want to build trust within the team.",
+          "vietnamese": "Tôi muốn xây dựng sự tin cậy trong nhóm."
+        },
+        {
+          "speaker": "B",
+          "japanese": "まず相手の話をよく聞くことが大切です。",
+          "romaji": "Mazu aite no hanashi o yoku kiku koto ga taisetsu desu.",
+          "hiragana": "まずあいてのはなしをよくきくことがたいせつです。",
+          "english": "First, listen carefully to others.",
+          "vietnamese": "Trước tiên, hãy lắng nghe người khác."
+        }
+      ]
+    },
+    {
+      "id": "N3-20-007",
+      "japanese": "気が合う",
+      "romaji": "ki ga au",
+      "hiragana": "きがあう",
+      "katakana": "キガアウ",
+      "kanji": "気合",
+      "english": "to get along",
+      "vietnamese": "hợp tính",
+      "word_type": "Danh từ / cụm từ",
+      "jlpt_level": "N3",
+      "usage_note": "性格や考え方が似ていて一緒にいて自然に感じる。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "新しい同僚とは気が合いますか。",
+          "romaji": "Atarashii douryou to wa ki ga aimasu ka.",
+          "hiragana": "あたらしいどうりょうとはきがあいますか。",
+          "english": "Do you get along with your new colleague?",
+          "vietnamese": "Bạn có hợp tính với đồng nghiệp mới không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "趣味が同じなので話しやすいです。",
+          "romaji": "Shumi ga onaji na node hanashiyasui desu.",
+          "hiragana": "しゅみがおなじなのではなしやすいです。",
+          "english": "We share a hobby, so it's easy to talk.",
+          "vietnamese": "Chúng tôi cùng sở thích nên dễ nói chuyện."
+        }
+      ]
+    },
+    {
+      "id": "N3-20-008",
+      "japanese": "打ち解ける",
+      "romaji": "uchitokeru",
+      "hiragana": "うちとける",
+      "katakana": "ウチトケル",
+      "kanji": "打解",
+      "english": "to become friendly",
+      "vietnamese": "trở nên thân thiết",
+      "word_type": "Danh từ / cụm từ",
+      "jlpt_level": "N3",
+      "usage_note": "緊張や遠慮がなくなり親しく話せるようになる。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "最初は静かでしたが、すぐに打ち解けました。",
+          "romaji": "Saisho wa shizuka deshita ga, sugu ni uchitokemashita.",
+          "hiragana": "さいしょはしずかでしたが、すぐにうちとけました。",
+          "english": "I was quiet at first, but soon opened up.",
+          "vietnamese": "Ban đầu tôi khá im lặng nhưng nhanh chóng cởi mở."
+        },
+        {
+          "speaker": "B",
+          "japanese": "みんなが気さくに話しかけてくれたんです。",
+          "romaji": "Minna ga kisaku ni hanashikakete kureta n desu.",
+          "hiragana": "みんながきさくにはなしかけてくれたんです。",
+          "english": "Everyone spoke to me in a friendly way.",
+          "vietnamese": "Mọi người đã chủ động bắt chuyện thân thiện."
+        }
+      ]
+    },
+    {
+      "id": "N3-20-009",
+      "japanese": "付き合い",
+      "romaji": "tsukiai",
+      "hiragana": "つきあい",
+      "katakana": "ツキアイ",
+      "kanji": "付合",
+      "english": "social relationship",
+      "vietnamese": "sự giao thiệp",
+      "word_type": "Danh từ / cụm từ",
+      "jlpt_level": "N3",
+      "usage_note": "人と継続的に関わり交流すること。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "職場の人との付き合いは多いですか。",
+          "romaji": "Shokuba no hito to no tsukiai wa ooi desu ka.",
+          "hiragana": "しょくばのひととのつきあいはおおいですか。",
+          "english": "Do you socialize much with coworkers?",
+          "vietnamese": "Bạn có thường giao lưu với đồng nghiệp không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "必要な集まりにはできるだけ参加します。",
+          "romaji": "Hitsuyou na atsumari ni wa dekiru dake sanka shimasu.",
+          "hiragana": "ひつようなあつまりにはできるだけさんかします。",
+          "english": "I try to attend important gatherings.",
+          "vietnamese": "Tôi cố gắng tham gia các buổi gặp mặt cần thiết."
+        }
+      ]
+    },
+    {
+      "id": "N3-20-010",
+      "japanese": "交流",
+      "romaji": "kouryuu",
+      "hiragana": "こうりゅう",
+      "katakana": "コウリュウ",
+      "kanji": "交流",
+      "english": "interaction / exchange",
+      "vietnamese": "sự giao lưu",
+      "word_type": "Danh từ / cụm từ",
+      "jlpt_level": "N3",
+      "usage_note": "人々が互いに情報や考えを伝え合うこと。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "地域の人々との交流を深めたいです。",
+          "romaji": "Chiiki no hitobito to no kouryuu o fukametai desu.",
+          "hiragana": "ちいきのひとびととのこうりゅうをふかめたいです。",
+          "english": "I want to deepen ties with local people.",
+          "vietnamese": "Tôi muốn tăng cường giao lưu với người dân địa phương."
+        },
+        {
+          "speaker": "B",
+          "japanese": "週末のイベントに参加してみませんか。",
+          "romaji": "Shuumatsu no ibento ni sanka shite mimasen ka.",
+          "hiragana": "しゅうまつのいべんとにさんかしてみませんか。",
+          "english": "Why not join the weekend event?",
+          "vietnamese": "Sao bạn không thử tham gia sự kiện cuối tuần?"
+        }
+      ]
+    },
+    {
+      "id": "N3-20-011",
+      "japanese": "親睦",
+      "romaji": "shinboku",
+      "hiragana": "しんぼく",
+      "katakana": "シンボク",
+      "kanji": "親睦",
+      "english": "fellowship",
+      "vietnamese": "tình thân hữu",
+      "word_type": "Danh từ / cụm từ",
+      "jlpt_level": "N3",
+      "usage_note": "人々が親しくなり関係を深めること。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "部署の親睦会に参加しますか。",
+          "romaji": "Busho no shinbokukai ni sanka shimasu ka.",
+          "hiragana": "ぶしょのしんぼくかいにさんかしますか。",
+          "english": "Will you attend the department social event?",
+          "vietnamese": "Bạn tham gia buổi giao lưu của phòng chứ?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "はい、新しいメンバーとも話したいです。",
+          "romaji": "Hai, atarashii menbaa to mo hanashitai desu.",
+          "hiragana": "はい、あたらしいめんばーともはなしたいです。",
+          "english": "Yes, I want to talk with new members too.",
+          "vietnamese": "Có, tôi cũng muốn nói chuyện với thành viên mới."
+        }
+      ]
+    },
+    {
+      "id": "N3-20-012",
+      "japanese": "仲直り",
+      "romaji": "nakanaori",
+      "hiragana": "なかなおり",
+      "katakana": "ナカナオリ",
+      "kanji": "仲直",
+      "english": "reconciliation",
+      "vietnamese": "làm hòa",
+      "word_type": "Danh từ / cụm từ",
+      "jlpt_level": "N3",
+      "usage_note": "けんかや対立の後で再び良い関係に戻ること。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "友達と仲直りできましたか。",
+          "romaji": "Tomodachi to nakanaori dekimashita ka.",
+          "hiragana": "ともだちとなかなおりできましたか。",
+          "english": "Did you make up with your friend?",
+          "vietnamese": "Bạn đã làm hòa với bạn mình chưa?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "昨日、こちらから謝りました。",
+          "romaji": "Kinou, kochira kara ayamarimashita.",
+          "hiragana": "きのう、こちらからあやまりました。",
+          "english": "I apologized first yesterday.",
+          "vietnamese": "Hôm qua tôi đã chủ động xin lỗi."
+        }
+      ]
+    },
+    {
+      "id": "N3-20-013",
+      "japanese": "誤解",
+      "romaji": "gokai",
+      "hiragana": "ごかい",
+      "katakana": "ゴカイ",
+      "kanji": "誤解",
+      "english": "misunderstanding",
+      "vietnamese": "sự hiểu lầm",
+      "word_type": "Danh từ / cụm từ",
+      "jlpt_level": "N3",
+      "usage_note": "相手の言葉や行動の意味を間違って理解すること。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "二人の間に誤解があるようです。",
+          "romaji": "Futari no aida ni gokai ga aru you desu.",
+          "hiragana": "ふたりのあいだにごかいがあるようです。",
+          "english": "There seems to be a misunderstanding.",
+          "vietnamese": "Có vẻ giữa hai người có hiểu lầm."
+        },
+        {
+          "speaker": "B",
+          "japanese": "直接話せば解決できると思います。",
+          "romaji": "Chokusetsu hanaseba kaiketsu dekiru to omoimasu.",
+          "hiragana": "ちょくせつはなせばかいけつできるとおもいます。",
+          "english": "I think they can resolve it by talking directly.",
+          "vietnamese": "Tôi nghĩ họ có thể giải quyết bằng cách nói chuyện trực tiếp."
+        }
+      ]
+    },
+    {
+      "id": "N3-20-014",
+      "japanese": "気まずい",
+      "romaji": "kimazui",
+      "hiragana": "きまずい",
+      "katakana": "キマズイ",
+      "kanji": "気",
+      "english": "awkward",
+      "vietnamese": "ngượng ngùng, khó xử",
+      "word_type": "Danh từ / cụm từ",
+      "jlpt_level": "N3",
+      "usage_note": "相手との関係や場の雰囲気が居心地悪く感じられる。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "昨日のけんかの後で気まずくなりました。",
+          "romaji": "Kinou no kenka no ato de kimazuku narimashita.",
+          "hiragana": "きのうのけんかのあとできまずくなりました。",
+          "english": "Things became awkward after yesterday's argument.",
+          "vietnamese": "Sau cuộc cãi vã hôm qua, không khí trở nên khó xử."
+        },
+        {
+          "speaker": "B",
+          "japanese": "少し時間を置いて話してみたらどうですか。",
+          "romaji": "Sukoshi jikan o oite hanashite mitara dou desu ka.",
+          "hiragana": "すこしじかんをおいてはなしてみたらどうですか。",
+          "english": "Why not wait a little and try talking?",
+          "vietnamese": "Sao bạn không đợi một chút rồi thử nói chuyện?"
+        }
+      ]
+    },
+    {
+      "id": "N3-20-015",
+      "japanese": "遠慮",
+      "romaji": "enryo",
+      "hiragana": "えんりょ",
+      "katakana": "エンリョ",
+      "kanji": "遠慮",
+      "english": "reserve / holding back",
+      "vietnamese": "sự khách sáo, e dè",
+      "word_type": "Danh từ / cụm từ",
+      "jlpt_level": "N3",
+      "usage_note": "相手に気を使って自分の希望や行動を控えること。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "どうぞ遠慮しないで食べてください。",
+          "romaji": "Douzo enryo shinai de tabete kudasai.",
+          "hiragana": "どうぞえんりょしないでたべてください。",
+          "english": "Please don't hold back; help yourself.",
+          "vietnamese": "Cứ tự nhiên ăn nhé, đừng khách sáo."
+        },
+        {
+          "speaker": "B",
+          "japanese": "ありがとうございます。では少しいただきます。",
+          "romaji": "Arigatou gozaimasu. Dewa sukoshi itadakimasu.",
+          "hiragana": "ありがとうございます。ではすこしいただきます。",
+          "english": "Thank you. I'll have a little.",
+          "vietnamese": "Cảm ơn. Vậy tôi xin ăn một chút."
+        }
+      ]
+    },
+    {
+      "id": "N3-20-016",
+      "japanese": "気配り",
+      "romaji": "kikubari",
+      "hiragana": "きくばり",
+      "katakana": "キクバリ",
+      "kanji": "気配",
+      "english": "thoughtfulness",
+      "vietnamese": "sự quan tâm tinh tế",
+      "word_type": "Danh từ / cụm từ",
+      "jlpt_level": "N3",
+      "usage_note": "周囲の状況や人の気持ちに注意を払うこと。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "彼女はいつも気配りができますね。",
+          "romaji": "Kanojo wa itsumo kikubari ga dekimasu ne.",
+          "hiragana": "かのじょはいつもきくばりができますね。",
+          "english": "She's always so considerate.",
+          "vietnamese": "Cô ấy lúc nào cũng tinh tế nhỉ?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "困っている人にすぐ気づくんです。",
+          "romaji": "Komatte iru hito ni sugu kizuku n desu.",
+          "hiragana": "こまっているひとにすぐきづくんです。",
+          "english": "She quickly notices when someone needs help.",
+          "vietnamese": "Cô ấy nhanh chóng nhận ra ai cần giúp đỡ."
+        }
+      ]
+    },
+    {
+      "id": "N3-20-017",
+      "japanese": "思いやり",
+      "romaji": "omoiyari",
+      "hiragana": "おもいやり",
+      "katakana": "オモイヤリ",
+      "kanji": "思",
+      "english": "compassion",
+      "vietnamese": "lòng quan tâm, cảm thông",
+      "word_type": "Danh từ / cụm từ",
+      "jlpt_level": "N3",
+      "usage_note": "相手の立場や気持ちを想像して大切にする心。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "人間関係には思いやりが必要です。",
+          "romaji": "Ningen kankei ni wa omoiyari ga hitsuyou desu.",
+          "hiragana": "にんげんかんけいにはおもいやりがひつようです。",
+          "english": "Compassion is essential in relationships.",
+          "vietnamese": "Sự cảm thông rất cần thiết trong các mối quan hệ."
+        },
+        {
+          "speaker": "B",
+          "japanese": "相手の立場で考えるようにしています。",
+          "romaji": "Aite no tachiba de kangaeru you ni shite imasu.",
+          "hiragana": "あいてのたちばでかんがえるようにしています。",
+          "english": "I try to see things from the other person's perspective.",
+          "vietnamese": "Tôi cố gắng suy nghĩ từ vị trí của người khác."
+        }
+      ]
+    },
+    {
+      "id": "N3-20-018",
+      "japanese": "礼儀",
+      "romaji": "reigi",
+      "hiragana": "れいぎ",
+      "katakana": "レイギ",
+      "kanji": "礼儀",
+      "english": "manners / courtesy",
+      "vietnamese": "lễ nghi, phép lịch sự",
+      "word_type": "Danh từ / cụm từ",
+      "jlpt_level": "N3",
+      "usage_note": "社会生活で相手に敬意を示すための作法。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "初対面では礼儀を大切にしています。",
+          "romaji": "Shotaimen de wa reigi o taisetsu ni shite imasu.",
+          "hiragana": "しょたいめんではれいぎをたいせつにしています。",
+          "english": "I value manners when meeting someone for the first time.",
+          "vietnamese": "Tôi coi trọng phép lịch sự khi gặp lần đầu."
+        },
+        {
+          "speaker": "B",
+          "japanese": "丁寧な言葉遣いを心がけています。",
+          "romaji": "Teinei na kotobazukai o kokorogakete imasu.",
+          "hiragana": "ていねいなことばづかいをこころがけています。",
+          "english": "I try to use polite language.",
+          "vietnamese": "Tôi cố gắng sử dụng ngôn ngữ lịch sự."
+        }
+      ]
+    },
+    {
+      "id": "N3-20-019",
+      "japanese": "親しみ",
+      "romaji": "shitashimi",
+      "hiragana": "したしみ",
+      "katakana": "シタシミ",
+      "kanji": "親",
+      "english": "familiarity / friendliness",
+      "vietnamese": "sự thân thiện, gần gũi",
+      "word_type": "Danh từ / cụm từ",
+      "jlpt_level": "N3",
+      "usage_note": "相手に親近感を持ち心を近く感じること。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この店には親しみを感じます。",
+          "romaji": "Kono mise ni wa shitashimi o kanjimasu.",
+          "hiragana": "このみせにはしたしみをかんじます。",
+          "english": "I feel a sense of familiarity with this shop.",
+          "vietnamese": "Tôi cảm thấy gần gũi với cửa hàng này."
+        },
+        {
+          "speaker": "B",
+          "japanese": "店員さんがいつも笑顔だからでしょう。",
+          "romaji": "Ten'in san ga itsumo egao dakara deshou.",
+          "hiragana": "てんいんさんがいつもえがおだからでしょう。",
+          "english": "Maybe it's because the staff always smile.",
+          "vietnamese": "Có lẽ vì nhân viên lúc nào cũng tươi cười."
+        }
+      ]
+    },
+    {
+      "id": "N3-20-020",
+      "japanese": "疎遠",
+      "romaji": "soen",
+      "hiragana": "そえん",
+      "katakana": "ソエン",
+      "kanji": "疎遠",
+      "english": "becoming distant",
+      "vietnamese": "xa cách, ít liên lạc",
+      "word_type": "Danh từ / cụm từ",
+      "jlpt_level": "N3",
+      "usage_note": "以前親しかった人と連絡や交流が少なくなること。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "卒業してから彼とは疎遠になりました。",
+          "romaji": "Sotsugyou shite kara kare to wa soen ni narimashita.",
+          "hiragana": "そつぎょうしてからかれとはそえんになりました。",
+          "english": "I've grown distant from him since graduation.",
+          "vietnamese": "Từ sau khi tốt nghiệp, tôi ít liên lạc với anh ấy."
+        },
+        {
+          "speaker": "B",
+          "japanese": "忙しくても一度連絡してみたらどうですか。",
+          "romaji": "Isogashikute mo ichido renraku shite mitara dou desu ka.",
+          "hiragana": "いそがしくてもいちどれんらくしてみたらどうですか。",
+          "english": "Why not contact him once, even if you're busy?",
+          "vietnamese": "Dù bận, sao bạn không thử liên lạc một lần?"
+        }
+      ]
+    },
+    {
+      "id": "N3-20-021",
+      "japanese": "絶交",
+      "romaji": "zekkou",
+      "hiragana": "ぜっこう",
+      "katakana": "ゼッコウ",
+      "kanji": "絶交",
+      "english": "break off a friendship",
+      "vietnamese": "tuyệt giao",
+      "word_type": "Danh từ / cụm từ",
+      "jlpt_level": "N3",
+      "usage_note": "友人との関係を完全に断つこと。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "彼と絶交したというのは本当ですか。",
+          "romaji": "Kare to zekkou shita to iu no wa hontou desu ka.",
+          "hiragana": "かれとぜっこうしたというのはほんとうですか。",
+          "english": "Is it true you ended your friendship with him?",
+          "vietnamese": "Có thật là bạn đã tuyệt giao với anh ấy không?"
+        },
+        {
+          "speaker": "B",
+          "japanese": "まだ話し合う余地はあると思います。",
+          "romaji": "Mada hanashiau yochi wa aru to omoimasu.",
+          "hiragana": "まだはなしあうよちはあるとおもいます。",
+          "english": "I think there's still room to talk things over.",
+          "vietnamese": "Tôi nghĩ vẫn còn cơ hội nói chuyện."
+        }
+      ]
+    },
+    {
+      "id": "N3-20-022",
+      "japanese": "和解",
+      "romaji": "wakai",
+      "hiragana": "わかい",
+      "katakana": "ワカイ",
+      "kanji": "和解",
+      "english": "reconciliation",
+      "vietnamese": "sự hòa giải",
+      "word_type": "Danh từ / cụm từ",
+      "jlpt_level": "N3",
+      "usage_note": "対立していた人が争いを終わらせ関係を修復すること。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "両者は話し合いの末に和解しました。",
+          "romaji": "Ryousha wa hanashiai no sue ni wakai shimashita.",
+          "hiragana": "りょうしゃははなしあいのすえにわかいしました。",
+          "english": "The two sides reconciled after discussions.",
+          "vietnamese": "Hai bên đã hòa giải sau khi thảo luận."
+        },
+        {
+          "speaker": "B",
+          "japanese": "第三者が間に入ってくれたそうです。",
+          "romaji": "Daisansha ga aida ni haitte kureta sou desu.",
+          "hiragana": "だいさんしゃがあいだにはいってくれたそうです。",
+          "english": "A third party reportedly mediated.",
+          "vietnamese": "Nghe nói có bên thứ ba làm trung gian."
+        }
+      ]
+    },
+    {
+      "id": "N3-20-023",
+      "japanese": "対立",
+      "romaji": "tairitsu",
+      "hiragana": "たいりつ",
+      "katakana": "タイリツ",
+      "kanji": "対立",
+      "english": "conflict / opposition",
+      "vietnamese": "sự đối lập, xung đột",
+      "word_type": "Danh từ / cụm từ",
+      "jlpt_level": "N3",
+      "usage_note": "意見や立場が異なり互いに反対する状態。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "意見の対立が続いています。",
+          "romaji": "Iken no tairitsu ga tsuzuite imasu.",
+          "hiragana": "いけんのたいりつがつづいています。",
+          "english": "The disagreement continues.",
+          "vietnamese": "Sự bất đồng ý kiến vẫn tiếp diễn."
+        },
+        {
+          "speaker": "B",
+          "japanese": "共通点を探すことから始めましょう。",
+          "romaji": "Kyoutsuuten o sagasu koto kara hajimemashou.",
+          "hiragana": "きょうつうてんをさがすことからはじめましょう。",
+          "english": "Let's start by looking for common ground.",
+          "vietnamese": "Hãy bắt đầu bằng việc tìm điểm chung."
+        }
+      ]
+    },
+    {
+      "id": "N3-20-024",
+      "japanese": "仲間意識",
+      "romaji": "nakama ishiki",
+      "hiragana": "なかまいしき",
+      "katakana": "ナカマイシキ",
+      "kanji": "仲間意識",
+      "english": "camaraderie",
+      "vietnamese": "ý thức đồng đội",
+      "word_type": "Danh từ / cụm từ",
+      "jlpt_level": "N3",
+      "usage_note": "同じ集団に属する人同士の連帯感。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "このチームには仲間意識がありますね。",
+          "romaji": "Kono chiimu ni wa nakama ishiki ga arimasu ne.",
+          "hiragana": "このちーむにはなかまいしきがありますね。",
+          "english": "This team has a strong sense of camaraderie.",
+          "vietnamese": "Đội này có tinh thần đồng đội nhỉ."
+        },
+        {
+          "speaker": "B",
+          "japanese": "目標を一緒に達成してきたからです。",
+          "romaji": "Mokuhyou o issho ni tassei shite kita kara desu.",
+          "hiragana": "もくひょうをいっしょにたっせいしてきたからです。",
+          "english": "That's because we've achieved goals together.",
+          "vietnamese": "Vì chúng tôi đã cùng nhau đạt mục tiêu."
+        }
+      ]
+    },
+    {
+      "id": "N3-20-025",
+      "japanese": "縁",
+      "romaji": "en",
+      "hiragana": "えん",
+      "katakana": "エン",
+      "kanji": "縁",
+      "english": "connection / bond",
+      "vietnamese": "duyên, mối nhân duyên",
+      "word_type": "Danh từ / cụm từ",
+      "jlpt_level": "N3",
+      "usage_note": "人や物事との不思議なつながりや巡り合わせ。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "この出会いも何かの縁ですね。",
+          "romaji": "Kono deai mo nanika no en desu ne.",
+          "hiragana": "このであいもなにかのえんですね。",
+          "english": "This meeting must be fate of some kind.",
+          "vietnamese": "Cuộc gặp gỡ này cũng là một mối duyên nhỉ."
+        },
+        {
+          "speaker": "B",
+          "japanese": "これからも大切にしたいです。",
+          "romaji": "Kore kara mo taisetsu ni shitai desu.",
+          "hiragana": "これからもたいせつにしたいです。",
+          "english": "I'd like to cherish this connection.",
+          "vietnamese": "Tôi muốn trân trọng mối duyên này."
+        }
+      ]
+    }
+  ]
+}

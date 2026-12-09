@@ -1,0 +1,758 @@
+{
+  "level": "N3",
+  "topic_number": 19,
+  "topic": "Công việc và văn phòng nâng cao",
+  "vocabulary_count": 25,
+  "vocabulary": [
+    {
+      "id": "N3-19-001",
+      "japanese": "業務",
+      "romaji": "gyoumu",
+      "hiragana": "ぎょうむ",
+      "katakana": "ギョウム",
+      "kanji": "business duties",
+      "english": "nghiệp vụ",
+      "vietnamese": "Công việc thường xuyên thuộc nhiệm vụ nghề nghiệp.",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "今日の業務は何時に終わりますか。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "予定どおり六時に終わります。",
+          "romaji": "Yotei doori rokuji ni owarimasu.",
+          "hiragana": "よていどおりろくじにおわります。",
+          "english": "It will finish at six as scheduled.",
+          "vietnamese": "Theo dự kiến sẽ kết thúc lúc sáu giờ."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Kyou no gyoumu wa nanji ni owarimasu ka.",
+          "romaji": "きょうのぎょうむはなんじにおわりますか。",
+          "hiragana": "What time will today's work finish?",
+          "english": "Hôm nay công việc kết thúc lúc mấy giờ?"
+        }
+      ]
+    },
+    {
+      "id": "N3-19-002",
+      "japanese": "担当者",
+      "romaji": "tantousha",
+      "hiragana": "たんとうしゃ",
+      "katakana": "タントウシャ",
+      "kanji": "person in charge",
+      "english": "người phụ trách",
+      "vietnamese": "Người chịu trách nhiệm về một công việc hoặc vụ việc cụ thể.",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "この案件の担当者は誰ですか。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "営業部の田中さんです。",
+          "romaji": "Eigyoubu no Tanaka san desu.",
+          "hiragana": "えいぎょうぶのたなかさんです。",
+          "english": "Mr. Tanaka from sales is.",
+          "vietnamese": "Anh Tanaka ở phòng kinh doanh."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Kono anken no tantousha wa dare desu ka.",
+          "romaji": "このあんけんのたんとうしゃはだれですか。",
+          "hiragana": "Who is in charge of this project?",
+          "english": "Ai phụ trách dự án này?"
+        }
+      ]
+    },
+    {
+      "id": "N3-19-003",
+      "japanese": "取引先",
+      "romaji": "torihikisaki",
+      "hiragana": "とりひきさき",
+      "katakana": "トリヒキサキ",
+      "kanji": "business partner / client",
+      "english": "đối tác kinh doanh",
+      "vietnamese": "Công ty hoặc cá nhân có quan hệ giao dịch thương mại.",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "取引先から連絡がありました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "午後に折り返し電話します。",
+          "romaji": "Gogo ni orikaeshi denwa shimasu.",
+          "hiragana": "ごごにおりかえしでんわします。",
+          "english": "I'll return the call this afternoon.",
+          "vietnamese": "Chiều nay tôi sẽ gọi lại."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Torihikisaki kara renraku ga arimashita.",
+          "romaji": "とりひきさきかられんらくがありました。",
+          "hiragana": "A business partner contacted us.",
+          "english": "Đối tác vừa liên lạc."
+        }
+      ]
+    },
+    {
+      "id": "N3-19-004",
+      "japanese": "商談",
+      "romaji": "shoudan",
+      "hiragana": "しょうだん",
+      "katakana": "ショウダン",
+      "kanji": "business negotiation",
+      "english": "đàm phán thương mại",
+      "vietnamese": "Trao đổi với đối tác về hàng hóa, dịch vụ hoặc hợp đồng.",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "明日の商談の資料は準備できましたか。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "はい、今朝確認しました。",
+          "romaji": "Hai, kesa kakunin shimashita.",
+          "hiragana": "はい、けさかくにんしました。",
+          "english": "Yes, I checked them this morning.",
+          "vietnamese": "Rồi, tôi đã kiểm tra sáng nay."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Ashita no shoudan no shiryou wa junbi dekimashita ka.",
+          "romaji": "あしたのしょうだんのしりょうはじゅんびできましたか。",
+          "hiragana": "Are tomorrow's negotiation materials ready?",
+          "english": "Tài liệu đàm phán ngày mai đã chuẩn bị xong chưa?"
+        }
+      ]
+    },
+    {
+      "id": "N3-19-005",
+      "japanese": "見積書",
+      "romaji": "mitsumorisho",
+      "hiragana": "みつもりしょ",
+      "katakana": "ミツモリショ",
+      "kanji": "quotation / estimate",
+      "english": "bản báo giá",
+      "vietnamese": "Văn bản trình bày chi phí dự kiến của hàng hóa hoặc dịch vụ.",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "見積書を今日中に送ってください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "承知しました。夕方までに送ります。",
+          "romaji": "Shouchi shimashita. Yuugata made ni okurimasu.",
+          "hiragana": "しょうちしました。ゆうがたまでにおくります。",
+          "english": "Certainly. I'll send it by this evening.",
+          "vietnamese": "Được, tôi sẽ gửi trước tối nay."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Mitsumorisho o kyoujuu ni okutte kudasai.",
+          "romaji": "みつもりしょをきょうじゅうにおくってください。",
+          "hiragana": "Please send the quotation today.",
+          "english": "Vui lòng gửi báo giá trong hôm nay."
+        }
+      ]
+    },
+    {
+      "id": "N3-19-006",
+      "japanese": "請求書",
+      "romaji": "seikyuusho",
+      "hiragana": "せいきゅうしょ",
+      "katakana": "セイキュウショ",
+      "kanji": "invoice",
+      "english": "hóa đơn thanh toán",
+      "vietnamese": "Văn bản yêu cầu khách hàng thanh toán khoản tiền phải trả.",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "請求書の金額に間違いがあります。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "確認して、すぐに修正版を送ります。",
+          "romaji": "Kakunin shite, sugu ni shuu seiban o okurimasu.",
+          "hiragana": "かくにんして、すぐにしゅうせいばんをおくります。",
+          "english": "I'll check and send a corrected version.",
+          "vietnamese": "Tôi sẽ kiểm tra và gửi bản sửa ngay."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Seikyuusho no kingaku ni machigai ga arimasu.",
+          "romaji": "せいきゅうしょのきんがくにまちがいがあります。",
+          "hiragana": "There is an error in the invoice amount.",
+          "english": "Số tiền trên hóa đơn bị sai."
+        }
+      ]
+    },
+    {
+      "id": "N3-19-007",
+      "japanese": "納期",
+      "romaji": "nouki",
+      "hiragana": "のうき",
+      "katakana": "ノウキ",
+      "kanji": "delivery deadline",
+      "english": "thời hạn giao hàng",
+      "vietnamese": "Thời điểm cuối cùng phải giao hàng hoặc hoàn thành sản phẩm.",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "納期を一週間延ばせますか。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "取引先に確認してみます。",
+          "romaji": "Torihikisaki ni kakunin shite mimasu.",
+          "hiragana": "とりひきさきにかくにんしてみます。",
+          "english": "I'll check with the client.",
+          "vietnamese": "Tôi sẽ xác nhận với khách hàng."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Nouki o isshuukan nobasemasu ka.",
+          "romaji": "のうきをいっしゅうかんのばせますか。",
+          "hiragana": "Can we extend the delivery deadline by a week?",
+          "english": "Có thể lùi hạn giao hàng một tuần không?"
+        }
+      ]
+    },
+    {
+      "id": "N3-19-008",
+      "japanese": "発注",
+      "romaji": "hacchuu",
+      "hiragana": "はっちゅう",
+      "katakana": "ハッチュウ",
+      "kanji": "placing an order",
+      "english": "đặt hàng",
+      "vietnamese": "Đặt mua hàng hóa hoặc yêu cầu dịch vụ từ nhà cung cấp.",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "備品を発注しておいてください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "数量を確認してから手配します。",
+          "romaji": "Suuryou o kakunin shite kara tehai shimasu.",
+          "hiragana": "すうりょうをかくにんしてからてはいします。",
+          "english": "I'll arrange it after checking the quantity.",
+          "vietnamese": "Tôi sẽ xử lý sau khi kiểm tra số lượng."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Bihin o hacchuu shite oite kudasai.",
+          "romaji": "びひんをはっちゅうしておいてください。",
+          "hiragana": "Please order the office supplies.",
+          "english": "Hãy đặt mua vật tư văn phòng nhé."
+        }
+      ]
+    },
+    {
+      "id": "N3-19-009",
+      "japanese": "在庫",
+      "romaji": "zaiko",
+      "hiragana": "ざいこ",
+      "katakana": "ザイコ",
+      "kanji": "stock / inventory",
+      "english": "hàng tồn kho",
+      "vietnamese": "Hàng hóa được lưu giữ trong kho hoặc cửa hàng.",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "この製品の在庫はありますか。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "現在は十個残っています。",
+          "romaji": "Genzai wa jukko nokotte imasu.",
+          "hiragana": "げんざいはじゅっこのこっています。",
+          "english": "There are ten left at the moment.",
+          "vietnamese": "Hiện còn lại mười cái."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Kono seihin no zaiko wa arimasu ka.",
+          "romaji": "このせいひんのざいこはありますか。",
+          "hiragana": "Do we have this product in stock?",
+          "english": "Sản phẩm này còn hàng không?"
+        }
+      ]
+    },
+    {
+      "id": "N3-19-010",
+      "japanese": "契約書",
+      "romaji": "keiyakusho",
+      "hiragana": "けいやくしょ",
+      "katakana": "ケイヤクショ",
+      "kanji": "contract",
+      "english": "hợp đồng",
+      "vietnamese": "Văn bản chính thức ghi rõ nội dung và điều kiện thỏa thuận.",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "契約書の内容を確認しましたか。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "法務部にも確認を依頼しました。",
+          "romaji": "Houmubu ni mo kakunin o irai shimashita.",
+          "hiragana": "ほうむぶにもかくにんをいらいしました。",
+          "english": "I also asked the legal department to review it.",
+          "vietnamese": "Tôi cũng nhờ phòng pháp chế kiểm tra."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Keiyakusho no naiyou o kakunin shimashita ka.",
+          "romaji": "けいやくしょのないようをかくにんしましたか。",
+          "hiragana": "Have you checked the contract?",
+          "english": "Bạn đã kiểm tra hợp đồng chưa?"
+        }
+      ]
+    },
+    {
+      "id": "N3-19-011",
+      "japanese": "稟議書",
+      "romaji": "ringisho",
+      "hiragana": "りんぎしょ",
+      "katakana": "リンギショ",
+      "kanji": "internal approval document",
+      "english": "phiếu trình phê duyệt",
+      "vietnamese": "Văn bản xin phê duyệt nội bộ cho một kế hoạch hoặc khoản chi.",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "新しい機器の購入に稟議書が必要です。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今日中に作成して提出します。",
+          "romaji": "Kyoujuu ni sakusei shite teishutsu shimasu.",
+          "hiragana": "きょうじゅうにさくせいしてていしゅつします。",
+          "english": "I'll prepare and submit it today.",
+          "vietnamese": "Tôi sẽ soạn và nộp trong hôm nay."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Atarashii kiki no kounyuu ni ringisho ga hitsuyou desu.",
+          "romaji": "あたらしいききのこうにゅうにりんぎしょがひつようです。",
+          "hiragana": "We need an approval document to buy new equipment.",
+          "english": "Cần phiếu trình để mua thiết bị mới."
+        }
+      ]
+    },
+    {
+      "id": "N3-19-012",
+      "japanese": "決裁",
+      "romaji": "kessai",
+      "hiragana": "けっさい",
+      "katakana": "ケッサイ",
+      "kanji": "official approval",
+      "english": "phê duyệt chính thức",
+      "vietnamese": "Việc người có thẩm quyền đưa ra quyết định chấp thuận cuối cùng.",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "この申請は部長の決裁が必要です。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "午後に確認してもらう予定です。",
+          "romaji": "Gogo ni kakunin shite morau yotei desu.",
+          "hiragana": "ごごにかくにんしてもらうよていです。",
+          "english": "I plan to have it reviewed this afternoon.",
+          "vietnamese": "Chiều nay tôi sẽ nhờ kiểm tra."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Kono shinsei wa buchou no kessai ga hitsuyou desu.",
+          "romaji": "このしんせいはぶちょうのけっさいがひつようです。",
+          "hiragana": "This application requires the manager's approval.",
+          "english": "Đơn này cần trưởng phòng phê duyệt."
+        }
+      ]
+    },
+    {
+      "id": "N3-19-013",
+      "japanese": "承認",
+      "romaji": "shounin",
+      "hiragana": "しょうにん",
+      "katakana": "ショウニン",
+      "kanji": "approval / authorization",
+      "english": "sự chấp thuận",
+      "vietnamese": "Việc chính thức đồng ý với đề xuất hoặc yêu cầu.",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "経費の申請が承認されました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "それでは支払いを進めます。",
+          "romaji": "Sore dewa shiharai o susumemasu.",
+          "hiragana": "それではしはらいをすすめます。",
+          "english": "Then I'll proceed with the payment.",
+          "vietnamese": "Vậy tôi sẽ tiến hành thanh toán."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Keihi no shinsei ga shounin saremashita.",
+          "romaji": "けいひのしんせいがしょうにんされました。",
+          "hiragana": "The expense request has been approved.",
+          "english": "Đề nghị thanh toán chi phí đã được duyệt."
+        }
+      ]
+    },
+    {
+      "id": "N3-19-014",
+      "japanese": "差し戻す",
+      "romaji": "sashimodosu",
+      "hiragana": "さしもどす",
+      "katakana": "サシモドス",
+      "kanji": "to send back for revision",
+      "english": "trả lại để chỉnh sửa",
+      "vietnamese": "Trả hồ sơ cho người nộp để bổ sung hoặc sửa lỗi.",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "書類に不備があったので差し戻しました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "不足していた項目を修正します。",
+          "romaji": "Fusoku shite ita koumoku o shuu sei shimasu.",
+          "hiragana": "ふそくしていたこうもくをしゅうせいします。",
+          "english": "I'll correct the missing items.",
+          "vietnamese": "Tôi sẽ sửa các mục còn thiếu."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Shorui ni fubi ga atta node sashimodoshimashita.",
+          "romaji": "しょるいにふびがあったのでさしもどしました。",
+          "hiragana": "I returned the document because it was incomplete.",
+          "english": "Tôi trả lại hồ sơ vì có thiếu sót."
+        }
+      ]
+    },
+    {
+      "id": "N3-19-015",
+      "japanese": "締め切り",
+      "romaji": "shimekiri",
+      "hiragana": "しめきり",
+      "katakana": "シメキリ",
+      "kanji": "deadline",
+      "english": "hạn chót",
+      "vietnamese": "Thời hạn cuối cùng để nộp hoặc đăng ký.",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "報告書の締め切りはいつですか。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "今週の金曜日です。",
+          "romaji": "Konshuu no kinyoubi desu.",
+          "hiragana": "こんしゅうのきんようびです。",
+          "english": "It's this Friday.",
+          "vietnamese": "Thứ Sáu tuần này."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Houkokusho no shimekiri wa itsu desu ka.",
+          "romaji": "ほうこくしょのしめきりはいつですか。",
+          "hiragana": "When is the report deadline?",
+          "english": "Hạn nộp báo cáo là khi nào?"
+        }
+      ]
+    },
+    {
+      "id": "N3-19-016",
+      "japanese": "進捗",
+      "romaji": "shinchoku",
+      "hiragana": "しんちょく",
+      "katakana": "シンチョク",
+      "kanji": "progress",
+      "english": "tiến độ",
+      "vietnamese": "Tình trạng công việc hoặc kế hoạch đã được thực hiện đến đâu.",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "プロジェクトの進捗を教えてください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "予定より少し遅れています。",
+          "romaji": "Yotei yori sukoshi okurete imasu.",
+          "hiragana": "よていよりすこしおくれています。",
+          "english": "It's slightly behind schedule.",
+          "vietnamese": "Dự án chậm hơn kế hoạch một chút."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Purojekuto no shinchoku o oshiete kudasai.",
+          "romaji": "ぷろじぇくとのしんちょくをおしえてください。",
+          "hiragana": "Please tell me the project's progress.",
+          "english": "Hãy cho tôi biết tiến độ dự án."
+        }
+      ]
+    },
+    {
+      "id": "N3-19-017",
+      "japanese": "遅延",
+      "romaji": "chien",
+      "hiragana": "ちえん",
+      "katakana": "チエン",
+      "kanji": "delay",
+      "english": "sự chậm trễ",
+      "vietnamese": "Việc xảy ra muộn hơn thời gian hoặc lịch trình dự kiến.",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "納品に遅延が発生しています。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "原因を調べて先方に連絡します。",
+          "romaji": "Gen'in o shirabete senpou ni renraku shimasu.",
+          "hiragana": "げんいんをしらべてせんぽうにれんらくします。",
+          "english": "I'll investigate and contact the other party.",
+          "vietnamese": "Tôi sẽ tìm nguyên nhân và liên hệ đối tác."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Nouhin ni chien ga hassei shite imasu.",
+          "romaji": "のうひんにちえんがはっせいしています。",
+          "hiragana": "The delivery is being delayed.",
+          "english": "Việc giao hàng đang bị chậm."
+        }
+      ]
+    },
+    {
+      "id": "N3-19-018",
+      "japanese": "引き継ぎ",
+      "romaji": "hikitsugi",
+      "hiragana": "ひきつぎ",
+      "katakana": "ヒキツギ",
+      "kanji": "handover",
+      "english": "bàn giao công việc",
+      "vietnamese": "Truyền đạt thông tin và nhiệm vụ cho người tiếp nhận công việc.",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "休暇に入る前に引き継ぎをお願いします。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "資料を整理して共有します。",
+          "romaji": "Shiryou o seiri shite kyouyuu shimasu.",
+          "hiragana": "しりょうをせいりしてきょうゆうします。",
+          "english": "I'll organize and share the documents.",
+          "vietnamese": "Tôi sẽ sắp xếp và chia sẻ tài liệu."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Kyuuka ni hairu mae ni hikitsugi o onegai shimasu.",
+          "romaji": "きゅうかにはいるまえにひきつぎをおねがいします。",
+          "hiragana": "Please arrange a handover before your leave.",
+          "english": "Trước khi nghỉ phép, hãy bàn giao công việc nhé."
+        }
+      ]
+    },
+    {
+      "id": "N3-19-019",
+      "japanese": "議事録",
+      "romaji": "gijiroku",
+      "hiragana": "ぎじろく",
+      "katakana": "ギジロク",
+      "kanji": "meeting minutes",
+      "english": "biên bản cuộc họp",
+      "vietnamese": "Văn bản ghi lại nội dung thảo luận và quyết định trong cuộc họp.",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "昨日の会議の議事録を送ってください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "確認後、参加者全員に共有します。",
+          "romaji": "Kakunin go, sankasha zen'in ni kyouyuu shimasu.",
+          "hiragana": "かくにんご、さんかしゃぜんいんにきょうゆうします。",
+          "english": "I'll share them with all participants after checking.",
+          "vietnamese": "Kiểm tra xong tôi sẽ chia sẻ với mọi người."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Kinou no kaigi no gijiroku o okutte kudasai.",
+          "romaji": "きのうのかいぎのぎじろくをおくってください。",
+          "hiragana": "Please send yesterday's meeting minutes.",
+          "english": "Vui lòng gửi biên bản cuộc họp hôm qua."
+        }
+      ]
+    },
+    {
+      "id": "N3-19-020",
+      "japanese": "会議室",
+      "romaji": "kaigishitsu",
+      "hiragana": "かいぎしつ",
+      "katakana": "カイギシツ",
+      "kanji": "conference room",
+      "english": "phòng họp",
+      "vietnamese": "Phòng được sử dụng để tổ chức họp và trao đổi công việc.",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "午後の会議室を予約しましたか。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "三階の部屋を予約してあります。",
+          "romaji": "Sankai no heya o yoyaku shite arimasu.",
+          "hiragana": "さんがいのへやをよやくしてあります。",
+          "english": "I've reserved the room on the third floor.",
+          "vietnamese": "Tôi đã đặt phòng ở tầng ba."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Gogo no kaigishitsu o yoyaku shimashita ka.",
+          "romaji": "ごごのかいぎしつをよやくしましたか。",
+          "hiragana": "Have you booked an afternoon meeting room?",
+          "english": "Bạn đặt phòng họp buổi chiều chưa?"
+        }
+      ]
+    },
+    {
+      "id": "N3-19-021",
+      "japanese": "議題",
+      "romaji": "gidai",
+      "hiragana": "ぎだい",
+      "katakana": "ギダイ",
+      "kanji": "agenda item / topic",
+      "english": "chủ đề cuộc họp",
+      "vietnamese": "Chủ đề hoặc vấn đề được đưa ra thảo luận trong cuộc họp.",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "今日の議題を事前に確認してください。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "資料を読んでおきます。",
+          "romaji": "Shiryou o yonde okimasu.",
+          "hiragana": "しりょうをよんでおきます。",
+          "english": "I'll read the materials beforehand.",
+          "vietnamese": "Tôi sẽ đọc tài liệu trước."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Kyou no gidai o jizen ni kakunin shite kudasai.",
+          "romaji": "きょうのぎだいをじぜんにかくにんしてください。",
+          "hiragana": "Please review today's agenda in advance.",
+          "english": "Hãy kiểm tra trước nội dung họp hôm nay."
+        }
+      ]
+    },
+    {
+      "id": "N3-19-022",
+      "japanese": "報告書",
+      "romaji": "houkokusho",
+      "hiragana": "ほうこくしょ",
+      "katakana": "ホウコクショ",
+      "kanji": "report",
+      "english": "báo cáo",
+      "vietnamese": "Tài liệu tổng hợp kết quả hoặc tình hình công việc.",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "出張の報告書を提出しましたか。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "先ほどメールで送りました。",
+          "romaji": "Sakihodo meeru de okurimashita.",
+          "hiragana": "さきほどめーるでおくりました。",
+          "english": "I sent it by email a little while ago.",
+          "vietnamese": "Tôi vừa gửi qua email."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Shucchou no houkokusho o teishutsu shimashita ka.",
+          "romaji": "しゅっちょうのほうこくしょをていしゅつしましたか。",
+          "hiragana": "Have you submitted the business trip report?",
+          "english": "Bạn nộp báo cáo chuyến công tác chưa?"
+        }
+      ]
+    },
+    {
+      "id": "N3-19-023",
+      "japanese": "経費精算",
+      "romaji": "keihi seisan",
+      "hiragana": "けいひせいさん",
+      "katakana": "ケイヒセイサン",
+      "kanji": "expense settlement",
+      "english": "quyết toán chi phí",
+      "vietnamese": "Thủ tục kê khai và thanh toán các khoản chi cho công việc.",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "交通費の経費精算をお願いします。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "領収書を添付して申請します。",
+          "romaji": "Ryoushuusho o tenpu shite shinsei shimasu.",
+          "hiragana": "りょうしゅうしょをてんぷしてしんせいします。",
+          "english": "I'll apply with the receipts attached.",
+          "vietnamese": "Tôi sẽ gửi yêu cầu kèm biên lai."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Koutsuuhi no keihi seisan o onegai shimasu.",
+          "romaji": "こうつうひのけいひせいさんをおねがいします。",
+          "hiragana": "Please process the travel expenses.",
+          "english": "Vui lòng quyết toán chi phí đi lại."
+        }
+      ]
+    },
+    {
+      "id": "N3-19-024",
+      "japanese": "領収書",
+      "romaji": "ryoushuusho",
+      "hiragana": "りょうしゅうしょ",
+      "katakana": "リョウシュウショ",
+      "kanji": "receipt",
+      "english": "biên lai",
+      "vietnamese": "Chứng từ xác nhận đã nhận khoản thanh toán.",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "領収書をなくしてしまいました。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "発行元に再発行できるか聞いてください。",
+          "romaji": "Hakkoumoto ni sai hakkou dekiru ka kiite kudasai.",
+          "hiragana": "はっこうもとにさいはっこうできるかきいてください。",
+          "english": "Ask the issuer whether it can be reissued.",
+          "vietnamese": "Hãy hỏi nơi phát hành xem có thể cấp lại không."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Ryoushuusho o nakushite shimaimashita.",
+          "romaji": "りょうしゅうしょをなくしてしまいました。",
+          "hiragana": "I've lost the receipt.",
+          "english": "Tôi làm mất biên lai rồi."
+        }
+      ]
+    },
+    {
+      "id": "N3-19-025",
+      "japanese": "人事異動",
+      "romaji": "jinji idou",
+      "hiragana": "じんじいどう",
+      "katakana": "ジンジイドウ",
+      "kanji": "personnel transfer",
+      "english": "điều chuyển nhân sự",
+      "vietnamese": "Việc thay đổi vị trí hoặc bộ phận công tác của nhân viên.",
+      "word_type": "Danh từ",
+      "jlpt_level": "N3",
+      "usage_note": "来月、人事異動があるそうです。",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "japanese": "新しい部署はまだ発表されていません。",
+          "romaji": "Atarashii busho wa mada happyou sarete imasen.",
+          "hiragana": "あたらしいぶしょはまだはっぴょうされていません。",
+          "english": "The new departments haven't been announced yet.",
+          "vietnamese": "Các phòng ban mới vẫn chưa được công bố."
+        },
+        {
+          "speaker": "B",
+          "japanese": "Raigetsu, jinji idou ga aru sou desu.",
+          "romaji": "らいげつ、じんじいどうがあるそうです。",
+          "hiragana": "I hear there will be personnel transfers next month.",
+          "english": "Nghe nói tháng sau có điều chuyển nhân sự."
+        }
+      ]
+    }
+  ]
+}
