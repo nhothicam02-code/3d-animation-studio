@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-10T14:25:59.397Z",
+ "updatedAt": "2026-12-10T14:26:12.411Z",
  "skins": [
   {
    "id": "skin-mx1cstzikjr",
@@ -1931,7 +1931,16 @@
      "id": "ex-mxf1gfoitj0",
      "name": "Mỉm cười",
      "file": "library/skins/skin-mxf1emj8hwy/ex-mxf1gfoitj0-mxf1gfoi.png",
-     "thumb": "library/skins/skin-mxf1emj8hwy/ex-mxf1gfoitj0-mxf1gfoi.thumb.webp"
+     "thumb": "library/skins/skin-mxf1emj8hwy/ex-mxf1gfoitj0-mxf1gfoi.thumb.webp",
+     "mouth": {
+      "x": 0.4395,
+      "y": 0.5659,
+      "w": 0.1287,
+      "h": 0.0632,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxf1gkptf8a",
@@ -2147,7 +2156,7 @@
      "thumb": "library/skins/skin-mxf1emj8hwy/ex-mxf1oy0tnpm-mxf1oy0t.thumb.webp"
     }
    ],
-   "updatedAt": "2026-12-10T14:25:59.397Z",
+   "updatedAt": "2026-12-10T14:26:12.411Z",
    "baseThumb": "library/skins/skin-mxf1emj8hwy/base-mxf1f215.thumb.webp",
    "mouth": {
     "x": 0.4427,
