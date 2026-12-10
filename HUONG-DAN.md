@@ -431,4 +431,6 @@ Tab **Clip** → chọn một nhân vật → nút **✋ Tạo clip thủ công 
 - Clip dựng bằng góc khớp của 20 xương (cùng hệ với clip AI) nên chạy trên mọi nhân vật; không chỉnh được ngón tay, tóc hay xương phụ.
 - Kiểm thử lõi: `node tests/clip-maker.test.mjs`.
 
-File thay đổi: js/clip-maker.js (MỚI), studio.html, tests/clip-maker.test.mjs (MỚI).
+### Ở trang Thư viện (index.html)
+Animation → **＋ Thêm clip** → ô "…hoặc tự tạo clip từ đầu": chọn nhân vật xem trước → **✋ Tạo clip thủ công**. Mở trình tạo clip toàn màn hình (khung 3D bên trái, bảng xương bên phải, timeline bên dưới) với cách dùng như trong Studio. Kéo chuột trong khung 3D để xoay camera. Bấm **☁ Lưu lên Git & danh sách clip** (cần token ở ⚙ Cài đặt): clip được lưu cùng thumbnail và đăng ký vào thư viện; bấm lưu lại sau khi chỉnh tiếp thì cập nhật đúng clip đó. Clip lưu kèm dữ liệu góc khớp (`action`) trong file JSON; hiện chưa có nút mở lại clip đã lưu để chỉnh tiếp.
+File thay đổi: js/clip-maker.js (MỚI), studio.html, index.html, tests/clip-maker.test.mjs (MỚI).
