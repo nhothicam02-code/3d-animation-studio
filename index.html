@@ -65,7 +65,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import * as K from './js/character-kit.js';
 import {mapClip} from './js/retarget.js';
 import * as AK from './js/action-kit.js';
-import * as CMK from './js/clip-maker.js';
+import * as CMK from './js/clip-maker.js?v=cm3';
 const $=id=>document.getElementById(id),REPO_KEY='3dis.github.repo',TOKEN_KEY='3dis.github.token',PAGE_SIZE=12;
 let repo=localStorage.getItem(REPO_KEY)||'nhothicam02-code/3d-animation-studio',token=localStorage.getItem(TOKEN_KEY)||'',models=[],customs=[],manifest={version:1,characters:{},animations:[]},page={characters:1,animations:1};
 let preview={renderer:null,scene:null,camera:null,controls:null,model:null,mixer:null,action:null,clock:new THREE.Clock(),clip:null,raf:0,playing:false,duration:1};

@@ -431,6 +431,14 @@ Tab **Clip** → chọn một nhân vật → nút **✋ Tạo clip thủ công 
 - Clip dựng bằng góc khớp của 20 xương (cùng hệ với clip AI) nên chạy trên mọi nhân vật; không chỉnh được ngón tay, tóc hay xương phụ.
 - Kiểm thử lõi: `node tests/clip-maker.test.mjs`.
 
+### 🤖 Nhờ AI thiết kế ngay trong trình tạo clip
+Đầu bảng xương có mục **🤖 Nhờ AI thiết kế (Claude, ChatGPT, Gemini, Dola…)**:
+1. Gõ mô tả hành động (vd "gãi đầu bối rối rồi nhún vai, khoảng 3 giây"). Tick **Gửi kèm clip hiện tại** nếu muốn AI sửa tiếp clip đang làm thay vì làm mới.
+2. **📋 Sao chép prompt cho AI** → dán vào chatbot nào cũng được (prompt có đủ quy ước góc khớp, ví dụ và định dạng JSON cần trả về).
+3. Dán câu trả lời của AI vào ô số 2 (có kèm chữ giải thích hoặc hàng rào ```json cũng được) → **🎬 Áp dụng & chạy thử**: clip thay vào trình chỉnh, chạy thử ngay trên nhân vật; góc vượt giới hạn cơ thể bị kẹp lại và có cảnh báo.
+4. Chỉnh tiếp bằng tay (xương, key, timeline) hoặc ↶ hoàn tác về bản trước khi áp dụng.
+Hàm thuần: `aiPrompt`, `parseAI`, `compactDef` trong js/clip-maker.js (có test).
+
 ### Ở trang Thư viện (index.html)
 Animation → **＋ Thêm clip** → ô "…hoặc tự tạo clip từ đầu": chọn nhân vật xem trước → **✋ Tạo clip thủ công**. Mở trình tạo clip toàn màn hình (khung 3D bên trái, bảng xương bên phải, timeline bên dưới) với cách dùng như trong Studio. Kéo chuột trong khung 3D để xoay camera. Bấm **☁ Lưu lên Git & danh sách clip** (cần token ở ⚙ Cài đặt): clip được lưu cùng thumbnail và đăng ký vào thư viện; bấm lưu lại sau khi chỉnh tiếp thì cập nhật đúng clip đó. Clip lưu kèm dữ liệu góc khớp (`action`) trong file JSON; hiện chưa có nút mở lại clip đã lưu để chỉnh tiếp.
 File thay đổi: js/clip-maker.js (MỚI), studio.html, index.html, tests/clip-maker.test.mjs (MỚI).
