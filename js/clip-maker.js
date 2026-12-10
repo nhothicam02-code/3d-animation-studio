@@ -39,7 +39,7 @@ export function snapshot(def, t) {
   return key;
 }
 export function newDef(name = 'Clip thủ công') {
-  const def = { id: '', name, dur: 2, loop: false, ground: true, keys: [] };
+  const def = { id: '', name, dur: 2, loop: false, ground: true, lockLegs: true, keys: [] };
   def.keys.push(snapshot(def, 0));
   return def;
 }
@@ -103,7 +103,7 @@ export const hasParam = (k, bone, p) => (bone === 'root' ? !!(k.root && k.root[p
 export const hasBone = (k, bone) => Object.keys(paramsOf(bone)).some(p => hasParam(k, bone, p));
 /** Chuẩn hóa trước khi lưu: kẹp góc, gộp key trùng. Ném lỗi nếu hỏng. */
 export function finalize(def, name) {
-  const { def: out, warnings } = AK.sanitizeAction({ name: name || def.name, dur: def.dur, loop: def.loop, ground: def.ground, keys: def.keys }, 0);
+  const { def: out, warnings } = AK.sanitizeAction({ name: name || def.name, dur: def.dur, loop: def.loop, ground: def.ground, lockLegs: !!def.lockLegs, keys: def.keys }, 0);
   AK.buildClip(out);
   return { def: out, warnings };
 }
@@ -111,7 +111,7 @@ export function finalize(def, name) {
 /* ---------- Nhờ AI thiết kế: mô tả → prompt → dán JSON → áp dụng ---------- */
 /** Bản gọn của def (chỉ số đo khác mặc định) để gửi kèm prompt khi muốn AI sửa tiếp. */
 export function compactDef(def) {
-  const out = { name: def.name, dur: def.dur, loop: !!def.loop, keys: [] };
+  const out = { name: def.name, dur: def.dur, loop: !!def.loop, ...(def.lockLegs ? { lockLegs: true } : {}), keys: [] };
   for (const k of def.keys) {
     const ck = { t: k.t }; if (k.ease) ck.ease = k.ease;
     const root = {}; for (const [n, v] of Object.entries(k.root || {})) if (Math.abs(v - ROOT_RANGE[n][2]) > 1e-3) root[n] = r5(v);
@@ -224,6 +224,7 @@ ${S.ai.prompt ? `<label>Trình duyệt chặn sao chép tự động — chọn 
 <div class="r"><div><label>Độ dài (s)</label><input type="number" data-f="dur" min=".5" max="${AK.MAX_DUR}" step=".5" value="${d.dur}"></div></div>
 <label class="chk"><input type="checkbox" data-f="loop"${d.loop ? ' checked' : ''}> Lặp được (điểm cuối nối về điểm đầu)</label>
 <label class="chk"><input type="checkbox" data-f="ground"${d.ground ? ' checked' : ''}> Tự chạm sàn (không bay / lún; bỏ tick nếu muốn nhảy tự do)</label>
+<label class="chk"><input type="checkbox" data-f="lockLegs"${d.lockLegs ? ' checked' : ''}> Khóa chân khi cúi / xoay hông (hông chỉ kéo thân trên; bỏ tick khi muốn nằm, lộn người)</label>
 ${GROUPS.map(([g, bs]) => `<div class="cmgl">${g}</div><div class="cmg">${bs.map(b => `<button data-bone="${b}" class="${S.bone === b ? 'on' : ''}${hk.has(b) || (b === 'root' && d.keys.some(k => hasBone(k, 'root'))) ? ' hk' : ''}">${b === 'root' ? 'Dịch chuyển' : esc(boneLabel(b).replace(/ (trái|phải)$/, ''))}</button>`).join('')}</div>`).join('')}
 <div class="cmh" style="margin-top:8px"><b id="cmbn">${esc(boneLabel(S.bone))}</b><span class="r" style="flex:none"><button data-a="reset" title="Đặt xương này về dáng mặc định tại đường đỏ">↺ Đặt lại</button>${partner(S.bone) ? '<button data-a="mirror" title="Chép số đo sang xương đối xứng (tay / chân bên kia)">⇋ Sang bên kia</button>' : ''}</span></div>
 <div id="cmsl">${slidersHtml()}</div>
@@ -380,7 +381,7 @@ ${ctx.noProject ? '' : '<button class="pri" data-a="proj" style="width:100%;marg
     if (el.dataset.p) return slide(el, true);
     const f = el.dataset.f; if (!f) return;
     if (f === 'dur') { snap(); setDur(S.def, +el.value); S.t = seekT(S.t); S.key = keyAt(S.def, S.t); dirty(); drawPanel(); drawTL(); ctx.preview.seek(S.t); }
-    else if (f === 'loop' || f === 'ground') { snap(); S.def[f] = el.checked; dirty(); }
+    else if (f === 'loop' || f === 'ground' || f === 'lockLegs') { snap(); S.def[f] = el.checked; dirty(); }
     else if (f === 'cat') S.cat = el.value;
   });
   tl.addEventListener('click', e => { if (!S) return; const a = e.target.closest('[data-a]'); if (a && a.tagName === 'BUTTON' && !a.disabled) act(a.dataset.a, a); });

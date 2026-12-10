@@ -114,6 +114,15 @@ function jointD(k, p) {
   return [0, 0, 0, 1];
 }
 
+/** Khóa chân (opt.lockLegs): hông là xương gốc nên phép xoay của nó kéo theo cả hai đùi (cúi gập → chân nhổng ra sau).
+ *  Bù ngược phép xoay hông lên đùi để hướng đùi (và cả cẳng, bàn chân phía dưới) giữ như khi hông đứng yên;
+ *  hông / lưng / đầu / tay vẫn xoay bình thường. Thân và chân nối nhau ở khớp háng nên vẫn liền, không rời. */
+export const LEG_ROOTS = ['lUp', 'rUp'];
+function jointD2(k, P, opt) {
+  const d = jointD(k, P[k]);
+  return opt && opt.lockLegs && LEG_ROOTS.includes(k) ? qm(qi(jointD('hips', P.hips)), d) : d;
+}
+
 /** Tư thế đủ tham số: lấy mặc định rồi ghi đè bằng pose (đã sanitize hoặc thô). */
 export function fullPose(pose = {}) {
   const out = {};
@@ -122,17 +131,17 @@ export function fullPose(pose = {}) {
 }
 
 /** Quaternion cục bộ (hệ Mixamo) của 20 xương cho một tư thế: inv(Rs_cha) · d · Rs. */
-export function poseToLocal(pose) {
+export function poseToLocal(pose, opt) {
   const P = fullPose(pose), out = {};
-  for (const k of BONES) { const par = REST[k][0]; out[k] = qn(qm(qm(par ? qi(REST[par][1]) : [0, 0, 0, 1], jointD(k, P[k])), REST[k][1])); }
+  for (const k of BONES) { const par = REST[k][0]; out[k] = qn(qm(qm(par ? qi(REST[par][1]) : [0, 0, 0, 1], jointD2(k, P, opt)), REST[k][1])); }
   return out;
 }
 
 /** Khung xương (FK): trả { A: xoay tích lũy từng khớp, pos: vị trí (m, gốc dưới chân, hông ở 1.0427) } cho một tư thế. */
-export function skeleton(pose) {
+export function skeleton(pose, opt) {
   const P = fullPose(pose), A = {}, pos = {};
   for (const k of BONES) {
-    const par = REST[k][0], d = jointD(k, P[k]);
+    const par = REST[k][0], d = jointD2(k, P, opt);
     if (!par) { A[k] = d; pos[k] = REST[k][2].slice(); continue; }
     pos[k] = vadd(pos[par], qv(A[par], REST[k][2]));
     A[k] = qm(A[par], d);
@@ -146,14 +155,14 @@ export function segmentDir(pose, from, to) {
   return [v[0] / l, v[1] / l, v[2] / l];
 }
 
-const minContact = pose => {
-  const { A, pos } = skeleton(pose); let m = Infinity;
+const minContact = (pose, opt) => {
+  const { A, pos } = skeleton(pose, opt); let m = Infinity;
   for (const [k, off, rad] of CONTACT) { const p = vadd(pos[k], qv(A[k], off)); m = Math.min(m, p[1] - rad); }
   return m;
 };
 const NEUTRAL_MIN = minContact({});
 /** Độ tịnh tiến theo trục đứng (m) để điểm thấp nhất chạm sàn; đứng thả lỏng ⇒ 0. */
-export function groundShift(pose) { return NEUTRAL_MIN - minContact(pose); }
+export function groundShift(pose, opt) { return NEUTRAL_MIN - minContact(pose, opt); }
 
 /* ---------- Nội suy ---------- */
 const EASE = {
@@ -241,7 +250,7 @@ export function sanitizeAction(raw, idx = 0) {
   if (unknownP.size) W.push(tag + 'bỏ qua tham số lạ: ' + [...unknownP].slice(0, 6).join(', ') + '.');
   if (rk.length > MAX_KEYS) W.push(tag + 'quá nhiều key, chỉ dùng ' + MAX_KEYS + ' key đầu.');
   const id = slug(raw.id || raw.name) || 'hanh-dong-' + (idx + 1);
-  return { def: { id, name, dur: r5(dur), loop: !!raw.loop, ground: raw.ground !== false, keys: merged }, warnings: W };
+  return { def: { id, name, dur: r5(dur), loop: !!raw.loop, ground: raw.ground !== false, ...(raw.lockLegs ? { lockLegs: true } : {}), keys: merged }, warnings: W };
 }
 
 /* ---------- Dựng clip ---------- */
@@ -273,14 +282,14 @@ export function buildClip(def, fps = FPS) {
   for (const b of BONES) Q[b] = [];
   const prev = {};
   for (let i = 0; i < n; i++) {
-    const t = def.dur * i / (n - 1), { pose, root } = sampleAt(def, t, cv), loc = poseToLocal(pose);
+    const t = def.dur * i / (n - 1), { pose, root } = sampleAt(def, t, cv), loc = poseToLocal(pose, def);
     times.push(r5(t));
     for (const b of BONES) {
       let q = loc[b], p = prev[b];
       if (p && p[0] * q[0] + p[1] * q[1] + p[2] * q[2] + p[3] * q[3] < 0) q = [-q[0], -q[1], -q[2], -q[3]];   // giữ cùng nửa cầu → nội suy không quay vòng dài
       prev[b] = q; Q[b].push(...q.map(r5));
     }
-    const gy = def.ground === false ? 0 : groundShift(pose);
+    const gy = def.ground === false ? 0 : groundShift(pose, def);
     pv.push(r5(root.x * 100), r5((HIPS_H + gy + root.lift) * 100), r5(root.z * 100));
   }
   const tracks = BONES.map(b => ({ name: mixamoName(b) + '.quaternion', times, values: Q[b], type: 'quaternion' }));
