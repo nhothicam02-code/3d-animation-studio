@@ -1189,7 +1189,7 @@ async function aiTplBuild(){
       const fl=TKIT.flagWords(docs,AI.dlg);
       if(fl.length){
         const lst=fl.slice(0,8).map(f=>'• “'+f.japanese+'” — '+f.why).join('\n')+(fl.length>8?'\n• … và '+(fl.length-8)+' từ khác':'');
-        const prompt=TKIT.dialoguePrompt(docs,fl);
+        const prompt=TKIT.dialoguePrompt(docs,fl,(AI.learnLang==='ja'&&AI.level)||'N5',(SKIT.LEARN.ja.level||{})[(AI.learnLang==='ja'&&AI.level)||'N5']||'');
         if(!AI.key.trim()){
           await navigator.clipboard.writeText(prompt);
           return aiMsg('⚠ '+fl.length+' từ có hội thoại chưa khớp:\n'+lst+'\n\n✓ Đã sao chép prompt ('+prompt.length+' ký tự). Dán vào chatbot, dán JSON trả về vào ô “Dán JSON hội thoại…”, rồi bấm “Tạo cảnh theo mẫu” lần nữa.\n(Muốn tự động hoàn toàn: nhập API key ở mục “AI viết hội thoại”. Muốn bỏ qua: chọn “Giữ nguyên hội thoại”.)')}

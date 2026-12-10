@@ -94,14 +94,14 @@ export function flagWords(docs,mode='auto'){
     }
     if(why)out.push({i,di,wi,why,japanese:S(w.japanese)})});
   return out}
-export const dialoguePrompt=(docs,flags)=>{
+export const dialoguePrompt=(docs,flags,level='N5',levelRule='')=>{
   const flat=docs.flatMap(d=>d.words),list=flags.map(f=>{const w=flat[f.i];
     return{i:f.i,japanese:S(w.japanese),hiragana:S(w.hiragana),english:S(w.english),old_dialogue:(Array.isArray(w.dialogue)?w.dialogue:[]).map(l=>S(l.speaker)+': '+S(l.japanese)),problem:f.why}});
-  return `Bạn là giáo viên tiếng Nhật cho người Việt (trình độ N5). Dưới đây là danh sách từ/mẫu câu mà hội thoại hiện tại KHÔNG khớp ngữ cảnh. Hãy tự sáng tạo lại hội thoại cho từng mục.
+  return `Bạn là giáo viên tiếng Nhật cho người Việt (trình độ ${level}). Dưới đây là danh sách từ/mẫu câu mà hội thoại hiện tại KHÔNG khớp ngữ cảnh. Hãy tự sáng tạo lại hội thoại cho từng mục.
 Quy tắc:
 - Mỗi mục đúng 2 câu: A rồi B. Câu A (hoặc B) phải CÓ DÙNG từ/mẫu câu đó theo đúng nghĩa và ngữ cảnh thật. Câu B phải đáp lại câu A một cách tự nhiên, KHÔNG dùng câu trả lời chung chung như "はい、そうですね。ありがとうございます。" và không lặp giữa các mục.
 - Nếu old_dialogue có câu hợp lý thì giữ nguyên câu đó, chỉ thay câu không hợp.
-- Mỗi câu ngắn (tối đa khoảng 25 ký tự tiếng Nhật), từ vựng/ngữ pháp N5, đúng độ trang trọng của từ (thân mật hay lịch sự).
+- Mỗi câu ngắn (tối đa khoảng 25 ký tự tiếng Nhật), từ vựng/ngữ pháp đúng trình độ ${level}${levelRule?' ('+levelRule+')':''}, đúng độ trang trọng của từ (thân mật hay lịch sự).
 - romaji kiểu Hepburn có dấu ngang (ō, ū) như: "Ohayō gozaimasu."; hiragana là cách đọc đầy đủ (kanji → hiragana); english là nghĩa tiếng Anh tự nhiên.
 - Giữ nguyên số i của từng mục.
 Chỉ trả về JSON hợp lệ, không giải thích, đúng dạng:
