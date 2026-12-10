@@ -54,8 +54,8 @@ function talkScene(line,isB,uid,name){
     if(first.type==='cam'){first.dur=r4(T-1/30);return}
     first.text=byRow[row];first.dur=T;if(first.type==='dlg')fit(first,first.text)});
   s.duration=r4(T+1/30);return s}
-export function buildFromDoc(text,{uid,title}={}){
-  const docs=parseDoc(text);
+export function buildFromDoc(text,{uid,title,docs:pre}={}){
+  const docs=pre||parseDoc(text);
   if(!docs.length)throw new Error('Không thấy danh sách từ vựng (JSON có trường "japanese"). Nếu là tài liệu chữ thường, bấm “Sao chép prompt chuyển đổi”.');
   const scenes=[],warnings=[];let n=1,words=0;
   for(const doc of docs){
@@ -68,7 +68,57 @@ export function buildFromDoc(text,{uid,title}={}){
       if(D.length<2)warnings.push('“'+S(w.japanese)+'” chỉ có '+D.length+' câu hội thoại');
       D.forEach((l,i)=>{const isB=l.speaker?S(l.speaker).toUpperCase()==='B':i%2===1;
         scenes.push(talkScene(l,isB,uid,'Cảnh '+k+' - hội thoại'+(i?' (bản sao)':'')))})}}
+  /* Tài liệu hay lặp một câu trả lời B y hệt cho mọi từ → cảnh hội thoại B sẽ vô nghĩa, báo để người dùng sửa */
+  const cnt={};for(const doc of docs)for(const w of doc.words)for(const l of (Array.isArray(w.dialogue)?w.dialogue:[]))if(S(l&&l.speaker).toUpperCase()==='B'&&S(l.japanese))cnt[S(l.japanese)]=(cnt[S(l.japanese)]||0)+1;
+  for(const [k,v] of Object.entries(cnt))if(v>=3)warnings.unshift('Câu trả lời B “'+k+'” lặp '+v+' lần trong tài liệu — nên nhờ AI viết lại câu B riêng cho từng từ (nút “Sao chép prompt chuyển đổi”).');
   return{scenes,words,warnings}}
+
+/* ===== AI tự viết hội thoại cho những từ mà hội thoại trong tài liệu không khớp ngữ cảnh ===== */
+const norm=v=>S(v).replace(/[\s。、！？!?.,\-—]/g,'');
+/* Từ nào cần viết lại? mode: 'auto' = câu B lặp ≥2 từ khác nhau, hoặc không câu nào chứa từ đó, hoặc thiếu câu A/B; 'all' = mọi từ; 'keep' = không */
+export function flagWords(docs,mode='auto'){
+  const flat=[];docs.forEach((d,di)=>d.words.forEach((w,wi)=>flat.push({di,wi,w})));
+  if(mode==='keep')return[];
+  const cnt={};
+  for(const {w} of flat)for(const l of(Array.isArray(w.dialogue)?w.dialogue:[]))if(S(l&&l.speaker).toUpperCase()==='B')cnt[norm(l.japanese)]=(cnt[norm(l.japanese)]||0)+1;
+  const out=[];
+  flat.forEach(({di,wi,w},i)=>{
+    const D=(Array.isArray(w.dialogue)?w.dialogue:[]).filter(x=>x&&S(x.japanese));
+    let why='';
+    if(mode==='all')why='viết lại toàn bộ';
+    else if(D.length<2)why='thiếu hội thoại';
+    else{
+      const key=[norm(w.japanese),norm(w.hiragana)].filter(Boolean);
+      if(!D.some(l=>key.some(k=>norm(l.japanese).includes(k)||norm(l.hiragana).includes(k))))why='không có câu nào dùng từ này';
+      else if(D.some(l=>S(l.speaker).toUpperCase()==='B'&&cnt[norm(l.japanese)]>=2))why='câu trả lời B lặp ở nhiều từ';
+    }
+    if(why)out.push({i,di,wi,why,japanese:S(w.japanese)})});
+  return out}
+export const dialoguePrompt=(docs,flags)=>{
+  const flat=docs.flatMap(d=>d.words),list=flags.map(f=>{const w=flat[f.i];
+    return{i:f.i,japanese:S(w.japanese),hiragana:S(w.hiragana),english:S(w.english),old_dialogue:(Array.isArray(w.dialogue)?w.dialogue:[]).map(l=>S(l.speaker)+': '+S(l.japanese)),problem:f.why}});
+  return `Bạn là giáo viên tiếng Nhật cho người Việt (trình độ N5). Dưới đây là danh sách từ/mẫu câu mà hội thoại hiện tại KHÔNG khớp ngữ cảnh. Hãy tự sáng tạo lại hội thoại cho từng mục.
+Quy tắc:
+- Mỗi mục đúng 2 câu: A rồi B. Câu A (hoặc B) phải CÓ DÙNG từ/mẫu câu đó theo đúng nghĩa và ngữ cảnh thật. Câu B phải đáp lại câu A một cách tự nhiên, KHÔNG dùng câu trả lời chung chung như "はい、そうですね。ありがとうございます。" và không lặp giữa các mục.
+- Nếu old_dialogue có câu hợp lý thì giữ nguyên câu đó, chỉ thay câu không hợp.
+- Mỗi câu ngắn (tối đa khoảng 25 ký tự tiếng Nhật), từ vựng/ngữ pháp N5, đúng độ trang trọng của từ (thân mật hay lịch sự).
+- romaji kiểu Hepburn có dấu ngang (ō, ū) như: "Ohayō gozaimasu."; hiragana là cách đọc đầy đủ (kanji → hiragana); english là nghĩa tiếng Anh tự nhiên.
+- Giữ nguyên số i của từng mục.
+Chỉ trả về JSON hợp lệ, không giải thích, đúng dạng:
+{"items":[{"i":0,"dialogue":[{"speaker":"A","japanese":"","romaji":"","hiragana":"","english":""},{"speaker":"B","japanese":"","romaji":"","hiragana":"","english":""}]}]}
+
+DANH SÁCH:
+${JSON.stringify(list,null,1)}`};
+/* Trộn JSON AI trả về vào docs. Trả về số từ đã được thay hội thoại. */
+export function applyDialogues(docs,jsonText){
+  const t=String(jsonText||'').replace(/```(?:json)?/gi,'').trim(),a=t.indexOf('{'),b=t.lastIndexOf('}');
+  let obj;try{obj=JSON.parse(t.slice(a,b+1).replace(/,\s*([}\]])/g,'$1'))}catch{throw new Error('JSON hội thoại AI trả về không đọc được.')}
+  const items=Array.isArray(obj)?obj:obj.items;if(!Array.isArray(items))throw new Error('JSON thiếu mảng "items".');
+  const flat=docs.flatMap(d=>d.words);let n=0;
+  for(const it of items){const w=flat[+it.i],D=(it.dialogue||[]).filter(x=>x&&S(x.japanese));
+    if(!w||D.length<2)continue;
+    w.dialogue=D.slice(0,2).map((x,k)=>({speaker:k?'B':'A',japanese:S(x.japanese),romaji:S(x.romaji),hiragana:S(x.hiragana)||S(x.japanese),english:S(x.english)}));n++}
+  return n}
 export const convertPrompt=text=>`Chuyển tài liệu tiếng Nhật bên dưới thành JSON đúng cấu trúc này. Chỉ trả về JSON, không giải thích.
 {"topic":"tên chủ đề","topic_english":"Topic name in English","vocabulary":[{"japanese":"từ/câu","romaji":"","hiragana":"","english":"","dialogue":[{"speaker":"A","japanese":"","romaji":"","hiragana":"","english":""},{"speaker":"B","japanese":"","romaji":"","hiragana":"","english":""}]}]}
 Giữ đủ mọi từ, đúng thứ tự trong tài liệu. Mỗi từ có hội thoại A–B tự nhiên, ngắn (tối đa khoảng 25 ký tự tiếng Nhật mỗi câu), có dùng từ đó. Tài liệu đã có câu nào thì giữ nguyên câu đó.
