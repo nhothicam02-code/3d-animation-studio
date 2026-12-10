@@ -3,12 +3,12 @@ import * as CM from '../js/clip-maker.js';
 import * as AK from '../js/action-kit.js';
 let n = 0; const ok = (name, f) => { f(); n++; console.log('✓', name); };
 
-ok('newDef có 1 key đầy đủ tham số và dựng được clip', () => {
+ok('newDef có 1 key đầu rỗng (không chụp cả người) và dựng được clip', () => {
   const d = CM.newDef('Thử'); assert.equal(d.keys.length, 1); assert.equal(d.keys[0].t, 0);
-  assert.equal(Object.keys(d.keys[0].pose).length, AK.BONES.length);
+  assert.equal(Object.keys(d.keys[0].pose).length, 0);
   const c = AK.buildClip(CM.finalize(d).def); assert.ok(c.tracks.length >= 20);
 });
-ok('setParam tự tạo key (chụp tư thế) và kẹp giới hạn', () => {
+ok('setParam tự tạo key (chỉ ghi tham số được chỉnh) và kẹp giới hạn', () => {
   const d = CM.newDef(); const k = CM.setParam(d, 1, 'lArm', 'elev', 500);
   assert.equal(d.keys.length, 2); assert.equal(k.t, 1); assert.equal(k.pose.lArm.elev, 180);
   assert.equal(CM.valueOf(d, 1, 'lArm', 'elev'), 180);
@@ -78,3 +78,59 @@ ok('parseAI: hàng rào ```json, mảng, đối tượng đơn, dấu phẩy th�
   assert.equal(d.def.keys[0].pose.lArm.elev, 180); assert.ok(d.warnings.length);   // kẹp giới hạn + cảnh báo
 });
 console.log(n + ' test đạt');
+
+// ---- key theo từng xương ----
+{
+  const ok2 = (name, f) => { f(); console.log('✓', name); };
+  ok2('chỉnh một xương chỉ tạo key cho xương đó', () => {
+    const d = CM.newDef(); CM.setParam(d, 1, 'lArm', 'elev', 90);
+    const k = d.keys.find(x => x.t === 1);
+    assert.deepEqual(Object.keys(k.pose), ['lArm']); assert.deepEqual(Object.keys(k.pose.lArm), ['elev']);
+    for (const b of AK.BONES) if (b !== 'lArm') assert.ok(!d.keys.some(x => CM.hasBone(x, b)), b + ' không có key');
+  });
+  ok2('addBoneKey: chỉ xương đang chọn, giữ nguyên số đo, không nhân đôi', () => {
+    const d = CM.newDef(); CM.setParam(d, 0, 'head', 'bend', 0); CM.setParam(d, 2, 'head', 'bend', 20);
+    const before = CM.valueOf(d, 1, 'head', 'bend');
+    const r = CM.addBoneKey(d, 1, 'head'); assert.equal(r.added, true);
+    assert.equal(CM.valueOf(d, 1, 'head', 'bend'), before);
+    assert.ok(Object.keys(r.key.pose).length === 1 && r.key.pose.head);
+    assert.equal(CM.addBoneKey(d, 1, 'head').added, false);
+    assert.ok(!CM.hasBone(r.key, 'lArm'));
+  });
+  ok2('deleteBoneKey: chỉ bỏ xương đó, key còn xương khác thì giữ', () => {
+    const d = CM.newDef(); CM.setParam(d, 1, 'lArm', 'elev', 90); CM.setParam(d, 1, 'head', 'bend', 20);
+    const k = d.keys.find(x => x.t === 1);
+    assert.equal(CM.deleteBoneKey(d, k, 'lArm'), 'bone');
+    assert.ok(!CM.hasBone(k, 'lArm') && CM.hasBone(k, 'head') && d.keys.includes(k));
+    assert.equal(CM.valueOf(d, 1, 'head', 'bend'), 20);
+    assert.equal(CM.valueOf(d, 1, 'lArm', 'elev'), AK.PARAMS.lArm.elev[2]);            // xương đã xóa key quay về mặc định
+    assert.equal(CM.deleteBoneKey(d, k, 'lArm'), null);                                 // không có thì không làm gì
+    assert.equal(CM.deleteBoneKey(d, k, 'head'), 'key'); assert.ok(!d.keys.includes(k)); // hết số đo → bỏ luôn key rỗng
+  });
+  ok2('deleteBoneKey: root, và không bỏ key duy nhất', () => {
+    const d = CM.newDef(); CM.setParam(d, 0, 'root', 'x', .5);
+    assert.equal(CM.deleteBoneKey(d, d.keys[0], 'root'), 'bone'); assert.equal(d.keys.length, 1);
+    CM.setParam(d, 1, 'root', 'lift', .3); const k = d.keys.find(x => x.t === 1);
+    assert.equal(CM.deleteBoneKey(d, k, 'root'), 'key'); assert.equal(d.keys.length, 1);
+  });
+  ok2('clip sửa từ bản cũ (key đầy đủ) vẫn xóa riêng được từng xương', () => {
+    const d = CM.newDef(); d.keys[0] = CM.snapshot(d, 0); CM.ensureKey(d, 1);
+    const k = d.keys[0]; assert.ok(CM.hasBone(k, 'lArm') && CM.hasBone(k, 'head'));
+    assert.equal(CM.deleteBoneKey(d, k, 'lArm'), 'bone'); assert.ok(!CM.hasBone(k, 'lArm') && CM.hasBone(k, 'head'));
+    assert.ok(AK.buildClip(CM.finalize(d).def).tracks.length >= 20);
+  });
+}
+{
+  const d = CM.newDef(); CM.setParam(d, 0, 'head', 'bend', 0); CM.setParam(d, 2, 'head', 'bend', 20); CM.setParam(d, 1, 'lArm', 'elev', 90);
+  const hb = CM.valueOf(d, 1, 'head', 'bend'), n0 = d.keys.length;
+  const r = CM.addAllKey(d, 1);
+  assert.equal(d.keys.length, n0);                                           // dùng lại mốc 1s, không thêm mốc
+  assert.equal(r.added, AK.BONES.length + 1 - 1);                            // mọi xương + root, trừ lArm đã có key
+  assert.equal(CM.valueOf(d, 1, 'lArm', 'elev'), 90);                        // số đã chỉnh giữ nguyên
+  assert.equal(CM.valueOf(d, 1, 'head', 'bend'), hb);                        // hình không đổi
+  for (const b of [...AK.BONES, 'root']) assert.ok(CM.hasBone(r.key, b), b);
+  assert.equal(CM.addAllKey(d, 1).added, 0);                                 // bấm lại: không có gì thêm
+  const e = CM.newDef(); for (let i = 1; i < 60; i++) CM.ensureKey(e, i * .03);
+  assert.equal(CM.addAllKey(e, 1.9), null);                                  // hết chỗ
+  console.log('✓ addAllKey: key cho toàn bộ xương, giữ số đã chỉnh');
+}
