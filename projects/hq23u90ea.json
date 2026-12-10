@@ -2,7 +2,7 @@
  "id": "hq23u90ea",
  "name": "Chào hỏi và tạm biệt",
  "created": 1796910677506,
- "updated": 1796912655014,
+ "updated": 1796913733624,
  "scenes": [
   {
    "id": "z3kjqp0ea",
@@ -864,9 +864,14 @@
    "cam": null,
    "chars": [
     {
-     "id": "sagof6isb",
+     "id": "2deiig0v3",
      "file": "Cuu.character.json",
-     "name": "Cuu",
+     "name": "cừu cute",
+     "custom": {
+      "id": "cuu-cute-mxf6sn9u",
+      "dataPath": "characters/custom/cuu-cute-mxf6sn9u.json",
+      "name": "cừu cute"
+     },
      "x": 0,
      "z": 0,
      "rot": 0,
@@ -882,8 +887,8 @@
      "fixed": true,
      "clips": [
       {
-       "id": "e3w4gnisb",
-       "clip": "cui-chao-mxgzqiq1",
+       "id": "1sgc30gi6",
+       "clip": "cui-chao-mxgyw8od",
        "start": 0,
        "dur": 2,
        "loop": true
@@ -937,12 +942,12 @@
        "text": "はい、そうですね。ありがとうございます。",
        "lang": "ja",
        "voice": "edge:ja-JP-KeitaNeural",
-       "ch": "sagof6isb",
+       "ch": "2deiig0v3",
        "rate": 1,
        "pitch": 1,
        "vol": 1,
        "dur": 4.433333333333334,
-       "media": "t0ttwdan8",
+       "media": "e821njc9r",
        "off": 0,
        "baked": {
         "rate": 1,
@@ -951,37 +956,6 @@
         "text": "はい、そうですね。ありがとうございます。",
         "voice": "edge:ja-JP-KeitaNeural"
        }
-      }
-     ]
-    },
-    {
-     "id": "lrrw3zisb",
-     "items": [
-      {
-       "id": "ps7eosisb",
-       "type": "expr",
-       "start": 0,
-       "ch": "sagof6isb",
-       "expr": "ex-mxf0f83t7ja",
-       "amt": 1,
-       "sync": true,
-       "rest": 0,
-       "mamp": 0.5,
-       "blink": true,
-       "dur": 2
-      },
-      {
-       "id": "c8bcd7isb",
-       "type": "expr",
-       "start": 2.1,
-       "ch": "sagof6isb",
-       "expr": "ex-mxf0fp4jpya",
-       "amt": 1,
-       "sync": true,
-       "rest": 0,
-       "mamp": 0.5,
-       "blink": true,
-       "dur": 2.0333
       }
      ]
     },
@@ -995,9 +969,9 @@
        "target": "sagof6isb",
        "shot": "free",
        "fp": [
-        -0.14416,
+        -1.28958,
         1.03731,
-        3.86178
+        3.63642
        ],
        "fa": [
         0.00689,
@@ -1015,7 +989,7 @@
        "fxi": 1,
        "tin": 0,
        "tout": 0,
-       "dur": 4.4
+       "dur": 4.47
       }
      ]
     },
@@ -1049,7 +1023,7 @@
        "y": 78.03,
        "rot": 0,
        "opacity": 1,
-       "dur": 4.4667
+       "dur": 4.5
       }
      ]
     },
@@ -1083,7 +1057,7 @@
        "y": 87.07,
        "rot": 0,
        "opacity": 1,
-       "dur": 4.4333
+       "dur": 4.5
       }
      ]
     },
@@ -1117,7 +1091,25 @@
        "y": 96.1,
        "rot": 0,
        "opacity": 1,
-       "dur": 4.4333
+       "dur": 4.5
+      }
+     ]
+    },
+    {
+     "id": "5djodoy40",
+     "items": [
+      {
+       "id": "nesib9y40",
+       "type": "expr",
+       "start": 0,
+       "ch": "2deiig0v3",
+       "expr": "ex-mxf1gttppsp",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
       }
      ]
     }
