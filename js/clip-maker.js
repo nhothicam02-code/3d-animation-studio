@@ -129,7 +129,8 @@ export class History {
      say(msg)             // thông báo ngắn
      preview: { open(def), update(def), seek(t), play(), pause(), time(), playing(), alive(), close() }
      save(def, {name, cat}) → Promise<{ok, msg}>      // lưu lên Git + danh sách clip
-     addToProject(def) → string (thông báo)           // lưu trong dự án & thêm vào timeline tại đường đỏ
+     addToProject(def) → string (thông báo)           // lưu trong dự án & thêm vào timeline tại đường đỏ (bỏ qua nếu noProject)
+     noProject: true      // trang không có dự án (index.html): ẩn nút “Thêm vào dự án”
      onOpen(), onClose()
    }
    ===================================================================================================== */
@@ -178,8 +179,8 @@ ${GROUPS.map(([g, bs]) => `<div class="cmgl">${g}</div><div class="cmg">${bs.map
 <div class="cmh" style="margin-top:8px"><b id="cmbn">${esc(boneLabel(S.bone))}</b><span class="r" style="flex:none"><button data-a="reset" title="Đặt xương này về dáng mặc định tại đường đỏ">↺ Đặt lại</button>${partner(S.bone) ? '<button data-a="mirror" title="Chép số đo sang xương đối xứng (tay / chân bên kia)">⇋ Sang bên kia</button>' : ''}</span></div>
 <div id="cmsl">${slidersHtml()}</div>
 <label>Danh mục khi lưu lên Git</label><select data-f="cat">${ctx.cats.map(c => `<option${S.cat === c ? ' selected' : ''}>${c}</option>`).join('')}</select>
-<button class="pri" data-a="proj" style="width:100%;margin-top:8px" title="Lưu clip trong dự án này và thêm vào timeline của nhân vật tại đường đỏ của timeline chính">➕ Thêm vào dự án &amp; timeline</button>
-<button data-a="save" style="width:100%;margin-top:6px"${S.busy ? ' disabled' : ''}>☁ Lưu lên Git &amp; danh sách clip (dùng cho dự án khác)</button>
+${ctx.noProject ? '' : '<button class="pri" data-a="proj" style="width:100%;margin-top:8px" title="Lưu clip trong dự án này và thêm vào timeline của nhân vật tại đường đỏ của timeline chính">➕ Thêm vào dự án &amp; timeline</button>'}
+<button data-a="save" class="${ctx.noProject ? 'pri' : ''}" style="width:100%;margin-top:${ctx.noProject ? 8 : 6}px"${S.busy ? ' disabled' : ''}>☁ Lưu lên Git &amp; danh sách clip${ctx.noProject ? '' : ' (dùng cho dự án khác)'}</button>
 <div class="cmmsg" id="cmmsg">${esc(msg)}</div>`;
   }
   function slidersHtml() {
