@@ -3,7 +3,7 @@
   "id": "cuu-cute-mxf6sn9u",
   "name": "cừu cute",
   "base": "Cuu.character.json",
-  "updatedAt": "2026-12-10T14:31:28.634Z",
+  "updatedAt": "2026-12-10T14:32:13.175Z",
   "items": [],
   "body": {},
   "tone": null,
@@ -11,7 +11,20 @@
   "skin": {
     "id": "skin-mxf1emj8hwy",
     "mat": "face",
-    "finish": null
+    "finish": null,
+    "meshes": {
+      "face": {
+        "on": true,
+        "x": 0,
+        "y": 0,
+        "sx": 1,
+        "sy": 1,
+        "rot": 0,
+        "fx": false,
+        "fy": false,
+        "wrap": "clamp"
+      }
+    }
   },
   "hiddenMeshes": []
 }
