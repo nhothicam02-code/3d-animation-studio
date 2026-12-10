@@ -51,6 +51,7 @@ dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);bo
 <section id="vEd" hidden><div id="ed">
 <div id="stage"><div id="gt"><button data-g="move" title="Di chuyển (G)">✥</button><button data-g="rot" title="Xoay (R)">⟳</button><button data-g="scl" title="Scale (S)">⤢</button></div><div id="vg"><canvas id="vgc" width="220" height="220" title="Bấm vào trục để nhìn từ hướng đó"></canvas><div id="vgb"><button data-vv="+z" title="Nhìn từ phía trước (Numpad 1)">Front</button><button data-vv="+x" title="Nhìn từ bên phải (Numpad 3)">Side</button><button data-vv="+y" title="Nhìn từ trên xuống (Numpad 7)">Top</button><button data-vv="reset" title="Về góc camera của cảnh (đã lưu hoặc tự động)">↺ Reset</button></div></div><div id="frame"><div id="bgl"></div><div id="vp"></div><div id="ovl"></div><div id="cbox" hidden><i class="rh"></i></div><div id="flab"></div></div><div id="say"></div></div>
 <aside><div class="r" style="margin-bottom:8px"><a href="#" id="back" style="flex:none">← Dự án</a><b id="pn" style="overflow:hidden;white-space:nowrap;text-overflow:ellipsis"></b></div><div class="tabs" id="tabs"></div><div id="panel"></div></aside>
+<div id="cmP" hidden></div><div id="cmT" hidden></div>
 <div id="tlw"><div id="tt"><button data-tv="tl" class="on">Timeline</button><button data-tv="kf">Keyframe</button><span id="kfc" hidden><button id="kAuto" class="on" title="Tự động ghi key khi bạn kéo / xoay / đổi cỡ (chỉ với nhóm đã có key)">● Auto Key</button><button data-ki="pos" title="Chèn key Vị trí cho đối tượng đang chọn tại đường xanh">◆ Vị trí</button><button data-ki="rot" title="Chèn key Xoay">◆ Xoay</button><button data-ki="scl" title="Chèn key Scale">◆ Scale</button><button data-ki="all" class="pri" title="Chèn key Vị trí + Xoay + Scale (phím I)">◆ Tất cả (I)</button><select id="kEase" title="Kiểu nội suy của key đã chọn tới key kế tiếp"><option value="ease">Mượt</option><option value="lin">Tuyến tính</option><option value="hold">Giữ nguyên</option></select><button id="kDel" class="del" title="Xóa key đã chọn (Delete)">Xóa key</button><span class="hint" id="kInfo" style="margin:0"></span></span></div><div id="tb"><button id="bPlay" class="pri" title="Phát / tạm dừng (phím Space)">▶ Cảnh</button><button id="bAll" title="Phát toàn bộ phim từ cảnh đầu (bấm lần nữa để tạm dừng)">▶ Phim</button><button id="bExp" title="Xuất MP4 / WebM — dựng offline từng khung hình">⬇ Xuất video</button><button id="bSb" title="Xem mọi cảnh dạng thẻ có ảnh chụp: kéo đổi thứ tự, sửa thời lượng, ghi chú nhanh">🎞 Storyboard</button><button id="bAuto" class="pri" title="Tự tạo giọng cho mọi khối Giọng đọc chưa có file (hoặc đã đổi nội dung / giọng), rồi dời toàn bộ timeline theo độ dài từng thoại">🎙 Tạo giọng &amp; căn lại</button><button id="bUn" title="Hoàn tác (Ctrl+Z)">↶</button><button id="bRe" title="Làm lại (Ctrl+Y)">↷</button><button id="bSplit" title="Chia đôi clip / khối đang chọn tại đường chạy (phím K)">║ Split</button><button id="bCut" title="Cắt (Ctrl+X)">✂ Cắt</button><button id="bCopy" title="Sao chép (Ctrl+C)">⧉ Copy</button><button id="bPaste" title="Dán tại đường chạy (Ctrl+V)">📋 Dán</button><button id="bDel" class="del" title="Xóa khối / clip / đối tượng đang chọn (phím Delete)">🗑 Xóa</button><span id="tm"></span><div id="sc"></div><input type="range" id="zoom" min="20" max="200" value="60" style="flex:none;width:90px" title="Thu phóng"></div><div id="tl"></div><div id="kf" hidden></div></div>
 </div></section>
 <input type="file" id="fVoice" accept=".wav,.mp3,audio/wav,audio/mpeg" hidden>
@@ -69,6 +70,7 @@ import * as K from './js/character-kit.js?v=phys14';
 import * as FX from './js/fx-kit.js?v=toon1';
 import * as SKIT from './js/script-kit.js?v=ai12';
 import * as AK from './js/action-kit.js?v=ak1';
+import * as CMK from './js/clip-maker.js?v=cm1';
 import * as SK from './js/skin-kit.js?v=uv3';
 import * as BS from './js/body-shape.js?v=shape2';
 import * as ENVK from './js/env-kit.js?v=toon1';
@@ -548,7 +550,7 @@ function clipPanel(){const{it,ch}=clipCtx();
  const head=it?'<b>🎞 Clip · '+esc(ch.name)+'</b><div class="hint">Đang dùng: <b>'+esc(nm(it.clip))+'</b>. Chọn animation trong lưới rồi bấm “Thay thế” hoặc “Thêm mới”.</div>'+field('start','Bắt đầu (s)','n',it.start)+field('dur','Độ dài (s)','n',it.dur)+field('loop','Lặp trong khoảng này','b',it.loop)
    +'<div class="hint" style="margin-top:8px">Đang chọn: <b>'+esc(clPick?nm(clPick):'chưa chọn')+'</b></div><div class="r"><button class="pri" data-clipgo="add"'+(on?'':' disabled')+' title="Tạo clip mới với animation đang chọn tại đường đỏ">+ Thêm clip mới</button><button data-clipgo="rep"'+(on&&clPick!==it.clip?'':' disabled')+' title="Đổi animation của clip này">⇄ Thay thế</button></div><button class="del" data-act="del" style="width:100%;margin-top:6px">Xóa clip</button>'
   :'<b>🎞 Thêm clip · '+esc(ch.name)+'</b><div class="hint">Chọn một animation trong lưới rồi bấm nút để thêm clip vào timeline tại đường đỏ.</div><div class="hint">Đang chọn: <b>'+esc(clPick?nm(clPick):'chưa chọn')+'</b></div><button class="pri" data-clipgo="add" style="width:100%"'+(on?'':' disabled')+'>+ Thêm clip vào timeline</button>';
- return head+ccPanel()+'<input id="cq" type="text" placeholder="Tìm clip…" value="'+esc(cq)+'" style="margin-top:6px"><div class="grid">'+allAnims().filter(a=>!k||a.name.toLowerCase().includes(k)).map(a=>'<button class="cd'+(clPick===a.id?' on':'')+'" data-clip="'+esc(a.id)+'"><img alt="" src="'+esc(a.thumbnail||'')+'" onerror="this.style.visibility=\'hidden\'"><b>'+esc(a.name)+' · '+(+a.duration).toFixed(1)+'s</b>'+(it&&it.clip===a.id?'<small>đang dùng</small>':'')+'</button>').join('')+'</div>'}
+ return head+cmBtn()+ccPanel()+'<input id="cq" type="text" placeholder="Tìm clip…" value="'+esc(cq)+'" style="margin-top:6px"><div class="grid">'+allAnims().filter(a=>!k||a.name.toLowerCase().includes(k)).map(a=>'<button class="cd'+(clPick===a.id?' on':'')+'" data-clip="'+esc(a.id)+'"><img alt="" src="'+esc(a.thumbnail||'')+'" onerror="this.style.visibility=\'hidden\'"><b>'+esc(a.name)+' · '+(+a.duration).toFixed(1)+'s</b>'+(it&&it.clip===a.id?'<small>đang dùng</small>':'')+'</button>').join('')+'</div>'}
 /** add = tạo clip mới với animation đang chọn tại đường đỏ (đang sửa clip thì chọn luôn clip mới; không thì giữ nhân vật đang chọn để thêm tiếp) · rep = đổi animation của clip đang sửa. */
 function clipGo(mode){const{it,ch}=clipCtx();if(!ch||!clPick)return;const s=sc(),a=allAnims().find(x=>x.id===clPick);if(!a)return;
  if(mode==='rep'&&it){it.clip=a.id;it.dur=r2(a.duration||2);if((it.start||0)+it.dur>s.duration)s.duration=Math.ceil(it.start+it.dur);if(R[ch.id])R[ch.id].cur='~';touch();renderTL();renderPanel();apply();return}
@@ -624,6 +626,27 @@ async function ccAct(a){
 $('panel').addEventListener('input',e=>{const f=e.target.dataset&&e.target.dataset.ccf;if(f)CLC[f]=e.target.value});
 $('panel').addEventListener('toggle',e=>{if(e.target.id==='ccBox')CLC.open=e.target.open},true);
 $('panel').addEventListener('click',e=>{const b=e.target.closest('[data-cc]');if(b&&P&&!b.disabled)ccAct(b.dataset.cc)});
+/* ---------- ✋ Tạo clip thủ công (js/clip-maker.js): chọn xương → thanh trượt → key trên timeline → chạy thành clip ---------- */
+const CMS={pid:''};
+const cmBtn=()=>chOf()?'<div class="r" style="margin-top:10px"><button class="pri" data-cm="new" style="flex:1" title="Mở trình tạo clip: chỉnh từng xương, đặt key trên timeline, chạy thử rồi lưu">✋ Tạo clip thủ công (chỉnh từng xương)</button>'+(DRAFT?'<button data-cm="edit" title="Mở bản nháp đang xem thử (clip AI) trong trình chỉnh tay">✎ Chỉnh tay bản nháp</button>':'')+'</div>':'';
+const CM=CMK.mount({panel:$('cmP'),tl:$('cmT'),cats:CLC_CATS,say:m=>say(m),
+ preview:{
+  open(def){DRAFT={def};ccDropCache();ccPlay();if(CPV){CPV.hold=true;CPV.t=0}},
+  update(def){if(DRAFT){DRAFT.def=def;ccDropCache()}},
+  seek(t){if(!CPV)ccPlay();if(CPV){CPV.hold=true;CPV.t=t}},
+  play(){if(!CPV)ccPlay();if(CPV)CPV.hold=false},
+  pause(){if(CPV)CPV.hold=true},
+  time:()=>CPV?CPV.t:0,playing:()=>!!(CPV&&!CPV.hold),alive:()=>!!CPV,
+  close(){ccStop();DRAFT=null;ccDropCache()}},
+ async save(def,o){DRAFT={def};CLC.name=o.name;CLC.cat=o.cat;CLC.desc=CLC.desc.trim()||'Tạo thủ công trong Studio (chỉnh từng xương)';CLC.saved='';await ccSave();if(CPV)CPV.hold=true;return{ok:!!CLC.saved,msg:CLC.msg}},
+ addToProject(def){const ch=chOf();if(!ch)return 'Chọn nhân vật trước.';const first=!CMS.pid;if(first)CMS.pid='tay-'+K.slug(def.name||'clip')+'-'+Date.now().toString(36);
+  P.genClips[CMS.pid]={...def,id:CMS.pid};for(const k in R)delete R[k].clips[CMS.pid];
+  if(first){clPick=CMS.pid;clipGo('add')}else{for(const s of P.scenes)for(const c of s.chars)for(const x of c.clips)if(x.clip===CMS.pid)x.dur=r2(def.dur);touch();renderTL();apply()}
+  return first?'✓ Đã lưu clip “'+def.name+'” trong dự án và đặt lên timeline của '+ch.name+' tại đường đỏ. Chỉnh tiếp rồi bấm lại để cập nhật clip.':'✓ Đã cập nhật clip “'+def.name+'” trong dự án.'},
+ onOpen(){document.body.classList.add('cm-on')},
+ onClose(){document.body.classList.remove('cm-on');renderPanel();renderTL();apply()}});
+$('panel').addEventListener('click',e=>{const b=e.target.closest('[data-cm]');if(!b||!P)return;if(!chOf())return say('Chọn một nhân vật trước (bấm tên ở timeline hoặc click vào nhân vật trong khung).');CMS.pid='';CLC.pid='';CLC.saved='';CM.open(b.dataset.cm==='edit'&&DRAFT?DRAFT.def:null)});
+
 /** Ngữ cảnh tab Biểu cảm: đang chọn 1 clip biểu cảm → {it, ch} (sửa clip) · đang chọn nhân vật → {it:null, ch} (thêm clip mới). */
 function exprCtx(){const it=cur();if(it&&stype()==='expr')return{it,ch:sc().chars.find(c=>c.id===it.ch)||null};return{it:null,ch:chOf()}}
 let exPick=null,exKey='';   // biểu cảm đang được chọn trong lưới (chưa áp dụng); reset khi đổi đối tượng đang chọn
