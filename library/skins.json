@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-10T14:26:45.390Z",
+ "updatedAt": "2026-12-10T14:27:16.165Z",
  "skins": [
   {
    "id": "skin-mx1cstzikjr",
@@ -1991,7 +1991,16 @@
      "id": "ex-mxf1gytzr6z",
      "name": "Tinh nghịch",
      "file": "library/skins/skin-mxf1emj8hwy/ex-mxf1gytzr6z-mxf1gytz.png",
-     "thumb": "library/skins/skin-mxf1emj8hwy/ex-mxf1gytzr6z-mxf1gytz.thumb.webp"
+     "thumb": "library/skins/skin-mxf1emj8hwy/ex-mxf1gytzr6z-mxf1gytz.thumb.webp",
+     "mouth": {
+      "x": 0.4622,
+      "y": 0.5371,
+      "w": 0.1154,
+      "h": 0.0835,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxf1h3p6c8t",
@@ -2174,7 +2183,7 @@
      "thumb": "library/skins/skin-mxf1emj8hwy/ex-mxf1oy0tnpm-mxf1oy0t.thumb.webp"
     }
    ],
-   "updatedAt": "2026-12-10T14:26:45.390Z",
+   "updatedAt": "2026-12-10T14:27:16.165Z",
    "baseThumb": "library/skins/skin-mxf1emj8hwy/base-mxf1f215.thumb.webp",
    "mouth": {
     "x": 0.4427,
