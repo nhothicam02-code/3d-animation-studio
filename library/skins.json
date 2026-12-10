@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-10T14:26:28.646Z",
+ "updatedAt": "2026-12-10T14:26:45.390Z",
  "skins": [
   {
    "id": "skin-mx1cstzikjr",
@@ -1961,7 +1961,16 @@
      "id": "ex-mxf1gpbld7e",
      "name": "Cười nhắm mắt",
      "file": "library/skins/skin-mxf1emj8hwy/ex-mxf1gpbld7e-mxf1gpbl.png",
-     "thumb": "library/skins/skin-mxf1emj8hwy/ex-mxf1gpbld7e-mxf1gpbl.thumb.webp"
+     "thumb": "library/skins/skin-mxf1emj8hwy/ex-mxf1gpbld7e-mxf1gpbl.thumb.webp",
+     "mouth": {
+      "x": 0.438,
+      "y": 0.5277,
+      "w": 0.1365,
+      "h": 0.1108,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxf1gttppsp",
@@ -2165,7 +2174,7 @@
      "thumb": "library/skins/skin-mxf1emj8hwy/ex-mxf1oy0tnpm-mxf1oy0t.thumb.webp"
     }
    ],
-   "updatedAt": "2026-12-10T14:26:28.646Z",
+   "updatedAt": "2026-12-10T14:26:45.390Z",
    "baseThumb": "library/skins/skin-mxf1emj8hwy/base-mxf1f215.thumb.webp",
    "mouth": {
     "x": 0.4427,
