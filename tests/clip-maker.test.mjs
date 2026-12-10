@@ -57,4 +57,24 @@ ok('History hoàn tác / làm lại, gộp thao tác kéo', () => {
 ok('nhãn tiếng Việt đủ cho mọi tham số', () => {
   for (const b of [...AK.BONES, 'root']) { assert.ok(CM.boneLabel(b)); for (const p of Object.keys(CM.paramsOf(b))) assert.ok(CM.paramLabel(b, p), b + '.' + p); }
 });
+ok('aiPrompt có mô tả, schema và (tuỳ chọn) clip hiện tại gọn', () => {
+  const d = CM.newDef(); CM.setParam(d, 1, 'lArm', 'elev', 120);
+  const p0 = CM.aiPrompt('vẫy tay chào', null), p1 = CM.aiPrompt('vẫy tay chào', d);
+  assert.ok(p0.includes('vẫy tay chào') && p0.includes('customActions') && p0.includes('QUY ƯỚC GÓC'));
+  assert.ok(!p0.includes('CLIP HIỆN TẠI') && p1.includes('CLIP HIỆN TẠI') && p1.includes('"elev":120'));
+  const c = CM.compactDef(d); assert.deepEqual(c.keys[0].pose, {}); assert.equal(c.keys[1].pose.lArm.elev, 120);
+  assert.ok(Object.keys(c.keys[1].pose).length === 1);   // chỉ liệt kê số đo khác mặc định
+});
+ok('parseAI: hàng rào ```json, mảng, đối tượng đơn, dấu phẩy thừa', () => {
+  const act = { id: 'vay', name: 'Vẫy tay', dur: 2, loop: true, keys: [{ t: 0, pose: {} }, { t: 1, pose: { rArm: { elev: 160, az: 100 }, rFore: { bend: 60 } } }] };
+  const a = CM.parseAI('Đây là kết quả:\n```json\n' + JSON.stringify({ customActions: [act] }) + '\n```\nChúc vui!');
+  assert.equal(a.def.name, 'Vẫy tay'); assert.equal(a.def.keys.length, 2); assert.equal(a.def.loop, true);
+  assert.equal(CM.parseAI(JSON.stringify([act, act])).warnings.length, 1);
+  assert.equal(CM.parseAI(JSON.stringify(act)).def.dur, 2);
+  assert.equal(CM.parseAI('{"customActions":[{"name":"X","dur":1,"keys":[{"t":0,"pose":{"head":{"bend":10,}}},]}]}').def.keys.length, 1);
+  assert.throws(() => CM.parseAI('không có json'), /JSON/);
+  assert.throws(() => CM.parseAI('{"customActions":[{"name":"X"}]}'), /keys/);
+  const d = CM.parseAI(JSON.stringify({ customActions: [{ name: 'Q', dur: 1, keys: [{ t: 0, pose: { lArm: { elev: 999 } } }] }] }));
+  assert.equal(d.def.keys[0].pose.lArm.elev, 180); assert.ok(d.warnings.length);   // kẹp giới hạn + cảnh báo
+});
 console.log(n + ' test đạt');
