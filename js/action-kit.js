@@ -297,6 +297,72 @@ export function buildClip(def, fps = FPS) {
   return { name: def.name, duration: r5(def.dur), tracks, uuid: 'gen-' + def.id, blendMode: 2500 };
 }
 
+/* ---------- Cảnh báo chất lượng chuyển động (chỉ gợi ý, không chặn) ---------- */
+const WORD = (re) => new RegExp('(?:^|[^\\p{L}])(?:' + re + ')(?![\\p{L}])', 'iu');
+const RE_SPIN = /(xoay|quay)\s+(\S+\s+)?(một\s+)?(vòng|tròn)|một\s+vòng|vòng\s+tròn|xoay\s+tròn/iu;
+const RE_MOVE = WORD('xoay|quay|đi|chạy|bước|nhảy|dậm|múa|khiêu vũ|phi|lăn|trượt|ngã|nhún');
+const RE_TRAVEL = WORD('đi|chạy|bước|phi');
+const ang = (a, b) => Math.acos(clamp(a[0] * b[0] + a[1] * b[1] + a[2] * b[2], -1, 1)) / DEG;
+/**
+ * Soi một hành động đã sanitize và trả về danh sách gợi ý tiếng Việt (mảng rỗng = ổn). desc = mô tả người dùng gõ (không bắt buộc).
+ * Chỉ nhìn hình học chuyển động: đổi dáng quá nhanh, xoay mà khóa chân, xoay ±180 bị ngược, thiếu bước chân / di chuyển, đứng đơ, quá ít key.
+ */
+export function lintAction(def, desc = '') {
+  const out = [], T = x => (+x).toFixed(1), d = String(desc || '');
+  if (!def || !Array.isArray(def.keys) || !def.keys.length) return out;
+  const dur = def.dur, N = Math.max(2, Math.round(dur * FPS)), cv = curves(def), fr = [];
+  for (let i = 0; i <= N; i++) {
+    const t = dur * i / N, { pose, root } = sampleAt(def, t, cv), { A } = skeleton(pose, { lockLegs: false });
+    fr.push({ t, pose, root, up: qv(A.hips, [0, 1, 0]), fwd: qv(A.hips, [0, 0, 1]) });
+  }
+  // 1) thân đổi nghiêng / gập quá nhanh (đứng ↔ nằm, ngã, bật dậy) mà thiếu key trung gian
+  const W = Math.max(2, Math.round(.4 * FPS)); let reports = 0;
+  for (let i = 0; i + W < fr.length && reports < 2; i++) {
+    const a = ang(fr[i].up, fr[i + W].up);
+    if (a > 60) { out.push('Từ ' + T(fr[i].t) + ' s đến ' + T(fr[i + W].t) + ' s thân đổi nghiêng / gập ' + Math.round(a) + '° chỉ trong 0.4 s (đứng ↔ nằm, ngã, bật dậy…) — chuyển pha quá nhanh, dễ trông như bật thẳng. Nhờ AI thêm 2 key trung gian hoặc kéo dài đoạn này.'); reports++; i += W; }
+  }
+  // 2) xoay quanh trục đứng mà vẫn khóa chân
+  const tw = fr.map(f => f.pose.hips.twist), twMax = Math.max(...tw.map(Math.abs));
+  if (def.lockLegs && twMax >= 45) out.push('hips.twist tới ' + Math.round(twMax) + '° nhưng "Khóa chân" đang bật nên chân không xoay theo (hai bàn chân lệch khỏi chỗ). Bỏ tick "Khóa chân" / đặt "lockLegs": false.');
+  const bd = Math.max(...fr.map(f => Math.max(Math.abs(f.pose.hips.bend), Math.abs(f.pose.hips.side))));
+  if (def.lockLegs && bd >= 60) out.push('hips nghiêng / gập tới ' + Math.round(bd) + '° nhưng "Khóa chân" đang bật nên chỉ thân trên nằm xuống, hai chân vẫn đứng thẳng (không ra dáng nằm / ngã / lộn). Bỏ tick "Khóa chân" / đặt "lockLegs": false.');
+  // 3) hips.twist nhảy > 200° giữa hai key liền nhau mà không có "hold"
+  const tk = def.keys.filter(k => k.pose && k.pose.hips && k.pose.hips.twist !== undefined);
+  for (let i = 1; i < tk.length; i++) {
+    const a = tk[i - 1].pose.hips.twist, b = tk[i].pose.hips.twist;
+    if (Math.abs(b - a) > 200 && tk[i].ease !== 'hold') { out.push('hips.twist nhảy từ ' + Math.round(a) + '° sang ' + Math.round(b) + '° (t = ' + T(tk[i - 1].t) + ' → ' + T(tk[i].t) + ' s): thân sẽ quay NGƯỢC về qua 0° chứ không xoay tiếp. Muốn xoay trọn vòng: key +180, rồi key sát sau (0.03 s) −180 với ease "hold", rồi tiếp về 0.'); break; }
+  }
+  // 4) mô tả có xoay một vòng mà thân chưa xoay đủ
+  let acc = 0, accMax = 0, prev = null;
+  for (const f of fr) {
+    if (Math.abs(f.fwd[1]) > .7) { prev = null; continue; }                 // đang nằm / lộn: hướng không còn nghĩa
+    const y = Math.atan2(f.fwd[0], f.fwd[2]) / DEG;
+    if (prev !== null) { let dd = y - prev; while (dd > 180) dd -= 360; while (dd < -180) dd += 360; acc += dd; accMax = Math.max(accMax, Math.abs(acc)); }
+    prev = y;
+  }
+  if (RE_SPIN.test(d) && accMax < 300) out.push('Mô tả có xoay / đi một vòng nhưng thân chỉ xoay tối đa ' + Math.round(accMax) + '° (cần ≈ 360°). Xem công thức "Xoay một vòng" / "Đi xoay vòng tròn".');
+  // 5) mô tả có di chuyển / xoay mà hai chân gần như đứng yên
+  const rng = f => { const v = fr.map(f); return Math.max(...v) - Math.min(...v); };
+  const legRange = Math.max(rng(f => f.pose.lUp.elev), rng(f => f.pose.rUp.elev), rng(f => f.pose.lLeg.bend), rng(f => f.pose.rLeg.bend));
+  const mv = d.match(RE_MOVE);
+  if (mv && legRange < 12) out.push('Mô tả có "' + mv[0].replace(/^[^\p{L}]/u, '') + '" nhưng hai chân gần như đứng yên (đùi / gối chỉ đổi ' + Math.round(legRange) + '°) — thêm key lUp / rUp / lLeg / rLeg để bước luân phiên, nhún, kiễng gót.');
+  // 6) mô tả có đi / chạy mà nhân vật không dịch chuyển
+  const travel = Math.max(rng(f => f.root.x), rng(f => f.root.z));
+  if (RE_TRAVEL.test(d) && travel < .15) out.push('Mô tả có đi / chạy nhưng nhân vật gần như không dịch chuyển (root.x / root.z chỉ đổi ' + Math.round(travel * 100) + ' cm) nên chân bước tại chỗ. Thêm root.z tăng dần (bỏ qua nếu bạn định dịch chuyển bằng timeline).');
+  // 7) đứng đơ: một đoạn ≥ 1.5 s mà không khớp nào đổi quá 1°
+  const vec = f => { const v = []; for (const b of BONES) for (const pn of Object.keys(PARAMS[b])) v.push(f.pose[b][pn]); for (const n of Object.keys(ROOT_P)) v.push(f.root[n] * 100); return v; };
+  const V = fr.map(vec); let best = { len: 0, s: 0 };
+  for (let s = 0; s < V.length; s++) {
+    let e = s; while (e + 1 < V.length && V[e + 1].every((x, k) => Math.abs(x - V[s][k]) < 1)) e++;
+    if (e - s > best.len) best = { len: e - s, s };
+  }
+  const stillT = best.len / FPS;
+  if (stillT >= 1.5) out.push('Từ ' + T(fr[best.s].t) + ' s đến ' + T(fr[best.s + best.len].t) + ' s (' + T(stillT) + ' s) nhân vật đứng yên hoàn toàn nên dễ trông như tượng. Thêm hơi thở / dồn trọng tâm nhẹ (spine2.bend ±1.5, vai up ±2, hips.side ±2).');
+  // 8) quá ít key so với độ dài
+  if (dur >= 3 && def.keys.length < dur) out.push('Clip dài ' + T(dur) + ' s mà chỉ có ' + def.keys.length + ' key — chuyển động dễ đơn điệu / trôi. Nhờ AI thêm key cho từng động tác (chuẩn bị, tới đích, dư chấn).');
+  return out.map(s => 'Gợi ý: ' + s);
+}
+
 /* ---------- Phần prompt cho AI ---------- */
 export const CREATIVE = ['off', 'auto', 'full'];
 export const CREATIVE_LABELS = {

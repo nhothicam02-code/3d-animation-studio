@@ -183,6 +183,12 @@ export function parseAI(text, dflt = {}) {
   return { def, warnings };
 }
 
+/** Cảnh báo sau khi AI trả clip: cảnh báo khi dựng (sanitizeAction) + gợi ý hình học chuyển động (lintAction, có xét mô tả người dùng). */
+export function aiNotes(def, warnings = [], desc = '') {
+  let hints = []; try { hints = AK.lintAction(def, desc); } catch { }
+  return [...warnings, ...hints];
+}
+
 export class History {
   constructor(max = 60) { this.u = []; this.r = []; this.max = max; this.lastKey = ''; this.lastAt = 0; }
   push(def, coalesce = '') {   // coalesce: cùng khóa trong 700 ms (kéo thanh trượt) chỉ ghi một lần
@@ -398,9 +404,10 @@ ${ctx.noProject ? '' : '<button class="pri" data-a="proj" style="width:100%;marg
   function aiApply() {
     if (!S.ai.json.trim()) return aiMsg('Hãy dán JSON AI trả về vào ô số 2.');
     let r; try { r = parseAI(S.ai.json, { lockLegs: !!S.def.lockLegs }); } catch (e) { return aiMsg('Lỗi: ' + e.message); }
+    const notes = aiNotes(r.def, r.warnings, S.ai.desc);
     snap(); S.def = r.def; S.key = null; S.t = 0; dirty(); drawPanel(); drawTL(); ctx.preview.seek(0); seek(0);
     ctx.preview.play(); const pb = tl.querySelector('#cmplay'); if (pb) pb.textContent = '⏸ Dừng';
-    aiMsg('✓ Đã áp dụng clip “' + r.def.name + '” (' + r.def.dur.toFixed(1) + 's, ' + r.def.keys.length + ' key) — đang chạy thử. Muốn sửa: bấm Dừng, chọn xương và chỉnh tiếp; hoàn tác bằng ↶.' + (r.warnings.length ? '\n⚠ ' + r.warnings.join('\n⚠ ') : ''));
+    aiMsg('✓ Đã áp dụng clip “' + r.def.name + '” (' + r.def.dur.toFixed(1) + 's, ' + r.def.keys.length + ' key) — đang chạy thử. Muốn sửa: bấm Dừng, chọn xương và chỉnh tiếp; hoàn tác bằng ↶.' + (notes.length ? '\n⚠ ' + notes.join('\n⚠ ') : ''));
   }
   async function finish(toGit) {
     if (S.busy) return;

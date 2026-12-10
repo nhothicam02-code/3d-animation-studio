@@ -123,3 +123,33 @@ const cp = spin(cr.def, 200);
 assert.ok(Math.abs(cp[cp.length - 1].acc - 360) < 8, 'đi vòng quay đủ 360° (đang ' + cp[cp.length - 1].acc.toFixed(1) + ')');
 const last = cp[cp.length - 1].root; assert.ok(Math.hypot(last.x, last.z) < .02, 'về đúng chỗ xuất phát');
 console.log('acting-guide (xoay): OK');
+
+// ---- Cảnh báo tự động sau khi AI sinh clip (lintAction + aiNotes) ----
+import { aiNotes } from '../js/clip-maker.js';
+const SZ = o => AK.sanitizeAction(o).def;
+const has = (arr, w) => arr.some(x => x.includes(w));
+// clip tốt không bị cảnh báo
+assert.deepEqual(AK.lintAction(def, 'cúi chào lịch sự'), [], 'mẫu cúi chào sạch');
+assert.deepEqual(AK.lintAction(tw.def, 'Nhân vật vui vẻ xoay một vòng'), [], 'xoay vui vẻ (đúng công thức) sạch');
+// xoay kém: khóa chân + chân đứng yên + chưa đủ 360°
+const badSpin = SZ({ id: 'bad', dur: 4, lockLegs: true, keys: [{ t: 0, pose: {} }, { t: 1, ease: 'smooth', pose: { hips: { twist: 170 }, lArm: { elev: 95, az: 90 }, rArm: { elev: 95, az: 90 } } }, { t: 3, pose: { hips: { twist: 170 } } }] });
+const h1 = AK.lintAction(badSpin, 'Nhân vật vui vẻ xoay một vòng');
+assert.ok(has(h1, 'Khóa chân') && has(h1, 'xoay tối đa') && has(h1, 'chân gần như đứng yên') && has(h1, 'đứng yên hoàn toàn'));
+// ngã quá nhanh + còn khóa chân
+const fastFall = SZ({ id: 'f', dur: 3, lockLegs: true, keys: [{ t: 0, pose: { hips: { bend: 0 } } }, { t: 1, pose: { hips: { bend: 0 } } }, { t: 1.3, ease: 'smooth', pose: { hips: { bend: -90 } } }, { t: 2.9, pose: { hips: { bend: -90 } } }] });
+const h2 = AK.lintAction(fastFall, 'trượt ngã');
+assert.ok(has(h2, 'chỉ trong 0.4 s') && has(h2, 'chỉ thân trên nằm xuống'));
+// ngã chậm, đủ key trung gian, bỏ khóa chân: không còn cảnh báo chuyển pha / khóa chân
+const okFall = SZ({ id: 'f2', dur: 3, lockLegs: false, keys: [{ t: 0, pose: { hips: { bend: 0 } } }, { t: .8, pose: { hips: { bend: -35 } } }, { t: 1.4, pose: { hips: { bend: -90 } } }, { t: 2.9, pose: { hips: { bend: -90 }, spine2: { bend: 3 } } }] });
+const h3 = AK.lintAction(okFall, 'ngã'); assert.ok(!has(h3, 'chuyển pha') && !has(h3, 'Khóa chân'));
+// twist nhảy 180 → −170 không hold: thân quay ngược
+const wrongWrap = SZ({ id: 'w', dur: 4, lockLegs: false, keys: [{ t: 0, pose: { hips: { twist: 0 } } }, { t: 1.5, pose: { hips: { twist: 180 } } }, { t: 3, pose: { hips: { twist: -170 } } }, { t: 4, pose: { hips: { twist: 0 } } }] });
+assert.ok(has(AK.lintAction(wrongWrap, 'xoay một vòng'), 'NGƯỢC'));
+// đi / chạy mà không dịch chuyển
+const walkStill = SZ({ id: 'walk', dur: 3, lockLegs: false, keys: [{ t: 0, pose: { lUp: { elev: 22 }, rUp: { elev: -18 } } }, { t: 1, pose: { lUp: { elev: -18 }, rUp: { elev: 22 } } }, { t: 2, pose: { lUp: { elev: 22 }, rUp: { elev: -18 } } }, { t: 3, pose: { lUp: { elev: -18 }, rUp: { elev: 22 } } }] });
+assert.ok(has(AK.lintAction(walkStill, 'nhân vật đi bộ'), 'không dịch chuyển'));
+// aiNotes: gộp cảnh báo dựng + gợi ý, không ném lỗi khi dữ liệu xấu
+const notes = aiNotes(badSpin, ['1 góc vượt giới hạn'], 'xoay một vòng');
+assert.equal(notes[0], '1 góc vượt giới hạn'); assert.ok(notes.length > h1.length);
+assert.deepEqual(aiNotes(null, [], ''), []);
+console.log('acting-guide (cảnh báo): OK');

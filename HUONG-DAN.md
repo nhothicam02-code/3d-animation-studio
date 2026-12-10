@@ -468,3 +468,22 @@ Prompt "hành động tự sáng tạo" (`actionGuide` trong `js/action-kit.js`,
 - Số key: động tác nhiều bước chân / nhiều pha cần 12–24 key (tối đa 48) và mỗi lần đổi pha phải có ≥ 2 key trung gian.
 - Chưa làm: công thức trượt ngã, đứng dậy từ nằm, chạy.
 
+### Cảnh báo tự động sau khi AI sinh clip (bản 8)
+
+Bấm "Áp dụng & chạy thử" xong, dưới thông báo sẽ có thêm các dòng `⚠ Gợi ý:` (hàm `lintAction` trong `js/action-kit.js`, gom qua `aiNotes` trong `js/clip-maker.js`). Chỉ là gợi ý, clip vẫn chạy bình thường. Áp dụng cho mọi hành động, không riêng xoay:
+
+- Thân đổi nghiêng / gập hơn 60° trong 0.4 s (đứng ↔ nằm, ngã, bật dậy) mà thiếu key trung gian.
+- Còn bật "Khóa chân" nhưng hips xoay (twist ≥ 45°) hoặc nằm / nghiêng / gập (≥ 60°): chân không xoay / không nằm theo.
+- hips.twist nhảy hơn 200° giữa hai key mà không có `hold`: thân sẽ quay ngược.
+- Mô tả có "xoay / đi một vòng" nhưng thân chưa xoay đủ ≈ 360°.
+- Mô tả có đi, chạy, bước, nhảy, dậm, trượt, ngã… mà hai chân gần như đứng yên; có đi / chạy mà nhân vật không dịch chuyển.
+- Đứng yên hoàn toàn từ 1.5 s trở lên (dễ trông như tượng); clip dài mà quá ít key.
+
+Cách dùng: thấy cảnh báo nào thì dán nguyên dòng đó cho AI kèm JSON và nhờ sửa đúng chỗ ấy. Lưu ý lint chỉ nhìn hình học nên không phát hiện được dáng "không giống" về cảm xúc; trường hợp đó vẫn cần xem clip.
+
+### Sửa lỗi: tab Animation bấm Chi tiết / Sửa không phản ứng (bản 9)
+
+- Nguyên nhân: trong `index.html` thiếu một thẻ `</div>` ở cuối cửa sổ "Thêm animation clip", nên cửa sổ **Chi tiết** và khung **Tạo / sửa clip** bị nằm lọt bên trong cửa sổ đó. Cửa sổ cha đang ẩn nên con có bật cũng không hiện; bấm **Thêm clip** làm cửa sổ cha hiện ra thì chúng mới hiện theo.
+- Đã thêm `</div>` đúng chỗ. Test mới `tests/index-structure.test.mjs` kiểm bốn lớp phủ (settingsModal, importModal, detailModal, cmOv) phải nằm ngang hàng nhau, không lọt vào nhau.
+- Đã tăng số phiên bản import (`action-kit.js?v=ak3`, `clip-maker.js?v=cm7`) trong `index.html` và `studio.html` để trình duyệt không dùng bản cũ trong cache. Nếu `js/script-kit.js` của bạn cũng import `action-kit.js?v=ak2` thì đổi thành `?v=ak3` cho prompt của Studio dùng bản mới.
+
