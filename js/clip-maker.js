@@ -108,6 +108,45 @@ export function finalize(def, name) {
   return { def: out, warnings };
 }
 
+/* ---------- Nhờ AI thiết kế: mô tả → prompt → dán JSON → áp dụng ---------- */
+/** Bản gọn của def (chỉ số đo khác mặc định) để gửi kèm prompt khi muốn AI sửa tiếp. */
+export function compactDef(def) {
+  const out = { name: def.name, dur: def.dur, loop: !!def.loop, keys: [] };
+  for (const k of def.keys) {
+    const ck = { t: k.t }; if (k.ease) ck.ease = k.ease;
+    const root = {}; for (const [n, v] of Object.entries(k.root || {})) if (Math.abs(v - ROOT_RANGE[n][2]) > 1e-3) root[n] = r5(v);
+    if (Object.keys(root).length) ck.root = root;
+    const pose = {};
+    for (const [b, ps] of Object.entries(k.pose || {})) for (const [p, v] of Object.entries(ps)) if (AK.PARAMS[b] && AK.PARAMS[b][p] && Math.abs(v - AK.PARAMS[b][p][2]) > .01) (pose[b] ||= {})[p] = Math.round(v * 10) / 10;
+    ck.pose = pose; out.keys.push(ck);
+  }
+  return out;
+}
+export function aiPrompt(desc, cur) {
+  const has = cur && cur.keys && cur.keys.length > 0;
+  return 'Bạn là họa sĩ hoạt hình 3D. Hãy thiết kế MỘT hành động (clip chuyển động) cho nhân vật người theo mô tả dưới đây.\n\nMÔ TẢ HÀNH ĐỘNG: ' + String(desc || '').trim()
+    + (has ? '\n\nCLIP HIỆN TẠI (JSON gọn — chỉ liệt kê số đo khác dáng mặc định). Hãy sửa / phát triển clip này theo mô tả ở trên thay vì làm lại từ đầu, giữ những phần đã ổn:\n' + JSON.stringify(compactDef(cur)) : '')
+    + '\n\nYÊU CẦU ĐẦU RA: chỉ trả về MỘT khối JSON hợp lệ, không giải thích, không thêm chữ nào khác. Dạng: {"customActions":[ { đúng 1 hành động } ]}. "name" là tên tiếng Việt ngắn gọn; "id" gồm chữ thường, số, gạch ngang; "dur" hợp với mô tả (thường 1–6 giây); "loop": true nếu là động tác lặp được (thở, vẫy, đi, nói chuyện…), ngược lại false. KHÔNG có cảnh ("scenes") hay "actions" — chỉ cần mảng "customActions" có một phần tử.\n\n' + AK.actionGuide('full');
+}
+export function extractJSON(text) {
+  let s = String(text ?? '').trim();
+  const fence = s.match(/```(?:json)?\s*([\s\S]*?)```/i); if (fence) s = fence[1].trim();
+  const a = s.search(/[{[]/), b = Math.max(s.lastIndexOf('}'), s.lastIndexOf(']'));
+  if (a < 0 || b <= a) throw new Error('Không tìm thấy JSON trong nội dung đã dán.');
+  s = s.slice(a, b + 1);
+  try { return JSON.parse(s); }
+  catch (e) { try { return JSON.parse(s.replace(/,\s*([}\]])/g, '$1')); } catch { throw new Error('JSON sai cú pháp: ' + e.message); } }
+}
+/** Đọc câu trả lời của AI (có thể kèm hàng rào ```json, {customActions:[…]}, mảng, hoặc một đối tượng) → { def, warnings }. */
+export function parseAI(text) {
+  const raw = extractJSON(text), ca = raw && raw.customActions, list = Array.isArray(ca) ? ca : Array.isArray(raw) ? raw : null;
+  const a = list ? list[0] : (ca && typeof ca === 'object' ? ca : raw);
+  const { def, warnings } = AK.sanitizeAction(a, 0);
+  if (list && list.length > 1) warnings.push('AI trả ' + list.length + ' hành động — chỉ dùng hành động đầu tiên.');
+  AK.buildClip(def);
+  return { def, warnings };
+}
+
 export class History {
   constructor(max = 60) { this.u = []; this.r = []; this.max = max; this.lastKey = ''; this.lastAt = 0; }
   push(def, coalesce = '') {   // coalesce: cùng khóa trong 700 ms (kéo thanh trượt) chỉ ghi một lần
@@ -154,6 +193,7 @@ body.cm-on aside,body.cm-on #tlw{display:none}
 .cmk{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;transform:rotate(45deg);background:#d6d9e2;border:1px solid #0d0e12;cursor:grab;z-index:2}.cmk.sel{background:#ffb84d;width:15px;height:15px;margin:-7.5px 0 0 -7.5px}
 .cmk.e-hold{border-radius:0}.cmk.e-linear{border-radius:50%}.cmk.sm{width:9px;height:9px;margin:-4.5px 0 0 -4.5px;background:#9aa0b4}
 #cmph{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#ff5d73;z-index:6;pointer-events:none}
+#cmP textarea{width:100%;min-height:54px;background:var(--p2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:inherit;resize:vertical}
 .cmmsg{font-size:11px;color:var(--muted);white-space:pre-wrap;margin-top:6px}
 `;
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -171,6 +211,15 @@ export function mount(ctx) {
     const d = S.def, hk = new Set(); for (const k of d.keys) for (const g of GROUPS) for (const b of g[1]) if (hasBone(k, b)) hk.add(b);
     panel.innerHTML = `<div class="cmh"><b>✋ Tạo clip thủ công</b><button class="del" data-a="close">✕ Thoát</button></div>
 <div class="hint">Chọn xương → kéo thanh trượt. Mỗi lần chỉnh, studio tự đặt <b>key</b> tại đường đỏ (◆ trên timeline). Dời đường đỏ sang thời điểm khác rồi chỉnh tiếp → các key tự nối thành chuyển động.</div>
+<details id="cmai" style="margin:8px 0;border:1px solid var(--line);border-radius:8px;padding:8px"${S.ai.open ? ' open' : ''}><summary style="cursor:pointer;font-weight:650">🤖 Nhờ AI thiết kế (Claude, ChatGPT, Gemini, Dola…)</summary>
+<div class="hint" style="margin-top:6px">Mô tả hành động → sao chép prompt gửi cho AI → dán JSON AI trả về → bấm áp dụng, clip chạy thử ngay trên nhân vật. Sau đó vẫn chỉnh tay tiếp được từng xương, từng key.</div>
+<label>1 · Mô tả hành động</label><textarea data-ai="desc" rows="3" placeholder="VD: nhân vật gãi đầu bối rối rồi nhún vai, mất khoảng 3 giây">${esc(S.ai.desc)}</textarea>
+<label class="chk"><input type="checkbox" data-ai="withCur"${S.ai.withCur ? ' checked' : ''}> Gửi kèm clip hiện tại để AI sửa tiếp (thay vì làm mới)</label>
+<button class="pri" data-a="aicopy" style="width:100%;margin-top:6px">📋 Sao chép prompt cho AI</button>
+${S.ai.prompt ? `<label>Trình duyệt chặn sao chép tự động — chọn hết rồi copy thủ công</label><textarea readonly rows="4" onfocus="this.select()">${esc(S.ai.prompt)}</textarea>` : ''}
+<label>2 · Dán JSON AI trả về</label><textarea data-ai="json" rows="5" placeholder="Dán JSON (customActions) vào đây…">${esc(S.ai.json)}</textarea>
+<button class="pri" data-a="aiapply" style="width:100%;margin-top:6px">🎬 Áp dụng &amp; chạy thử</button>
+<div class="cmmsg" id="cmaimsg">${esc(S.ai.msg)}</div></details>
 <label>Tên clip</label><input type="text" data-f="name" value="${esc(d.name)}">
 <div class="r"><div><label>Độ dài (s)</label><input type="number" data-f="dur" min=".5" max="${AK.MAX_DUR}" step=".5" value="${d.dur}"></div></div>
 <label class="chk"><input type="checkbox" data-f="loop"${d.loop ? ' checked' : ''}> Lặp được (điểm cuối nối về điểm đầu)</label>
@@ -277,9 +326,29 @@ ${ctx.noProject ? '' : '<button class="pri" data-a="proj" style="width:100%;marg
       case 'nextkey': { const k = d.keys.find(k => k.t > S.t + EPS); return k && (S.key = k, seek(k.t)); }
       case 'reset': snap(); if (!resetBone(d, S.t, S.bone)) return; dirty(); drawTL(); refreshValues(); markBones(); return;
       case 'mirror': snap(); if (!mirrorBone(d, S.t, S.bone)) return say('Xương này không có bên đối xứng.'); dirty(); drawTL(); markBones(); return say('⇋ Đã chép số đo sang ' + boneLabel(partner(S.bone)) + ' tại ' + S.t.toFixed(2) + 's.');
+      case 'aicopy': return aiCopy();
+      case 'aiapply': return aiApply();
       case 'proj': return finish(false);
       case 'save': return finish(true);
     }
+  }
+  const aiMsg = m => { S.ai.msg = m; const e = panel.querySelector('#cmaimsg'); if (e) e.textContent = m; };
+  async function aiCopy() {
+    if (!S.ai.desc.trim()) return aiMsg('Hãy nhập mô tả hành động ở ô số 1 trước.');
+    const text = aiPrompt(S.ai.desc, S.ai.withCur ? S.def : null); let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch {
+      const t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select();
+      try { ok = document.execCommand('copy'); } catch { } t.remove();
+    }
+    S.ai.prompt = ok ? '' : text; if (!ok) { drawPanel(); }
+    aiMsg(ok ? '✓ Đã sao chép prompt (' + text.length.toLocaleString('vi-VN') + ' ký tự). Dán vào Claude / ChatGPT / Gemini / Dola…, rồi dán JSON trả về vào ô số 2 và bấm “Áp dụng & chạy thử”.' : 'Trình duyệt không cho sao chép tự động — hãy chọn hết ô prompt bên dưới rồi copy thủ công.');
+  }
+  function aiApply() {
+    if (!S.ai.json.trim()) return aiMsg('Hãy dán JSON AI trả về vào ô số 2.');
+    let r; try { r = parseAI(S.ai.json); } catch (e) { return aiMsg('Lỗi: ' + e.message); }
+    snap(); S.def = r.def; S.key = null; S.t = 0; dirty(); drawPanel(); drawTL(); ctx.preview.seek(0); seek(0);
+    ctx.preview.play(); const pb = tl.querySelector('#cmplay'); if (pb) pb.textContent = '⏸ Dừng';
+    aiMsg('✓ Đã áp dụng clip “' + r.def.name + '” (' + r.def.dur.toFixed(1) + 's, ' + r.def.keys.length + ' key) — đang chạy thử. Muốn sửa: bấm Dừng, chọn xương và chỉnh tiếp; hoàn tác bằng ↶.' + (r.warnings.length ? '\n⚠ ' + r.warnings.join('\n⚠ ') : ''));
   }
   async function finish(toGit) {
     if (S.busy) return;
@@ -300,10 +369,12 @@ ${ctx.noProject ? '' : '<button class="pri" data-a="proj" style="width:100%;marg
   panel.addEventListener('input', e => {
     if (!S) return; const el = e.target;
     if (el.dataset.p) return slide(el, false);
+    if (el.dataset.ai) { S.ai[el.dataset.ai] = el.type === 'checkbox' ? el.checked : el.value; return; }
     const f = el.dataset.f; if (!f) return;
     if (f === 'name') { S.def.name = el.value; S.dirty = true; S.saved = false; }
     else if (f === 'cat') S.cat = el.value;
   });
+  panel.addEventListener('toggle', e => { if (S && e.target.id === 'cmai') S.ai.open = e.target.open; }, true);
   panel.addEventListener('change', e => {
     if (!S) return; const el = e.target;
     if (el.dataset.p) return slide(el, true);
@@ -347,7 +418,7 @@ ${ctx.noProject ? '' : '<button class="pri" data-a="proj" style="width:100%;marg
   }
 
   function open(def) {
-    S = { def: def ? JSON.parse(JSON.stringify(def)) : newDef(), t: 0, bone: 'lArm', key: null, hist: new History(), cat: ctx.cats[0], pps: 120, dirty: false, saved: false, busy: false };
+    S = { def: def ? JSON.parse(JSON.stringify(def)) : newDef(), t: 0, bone: 'lArm', key: null, hist: new History(), cat: ctx.cats[0], ai: { desc: '', json: '', withCur: false, open: false, msg: '', prompt: '' }, pps: 120, dirty: false, saved: false, busy: false };
     if (!S.def.keys || !S.def.keys.length) S.def.keys = [snapshot(S.def, 0)];
     sortKeys(S.def); S.key = keyAt(S.def, 0);
     const w = tl.clientWidth || 600; S.pps = clamp(Math.round((w - LW - PAD * 3) / S.def.dur / 10) * 10, 40, 400);
