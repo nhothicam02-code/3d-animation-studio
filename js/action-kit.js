@@ -307,16 +307,23 @@ export const CREATIVE_LABELS = {
 
 export const ACTION_SCHEMA = `"customActions": [
   {
-    "id": "cuoi-ngat-nghieu",
-    "name": "Cười ngả nghiêng",
-    "dur": 3,
+    "id": "cui-chao-lich-su",
+    "name": "Cúi chào lịch sự",
+    "dur": 4.4,
     "loop": false,
+    "lockLegs": true,
     "keys": [
       { "t": 0, "pose": {} },
-      { "t": 0.8, "root": { "x": 0, "z": 0, "lift": 0 }, "pose": {
-          "hips": { "bend": 8 }, "spine1": { "bend": 14, "side": -6 }, "head": { "bend": -18, "side": 8 },
-          "lArm": { "elev": 35, "az": 60 }, "lFore": { "bend": 95 }, "rArm": { "elev": 20, "az": 80 }, "rFore": { "bend": 40 } } },
-      { "t": 1.6, "ease": "smooth", "pose": { "hips": { "bend": 18 }, "spine1": { "bend": 22, "side": 6 }, "head": { "bend": -25, "side": -8 } } }
+      { "t": 0.35, "ease": "smooth", "pose": { "spine1": { "bend": -3 }, "head": { "bend": -3 }, "lSho": { "up": 3 }, "rSho": { "up": 3 } } },
+      { "t": 1.1, "ease": "smooth", "pose": { "hips": { "bend": 5 }, "spine": { "bend": 5 }, "spine1": { "bend": 5 }, "lSho": { "up": 0 }, "rSho": { "up": 0 } } },
+      { "t": 1.3, "ease": "smooth", "pose": { "spine2": { "bend": 5 }, "neck": { "bend": 5, "twist": 2 }, "head": { "bend": 4, "side": 3 } } },
+      { "t": 1.55, "ease": "smooth", "pose": { "lArm": { "elev": 12, "az": 25 }, "lFore": { "bend": 18 }, "rArm": { "elev": 10, "az": 30 }, "rFore": { "bend": 22 } } },
+      { "t": 1.75, "ease": "back", "pose": { "neck": { "bend": 6 }, "head": { "bend": 6, "side": 2 } } },
+      { "t": 2.5, "ease": "smooth", "pose": { "spine2": { "bend": 4.2 }, "lSho": { "up": 1.5 }, "rSho": { "up": 1.5 }, "head": { "bend": 5.5, "side": 1, "twist": -2 } } },
+      { "t": 3.0, "ease": "smooth", "pose": { "spine2": { "bend": 5 }, "lSho": { "up": 0 }, "rSho": { "up": 0 } } },
+      { "t": 3.5, "ease": "smooth", "pose": { "hips": { "bend": 0 }, "spine": { "bend": 0 }, "spine1": { "bend": 0 }, "spine2": { "bend": 0 } } },
+      { "t": 3.7, "ease": "smooth", "pose": { "neck": { "bend": 0, "twist": 0 }, "head": { "bend": 0, "side": 0, "twist": 0 } } },
+      { "t": 4.0, "ease": "smooth", "pose": { "lArm": { "elev": 8, "az": 90 }, "lFore": { "bend": 12 }, "rArm": { "elev": 8, "az": 90 }, "rFore": { "bend": 12 } } }
     ]
   }
 ]`;
@@ -331,7 +338,7 @@ export function actionGuide(mode = 'auto') {
 ${how}
 - Mỗi hành động gồm các KEY (tư thế quan trọng) theo thời gian \"t\" (giây, từ 0). Mỗi key ghi góc (độ) của các khớp cần đổi; Studio tự nội suy mượt giữa các key, tự đặt chân / thân chạm sàn (không bay, không lún) và chống xuyên thịt. Khớp / tham số không ghi = giữ mặc định (đứng thả lỏng) ở key đầu, rồi giữ nguyên giá trị gần nhất. Key t = 0 có thể để \"pose\": {} (bắt đầu từ dáng đứng thả lỏng).
 - Hành động dài 1–30 giây, 3–12 key là đủ; \"loop\": true cho động tác lặp (thở, đi, vẫy…) — Studio tự khép vòng cho liền mạch. Một hành động dùng lại được ở nhiều cảnh / nhân vật qua cùng \"id\" (id chỉ gồm chữ thường, số, gạch ngang). Có thể đặt thẳng khối \"customActions\" ở cùng cấp với \"scenes\".
-- Phân tích như một diễn viên: động tác lớn trước (thân, hông, chân), rồi vai, tay, đầu; thêm chuyển động phụ (đầu nghiêng, thân lắc nhẹ, tay trễ hơn thân một nhịp) để tự nhiên. Dáng mạnh → key gần nhau + \"ease\": \"out\" / \"back\"; dáng nhẹ → key thưa.
+- Phân tích như một diễn viên: động tác lớn trước (thân, hông, chân), rồi vai, tay, đầu; thêm chuyển động phụ (đầu nghiêng, thân lắc nhẹ, tay trễ hơn thân một nhịp) để tự nhiên. Làm theo mục "NGUYÊN TẮC DIỄN XUẤT" ở cuối: chuẩn bị trước khi làm, các khớp tới đích lệch nhau, dư chấn sau khi dừng, giữ dáng vẫn thở. Dáng mạnh → key gần nhau + \"ease\": \"out\" / \"back\"; dáng nhẹ → key thưa.
 - \"ease\" (cách tới key này): \"flow\" (mặc định, mượt liên tục) · \"smooth\" · \"linear\" · \"in\" · \"out\" · \"back\" (vọt nhẹ rồi về) · \"hold\" (giữ dáng cũ tới key này rồi bật sang).
 
 QUY ƯỚC GÓC (nhân vật nhìn về +z; \"trái / phải\" là của NHÂN VẬT; tiền tố l = trái, r = phải):
@@ -358,7 +365,40 @@ CÔNG THỨC TƯ THẾ THƯỜNG GẶP (cả hai bên cho đối xứng, hoặc 
 • Bước đi: hai chân đối nhau ở các key: lUp { elev 22 } + lLeg { bend 8 } khi rUp { elev -18 } + rLeg { bend 35 }, tay đối chân (lArm { elev 20, az 0 } khi rArm { elev 8, az 180 }), root { z } tăng đều theo thời gian.
 • Nhảy: key 1 nhún (Up elev 60, Leg bend 80, hips bend 10), key 2 bật (Up elev 5, Leg bend 5, root.lift 0.45, tay lên), key 3 đáp xuống lift 0.
 • Cúi nhặt đồ: hips { bend 45 } + spine { bend 20 } + lArm { elev 20, az 10 } (chân hơi gập: Up { elev 20 } + Leg { bend 30 }).
-• Buồn / thất vọng: head { bend 28 } + spine1 { bend 12 } + vai lSho / rSho { up -10 } + tay buông. Giận dữ: head { bend 10 } + hai tay nắm chặt (Fore bend 100, Arm { elev 30, az 70 }) + thân nghiêng tới.
+• Buồn / thất vọng: head { bend 28 } + spine1 { bend 12 } + vai lSho / rSho { up -10 } + tay buông. Giận dữ: xem "giận nén" / "giận bùng" ở mục CÔNG THỨC DIỄN XUẤT MẪU.
+
+BƯỚC 0 — NGHĨ NHƯ DIỄN VIÊN TRƯỚC KHI DỰNG KEY (nghĩ thầm, không in ra): (a) với cảm xúc / hành động trong mô tả, nghĩ 3–5 hành vi người thật hay làm (hơi thở, ánh nhìn, tay, chân, thân) rồi chọn 2–3 hành vi hợp tính cách và hoàn cảnh; (b) xếp thành một CHUỖI có đầu – giữa – cuối (vd tích tụ → bùng → dư chấn → hạ xuống); (c) rồi mới đổi từng hành vi thành key theo các công thức bên dưới. Đừng dừng ở một dáng tĩnh duy nhất.
+Gợi ý hành vi theo cảm xúc (chọn và phối, không cần dùng hết):
+• Giận: hít vào sâu, vai gồng / nhún lên, cằm hạ + nhìn thẳng, thân ép tới, nắm tay, chống nạnh, chỉ tay, dậm chân, quay phắt đi, thở hắt ra; giận nén thì run nhẹ.
+• Ngượng: cúi đầu né ánh nhìn, chắp / xoắn tay, vai co, mũi chân chụm hoặc cọ chân, đưa tay che mặt hoặc gãi gáy, nghiêng đầu, cười thu mình.
+• Buồn: thở dài (thở hắt dài), vai sụp, đầu cúi, tay buông trễ hoặc ôm lấy tay, nhìn xuống, mọi thứ chậm.
+• Vui: nảy người, bước nhún, vỗ tay / giơ tay, quay người, cười ngả, thở nhanh.
+• Sợ / giật mình: hít gấp, giật lùi (thân ngả sau), tay co lên che ngực / che mặt, vai nhún sát cổ, rồi run nhẹ.
+
+NGUYÊN TẮC DIỄN XUẤT — 12 nguyên tắc hoạt hình áp vào góc khớp (để chuyển động như người thật quay phim, không như robot):
+• Mẹo kỹ thuật: mỗi tham số có đường cong RIÊNG, một key chỉ cần ghi khớp muốn đổi ⇒ các khớp có thể tới đích ở những thời điểm "t" KHÁC NHAU. Hãy lệch t giữa các nhóm khớp (làm kiểu pose-to-pose: dáng chính trước, rồi key phụ chen vào).
+1) CHUẨN BỊ (anticipation): trước động tác chính thêm 1 key ngắn (0.2–0.35 s) đi NGƯỢC chiều chừng 15–25% biên độ: sắp cúi thì hơi ưỡn / ngẩng (spine1, head bend −3…−5) kèm vai nhún lên (lSho / rSho up 3–5) như hít vào; sắp giơ tay thì tay hạ / đưa ra sau một chút; sắp nhảy thì nhún gối. Động tác nhẹ hoặc e thẹn chỉ cần chuẩn bị rất nhỏ.
+2) CHỒNG CHÉO & KÉO THEO (overlapping / follow-through): đừng cho mọi khớp tới đích cùng lúc. Thứ tự dẫn: hông → lưng (spine, spine1, spine2) trễ 0.05–0.1 s → cổ → đầu trễ 0.1–0.2 s → vai → cánh tay → cẳng tay → cổ tay trễ 0.15–0.3 s. Khi nhìn / quay đầu thì ngược lại: đầu đi TRƯỚC thân khoảng 0.1 s.
+3) DƯ CHẤN (settle): sau khi tới dáng chính, thêm 1 key sau 0.2–0.4 s vượt / lùi nhẹ (≈10% biên độ, ease "back" hoặc "out") rồi nằm lại dáng cuối. Tay và đầu dừng sau thân.
+4) VÀO CHẬM – RA CHẬM & NHỊP (slow in-out, timing, spacing): mặc định "flow" đã mượt. Dáng mạnh / nhanh: key cách 0.15–0.35 s + ease "out" / "back". Ngượng, buồn, lịch sự, nhẹ nhàng: key thưa 0.6–1.2 s + "smooth" / "flow". Đừng đặt các khoảng cách key bằng nhau; ngẩng lên chậm hơn lúc cúi xuống.
+5) CUNG CHUYỂN ĐỘNG (arcs): không đi đường thẳng. Phối 2–3 trục cùng lúc: đầu cúi (bend) + nghiêng (side) + xoay (twist) vài độ; tay đổi elev VÀ az cùng lúc để đi vòng.
+6) HÀNH ĐỘNG PHỤ & HƠI THỞ (secondary action): khi GIỮ dáng quá 0.8 s đừng để đứng đơ, chen 2–3 key nhỏ: thở (spine2 bend ±1.5, lSho / rSho up ±2, chu kỳ 3–4 s), dồn trọng tâm (hips side ±2, spine side ngược ±1.5), đầu trôi nhẹ (head twist ±2–3, side ±2). Clip "loop" thì thở xuyên suốt.
+7) BẤT ĐỐI XỨNG & TRỌNG LƯỢNG (solid drawing): người thật không đối xứng: hai tay lệch 5–20° và lệch pha 0.1–0.2 s, vai lệch nhau, đầu nghiêng một bên, trọng tâm dồn một chân (hips side ±3; một chân Up { elev 4 } + Leg { bend 6 }, chân kia thẳng). Chỉ để hai bên y hệt khi hành động thật sự đối xứng (chắp tay, úp hai má).
+8) CƯỜNG ĐIỆU (exaggeration) vừa đủ: diễn lớn hơn đời thường khoảng 20–30% để đọc được cảm xúc, nhưng đừng vượt giới hạn cơ thể.
+9) TẠO DÁNG RÕ & TÍNH CÁCH (staging, appeal): mỗi dáng chính phải đọc ra ý nghĩa và giữ thăng bằng. Cảm xúc quyết định dáng: ngượng / tự ti → thu nhỏ (vai nhún lSho / rSho up 4–6, fwd 5–10, đầu cúi 10–15, chân khép, mũi chân hơi chụm); tự tin → ngực mở (spine2 bend −5), cằm ngẩng, vai thả.
+10) ĐẦU – CUỐI: key đầu là dáng đứng thả lỏng ("pose": {}); hành động không lặp thì kết thúc bằng dáng giữ có hơi thở hoặc về thả lỏng từ từ, không khựng; hành động lặp thì key cuối = key đầu.
+(Squash & stretch và straight-ahead không áp dụng cho khung xương này.)
+
+CÔNG THỨC DIỄN XUẤT MẪU (đã dò bằng khung xương, dùng làm điểm xuất phát rồi tinh chỉnh theo cảm xúc):
+• Cúi người / cúi chào: tổng bend của hips + spine + spine1 + spine2 + neck + head ≈ 15° (cúi nhẹ), 30° (lịch sự), 45° (cúi sâu); chia gần đều (30° = mỗi khớp 5°). Trình tự: chuẩn bị (hít vào, ngẩng nhẹ) → hông / lưng đi xuống trước → cổ, đầu trễ chút (kèm head twist 2–4, side 2–3) → tay buông ra trước nhẹ, trễ hơn thân (lArm { elev 10–12, az 20–25 } + lFore { bend 15–20 }, hai bên lệch nhau vài độ) → dư chấn → giữ 0.5–0.8 s có thở → ngẩng lên chậm hơn lúc cúi. Chân đứng yên: để "lockLegs": true.
+• Chắp tay trước bụng (hai bàn tay gặp nhau giữa người, ngang bụng): cả hai bên CÙNG số: lArm / rArm { elev 10, az 45 } + lFore / rFore { bend 70 }.
+• Ngượng ngùng chắp tay cúi đầu: đầu dẫn trước (t≈0.6: head { bend 14, side 7, twist 6 } + neck { bend 6 }) → vai co lại (t≈0.9: lSho / rSho { up 5, fwd 8 } + spine1 { bend 6 } + spine2 { bend 4 }) → tay chắp theo công thức trên (t≈1.2, trễ nhất) → chân khép: lUp / rUp { az −2, twist −5 }, hips { side 2 } dồn trọng tâm → giữ dáng có thở, thân xoay qua lại nhẹ (spine1 twist ±3), đầu nghiêng đổi bên một chút. Nhịp chậm, key thưa.
+• Ngượng che mặt: dùng công thức "đưa tay lên má" nhưng đầu cúi / nghiêng và vai nhún lên TRƯỚC, hai tay tới trễ hơn đầu 0.2–0.3 s (tay trái / phải lệch nhau khoảng 0.1 s), key tay đặt ease "back" để vọt nhẹ rồi nằm lại; sau đó giữ dáng với thở + lFore.bend 130–150 lắc rất nhẹ.
+• Chống nạnh (đã kiểm: cổ tay ở ngang eo, khuỷu dạng ra hai bên ~0.38 m; cả hai bên dùng CÙNG số): lArm / rArm { elev 45, az 90, twist -60 } + lFore / rFore { bend 90 }. Chống nạnh một tay thì tay kia buông (elev 8, az 90) và hips { side 3 } dồn trọng tâm.
+• Dậm chân (đã kiểm: chân nhấc ~0.18 m, thân không bị kéo lên / lún): nhấc 0.2–0.3 s ease "out": lUp { elev 30 } + lLeg { bend 35 }; hạ 0.08–0.12 s ease "in" về lUp { elev 3 } + lLeg { bend 3 } (thả mạnh, KHÔNG nhẹ nhàng); chân kia chịu thân: rLeg { bend 6 }. Ngay lúc chạm đất thêm dư chấn: spine2 { bend +3 }, head { bend +4 }, lSho / rSho { up -3 } (giật xuống) rồi về lại với ease "back". Dậm 2–3 nhịp thì lặp key, nhịp sau mạnh hơn một chút. Chân dậm dùng lUp / lLeg trực tiếp, nên đặt "lockLegs": true khi thân trên cúi / ép tới.
+• Thở hắt ra (sau khi nén hoặc sau khi bùng): vai hạ nhanh (lSho / rSho up từ 6 xuống -3, ease "out"), spine2 bend từ -3 sang +4, head bend +6, kéo dài 0.4–0.6 s, rồi về dáng thả lỏng thật chậm.
+• Giận nén (nén cơn giận, ít cử động): hít vào 0.5 s (spine2 { bend -4 }, lSho / rSho { up 6 }, head { bend -3 }) → dồn xuống 0.4 s (spine { bend 4 }, spine1 { bend 8 }, neck { bend 4 }, head { bend 10 }, vai { up 8, fwd 6 }) → tay căng: gồng trước ngực (lArm / rArm { elev 30, az 70 } + lFore / rFore { bend 100 }) hoặc buông căng (lArm / rArm { elev 10, az 70 } + lFore / rFore { bend 30 } + lHand / rHand { bend 15 }); chưa có ngón nên "nắm tay" thể hiện bằng cẳng tay gập và cổ tay hơi gập. Giữ 1–2 s kèm RUNG: các key cách 0.1–0.15 s ease "linear", lFore.bend ±3, head.side ±1.5, vai up ±1 → kết bằng thở hắt ra.
+• Giận bùng (bùng nổ): hít vào 0.4 s như giận nén → bùng 0.2–0.3 s ease "out" (hips / spine / spine1 bend 8–12 ép tới, head { bend 8 }, tay chỉ ra trước rArm { elev 90, az 0 } + rFore { bend 5 }, tay kia chống nạnh hoặc vung) → dậm chân 1–2 nhịp → dư chấn ease "back" → thở hắt ra. Tính cách quyết định kiểu: người nóng bùng ngay (bỏ bước nén), người kiềm chế nén lâu rồi mới bùng nhỏ.
 
 MẪU \"customActions\" (đặt cùng cấp với \"scenes\"):
 ${ACTION_SCHEMA}`;
