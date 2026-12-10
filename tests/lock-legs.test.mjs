@@ -31,3 +31,15 @@ const on = AK.buildClip(def), off = AK.buildClip({ ...def, lockLegs: false });
 assert.ok(!close(qOf(on, 'lUp'), qOf(off, 'lUp'), 1e-3), 'quaternion đùi khác khi khóa');
 assert.ok(close(qOf(on, 'hips'), qOf(off, 'hips'), 1e-6), 'quaternion hông không đổi');
 console.log('lock-legs: OK');
+
+// Bộ tạo clip bằng AI: kế thừa lockLegs của clip đang mở, AI ghi rõ thì theo AI.
+const CM = await import('../js/clip-maker.js');
+const act = { name: 'Cúi chào', dur: 2, keys: [{ t: 0 }, { t: 1, pose: { hips: { bend: 40 } } }] };
+assert.equal(CM.parseAI(JSON.stringify(act), { lockLegs: true }).def.lockLegs, true);
+assert.equal(CM.parseAI(JSON.stringify(act), { lockLegs: false }).def.lockLegs, undefined);
+assert.equal(CM.parseAI(JSON.stringify({ ...act, lockLegs: false }), { lockLegs: true }).def.lockLegs, undefined);
+assert.equal(CM.parseAI(JSON.stringify({ ...act, lockLegs: true }), {}).def.lockLegs, true);
+assert.ok(CM.aiPrompt('cúi chào', null, true).includes('lockLegs'));
+assert.ok(CM.aiPrompt('nằm xuống', null, false).includes('lockLegs'));
+assert.equal(CM.compactDef({ ...act, lockLegs: true, keys: [] }).lockLegs, true);
+console.log('lock-legs AI: OK');
