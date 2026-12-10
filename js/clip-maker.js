@@ -122,11 +122,14 @@ export function compactDef(def) {
   }
   return out;
 }
-export function aiPrompt(desc, cur) {
+export function aiPrompt(desc, cur, lockLegs = true) {
   const has = cur && cur.keys && cur.keys.length > 0;
   return 'Bạn là họa sĩ hoạt hình 3D. Hãy thiết kế MỘT hành động (clip chuyển động) cho nhân vật người theo mô tả dưới đây.\n\nMÔ TẢ HÀNH ĐỘNG: ' + String(desc || '').trim()
     + (has ? '\n\nCLIP HIỆN TẠI (JSON gọn — chỉ liệt kê số đo khác dáng mặc định). Hãy sửa / phát triển clip này theo mô tả ở trên thay vì làm lại từ đầu, giữ những phần đã ổn:\n' + JSON.stringify(compactDef(cur)) : '')
-    + '\n\nYÊU CẦU ĐẦU RA: chỉ trả về MỘT khối JSON hợp lệ, không giải thích, không thêm chữ nào khác. Dạng: {"customActions":[ { đúng 1 hành động } ]}. "name" là tên tiếng Việt ngắn gọn; "id" gồm chữ thường, số, gạch ngang; "dur" hợp với mô tả (thường 1–6 giây); "loop": true nếu là động tác lặp được (thở, vẫy, đi, nói chuyện…), ngược lại false. KHÔNG có cảnh ("scenes") hay "actions" — chỉ cần mảng "customActions" có một phần tử.\n\n' + AK.actionGuide('full');
+    + '\n\nYÊU CẦU ĐẦU RA: chỉ trả về MỘT khối JSON hợp lệ, không giải thích, không thêm chữ nào khác. Dạng: {"customActions":[ { đúng 1 hành động } ]}. "name" là tên tiếng Việt ngắn gọn; "id" gồm chữ thường, số, gạch ngang; "dur" hợp với mô tả (thường 1–6 giây); "loop": true nếu là động tác lặp được (thở, vẫy, đi, nói chuyện…), ngược lại false. KHÔNG có cảnh ("scenes") hay "actions" — chỉ cần mảng "customActions" có một phần tử.\n\n' + AK.actionGuide('full')
+    + (lockLegs
+      ? '\n\nLƯU Ý ƯU TIÊN (ghi đè mô tả "hips" ở trên): clip này đang bật "lockLegs": true — xương "hips" chỉ cúi / ngả / nghiêng / xoay PHẦN HÔNG TRỞ LÊN, hai chân (lUp, rUp và phía dưới) giữ nguyên hướng nên cúi gập không làm chân nhổng ra sau. Muốn chân cử động thì dùng lUp / rUp / lLeg / rLeg. Cứ để "lockLegs": true trong JSON; chỉ đặt "lockLegs": false khi hành động cần xoay CẢ cơ thể quanh hông (nằm, lăn, ngã, lộn ngược).'
+      : '\n\nLƯU Ý: clip này đang để "lockLegs": false — xương "hips" xoay cả cơ thể kể cả hai chân (đúng như mô tả ở trên). Nếu hành động chỉ là cúi / nghiêng / xoay thân mà chân phải đứng yên thì thêm "lockLegs": true vào JSON; khi đó "hips" chỉ kéo phần hông trở lên.');
 }
 export function extractJSON(text) {
   let s = String(text ?? '').trim();
@@ -138,10 +141,10 @@ export function extractJSON(text) {
   catch (e) { try { return JSON.parse(s.replace(/,\s*([}\]])/g, '$1')); } catch { throw new Error('JSON sai cú pháp: ' + e.message); } }
 }
 /** Đọc câu trả lời của AI (có thể kèm hàng rào ```json, {customActions:[…]}, mảng, hoặc một đối tượng) → { def, warnings }. */
-export function parseAI(text) {
+export function parseAI(text, dflt = {}) {
   const raw = extractJSON(text), ca = raw && raw.customActions, list = Array.isArray(ca) ? ca : Array.isArray(raw) ? raw : null;
   const a = list ? list[0] : (ca && typeof ca === 'object' ? ca : raw);
-  const { def, warnings } = AK.sanitizeAction(a, 0);
+  const { def, warnings } = AK.sanitizeAction(a && typeof a === 'object' && a.lockLegs === undefined && dflt.lockLegs ? { ...a, lockLegs: true } : a, 0);   // AI không ghi lockLegs → giữ chế độ của clip đang mở
   if (list && list.length > 1) warnings.push('AI trả ' + list.length + ' hành động — chỉ dùng hành động đầu tiên.');
   AK.buildClip(def);
   return { def, warnings };
@@ -336,7 +339,7 @@ ${ctx.noProject ? '' : '<button class="pri" data-a="proj" style="width:100%;marg
   const aiMsg = m => { S.ai.msg = m; const e = panel.querySelector('#cmaimsg'); if (e) e.textContent = m; };
   async function aiCopy() {
     if (!S.ai.desc.trim()) return aiMsg('Hãy nhập mô tả hành động ở ô số 1 trước.');
-    const text = aiPrompt(S.ai.desc, S.ai.withCur ? S.def : null); let ok = false;
+    const text = aiPrompt(S.ai.desc, S.ai.withCur ? S.def : null, !!S.def.lockLegs); let ok = false;
     try { await navigator.clipboard.writeText(text); ok = true; } catch {
       const t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select();
       try { ok = document.execCommand('copy'); } catch { } t.remove();
@@ -346,7 +349,7 @@ ${ctx.noProject ? '' : '<button class="pri" data-a="proj" style="width:100%;marg
   }
   function aiApply() {
     if (!S.ai.json.trim()) return aiMsg('Hãy dán JSON AI trả về vào ô số 2.');
-    let r; try { r = parseAI(S.ai.json); } catch (e) { return aiMsg('Lỗi: ' + e.message); }
+    let r; try { r = parseAI(S.ai.json, { lockLegs: !!S.def.lockLegs }); } catch (e) { return aiMsg('Lỗi: ' + e.message); }
     snap(); S.def = r.def; S.key = null; S.t = 0; dirty(); drawPanel(); drawTL(); ctx.preview.seek(0); seek(0);
     ctx.preview.play(); const pb = tl.querySelector('#cmplay'); if (pb) pb.textContent = '⏸ Dừng';
     aiMsg('✓ Đã áp dụng clip “' + r.def.name + '” (' + r.def.dur.toFixed(1) + 's, ' + r.def.keys.length + ' key) — đang chạy thử. Muốn sửa: bấm Dừng, chọn xương và chỉnh tiếp; hoàn tác bằng ↶.' + (r.warnings.length ? '\n⚠ ' + r.warnings.join('\n⚠ ') : ''));

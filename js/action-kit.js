@@ -350,6 +350,7 @@ QUY ƯỚC GÓC (nhân vật nhìn về +z; \"trái / phải\" là của NHÂN V
 CÔNG THỨC TƯ THẾ THƯỜNG GẶP (cả hai bên cho đối xứng, hoặc một bên cho bất đối xứng):
 • Giơ tay chào / hỏi: rArm { elev 160, az 100 } + rFore { bend 60 } (lắc nhẹ rFore.twist ±25 hoặc rHand.side ±20 qua các key để vẫy).
 • Chỉ tay ra trước: rArm { elev 90, az 0 } + rFore { bend 5 }.  Khoanh tay: cả hai lArm { elev 40, az -40 } + lFore { bend 120 }.
+• Đưa tay lên má / xoa má / úp mặt / chạm mặt: mỗi bên lArm / rArm { elev 80–100, az 0–30, twist 60 } + lFore / rFore { bend 140 } (cả hai bên dùng CÙNG số). BẮT BUỘC có twist ≈ 60 và khuỷu nâng cao (elev ≥ 80): thiếu twist thì cẳng tay gập xuống ngực thay vì lên mặt; elev quanh 48 hay az quanh 78 chỉ chạm tới ngực. Muốn xoa: lắc nhẹ lFore.bend 130–150 hoặc lHand.side ±15 qua các key; kèm head { side ±8 } nghiêng nhẹ vào tay.
 • Ngồi ghế / ngồi bệt thả chân: cả hai Up { elev 90, az 5 } + Leg { bend 90 } + spine { bend 5 } (hông tự hạ xuống đúng độ cao).
 • Ngồi xổm: Up { elev 115 } + Leg { bend 130 } + spine1 { bend 25 } + neck { bend -15 } (kiễng gót: Foot { point 25 }).
 • Quỳ một gối: lUp { elev 90 } + lLeg { bend 90 } ; rUp { elev -5 } + rLeg { bend 120 } + spine { bend 10 }.
