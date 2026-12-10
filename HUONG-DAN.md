@@ -459,3 +459,12 @@ Prompt "hành động tự sáng tạo" (`actionGuide` trong `js/action-kit.js`,
 - Công thức mới đã kiểm bằng khung xương: **chống nạnh** (cổ tay ngang eo, khuỷu dạng ~0.38 m), **dậm chân** (chân nhấc ~0.18 m, thân không bị kéo lên / lún; hạ chân nhanh ease `in`, dư chấn ease `back`), **thở hắt ra**, **giận nén** (hít vào → dồn xuống → run nhẹ → thở hắt) và **giận bùng** (hít vào → bùng → dậm chân → dư chấn).
 - Công thức "giận" một dòng cũ được thay bằng hai công thức trên. Chưa có ngón tay nên "nắm tay" thể hiện bằng cẳng tay gập + cổ tay hơi gập; cau mày / nghiến răng vẫn dùng tab Skin & biểu cảm.
 - Chống nạnh kiểm được vị trí cổ tay và khuỷu, chưa kiểm được bàn tay chạm hông (chưa có va chạm bàn tay).
+
+### Xoay vòng / đi xoay vòng, clip nhiều pha (bản 7)
+
+- Nguyên nhân clip "xoay một vòng vui vẻ" trông như bệ xoay: prompt chưa có công thức xoay, `hips.twist` chỉ tới ±180° nên AI xoay cả người như một khối, chân khép, không bước. Giờ có công thức **Xoay một vòng vui vẻ** (nhún chuẩn bị → kiễng gót, tay dang → xoay với hai chân bước luân phiên → nhún đỡ → dư chấn) và **Đi / chạy xoay vòng tròn** (hướng + `root.x`, `root.z` đi theo vòng tròn bán kính R).
+- Xoay trọn 360° dùng key `+180` rồi key sát sau (0.03 s) `-180` với ease `hold`: hai hướng này trùng nhau nên không giật. Đã kiểm bằng test: xoay đủ 360°, không khung nào nhảy hướng quá 14°, có nhấc chân bước, đi vòng về đúng chỗ xuất phát.
+- Clip có xoay quanh trục đứng phải để `lockLegs: false` (bỏ tick "Khóa chân" trong Clip Maker); lời nhắc cuối prompt đã thêm "xoay người / xoay vòng / quay tròn".
+- Số key: động tác nhiều bước chân / nhiều pha cần 12–24 key (tối đa 48) và mỗi lần đổi pha phải có ≥ 2 key trung gian.
+- Chưa làm: công thức trượt ngã, đứng dậy từ nằm, chạy.
+
