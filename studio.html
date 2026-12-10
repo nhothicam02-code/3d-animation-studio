@@ -1166,7 +1166,8 @@ function aiLearnPanel(){const C=SKIT.LEARN[AI.learnLang]||SKIT.LEARN.ja,U=C.ui||
  +'<label>Luyện nghe – nói</label>'+ck('slow','🐢 Đọc lại CHẬM sau khi đọc bình thường')+ck('repeat','🗣 Khoảng lặng để người học nhắc lại')
  +'<label>Tốc độ đọc chậm</label><select data-ai="slowRate">'+SKIT.LEARN_SLOW_RATES.map(r=>'<option value="'+r+'"'+(r===String(AI.slowRate)?' selected':'')+'>×'+r+'</option>').join('')+'</select>'}
 function aiTplPanel(){return aiKindSel()
-  +'<div class="hint" style="margin-top:6px">Dán tài liệu từ vựng (JSON) → Studio dựng cảnh đúng cấu trúc dự án mẫu, không cần AI: cảnh tiêu đề → mỗi từ 1 cảnh đọc 3 lần → hội thoại A (Sói xám) → hội thoại B (Cừu).</div>'
+  +'<div class="hint" style="margin-top:6px">Dán tài liệu từ vựng (JSON, tiếng Nhật hoặc tiếng Trung) → Studio dựng cảnh đúng cấu trúc dự án mẫu, không cần AI: cảnh tiêu đề → mỗi từ 1 cảnh đọc 3 lần → hội thoại A (Sói xám) → hội thoại B (Cừu).</div>'
+  +(()=>{const C=SKIT.LEARN[AI.learnLang]||SKIT.LEARN.ja;return '<div class="r"><div><label>Ngôn ngữ học</label><select data-ai="learnLang">'+Object.entries(SKIT.LEARN).map(([k,v])=>'<option value="'+k+'"'+(k===AI.learnLang?' selected':'')+'>'+esc(v.label)+'</option>').join('')+'</select></div><div><label>Trình độ</label><select data-ai="level">'+C.levels.map(l=>'<option value="'+esc(l[0])+'"'+(l[0]===AI.level?' selected':'')+'>'+esc(l[1])+'</option>').join('')+'</select></div></div>'})()
   +'<textarea data-ai="doc" rows="10" style="width:100%;margin-top:6px" placeholder="Dán tài liệu vào đây…">'+esc(AI.doc)+'</textarea><input type="file" id="aiDocFile" accept=".json,.txt,.md,.docx" multiple hidden>'
   +'<button data-act="aidocpick" style="width:100%;margin-top:6px">📂 Chọn file tài liệu…</button>'
   +'<label>Hội thoại trong tài liệu</label><select data-ai="dlg">'+[['auto','AI tự viết lại những từ có hội thoại không khớp ngữ cảnh'],['all','AI viết lại hội thoại của TẤT CẢ các từ'],['keep','Giữ nguyên hội thoại trong tài liệu (không dùng AI)']].map(o=>'<option value="'+o[0]+'"'+(o[0]===AI.dlg?' selected':'')+'>'+esc(o[1])+'</option>').join('')+'</select>'
@@ -1179,6 +1180,8 @@ function aiTplPanel(){return aiKindSel()
   +'<button data-act="aitpl" class="pri" style="width:100%;margin-top:6px">✚ Tạo cảnh theo mẫu</button>'
   +'<button data-act="aiconv" style="width:100%;margin-top:6px">📋 Tài liệu không phải JSON? Sao chép prompt chuyển đổi</button>'
   +'<div class="hint" id="aiMsg" style="white-space:pre-wrap;margin-top:8px">'+esc(AI.msg)+'</div>'}
+/* Ngôn ngữ + trình độ cho luồng “Theo mẫu”: ngôn ngữ nhận từ nội dung tài liệu (kana → Nhật, pinyin → Trung), không rõ thì theo ô “Ngôn ngữ” */
+function aiTplLevel(docs){const lg=TKIT.langOf(docs,AI.learnLang),C=SKIT.LEARN[lg]||SKIT.LEARN.ja,lvl=(AI.learnLang===lg&&C.levels.some(l=>l[0]===AI.level))?AI.level:C.levels[0][0];return{lg,lvl,rule:(C.level||{})[lvl]||''}}
 async function aiTplBuild(){
   const docs=TKIT.parseDoc(AI.doc);
   if(!docs.length)TKIT.buildFromDoc(AI.doc,{uid});   // ném lỗi hướng dẫn nếu không đọc được tài liệu
@@ -1186,10 +1189,10 @@ async function aiTplBuild(){
   if(AI.dlg!=='keep'){
     if(AI.dlgjson.trim()){const n=TKIT.applyDialogues(docs,AI.dlgjson);note='✎ AI đã viết lại hội thoại cho '+n+' từ.\n'}
     else{
-      const fl=TKIT.flagWords(docs,AI.dlg);
+      const fl=TKIT.flagWords(docs,AI.dlg),tplLv=aiTplLevel(docs);
       if(fl.length){
         const lst=fl.slice(0,8).map(f=>'• “'+f.japanese+'” — '+f.why).join('\n')+(fl.length>8?'\n• … và '+(fl.length-8)+' từ khác':'');
-        const prompt=TKIT.dialoguePrompt(docs,fl,(AI.learnLang==='ja'&&AI.level)||'N5',(SKIT.LEARN.ja.level||{})[(AI.learnLang==='ja'&&AI.level)||'N5']||'');
+        const prompt=TKIT.dialoguePrompt(docs,fl,tplLv.lvl,tplLv.rule,tplLv.lg);
         if(!AI.key.trim()){
           await navigator.clipboard.writeText(prompt);
           return aiMsg('⚠ '+fl.length+' từ có hội thoại chưa khớp:\n'+lst+'\n\n✓ Đã sao chép prompt ('+prompt.length+' ký tự). Dán vào chatbot, dán JSON trả về vào ô “Dán JSON hội thoại…”, rồi bấm “Tạo cảnh theo mẫu” lần nữa.\n(Muốn tự động hoàn toàn: nhập API key ở mục “AI viết hội thoại”. Muốn bỏ qua: chọn “Giữ nguyên hội thoại”.)')}
@@ -1199,7 +1202,7 @@ async function aiTplBuild(){
         const j=await r.json().catch(()=>({}));AI.busy=false;if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));
         const n=TKIT.applyDialogues(docs,(j.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('\n'));
         note='✎ Claude đã viết lại hội thoại cho '+n+'/'+fl.length+' từ.\n'}}}
-  const res=TKIT.buildFromDoc(AI.doc,{uid,title:AI.tplTitle,docs});
+  const res=TKIT.buildFromDoc(AI.doc,{uid,title:AI.tplTitle,docs,lang:AI.learnLang});
   if(AI.replace&&!confirm('Thay toàn bộ '+P.scenes.length+' cảnh hiện có bằng '+res.scenes.length+' cảnh mới? (Có thể hoàn tác bằng Ctrl+Z)'))return aiMsg('Đã huỷ.');
   pause();const first=AI.replace?0:P.scenes.length;if(AI.replace)P.scenes=[];P.scenes.push(...res.scenes);
   ensure(P);si=first;sel=null;touch();renderAll();await loadScene();
@@ -1296,7 +1299,7 @@ async function aiAct(act){
   if(act==='aiapply')return await aiBuild(AI.json);
    if(act==='aitpl')return await aiTplBuild();
    if(act==='aidocpick'){$('aiDocFile').click();return}
-   if(act==='aiconv'){if(!AI.doc.trim())return aiMsg('Hãy dán tài liệu trước.');await navigator.clipboard.writeText(TKIT.convertPrompt(AI.doc));return aiMsg('✓ Đã sao chép. Dán vào chatbot, rồi dán JSON nhận được đè lên ô tài liệu và bấm “Tạo cảnh theo mẫu”.')}
+   if(act==='aiconv'){if(!AI.doc.trim())return aiMsg('Hãy dán tài liệu trước.');await navigator.clipboard.writeText(TKIT.convertPrompt(AI.doc,AI.learnLang));return aiMsg('✓ Đã sao chép. Dán vào chatbot, rồi dán JSON nhận được đè lên ô tài liệu và bấm “Tạo cảnh theo mẫu”.')}
   if(act==='aifile'){$('aiFile').click();return}
  if(act==='aibriefpick'){$('aiBriefFile').click();return}
   if(!AI.brief.trim())return aiMsg('Hãy nhập ý tưởng trước.');
