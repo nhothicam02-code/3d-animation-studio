@@ -40,17 +40,27 @@ export function snapshot(def, t) {
 }
 export function newDef(name = 'Clip thủ công') {
   const def = { id: '', name, dur: 2, loop: false, ground: true, lockLegs: true, keys: [] };
-  def.keys.push(snapshot(def, 0));
+  def.keys.push({ t: 0, pose: {}, root: {} });   // key đầu rỗng: xương nào chưa chỉnh thì chưa có key
   return def;
 }
 export const keyAt = (def, t, eps = EPS) => def.keys.find(k => Math.abs(k.t - t) < eps) || null;
 const sortKeys = def => def.keys.sort((a, b) => a.t - b.t);
-/** Key tại t; chưa có thì tạo bằng ảnh chụp tư thế hiện tại (hình không đổi). Quá AK.MAX_KEYS → null. */
+/** Key tại t; chưa có thì tạo key RỖNG (chỉ là mốc thời gian) — mỗi xương / tham số tự ghi số của mình vào đó khi được chỉnh,
+ *  nên chỉnh một xương không kéo theo key của các xương khác. Quá AK.MAX_KEYS → null. */
 export function ensureKey(def, t) {
   t = clamp(r5(t), 0, def.dur);
   let k = keyAt(def, t); if (k) return k;
   if (def.keys.length >= AK.MAX_KEYS) return null;
-  k = snapshot(def, t); def.keys.push(k); sortKeys(def); return k;
+  k = { t, pose: {}, root: {} }; def.keys.push(k); sortKeys(def); return k;
+}
+/** Đặt key cho MỘT xương tại t: ghi số đo hiện tại của mọi tham số của xương đó (hình không đổi), xương khác không đụng tới.
+ *  Trả { key, added } (added = false nếu xương đã có key ở đó); hết chỗ → null. */
+export function addBoneKey(def, t, bone) {
+  t = clamp(r5(t), 0, def.dur);
+  const ex = keyAt(def, t); if (ex && hasBone(ex, bone)) return { key: ex, added: false };
+  const vals = Object.keys(paramsOf(bone)).map(p => [p, valueOf(def, t, bone, p)]);   // lấy số đo trước khi tạo key
+  let k = null; for (const [p, v] of vals) k = setParam(def, t, bone, p, v) || k;
+  return k ? { key: k, added: true } : null;
 }
 export function setParam(def, t, bone, param, v) {
   const r = paramsOf(bone)[param]; if (!r || !Number.isFinite(+v)) return null;
@@ -80,6 +90,29 @@ export function deleteKey(def, key) {
   if (def.keys.length <= 1) return false;
   const i = def.keys.indexOf(key); if (i < 0) return false;
   def.keys.splice(i, 1); return true;
+}
+/** Đặt key cho TOÀN BỘ xương (và dịch chuyển cả người) tại t: ghi số đo hiện tại của mọi xương chưa có key ở đó (hình không đổi).
+ *  Xương đã có key tại t giữ nguyên số đã chỉnh. Trả { key, added: số xương mới được thêm }; hết chỗ → null. */
+export function addAllKey(def, t) {
+  t = clamp(r5(t), 0, def.dur);
+  const snap = snapshot(def, t), k = ensureKey(def, t); if (!k) return null;
+  let added = 0;
+  for (const b of [...AK.BONES, 'root']) {
+    if (hasBone(k, b)) continue;
+    const src = b === 'root' ? snap.root : snap.pose[b];
+    for (const [p, v] of Object.entries(src || {})) { if (b === 'root') (k.root ||= {})[p] = v; else ((k.pose ||= {})[b] ||= {})[p] = v; }
+    added++;
+  }
+  return { key: k, added };
+}
+/** Xóa số đo của MỘT xương khỏi key (các xương khác trong key đó giữ nguyên). Key hết số đo thì bỏ luôn (trừ key duy nhất).
+ *  Trả 'bone' (chỉ bỏ xương), 'key' (bỏ cả key rỗng) hoặc null (key không có xương đó). */
+export function deleteBoneKey(def, key, bone) {
+  if (!key || def.keys.indexOf(key) < 0 || !hasBone(key, bone)) return null;
+  if (bone === 'root') key.root = {}; else delete key.pose[bone];
+  const empty = !Object.values(key.pose || {}).some(o => Object.keys(o).length) && !Object.keys(key.root || {}).length;
+  if (empty && def.keys.length > 1) { def.keys.splice(def.keys.indexOf(key), 1); return 'key'; }
+  return 'bone';
 }
 export function moveKey(def, key, t) {
   t = clamp(r5(Math.round(t * 100) / 100), 0, def.dur);
@@ -266,7 +299,7 @@ ${ctx.noProject ? '' : '<button class="pri" data-a="proj" style="width:100%;marg
     tl.innerHTML = `<div id="cmtb">
 <button data-a="undo" title="Hoàn tác">↶</button><button data-a="redo" title="Làm lại">↷</button>
 <button data-a="home" title="Về đầu">⏮</button><button class="pri" data-a="play" id="cmplay">${ctx.preview.playing() ? '⏸ Dừng' : '▶ Chạy thử'}</button><span class="tm" id="cmtm"></span>
-<button data-a="addkey" class="pri" title="Đặt key tại đường đỏ (chụp tư thế hiện tại)">◆ Thêm key</button><button data-a="dupkey" title="Nhân đôi key đang chọn sang đường đỏ">⧉ Nhân đôi</button><button data-a="delkey" class="del">🗑 Xóa key</button>
+<button data-a="addkey" class="pri" title="Đặt key tại đường đỏ cho XƯƠNG ĐANG CHỌN (giữ nguyên số đo hiện tại); xương khác không bị thêm key">◆ Thêm key xương</button><button data-a="addall" title="Đặt key tại đường đỏ cho TẤT CẢ xương (chụp tư thế hiện tại, hình không đổi)">◆ Key cả người</button><button data-a="dupkey" title="Nhân đôi key đang chọn sang đường đỏ">⧉ Nhân đôi</button><button data-a="delbone" class="del" title="Xóa key của XƯƠNG ĐANG CHỌN tại đường đỏ; xương khác giữ nguyên">🗑 Xóa key xương</button><button data-a="delkey" class="del" title="Xóa key đang chọn cùng số đo của mọi xương trong key đó">🗑 Xóa cả key</button>
 <select data-a="ease" title="Kiểu nội suy từ key này sang key kế">${Object.entries(EASE_VI).map(([k, v]) => `<option value="${k}"${(S.key && S.key.ease || 'flow') === k ? ' selected' : ''}>${v}</option>`).join('')}</select>
 <button data-a="prevkey">◀ Key</button><button data-a="nextkey">Key ▶</button>
 <span style="color:var(--muted);font-size:11px">Zoom</span><input type="range" data-a="zoom" min="40" max="400" step="10" value="${S.pps}"></div>
@@ -318,7 +351,22 @@ ${ctx.noProject ? '' : '<button class="pri" data-a="proj" style="width:100%;marg
         if (ctx.preview.playing()) { ctx.preview.pause(); S.t = seekT(ctx.preview.time()); ctx.preview.seek(S.t); seek(S.t); return; }
         ctx.preview.seek(S.t); ctx.preview.play(); const pb = tl.querySelector('#cmplay'); if (pb) pb.textContent = '⏸ Dừng'; return;
       }
-      case 'addkey': { if (keyAt(d, S.t)) return say('Đã có key tại ' + S.t.toFixed(2) + 's — chỉnh xương để thay đổi, hoặc dời đường đỏ.'); snap(); const k = ensureKey(d, S.t); if (!k) return say('Đã đủ ' + AK.MAX_KEYS + ' key.'); S.key = k; dirty(); drawTL(); markBones(); return say('◆ Đã đặt key tại ' + S.t.toFixed(2) + 's.'); }
+      case 'addkey': {
+        const ex = keyAt(d, S.t); if (ex && hasBone(ex, S.bone)) return say('“' + boneLabel(S.bone) + '” đã có key tại ' + S.t.toFixed(2) + 's — chỉnh thanh trượt để đổi, hoặc dời đường đỏ.');
+        snap(); const r = addBoneKey(d, S.t, S.bone); if (!r) return say('Đã đủ ' + AK.MAX_KEYS + ' key.');
+        S.key = r.key; dirty(); drawTL(); markBones(); return say('◆ Đã đặt key cho “' + boneLabel(S.bone) + '” tại ' + S.t.toFixed(2) + 's (xương khác không đổi).');
+      }
+      case 'addall': {
+        snap(); const r = addAllKey(d, S.t); if (!r) return say('Đã đủ ' + AK.MAX_KEYS + ' key.');
+        if (!r.added) { S.hist.u.pop(); return say('Mọi xương đã có key tại ' + S.t.toFixed(2) + 's.'); }
+        S.key = r.key; dirty(); drawTL(); markBones(); return say('◆ Đã đặt key cho ' + r.added + ' xương còn thiếu tại ' + S.t.toFixed(2) + 's (xương đã có key giữ nguyên).');
+      }
+      case 'delbone': {
+        const k = S.key || keyAt(d, S.t);
+        if (!k || !hasBone(k, S.bone)) return say('Không có key của “' + boneLabel(S.bone) + '” tại ' + S.t.toFixed(2) + 's — dời đường đỏ tới ◆ ở dòng xương này (hoặc chọn đúng xương) rồi xóa.');
+        snap(); const r = deleteBoneKey(d, k, S.bone); if (r === 'key') S.key = null;
+        dirty(); drawTL(); markBones(); refreshValues(); return say('🗑 Đã xóa key của “' + boneLabel(S.bone) + '” tại ' + k.t.toFixed(2) + 's' + (r === 'key' ? ' (key trống nên bỏ luôn)' : ' (xương khác giữ nguyên)') + '.');
+      }
       case 'dupkey': {
         if (!S.key) return say('Chọn một key (bấm ◆) trước.');
         let t = S.t; if (Math.abs(t - S.key.t) < EPS) t = S.key.t + Math.min(.5, d.dur / 4); if (t > d.dur) return say('Dời đường đỏ tới chỗ trống rồi nhân đôi.');
@@ -421,9 +469,11 @@ ${ctx.noProject ? '' : '<button class="pri" data-a="proj" style="width:100%;marg
     }
   }
 
-  function open(def) {
+  function open(def, opts = {}) {
     S = { def: def ? JSON.parse(JSON.stringify(def)) : newDef(), t: 0, bone: 'lArm', key: null, hist: new History(), cat: ctx.cats[0], ai: { desc: '', json: '', withCur: false, open: false, msg: '', prompt: '' }, pps: 120, dirty: false, saved: false, busy: false };
-    if (!S.def.keys || !S.def.keys.length) S.def.keys = [snapshot(S.def, 0)];
+    if (opts.cat) { if (!ctx.cats.includes(opts.cat)) ctx.cats.push(opts.cat); S.cat = opts.cat; }   // sửa clip đã lưu: giữ danh mục cũ
+    if (opts.edit) S.ai.withCur = true;                                                              // nhờ AI sửa tiếp → mặc định gửi kèm clip hiện tại
+    if (!S.def.keys || !S.def.keys.length) S.def.keys = [{ t: 0, pose: {}, root: {} }];
     sortKeys(S.def); S.key = keyAt(S.def, 0);
     const w = tl.clientWidth || 600; S.pps = clamp(Math.round((w - LW - PAD * 3) / S.def.dur / 10) * 10, 40, 400);
     msg = '';
