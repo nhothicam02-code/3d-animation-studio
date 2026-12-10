@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-10T14:26:12.411Z",
+ "updatedAt": "2026-12-10T14:26:28.646Z",
  "skins": [
   {
    "id": "skin-mx1cstzikjr",
@@ -1946,7 +1946,16 @@
      "id": "ex-mxf1gkptf8a",
      "name": "Cười lớn",
      "file": "library/skins/skin-mxf1emj8hwy/ex-mxf1gkptf8a-mxf1gkpt.png",
-     "thumb": "library/skins/skin-mxf1emj8hwy/ex-mxf1gkptf8a-mxf1gkpt.thumb.webp"
+     "thumb": "library/skins/skin-mxf1emj8hwy/ex-mxf1gkptf8a-mxf1gkpt.thumb.webp",
+     "mouth": {
+      "x": 0.4333,
+      "y": 0.5581,
+      "w": 0.1498,
+      "h": 0.1014,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxf1gpbld7e",
@@ -2156,7 +2165,7 @@
      "thumb": "library/skins/skin-mxf1emj8hwy/ex-mxf1oy0tnpm-mxf1oy0t.thumb.webp"
     }
    ],
-   "updatedAt": "2026-12-10T14:26:12.411Z",
+   "updatedAt": "2026-12-10T14:26:28.646Z",
    "baseThumb": "library/skins/skin-mxf1emj8hwy/base-mxf1f215.thumb.webp",
    "mouth": {
     "x": 0.4427,
