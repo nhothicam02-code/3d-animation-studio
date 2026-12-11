@@ -2,12 +2,12 @@
  "id": "gqco9jvd8",
  "name": "iiii",
  "created": 1797007155596,
- "updated": 1797009134313,
+ "updated": 1797017000304,
  "scenes": [
   {
    "id": "uzj3uevd8",
    "name": "Cảnh 1",
-   "duration": 2.96667,
+   "duration": 5.7,
    "bg": "#171923",
    "cam": null,
    "chars": [
@@ -37,15 +37,15 @@
       {
        "id": "1d270xkw7",
        "clip": "cui-chao-mxgzqiq1",
-       "start": 0.9333333333333333,
-       "dur": 2,
+       "start": 2.9,
+       "dur": 2.7333,
        "loop": false
       },
       {
        "id": "bnljq06d3",
        "clip": "dung-tho-tay-tha",
        "start": 0,
-       "dur": 0.97,
+       "dur": 3,
        "loop": true
       }
      ]
@@ -168,7 +168,7 @@
        "fxi": 1,
        "tin": 0,
        "tout": 0,
-       "dur": 2.96667
+       "dur": 5.6667
       }
      ]
     },
@@ -182,11 +182,11 @@
        "ch": "8f5w0zbe2",
        "expr": "ex-mxf0fef9sdx",
        "amt": 1,
-       "sync": false,
+       "sync": true,
        "rest": 0,
        "mamp": 0.5,
        "blink": true,
-       "dur": 2
+       "dur": 4.7
       }
      ]
     },
@@ -204,7 +204,50 @@
        "rate": 1,
        "pitch": 1,
        "vol": 1,
-       "dur": 1.28
+       "dur": 3.966666666666667,
+       "media": "ne9t0ukaz",
+       "off": 0,
+       "baked": {
+        "rate": 1,
+        "pitch": 1,
+        "eng": "edge",
+        "text": "こんにちは！Japaniへようこそ！",
+        "voice": "edge:ja-JP-NanamiNeural"
+       }
+      }
+     ]
+    },
+    {
+     "id": "s26a8ysyv",
+     "items": [
+      {
+       "id": "0641g4syv",
+       "type": "dlg",
+       "start": 0,
+       "rx": 0,
+       "ry": 0,
+       "zi": 0,
+       "sx": 1,
+       "sy": 1,
+       "lock": true,
+       "nm": false,
+       "anim": "none",
+       "animd": 0.35,
+       "lang": "vi",
+       "voice": "",
+       "rate": 1,
+       "pitch": 1,
+       "vol": 1,
+       "who": "Nhân vật",
+       "font": "Be Vietnam Pro",
+       "text": "こんにちは！Japaniへようこそ！",
+       "size": 73,
+       "color": "#ffffff",
+       "x": 50,
+       "y": 88,
+       "rot": 0,
+       "opacity": 1,
+       "dur": 3.97
       }
      ]
     }
@@ -248,7 +291,7 @@
      "y": 3
     }
    ],
-   "bgt": "env",
+   "bgt": "pano",
    "bg2": "#5b3fa8",
    "bga": 135,
    "bgfit": "cover",
@@ -263,13 +306,19 @@
    "env": {
     "preset": "river",
     "layers": [],
-    "anchor": true
-   }
+    "anchor": true,
+    "rot": -102,
+    "ibl": false,
+    "pzoom": 0.72,
+    "pbd": 1.2,
+    "pgh": 4
+   },
+   "bgm": "lib:lang-que-pastel-ben-san-khau-hoa-mxj5tskdyax"
   },
   {
    "id": "dql80e2ni",
    "name": "Cảnh 1 (phần 2)",
-   "duration": 10,
+   "duration": 9.83333,
    "bg": "#171923",
    "cam": null,
    "chars": [
@@ -294,13 +343,20 @@
      "sy": 1,
      "sz": 1,
      "lock": true,
-     "fixed": false,
+     "fixed": true,
      "clips": [
       {
        "id": "ibbg2sa1d",
        "clip": "i-bo-mwrip8n1",
        "start": 0,
-       "dur": 3.77,
+       "dur": 3.7667,
+       "loop": true
+      },
+      {
+       "id": "7sa6p5784",
+       "clip": "nghe-gat-dau",
+       "start": 5.833333333333333,
+       "dur": 4,
        "loop": true
       }
      ],
@@ -425,6 +481,27 @@
      "lock": true,
      "fixed": true,
      "opacity": 1
+    },
+    {
+     "id": "ethgd3i2l",
+     "name": "cây",
+     "src": "lib",
+     "ref": "cay-mxj7klc54sn",
+     "cat": "env-tree",
+     "path": "library/assets/env-tree/cay-mxj7klc54sn.glb",
+     "ext": "glb",
+     "x": 1.2,
+     "y": 0,
+     "z": -1.5,
+     "rx": 0,
+     "rot": -53.8,
+     "rz": 0,
+     "sx": 2.305,
+     "sy": 2.305,
+     "sz": 2.305,
+     "lock": true,
+     "fixed": false,
+     "opacity": 1
     }
    ],
    "tracks": [
@@ -458,7 +535,86 @@
        "fxi": 1,
        "tin": 0,
        "tout": 0,
-       "dur": 9.87
+       "dur": 9.83333
+      }
+     ]
+    },
+    {
+     "id": "3f34fvr5p",
+     "items": [
+      {
+       "id": "toaldkr5p",
+       "type": "expr",
+       "start": 5.5,
+       "ch": "57pz7y2ni",
+       "expr": "ex-mxf0fp4jpya",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 4.2667
+      }
+     ]
+    },
+    {
+     "id": "k1xc3a4f2",
+     "items": [
+      {
+       "id": "8df9ge4f1",
+       "type": "tts",
+       "start": 5.833333333333333,
+       "text": "今日は「家族」がメインテーマです。",
+       "lang": "ja",
+       "voice": "edge:ja-JP-NanamiNeural",
+       "ch": "57pz7y2ni",
+       "rate": 1,
+       "pitch": 1,
+       "vol": 1,
+       "dur": 3.533333333333333,
+       "media": "1zqxcemnc",
+       "off": 0,
+       "baked": {
+        "rate": 1,
+        "pitch": 1,
+        "eng": "edge",
+        "text": "今日は「家族」がメインテーマです。",
+        "voice": "edge:ja-JP-NanamiNeural"
+       }
+      }
+     ]
+    },
+    {
+     "id": "49r7fepjy",
+     "items": [
+      {
+       "id": "3o1mctpjy",
+       "type": "dlg",
+       "start": 5.766666666666667,
+       "rx": 0,
+       "ry": 0,
+       "zi": 0,
+       "sx": 1,
+       "sy": 1,
+       "lock": true,
+       "nm": false,
+       "anim": "none",
+       "animd": 0.35,
+       "lang": "vi",
+       "voice": "",
+       "rate": 1,
+       "pitch": 1,
+       "vol": 1,
+       "who": "Nhân vật",
+       "font": "Be Vietnam Pro",
+       "text": "今日は「家族」がメインテーマです。",
+       "size": 73,
+       "color": "#ffffff",
+       "x": 50,
+       "y": 88,
+       "rot": 0,
+       "opacity": 1,
+       "dur": 3.63
       }
      ]
     }
@@ -518,9 +674,584 @@
     "preset": "river",
     "layers": [],
     "anchor": true,
-    "pbd": 0.2
+    "pbd": 0.2,
+    "rot": -87,
+    "pzoom": 0.5
    },
    "bgm": "lib:lang-que-pastel-ben-san-khau-hoa-mxj5tskdyax"
+  },
+  {
+   "id": "bdwb8hja5",
+   "name": "Cảnh 3",
+   "duration": 14.033333333333333,
+   "bg": "#171923",
+   "cam": null,
+   "chars": [
+    {
+     "id": "hlhnsyrbr",
+     "file": "Cuu.character.json",
+     "name": "cừu cute",
+     "custom": {
+      "id": "cuu-cute-mxf6sn9u",
+      "dataPath": "characters/custom/cuu-cute-mxf6sn9u.json",
+      "name": "cừu cute"
+     },
+     "x": -1.22,
+     "z": 0.11,
+     "rot": 64.4,
+     "scale": 1,
+     "opacity": 1,
+     "y": 0,
+     "rx": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": false,
+     "clips": [
+      {
+       "id": "3smj5sdgv",
+       "clip": "dung-tho-tay-tha",
+       "start": 0,
+       "dur": 0.5667,
+       "loop": true
+      },
+      {
+       "id": "byqtlanlr",
+       "clip": "cui-chao-mxgzqiq1",
+       "start": 0.7333333333333333,
+       "dur": 2.0667,
+       "loop": false
+      }
+     ]
+    },
+    {
+     "id": "4psygkokg",
+     "file": "Soi_xam.character.json",
+     "name": "Sói xám cute",
+     "custom": {
+      "id": "soi-xam-cute-mxf6k1cw",
+      "dataPath": "characters/custom/soi-xam-cute-mxf6k1cw.json",
+      "name": "Sói xám cute"
+     },
+     "x": 1.2,
+     "z": 0,
+     "rot": -26.5,
+     "scale": 1,
+     "opacity": 1,
+     "y": 0,
+     "rx": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "clips": [
+      {
+       "id": "xq8utejvd",
+       "clip": "dung-tho-tay-tha",
+       "start": 0,
+       "dur": 2.6,
+       "loop": true
+      },
+      {
+       "id": "qaz6jxobc",
+       "clip": "cui-chao-mxgzqiq1",
+       "start": 2.966666666666667,
+       "dur": 2,
+       "loop": false
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "tracks": [
+    {
+     "id": "uci9t5y3z",
+     "items": [
+      {
+       "id": "jzx4v4y3z",
+       "type": "cam",
+       "start": 0,
+       "target": "hlhnsyrbr",
+       "shot": "free",
+       "fp": [
+        0,
+        1.3,
+        3.80591
+       ],
+       "fa": [
+        0,
+        0.9,
+        0
+       ],
+       "ffov": 35,
+       "yaw": 0,
+       "hgt": 0,
+       "pin": 0,
+       "fov": 35,
+       "mv": "none",
+       "mva": 1,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "dur": 13.7
+      }
+     ]
+    },
+    {
+     "id": "y08yk7s0i",
+     "items": [
+      {
+       "id": "515jqks0i",
+       "type": "tts",
+       "start": 0,
+       "text": "こんにちは！",
+       "lang": "ja",
+       "voice": "edge:ja-JP-NanamiNeural",
+       "ch": "hlhnsyrbr",
+       "rate": 1,
+       "pitch": 1.2,
+       "vol": 1,
+       "dur": 1.9,
+       "media": "scklohwtt",
+       "off": 0,
+       "baked": {
+        "rate": 1,
+        "pitch": 1.2,
+        "eng": "edge",
+        "text": "こんにちは！",
+        "voice": "edge:ja-JP-NanamiNeural"
+       }
+      },
+      {
+       "id": "phlhausdj",
+       "type": "tts",
+       "start": 2.5,
+       "text": "こんにちは！",
+       "lang": "ja",
+       "voice": "edge:ja-JP-NanamiNeural",
+       "ch": "4psygkokg",
+       "rate": 1,
+       "pitch": 1,
+       "vol": 1,
+       "dur": 1.9,
+       "media": "f051y95gk",
+       "off": 0,
+       "baked": {
+        "rate": 1,
+        "pitch": 1,
+        "eng": "edge",
+        "text": "こんにちは！",
+        "voice": "edge:ja-JP-NanamiNeural"
+       }
+      },
+      {
+       "id": "lx6o23dgc",
+       "type": "tts",
+       "start": 5,
+       "text": "あなたの家族は何人ですか。",
+       "lang": "ja",
+       "voice": "edge:ja-JP-NanamiNeural",
+       "ch": "hlhnsyrbr",
+       "rate": 1,
+       "pitch": 1.2,
+       "vol": 1,
+       "dur": 3.1,
+       "media": "1r6gmzlp0",
+       "off": 0,
+       "baked": {
+        "rate": 1,
+        "pitch": 1.2,
+        "eng": "edge",
+        "text": "あなたの家族は何人ですか。",
+        "voice": "edge:ja-JP-NanamiNeural"
+       }
+      },
+      {
+       "id": "58aidngcm",
+       "type": "tts",
+       "start": 8.566666666666666,
+       "text": "九人です。",
+       "lang": "ja",
+       "voice": "edge:ja-JP-NanamiNeural",
+       "ch": "4psygkokg",
+       "rate": 1,
+       "pitch": 1,
+       "vol": 1,
+       "dur": 1.9,
+       "media": "r7l3r6dbp",
+       "off": 0,
+       "baked": {
+        "rate": 1,
+        "pitch": 1,
+        "eng": "edge",
+        "text": "九人です。",
+        "voice": "edge:ja-JP-NanamiNeural"
+       }
+      }
+     ]
+    },
+    {
+     "id": "pyv6twbf3",
+     "items": [
+      {
+       "id": "rd82rtyrn",
+       "type": "dlg",
+       "start": 0,
+       "rx": 0,
+       "ry": 0,
+       "zi": 0,
+       "sx": 1,
+       "sy": 1,
+       "lock": true,
+       "nm": false,
+       "anim": "none",
+       "animd": 0.35,
+       "lang": "vi",
+       "voice": "",
+       "rate": 1,
+       "pitch": 1,
+       "vol": 1,
+       "who": "Nhân vật",
+       "font": "Be Vietnam Pro",
+       "text": "こんにちは！",
+       "size": 73,
+       "color": "#ffffff",
+       "x": 50.38,
+       "y": 79.73,
+       "rot": 0,
+       "opacity": 1,
+       "dur": 1.9
+      },
+      {
+       "id": "8bf02oyxw",
+       "type": "dlg",
+       "start": 2.466666666666667,
+       "rx": 0,
+       "ry": 0,
+       "zi": 0,
+       "sx": 1,
+       "sy": 1,
+       "lock": true,
+       "nm": false,
+       "anim": "none",
+       "animd": 0.35,
+       "lang": "vi",
+       "voice": "",
+       "rate": 1,
+       "pitch": 1,
+       "vol": 1,
+       "who": "Nhân vật",
+       "font": "Be Vietnam Pro",
+       "text": "こんにちは！",
+       "size": 73,
+       "color": "#ffffff",
+       "x": 53.38,
+       "y": 82.73,
+       "rot": 0,
+       "opacity": 1,
+       "dur": 2.0333
+      },
+      {
+       "id": "qv1gxdeyu",
+       "type": "dlg",
+       "start": 5,
+       "rx": 0,
+       "ry": 0,
+       "zi": 0,
+       "sx": 1,
+       "sy": 1,
+       "lock": true,
+       "nm": false,
+       "anim": "none",
+       "animd": 0.35,
+       "lang": "vi",
+       "voice": "",
+       "rate": 1,
+       "pitch": 1,
+       "vol": 1,
+       "who": "Nhân vật",
+       "font": "Be Vietnam Pro",
+       "text": "あなたの家族は何人ですか。",
+       "size": 73,
+       "color": "#ffffff",
+       "x": 53.38,
+       "y": 82.73,
+       "rot": 0,
+       "opacity": 1,
+       "dur": 3.1
+      },
+      {
+       "id": "3lkbmxlu4",
+       "type": "dlg",
+       "start": 8.566666666666666,
+       "rx": 0,
+       "ry": 0,
+       "zi": 0,
+       "sx": 1,
+       "sy": 1,
+       "lock": true,
+       "nm": false,
+       "anim": "none",
+       "animd": 0.35,
+       "lang": "vi",
+       "voice": "",
+       "rate": 1,
+       "pitch": 1,
+       "vol": 1,
+       "who": "Nhân vật",
+       "font": "Be Vietnam Pro",
+       "text": "九人です。",
+       "size": 73,
+       "color": "#ffffff",
+       "x": 56.38,
+       "y": 85.73,
+       "rot": 0,
+       "opacity": 1,
+       "dur": 2.0333
+      }
+     ]
+    },
+    {
+     "id": "5qb9duvi7",
+     "items": [
+      {
+       "id": "9lrfg5vi7",
+       "type": "dlg",
+       "start": 0,
+       "rx": 0,
+       "ry": 0,
+       "zi": 0,
+       "sx": 1,
+       "sy": 1,
+       "lock": true,
+       "nm": false,
+       "anim": "none",
+       "animd": 0.35,
+       "lang": "vi",
+       "voice": "",
+       "rate": 1,
+       "pitch": 1,
+       "vol": 1,
+       "who": "Nhân vật",
+       "font": "Be Vietnam Pro",
+       "text": "Konnichiwa!",
+       "size": 55,
+       "color": "#ffffff",
+       "x": 50.49,
+       "y": 93.46,
+       "rot": 0,
+       "opacity": 1,
+       "dur": 1.9333
+      },
+      {
+       "id": "vropk70ls",
+       "type": "dlg",
+       "start": 2.466666666666667,
+       "rx": 0,
+       "ry": 0,
+       "zi": 0,
+       "sx": 1,
+       "sy": 1,
+       "lock": true,
+       "nm": false,
+       "anim": "none",
+       "animd": 0.35,
+       "lang": "vi",
+       "voice": "",
+       "rate": 1,
+       "pitch": 1,
+       "vol": 1,
+       "who": "Nhân vật",
+       "font": "Be Vietnam Pro",
+       "text": "Konnichiwa!",
+       "size": 55,
+       "color": "#ffffff",
+       "x": 53.49,
+       "y": 96.46,
+       "rot": 0,
+       "opacity": 1,
+       "dur": 2.0667
+      },
+      {
+       "id": "pm9lnlgob",
+       "type": "dlg",
+       "start": 5,
+       "rx": 0,
+       "ry": 0,
+       "zi": 0,
+       "sx": 1,
+       "sy": 1,
+       "lock": true,
+       "nm": false,
+       "anim": "none",
+       "animd": 0.35,
+       "lang": "vi",
+       "voice": "",
+       "rate": 1,
+       "pitch": 1,
+       "vol": 1,
+       "who": "Nhân vật",
+       "font": "Be Vietnam Pro",
+       "text": "Anata no kazoku wa nan-nin desu ka?",
+       "size": 55,
+       "color": "#ffffff",
+       "x": 53.49,
+       "y": 96.46,
+       "rot": 0,
+       "opacity": 1,
+       "dur": 3.1333
+      },
+      {
+       "id": "hwzlvno3e",
+       "type": "dlg",
+       "start": 8.566666666666666,
+       "rx": 0,
+       "ry": 0,
+       "zi": 0,
+       "sx": 1,
+       "sy": 1,
+       "lock": true,
+       "nm": false,
+       "anim": "none",
+       "animd": 0.35,
+       "lang": "vi",
+       "voice": "",
+       "rate": 1,
+       "pitch": 1,
+       "vol": 1,
+       "who": "Nhân vật",
+       "font": "Be Vietnam Pro",
+       "text": "Kyuu-nin desu.",
+       "size": 55,
+       "color": "#ffffff",
+       "x": 56.49,
+       "y": 99.46,
+       "rot": 0,
+       "opacity": 1,
+       "dur": 2.0667
+      }
+     ]
+    },
+    {
+     "id": "65c0fi2b4",
+     "items": [
+      {
+       "id": "as5rjy2b4",
+       "type": "expr",
+       "start": 2.5,
+       "ch": "4psygkokg",
+       "expr": "ex-mxf0fp4jpya",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 1.1
+      },
+      {
+       "id": "5ehu2zq6e",
+       "type": "expr",
+       "start": 8.566666666666666,
+       "ch": "4psygkokg",
+       "expr": "ex-mxf0lbjzdet",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 1.1
+      }
+     ]
+    },
+    {
+     "id": "m4axiyfd0",
+     "items": [
+      {
+       "id": "o9a5xofd0",
+       "type": "expr",
+       "start": 0,
+       "ch": "hlhnsyrbr",
+       "expr": "ex-mxf1ga2glqf",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 1.1
+      },
+      {
+       "id": "8q4ayin40",
+       "type": "expr",
+       "start": 4.966666666666667,
+       "ch": "hlhnsyrbr",
+       "expr": "ex-mxf1gttppsp",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 1.5
+      }
+     ]
+    }
+   ],
+   "camk": {
+    "id": "54az6pjcj",
+    "name": "Camera",
+    "isCam": true
+   },
+   "lights": [
+    {
+     "id": "1gpiuryt3",
+     "name": "Bán cầu 1",
+     "lt": "hemi",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": -2.4,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 2.8,
+     "color2": "#666070",
+     "y": 3
+    },
+    {
+     "id": "iubiea0tt",
+     "name": "Môi trường 1",
+     "lt": "amb",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": -1.2,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 0.6,
+     "y": 3
+    }
+   ],
+   "bgt": "img",
+   "bgm": "lib:nen-pastel-kawaii-day-sao-va-may-mxj5tnfaqvp",
+   "bg2": "#5b3fa8",
+   "bga": 135,
+   "bgfit": "cover",
+   "bgz": 100,
+   "bgx": 0,
+   "bgy": 0
   }
  ],
  "fmt": {
