@@ -2,12 +2,12 @@
  "id": "gqco9jvd8",
  "name": "iiii",
  "created": 1797007155596,
- "updated": 1797007734777,
+ "updated": 1797008081621,
  "scenes": [
   {
    "id": "uzj3uevd8",
    "name": "Cảnh 1",
-   "duration": 8,
+   "duration": 12,
    "bg": "#171923",
    "cam": null,
    "chars": [
@@ -32,8 +32,23 @@
      "sy": 1,
      "sz": 1,
      "lock": true,
-     "fixed": false,
-     "clips": []
+     "fixed": true,
+     "clips": [
+      {
+       "id": "1d270xkw7",
+       "clip": "cui-chao-mxgzqiq1",
+       "start": 0.9333333333333333,
+       "dur": 2,
+       "loop": false
+      },
+      {
+       "id": "bnljq06d3",
+       "clip": "dung-tho-tay-tha",
+       "start": 0,
+       "dur": 0.97,
+       "loop": true
+      }
+     ]
     }
    ],
    "props": [
@@ -133,9 +148,9 @@
        "target": "8f5w0zbe2",
        "shot": "free",
        "fp": [
-        -7.40065,
-        1.45364,
-        2.84545
+        -7.33011,
+        0.69862,
+        3.21601
        ],
        "fa": [
         0.7178,
@@ -154,6 +169,24 @@
        "tin": 0,
        "tout": 0,
        "dur": 3
+      }
+     ]
+    },
+    {
+     "id": "yoqjwe3zl",
+     "items": [
+      {
+       "id": "72bavl3zl",
+       "type": "expr",
+       "start": 0,
+       "ch": "8f5w0zbe2",
+       "expr": "ex-mxf0fef9sdx",
+       "amt": 1,
+       "sync": false,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
       }
      ]
     }
@@ -210,7 +243,9 @@
     "isCam": true
    },
    "env": {
-    "preset": "meadow"
+    "preset": "river",
+    "layers": [],
+    "anchor": true
    }
   }
  ],
