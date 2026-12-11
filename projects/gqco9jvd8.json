@@ -1,0 +1,225 @@
+{
+ "id": "gqco9jvd8",
+ "name": "iiii",
+ "created": 1797007155596,
+ "updated": 1797007734777,
+ "scenes": [
+  {
+   "id": "uzj3uevd8",
+   "name": "Cảnh 1",
+   "duration": 8,
+   "bg": "#171923",
+   "cam": null,
+   "chars": [
+    {
+     "id": "8f5w0zbe2",
+     "file": "Soi_xam.character.json",
+     "name": "Sói xám cute",
+     "custom": {
+      "id": "soi-xam-cute-mxf6k1cw",
+      "dataPath": "characters/custom/soi-xam-cute-mxf6k1cw.json",
+      "name": "Sói xám cute"
+     },
+     "x": -2.17,
+     "z": 1.97,
+     "rot": -58,
+     "scale": 1,
+     "opacity": 1,
+     "y": 0,
+     "rx": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": false,
+     "clips": []
+    }
+   ],
+   "props": [
+    {
+     "id": "aaccnzbvt",
+     "name": "nền gạch",
+     "src": "lib",
+     "ref": "nen-mxj7j8z7lqm",
+     "cat": "env-ground",
+     "path": "library/assets/env-ground/nen-mxj7j8z7lqm.glb",
+     "ext": "glb",
+     "x": -0.05,
+     "y": -0.4,
+     "z": 1.46,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "sx": 0.908,
+     "sy": 0.908,
+     "sz": 0.908,
+     "lock": true,
+     "fixed": true,
+     "opacity": 1
+    },
+    {
+     "id": "eatmfa1vq",
+     "name": "cây",
+     "src": "lib",
+     "ref": "cay-mxj7klc54sn",
+     "cat": "env-tree",
+     "path": "library/assets/env-tree/cay-mxj7klc54sn.glb",
+     "ext": "glb",
+     "x": -1.2,
+     "y": 0,
+     "z": -1.5,
+     "rx": 0,
+     "rot": -77.4,
+     "rz": 0,
+     "sx": 1.43,
+     "sy": 1.43,
+     "sz": 1.43,
+     "lock": true,
+     "fixed": true,
+     "opacity": 1
+    },
+    {
+     "id": "jozehn7mi",
+     "name": "nhà",
+     "src": "lib",
+     "ref": "nha-mxj7ltw88ed",
+     "cat": "env-building",
+     "path": "library/assets/env-building/nha-mxj7ltw88ed.glb",
+     "ext": "glb",
+     "x": -1.67,
+     "y": 0,
+     "z": 4.98,
+     "rx": 0,
+     "rot": 193.3,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "opacity": 1
+    },
+    {
+     "id": "wd80q448y",
+     "name": "hàng rào",
+     "src": "lib",
+     "ref": "hangrao-mxj7mp6h0xo",
+     "cat": "env-prop",
+     "path": "library/assets/env-prop/hangrao-mxj7mp6h0xo.glb",
+     "ext": "glb",
+     "x": 1.16,
+     "y": 0,
+     "z": 1.28,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "sx": 6.518,
+     "sy": 6.518,
+     "sz": 6.518,
+     "lock": true,
+     "fixed": true,
+     "opacity": 1
+    }
+   ],
+   "tracks": [
+    {
+     "id": "jqu06jzt4",
+     "items": [
+      {
+       "id": "2sf2rszt4",
+       "type": "cam",
+       "start": 0,
+       "target": "8f5w0zbe2",
+       "shot": "free",
+       "fp": [
+        -7.40065,
+        1.45364,
+        2.84545
+       ],
+       "fa": [
+        0.7178,
+        1.07613,
+        1.49195
+       ],
+       "ffov": 35,
+       "yaw": 0,
+       "hgt": 0,
+       "pin": 0,
+       "fov": 35,
+       "mv": "none",
+       "mva": 1,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "dur": 3
+      }
+     ]
+    }
+   ],
+   "lights": [
+    {
+     "id": "sfupbart7",
+     "name": "Môi trường 1",
+     "lt": "amb",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": -1.2,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 1.2,
+     "y": 3
+    },
+    {
+     "id": "m6w9xt4tm",
+     "name": "Bán cầu 1",
+     "lt": "hemi",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": -1.2,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 2.2,
+     "color2": "#666070",
+     "y": 3
+    }
+   ],
+   "bgt": "env",
+   "bg2": "#5b3fa8",
+   "bga": 135,
+   "bgfit": "cover",
+   "bgz": 100,
+   "bgx": 0,
+   "bgy": 0,
+   "camk": {
+    "id": "gwsr6hve6",
+    "name": "Camera",
+    "isCam": true
+   },
+   "env": {
+    "preset": "meadow"
+   }
+  }
+ ],
+ "fmt": {
+  "aspect": "16:9",
+  "res": 1080,
+  "fps": 30,
+  "w": 1920,
+  "h": 1080
+ },
+ "genClips": {}
+}
