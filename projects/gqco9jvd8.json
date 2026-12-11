@@ -2,12 +2,12 @@
  "id": "gqco9jvd8",
  "name": "iiii",
  "created": 1797007155596,
- "updated": 1797008081621,
+ "updated": 1797009134313,
  "scenes": [
   {
    "id": "uzj3uevd8",
    "name": "Cảnh 1",
-   "duration": 12,
+   "duration": 2.96667,
    "bg": "#171923",
    "cam": null,
    "chars": [
@@ -168,7 +168,7 @@
        "fxi": 1,
        "tin": 0,
        "tout": 0,
-       "dur": 3
+       "dur": 2.96667
       }
      ]
     },
@@ -187,6 +187,24 @@
        "mamp": 0.5,
        "blink": true,
        "dur": 2
+      }
+     ]
+    },
+    {
+     "id": "6718704ka",
+     "items": [
+      {
+       "id": "dc7alh4ka",
+       "type": "tts",
+       "start": 0,
+       "text": "こんにちは！Japaniへようこそ！",
+       "lang": "ja",
+       "voice": "edge:ja-JP-NanamiNeural",
+       "ch": "8f5w0zbe2",
+       "rate": 1,
+       "pitch": 1,
+       "vol": 1,
+       "dur": 1.28
       }
      ]
     }
@@ -247,6 +265,262 @@
     "layers": [],
     "anchor": true
    }
+  },
+  {
+   "id": "dql80e2ni",
+   "name": "Cảnh 1 (phần 2)",
+   "duration": 10,
+   "bg": "#171923",
+   "cam": null,
+   "chars": [
+    {
+     "id": "57pz7y2ni",
+     "file": "Soi_xam.character.json",
+     "name": "Sói xám cute",
+     "custom": {
+      "id": "soi-xam-cute-mxf6k1cw",
+      "dataPath": "characters/custom/soi-xam-cute-mxf6k1cw.json",
+      "name": "Sói xám cute"
+     },
+     "x": -2.17,
+     "z": 2.89,
+     "rot": -68.3,
+     "scale": 1,
+     "opacity": 1,
+     "y": 0,
+     "rx": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": false,
+     "clips": [
+      {
+       "id": "ibbg2sa1d",
+       "clip": "i-bo-mwrip8n1",
+       "start": 0,
+       "dur": 3.77,
+       "loop": true
+      }
+     ],
+     "kf": {
+      "pos": [
+       {
+        "id": "jxewn2p6w",
+        "t": 0,
+        "v": [
+         -2.17,
+         0,
+         -0.07
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "w85i6vtk0",
+        "t": 3.73334,
+        "v": [
+         -2.17,
+         0,
+         2.89
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "fle0vk1to",
+        "t": 4.73333,
+        "v": [
+         -2.17,
+         0,
+         2.89
+        ],
+        "e": "ease"
+       }
+      ],
+      "rot": [
+       {
+        "id": "6n24ndmb0",
+        "t": 3.9,
+        "v": [
+         0,
+         39.3,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "brw8ej1to",
+        "t": 4.73333,
+        "v": [
+         0,
+         -68.3,
+         0
+        ],
+        "e": "ease"
+       }
+      ]
+     }
+    }
+   ],
+   "props": [
+    {
+     "id": "cjucqa2ni",
+     "name": "nền gạch",
+     "src": "lib",
+     "ref": "nen-mxj7j8z7lqm",
+     "cat": "env-ground",
+     "path": "library/assets/env-ground/nen-mxj7j8z7lqm.glb",
+     "ext": "glb",
+     "x": -0.05,
+     "y": -0.4,
+     "z": 1.46,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "sx": 0.908,
+     "sy": 0.908,
+     "sz": 0.908,
+     "lock": true,
+     "fixed": true,
+     "opacity": 1
+    },
+    {
+     "id": "7brwox2ni",
+     "name": "nhà",
+     "src": "lib",
+     "ref": "nha-mxj7ltw88ed",
+     "cat": "env-building",
+     "path": "library/assets/env-building/nha-mxj7ltw88ed.glb",
+     "ext": "glb",
+     "x": -1.67,
+     "y": 0,
+     "z": 4.98,
+     "rx": 0,
+     "rot": 193.3,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "opacity": 1
+    },
+    {
+     "id": "z4ze452ni",
+     "name": "hàng rào",
+     "src": "lib",
+     "ref": "hangrao-mxj7mp6h0xo",
+     "cat": "env-prop",
+     "path": "library/assets/env-prop/hangrao-mxj7mp6h0xo.glb",
+     "ext": "glb",
+     "x": 1.16,
+     "y": 0,
+     "z": 1.28,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "sx": 6.518,
+     "sy": 6.518,
+     "sz": 6.518,
+     "lock": true,
+     "fixed": true,
+     "opacity": 1
+    }
+   ],
+   "tracks": [
+    {
+     "id": "rpjdq3jaq",
+     "items": [
+      {
+       "id": "75azdsjaq",
+       "type": "cam",
+       "start": 0,
+       "target": "57pz7y2ni",
+       "shot": "free",
+       "fp": [
+        -7.45869,
+        1.13984,
+        2.94747
+       ],
+       "fa": [
+        0.74591,
+        1.27208,
+        2.20532
+       ],
+       "ffov": 35,
+       "yaw": 0,
+       "hgt": 0,
+       "pin": 0,
+       "fov": 35,
+       "mv": "none",
+       "mva": 1,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "dur": 9.87
+      }
+     ]
+    }
+   ],
+   "lights": [
+    {
+     "id": "5d365n2ni",
+     "name": "Môi trường 1",
+     "lt": "amb",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": -1.2,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 1.2,
+     "y": 3
+    },
+    {
+     "id": "dkcgsy2ni",
+     "name": "Bán cầu 1",
+     "lt": "hemi",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": -1.2,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 2.2,
+     "color2": "#666070",
+     "y": 3
+    }
+   ],
+   "bgt": "pano",
+   "bg2": "#5b3fa8",
+   "bga": 135,
+   "bgfit": "cover",
+   "bgz": 100,
+   "bgx": 0,
+   "bgy": 0,
+   "camk": {
+    "id": "gwsr6hve6",
+    "name": "Camera",
+    "isCam": true
+   },
+   "env": {
+    "preset": "river",
+    "layers": [],
+    "anchor": true,
+    "pbd": 0.2
+   },
+   "bgm": "lib:lang-que-pastel-ben-san-khau-hoa-mxj5tskdyax"
   }
  ],
  "fmt": {
