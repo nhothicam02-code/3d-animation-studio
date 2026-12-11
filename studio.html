@@ -1574,20 +1574,28 @@ function realignScene(s){
  T.sort((a,b)=>a.os-b.os);let pNe=null,pOe=0,pP=null;
  /* nối tiếp (chừa khoảng nghỉ tối thiểu); thoại vốn chồng lên thoại trước thì giữ nguyên vị trí tương đối bên trong thoại trước */
  for(const x of T){const g=x.os-pOe;x.ns=pNe===null?sn(x.os):g<0&&pP&&pP.od>0?sn(Math.max(pP.ns,pP.ns+(x.os-pP.os)*pP.nd/pP.od)):sn(pNe+Math.max(AGAP,g));x.ne=rd(x.ns+x.nd);pNe=x.ne;pOe=x.os+x.od;pP=x}
- const A=[],add=(o,n)=>{if(!A.length||o>A[A.length-1][0]+1e-6)A.push([o,n])};
+ const A=[],add=(o,n)=>{if(!A.length||o>=A[A.length-1][0]-1e-6)A.push([A.length?Math.max(o,A[A.length-1][0]):o,n])};   /* cho phép 2 mốc cùng thời điểm cũ (thoại nối sát nhau, không có khoảng nghỉ) = một bước nhảy, để khối bắt đầu đúng lúc lời bắt đầu */
  T.forEach((x,i)=>{add(x.os,x.ns);const nx=T[i+1];if(x.os+x.od<=(nx?nx.os:1e9)+1e-6)add(x.os+x.od,x.ne)});
- const f=v=>{const a=A[0],z=A[A.length-1];if(v<=a[0])return v+a[1]-a[0];if(v>=z[0])return v+z[1]-z[0];let i=1;while(A[i][0]<v)i++;const p=A[i-1],q=A[i];return p[1]+(v-p[0])*(q[1]-p[1])/(q[0]-p[0])};
+ const f=(v,end)=>{const a=A[0],z=A[A.length-1];let lo=-1,hi=-1;A.forEach((m,i)=>{if(Math.abs(m[0]-v)<1e-6){if(lo<0)lo=i;hi=i}});
+  if(lo>=0)return A[end?lo:hi][1];   /* đúng mốc: điểm kết thúc lấy phía trước bước nhảy, điểm bắt đầu lấy phía sau */
+  if(v<a[0])return v+a[1]-a[0];if(v>z[0])return v+z[1]-z[0];let i=1;while(A[i][0]<v)i++;const p=A[i-1],q=A[i];return p[1]+(v-p[0])*(q[1]-p[1])/(q[0]-p[0])};
  const direct=new Set(T.map(x=>x.it.id)),oldDur=s.duration;
- const mv=it=>{const a=+it.start||0,b=a+(+it.dur||0),ns=sn(f(a));it.start=ns;
+ /* Đuôi biểu cảm thừa: nếu thời lượng cảnh cũ do khối biểu cảm dài hơn nội dung kéo ra thì bỏ phần dư đó */
+ let pre=0,xe=0;for(const ch of s.chars)for(const c of ch.clips)pre=Math.max(pre,c.start+c.dur);for(const tr of s.tracks)for(const it of tr.items){const e=it.start+it.dur;if(it.type==='expr')xe=Math.max(xe,e);else pre=Math.max(pre,e)}
+ const fl=xe>pre+1e-6&&oldDur<=Math.ceil(xe)+1e-6?pre:oldDur;
+ const mv=it=>{const a=+it.start||0,b=a+(+it.dur||0),ns=sn(f(a,0));it.start=ns;
   if((it.type==='aud'||it.type==='vid')&&b<oldDur-1e-6)it.dur=Math.max(fr,rd(+it.dur||0));   /* hiệu ứng âm thanh / video: giữ độ dài, chỉ dời mốc bắt đầu (nhạc nền chạy tới hết cảnh thì vẫn giãn) */
-  else it.dur=Math.max(fr,rd(sn(f(b))-ns))};
+  else it.dur=Math.max(fr,rd(sn(f(b,1))-ns))};
  for(const x of T){x.it.start=x.ns;x.it.dur=x.nd}
  for(const ch of s.chars)for(const c of ch.clips)mv(c);
  for(const tr of s.tracks)for(const it of tr.items)if(!direct.has(it.id))mv(it);
  const mk=x=>{if(!x||!x.kf)return;for(const g in x.kf){x.kf[g].forEach(k=>k.t=r5(f(k.t)));x.kf[g].sort((p,q)=>p.t-q.t)}};
  [...s.chars,...(s.props||[]),...s.tracks.flatMap(tr=>tr.items),s.camk].forEach(mk);
- let end=0;for(const ch of s.chars)for(const c of ch.clips)end=Math.max(end,c.start+c.dur);for(const tr of s.tracks)for(const it of tr.items)end=Math.max(end,it.start+it.dur);
- s.duration=Math.max(1,up(Math.max(f(oldDur),end)));
+ let end=0;for(const ch of s.chars)for(const c of ch.clips)end=Math.max(end,c.start+c.dur);for(const tr of s.tracks)for(const it of tr.items)if(it.type!=='expr')end=Math.max(end,it.start+it.dur);
+ const cap=up(Math.max(end,f(fl,1)));
+ /* khối biểu cảm không được vượt quá hết cảnh (hết lời / camera): cắt đuôi, không để nó kéo dài thời lượng */
+ for(const tr of s.tracks)for(const it of tr.items)if(it.type==='expr'&&it.start+it.dur>cap+1e-6){if(it.start>cap-fr)it.start=Math.max(0,sn(cap-fr));it.dur=Math.max(fr,rd(cap-it.start))}
+ s.duration=Math.max(1,cap);
  return T.length}
 async function autoVoiceAlign(){
  if(!P||AUTO||EXP||xRun)return;AUTO=true;pause();const b=$('bAuto'),lb=b.textContent;b.disabled=true;
