@@ -229,6 +229,8 @@ const COL = { tgt: '#ffffff', rom: '#9ee7ff', tr: '#ffe08a', head: '#c9b6ff' }; 
 
 /* Câu chủ yếu là chữ CJK? (câu tiếng Việt chỉ chèn một vài chữ như の vẫn ngắt dòng theo kiểu La-tinh) */
 const mostlyCJK = s => [...s].filter(ch => CJK.test(ch)).length > s.replace(/\s/g, '').length / 2;
+/* Bỏ “Phần 1:”, “Part 2 -”… ở đầu tiêu đề: nhãn và tên cảnh đã tự thêm số phần. */
+const bareTitle = s => S(s).replace(/^(?:(?:phần|part|パート|파트)\s*[0-9０-９]+|第\s*[0-9０-９一二三四五六七八九十]+\s*部分)\s*[:：.．·、|\-–—]*\s*/i, '').replace(/[.。]$/, '');
 /* Ngắt dòng cho phụ đề: có dấu cách → theo từ; chữ liền (CJK) → theo số ký tự, ưu tiên sau dấu câu. */
 function wrap(text, max) {
   text = S(text);
@@ -545,7 +547,7 @@ QUY TẮC NỘI DUNG:
       })).filter(n => n.phrase.t && chk(n.phrase));
       const tl = p && p.title && typeof p.title === 'object' ? line(p.title) : { t: '', rom: '', tr: S(p && p.title), r: '' };
       if (tl.t) chk(tl);
-      c.parts.push({ title: tl.tr || tl.t, tl, dialogue: lines(p && p.dialogue), notes });
+      c.parts.push({ title: bareTitle(tl.tr || tl.t), tl, dialogue: lines(p && p.dialogue), notes });
     }
     const rv = raw.review || {};
     c.review = { vocab: lines(rv.vocab), phrases: lines(rv.phrases), quiz: arr(rv.quiz).map(q => ({ q: S(q && q.q), a: line(q && q.a) })).filter(q => q.q && q.a.t && chk(q.a)) };
