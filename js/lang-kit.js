@@ -168,9 +168,8 @@ function noise(x, sec, k, amp, gain, seed) {
     x[i] += amp * fade * gain((i % n) / SR) * y;
   }
 }
-/* gió nhẹ + chim hót thưa */
+/* chỉ có tiếng chim hót thưa (không còn tiếng gió nền) */
 function birds(x, sec) {
-  noise(x, sec, .04, .35, t => .7 + .3 * Math.sin(2 * Math.PI * t / 10), 7);
   const r = rnd(11);
   for (let at = 1; at < sec - 1; at += 2 + r() * 3.5) {
     const f = 2600 + r() * 1800, k = 2 + Math.floor(r() * 3), amp = .03 + r() * .05, up = r() < .5 ? 900 : -700;
@@ -181,14 +180,19 @@ function birds(x, sec) {
     }
   }
 }
-/* mưa rơi đều + vài giọt gần */
-function rain(x, sec) {
-  noise(x, sec, .35, .16, () => 1, 3);
-  noise(x, sec, .05, .3, t => .8 + .2 * Math.sin(2 * Math.PI * t / 15), 5);
-  const r = rnd(23);
-  for (let at = .1; at < sec; at += .05 + r() * .2) {
-    const i0 = Math.round(at * SR), f = 900 + r() * 2200, amp = .015 + r() * .035;
-    for (let i = 0; i < 400; i++) x[i0 + i] += amp * Math.min(1, i / 30) * Math.exp(-i / 90) * Math.sin(2 * Math.PI * f * i / SR);
+/* nước chảy róc rách: nền dòng chảy mềm + rất nhiều “bọt khí” nhỏ. Mỗi bọt là một tiếng sin tăng dần tần số rồi tắt nhanh (đúng kiểu bọt nước vỡ trong suối), rải ngẫu nhiên và dày, bọt nhỏ ra tiếng cao, bọt lớn ra tiếng trầm. */
+function stream(x, sec) {
+  noise(x, sec, .10, .10, t => .8 + .2 * Math.sin(2 * Math.PI * t / 7 + 1), 31);       // thân dòng nước, trầm và êm
+  noise(x, sec, .55, .03, t => .55 + .45 * Math.sin(2 * Math.PI * t * .9) ** 2, 37);   // lớp “rì rào” sáng hơn, nhấp nhô chậm
+  const r = rnd(41);
+  for (let at = 0; at < sec; at += .004 + r() * .018) {
+    const i0 = Math.round(at * SR), n = Math.round((.03 + r() * .06) * SR), f0 = 420 + r() * r() * 2300, k = 6 + r() * 12, amp = .012 + r() * r() * .05, dec = 45 + r() * 70;
+    let ph = 0;
+    for (let i = 0; i < n; i++) {
+      const t = i / SR;
+      ph += 2 * Math.PI * f0 * (1 + k * t) / SR;
+      x[i0 + i] += amp * Math.min(1, t / .002) * Math.exp(-dec * t) * Math.sin(ph);
+    }
   }
 }
 
@@ -200,8 +204,8 @@ export const SOUNDS = [
   { id: 'synth:correct', name: 'Đáp án (ting)', cat: 'sfx', dur: 1, make: b => { note(b, 0, 83, .5, .3, 6); note(b, .12, 88, .85, .3, 4); } },
   { id: 'synth:outro', name: 'Kết bài (chuông đi xuống)', cat: 'sfx', dur: 2, make: b => { [84, 79, 76].forEach((m, i) => note(b, i * .2, m, .8, .25, 4)); note(b, .6, 72, 1.4, .3, 2.5); } },
   { id: 'synth:focus', name: 'Nhạc nền tập trung', cat: 'bgmusic', dur: 180, make: b => loop(b, 16, focusMusic, x => smooth(x, 150, 2400, 1.5)) },
-  { id: 'synth:amb-birds', name: 'Môi trường: ngoài trời (gió, chim)', cat: 'sfx', dur: 180, make: b => loop(b, 30, birds) },
-  { id: 'synth:amb-rain', name: 'Môi trường: mưa nhẹ', cat: 'sfx', dur: 180, make: b => loop(b, 30, rain) },
+  { id: 'synth:amb-birds', name: 'Môi trường: chim hót', cat: 'sfx', dur: 180, make: b => loop(b, 30, birds) },
+  { id: 'synth:amb-stream', name: 'Môi trường: nước chảy róc rách', cat: 'sfx', dur: 180, make: b => loop(b, 30, stream, x => smooth(x, 150, 5500, 2.4)) },
 ];
 /** Tạo file WAV (mono 16-bit) của một âm thanh trong SOUNDS → Uint8Array. */
 export function synthWav(id) {
@@ -345,7 +349,7 @@ function makeKit(ctx, cat, learn) {
             else { const d = SOUNDS.find(x => x.id === 'synth:focus'); b.put('bgm', { id: uid(), type: 'aud', media: d.id, name: d.name, vol: windowsVol, start: 0, dur: Math.min(sc.duration, d.dur) }, false); }
           }
           const amb = SOUNDS.find(x => x.id === 'synth:amb-' + (learn.amb ?? 'birds'));
-          if (amb) b.put('amb', { id: uid(), type: 'aud', media: amb.id, name: amb.name, vol: r2(windowsVol * (amb.id === 'synth:amb-rain' ? 2 : 3)), start: 0, dur: Math.min(sc.duration, amb.dur) }, false);
+          if (amb) b.put('amb', { id: uid(), type: 'aud', media: amb.id, name: amb.name, vol: r2(windowsVol * (amb.id === 'synth:amb-stream' ? 2 : 3)), start: 0, dur: Math.min(sc.duration, amb.dur) }, false);
           sc.tracks = tr.map(t => ({ id: uid(), items: t.items }));
           return sc;
         },
