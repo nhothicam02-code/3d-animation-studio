@@ -1374,7 +1374,11 @@ async function aiAct(act){
 function customCard(c){const th=String(c.thumbnail||'').replace(/^\.\//,''),ep=th.split('/').map(encodeURIComponent).join('/'),tip=esc(c.name+' · '+(c.items||0)+' món đồ · gốc: '+(c.base||''));
  return '<button class="cd" data-addc="'+esc(c.id)+'" title="'+tip+'">'+(th?'<img alt="" src="./'+esc(ep)+'" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=\''+esc(LRAW()+ep)+'\'}else this.style.visibility=\'hidden\'">':'<div class="ic">✦</div>')+'<b>✦ '+esc(c.name)+'</b></button>'}
 function renderAll(){renderStrip();renderTabs();renderPanel();renderTL();$('pn').textContent=P.name}
-function renderStrip(){$('sc').innerHTML=P.scenes.map((s,i)=>'<button data-i="'+i+'" draggable="true" title="Kéo thả để đổi vị trí cảnh" class="'+(i===si?'on':'')+'">'+esc(s.name)+'</button>').join('')+'<button data-i="new">+ Cảnh</button><button data-i="dup" title="Nhân đôi cảnh đang chọn (kèm nhân vật, mô hình, ánh sáng, track, keyframe)">⧉ Nhân đôi</button><button data-i="del" class="del" title="Xóa cảnh đang chọn">🗑 Xóa cảnh</button>'}
+/* Thanh chọn cảnh tự trượt tới cảnh đang mở / đang phát (chỉ khi đổi cảnh, để không giành thanh cuộn khi đang kéo tay) */
+var SCSEEN='';
+function followScene(){const box=$('sc'),on=box.querySelector('.on'),id=P.scenes[si]&&P.scenes[si].id;if(!on||!box.clientWidth||id===SCSEEN)return;SCSEEN=id;
+ const b=on.getBoundingClientRect(),r=box.getBoundingClientRect();box.scrollTo({left:box.scrollLeft+(b.left-r.left)-(r.width-b.width)/2,behavior:'smooth'})}
+function renderStrip(){const sl=$('sc').scrollLeft;$('sc').innerHTML=P.scenes.map((s,i)=>'<button data-i="'+i+'" draggable="true" title="Kéo thả để đổi vị trí cảnh" class="'+(i===si?'on':'')+'">'+esc(s.name)+'</button>').join('')+'<button data-i="new">+ Cảnh</button><button data-i="dup" title="Nhân đôi cảnh đang chọn (kèm nhân vật, mô hình, ánh sáng, track, keyframe)">⧉ Nhân đôi</button><button data-i="del" class="del" title="Xóa cảnh đang chọn">🗑 Xóa cảnh</button>';$('sc').scrollLeft=sl;followScene()}
 /* Nhân đôi cảnh hiện tại: id mới cho mọi thứ, và trỏ lại khối Giọng đọc sang nhân vật bản sao */
 function dupScene(){const s=sc(),q=JSON.parse(JSON.stringify(s)),cm={};q.id=uid();q.name+=' (bản sao)';
  q.chars.forEach(c=>{const n=uid();cm[c.id]=n;c.id=n;(c.clips||[]).forEach(x=>x.id=uid())});
