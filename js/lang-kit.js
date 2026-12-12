@@ -227,6 +227,8 @@ const SFX_CAP = { intro: 4, whoosh: 2, pop: 1.5, tick: 3, correct: 2.5, outro: 5
 const DLG_DEF = { nm: false, anim: 'none', animd: .35, lang: 'vi', voice: '', rate: 1, pitch: 1, vol: 1, who: '', font: 'Be Vietnam Pro', text: '', size: 34, color: '#ffffff', x: 50, y: 88, rot: 0, opacity: 1, dur: 3 };
 const COL = { tgt: '#ffffff', rom: '#9ee7ff', tr: '#ffe08a', head: '#c9b6ff' };   // chữ gốc · phiên âm · nghĩa · tiêu đề (màu của mẫu)
 
+/* Câu chủ yếu là chữ CJK? (câu tiếng Việt chỉ chèn một vài chữ như の vẫn ngắt dòng theo kiểu La-tinh) */
+const mostlyCJK = s => [...s].filter(ch => CJK.test(ch)).length > s.replace(/\s/g, '').length / 2;
 /* Ngắt dòng cho phụ đề: có dấu cách → theo từ; chữ liền (CJK) → theo số ký tự, ưu tiên sau dấu câu. */
 function wrap(text, max) {
   text = S(text);
@@ -618,7 +620,7 @@ QUY TẮC NỘI DUNG:
         const st = X.host, { b, ch } = hostStage('Ghi chú ' + n + '.' + (ni + 1) + ': ' + (nt.phrase.rom || nt.phrase.t), st), ph = nt.phrase, pt = ph.r || ph.t;
         let cur = .5; const blocks = [], speak = (seg, bl) => {
           const isT = seg.t !== undefined, tx = isT ? (seg.r || seg.t) : seg.i, t = b.say(ch, tx, isT ? 'T' : 'I', cur);
-          bl.s = bl.s ?? t.start; bl.e = t.end; bl.parts.push(isT ? ((K.showRom && seg.rom) || seg.t) : seg.i); cur = t.end + .3;
+          bl.s = bl.s ?? t.start; bl.e = t.end; bl.parts.push(isT ? seg.t : seg.i); cur = t.end + .3;   // phụ đề giữ đúng chữ được đọc
         };
         cur = b.say(ch, pt, 'T', cur).end + .45;   // đọc mẫu lần 1 (chưa có phụ đề)
         const bl0 = nt.blocks.length ? nt.blocks : [{ say: [], point: '' }];
@@ -630,7 +632,7 @@ QUY TẮC NỘI DUNG:
         lay.forEach(([k, tx, lg, col, sz], i) => b.dlg('N' + k, tx, lg, ui.host, { size: fit(tx, sz, left.maxW), color: col, x: left.x, y: NOTE_Y[lay.length - 1][i] }, 0, full));
         let pi2 = 0;
         blocks.forEach(bl => {
-          b.dlg('sub', wrap(bl.parts.join(' '), CJK.test(bl.parts.join('')) ? 22 : 36), I.code, ui.host, { size: 42, color: COL.tgt, x: left.x, y: 89.5 }, bl.s, bl.e - bl.s);
+          b.dlg('sub', wrap(bl.parts.join(' '), mostlyCJK(bl.parts.join('')) ? 22 : 36), I.code, ui.host, { size: 42, color: COL.tgt, x: left.x, y: 89.5 }, bl.s, bl.e - bl.s);
           if (bl.point && pi2 < 2) b.sfx('pop', bl.s, .3);
           if (bl.point && pi2 < 2) b.dlg('pt' + pi2, bl.point, I.code, ui.host, { size: fit(bl.point, 40, left.maxW), color: COL.tgt, x: left.x, y: 64.5 + 9 * pi2++ }, bl.s, full - bl.s);
         });
