@@ -460,20 +460,21 @@ const NOTE_Y = [[27], [27, 41.5], [27, 41.5, 52.5]];
 
 TEMPLATES.mau1 = {
   id: 'mau1', name: 'Mẫu 1 — Hội thoại · Ghi chú · Ôn tập',
-  desc: 'Mở đầu → chủ đề → nhiều PHẦN (tiêu đề · hội thoại 2 nhân vật · ghi chú giải thích từng cụm) → ôn tập (từ vựng · câu hay dùng · câu đố nhanh) → kết. Mỗi câu hiện 3 lớp chữ: gốc / phiên âm / nghĩa.',
+  desc: 'Mở đầu → chủ đề → nhiều PHẦN (tiêu đề · hội thoại 2 nhân vật · ghi chú phân tích nghĩa từng từ + giải thích) → ôn tập (từ vựng · câu hay dùng · câu đố nhanh) → kết. Mỗi câu hiện 3 lớp chữ: gốc / phiên âm / nghĩa.',
   roles: { host: 'Người dẫn (giáo viên)', partner: 'Bạn hội thoại' },
   cast: { host: ['Sói xám cute'], partner: ['cừu cute'] },
 
   rules(learn, L, I) {
     const parts = +learn.parts > 0 ? 'đúng ' + Math.round(+learn.parts) + ' PHẦN' : 'từ 2 đến 5 PHẦN (tự chia theo lượng nội dung)';
     return `CẤU TRÚC VIDEO (Studio tự dựng cảnh, nhân vật, camera, giọng đọc — bạn CHỈ viết nội dung):
-  Lời chào mở đầu → chủ đề hôm nay → lặp lại cho từng PHẦN [tiêu đề phần → hội thoại A/B → các ghi chú ngôn ngữ giải thích từng cụm quan trọng của hội thoại] → ôn tập (bảng từ vựng · bảng câu hay dùng · câu đố nhanh) → lời kết.
+  Lời chào mở đầu → chủ đề hôm nay → lặp lại cho từng PHẦN [tiêu đề phần → hội thoại A/B → các ghi chú ngôn ngữ (phân tích nghĩa từng từ → giải thích) cho từng câu / cụm quan trọng của hội thoại] → ôn tập (bảng từ vựng · bảng câu hay dùng · câu đố nhanh) → lời kết.
 
 QUY TẮC NỘI DUNG:
 - ${parts}; mỗi phần một chủ đề nhỏ, phần sau khó hơn một chút. Ý TƯỞNG là danh sách từ / câu thì MỌI mục phải xuất hiện trong hội thoại hoặc ghi chú, gom các mục cùng nhóm vào một phần; là chủ đề thì tự chọn những gì người học cần nhất.
 - "title" của mỗi phần là đối tượng L: "t" là tiêu đề ngắn bằng ${L.name} (≤ 40 ký tự), BẮT ĐẦU bằng số phần đúng cách nói của ${L.name} (vd "Part 1: …", "パート1：…"); "rom" cũng bắt đầu bằng số phần; "tr" là nghĩa ${I.name}, bắt đầu bằng số phần theo ${I.name} (vd "Phần 1: …"). Studio hiện và ĐỌC "t" bằng giọng ${L.name}.
 - "dialogue": 4–6 câu mỗi phần, luân phiên A rồi B (A nói câu đầu), ngắn, tự nhiên như người bản xứ nói, mỗi câu MỘT ý, đúng trình độ; cụm trọng tâm của phần phải nằm trong hội thoại.
 - "notes": 2–4 ghi chú mỗi phần; mỗi ghi chú giải thích MỘT câu / cụm lấy từ hội thoại ("phrase"): nghĩa, cách dùng, cách đọc, chữ / từ ghép nên, mẹo nhớ, khác biệt văn hóa. Mỗi ghi chú có 2–4 "blocks".
+  • "words": phân tích "phrase" thành 2–7 từ / cụm theo ĐÚNG thứ tự trong câu, ghép lại phải đủ cả câu (bỏ dấu câu). Mỗi mục: "t" là từ ${L.name}, ${L.rom ? '"rom" là phiên âm của từ đó, ' : ''}"tr" là nghĩa hoặc vai trò ngữ pháp bằng ${I.name}, thật ngắn (≤ 20 ký tự, vd "tôi", "trợ từ chủ đề"), KHÔNG chứa chữ ${L.name}. Studio tự đọc từng từ kèm nghĩa và hiện thành hàng cột — KHÔNG lặp lại việc phân tích này trong "say".
   • Studio tự đọc "phrase" 2 lần ở đầu ghi chú và tự đọc lại nó ở đầu khối 1 — KHÔNG chép lại "phrase" trong "say" của khối 1; khối 1 bắt đầu thẳng bằng lời giảng (vd "nghĩa là…").
   • "say" là các đoạn đọc nối tiếp: { "i": "lời giảng" } đọc bằng giọng ${I.name}; { "t": "từ / câu mẫu", "rom": "…" } đọc bằng giọng ${L.name}. Trong "i" KHÔNG viết chữ ${L.name}: muốn nói từ ${L.name} nào thì tách thành đoạn "t" riêng (giọng sẽ tự đổi). Mỗi đoạn "i" ngắn (≤ ~90 ký tự).
   • "point": dòng ghi chú ngắn (≤ 60 ký tự) hiện trên màn hình từ lúc khối đó bắt đầu, vd công thức hoặc nghĩa của từng chữ; không cần thì "". Chỉ 2 "point" đầu tiên của mỗi ghi chú được hiển thị.
@@ -492,6 +493,7 @@ QUY TẮC NỘI DUNG:
       "notes": [
         {
           "phrase": ${l},
+          "words": [ { "t": "<từ 1 trong phrase>", "rom": "${L.rom ? '<' + L.rom + '>' : ''}", "tr": "<nghĩa ngắn bằng ${I.name}>" }, { "t": "<từ 2>", "rom": "", "tr": "<…>" } ],
           "blocks": [
             { "say": [ { "i": "<lời giảng bằng ${I.name}>" } ], "point": "" },
             { "say": [ { "i": "<…>" }, { "t": "<từ ${L.name}>", "rom": "${L.rom ? '<' + L.rom + '>' : ''}" }, { "i": "<…>" } ], "point": "<ghi chú ngắn trên màn hình>" }
@@ -522,6 +524,7 @@ QUY TẮC NỘI DUNG:
     for (const p of arr(raw.parts)) {
       const notes = arr(p && p.notes).map(n => ({
         phrase: line(n && n.phrase),
+        words: arr(n && n.words).map(line).filter(w => w.t),
         blocks: arr(n && n.blocks).map(b => ({
           say: arr(b && b.say).map(s => (s && s.i !== undefined ? { i: S(s.i) } : { t: S(pick(s, 't', 'text')), rom: S(pick(s, 'rom', 'romaji', 'pinyin', 'romaja')), r: S(pick(s, 'r', 'reading')) })).filter(s => s.i || s.t),
           point: S(b && b.point),
@@ -535,6 +538,9 @@ QUY TẮC NỘI DUNG:
     c.review = { vocab: lines(rv.vocab), phrases: lines(rv.phrases), quiz: arr(rv.quiz).map(q => ({ q: S(q && q.q), a: line(q && q.a) })).filter(q => q.q && q.a.t && chk(q.a)) };
     c.parts = c.parts.filter(p => p.dialogue.length || p.notes.length);
     if (!c.parts.length) throw new Error('Nội dung bài học không có mảng "parts" hợp lệ.');
+    const allNotes = c.parts.flatMap(p => p.notes), noW = allNotes.filter(n => !n.words.length).length, longW = allNotes.filter(n => n.words.length > 7).length;
+    if (noW) W.push(noW + ' ghi chú thiếu phân tích từ ("words") nên không có hàng nghĩa từng từ.');
+    if (longW) W.push(longW + ' ghi chú có hơn 7 từ trong "words" — chỉ hiện 7 từ đầu.');
     if (badScript) W.push(badScript + ' câu không phải ' + L.name + ' (không có ký tự ' + L.native + ') — nên yêu cầu AI viết lại.');
     if (noRom) W.push(noRom + ' câu thiếu phiên âm ("rom") nên lớp chữ phiên âm bị bỏ ở các câu đó.');
     if (noTr) W.push(noTr + ' câu thiếu nghĩa ("tr") nên lớp chữ nghĩa bị bỏ ở các câu đó.');
@@ -623,6 +629,12 @@ QUY TẮC NỘI DUNG:
           bl.s = bl.s ?? t.start; bl.e = t.end; bl.parts.push(isT ? seg.t : seg.i); cur = t.end + .3;   // phụ đề giữ đúng chữ được đọc
         };
         cur = b.say(ch, pt, 'T', cur).end + .45;   // đọc mẫu lần 1 (chưa có phụ đề)
+        // phân tích từ: đọc từng từ rồi nghĩa; cột chữ hiện từ lúc từ đó được đọc
+        const words = (nt.words || []).slice(0, 7), shownAt = words.map(w => {
+          const t = b.say(ch, w.r || w.t, 'T', cur); cur = t.end + .15;
+          if (w.tr) cur = b.say(ch, w.tr, 'I', cur).end + .35;
+          return t.start;
+        });
         const bl0 = nt.blocks.length ? nt.blocks : [{ say: [], point: '' }];
         bl0.forEach((bk, i) => { const bl = { parts: [], point: bk.point }; blocks.push(bl); (i === 0 ? [{ t: ph.t, rom: ph.rom, r: ph.r }, ...bk.say] : bk.say).forEach(s => speak(s, bl)); });
         const end = b.end;   // hết lời → các lớp chữ cố định kéo tới hết cảnh
@@ -630,11 +642,28 @@ QUY TẮC NỘI DUNG:
         b.dlg('head', ui.part(n) + ' · ' + ui.note + ' ' + n + '.' + (ni + 1), I.code, ui.host, { size: 40, color: COL.head, x: left.x, y: 12 }, 0, full);
         const lay = [['tgt', ph.t, L.code, COL.tgt, 88]]; if (K.showRom && ph.rom) lay.push(['rom', ph.rom, 'en', COL.rom, 50]); if (K.showTr && ph.tr) lay.push(['tr', ph.tr, I.code, COL.tr, 50]);
         lay.forEach(([k, tx, lg, col, sz], i) => b.dlg('N' + k, tx, lg, ui.host, { size: fit(tx, sz, left.maxW), color: col, x: left.x, y: NOTE_Y[lay.length - 1][i] }, 0, full));
+        // hàng cột: từ / phiên âm / nghĩa — bề ngang mỗi cột theo chữ dài nhất, câu dài thì thu nhỏ đều
+        const hasW = words.length > 0;
+        if (hasW) {
+          const BASE = [52, 30, 32], GAP = 44;
+          const cols = words.map(w => [w.t, K.showRom ? w.rom : '', wrap(w.tr, 14)]);
+          const widths = cols.map(c => Math.max(...c.map((tx, j) => Math.max(...tx.split('\n').map(l => l.length)) * (CJK.test(tx) ? 1 : .55) * BASE[j])));
+          const sum = widths.reduce((a, v) => a + v, 0), gaps = GAP * (cols.length - 1), k = Math.min(1, (left.maxW - gaps) / sum);
+          const ys = cols.some(c => c[1]) ? [61, 67.5, 74] : [62, 62, 70];
+          let px = left.x * 19.2 - (sum * k + gaps) / 2;   // px trên khung 1920
+          cols.forEach((c, i) => {
+            const x = r2((px + widths[i] * k / 2) / 19.2), s0 = shownAt[i];
+            px += widths[i] * k + GAP;
+            [['t', L.code, COL.tgt], ['r', 'en', COL.rom], ['m', I.code, COL.tr]].forEach(([key, lg, col], j) =>
+              b.dlg('w' + i + key, c[j], lg, ui.host, { size: Math.floor(BASE[j] * k), color: col, x, y: ys[j] }, s0, full - s0));
+          });
+        }
+        const maxPt = hasW ? 1 : 2;   // có hàng phân tích từ thì chỉ còn chỗ cho 1 ghi chú ngắn
         let pi2 = 0;
         blocks.forEach(bl => {
-          b.dlg('sub', wrap(bl.parts.join(' '), mostlyCJK(bl.parts.join('')) ? 22 : 36), I.code, ui.host, { size: 42, color: COL.tgt, x: left.x, y: 89.5 }, bl.s, bl.e - bl.s);
-          if (bl.point && pi2 < 2) b.sfx('pop', bl.s, .3);
-          if (bl.point && pi2 < 2) b.dlg('pt' + pi2, bl.point, I.code, ui.host, { size: fit(bl.point, 40, left.maxW), color: COL.tgt, x: left.x, y: 64.5 + 9 * pi2++ }, bl.s, full - bl.s);
+          b.dlg('sub', wrap(bl.parts.join(' '), mostlyCJK(bl.parts.join('')) ? (hasW ? 28 : 22) : (hasW ? 48 : 36)), I.code, ui.host, { size: 42, color: COL.tgt, x: left.x, y: hasW ? 91 : 89.5 }, bl.s, bl.e - bl.s);
+          if (bl.point && pi2 < maxPt) b.sfx('pop', bl.s, .3);
+          if (bl.point && pi2 < maxPt) b.dlg('pt' + pi2, bl.point, I.code, ui.host, { size: fit(bl.point, 40, left.maxW), color: COL.tgt, x: left.x, y: hasW ? (pi2++, 82) : 64.5 + 9 * pi2++ }, bl.s, full - bl.s);
         });
         b.cam(ch, st.cam); b.expr(ch, H, MAU1_EXPR.hostTalk, 0, full - .1); K.loopClips(b, ch, talk, null);
         scenes.push(b.finish(.4));
