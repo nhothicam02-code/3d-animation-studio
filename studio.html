@@ -52,12 +52,13 @@ dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);bo
 <div id="stage"><div id="gt"><button data-g="move" title="Di chuyển (G)">✥</button><button data-g="rot" title="Xoay (R)">⟳</button><button data-g="scl" title="Scale (S)">⤢</button></div><div id="vg"><canvas id="vgc" width="220" height="220" title="Bấm vào trục để nhìn từ hướng đó"></canvas><div id="vgb"><button data-vv="+z" title="Nhìn từ phía trước (Numpad 1)">Front</button><button data-vv="+x" title="Nhìn từ bên phải (Numpad 3)">Side</button><button data-vv="+y" title="Nhìn từ trên xuống (Numpad 7)">Top</button><button data-vv="reset" title="Về góc camera của cảnh (đã lưu hoặc tự động)">↺ Reset</button></div></div><div id="frame"><div id="bgl"></div><div id="vp"></div><div id="ovl"></div><div id="cbox" hidden><i class="rh"></i></div><div id="flab"></div></div><div id="say"></div></div>
 <aside><div class="r" style="margin-bottom:8px"><a href="#" id="back" style="flex:none">← Dự án</a><b id="pn" style="overflow:hidden;white-space:nowrap;text-overflow:ellipsis"></b></div><div class="tabs" id="tabs"></div><div id="panel"></div></aside>
 <div id="cmP" hidden></div><div id="cmT" hidden></div>
-<div id="tlw"><div id="tt"><button data-tv="tl" class="on">Timeline</button><button data-tv="kf">Keyframe</button><span id="kfc" hidden><button id="kAuto" class="on" title="Tự động ghi key khi bạn kéo / xoay / đổi cỡ (chỉ với nhóm đã có key)">● Auto Key</button><button data-ki="pos" title="Chèn key Vị trí cho đối tượng đang chọn tại đường xanh">◆ Vị trí</button><button data-ki="rot" title="Chèn key Xoay">◆ Xoay</button><button data-ki="scl" title="Chèn key Scale">◆ Scale</button><button data-ki="all" class="pri" title="Chèn key Vị trí + Xoay + Scale (phím I)">◆ Tất cả (I)</button><select id="kEase" title="Kiểu nội suy của key đã chọn tới key kế tiếp"><option value="ease">Mượt</option><option value="lin">Tuyến tính</option><option value="hold">Giữ nguyên</option></select><button id="kDel" class="del" title="Xóa key đã chọn (Delete)">Xóa key</button><span class="hint" id="kInfo" style="margin:0"></span></span></div><div id="tb"><button id="bPlay" class="pri" title="Phát / tạm dừng (phím Space)">▶ Cảnh</button><button id="bAll" title="Phát toàn bộ phim từ cảnh đầu (bấm lần nữa để tạm dừng)">▶ Phim</button><button id="bExp" title="Xuất MP4 / WebM — dựng offline từng khung hình">⬇ Xuất video</button><button id="bSb" title="Xem mọi cảnh dạng thẻ có ảnh chụp: kéo đổi thứ tự, sửa thời lượng, ghi chú nhanh">🎞 Storyboard</button><button id="bAuto" class="pri" title="Tự tạo giọng cho mọi khối Giọng đọc chưa có file (hoặc đã đổi nội dung / giọng), rồi dời toàn bộ timeline theo độ dài từng thoại">🎙 Tạo giọng &amp; căn lại</button><button id="bUn" title="Hoàn tác (Ctrl+Z)">↶</button><button id="bRe" title="Làm lại (Ctrl+Y)">↷</button><button id="bSplit" title="Chia đôi clip / khối đang chọn tại đường chạy (phím K)">║ Split</button><button id="bCut" title="Cắt (Ctrl+X)">✂ Cắt</button><button id="bCopy" title="Sao chép (Ctrl+C)">⧉ Copy</button><button id="bPaste" title="Dán tại đường chạy (Ctrl+V)">📋 Dán</button><button id="bDel" class="del" title="Xóa khối / clip / đối tượng đang chọn (phím Delete)">🗑 Xóa</button><span id="tm"></span><div id="sc"></div><input type="range" id="zoom" min="20" max="200" value="60" style="flex:none;width:90px" title="Thu phóng"></div><div id="tl"></div><div id="kf" hidden></div></div>
+<div id="tlw"><div id="tt"><button data-tv="tl" class="on">Timeline</button><button data-tv="kf">Keyframe</button><span id="kfc" hidden><button id="kAuto" class="on" title="Tự động ghi key khi bạn kéo / xoay / đổi cỡ (chỉ với nhóm đã có key)">● Auto Key</button><button data-ki="pos" title="Chèn key Vị trí cho đối tượng đang chọn tại đường xanh">◆ Vị trí</button><button data-ki="rot" title="Chèn key Xoay">◆ Xoay</button><button data-ki="scl" title="Chèn key Scale">◆ Scale</button><button data-ki="all" class="pri" title="Chèn key Vị trí + Xoay + Scale (phím I)">◆ Tất cả (I)</button><select id="kEase" title="Kiểu nội suy của key đã chọn tới key kế tiếp"><option value="ease">Mượt</option><option value="lin">Tuyến tính</option><option value="hold">Giữ nguyên</option></select><button id="kDel" class="del" title="Xóa key đã chọn (Delete)">Xóa key</button><span class="hint" id="kInfo" style="margin:0"></span></span></div><div id="tb"><button id="bPlay" class="pri" title="Phát / tạm dừng (phím Space)">▶ Cảnh</button><button id="bAll" title="Phát toàn bộ phim từ cảnh đầu (bấm lần nữa để tạm dừng)">▶ Phim</button><button id="bExp" title="Xuất MP4 / WebM — dựng offline từng khung hình">⬇ Xuất video</button><button id="bSb" title="Xem mọi cảnh dạng thẻ có ảnh chụp: kéo đổi thứ tự, sửa thời lượng, ghi chú nhanh">🎞 Storyboard</button><button id="bBulk" title="Đổi nhân vật, giọng đọc, bối cảnh cho nhiều cảnh một lần">🔁 Đổi cả bài</button><button id="bAuto" class="pri" title="Tự tạo giọng cho mọi khối Giọng đọc chưa có file (hoặc đã đổi nội dung / giọng), rồi dời toàn bộ timeline theo độ dài từng thoại">🎙 Tạo giọng &amp; căn lại</button><button id="bUn" title="Hoàn tác (Ctrl+Z)">↶</button><button id="bRe" title="Làm lại (Ctrl+Y)">↷</button><button id="bSplit" title="Chia đôi clip / khối đang chọn tại đường chạy (phím K)">║ Split</button><button id="bCut" title="Cắt (Ctrl+X)">✂ Cắt</button><button id="bCopy" title="Sao chép (Ctrl+C)">⧉ Copy</button><button id="bPaste" title="Dán tại đường chạy (Ctrl+V)">📋 Dán</button><button id="bDel" class="del" title="Xóa khối / clip / đối tượng đang chọn (phím Delete)">🗑 Xóa</button><span id="tm"></span><div id="sc"></div><input type="range" id="zoom" min="20" max="200" value="60" style="flex:none;width:90px" title="Thu phóng"></div><div id="tl"></div><div id="kf" hidden></div></div>
 </div></section>
 <input type="file" id="fVoice" accept=".wav,.mp3,audio/wav,audio/mpeg" hidden>
 <dialog id="dSb"><div id="sbH"><h3>🎞 Storyboard</h3><span id="sbT"></span><span id="sbS"></span><span style="flex:1"></span><button id="sbAll" title="Chụp lại ảnh của mọi cảnh">📷 Chụp lại tất cả</button><button id="sbX">Đóng</button></div><div id="sbG"></div></dialog>
 <dialog id="dExp"><h3>Xuất video</h3><div class="hint">Dựng từng khung hình ngoài thời gian thực → không lag, khựng hay rớt/nhảy frame (có thể lâu hơn thời lượng phim). Lưới, gizmo và khung chọn tự tắt khi xuất.</div><label>Định dạng</label><select id="xf"><option value="mp4">MP4 (H.264 + AAC)</option><option value="webm">WebM (VP9 + Opus)</option></select><progress id="xp" max="1" value="0" style="width:100%;margin-top:12px"></progress><div class="hint" id="xs"></div><div class="r" style="margin-top:10px"><button id="xGo" class="pri">Bắt đầu xuất</button><button id="xX">Đóng / Huỷ</button></div></dialog>
 <div id="ldr" hidden><div class="bar"><i id="ldrb"></i></div><div class="tx" id="ldrt"></div></div>
+<dialog id="dBulk" style="width:min(520px,92vw);max-height:86vh;overflow:auto"></dialog>
 <dialog id="dMs"><h3>Sao chép thuộc tính giọng</h3><div class="hint" id="msH"></div><label class="chk" style="margin-top:10px"><input type="checkbox" id="msAll" checked> Chọn tất cả</label><div id="msL" style="max-height:260px;overflow:auto;margin-top:6px;display:grid;gap:6px"></div><div class="r" style="margin-top:12px"><button id="msGo" class="pri">Áp dụng</button><button id="msX">Đóng</button></div></dialog>
 <script type="module">
 import * as THREE from 'three';
@@ -69,7 +70,7 @@ import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
 import * as K from './js/character-kit.js?v=phys14';
 import * as FX from './js/fx-kit.js?v=toon1';
 import * as SKIT from './js/script-kit.js?v=ai13';
-import * as LKIT from './js/lang-kit.js?v=1';
+import * as LKIT from './js/lang-kit.js?v=3';
 import * as TKIT from './js/template-kit.js?v=3';
 import * as AK from './js/action-kit.js?v=ak3';
 import * as CMK from './js/clip-maker.js?v=cm7';
@@ -95,17 +96,18 @@ const DB=new Promise(r=>{try{const q=indexedDB.open('3dis-media',1);q.onupgraden
 const idb=async(mode,fn)=>{const db=await DB;if(!db)return null;return new Promise(res=>{const tx=db.transaction('m',mode),rq=fn(tx.objectStore('m'));tx.oncomplete=()=>res(rq&&rq.result);tx.onerror=tx.onabort=()=>res(null)})};
 
 /* Tài nguyên (ảnh / video / âm thanh / mô hình nhập từ máy + giọng đã tạo) chỉ sống trong phiên hiện tại: phiên mới hoặc tạo dự án mới → xóa sạch */
-async function resetRes(){await idb('readwrite',st=>st.clear());for(const m of media){try{URL.revokeObjectURL(murl[m.id])}catch{}delete murl[m.id]}media=[];lmodels=[];for(const k of Object.keys(PM))if(k.startsWith('loc:'))delete PM[k];CB=null;try{localStorage.removeItem(CBK)}catch{}}const probe=(k,u)=>new Promise(r=>{if(k==='img')return r(5);const m=document.createElement(k==='vid'?'video':'audio');m.preload='metadata';m.onloadedmetadata=()=>r(isFinite(m.duration)?m.duration:5);m.onerror=()=>r(5);m.src=u});
+async function resetRes(){await idb('readwrite',st=>st.clear());for(const m of media){try{URL.revokeObjectURL(murl[m.id])}catch{}delete murl[m.id]}media=[];lmodels=[];regSynth();for(const k of Object.keys(PM))if(k.startsWith('loc:'))delete PM[k];CB=null;try{localStorage.removeItem(CBK)}catch{}}const probe=(k,u)=>new Promise(r=>{if(k==='img')return r(5);const m=document.createElement(k==='vid'?'video':'audio');m.preload='metadata';m.onloadedmetadata=()=>r(isFinite(m.duration)?m.duration:5);m.onerror=()=>r(5);m.src=u});
 async function importFiles(fs){const out=[];for(const f of fs){const k=f.type.startsWith('image')?'img':f.type.startsWith('video')?'vid':f.type.startsWith('audio')?'aud':null;if(!k)continue;const id=uid();murl[id]=URL.createObjectURL(f);const rec={id,name:f.name,type:k,blob:f,mod:f.lastModified||Date.now(),dur:r2(await probe(k,murl[id]))};await idb('readwrite',s=>s.put(rec));media.push(rec);out.push(rec)}if((tab==='src'||tab==='audio')&&P)renderPanel();return out}
 const srcOf=it=>it.media?murl[it.media]:it.url;
 /* Điểm bắt đầu trong file âm thanh (it.off). Nếu vượt quá độ dài file (vd. giọng đã tạo lại ngắn hơn bản cũ sau khi tách cảnh) → coi như 0, kẻo thoại bị câm. */
 const offOf=it=>{const o=+it.off||0;if(o<=0)return 0;const m=it.media&&media.find(x=>x.id===it.media);return m&&m.dur>0&&o>=m.dur-.05?0:o};
 /* ---------- Thư viện GitHub (library/assets.json) → coi như nguồn media, id = 'lib:<id>' ---------- */
+function regSynth(){for(const d of LKIT.SOUNDS){if(media.some(m=>m.id===d.id))continue;media.push({id:d.id,name:d.name,type:'aud',lib:1,synth:1,cat:d.cat,dur:d.dur,mod:0,thumb:''});murl[d.id]=URL.createObjectURL(new Blob([LKIT.synthWav(d.id)],{type:'audio/wav'}))}}
 const LRAW=()=>'https://raw.githubusercontent.com/'+(localStorage.getItem('3dis.github.repo')||'nhothicam02-code/3d-animation-studio')+'/main/';
 async function loadLib(force){let idx=null,base='./';const ep=q=>q.split('/').map(encodeURIComponent).join('/');
  for(const b of force?[LRAW(),'./']:['./',LRAW()]){try{const r=await fetch(b+'library/assets.json?v='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&Array.isArray(j.items)){idx=j;base=b;break}}}catch{}}
  if(!idx)return -1;envLib=[];
- for(let i=media.length-1;i>=0;i--)if(media[i].lib){delete murl[media[i].id];media.splice(i,1)}
+ for(let i=media.length-1;i>=0;i--)if(media[i].lib&&!media[i].synth){delete murl[media[i].id];media.splice(i,1)}
  const T={image:'img',video:'vid',audio:'aud'};let n=0;
  for(const x of idx.items){if(x.kind==='model'&&x.path&&/^env-/.test(x.category||'')){const tp0=x.thumbPath||String(x.thumbnail||'').replace(/^\.\//,'');envLib.push({id:x.id,name:x.name,cat:x.category,path:x.path,ext:String(x.ext||x.path.split('.').pop()).toLowerCase(),thumb:tp0?base+ep(tp0):''});continue}const ty=T[x.kind];if(!ty||!x.path)continue;const id='lib:'+x.id;if(media.some(m=>m.id===id))continue;
   const tp=x.thumbPath||String(x.thumbnail||'').replace(/^\.\//,'');
@@ -1136,7 +1138,7 @@ const TABS=[['src','Nguồn'],['ai','🪄 Kịch bản AI'],['audio','Âm thanh'
 
 /* ---------- 🪄 Kịch bản AI: ý tưởng → JSON → cảnh (logic thuần ở js/script-kit.js) ---------- */
 const TPL_LANGS=Object.fromEntries(['ja','zh'].map(k=>[k,LKIT.LANGS[k]]));
-const AI=(()=>{let key='',model='';try{key=localStorage.getItem('3dis.ai.key')||'';model=localStorage.getItem('3dis.ai.model')||''}catch{}return{kind:'story',learnLang:'ja',ilang:'vi',level:'N5',tplId:'mau1',host:'',partner:'',parts:'0',rom:true,tr:true,split:false,full:true,doc:'',tplTitle:'',dlg:'auto',dlgjson:'',mode:'scenes',genre:'',humor:'0',theme:'',brief:'',animQ:'',n:'0',total:'0',json:'',briefAppend:true,replace:false,auto:true,key,model:model||'claude-sonnet-5-5',msg:'',busy:false}})();
+const AI=(()=>{let key='',model='';try{key=localStorage.getItem('3dis.ai.key')||'';model=localStorage.getItem('3dis.ai.model')||''}catch{}return{kind:'story',sfx:true,music:true,amb:'birds',learnLang:'ja',ilang:'vi',level:'N5',tplId:'mau1',host:'',partner:'',parts:'0',rom:true,tr:true,split:false,full:true,doc:'',tplTitle:'',dlg:'auto',dlgjson:'',mode:'scenes',genre:'',humor:'0',theme:'',brief:'',animQ:'',n:'0',total:'0',json:'',briefAppend:true,replace:false,auto:true,key,model:model||'claude-sonnet-5-5',msg:'',busy:false}})();
 /* 😀 Biểu cảm cho kịch bản AI: nhân vật Custom → dữ liệu Custom (doc.skin.id) → skin → danh sách biểu cảm. Nhân vật gốc / chưa gắn skin = không có. */
 const AIX={};let AIXL=false;
 async function aiExprLoad(only){try{const skins=await getSkins(),list=only||custom.map(c=>({id:'custom:'+c.id,custom:c}));
@@ -1147,7 +1149,7 @@ function aiExprInfo(){if(!AIXL)return '😀 Đang đọc biểu cảm của các
 const aiExprRefresh=()=>{const e=$('aiExprInfo');if(e)e.innerHTML=aiExprInfo()};
 const aiCat=()=>SKIT.buildCatalog({exprs:AIX,characters:manifest.characters,custom,animations:manifest.animations,fx:FX.FX,audio:media.filter(m=>m.lib&&m.type==='aud'),backgrounds:media.filter(m=>m.lib&&(m.cat==='bgimage'||m.cat==='bgvideo')&&(m.type==='img'||m.type==='vid'))});
 /* 📚 Thể loại "Học ngôn ngữ": prompt dạy ngôn ngữ đích theo trình độ; phụ đề song ngữ; mỗi nhân vật một giọng. */
-const aiLearn=()=>AI.kind==='lang'?{lang:AI.learnLang,ilang:AI.ilang,level:AI.level,tpl:AI.tplId,parts:parseInt(AI.parts)||0,host:AI.host,partner:AI.partner,rom:AI.rom,tr:AI.tr,split:AI.split,full:AI.full}:null;
+const aiLearn=()=>AI.kind==='lang'?{lang:AI.learnLang,ilang:AI.ilang,level:AI.level,tpl:AI.tplId,parts:parseInt(AI.parts)||0,host:AI.host,partner:AI.partner,rom:AI.rom,tr:AI.tr,split:AI.split,full:AI.full,sfx:AI.sfx,music:AI.music,amb:AI.amb}:null;
 const aiEst=()=>estDur;
 const aiFilm=()=>!aiLearn()&&AI.mode==='film';
 const aiOpts=()=>aiOpts0();
@@ -1197,6 +1199,8 @@ function aiLangPanel(){const Lc=LKIT.LANGS[AI.learnLang]||LKIT.LANGS.ja,T=LKIT.T
   +'<label>Mẫu video</label><select data-ai="tplId">'+Object.values(LKIT.TEMPLATES).map(m=>op(m.id,m.name,m.id===AI.tplId)).join('')+'</select><div class="hint" style="margin-top:4px">'+esc(T.desc)+'</div>'
   +'<div class="r">'+who('host',T.roles.host)+who('partner',T.roles.partner)+'</div>'
   +'<label>Hiện trên video</label>'+(Lc.rom?ck('rom','Phiên âm ('+Lc.rom+')'):'')+ck('tr','Nghĩa bằng ngôn ngữ hướng dẫn')+ck('split','Hai nhân vật hội thoại dùng hai giọng khác nhau')+ck('full','🎬 Thêm cảnh xem lại TOÀN BỘ hội thoại liền một mạch (trước phần ôn tập)')
+  +'<label>Âm thanh</label>'+ck('sfx','🔔 Tiếng hiệu ứng (chuyển phần, hiện ý mới, đếm ngược, đáp án)')+ck('music','🎵 Nhạc nền nhẹ để tập trung')
+  +'<label>🌿 Tiếng môi trường</label><select data-ai="amb">'+[['birds','Ngoài trời (gió nhẹ, chim hót)'],['rain','Mưa nhẹ'],['','Tắt']].map(o=>op(o[0],o[1],o[0]===AI.amb)).join('')+'</select>'
   +'<label>Chủ đề / danh sách từ vựng muốn dạy <span style="color:var(--muted);font-weight:400">· hoặc nhập từ file bên dưới</span></label><textarea data-ai="brief" rows="6" style="width:100%" placeholder="VD: gia đình — bố, mẹ, anh chị em, ông bà · hoặc dán cả danh sách từ / câu cần dạy…">'+esc(AI.brief)+'</textarea>'
   +'<button type="button" data-act="aibriefpick" class="pri" style="width:100%;margin-top:6px">📂 Nhập nội dung từ file…</button><input type="file" id="aiBriefFile" accept=".txt,.md,.markdown,.docx,.rtf,.html,.htm,.srt,.vtt,.csv,text/plain" multiple hidden><label class="chk" style="margin-top:6px"><input type="checkbox" data-ai="briefAppend"'+(AI.briefAppend?' checked':'')+'> Thêm vào cuối nội dung đang có (bỏ chọn = thay thế)</label>'
   +aiTail()}
@@ -1475,7 +1479,7 @@ $('panel').oninput=e=>{const el=e.target,d=el.dataset,s=sc();
  if(el.id==='aiBriefFile'){const fs=[...el.files];el.value='';aiBriefFiles(fs);return}
  if(d.ai!==undefined){AI[d.ai]=el.type==='checkbox'?el.checked:el.value;if(d.ai==='brief'){aiMnUpdate(el);aiChipsRefresh()}if(d.ai==='kind'||d.ai==='learnLang'||d.ai==='ilang'||d.ai==='tplId'||d.ai==='dlg'){if(d.ai==='learnLang'){const C=LKIT.LANGS[AI.learnLang];if(C&&!C.levels.some(l=>l[0]===AI.level))AI.level=C.levels[0][0]}renderPanel();return}
   if(d.ai==='mode'){if(AI.mode==='film'&&parseInt(AI.n)>0&&parseInt(AI.n)<SKIT.FILM_MIN)AI.n=String(SKIT.FILM_MIN);renderPanel();return}
-  if(d.ai==='brief'||d.ai==='animQ'||d.ai==='n'||d.ai==='total'||d.ai==='genre'||d.ai==='humor'||d.ai==='theme'||d.ai==='level'||d.ai==='parts'||d.ai==='host'||d.ai==='partner'||['rom','tr','split','full'].includes(d.ai))aiClipRefresh();return}
+  if(d.ai==='brief'||d.ai==='animQ'||d.ai==='n'||d.ai==='total'||d.ai==='genre'||d.ai==='humor'||d.ai==='theme'||d.ai==='level'||d.ai==='parts'||d.ai==='host'||d.ai==='partner'||['rom','tr','split','full','sfx','music','amb'].includes(d.ai))aiClipRefresh();return}
  if(el.id==='fi'){importFiles([...el.files]);el.value='';return}
  if(el.id==='fm'){importModels([...el.files]);el.value='';return}
  if(el.id==='ffl'){importFiles([...el.files]).then(r=>{const m=r.find(x=>x.type==='img'||x.type==='vid');if(m){const f=s.floor||(s.floor={mid:'',size:20,rep:1,rot:0});f.mid=m.id;touch();renderPanel();apply()}});el.value='';return}
@@ -1651,6 +1655,78 @@ async function autoVoiceAlign(){
  catch(e){say('Lỗi: '+e.message)}
  finally{AUTO=false;b.disabled=false;b.textContent=lb}}
 $('bAuto').onclick=autoVoiceAlign;
+/* ---------- 🔁 Đổi cả bài: nhân vật · giọng · bối cảnh cho nhiều cảnh một lần (mỗi lần “Áp dụng” = một bước Ctrl+Z) ---------- */
+const bKey=c=>((c.custom&&c.custom.id)||c.file||'')+'|'+(c.name||'');
+const bFold=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'d').toLowerCase().trim();
+const bGroup=n=>{const g=String(n||'').replace(/^[^\p{L}\p{N}]+/u,'').split(':')[0].replace(/\s*\d+(\.\d+)*\s*$/,'').trim();return g||'Khác'};
+function bScan(){const chars=new Map(),voices=new Map(),groups=new Map();
+ for(const s of P.scenes){const g=bGroup(s.name);groups.set(g,(groups.get(g)||0)+1);
+  for(const c of s.chars)if(!chars.has(bKey(c)))chars.set(bKey(c),c);
+  for(const tr of s.tracks)for(const it of tr.items){if(it.type!=='tts')continue;const c=s.chars.find(x=>x.id===it.ch),L=langOf(it),k=(c?bKey(c):'')+'#'+L;
+   let v=voices.get(k);if(!v)voices.set(k,v={key:k,name:c?c.name:'Không gắn nhân vật',lang:L,voice:voiceOf(it),rate:+it.rate||1,pitch:+it.pitch||1,n:0});v.n++}}
+ return{chars:[...chars].map(([key,c])=>({key,name:c.name,cid:c.custom?'custom:'+c.custom.id:'base:'+c.file})),voices:[...voices.values()],groups:[...groups]}}
+/* Đổi nhân vật ở MỌI cảnh: giữ id nên hành động, camera, thoại, keyframe còn nguyên; biểu cảm ghép lại theo TÊN giữa hai skin */
+function bSwap(oldKey,nu,oldEx,newEx){let n=0,miss=0,exact=0;
+ const file=nu.custom?nu.custom.base:nu.file;
+ for(const s of P.scenes)for(const c of s.chars){if(bKey(c)!==oldKey)continue;const was=c.name;n++;
+  c.file=file;c.name=nu.name;if(nu.custom)c.custom={id:nu.custom.id,dataPath:nu.custom.dataPath,name:nu.custom.name};else delete c.custom;
+  for(const tr of s.tracks)for(const it of tr.items){if(it.type==='dlg'&&it.who===was)it.who=nu.name;
+   if(it.type!=='expr'||it.ch!==c.id)continue;
+   const o=oldEx.find(e=>e.id===it.expr),name=it.exn||(o&&o.name)||'';if(name)it.exn=name;   /* nhớ tên gốc: đổi sang nhân vật khác rồi đổi lại vẫn đúng nét mặt */
+   const same=newEx.find(e=>name&&bFold(e.name)===bFold(name));
+   const m=same||newEx.find(e=>e.id===it.expr)||newEx.find(e=>/^(binh thuong|mac dinh|normal|neutral)$/.test(bFold(e.name)));
+   if(same)exact++;else miss++;if(m)it.expr=m.id}}
+ return{n,miss,exact}}
+function bVoice(key,voice,rate,pitch){let n=0;
+ for(const s of P.scenes)for(const tr of s.tracks)for(const it of tr.items){if(it.type!=='tts')continue;const c=s.chars.find(x=>x.id===it.ch);
+  if((c?bKey(c):'')+'#'+langOf(it)!==key)continue;it.voice=voice;it.rate=rate;it.pitch=pitch;n++}
+ return n}
+const BBG=['bg','bg2','bga','bgt','bgm','bgfit','bgz','bgx','bgy','floor','env'];
+function bScene(src,groups,bg,stage){let n=0;const clone=v=>v===undefined?undefined:JSON.parse(JSON.stringify(v));
+ for(const s of P.scenes){if(s===src||!groups.includes(bGroup(s.name)))continue;n++;
+  if(bg)for(const k of BBG){if(src[k]===undefined)delete s[k];else s[k]=clone(src[k])}
+  if(stage)for(const k of['props','lights'])s[k]=(clone(src[k])||[]).map(x=>({...x,id:uid()}))}
+ return n}
+async function bExprs(m){if(!m||!m.custom)return[];await aiExprLoad([m]);return AIX[m.id]||[]}
+function bRender(msg){const d=$('dBulk'),S=bScan(),cat=aiCat().chars,op=(v,x,s)=>'<option value="'+esc(v)+'"'+(s?' selected':'')+'>'+esc(x)+'</option>';
+ const vsel=v=>VOICES.map(([gl,ls])=>[gl,ls.filter(([id])=>vlang(id)===v.lang)]).filter(x=>x[1].length).map(([gl,ls])=>'<optgroup label="'+esc(gl)+'">'+ls.map(([id,nm])=>op(id,nm,id===v.voice)).join('')+'</optgroup>').join('');
+ const lname=c=>(LANGS.find(x=>x[0]===c)||[c,c])[1];
+ d.innerHTML='<h3>🔁 Đổi cả bài</h3><div class="hint">Mỗi nút áp dụng cho nhiều cảnh một lần. Sai thì bấm Ctrl+Z.</div>'
+ +(msg?'<div class="hint" style="color:#8bd650;margin-top:8px">'+esc(msg)+'</div>':'')
+ +'<h4>🧑 Nhân vật</h4>'+S.chars.map((c,i)=>'<div class="r" data-bc="'+i+'"><div style="align-self:center">'+esc(c.name)+' →</div><select>'+op('','— giữ nguyên —',true)+cat.filter(x=>x.id!==c.cid).map(x=>op(x.id,(x.custom?'✦ ':'')+x.name)).join('')+'</select></div>').join('')
+ +'<button class="pri" data-b="char">Đổi nhân vật ở mọi cảnh</button>'
+ +'<h4>🎙 Giọng đọc</h4>'+S.voices.map((v,i)=>'<div data-bv="'+i+'" style="margin-bottom:8px"><label>'+esc(v.name)+' · '+esc(lname(v.lang))+' ('+v.n+' câu)</label><select data-f="voice">'+vsel(v)+'</select><div class="r"><div><label>Tốc độ (1 = thường)</label><input type="number" data-f="rate" step="0.05" min="0.5" max="2" value="'+v.rate+'"></div><div><label>Cao độ (1 = thường)</label><input type="number" data-f="pitch" step="0.05" min="0.5" max="2" value="'+v.pitch+'"></div></div></div>').join('')
+ +(S.voices.length?'<button class="pri" data-b="voice">Áp dụng giọng</button>':'<div class="hint">Chưa có khối Giọng đọc.</div>')
+ +'<h4>🏞 Bối cảnh</h4><div class="hint">Lấy từ cảnh đang mở: <b>'+esc(sc().name)+'</b>. Hãy chỉnh cảnh này cho ưng trước, rồi chép sang các nhóm cảnh:</div>'
+ +S.groups.map(([g,n])=>'<label class="chk"><input type="checkbox" data-bg="'+esc(g)+'"> '+esc(g)+' ('+n+' cảnh)</label>').join('')
+ +'<label class="chk" style="margin-top:8px"><input type="checkbox" id="bBg" checked> Nền (ảnh / video / 360° / màu / sàn)</label><label class="chk"><input type="checkbox" id="bSt"> Đạo cụ và ánh sáng</label>'
+ +'<button class="pri" data-b="scene">Chép bối cảnh</button>'
+ +'<div class="r" style="margin-top:14px"><button data-b="close">Đóng</button></div>';
+ d._s=S}
+let bBusy=false;
+async function bClick(e){const b=e.target.closest('[data-b]');if(!b||bBusy)return;const d=$('dBulk'),S=d._s,act=b.dataset.b;if(act==='close')return d.close();
+ bBusy=true;try{let msg='';
+  if(act==='char'){const cat=aiCat().chars,plan=[];
+   for(const row of d.querySelectorAll('[data-bc]')){const to=row.querySelector('select').value;if(!to)continue;const c=S.chars[+row.dataset.bc],nu=cat.find(x=>x.id===to);
+    plan.push({c,nu,oldEx:await bExprs(cat.find(x=>x.id===c.cid)),newEx:await bExprs(nu)})}
+   if(!plan.length)msg='Chưa chọn nhân vật mới.';else{
+    /* đánh dấu trước rồi mới đổi → hoán đổi hai nhân vật cho nhau không bị đè */
+    plan.forEach((p,i)=>{for(const s of P.scenes)for(const c of s.chars)if(bKey(c)===p.c.key)c._b=i});
+    let n=0,miss=0,noex=[];
+    plan.forEach((p,i)=>{const tmp='~b'+i+'|'+p.c.name;for(const s of P.scenes)for(const c of s.chars)if(c._b===i){c.custom={id:'~b'+i,name:p.c.name};delete c._b}
+     const r=bSwap(tmp,p.nu,p.oldEx,p.newEx);n+=r.n;miss+=r.miss;if(!p.newEx.length&&p.oldEx.length)noex.push(p.nu.name)});
+    msg='✓ Đã đổi '+n+' lượt nhân vật.'+(noex.length?' '+noex.join(', ')+' chưa có skin nên không đổi được nét mặt.':miss?' '+miss+' khối biểu cảm không có tên trùng, đã dùng “Bình thường” nếu có.':'')+' Xem thử vài cảnh để kiểm tra dáng và camera.';
+    touch();renderAll();await loadScene()}}
+  if(act==='voice'){let n=0;for(const row of d.querySelectorAll('[data-bv]')){const v=S.voices[+row.dataset.bv],f=k=>row.querySelector('[data-f="'+k+'"]').value,voice=f('voice')||v.voice,rate=+f('rate')||1,pitch=+f('pitch')||1;
+    if(voice!==v.voice||rate!==v.rate||pitch!==v.pitch)n+=bVoice(v.key,voice,rate,pitch)}
+   msg=n?'✓ Đã đổi giọng '+n+' câu. Đóng bảng này rồi bấm “🎙 Tạo giọng & căn lại”.':'Chưa thay đổi gì.';if(n){touch();renderTL();renderPanel()}}
+  if(act==='scene'){const g=[...d.querySelectorAll('[data-bg]:checked')].map(x=>x.dataset.bg),bg=d.querySelector('#bBg').checked,st=d.querySelector('#bSt').checked;
+   if(!g.length||!(bg||st))msg='Hãy tích ít nhất một nhóm cảnh và một mục cần chép.';else{const n=bScene(sc(),g,bg,st);msg='✓ Đã chép bối cảnh sang '+n+' cảnh.';if(n){touch();renderAll();await loadScene()}}}
+  bRender(msg)}
+ catch(err){bRender('Lỗi: '+err.message)}
+ finally{bBusy=false}}
+$('bBulk').onclick=()=>{if(!P||AUTO||EXP||xRun)return;pause();bRender();$('dBulk').showModal();if(!AIXL)aiExprLoad()};
+$('dBulk').addEventListener('click',bClick);
 /* ---------- Hiệu ứng chữ (phụ đề / văn bản) + tên người nói ---------- */
 function subFxList(){return[['none','Không có'],['fade','Mờ dần vào / ra'],['up','Trượt lên + mờ'],['pop','Bật nảy'],['type','Gõ chữ']]}
 const dwho=it=>it.who&&it.nm!==false?it.who:'',subSlice=(s,n)=>{const a=[...String(s||'')];return a.slice(0,Math.max(1,Math.ceil(a.length*n))).join('')};
@@ -1920,6 +1996,6 @@ async function refreshLib(){
  }catch(e){say('Không làm mới được: '+e.message)}
  finally{b.disabled=false;b.textContent='↻ Làm mới thư viện'}}
 $('bRefresh').onclick=refreshLib;
-(async()=>{try{if(!sessionStorage.getItem('3dis.sess')){sessionStorage.setItem('3dis.sess','1');await idb('readwrite',st=>st.clear())}}catch{}const allRec=(await idb('readonly',s=>s.getAll()))||[];lmodels=allRec.filter(m=>m.type==='mdl');media=allRec.filter(m=>m.type!=='mdl');media.forEach(m=>murl[m.id]=URL.createObjectURL(m.blob));
+(async()=>{try{if(!sessionStorage.getItem('3dis.sess')){sessionStorage.setItem('3dis.sess','1');await idb('readwrite',st=>st.clear())}}catch{}const allRec=(await idb('readonly',s=>s.getAll()))||[];lmodels=allRec.filter(m=>m.type==='mdl');media=allRec.filter(m=>m.type!=='mdl');media.forEach(m=>murl[m.id]=URL.createObjectURL(m.blob));regSynth();
  for(const u of['./library/manifest.json','https://raw.githubusercontent.com/nhothicam02-code/3d-animation-studio/main/library/manifest.json']){try{const r=await fetch(u+'?v='+Date.now());if(r.ok){manifest=await r.json();manifest.animations=manifest.animations||[];manifest.characters=manifest.characters||{};break}}catch{}}try{const sr=await fetch('./library/sample-animations.json?v='+Date.now());if(sr.ok){const sa=await sr.json();for(const e of sa)if(!manifest.animations.some(x=>x.id===e.id))manifest.animations.push(e)}}catch{}try{const ci=await K.readJSON('characters/custom/index.json',null);if(ci&&Array.isArray(ci.characters))custom=sortCustom(ci.characters)}catch{}await loadLib();route();loadFromGit(true)})();
 </script></body></html>
