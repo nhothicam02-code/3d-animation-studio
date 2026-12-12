@@ -1627,9 +1627,9 @@ function realignScene(s){
  const fps=P.fmt.fps,fr=1/fps,sn=v=>Math.round(v*fps)/fps,up=v=>Math.ceil(v*fps-1e-6)/fps,rd=v=>Math.round(v*1e4)/1e4,T=[];
  for(const tr of s.tracks)for(const it of tr.items){if(it.type!=='tts'||!srcOf(it))continue;const m=it.media&&media.find(x=>x.id===it.media),d=m&&m.dur>0?m.dur/eff(it):+it.dur;if(d>0){const o=VOLD.get(it.id);T.push({it,os:o?o.s:(+it.start||0),od:o?o.d:(+it.dur||0),nd:up(d)})}}
  if(!T.length)return 0;
- T.sort((a,b)=>a.os-b.os);let pNe=null,pOe=0,pP=null;
+ const bySeq=T.every(x=>Number.isFinite(x.it.seq));T.sort((a,b)=>bySeq?a.it.seq-b.it.seq:a.os-b.os);let pNe=null,pOe=0,pP=null;
  /* nối tiếp (chừa khoảng nghỉ tối thiểu); thoại vốn chồng lên thoại trước thì giữ nguyên vị trí tương đối bên trong thoại trước */
- for(const x of T){const g=x.os-pOe;x.ns=pNe===null?sn(x.os):g<0&&pP&&pP.od>0?sn(Math.max(pP.ns,pP.ns+(x.os-pP.os)*pP.nd/pP.od)):sn(pNe+Math.max(AGAP,g));x.ne=rd(x.ns+x.nd);pNe=x.ne;pOe=x.os+x.od;pP=x}
+ for(const x of T){const g=x.os-pOe;x.ns=pNe===null?sn(x.os):g<0&&pP&&pP.od>0?sn(Math.max(pP.ns,pP.ns+(x.os-pP.os)*pP.nd/pP.od)):sn(pNe+Math.max(AGAP,g));if(bySeq&&pNe!==null&&x.ns<pNe+AGAP-1e-6)x.ns=sn(pNe+AGAP);x.ne=rd(x.ns+x.nd);pNe=x.ne;pOe=x.os+x.od;pP=x}
  const A=[],add=(o,n)=>{if(!A.length||o>=A[A.length-1][0]-1e-6)A.push([A.length?Math.max(o,A[A.length-1][0]):o,n])};   /* cho phép 2 mốc cùng thời điểm cũ (thoại nối sát nhau, không có khoảng nghỉ) = một bước nhảy, để khối bắt đầu đúng lúc lời bắt đầu */
  T.forEach((x,i)=>{add(x.os,x.ns);const nx=T[i+1];if(x.os+x.od<=(nx?nx.os:1e9)+1e-6)add(x.os+x.od,x.ne)});
  const f=(v,end)=>{const a=A[0],z=A[A.length-1];let lo=-1,hi=-1;A.forEach((m,i)=>{if(Math.abs(m[0]-v)<1e-6){if(lo<0)lo=i;hi=i}});
