@@ -2,12 +2,12 @@
  "id": "gqco9jvd8",
  "name": "iiii",
  "created": 1797007155596,
- "updated": 1797017000304,
+ "updated": 1797041963936,
  "scenes": [
   {
    "id": "uzj3uevd8",
    "name": "Cảnh 1",
-   "duration": 5.7,
+   "duration": 5.733333333333333,
    "bg": "#171923",
    "cam": null,
    "chars": [
@@ -205,7 +205,7 @@
        "pitch": 1,
        "vol": 1,
        "dur": 3.966666666666667,
-       "media": "ne9t0ukaz",
+       "media": "6jgsje7fr",
        "off": 0,
        "baked": {
         "rate": 1,
@@ -247,7 +247,7 @@
        "y": 88,
        "rot": 0,
        "opacity": 1,
-       "dur": 3.97
+       "dur": 3.9667
       }
      ]
     }
@@ -318,7 +318,7 @@
   {
    "id": "dql80e2ni",
    "name": "Cảnh 1 (phần 2)",
-   "duration": 9.83333,
+   "duration": 9.866666666666667,
    "bg": "#171923",
    "cam": null,
    "chars": [
@@ -332,8 +332,8 @@
       "name": "Sói xám cute"
      },
      "x": -2.17,
-     "z": 2.89,
-     "rot": -68.3,
+     "z": -0.07,
+     "rot": 39.3,
      "scale": 1,
      "opacity": 1,
      "y": 0,
@@ -535,7 +535,7 @@
        "fxi": 1,
        "tin": 0,
        "tout": 0,
-       "dur": 9.83333
+       "dur": 9.8333
       }
      ]
     },
@@ -572,7 +572,7 @@
        "pitch": 1,
        "vol": 1,
        "dur": 3.533333333333333,
-       "media": "1zqxcemnc",
+       "media": "3119r68gw",
        "off": 0,
        "baked": {
         "rate": 1,
@@ -614,7 +614,7 @@
        "y": 88,
        "rot": 0,
        "opacity": 1,
-       "dur": 3.63
+       "dur": 3.6333
       }
      ]
     }
@@ -681,9 +681,318 @@
    "bgm": "lib:lang-que-pastel-ben-san-khau-hoa-mxj5tskdyax"
   },
   {
+   "id": "d7uaat1p4",
+   "name": "Cảnh 1 (phần 2) (bản sao)",
+   "duration": 4.33333,
+   "bg": "#171923",
+   "cam": null,
+   "chars": [
+    {
+     "id": "lc2o6o1p5",
+     "file": "Soi_xam.character.json",
+     "name": "Sói xám cute",
+     "custom": {
+      "id": "soi-xam-cute-mxf6k1cw",
+      "dataPath": "characters/custom/soi-xam-cute-mxf6k1cw.json",
+      "name": "Sói xám cute"
+     },
+     "x": -2.17,
+     "z": 3.1,
+     "rot": -68.3,
+     "scale": 1,
+     "opacity": 1,
+     "y": 0,
+     "rx": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "clips": [
+      {
+       "id": "hfi6ao1p5",
+       "clip": "nghe-gat-dau",
+       "start": 0,
+       "dur": 4,
+       "loop": true
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "ojy5b31p5",
+     "name": "nền gạch",
+     "src": "lib",
+     "ref": "nen-mxj7j8z7lqm",
+     "cat": "env-ground",
+     "path": "library/assets/env-ground/nen-mxj7j8z7lqm.glb",
+     "ext": "glb",
+     "x": -0.05,
+     "y": -0.4,
+     "z": 1.46,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "sx": 0.908,
+     "sy": 0.908,
+     "sz": 0.908,
+     "lock": true,
+     "fixed": true,
+     "opacity": 1
+    },
+    {
+     "id": "h192v31p5",
+     "name": "nhà",
+     "src": "lib",
+     "ref": "nha-mxj7ltw88ed",
+     "cat": "env-building",
+     "path": "library/assets/env-building/nha-mxj7ltw88ed.glb",
+     "ext": "glb",
+     "x": -1.67,
+     "y": 0,
+     "z": 4.98,
+     "rx": 0,
+     "rot": 193.3,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "opacity": 1
+    },
+    {
+     "id": "nek72x1p5",
+     "name": "hàng rào",
+     "src": "lib",
+     "ref": "hangrao-mxj7mp6h0xo",
+     "cat": "env-prop",
+     "path": "library/assets/env-prop/hangrao-mxj7mp6h0xo.glb",
+     "ext": "glb",
+     "x": 1.16,
+     "y": 0,
+     "z": 1.28,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "sx": 6.518,
+     "sy": 6.518,
+     "sz": 6.518,
+     "lock": true,
+     "fixed": true,
+     "opacity": 1
+    },
+    {
+     "id": "gto4cf1p5",
+     "name": "cây",
+     "src": "lib",
+     "ref": "cay-mxj7klc54sn",
+     "cat": "env-tree",
+     "path": "library/assets/env-tree/cay-mxj7klc54sn.glb",
+     "ext": "glb",
+     "x": 1.2,
+     "y": 0,
+     "z": -1.5,
+     "rx": 0,
+     "rot": -53.8,
+     "rz": 0,
+     "sx": 2.305,
+     "sy": 2.305,
+     "sz": 2.305,
+     "lock": true,
+     "fixed": false,
+     "opacity": 1
+    }
+   ],
+   "tracks": [
+    {
+     "id": "q7kotu1p5",
+     "items": [
+      {
+       "id": "2iaxjo1p5",
+       "type": "cam",
+       "start": 0,
+       "target": "lc2o6o1p5",
+       "shot": "free",
+       "fp": [
+        -7.45869,
+        1.13984,
+        2.94747
+       ],
+       "fa": [
+        0.74591,
+        1.27208,
+        2.20532
+       ],
+       "ffov": 35,
+       "yaw": 0,
+       "hgt": 0,
+       "pin": 0,
+       "fov": 35,
+       "mv": "none",
+       "mva": 1,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "dur": 4.333333333333333
+      }
+     ]
+    },
+    {
+     "id": "k1cyi91p5",
+     "items": [
+      {
+       "id": "qb15by1p5",
+       "type": "expr",
+       "start": 0,
+       "ch": "lc2o6o1p5",
+       "expr": "ex-mxf0fp4jpya",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 4.2667
+      }
+     ]
+    },
+    {
+     "id": "arbv1s1p5",
+     "items": [
+      {
+       "id": "ru55wp1p5",
+       "type": "tts",
+       "start": 0,
+       "text": "Hỏi về gia đình",
+       "lang": "ja",
+       "voice": "edge:ja-JP-NanamiNeural",
+       "ch": "lc2o6o1p5",
+       "rate": 1,
+       "pitch": 1,
+       "vol": 1,
+       "dur": 3.533333333333333,
+       "media": "3119r68gw",
+       "off": 0,
+       "baked": {
+        "rate": 1,
+        "pitch": 1,
+        "eng": "edge",
+        "text": "今日は「家族」がメインテーマです。",
+        "voice": "edge:ja-JP-NanamiNeural"
+       }
+      }
+     ]
+    },
+    {
+     "id": "i2t88z1p5",
+     "items": [
+      {
+       "id": "htwf3s1p5",
+       "type": "dlg",
+       "start": 0,
+       "rx": 0,
+       "ry": 0,
+       "zi": 0,
+       "sx": 1,
+       "sy": 1,
+       "lock": true,
+       "nm": false,
+       "anim": "none",
+       "animd": 0.35,
+       "lang": "vi",
+       "voice": "",
+       "rate": 1,
+       "pitch": 1,
+       "vol": 1,
+       "who": "Nhân vật",
+       "font": "Be Vietnam Pro",
+       "text": "Hỏi về\ngia đình",
+       "size": 111,
+       "color": "#ffffff",
+       "x": 32.57,
+       "y": 50.7,
+       "rot": 0,
+       "opacity": 1,
+       "dur": 3.6333
+      }
+     ]
+    }
+   ],
+   "lights": [
+    {
+     "id": "dxv2kq1p5",
+     "name": "Môi trường 1",
+     "lt": "amb",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": -1.2,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 1.2,
+     "y": 3
+    },
+    {
+     "id": "1umcuy1p5",
+     "name": "Bán cầu 1",
+     "lt": "hemi",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": -1.2,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 2.2,
+     "color2": "#666070",
+     "y": 3
+    }
+   ],
+   "bgt": "pano",
+   "bg2": "#5b3fa8",
+   "bga": 135,
+   "bgfit": "cover",
+   "bgz": 100,
+   "bgx": 0,
+   "bgy": 0,
+   "camk": {
+    "id": "gwsr6hve6",
+    "name": "Camera",
+    "isCam": true,
+    "cpx": -1.085,
+    "cpy": 1.3,
+    "cpz": 4.24954,
+    "ctx": -1.085,
+    "cty": 0.9,
+    "ctz": 0,
+    "cfov": 35
+   },
+   "env": {
+    "preset": "river",
+    "layers": [],
+    "anchor": true,
+    "pbd": 0.2,
+    "rot": -87,
+    "pzoom": 0.5
+   },
+   "bgm": "lib:lang-que-pastel-ben-san-khau-hoa-mxj5tskdyax"
+  },
+  {
    "id": "bdwb8hja5",
    "name": "Cảnh 3",
-   "duration": 14.033333333333333,
+   "duration": 17.633333333333333,
    "bg": "#171923",
    "cam": null,
    "chars": [
@@ -723,6 +1032,13 @@
        "start": 0.7333333333333333,
        "dur": 2.0667,
        "loop": false
+      },
+      {
+       "id": "fclvr6hsl",
+       "clip": "noi-chuyen-nhe-nhang",
+       "start": 11,
+       "dur": 3.6667,
+       "loop": true
       }
      ]
     },
@@ -798,7 +1114,7 @@
        "fxi": 1,
        "tin": 0,
        "tout": 0,
-       "dur": 13.7
+       "dur": 14.2667
       }
      ]
     },
@@ -817,7 +1133,7 @@
        "pitch": 1.2,
        "vol": 1,
        "dur": 1.9,
-       "media": "scklohwtt",
+       "media": "pyh62n955",
        "off": 0,
        "baked": {
         "rate": 1,
@@ -839,7 +1155,7 @@
        "pitch": 1,
        "vol": 1,
        "dur": 1.9,
-       "media": "f051y95gk",
+       "media": "k8e8wf9vv",
        "off": 0,
        "baked": {
         "rate": 1,
@@ -861,7 +1177,7 @@
        "pitch": 1.2,
        "vol": 1,
        "dur": 3.1,
-       "media": "1r6gmzlp0",
+       "media": "h3xlsfaoj",
        "off": 0,
        "baked": {
         "rate": 1,
@@ -883,13 +1199,35 @@
        "pitch": 1,
        "vol": 1,
        "dur": 1.9,
-       "media": "r7l3r6dbp",
+       "media": "1x6xzbbcr",
        "off": 0,
        "baked": {
         "rate": 1,
         "pitch": 1,
         "eng": "edge",
         "text": "九人です。",
+        "voice": "edge:ja-JP-NanamiNeural"
+       }
+      },
+      {
+       "id": "i3bwces1k",
+       "type": "tts",
+       "start": 11,
+       "text": "そうですか。大家族ですね。",
+       "lang": "ja",
+       "voice": "edge:ja-JP-NanamiNeural",
+       "ch": "hlhnsyrbr",
+       "rate": 1,
+       "pitch": 1.2,
+       "vol": 1,
+       "dur": 3.7333333333333334,
+       "media": "3h5tllw7k",
+       "off": 0,
+       "baked": {
+        "rate": 1,
+        "pitch": 1.2,
+        "eng": "edge",
+        "text": "そうですか。大家族ですね。",
         "voice": "edge:ja-JP-NanamiNeural"
        }
       }
@@ -1008,11 +1346,41 @@
        "text": "九人です。",
        "size": 73,
        "color": "#ffffff",
-       "x": 56.38,
-       "y": 85.73,
+       "x": 55.67,
+       "y": 78.92,
        "rot": 0,
        "opacity": 1,
        "dur": 2.0333
+      },
+      {
+       "id": "sa3b87tu1",
+       "type": "dlg",
+       "start": 11,
+       "rx": 0,
+       "ry": 0,
+       "zi": 0,
+       "sx": 1,
+       "sy": 1,
+       "lock": true,
+       "nm": false,
+       "anim": "none",
+       "animd": 0.35,
+       "lang": "vi",
+       "voice": "",
+       "rate": 1,
+       "pitch": 1,
+       "vol": 1,
+       "who": "Nhân vật",
+       "font": "Be Vietnam Pro",
+       "text": "そうですか。大家族ですね。",
+       "size": 73,
+       "color": "#ffffff",
+       "x": 56.42,
+       "y": 80.58,
+       "rot": 0,
+       "opacity": 1,
+       "dur": 3.7333,
+       "italic": false
       }
      ]
     },
@@ -1130,10 +1498,39 @@
        "size": 55,
        "color": "#ffffff",
        "x": 56.49,
-       "y": 99.46,
+       "y": 93.89,
        "rot": 0,
        "opacity": 1,
        "dur": 2.0667
+      },
+      {
+       "id": "eqto0zvjl",
+       "type": "dlg",
+       "start": 11,
+       "rx": 0,
+       "ry": 0,
+       "zi": 0,
+       "sx": 1,
+       "sy": 1,
+       "lock": true,
+       "nm": false,
+       "anim": "none",
+       "animd": 0.35,
+       "lang": "vi",
+       "voice": "",
+       "rate": 1,
+       "pitch": 0.5,
+       "vol": 1,
+       "who": "Nhân vật",
+       "font": "Be Vietnam Pro",
+       "text": "Sou desu ka. Daikazoku desu ne.",
+       "size": 55,
+       "color": "#ffffff",
+       "x": 56.49,
+       "y": 93.4,
+       "rot": 0,
+       "opacity": 1,
+       "dur": 3.7667
       }
      ]
     },
@@ -1196,6 +1593,19 @@
        "mamp": 0.5,
        "blink": true,
        "dur": 1.5
+      },
+      {
+       "id": "d2vg5c96s",
+       "type": "expr",
+       "start": 11,
+       "ch": "hlhnsyrbr",
+       "expr": "ex-mxf1gttppsp",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 1.8
       }
      ]
     }
