@@ -353,12 +353,15 @@ async function apply(){if(!P)return;const s=sc(),tt=Math.floor(t*P.fmt.fps+1e-6)
  let b=null;for(const tr of s.tracks)for(const x of tr.items)if(x.type==='bg'&&tt>=x.start&&tt<x.start+x.dur)b=x;tscene.background=null;bgApply();exprApply(s,tt);fxStep(s,tt)}
 
 /* ---------- Lớp 2D trong khung (text, ảnh, video) ---------- */
+/* Hộp thoại: mặc định nền đen mờ; nếu có pw / ph / pbg / pbd thì là PANEL (khung cố định theo % khung hình, nền + viền màu, chữ căn giữa) */
+const dlgPanel=it=>!!(it.pw||it.ph||it.pbg||it.pbd);
+const dlgBox=it=>dlgPanel(it)?'background:'+(it.pbg||'#000a')+';border-radius:'+(it.prad??14)+'px;'+(it.pbd?'border:calc(3px*var(--k)) solid '+it.pbd+';':'')+(it.pw?'width:'+it.pw+'%;max-width:none;':'')+(it.ph?'height:'+it.ph+'%;':'')+'box-sizing:border-box;display:flex;align-items:center;justify-content:center;white-space:pre;padding:0 .4em;box-shadow:0 calc(4px*var(--k)) calc(14px*var(--k)) #0006;':'background:#000a;padding:.4em .8em;border-radius:8px;';
 function renderOv(){if(!P)return;const s=sc(),on={};
  for(const tr of s.tracks)for(const it of tr.items){if(!V2.includes(it.type))continue;const isS=sel&&sel.id===it.id,act=t>=it.start&&t<it.start+it.dur;if(!act&&!(isS&&!playing))continue;on[it.id]=1;
   let el=OV[it.id];if(!el){el=OV[it.id]=document.createElement('div');el.dataset.id=it.id;el.innerHTML=it.type==='img'?'<img draggable="false">':it.type==='vid'?'<video muted playsinline></video>':'<span></span>';$('ovl').appendChild(el)}
   const tx=it.type==='txt'||it.type==='dlg';el.className='o2'+(tx?' tx':'')+(isS?' sel':'');
   const fx=act&&tx?subFx(it,t):{a:1,dy:0,sc:1,n:1};let css='left:'+it.x+'%;top:'+it.y+'%;transform:translate(-50%,-50%) translateY(calc('+r2(fx.dy*(+it.size||40))+'px*var(--k))) rotateX('+(it.rx||0)+'deg) rotateY('+(it.ry||0)+'deg) rotateZ('+(it.rot||0)+'deg) scale('+(it.sx??1)*fx.sc+','+(it.sy??1)*fx.sc+');z-index:'+(it.zi||0)+';opacity:'+(it.opacity??1)*(act?1:.35)*fx.a+';';
-  css+=tx?'font-size:calc('+(+it.size||40)+'px*var(--k));color:'+it.color+";font-family:'"+(it.font||'Be Vietnam Pro')+"',sans-serif;font-weight:"+(it.bold?800:400)+';font-style:'+(it.italic?'italic':'normal')+';'+(it.type==='dlg'?'background:#000a;padding:.4em .8em;border-radius:8px;':''):'width:'+it.w+'%;';
+  css+=tx?'font-size:calc('+(+it.size||40)+'px*var(--k));color:'+it.color+";font-family:'"+(it.font||'Be Vietnam Pro')+"',sans-serif;font-weight:"+(it.bold?800:400)+';font-style:'+(it.italic?'italic':'normal')+';'+(it.type==='dlg'?dlgBox(it):''):'width:'+it.w+'%;';
   if(el._c!==css){el.style.cssText=css;el._c=css}
   const vt=fx.n<1?subSlice(it.text,fx.n):it.text,wh=it.type==='dlg'?dwho(it):'',k=wh+'|'+vt;if(tx&&el._k!==k){el._k=k;el.firstChild.innerHTML=(wh?'<b>'+esc(wh)+':</b> ':'')+esc(vt)}
   if(it.type==='img'||it.type==='vid'){const m=el.firstChild,u=srcOf(it)||'';if(m._s!==u){m._s=u;u?m.src=u:m.removeAttribute('src')}
@@ -1828,7 +1831,7 @@ async function compose(c,s,tt,W,H){
   else{const sz=+it.size||40,wh=it.type==='dlg'?dwho(it):'',vt=fx.n<1?subSlice(it.text,fx.n):it.text,txt=wh?wh+': '+vt:vt;c.font=(it.italic?'italic ':'')+(it.bold?800:400)+' '+sz+'px "'+(it.font||'Be Vietnam Pro')+'",sans-serif';c.fillStyle=it.color;c.textAlign='center';c.textBaseline='middle';
    const ln=[];for(const p of String(txt).split('\n')){let l='';for(const w of p.split(' ')){const q=l?l+' '+w:w;if(l&&c.measureText(q).width>W*.92){ln.push(l);l=w}else l=q}ln.push(l)}
    const lh=sz*1.25,top=-ln.length*lh/2;
-   if(it.type==='dlg'){const mw=Math.max(...ln.map(l=>c.measureText(l).width))+sz*1.6;c.fillStyle='#000a';c.beginPath();c.roundRect(-mw/2,top-sz*.4,mw,ln.length*lh+sz*.8,8);c.fill();c.fillStyle=it.color}
+   if(it.type==='dlg'){if(dlgPanel(it)){const pw=it.pw?W*it.pw/100:Math.max(...ln.map(l=>c.measureText(l).width))+sz*.8,ph=it.ph?H*it.ph/100:ln.length*lh+sz*.8;c.shadowColor='#0006';c.shadowBlur=14;c.shadowOffsetY=4;c.fillStyle=it.pbg||'#000a';c.beginPath();c.roundRect(-pw/2,-ph/2,pw,ph,it.prad??14);c.fill();c.shadowColor='transparent';if(it.pbd){c.lineWidth=3;c.strokeStyle=it.pbd;c.stroke()}c.fillStyle=it.color}else{const mw=Math.max(...ln.map(l=>c.measureText(l).width))+sz*1.6;c.fillStyle='#000a';c.beginPath();c.roundRect(-mw/2,top-sz*.4,mw,ln.length*lh+sz*.8,8);c.fill();c.fillStyle=it.color}}
    c.shadowColor='#0008';c.shadowBlur=8;c.shadowOffsetY=2;ln.forEach((l,i)=>c.fillText(l,0,top+lh*(i+.5)))}
   c.restore()}}
 async function mixAudio(SR,total,sceneDur){const oc=new OfflineAudioContext(2,Math.ceil(total*SR),SR);let n=0,off=0;
