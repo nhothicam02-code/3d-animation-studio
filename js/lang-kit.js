@@ -470,9 +470,20 @@ TEMPLATES.mau1 = {
   Lời chào mở đầu → chủ đề hôm nay → lặp lại cho từng PHẦN [tiêu đề phần → hội thoại A/B → các ghi chú ngôn ngữ (phân tích nghĩa từng từ → giải thích) cho từng câu / cụm quan trọng của hội thoại] → ôn tập (bảng từ vựng · bảng câu hay dùng · câu đố nhanh) → lời kết.
 
 QUY TẮC NỘI DUNG:
-- ${parts}; mỗi phần một chủ đề nhỏ, phần sau khó hơn một chút. Ý TƯỞNG là danh sách từ / câu thì MỌI mục phải xuất hiện trong hội thoại hoặc ghi chú, gom các mục cùng nhóm vào một phần; là chủ đề thì tự chọn những gì người học cần nhất.
-- "title" của mỗi phần là đối tượng L: "t" là tiêu đề ngắn bằng ${L.name} (≤ 40 ký tự), BẮT ĐẦU bằng số phần đúng cách nói của ${L.name} (vd "Part 1: …", "パート1：…"); "rom" cũng bắt đầu bằng số phần; "tr" là nghĩa ${I.name}, bắt đầu bằng số phần theo ${I.name} (vd "Phần 1: …"). Studio hiện và ĐỌC "t" bằng giọng ${L.name}.
-- "dialogue": 4–6 câu mỗi phần, luân phiên A rồi B (A nói câu đầu), ngắn, tự nhiên như người bản xứ nói, mỗi câu MỘT ý, đúng trình độ; cụm trọng tâm của phần phải nằm trong hội thoại.
+- ${parts}; mỗi phần một chủ đề nhỏ, phần sau khó hơn một chút, và là đoạn TIẾP THEO của cùng một câu chuyện. Ý TƯỞNG chỉ có chủ đề thì tự chọn những gì người học cần nhất.
+- TỪ VỰNG BẮT BUỘC: nếu Ý TƯỞNG có kèm danh sách từ vựng / câu thì MỌI mục phải được nhân vật NÓI trong \"dialogue\" (chỉ nhắc trong ghi chú hay ôn tập là KHÔNG ĐẠT).
+  • Trước khi viết thoại, chia các mục vào từng phần theo cốt truyện; dùng tự nhiên, không đọc liệt kê.
+  • Danh sách dài thì tăng số câu (tối đa 8 câu mỗi phần, vẫn là số chẵn) hoặc thêm phần nếu số phần chưa cố định; không được bỏ mục nào.
+  • Mục trong danh sách vẫn phải dùng dù vượt trình độ; các câu xung quanh giữ đúng trình độ.
+  • Ghi đủ từng mục vào \"must\": \"w\" = mục đúng như trong danh sách, \"t\" = đúng chuỗi ${L.name} xuất hiện trong câu thoại (kể cả khi đã chia động từ / đổi dạng). Không có danh sách thì \"must\": [].
+- CỐT TRUYỆN LIỀN MẠCH: hội thoại của TẤT CẢ các phần ghép lại theo thứ tự phải thành MỘT bộ phim giao tiếp hoàn chỉnh. Viết \"story\" TRƯỚC (2–4 câu ${I.name}: A và B là ai, đang ở đâu, chuyện gì xảy ra ở từng phần, kết thúc ra sao), rồi viết hội thoại bám đúng cốt truyện đó.
+  • Từ đầu đến cuối vẫn là hai người đó, giữ nguyên tên, thông tin cá nhân và mức độ thân mật đã nói.
+  • Chỉ phần 1 có chào hỏi mở đầu / làm quen; chỉ phần cuối có lời chia tay, kết chuyện.
+  • Câu đầu mỗi phần (từ phần 2) phải nối tiếp tự nhiên từ câu cuối phần trước, chuyển ý bằng lời thoại (nhắc lại điều vừa biết, hỏi tiếp, rủ làm việc tiếp theo); KHÔNG chào lại, không hỏi lại điều đã biết.
+  • Bối cảnh chỉ có hai người đứng nói chuyện một chỗ: chọn tình huống hợp với điều đó, việc ở nơi khác hay lúc khác thì để nhân vật kể lại hoặc hẹn.
+  • \"intro.theme\" giới thiệu luôn tình huống của câu chuyện.
+- \"title\" của mỗi phần là đối tượng L: "t" là tiêu đề ngắn bằng ${L.name} (≤ 40 ký tự), BẮT ĐẦU bằng số phần đúng cách nói của ${L.name} (vd "Part 1: …", "パート1：…"); "rom" cũng bắt đầu bằng số phần; "tr" là nghĩa ${I.name}, bắt đầu bằng số phần theo ${I.name} (vd "Phần 1: …"). Studio hiện và ĐỌC "t" bằng giọng ${L.name}.
+- "dialogue": 4 hoặc 6 câu mỗi phần (số chẵn, để B nói câu cuối), luân phiên A rồi B (A nói câu đầu), ngắn, tự nhiên như người bản xứ nói, mỗi câu MỘT ý, đúng trình độ; cụm trọng tâm của phần phải nằm trong hội thoại.
 - "notes": 2–4 ghi chú mỗi phần; mỗi ghi chú giải thích MỘT câu / cụm lấy từ hội thoại ("phrase"): nghĩa, cách dùng, cách đọc, chữ / từ ghép nên, mẹo nhớ, khác biệt văn hóa. Mỗi ghi chú có 2–4 "blocks".
   • "words": phân tích "phrase" thành 2–7 từ / cụm theo ĐÚNG thứ tự trong câu, ghép lại phải đủ cả câu (bỏ dấu câu). Mỗi mục: "t" là từ ${L.name}, ${L.rom ? '"rom" là phiên âm của từ đó, ' : ''}"tr" là nghĩa hoặc vai trò ngữ pháp bằng ${I.name}, thật ngắn (≤ 20 ký tự, vd "tôi", "trợ từ chủ đề"), KHÔNG chứa chữ ${L.name}. Studio tự đọc từng từ kèm nghĩa và hiện thành hàng cột — KHÔNG lặp lại việc phân tích này trong "say".
   • Studio tự đọc "phrase" 2 lần ở đầu ghi chú và tự đọc lại nó ở đầu khối 1 — KHÔNG chép lại "phrase" trong "say" của khối 1; khối 1 bắt đầu thẳng bằng lời giảng (vd "nghĩa là…").
@@ -485,6 +496,8 @@ QUY TẮC NỘI DUNG:
     const l = `{ "t": "<${L.name}>", "rom": "${L.rom ? '<' + L.rom + '>' : ''}", "tr": "<nghĩa ${I.name}>"${L.ttsRule ? ', "r": "<tuỳ chọn>"' : ''} }`;
     return `{
   "title": "<tên bài học, bằng ${I.name}>",
+  "story": "<cốt truyện xuyên suốt, bằng ${I.name}>",
+  "must": [ { "w": "<mục trong danh sách>", "t": "<dạng ${L.name} có trong hội thoại>" } ],
   "intro": { "greet": ${l}, "theme": ${l} },
   "parts": [
     {
@@ -541,6 +554,9 @@ QUY TẮC NỘI DUNG:
     const allNotes = c.parts.flatMap(p => p.notes), noW = allNotes.filter(n => !n.words.length).length, longW = allNotes.filter(n => n.words.length > 7).length;
     if (noW) W.push(noW + ' ghi chú thiếu phân tích từ ("words") nên không có hàng nghĩa từng từ.');
     if (longW) W.push(longW + ' ghi chú có hơn 7 từ trong "words" — chỉ hiện 7 từ đầu.');
+    const key = v => S(v).toLowerCase().replace(/[\s\p{P}]/gu, ''), said = c.parts.flatMap(p => p.dialogue).map(l => key(l.t));
+    const missing = arr(raw.must).filter(m => { const k = key(m && m.t); return !k || !said.some(x => x.includes(k)); }).map(m => S(m && (m.w || m.t))).filter(Boolean);
+    if (missing.length) W.push(missing.length + ' từ trong danh sách CHƯA có trong hội thoại: ' + missing.join(', ') + ' — nên yêu cầu AI viết lại.');
     if (badScript) W.push(badScript + ' câu không phải ' + L.name + ' (không có ký tự ' + L.native + ') — nên yêu cầu AI viết lại.');
     if (noRom) W.push(noRom + ' câu thiếu phiên âm ("rom") nên lớp chữ phiên âm bị bỏ ở các câu đó.');
     if (noTr) W.push(noTr + ' câu thiếu nghĩa ("tr") nên lớp chữ nghĩa bị bỏ ở các câu đó.');
@@ -764,7 +780,7 @@ MỖI ĐỐI TƯỢNG L (một câu / cụm / từ) gồm:
 
 ${T.rules(learn, L, I)}
 
-TỰ KIỂM TRA TRƯỚC KHI TRẢ LỜI: (1) mọi mục trong Ý TƯỞNG đã được dạy? (2) mọi "t" đều 100% ${L.name} và đúng trình độ ${lvl}? (3) ${L.rom ? 'mọi "t" đều có "rom" đúng hệ ' + L.rom + '? (4) ' : ''}mọi câu đều có "tr"? (${L.rom ? 5 : 4}) mỗi ghi chú có "blocks" và khối 1 không chép lại "phrase"? Thiếu mục nào thì sửa rồi mới trả.
+TỰ KIỂM TRA TRƯỚC KHI TRẢ LỜI: (1) mọi mục trong Ý TƯỞNG đã được dạy, và nếu có danh sách từ vựng thì từng mục đều nằm trong hội thoại? (2) mọi "t" đều 100% ${L.name} và đúng trình độ ${lvl}? (3) ${L.rom ? 'mọi "t" đều có "rom" đúng hệ ' + L.rom + '? (4) ' : ''}mọi câu đều có "tr"? (${L.rom ? 5 : 4}) mỗi ghi chú có "blocks" và khối 1 không chép lại "phrase"? Thiếu mục nào thì sửa rồi mới trả.
 Chỉ trả về MỘT khối JSON hợp lệ theo mẫu, không giải thích thêm.
 
 MẪU JSON:
