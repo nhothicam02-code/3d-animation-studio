@@ -1,0 +1,596 @@
+/* Thể loại HỌC NGÔN NGỮ theo MẪU VIDEO.
+   Luồng: buildPrompt(brief, learn) → AI chỉ viết NỘI DUNG bài học (JSON) → normalize(raw, cat, ctx) → Studio dựng cảnh đúng mẫu
+   (sân khấu, nhân vật, camera, biểu cảm, chữ nhiều lớp, giọng đọc). AI không phải chọn clip / nền / camera nên prompt rất nhẹ.
+   Thêm ngôn ngữ  = thêm 1 mục vào LANGS (+ 1 mục vào UI nếu dùng làm ngôn ngữ hướng dẫn).
+   Thêm mẫu video = thêm 1 mục vào TEMPLATES (stages · cast · rules · schema · build) — xem mau1 ở cuối file.
+   Phần thuần (không đụng DOM / three), kiểm thử được bằng node. */
+
+const r2 = v => Math.round(v * 100) / 100;
+const num = (v, d) => (Number.isFinite(+v) && v !== null && v !== '' ? +v : d);
+const S = v => String(v ?? '').replace(/\s*\n\s*/g, ' ').trim();
+export const fold = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase().trim();
+function findBy(list, q) {   // id → tên đúng → tên chứa (không dấu)
+  if (q === undefined || q === null || q === '') return null;
+  const s = String(q), f = fold(s);
+  return list.find(x => x.id === s) || list.find(x => fold(x.name) === f) || list.find(x => fold(x.name).includes(f) || (f.length > 3 && f.includes(fold(x.name)))) || null;
+}
+const CJK = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/;
+
+/* ================= 1 · NGÔN NGỮ ================= */
+/* rom = tên hệ phiên âm ('' = không có lớp phiên âm) · romRule = luật ghi trong prompt · ttsRule = (tuỳ chọn) trường "r": cách đọc cho giọng máy
+   spc = ước lượng giây / ký tự khi đọc · voices = [nữ, nam] (Edge TTS) · script = nhận diện chữ viết để cảnh báo AI viết sai ngôn ngữ */
+export const LANGS = {
+  ja: {
+    code: 'ja', name: 'tiếng Nhật', label: '🇯🇵 Tiếng Nhật', native: '日本語', spc: .19, script: /[\u3040-\u30ff\u4e00-\u9fff]/,
+    voices: ['edge:ja-JP-NanamiNeural', 'edge:ja-JP-KeitaNeural'],
+    rom: 'romaji', romRule: 'phiên âm Hepburn của cả câu (trợ từ は đọc "wa", を đọc "o", へ đọc "e"; viết hoa chữ đầu câu; giữ dấu câu)',
+    ttsRule: 'cả câu viết lại bằng hiragana CHỈ khi có chữ Hán dễ bị giọng đọc máy đọc sai (vd 何人 → なんにん, 今日 → きょう, 大人 → おとな, số + 人 / 日 / 月); không cần thì BỎ trường này',
+    levels: [["N5", "N5 — mới bắt đầu"], ["N4", "N4 — sơ cấp"], ["N3", "N3 — trung cấp"], ["N2", "N2 — trung cao cấp"], ["N1", "N1 — cao cấp"]], level: {
+      N5: "JLPT N5 (~800 từ cơ bản): chỉ thể lịch sự です・ます; mẫu câu: は / が / を / に / で / の / も / と / へ, ～です, ～ます, ～ません, ～ましょう, ～ませんか, ～てください, ～たいです, ～がほしいです, ～が好きです, tính từ い / な, số đếm, giờ giấc, ngày tháng. Mỗi câu MỘT ý, ≤ ~15 ký tự. Chỉ dùng kanji N5 quen thuộc (私, 人, 日, 水, 学生, 先生, 今, 何…), còn lại viết hiragana. KHÔNG dùng kính ngữ phức tạp, thể điều kiện, bị động, sai khiến.",
+      N4: "JLPT N4 (~1500 từ): thể lịch sự là chính; thể て (～ている, ～てから, ～てもいいです, ～てはいけません), thể ない, thể từ điển (～ことができる, ～つもり), ～たら, ～ので, ～でしょう, so sánh, ～ようにする; thể thân mật chỉ giữa bạn bè. Câu ≤ ~25 ký tự; kanji N4 trở xuống.",
+      N3: "JLPT N3 (~3700 từ): thể thân mật và lịch sự đúng ngữ cảnh; bị động, sai khiến, ～ようだ / ～そうだ / ～らしい, ～ば, ～ても, ～ために, ～わけ, ～ことになる, kính ngữ cơ bản (いらっしゃる, 召し上がる, お～ください). Câu có thể có 2 mệnh đề.",
+      N2: "JLPT N2 (~6000 từ): văn nói tự nhiên của người bản xứ (ngắn gọn, rút gọn, ～ちゃう, ～んだ), kính ngữ / khiêm nhường đầy đủ trong tình huống công việc, từ ghép Hán Nhật, ～につき, ～に違いない, ～わけにはいかない.",
+      N1: "JLPT N1 (~10000 từ): tiếng Nhật tự nhiên không hạn chế ngữ pháp — thành ngữ, từ trang trọng, sắc thái ngầm, ～ざるを得ない, ～ともなると, cả văn nói đời thường lẫn công sở / báo chí.",
+    }, culture: "Văn hóa: cúi chào (お辞儀) khi chào hỏi / cảm ơn / xin lỗi nếu có clip phù hợp; gọi nhau bằng họ + さん (trẻ em ちゃん / くん); ưu tiên tình huống thật như quán ăn, cửa hàng tiện lợi, ga tàu, văn phòng, trường học.",
+  },
+  zh: {
+    code: 'zh', name: 'tiếng Trung', label: '🇨🇳 Tiếng Trung', native: '中文', spc: .22, script: /[\u4e00-\u9fff]/, not: /[\u3040-\u30ff]/,
+    voices: ['edge:zh-CN-XiaoxiaoNeural', 'edge:zh-CN-YunxiNeural'],
+    rom: 'pinyin', romRule: 'pinyin CÓ DẤU THANH của cả câu, viết liền các âm tiết trong cùng một từ, tách giữa các từ, viết hoa chữ đầu câu / tên riêng, giữ dấu câu (biến điệu 不 / 一 ghi theo cách đọc thực tế)',
+    levels: [["HSK1", "HSK 1 — mới bắt đầu"], ["HSK2", "HSK 2 — sơ cấp"], ["HSK3", "HSK 3 — sơ trung cấp"], ["HSK4", "HSK 4 — trung cấp"], ["HSK5", "HSK 5 — trung cao cấp"], ["HSK6", "HSK 6 — cao cấp"]], level: {
+      HSK1: "HSK 1 (~150 từ cơ bản): chỉ dùng từ và mẫu câu nhập môn — 我 / 你 / 他, 是, 有, 没有, 不, 吗, 呢, 的, 很, 也, 都, 在, 想, 要, 去, 来, 喜欢, 叫, 什么, 谁, 哪儿, 几, 多少钱, số đếm, giờ giấc, ngày tháng, lượng từ cơ bản (个, 口). Mỗi câu MỘT ý, ≤ ~10 chữ. KHÔNG dùng 把 / 被, bổ ngữ, câu phức, thành ngữ.",
+      HSK2: "HSK 2 (~300 từ): thêm 了 (hoàn thành), 过, 在 / 正在 + động từ, 要…了, 比, 一起, 还, 吧, 可以 / 会 / 能, 因为…所以…, 一下, 得 + bổ ngữ trạng thái đơn giản, 从…到…, 离, 给, hỏi đường cơ bản. Câu ≤ ~15 chữ; chưa dùng 把 / 被.",
+      HSK3: "HSK 3 (~600 từ): 把 cơ bản, 被, 虽然…但是…, 如果…就…, 一边…一边…, 越来越, 先…然后…, bổ ngữ kết quả (完 / 好 / 到 / 见) và bổ ngữ xu hướng (上来 / 下去), 才 / 就, 刚, 对…感兴趣, 为了, 或者 / 还是. Câu có thể có 2 mệnh đề, ≤ ~25 chữ.",
+      HSK4: "HSK 4 (~1200 từ): 把 / 被 thành thạo, 不但…而且…, 除了…以外, 只要…就…, 只有…才…, 即使…也…, 既然…就…, 尽管…还是…, 关于 / 对于, 难道, 其实 / 竟然, bổ ngữ khả năng (听得懂 / 看不见), 连…都…; văn nói tự nhiên và vài thành ngữ phổ biến.",
+      HSK5: "HSK 5 (~2500 từ): cả khẩu ngữ lẫn 书面语 tự nhiên, 与其…不如…, 无论…都…, 否则, 何况, 反而, 居然, 未必, 以至于, 即便, 难免, thành ngữ quen thuộc (四字成语), tình huống công việc (邮件, 会议, 谈判) và đời sống phức tạp hơn.",
+      HSK6: "HSK 6 (~5000 từ): tiếng Trung tự nhiên không hạn chế ngữ pháp — 成语, 书面语 / văn báo chí, 之所以…是因为…, 固然, 乃至, 以便, 何尝, 莫非, từ trang trọng, sắc thái ngầm; cả khẩu ngữ đời thường (儿化, 嘛, 呗) lẫn văn bản công sở.",
+    }, culture: "Văn hóa: chào hỏi 你好 / 您好 (người lớn tuổi, cấp trên dùng 您); gọi nhau bằng họ + chức danh (王老师, 李经理) hoặc 小 / 老 + họ giữa người quen; ưu tiên tình huống thật ở Trung Quốc đại lục như quán ăn / quán trà sữa, chợ và siêu thị, thanh toán bằng WeChat Pay / Alipay, tàu điện ngầm và tàu cao tốc (高铁), trường học, văn phòng, bệnh viện; dùng 请 / 谢谢 / 不客气 / 麻烦你 đúng chỗ; giọng Phổ thông (普通话).",
+  },
+  en: {
+    code: 'en', name: 'tiếng Anh', label: '🇬🇧 Tiếng Anh', native: 'English', spc: .075, script: /[A-Za-z]/,
+    voices: ['edge:en-US-AriaNeural', 'edge:en-US-GuyNeural'], rom: '', romRule: '',
+    levels: [['A1', 'A1 — mới bắt đầu'], ['A2', 'A2 — sơ cấp'], ['B1', 'B1 — trung cấp'], ['B2', 'B2 — trung cao cấp'], ['C1', 'C1 — cao cấp']],
+    level: {
+      A1: 'CEFR A1 (~500 từ cơ bản): hiện tại đơn, be / have, câu hỏi Wh- đơn giản, can / want to / would like, this / that, số đếm, giờ giấc. Mỗi câu MỘT ý, ≤ ~8 từ. KHÔNG dùng thì hoàn thành, bị động, câu điều kiện, phrasal verb khó.',
+      A2: 'CEFR A2 (~1000 từ): quá khứ đơn, hiện tại tiếp diễn, be going to, so sánh hơn / nhất, have to / should, some / any, much / many, phrasal verb thông dụng (get up, look for). Câu ≤ ~12 từ.',
+      B1: 'CEFR B1 (~2000 từ): hiện tại hoàn thành, điều kiện loại 1–2, bị động cơ bản, mệnh đề quan hệ, used to, phrasal verb phổ biến, thành ngữ đơn giản; hội thoại đời sống / công việc.',
+      B2: 'CEFR B2 (~4000 từ): các thì hoàn thành tiếp diễn, điều kiện loại 3 / hỗn hợp, câu gián tiếp, bị động nâng cao, từ nối trang trọng, collocation và thành ngữ tự nhiên.',
+      C1: 'CEFR C1: tiếng Anh tự nhiên không hạn chế ngữ pháp — đảo ngữ, thành ngữ, sắc thái ngầm, cả văn nói lẫn văn viết trang trọng.',
+    },
+    culture: 'Ưu tiên tình huống thật: quán cà phê, cửa hàng, sân bay, văn phòng, trường học; lịch sự đúng chỗ (please, thank you, excuse me).',
+  },
+  ko: {
+    code: 'ko', name: 'tiếng Hàn', label: '🇰🇷 Tiếng Hàn', native: '한국어', spc: .2, script: /[\uac00-\ud7af]/,
+    voices: ['edge:ko-KR-SunHiNeural', 'edge:ko-KR-InJoonNeural'],
+    rom: 'romaja', romRule: 'phiên âm La-tinh chuẩn Hàn Quốc của cả câu, ghi theo cách ĐỌC thực tế (vd 입니다 → imnida), tách theo từ, viết hoa chữ đầu câu',
+    levels: [['TOPIK1', 'TOPIK 1 — mới bắt đầu'], ['TOPIK2', 'TOPIK 2 — sơ cấp'], ['TOPIK3', 'TOPIK 3 — trung cấp'], ['TOPIK4', 'TOPIK 4 — trung cao cấp'], ['TOPIK5', 'TOPIK 5 — cao cấp'], ['TOPIK6', 'TOPIK 6 — thành thạo']],
+    level: {
+      TOPIK1: 'TOPIK 1 (~800 từ): chỉ thể lịch sự 해요체 / 합니다체; 은/는, 이/가, 을/를, 에, 에서, 도, 와/과, 이에요/예요, 있어요/없어요, -고 싶어요, -(으)세요, 안 / 못, số đếm, giờ giấc. Mỗi câu MỘT ý, ≤ ~12 âm tiết.',
+      TOPIK2: 'TOPIK 2 (~2000 từ): thêm -았/었어요, -(으)ㄹ 거예요, -(으)ㄹ까요?, -(으)니까, -아/어서, -지만, -(으)ㄹ 수 있다, -고 있다, -아/어 주세요, so sánh 보다.',
+      TOPIK3: 'TOPIK 3 (~4000 từ): -는데, -(으)ㄴ/는 것 같다, -기 때문에, -게 되다, -아/어야 하다, -(으)면, -거나, 반말 giữa bạn bè, kính ngữ -(으)시-.',
+      TOPIK4: 'TOPIK 4: bị động / sai khiến, -다가, -더라도, -(으)ㄴ 채로, trích dẫn gián tiếp -다고 하다, thành ngữ thông dụng, tình huống công việc.',
+      TOPIK5: 'TOPIK 5: văn nói lẫn văn viết trang trọng, từ Hán-Hàn trừu tượng, mẫu câu nâng cao (-는 바람에, -(으)ㄹ 뿐만 아니라, -기 마련이다), thành ngữ.',
+      TOPIK6: 'TOPIK 6: tiếng Hàn tự nhiên không hạn chế ngữ pháp — tục ngữ, từ cổ / trang trọng, sắc thái ngầm, báo chí và học thuật.',
+    },
+    culture: 'Văn hóa: cúi chào khi chào hỏi, dùng kính ngữ đúng với người lớn tuổi / cấp trên, gọi nhau bằng họ + 씨 / chức danh; ưu tiên tình huống quán ăn, cà phê, tàu điện ngầm, công ty, trường học.',
+  },
+  vi: {
+    code: 'vi', name: 'tiếng Việt', label: '🇻🇳 Tiếng Việt', native: 'Tiếng Việt', spc: .08, script: /[a-zà-ỹđ]/i,
+    voices: ['edge:vi-VN-HoaiMyNeural', 'edge:vi-VN-NamMinhNeural'], rom: '', romRule: '',
+    levels: [['A1', 'A1 — mới bắt đầu'], ['A2', 'A2 — sơ cấp'], ['B1', 'B1 — trung cấp'], ['B2', 'B2 — trung cao cấp'], ['C1', 'C1 — cao cấp']],
+    level: {
+      A1: 'A1: chào hỏi, giới thiệu, số đếm, giá cả, gia đình; xưng hô cơ bản (tôi, bạn, anh, chị, em); câu ngắn kiểu "Tôi là…", "…bao nhiêu tiền?". Mỗi câu MỘT ý, ≤ ~8 từ.',
+      A2: 'A2: quá khứ / tương lai với đã, đang, sẽ; hỏi đường, mua sắm, gọi món; từ chỉ loại (cái, con, quyển); so sánh hơn; câu ≤ ~12 từ.',
+      B1: 'B1: câu ghép với vì… nên…, nếu… thì…, mặc dù… nhưng…; cách xưng hô theo tuổi và tình huống; công việc, du lịch, sức khỏe.',
+      B2: 'B2: thành ngữ thông dụng, từ Hán-Việt phổ biến, sắc thái lịch sự / thân mật, câu bị động (bị / được), văn nói tự nhiên.',
+      C1: 'C1: tiếng Việt tự nhiên không hạn chế — thành ngữ, tục ngữ, từ trang trọng, sắc thái ngầm, văn nói lẫn văn viết.',
+    },
+    culture: 'Ưu tiên tình huống thật: quán cà phê, chợ, xe buýt / xe ôm, nhà hàng; chú ý xưng hô theo tuổi (anh, chị, cô, chú, em).',
+  },
+};
+export const DEFAULT_LANG = 'ja', DEFAULT_ILANG = 'vi';
+
+/* Chữ cố định trên video, theo NGÔN NGỮ HƯỚNG DẪN. */
+export const UI = {
+  vi: { full: ['Xem lại', 'Toàn bộ hội thoại'], host: 'Người dẫn', part: n => 'Phần ' + n, note: 'Ghi chú ngôn ngữ', review: 'Ôn tập', reviewSub: 'Từ vựng và câu đố nhanh', vocab: 'Từ vựng', phrases: 'Câu hay dùng', quiz: 'Câu đố nhanh', qn: (n, m) => 'Câu ' + n + '/' + m, think: 'Suy nghĩ một chút nhé…', thanks: 'Cảm ơn các bạn đã xem!', see: 'Hẹn gặp lại ở bài học sau!' },
+  ja: { full: ['総復習', '会話ぜんぶ'], host: 'ホスト', part: n => 'パート' + n, note: '言語ノート', review: '復習', reviewSub: '単語とクイズ', vocab: '単語', phrases: 'よく使う表現', quiz: 'クイズ', qn: (n, m) => '第' + n + '問/' + m, think: 'ちょっと考えてみましょう…', thanks: 'ご視聴ありがとうございました！', see: 'また次のレッスンで会いましょう！' },
+  zh: { full: ['回顾', '完整对话'], host: '主持人', part: n => '第' + n + '部分', note: '语言笔记', review: '复习', reviewSub: '词汇与小测验', vocab: '词汇', phrases: '常用句', quiz: '小测验', qn: (n, m) => '第' + n + '题/' + m, think: '想一想……', thanks: '感谢观看！', see: '下节课见！' },
+  en: { full: ['Replay', 'Full conversation'], host: 'Host', part: n => 'Part ' + n, note: 'Language note', review: 'Review', reviewSub: 'Vocabulary and quick quiz', vocab: 'Vocabulary', phrases: 'Useful phrases', quiz: 'Quick quiz', qn: (n, m) => 'Question ' + n + '/' + m, think: 'Think for a moment…', thanks: 'Thanks for watching!', see: 'See you in the next lesson!' },
+  ko: { full: ['다시 보기', '전체 대화'], host: '진행자', part: n => '파트 ' + n, note: '언어 노트', review: '복습', reviewSub: '어휘와 퀴즈', vocab: '어휘', phrases: '자주 쓰는 표현', quiz: '퀵 퀴즈', qn: (n, m) => n + '/' + m + '번', think: '잠깐 생각해 보세요…', thanks: '시청해 주셔서 감사합니다!', see: '다음 수업에서 만나요!' },
+};
+
+/* ================= 2 · BỘ DỰNG CẢNH (dùng chung cho mọi mẫu) ================= */
+const DLG_DEF = { nm: false, anim: 'none', animd: .35, lang: 'vi', voice: '', rate: 1, pitch: 1, vol: 1, who: '', font: 'Be Vietnam Pro', text: '', size: 34, color: '#ffffff', x: 50, y: 88, rot: 0, opacity: 1, dur: 3 };
+const COL = { tgt: '#ffffff', rom: '#9ee7ff', tr: '#ffe08a', head: '#c9b6ff' };   // chữ gốc · phiên âm · nghĩa · tiêu đề (màu của mẫu)
+
+/* Ngắt dòng cho phụ đề: có dấu cách → theo từ; chữ liền (CJK) → theo số ký tự, ưu tiên sau dấu câu. */
+function wrap(text, max) {
+  text = S(text);
+  if (text.length <= max) return text;
+  const out = [];
+  if (!/\s/.test(text)) {
+    let cur = '';
+    for (const c of text) { cur += c; if (cur.length >= max || (cur.length >= max * .7 && /[、。，,！？!?；;：:]/.test(c))) { out.push(cur); cur = ''; } }
+    if (cur) out.push(cur);
+  } else {
+    let cur = '';
+    for (const w of text.split(/\s+/)) { if (cur && (cur + ' ' + w).length > max) { out.push(cur); cur = w; } else cur = cur ? cur + ' ' + w : w; }
+    if (cur) out.push(cur);
+  }
+  return out.join('\n');
+}
+/* Thu nhỏ cỡ chữ khi câu dài hơn bề ngang cho phép (px trên khung 1920): CJK ≈ 1 × cỡ chữ mỗi ký tự, chữ La-tinh ≈ 0,55. */
+function fit(text, size, maxW) {
+  const w = (CJK.test(text) ? 1 : .55) * size * Math.max(...String(text).split('\n').map(l => l.length), 1);
+  return w <= maxW ? size : Math.max(Math.round(size * .5), Math.floor(size * maxW / w));
+}
+
+/** Chọn 2 nhân vật cho mẫu: ô người dùng chọn → tên ưa thích của mẫu → nhân vật đầu tiên còn lại. */
+export function pickCast(cat, learn = {}) {
+  const T = TEMPLATES[learn.tpl] || TEMPLATES[DEFAULT_TEMPLATE], chars = cat.chars || [];
+  const pick = (want, prefer, other) => (want && findBy(chars, want)) || prefer.map(p => findBy(chars, p)).find(Boolean) || chars.find(c => c !== other) || other || null;
+  const host = pick(learn.host, T.cast.host, null);
+  return { host, partner: pick(learn.partner, T.cast.partner, host) };
+}
+
+/* Bộ dụng cụ cho một lần dựng: ngôn ngữ, giọng, nhân vật, clip / biểu cảm / nền tra từ thư viện, tạo khối thoại – giọng – chữ. */
+function makeKit(ctx, cat, learn) {
+  const uid = ctx.uid, W = [], L = LANGS[learn.lang], I = LANGS[learn.ilang], ui = UI[learn.ilang] || UI.en, cast = pickCast(cat, learn);
+  if (!cast.host) throw new Error('Thư viện chưa có nhân vật nào để dựng bài học.');
+  const T = TEMPLATES[learn.tpl] || TEMPLATES[DEFAULT_TEMPLATE], stats = { sub: 0, expr: 0 }, warned = new Set();
+  const warn = (k, m) => { if (!warned.has(k)) { warned.add(k); W.push(m); } };
+  const showRom = learn.rom !== false && !!L.rom, showTr = learn.tr !== false;
+  const K = {
+    W, L, I, ui, cast, learn, stats, showRom, showTr, uid,
+    voice: { hostT: L.voices[0], hostI: I.voices[0], A: learn.split ? L.voices[1] : L.voices[0], B: L.voices[0] },
+    est: (text, cfg, rate = 1) => Math.max(.8, r2(S(text).length * cfg.spc / rate + .5)),
+    clip(cands) { for (const c of cands) { const m = findBy(cat.anims || [], c); if (m) return m; } return null; },
+    expr(entry, ids) {   // id mẫu → tên "bình thường / vui" → bỏ (không đoán bừa nét mặt)
+      const list = (entry && entry.exprs) || [];
+      if (!list.length) { warn('ex:' + (entry && entry.id), ((entry && entry.name) || 'Nhân vật') + ' chưa có skin / biểu cảm — bỏ qua nét mặt.'); return null; }
+      return list.find(e => ids.includes(e.id)) || list.find(e => /binh thuong|mac dinh|normal|neutral/.test(fold(e.name))) || list.find(e => /vui|cuoi|happy|smile/.test(fold(e.name))) || null;
+    },
+    char(entry, pos) {
+      return { id: uid(), file: entry.custom ? entry.custom.base : entry.file, name: entry.name,
+        ...(entry.custom ? { custom: { id: entry.custom.id, dataPath: entry.custom.dataPath, name: entry.custom.name } } : {}),
+        x: pos.x, z: pos.z, y: 0, rot: pos.rot, scale: 1, opacity: 1, rx: 0, rz: 0, sx: 1, sy: 1, sz: 1, lock: true, fixed: true, clips: [] };
+    },
+    bg(st) {   // nền của mẫu → nền cùng id trong thư viện → cùng loại → nền bất kỳ → màu
+      const bgs = cat.bgs || [], m = bgs.find(b => b.id === st.bgm) || bgs.find(b => b.kind === (st.bgt === 'pano' ? 'pano' : 'image')) || bgs[0];
+      if (!m) { warn('bg:' + st.bgt, 'Thư viện không có nền ' + (st.bgt === 'pano' ? '360°' : 'ảnh') + ' hợp mẫu — dùng màu nền.'); return {}; }
+      return { bgt: m.kind === 'video' ? 'vid' : st.bgt === 'pano' ? 'pano' : 'img', bgm: m.id };   // loại nền theo mẫu (thư viện coi mọi ảnh là 360° nhưng cảnh hội thoại của mẫu dùng ảnh phẳng)
+    },
+    /* Một cảnh đang dựng: put() xếp khối vào track không chồng giờ; finish() chốt thời lượng rồi điền clip nền. */
+    scene(name, st, chars) {
+      const tr = [], fills = [], clone = o => JSON.parse(JSON.stringify(o));
+      const sc = { id: uid(), name: String(name).slice(0, 60), duration: 5, bg: '#171923', cam: null, chars, props: (st.props || []).map(p => ({ ...clone(p), id: uid() })), tracks: [], lights: (st.lights || []).map(l => ({ ...clone(l), id: uid() })),
+        ...K.bg(st), bg2: '#5b3fa8', bga: 135, bgfit: 'cover', bgz: 100, bgx: 0, bgy: 0, camk: { id: uid(), name: 'Camera', isCam: true }, env: null };
+      if (sc.bgt === 'pano') sc.env = st.env ? clone(st.env) : { preset: 'sky', layers: [], anchor: true, pzoom: .75 };
+      const b = {
+        sc, end: 0, uid,
+        bump(t) { b.end = Math.max(b.end, t); },
+        put(key, it, count = true) {
+          let t = tr.find(x => x.key === key && x.items.every(o => it.start >= o.start + o.dur - 1e-6 || it.start + it.dur <= o.start + 1e-6));
+          if (!t) tr.push(t = { key, items: [] });
+          t.items.push(it); if (count) b.bump(it.start + it.dur); return it;
+        },
+        tts(ch, text, lang, voice, start, dur, extra) { return b.put('tts', { id: uid(), type: 'tts', start: r2(start), text, lang, voice, ch: ch.id, rate: 1, pitch: 1, vol: 1, dur: r2(dur), off: 0, ...(extra || {}) }); },
+        /* Đọc một câu: trả { start, dur, end } — dur ước lượng, Studio căn lại theo giọng thật ở bước "Tạo giọng & căn lại". */
+        say(ch, text, which, start, rate = 1) {
+          const cfg = which === 'T' ? L : I, dur = K.est(text, cfg, rate);
+          b.tts(ch, text, cfg.code, which === 'T' ? K.voice.hostT : K.voice.hostI, start, dur, rate !== 1 ? { rate } : null);
+          return { start, dur, end: r2(start + dur) };
+        },
+        dlg(key, text, lang, who, o, start, dur) {
+          if (!S(text)) return null;
+          const base = ctx.dlgDefaults ? ctx.dlgDefaults() : DLG_DEF; stats.sub++;
+          return b.put(key, { id: uid(), type: 'dlg', ...base, rx: 0, ry: 0, zi: 0, sx: 1, sy: 1, lock: true, nm: false, anim: 'none', animd: .35, lang, voice: '', who, text: String(text).trim(), rot: 0, opacity: 1,
+            size: o.size, color: o.color, x: o.x ?? 50, y: o.y, start: r2(start), dur: r2(Math.max(.3, dur)) });
+        },
+        /* Chồng chữ gốc / phiên âm / nghĩa của một câu (L = { t, rom, tr }) — vị trí dọc chia theo số lớp thực có. */
+        stack(line, start, dur, who, o) {
+          const lay = [['tgt', line.t, L.code, COL.tgt]];
+          if (showRom && line.rom) lay.push(['rom', line.rom, 'en', COL.rom]);
+          if (showTr && line.tr) lay.push(['tr', line.tr, I.code, COL.tr]);
+          const ys = o.ys[lay.length - 1];
+          lay.forEach(([k, tx, lg, col], i) => b.dlg('L' + k, tx, lg, who, { size: fit(tx, o.sizes[Math.min(i, o.sizes.length - 1)], o.maxW), color: col, x: o.x, y: ys[i] }, start, dur));
+        },
+        cam(ch, c) {
+          const it = b.put('cam', { id: uid(), type: 'cam', ...(ctx.CAMD || {}), target: ch.id, shot: 'free', fp: c.fp.slice(), fa: c.fa.slice(), ffov: c.fov, fov: c.fov, yaw: 0, hgt: 0, pin: 0, mv: 'none', mva: 1, fxk: 'none', fxi: 1, tin: 0, tout: 0, start: 0, dur: 1 }, false);
+          b.later(d => { it.dur = r2(d); });   // camera phủ trọn cảnh
+        },
+        expr(ch, entry, ids, start, dur) {
+          const m = K.expr(entry, ids); if (!m) return;
+          b.put('ex' + ch.id, { id: uid(), type: 'expr', ch: ch.id, expr: m.id, amt: 1, sync: true, rest: 0, mamp: .5, blink: true, start: r2(start), dur: r2(dur) }, false); stats.expr++;
+        },
+        later(fn) { fills.push(fn); },
+        finish(tail = .4) {
+          sc.duration = Math.max(1, r2(b.end + tail));
+          fills.forEach(f => f(sc.duration));
+          sc.tracks = tr.map(t => ({ id: uid(), items: t.items }));
+          return sc;
+        },
+      };
+      return b;
+    },
+    /* Clip nền cho nhân vật: lặp suốt cảnh; cond = các khung [start, end] thì đổi sang clip khác (vd. đang nói). */
+    loopClips(b, ch, idle, talk, windows = []) {
+      b.later(dur => {
+        const seg = (m, s, e, loop = true) => { if (m && e - s > .05) ch.clips.push({ id: uid(), clip: m.id, start: r2(s), dur: r2(e - s), loop }); };
+        if (!talk || !windows.length) return seg(idle || talk, 0, dur);
+        let cur = 0;
+        for (const [s, e] of windows) { seg(idle, cur, s); seg(talk, s, Math.min(e, dur)); cur = Math.min(e, dur); }
+        seg(idle, cur, dur);
+      });
+    },
+  };
+  return K;
+}
+
+/* ================= 3 · MẪU VIDEO ================= */
+export const DEFAULT_TEMPLATE = 'mau1';
+export const TEMPLATES = {};
+
+/* ---------- MẪU 1 — Hội thoại · Ghi chú ngôn ngữ · Ôn tập ----------
+   Dựng lại từ dự án mẫu “Tiếng Nhật N5 – Gia đình (Nhật–Việt)” (33 cảnh):
+   Mở đầu → Chủ đề → [Phần n: tiêu đề → hội thoại A/B → ghi chú 1…k] × n → Ôn tập (từ vựng · câu hay dùng · câu đố) → Kết thúc.
+   Mỗi câu hiện 3 lớp chữ: gốc (trắng) / phiên âm (xanh lơ) / nghĩa (vàng). Sân khấu, camera, biểu cảm, clip lấy từ mẫu. */
+const MAU1 = {   // sân khấu lấy từ dự án mẫu (đạo cụ, ánh sáng, nền, camera tự do fp / fa, vị trí nhân vật)
+  open: {
+    bgt: "pano",
+    bgm: "lib:lang-que-pastel-ben-san-khau-hoa-mxj5tskdyax",
+    env: {"preset": "river", "layers": [], "anchor": true, "rot": -102, "ibl": false, "pzoom": 0.72, "pbd": 1.2, "pgh": 4},
+    cam: {"fp": [-7.33011, 0.69862, 3.21601], "fa": [0.7178, 1.07613, 1.49195], "fov": 35},
+    props: [
+      {"name": "Nền gạch", "src": "lib", "ref": "nen-mxj7j8z7lqm", "cat": "env-ground", "path": "library/assets/env-ground/nen-mxj7j8z7lqm.glb", "ext": "glb", "x": -0.05, "y": -0.4, "z": 1.46, "rx": 0, "rot": 0, "rz": 0, "sx": 0.908, "sy": 0.908, "sz": 0.908, "lock": true, "fixed": true, "opacity": 1},
+      {"name": "Cây", "src": "lib", "ref": "cay-mxj7klc54sn", "cat": "env-tree", "path": "library/assets/env-tree/cay-mxj7klc54sn.glb", "ext": "glb", "x": -1.2, "y": 0, "z": -1.5, "rx": 0, "rot": -77.4, "rz": 0, "sx": 1.43, "sy": 1.43, "sz": 1.43, "lock": true, "fixed": true, "opacity": 1},
+      {"name": "Nhà", "src": "lib", "ref": "nha-mxj7ltw88ed", "cat": "env-building", "path": "library/assets/env-building/nha-mxj7ltw88ed.glb", "ext": "glb", "x": -1.67, "y": 0, "z": 4.98, "rx": 0, "rot": 193.3, "rz": 0, "sx": 1, "sy": 1, "sz": 1, "lock": true, "fixed": true, "opacity": 1},
+      {"name": "Hàng rào", "src": "lib", "ref": "hangrao-mxj7mp6h0xo", "cat": "env-prop", "path": "library/assets/env-prop/hangrao-mxj7mp6h0xo.glb", "ext": "glb", "x": 1.16, "y": 0, "z": 1.28, "rx": 0, "rot": 0, "rz": 0, "sx": 6.518, "sy": 6.518, "sz": 6.518, "lock": true, "fixed": true, "opacity": 1},
+    ],
+    lights: [
+      {"name": "Ánh sáng môi trường", "lt": "amb", "on": true, "color": "#ffffff", "helper": true, "shadow": false, "x": -1.2, "z": 2, "rx": 0, "rot": 0, "rz": 0, "distance": 0, "decay": 2, "intensity": 1.2, "y": 3},
+      {"name": "Ánh sáng bán cầu", "lt": "hemi", "on": true, "color": "#ffffff", "helper": true, "shadow": false, "x": -1.2, "z": 2, "rx": 0, "rot": 0, "rz": 0, "distance": 0, "decay": 2, "intensity": 2.2, "color2": "#666070", "y": 3},
+    ],
+    host: {"x": -2.17, "z": 1.97, "rot": -58},
+  },
+  topic: {
+    bgt: "pano",
+    bgm: "lib:lang-que-pastel-ben-san-khau-hoa-mxj5tskdyax",
+    env: {"preset": "river", "layers": [], "anchor": true, "pbd": 0.2, "rot": -87, "pzoom": 0.5},
+    cam: {"fp": [-7.45869, 1.13984, 2.94747], "fa": [0.74591, 1.27208, 2.20532], "fov": 35},
+    props: [
+      {"name": "Nền gạch", "src": "lib", "ref": "nen-mxj7j8z7lqm", "cat": "env-ground", "path": "library/assets/env-ground/nen-mxj7j8z7lqm.glb", "ext": "glb", "x": -0.05, "y": -0.4, "z": 1.46, "rx": 0, "rot": 0, "rz": 0, "sx": 0.908, "sy": 0.908, "sz": 0.908, "lock": true, "fixed": true, "opacity": 1},
+      {"name": "Nhà", "src": "lib", "ref": "nha-mxj7ltw88ed", "cat": "env-building", "path": "library/assets/env-building/nha-mxj7ltw88ed.glb", "ext": "glb", "x": -1.67, "y": 0, "z": 4.98, "rx": 0, "rot": 193.3, "rz": 0, "sx": 1, "sy": 1, "sz": 1, "lock": true, "fixed": true, "opacity": 1},
+      {"name": "Hàng rào", "src": "lib", "ref": "hangrao-mxj7mp6h0xo", "cat": "env-prop", "path": "library/assets/env-prop/hangrao-mxj7mp6h0xo.glb", "ext": "glb", "x": 1.16, "y": 0, "z": 1.28, "rx": 0, "rot": 0, "rz": 0, "sx": 6.518, "sy": 6.518, "sz": 6.518, "lock": true, "fixed": true, "opacity": 1},
+      {"name": "Cây", "src": "lib", "ref": "cay-mxj7klc54sn", "cat": "env-tree", "path": "library/assets/env-tree/cay-mxj7klc54sn.glb", "ext": "glb", "x": 1.2, "y": 0, "z": -1.5, "rx": 0, "rot": -53.8, "rz": 0, "sx": 2.305, "sy": 2.305, "sz": 2.305, "lock": true, "fixed": false, "opacity": 1},
+    ],
+    lights: [
+      {"name": "Ánh sáng môi trường", "lt": "amb", "on": true, "color": "#ffffff", "helper": true, "shadow": false, "x": -1.2, "z": 2, "rx": 0, "rot": 0, "rz": 0, "distance": 0, "decay": 2, "intensity": 1.2, "y": 3},
+      {"name": "Ánh sáng bán cầu", "lt": "hemi", "on": true, "color": "#ffffff", "helper": true, "shadow": false, "x": -1.2, "z": 2, "rx": 0, "rot": 0, "rz": 0, "distance": 0, "decay": 2, "intensity": 2.2, "color2": "#666070", "y": 3},
+    ],
+    host: {"x": -2.17, "z": 2.89, "rot": -68.3},
+  },
+  host: {
+    bgt: "pano",
+    bgm: "lib:lang-que-pastel-ben-san-khau-hoa-mxj5tskdyax",
+    env: {"preset": "river", "layers": [], "anchor": true, "pbd": 0.2, "rot": -87, "pzoom": 0.5},
+    cam: {"fp": [-5.38898, 0.72081, -3.26669], "fa": [0.74591, 1.27208, 2.20532], "fov": 35},
+    props: [
+      {"name": "Tile floor", "src": "lib", "ref": "nen-mxj7j8z7lqm", "cat": "env-ground", "path": "library/assets/env-ground/nen-mxj7j8z7lqm.glb", "ext": "glb", "x": -0.05, "y": -0.4, "z": 1.46, "rx": 0, "rot": 0, "rz": 0, "sx": 0.908, "sy": 0.908, "sz": 0.908, "lock": true, "fixed": true, "opacity": 1},
+      {"name": "House", "src": "lib", "ref": "nha-mxj7ltw88ed", "cat": "env-building", "path": "library/assets/env-building/nha-mxj7ltw88ed.glb", "ext": "glb", "x": -1.67, "y": 0, "z": 4.98, "rx": 0, "rot": 193.3, "rz": 0, "sx": 1, "sy": 1, "sz": 1, "lock": true, "fixed": true, "opacity": 1},
+      {"name": "Fence", "src": "lib", "ref": "hangrao-mxj7mp6h0xo", "cat": "env-prop", "path": "library/assets/env-prop/hangrao-mxj7mp6h0xo.glb", "ext": "glb", "x": 1.16, "y": 0, "z": 1.28, "rx": 0, "rot": 0, "rz": 0, "sx": 6.518, "sy": 6.518, "sz": 6.518, "lock": true, "fixed": true, "opacity": 1},
+      {"name": "Tree", "src": "lib", "ref": "cay-mxj7klc54sn", "cat": "env-tree", "path": "library/assets/env-tree/cay-mxj7klc54sn.glb", "ext": "glb", "x": 1.2, "y": 0, "z": -1.5, "rx": 0, "rot": -53.8, "rz": 0, "sx": 2.305, "sy": 2.305, "sz": 2.305, "lock": true, "fixed": false, "opacity": 1},
+    ],
+    lights: [
+      {"name": "Ambient 1", "lt": "amb", "on": true, "color": "#ffffff", "helper": true, "shadow": false, "x": -1.2, "z": 2, "rx": 0, "rot": 0, "rz": 0, "distance": 0, "decay": 2, "intensity": 1.2, "y": 3},
+      {"name": "Hemisphere 1", "lt": "hemi", "on": true, "color": "#ffffff", "helper": true, "shadow": false, "x": -1.2, "z": 2, "rx": 0, "rot": 0, "rz": 0, "distance": 0, "decay": 2, "intensity": 2.2, "color2": "#666070", "y": 3},
+    ],
+    host: {"x": -2.17, "z": 3.1, "rot": -137.5},
+  },
+  dialog: {
+    bgt: "img",
+    bgm: "lib:nen-pastel-kawaii-day-sao-va-may-mxj5tnfaqvp",
+    env: null,
+    cam: {"fp": [0, 1.3, 3.80591], "fa": [0, 0.9, 0], "fov": 35},
+    props: [
+    ],
+    lights: [
+      {"name": "Ánh sáng bán cầu", "lt": "hemi", "on": true, "color": "#ffffff", "helper": true, "shadow": false, "x": -2.4, "z": 2, "rx": 0, "rot": 0, "rz": 0, "distance": 0, "decay": 2, "intensity": 2.8, "color2": "#666070", "y": 3},
+      {"name": "Ánh sáng môi trường", "lt": "amb", "on": true, "color": "#ffffff", "helper": true, "shadow": false, "x": -1.2, "z": 2, "rx": 0, "rot": 0, "rz": 0, "distance": 0, "decay": 2, "intensity": 0.6, "y": 3},
+    ],
+    A: {"x": -1.22, "z": 0.11, "rot": 64.4},
+    B: {"x": 1.2, "z": 0, "rot": -26.5},
+  },
+};
+const MAU1_CLIPS = {
+  idle: ['dung-tho-tay-tha', 'đứng thở', 'dung tho', 'đứng yên', 'idle'], talk: ['noi-chuyen-soi-noi', 'nói chuyện', 'noi chuyen'], soft: ['noi-chuyen-nhe-nhang', 'nói chuyện nhẹ'],
+  bow: ['cui-chao-mxgzqiq1', 'cúi chào', 'cui chao'], walk: ['i-bo-mwrip8n1', 'đi bộ', 'di bo'], nod: ['nghe-gat-dau', 'gật đầu', 'gat dau'],
+};
+const MAU1_EXPR = {   // id biểu cảm trong skin của mẫu (không có trong skin đang dùng thì tự tìm “bình thường”)
+  hostTalk: ['ex-mxf0fk9r0hy'], hostGreet: ['ex-mxf0fef9sdx'], hostTitle: ['ex-mxf0fp4jpya'],
+  A: { first: ['ex-mxf1ga2glqf'], rest: ['ex-mxf1gttppsp'] }, B: { first: ['ex-mxf0fp4jpya'], rest: ['ex-mxf0lbjzdet'] },
+};
+const BOT = [[82], [74, 88], [70.4, 82.6, 93]];   // y của 1 / 2 / 3 lớp chữ ở đáy màn hình
+const NOTE_Y = [[27], [27, 41.5], [27, 41.5, 52.5]];
+
+TEMPLATES.mau1 = {
+  id: 'mau1', name: 'Mẫu 1 — Hội thoại · Ghi chú · Ôn tập',
+  desc: 'Mở đầu → chủ đề → nhiều PHẦN (tiêu đề · hội thoại 2 nhân vật · ghi chú giải thích từng cụm) → ôn tập (từ vựng · câu hay dùng · câu đố nhanh) → kết. Mỗi câu hiện 3 lớp chữ: gốc / phiên âm / nghĩa.',
+  roles: { host: 'Người dẫn (giáo viên)', partner: 'Bạn hội thoại' },
+  cast: { host: ['Sói xám cute'], partner: ['cừu cute'] },
+
+  rules(learn, L, I) {
+    const parts = +learn.parts > 0 ? 'đúng ' + Math.round(+learn.parts) + ' PHẦN' : 'từ 2 đến 5 PHẦN (tự chia theo lượng nội dung)';
+    return `CẤU TRÚC VIDEO (Studio tự dựng cảnh, nhân vật, camera, giọng đọc — bạn CHỈ viết nội dung):
+  Lời chào mở đầu → chủ đề hôm nay → lặp lại cho từng PHẦN [tiêu đề phần → hội thoại A/B → các ghi chú ngôn ngữ giải thích từng cụm quan trọng của hội thoại] → ôn tập (bảng từ vựng · bảng câu hay dùng · câu đố nhanh) → lời kết.
+
+QUY TẮC NỘI DUNG:
+- ${parts}; mỗi phần một chủ đề nhỏ, phần sau khó hơn một chút. Ý TƯỞNG là danh sách từ / câu thì MỌI mục phải xuất hiện trong hội thoại hoặc ghi chú, gom các mục cùng nhóm vào một phần; là chủ đề thì tự chọn những gì người học cần nhất.
+- "dialogue": 4–6 câu mỗi phần, luân phiên A rồi B (A nói câu đầu), ngắn, tự nhiên như người bản xứ nói, mỗi câu MỘT ý, đúng trình độ; cụm trọng tâm của phần phải nằm trong hội thoại.
+- "notes": 2–4 ghi chú mỗi phần; mỗi ghi chú giải thích MỘT câu / cụm lấy từ hội thoại ("phrase"): nghĩa, cách dùng, cách đọc, chữ / từ ghép nên, mẹo nhớ, khác biệt văn hóa. Mỗi ghi chú có 2–4 "blocks".
+  • Studio tự đọc "phrase" 2 lần ở đầu ghi chú và tự đọc lại nó ở đầu khối 1 — KHÔNG chép lại "phrase" trong "say" của khối 1; khối 1 bắt đầu thẳng bằng lời giảng (vd "nghĩa là…").
+  • "say" là các đoạn đọc nối tiếp: { "i": "lời giảng" } đọc bằng giọng ${I.name}; { "t": "từ / câu mẫu", "rom": "…" } đọc bằng giọng ${L.name}. Trong "i" KHÔNG viết chữ ${L.name}: muốn nói từ ${L.name} nào thì tách thành đoạn "t" riêng (giọng sẽ tự đổi). Mỗi đoạn "i" ngắn (≤ ~90 ký tự).
+  • "point": dòng ghi chú ngắn (≤ 60 ký tự) hiện trên màn hình từ lúc khối đó bắt đầu, vd công thức hoặc nghĩa của từng chữ; không cần thì "". Chỉ 2 "point" đầu tiên của mỗi ghi chú được hiển thị.
+- "review": "vocab" 6–9 mục (từ đã dạy) · "phrases" 3–5 câu hay dùng nhất · "quiz" 3–4 câu: "q" là câu hỏi bằng ${I.name} (vd hỏi cách nói một ý bằng ${L.name}), "a" là đáp án (đối tượng L).
+- "intro.greet": lời chào + chào mừng người học; "intro.theme": giới thiệu chủ đề hôm nay; "outro.bye": lời chào tạm biệt. Cả ba bằng ${L.name} (đối tượng L, có "tr").`;
+  },
+  schema(learn, L, I) {
+    const l = `{ "t": "<${L.name}>", "rom": "${L.rom ? '<' + L.rom + '>' : ''}", "tr": "<nghĩa ${I.name}>"${L.ttsRule ? ', "r": "<tuỳ chọn>"' : ''} }`;
+    return `{
+  "title": "<tên bài học, bằng ${I.name}>",
+  "intro": { "greet": ${l}, "theme": ${l} },
+  "parts": [
+    {
+      "title": "<tiêu đề phần, bằng ${I.name}, ≤ 40 ký tự>",
+      "dialogue": [ ${l}, ${l}, ${l}, ${l} ],
+      "notes": [
+        {
+          "phrase": ${l},
+          "blocks": [
+            { "say": [ { "i": "<lời giảng bằng ${I.name}>" } ], "point": "" },
+            { "say": [ { "i": "<…>" }, { "t": "<từ ${L.name}>", "rom": "${L.rom ? '<' + L.rom + '>' : ''}" }, { "i": "<…>" } ], "point": "<ghi chú ngắn trên màn hình>" }
+          ]
+        }
+      ]
+    }
+  ],
+  "review": {
+    "vocab": [ ${l}, ${l} ],
+    "phrases": [ ${l}, ${l} ],
+    "quiz": [ { "q": "<câu hỏi bằng ${I.name}>", "a": ${l} } ]
+  },
+  "outro": { "bye": ${l} }
+}`;
+  },
+
+  /* Làm sạch nội dung AI trả về → cấu trúc chuẩn + cảnh báo. */
+  clean(raw, K) {
+    const { L, learn } = K, W = K.W, pick = (o, ...ks) => { for (const k of ks) if (o && o[k] !== undefined && o[k] !== null) return o[k]; return ''; };
+    const line = o => { if (typeof o === 'string') o = { t: o }; return { t: S(pick(o, 't', 'text', 'word', 'target')), rom: S(pick(o, 'rom', 'romaji', 'pinyin', 'romaja')), tr: S(pick(o, 'tr', 'vi', 'translation', 'meaning', 'en')), r: S(pick(o, 'r', 'reading')) }; };
+    const arr = v => (Array.isArray(v) ? v : []);
+    let badScript = 0, noRom = 0, noTr = 0;
+    const chk = l => { if (!l.t) return false; if (L.script && (!L.script.test(l.t) || (L.not && L.not.test(l.t)))) badScript++; if (K.showRom && !l.rom) noRom++; if (K.showTr && !l.tr) noTr++; return true; };
+    const lines = v => arr(v).map(line).filter(chk);
+    const c = { title: S(raw.title), intro: { greet: line(raw.intro && raw.intro.greet), theme: line(raw.intro && raw.intro.theme) }, parts: [], review: {}, outro: { bye: line(raw.outro && raw.outro.bye) } };
+    [c.intro.greet, c.intro.theme, c.outro.bye].forEach(l => l.t && chk(l));
+    for (const p of arr(raw.parts)) {
+      const notes = arr(p && p.notes).map(n => ({
+        phrase: line(n && n.phrase),
+        blocks: arr(n && n.blocks).map(b => ({
+          say: arr(b && b.say).map(s => (s && s.i !== undefined ? { i: S(s.i) } : { t: S(pick(s, 't', 'text')), rom: S(pick(s, 'rom', 'romaji', 'pinyin', 'romaja')), r: S(pick(s, 'r', 'reading')) })).filter(s => s.i || s.t),
+          point: S(b && b.point),
+        })).filter(b => b.say.length),
+      })).filter(n => n.phrase.t && chk(n.phrase));
+      c.parts.push({ title: S(p && p.title), dialogue: lines(p && p.dialogue), notes });
+    }
+    const rv = raw.review || {};
+    c.review = { vocab: lines(rv.vocab), phrases: lines(rv.phrases), quiz: arr(rv.quiz).map(q => ({ q: S(q && q.q), a: line(q && q.a) })).filter(q => q.q && q.a.t && chk(q.a)) };
+    c.parts = c.parts.filter(p => p.dialogue.length || p.notes.length);
+    if (!c.parts.length) throw new Error('Nội dung bài học không có mảng "parts" hợp lệ.');
+    if (badScript) W.push(badScript + ' câu không phải ' + L.name + ' (không có ký tự ' + L.native + ') — nên yêu cầu AI viết lại.');
+    if (noRom) W.push(noRom + ' câu thiếu phiên âm ("rom") nên lớp chữ phiên âm bị bỏ ở các câu đó.');
+    if (noTr) W.push(noTr + ' câu thiếu nghĩa ("tr") nên lớp chữ nghĩa bị bỏ ở các câu đó.');
+    c.parts.forEach((p, i) => { if (!p.dialogue.length) W.push('Phần ' + (i + 1) + ' chưa có hội thoại.'); if (!p.notes.length) W.push('Phần ' + (i + 1) + ' chưa có ghi chú ngôn ngữ.'); });
+    if (c.review.vocab.length > 9) W.push('Bảng từ vựng có ' + c.review.vocab.length + ' mục — chỉ hiện 9 mục đầu.');
+    if (c.review.phrases.length > 5) W.push('Bảng câu hay dùng có ' + c.review.phrases.length + ' mục — chỉ hiện 5 mục đầu.');
+    return c;
+  },
+
+  build(c, K) {
+    const { L, I, ui, cast, voice, learn } = K, scenes = [], H = cast.host, P = cast.partner, X = MAU1;
+    const hostStage = (name, st, opt = {}) => {
+      const ch = K.char(H, st.host), b = K.scene(name, st, [ch]);
+      return { b, ch, st };
+    };
+    const clips = Object.fromEntries(Object.entries(MAU1_CLIPS).map(([k, v]) => [k, K.clip(v)]));
+    if (!clips.idle && !clips.talk) K.W.push('THIẾU clip đứng yên / nói chuyện trong thư viện — nhân vật có thể bị T-pose.');
+    const talk = clips.talk || clips.soft || clips.idle, idle = clips.idle || talk;
+    const bow = (b, ch, at) => { if (clips.bow) { ch.clips.push({ id: K.uid(), clip: clips.bow.id, start: r2(at), dur: r2(clips.bow.dur), loop: false }); b.bump(at + clips.bow.dur); } };
+    const heading = (b, big, small) => {   // tiêu đề to giữa màn hình (Phần n / Ôn tập)
+      const t = b.say(b.sc.chars[0], big + ': ' + small, 'I', .3);
+      b.dlg('title1', big, I.code, ui.host, { size: fit(big, 110, 1500), color: COL.tgt, x: 50, y: 39.5 }, 0, t.end + .1);
+      b.dlg('title2', small, I.code, ui.host, { size: fit(small, 80, 1600), color: COL.tgt, x: 50, y: 60 }, 0, t.end + .1);
+    };
+    const left = { x: 38, maxW: 1400 };
+
+    /* 1 · Mở đầu */
+    {
+      const { b, ch, st } = hostStage('Mở đầu', X.open), g = c.intro.greet;
+      if (g.t) { const t = b.tts(ch, g.r || g.t, L.code, voice.hostT, 0, K.est(g.r || g.t, L), null); b.stack(g, 0, t.dur, ui.host, { x: 50, ys: BOT, sizes: [66, 46, 46], maxW: 1700 }); bow(b, ch, Math.max(0, t.dur - 1)); }
+      b.cam(ch, st.cam); b.expr(ch, H, MAU1_EXPR.hostGreet, 0, b.end + .7);
+      b.later(dur => { const e = clips.bow ? Math.max(0, (g.t ? b.end - clips.bow.dur : dur) ) : dur; if (idle) ch.clips.unshift({ id: K.uid(), clip: idle.id, start: 0, dur: r2(Math.max(.1, Math.min(dur, e + .1))), loop: true }); });
+      scenes.push(b.finish(.1));
+    }
+    /* 2 · Chủ đề hôm nay (nhân vật đi vào rồi nói) */
+    if (c.intro.theme.t) {
+      const { b, ch, st } = hostStage('Chủ đề: ' + (c.title || '…'), X.topic), g = c.intro.theme, t0 = clips.walk ? 5.8 : .5;
+      if (clips.walk) ch.clips.push({ id: K.uid(), clip: clips.walk.id, start: 0, dur: r2(Math.min(clips.walk.dur, t0)), loop: true });
+      const t = b.tts(ch, g.r || g.t, L.code, voice.hostT, t0, K.est(g.r || g.t, L), null);
+      b.stack(g, t0, t.dur, ui.host, { x: 50, ys: BOT, sizes: [66, 46, 46], maxW: 1700 });
+      b.cam(ch, st.cam); b.expr(ch, H, MAU1_EXPR.hostTalk, t0 - .3, t.dur + .5);
+      b.later(dur => { const s = clips.walk ? Math.min(clips.walk.dur, t0) : 0; if (talk && dur > s) ch.clips.push({ id: K.uid(), clip: (clips.nod || talk).id, start: r2(s), dur: r2(dur - s), loop: true }); });
+      scenes.push(b.finish(.4));
+    }
+    /* Cảnh hội thoại A (bạn) ↔ B (người dẫn); nhiều nhóm = chạy liền như một đoạn phim (mỗi nhóm bắt đầu lại từ A, có nhãn phần ở trên). */
+    const dialogScene = (name, groups) => {
+      const st = X.dialog, A = K.char(P, st.A), B = K.char(H, st.B), b = K.scene(name, st, [A, B]);
+      const win = { A: [], B: [] }, seen = { A: 0, B: 0 }; let cur = .2;
+      groups.forEach(g => {
+        const g0 = cur;
+        g.lines.forEach((l, i) => {
+          const who = i % 2 ? 'B' : 'A', ch = who === 'A' ? A : B, ent = who === 'A' ? P : H, tx = l.r || l.t, d = K.est(tx, L);
+          b.tts(ch, tx, L.code, voice[who], cur, d, null);
+          b.stack(l, cur, d, who, { x: 50, ys: BOT, sizes: [66, 46, 46], maxW: 1700 });
+          b.expr(ch, ent, MAU1_EXPR[who][seen[who]++ ? 'rest' : 'first'], cur, Math.min(d + .2, 2));
+          win[who].push([cur, cur + d]); cur += d + .5;
+        });
+        if (g.label) b.dlg('lbl', g.label, I.code, ui.host, { size: 40, color: COL.head, x: 50, y: 8 }, g0, cur - g0 - .2);
+        cur += .5;   // nghỉ giữa các phần
+      });
+      b.cam(A, st.cam);
+      K.loopClips(b, A, idle, clips.soft || talk, win.A); K.loopClips(b, B, idle, clips.soft || talk, win.B);
+      return b.finish(.6);
+    };
+    /* 3 · Từng phần */
+    c.parts.forEach((p, pi) => {
+      const n = pi + 1;
+      { // tiêu đề phần
+        const { b, ch, st } = hostStage(ui.part(n) + ': ' + (p.title || '…'), X.host);
+        heading(b, ui.part(n), p.title || '');
+        b.cam(ch, st.cam); b.expr(ch, H, MAU1_EXPR.hostTitle, 0, b.end + .6); K.loopClips(b, ch, clips.nod || idle, null);
+        scenes.push(b.finish(.7));
+      }
+      if (p.dialogue.length) scenes.push(dialogScene('Hội thoại: ' + ui.part(n), [{ lines: p.dialogue }]));
+      p.notes.forEach((nt, ni) => { // ghi chú ngôn ngữ
+        const st = X.host, { b, ch } = hostStage('Ghi chú ' + n + '.' + (ni + 1) + ': ' + (nt.phrase.rom || nt.phrase.t), st), ph = nt.phrase, pt = ph.r || ph.t;
+        let cur = .5; const blocks = [], speak = (seg, bl) => {
+          const isT = seg.t !== undefined, tx = isT ? (seg.r || seg.t) : seg.i, t = b.say(ch, tx, isT ? 'T' : 'I', cur);
+          bl.s = bl.s ?? t.start; bl.e = t.end; bl.parts.push(isT ? ((K.showRom && seg.rom) || seg.t) : seg.i); cur = t.end + .3;
+        };
+        cur = b.say(ch, pt, 'T', cur).end + .45;   // đọc mẫu lần 1 (chưa có phụ đề)
+        const bl0 = nt.blocks.length ? nt.blocks : [{ say: [], point: '' }];
+        bl0.forEach((bk, i) => { const bl = { parts: [], point: bk.point }; blocks.push(bl); (i === 0 ? [{ t: ph.t, rom: ph.rom, r: ph.r }, ...bk.say] : bk.say).forEach(s => speak(s, bl)); });
+        const end = b.end;   // hết lời → các lớp chữ cố định kéo tới hết cảnh
+        const full = end + .4;
+        b.dlg('head', ui.part(n) + ' · ' + ui.note + ' ' + n + '.' + (ni + 1), I.code, ui.host, { size: 40, color: COL.head, x: left.x, y: 12 }, 0, full);
+        const lay = [['tgt', ph.t, L.code, COL.tgt, 88]]; if (K.showRom && ph.rom) lay.push(['rom', ph.rom, 'en', COL.rom, 50]); if (K.showTr && ph.tr) lay.push(['tr', ph.tr, I.code, COL.tr, 50]);
+        lay.forEach(([k, tx, lg, col, sz], i) => b.dlg('N' + k, tx, lg, ui.host, { size: fit(tx, sz, left.maxW), color: col, x: left.x, y: NOTE_Y[lay.length - 1][i] }, 0, full));
+        let pi2 = 0;
+        blocks.forEach(bl => {
+          b.dlg('sub', wrap(bl.parts.join(' '), CJK.test(bl.parts.join('')) ? 22 : 36), I.code, ui.host, { size: 42, color: COL.tgt, x: left.x, y: 89.5 }, bl.s, bl.e - bl.s);
+          if (bl.point && pi2 < 2) b.dlg('pt' + pi2, bl.point, I.code, ui.host, { size: fit(bl.point, 40, left.maxW), color: COL.tgt, x: left.x, y: 64.5 + 9 * pi2++ }, bl.s, full - bl.s);
+        });
+        b.cam(ch, st.cam); b.expr(ch, H, MAU1_EXPR.hostTalk, 0, full - .1); K.loopClips(b, ch, talk, null);
+        scenes.push(b.finish(.4));
+      });
+    });
+    /* 3b · Xem lại toàn bộ hội thoại như một đoạn phim */
+    const groups = c.parts.map((p, i) => ({ label: ui.part(i + 1) + (p.title ? ' · ' + p.title : ''), lines: p.dialogue })).filter(g => g.lines.length);
+    if (learn.full !== false && groups.length) {
+      const { b, ch, st } = hostStage(ui.full[0], X.host);
+      heading(b, ui.full[0], ui.full[1]); b.cam(ch, st.cam); b.expr(ch, H, MAU1_EXPR.hostTitle, 0, b.end + .6); K.loopClips(b, ch, clips.nod || idle, null);
+      scenes.push(b.finish(.7));
+      scenes.push(dialogScene(ui.full[1], groups));
+    }
+    /* 4 · Ôn tập */
+    { // tiêu đề
+      const { b, ch, st } = hostStage(ui.review, X.host);
+      heading(b, ui.review, ui.reviewSub); b.cam(ch, st.cam); b.expr(ch, H, MAU1_EXPR.hostTitle, 0, b.end + .6); K.loopClips(b, ch, clips.nod || idle, null);
+      scenes.push(b.finish(.7));
+    }
+    const table = (name, head, items, maxRows, twoLine) => {
+      if (!items.length) return;
+      const { b, ch, st } = hostStage(name, X.host), rows = items.slice(0, maxRows), rom = K.showRom && rows.some(r => r.rom), tr = K.showTr && rows.some(r => r.tr); let cur = .6;
+      const x = twoLine ? [24, 24, 66] : rom ? [15, 40, 64] : [28, 28, 62], cw = twoLine ? 760 : 470;
+      const rowEnds = [];
+      rows.forEach((r, i) => {
+        const t1 = b.say(ch, r.r || r.t, 'T', cur); let e = t1.end;
+        if (tr && r.tr) e = b.say(ch, r.tr, 'I', e + .3).end;
+        const y = twoLine ? 18 + 15.8 * i : 17 + 9 * i; rowEnds.push([cur, y, r]); cur = e + .4;
+      });
+      const full = b.end + .6;
+      b.dlg('head', head, I.code, ui.host, { size: 40, color: COL.head, x: 38, y: 8 }, 0, full);
+      rowEnds.forEach(([s, y, r]) => {
+        b.dlg('c1', r.t, L.code, ui.host, { size: fit(r.t, 40, cw), color: COL.tgt, x: x[0], y }, s, full - s);
+        if (rom && r.rom) b.dlg('c2', r.rom, 'en', ui.host, { size: fit(r.rom, twoLine ? 32 : 40, cw), color: COL.rom, x: x[1], y: twoLine ? y + 7.8 : y }, s, full - s);
+        if (tr && r.tr) b.dlg('c3', r.tr, I.code, ui.host, { size: fit(r.tr, 40, twoLine ? 700 : 560), color: COL.tr, x: x[2], y }, s, full - s);
+      });
+      b.cam(ch, st.cam); b.expr(ch, H, MAU1_EXPR.hostTalk, 0, full - .1); K.loopClips(b, ch, talk, null);
+      scenes.push(b.finish(.4));
+    };
+    table('Ôn tập: Từ vựng', ui.review + ' · ' + ui.vocab, c.review.vocab, 9, false);
+    table('Ôn tập: Câu hay dùng', ui.review + ' · ' + ui.phrases, c.review.phrases, 5, true);
+    /* 5 · Câu đố nhanh */
+    if (c.review.quiz.length) {
+      const { b, ch, st } = hostStage(ui.quiz, X.host), qs = c.review.quiz.slice(0, 6); let cur = .6;
+      const spans = qs.map((q, i) => {
+        const qs0 = cur, qd = b.say(ch, q.q, 'I', cur), th = qd.end + .3, as = th + 3, ad = b.say(ch, q.a.r || q.a.t, 'T', as);
+        cur = ad.end + .6; return { q, i, qs0, qEnd: qd.end, th, as, ae: ad.end, next: cur };
+      });
+      spans.forEach(s => {
+        b.dlg('qh', ui.quiz + ' · ' + ui.qn(s.i + 1, qs.length), I.code, ui.host, { size: 40, color: COL.head, x: left.x, y: 12 }, s.qs0, s.next - s.qs0 - .2);
+        const qt = wrap(s.q.q, CJK.test(s.q.q) ? 18 : 26);
+        b.dlg('qq', qt, I.code, ui.host, { size: fit(qt, 52, left.maxW), color: COL.tgt, x: left.x, y: 30 }, s.qs0, s.next - s.qs0 - .2);
+        b.dlg('qt', ui.think, I.code, ui.host, { size: 40, color: COL.tr, x: left.x, y: 49 }, s.th, 3);
+        b.dlg('qa', s.q.a.t, L.code, ui.host, { size: fit(s.q.a.t, 88, left.maxW), color: COL.tgt, x: left.x, y: 68 }, s.as, s.ae - s.as + .3);
+        if (K.showRom && s.q.a.rom) b.dlg('qr', s.q.a.rom, 'en', ui.host, { size: fit(s.q.a.rom, 50, left.maxW), color: COL.rom, x: left.x, y: 82 }, s.as, s.ae - s.as + .3);
+      });
+      b.cam(ch, st.cam); b.expr(ch, H, MAU1_EXPR.hostTalk, 0, b.end + .3); K.loopClips(b, ch, talk, null);
+      scenes.push(b.finish(.4));
+    }
+    /* 6 · Kết thúc */
+    {
+      const { b, ch, st } = hostStage('Kết thúc', X.host), t = b.say(ch, ui.thanks + ' ' + ui.see, 'I', .5), by = c.outro.bye; let e = t.end;
+      if (by.t) { const tb = b.tts(ch, by.r || by.t, L.code, voice.hostT, t.end + .5, K.est(by.r || by.t, L), null); e = tb.start + tb.dur;
+        b.stack(by, tb.start, tb.dur, ui.host, { x: left.x, ys: [[70], [64, 78], [62, 75, 86]], sizes: [70, 46, 46], maxW: 1400 }); bow(b, ch, Math.max(0, e - 1)); }
+      b.dlg('t1', ui.thanks, I.code, ui.host, { size: fit(ui.thanks, 90, 1400), color: COL.tgt, x: left.x, y: 30 }, 0, b.end + .3);
+      b.dlg('t2', ui.see, I.code, ui.host, { size: fit(ui.see, 56, 1400), color: COL.tr, x: left.x, y: 44 }, 0, b.end + .3);
+      b.cam(ch, st.cam); b.expr(ch, H, MAU1_EXPR.hostTalk, 0, b.end + .3);
+      b.later(dur => { const s = clips.bow ? Math.max(0, e - 1) : dur; if (talk) ch.clips.unshift({ id: K.uid(), clip: talk.id, start: 0, dur: r2(Math.min(s + .1, dur)), loop: true }); });
+      scenes.push(b.finish(.3));
+    }
+    return scenes;
+  },
+};
+
+/* ================= 4 · PROMPT + CHUẨN HÓA ================= */
+/** learn = { lang, ilang, level, tpl, parts, host, partner, rom, tr, split } */
+export function buildPrompt(brief, learn = {}) {
+  const L = LANGS[learn.lang] || LANGS[DEFAULT_LANG], I = LANGS[learn.ilang] || LANGS[DEFAULT_ILANG], T = TEMPLATES[learn.tpl] || TEMPLATES[DEFAULT_TEMPLATE];
+  const lvl = L.levels.some(l => l[0] === learn.level) ? learn.level : L.levels[0][0];
+  const lineSpec = `{ "t": chữ ${L.name} (${L.native}) 100% như người bản xứ nói, có dấu câu để giọng đọc ngắt nhịp; KHÔNG lẫn phiên âm, nghĩa, ngoặc, emoji (giọng đọc đọc NGUYÊN chuỗi này)
+      "rom": ${L.rom ? L.rom + ': ' + L.romRule : 'để "" (' + L.name + ' không cần phiên âm)'}
+      "tr": nghĩa tự nhiên bằng ${I.name} (dịch ý, đúng sắc thái, không dịch từng từ)${L.ttsRule ? `\n      "r": (tuỳ chọn) ${L.ttsRule}` : ''} }`;
+  return `Bạn là giáo viên ${L.name} kiêm biên kịch video bài giảng. Hãy biến Ý TƯỞNG dưới đây thành NỘI DUNG BÀI HỌC dạng JSON cho mẫu video “${T.name}” của phần mềm Film Studio.
+
+NGƯỜI HỌC: học ${L.name} (${L.native}), trình độ ${lvl}, được hướng dẫn bằng ${I.name} (${I.native}).
+TRÌNH ĐỘ — ${L.level[lvl] || ''} Nội dung vượt trình độ (từ khó, ngữ pháp cao hơn) là KHÔNG ĐẠT; dễ hơn một chút thì được.
+${L.culture}
+
+Ý TƯỞNG / CHỦ ĐỀ / DANH SÁCH TỪ VỰNG:
+${String(brief || '').trim()}
+
+MỖI ĐỐI TƯỢNG L (một câu / cụm / từ) gồm:
+    ${lineSpec}
+  Mọi chữ hướng dẫn (title, tr, "i", point, q) viết bằng ${I.name}; mọi chữ được đọc theo giọng ${L.name} (t) viết bằng ${L.name}.
+
+${T.rules(learn, L, I)}
+
+TỰ KIỂM TRA TRƯỚC KHI TRẢ LỜI: (1) mọi mục trong Ý TƯỞNG đã được dạy? (2) mọi "t" đều 100% ${L.name} và đúng trình độ ${lvl}? (3) ${L.rom ? 'mọi "t" đều có "rom" đúng hệ ' + L.rom + '? (4) ' : ''}mọi câu đều có "tr"? (${L.rom ? 5 : 4}) mỗi ghi chú có "blocks" và khối 1 không chép lại "phrase"? Thiếu mục nào thì sửa rồi mới trả.
+Chỉ trả về MỘT khối JSON hợp lệ theo mẫu, không giải thích thêm.
+
+MẪU JSON:
+${T.schema(learn, L, I)}`;
+}
+
+/** raw = JSON AI trả về (đã extractJSON). ctx: { uid, CAMD, dlgDefaults(), learn }.
+ *  Trả { title, scenes, warnings, film: null, exprCount, subCount, vocabCount, learn: true }. */
+export function normalize(raw, cat, ctx) {
+  const learn = { lang: DEFAULT_LANG, ilang: DEFAULT_ILANG, tpl: DEFAULT_TEMPLATE, ...(ctx.learn || {}) };
+  if (!LANGS[learn.lang] || !LANGS[learn.ilang]) throw new Error('Ngôn ngữ chưa hỗ trợ: ' + learn.lang + ' / ' + learn.ilang);
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('Nội dung bài học phải là một đối tượng JSON có "parts".');
+  const T = TEMPLATES[learn.tpl] || TEMPLATES[DEFAULT_TEMPLATE], K = makeKit(ctx, cat, learn);
+  if (learn.lang === learn.ilang) K.W.push('Ngôn ngữ học và ngôn ngữ hướng dẫn trùng nhau — phần “nghĩa” sẽ là diễn giải cùng ngôn ngữ.');
+  const c = T.clean(raw, K), scenes = T.build(c, K);
+  return { title: c.title.slice(0, 80), scenes, warnings: K.W, film: null, exprCount: K.stats.expr, subCount: K.stats.sub, vocabCount: c.review.vocab.length, learn: true };
+}
