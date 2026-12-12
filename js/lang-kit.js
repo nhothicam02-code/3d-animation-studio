@@ -292,14 +292,14 @@ function makeKit(ctx, cat, learn) {
         ...K.bg(st), bg2: '#5b3fa8', bga: 135, bgfit: 'cover', bgz: 100, bgx: 0, bgy: 0, camk: { id: uid(), name: 'Camera', isCam: true }, env: null };
       if (sc.bgt === 'pano') sc.env = st.env ? clone(st.env) : { preset: 'sky', layers: [], anchor: true, pzoom: .75 };
       const b = {
-        sc, end: 0, uid,
+        sc, end: 0, seq: 0, uid,
         bump(t) { b.end = Math.max(b.end, t); },
         put(key, it, count = true) {
           let t = tr.find(x => x.key === key && x.items.every(o => it.start >= o.start + o.dur - 1e-6 || it.start + it.dur <= o.start + 1e-6));
           if (!t) tr.push(t = { key, items: [] });
           t.items.push(it); if (count) b.bump(it.start + it.dur); return it;
         },
-        tts(ch, text, lang, voice, start, dur, extra) { return b.put('tts', { id: uid(), type: 'tts', start: r2(start), text, lang, voice, ch: ch.id, rate: 1, pitch: 1, vol: 1, dur: r2(dur), off: 0, ...(extra || {}) }); },
+        tts(ch, text, lang, voice, start, dur, extra) { return b.put('tts', { id: uid(), type: 'tts', seq: b.seq++, start: r2(start), text, lang, voice, ch: ch.id, rate: 1, pitch: 1, vol: 1, dur: r2(dur), off: 0, ...(extra || {}) }); },
         /* Đọc một câu: trả { start, dur, end } — dur ước lượng, Studio căn lại theo giọng thật ở bước "Tạo giọng & căn lại". */
         say(ch, text, which, start, rate = 1) {
           const cfg = which === 'T' ? L : I, dur = K.est(text, cfg, rate);
@@ -469,6 +469,7 @@ TEMPLATES.mau1 = {
 
 QUY TẮC NỘI DUNG:
 - ${parts}; mỗi phần một chủ đề nhỏ, phần sau khó hơn một chút. Ý TƯỞNG là danh sách từ / câu thì MỌI mục phải xuất hiện trong hội thoại hoặc ghi chú, gom các mục cùng nhóm vào một phần; là chủ đề thì tự chọn những gì người học cần nhất.
+- "title" của mỗi phần là đối tượng L: "t" là tiêu đề ngắn bằng ${L.name} (≤ 40 ký tự), BẮT ĐẦU bằng số phần đúng cách nói của ${L.name} (vd "Part 1: …", "パート1：…"); "rom" cũng bắt đầu bằng số phần; "tr" là nghĩa ${I.name}, bắt đầu bằng số phần theo ${I.name} (vd "Phần 1: …"). Studio hiện và ĐỌC "t" bằng giọng ${L.name}.
 - "dialogue": 4–6 câu mỗi phần, luân phiên A rồi B (A nói câu đầu), ngắn, tự nhiên như người bản xứ nói, mỗi câu MỘT ý, đúng trình độ; cụm trọng tâm của phần phải nằm trong hội thoại.
 - "notes": 2–4 ghi chú mỗi phần; mỗi ghi chú giải thích MỘT câu / cụm lấy từ hội thoại ("phrase"): nghĩa, cách dùng, cách đọc, chữ / từ ghép nên, mẹo nhớ, khác biệt văn hóa. Mỗi ghi chú có 2–4 "blocks".
   • Studio tự đọc "phrase" 2 lần ở đầu ghi chú và tự đọc lại nó ở đầu khối 1 — KHÔNG chép lại "phrase" trong "say" của khối 1; khối 1 bắt đầu thẳng bằng lời giảng (vd "nghĩa là…").
@@ -484,7 +485,7 @@ QUY TẮC NỘI DUNG:
   "intro": { "greet": ${l}, "theme": ${l} },
   "parts": [
     {
-      "title": "<tiêu đề phần, bằng ${I.name}, ≤ 40 ký tự>",
+      "title": ${l},
       "dialogue": [ ${l}, ${l}, ${l}, ${l} ],
       "notes": [
         {
@@ -524,7 +525,9 @@ QUY TẮC NỘI DUNG:
           point: S(b && b.point),
         })).filter(b => b.say.length),
       })).filter(n => n.phrase.t && chk(n.phrase));
-      c.parts.push({ title: S(p && p.title), dialogue: lines(p && p.dialogue), notes });
+      const tl = p && p.title && typeof p.title === 'object' ? line(p.title) : { t: '', rom: '', tr: S(p && p.title), r: '' };
+      if (tl.t) chk(tl);
+      c.parts.push({ title: tl.tr || tl.t, tl, dialogue: lines(p && p.dialogue), notes });
     }
     const rv = raw.review || {};
     c.review = { vocab: lines(rv.vocab), phrases: lines(rv.phrases), quiz: arr(rv.quiz).map(q => ({ q: S(q && q.q), a: line(q && q.a) })).filter(q => q.q && q.a.t && chk(q.a)) };
@@ -602,7 +605,11 @@ QUY TẮC NỘI DUNG:
       const n = pi + 1;
       { // tiêu đề phần
         const { b, ch, st } = hostStage(ui.part(n) + ': ' + (p.title || '…'), X.host);
-        heading(b, ui.part(n), p.title || '');
+        if (p.tl && p.tl.t) {   // tiêu đề bằng ngôn ngữ học: hiện chữ gốc (+ phiên âm) + nghĩa bên dưới, và đọc luôn
+          const tt = b.say(ch, p.tl.r || p.tl.t, 'T', .3);
+          b.sfx('whoosh', 0, .5);
+          b.stack(p.tl, 0, tt.end + .1, ui.host, { x: 50, ys: [[48], [38, 58], [32, 50, 68]], sizes: [100, 56, 64], maxW: 1600 });
+        } else heading(b, ui.part(n), p.title || '');
         b.cam(ch, st.cam); b.expr(ch, H, MAU1_EXPR.hostTitle, 0, b.end + .6); K.loopClips(b, ch, clips.nod || idle, null);
         scenes.push(b.finish(.7));
       }
