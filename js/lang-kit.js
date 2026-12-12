@@ -571,7 +571,7 @@ QUY TẮC NỘI DUNG:
     }
     /* 2 · Chủ đề hôm nay (nhân vật đi vào rồi nói) */
     if (c.intro.theme.t) {
-      const { b, ch, st } = hostStage('Chủ đề: ' + (c.title || '…'), X.topic), g = c.intro.theme, t0 = clips.walk ? 5.8 : .5;
+      const { b, ch, st } = hostStage('Chủ đề: ' + (c.title || '…'), X.topic), g = c.intro.theme, t0 = clips.walk ? r2(Math.min(clips.walk.dur, 5.8) + .3) : .5;   // nói ngay sau khi đi vào xong (trước đây cố định 5,8 s → im lặng lâu)
       if (clips.walk) ch.clips.push({ id: K.uid(), clip: clips.walk.id, start: 0, dur: r2(Math.min(clips.walk.dur, t0)), loop: true });
       const t = b.tts(ch, g.r || g.t, L.code, voice.hostT, t0, K.est(g.r || g.t, L), null);
       b.stack(g, t0, t.dur, ui.host, { x: 50, ys: BOT, sizes: [66, 46, 46], maxW: 1700 });
