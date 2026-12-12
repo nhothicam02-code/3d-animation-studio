@@ -2,11 +2,11 @@
  "id": "gqco9jvd8",
  "name": "iiii",
  "created": 1797007155596,
- "updated": 1797041963936,
+ "updated": 1797043172866,
  "scenes": [
   {
    "id": "uzj3uevd8",
-   "name": "Cảnh 1",
+   "name": "Intro ",
    "duration": 5.733333333333333,
    "bg": "#171923",
    "cam": null,
@@ -317,7 +317,7 @@
   },
   {
    "id": "dql80e2ni",
-   "name": "Cảnh 1 (phần 2)",
+   "name": "Conversation: Family",
    "duration": 9.866666666666667,
    "bg": "#171923",
    "cam": null,
@@ -332,8 +332,8 @@
       "name": "Sói xám cute"
      },
      "x": -2.17,
-     "z": -0.07,
-     "rot": 39.3,
+     "z": 2.89,
+     "rot": -68.3,
      "scale": 1,
      "opacity": 1,
      "y": 0,
@@ -682,8 +682,8 @@
   },
   {
    "id": "d7uaat1p4",
-   "name": "Cảnh 1 (phần 2) (bản sao)",
-   "duration": 4.33333,
+   "name": "Part 1: Talking About Family",
+   "duration": 3.8,
    "bg": "#171923",
    "cam": null,
    "chars": [
@@ -698,7 +698,7 @@
      },
      "x": -2.17,
      "z": 3.1,
-     "rot": -68.3,
+     "rot": -137.5,
      "scale": 1,
      "opacity": 1,
      "y": 0,
@@ -708,13 +708,13 @@
      "sy": 1,
      "sz": 1,
      "lock": true,
-     "fixed": true,
+     "fixed": false,
      "clips": [
       {
        "id": "hfi6ao1p5",
        "clip": "nghe-gat-dau",
        "start": 0,
-       "dur": 4,
+       "dur": 3.4333,
        "loop": true
       }
      ]
@@ -817,9 +817,9 @@
        "target": "lc2o6o1p5",
        "shot": "free",
        "fp": [
-        -7.45869,
-        1.13984,
-        2.94747
+        -5.38898,
+        0.72081,
+        -3.26669
        ],
        "fa": [
         0.74591,
@@ -837,7 +837,7 @@
        "fxi": 1,
        "tin": 0,
        "tout": 0,
-       "dur": 4.333333333333333
+       "dur": 3.7667
       }
      ]
     },
@@ -855,7 +855,7 @@
        "rest": 0,
        "mamp": 0.5,
        "blink": true,
-       "dur": 4.2667
+       "dur": 3.7
       }
      ]
     },
@@ -866,22 +866,22 @@
        "id": "ru55wp1p5",
        "type": "tts",
        "start": 0,
-       "text": "Hỏi về gia đình",
-       "lang": "ja",
-       "voice": "edge:ja-JP-NanamiNeural",
+       "text": "Part 1: Talking About Family",
+       "lang": "en",
+       "voice": "edge:en-US-AriaNeural",
        "ch": "lc2o6o1p5",
        "rate": 1,
        "pitch": 1,
        "vol": 1,
-       "dur": 3.533333333333333,
-       "media": "3119r68gw",
+       "dur": 2.966666666666667,
+       "media": "c0asgjhmw",
        "off": 0,
        "baked": {
         "rate": 1,
         "pitch": 1,
         "eng": "edge",
-        "text": "今日は「家族」がメインテーマです。",
-        "voice": "edge:ja-JP-NanamiNeural"
+        "text": "Part 1: Talking About Family",
+        "voice": "edge:en-US-AriaNeural"
        }
       }
      ]
@@ -909,14 +909,14 @@
        "vol": 1,
        "who": "Nhân vật",
        "font": "Be Vietnam Pro",
-       "text": "Hỏi về\ngia đình",
-       "size": 111,
+       "text": "Part 1\nTalking About Family",
+       "size": 82,
        "color": "#ffffff",
-       "x": 32.57,
-       "y": 50.7,
+       "x": 37.7,
+       "y": 50.72,
        "rot": 0,
        "opacity": 1,
-       "dur": 3.6333
+       "dur": 3.0667
       }
      ]
     }
@@ -991,7 +991,7 @@
   },
   {
    "id": "bdwb8hja5",
-   "name": "Cảnh 3",
+   "name": "Hội thoại",
    "duration": 17.633333333333333,
    "bg": "#171923",
    "cam": null,
@@ -1662,6 +1662,315 @@
    "bgz": 100,
    "bgx": 0,
    "bgy": 0
+  },
+  {
+   "id": "blax8mab5",
+   "name": "Part 1: Talking About Family (bản sao)",
+   "duration": 3.93333,
+   "bg": "#171923",
+   "cam": null,
+   "chars": [
+    {
+     "id": "pybz6fab5",
+     "file": "Soi_xam.character.json",
+     "name": "Sói xám cute",
+     "custom": {
+      "id": "soi-xam-cute-mxf6k1cw",
+      "dataPath": "characters/custom/soi-xam-cute-mxf6k1cw.json",
+      "name": "Sói xám cute"
+     },
+     "x": -2.17,
+     "z": 3.1,
+     "rot": -137.5,
+     "scale": 1,
+     "opacity": 1,
+     "y": 0,
+     "rx": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": false,
+     "clips": [
+      {
+       "id": "oogd2lab5",
+       "clip": "noi-chuyen-soi-noi",
+       "start": 0,
+       "dur": 3.933333333333333,
+       "loop": true
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "njt0cmab5",
+     "name": "nền gạch",
+     "src": "lib",
+     "ref": "nen-mxj7j8z7lqm",
+     "cat": "env-ground",
+     "path": "library/assets/env-ground/nen-mxj7j8z7lqm.glb",
+     "ext": "glb",
+     "x": -0.05,
+     "y": -0.4,
+     "z": 1.46,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "sx": 0.908,
+     "sy": 0.908,
+     "sz": 0.908,
+     "lock": true,
+     "fixed": true,
+     "opacity": 1
+    },
+    {
+     "id": "xlcth6ab5",
+     "name": "nhà",
+     "src": "lib",
+     "ref": "nha-mxj7ltw88ed",
+     "cat": "env-building",
+     "path": "library/assets/env-building/nha-mxj7ltw88ed.glb",
+     "ext": "glb",
+     "x": -1.67,
+     "y": 0,
+     "z": 4.98,
+     "rx": 0,
+     "rot": 193.3,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "opacity": 1
+    },
+    {
+     "id": "y0l1lkab5",
+     "name": "hàng rào",
+     "src": "lib",
+     "ref": "hangrao-mxj7mp6h0xo",
+     "cat": "env-prop",
+     "path": "library/assets/env-prop/hangrao-mxj7mp6h0xo.glb",
+     "ext": "glb",
+     "x": 1.16,
+     "y": 0,
+     "z": 1.28,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "sx": 6.518,
+     "sy": 6.518,
+     "sz": 6.518,
+     "lock": true,
+     "fixed": true,
+     "opacity": 1
+    },
+    {
+     "id": "eos2krab5",
+     "name": "cây",
+     "src": "lib",
+     "ref": "cay-mxj7klc54sn",
+     "cat": "env-tree",
+     "path": "library/assets/env-tree/cay-mxj7klc54sn.glb",
+     "ext": "glb",
+     "x": 1.2,
+     "y": 0,
+     "z": -1.5,
+     "rx": 0,
+     "rot": -53.8,
+     "rz": 0,
+     "sx": 2.305,
+     "sy": 2.305,
+     "sz": 2.305,
+     "lock": true,
+     "fixed": false,
+     "opacity": 1
+    }
+   ],
+   "tracks": [
+    {
+     "id": "wqe8k6ab6",
+     "items": [
+      {
+       "id": "v6revnab6",
+       "type": "cam",
+       "start": 0,
+       "target": "pybz6fab5",
+       "shot": "free",
+       "fp": [
+        -5.38898,
+        0.72081,
+        -3.26669
+       ],
+       "fa": [
+        0.74591,
+        1.27208,
+        2.20532
+       ],
+       "ffov": 35,
+       "yaw": 0,
+       "hgt": 0,
+       "pin": 0,
+       "fov": 35,
+       "mv": "none",
+       "mva": 1,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "dur": 3.9
+      }
+     ]
+    },
+    {
+     "id": "ek72j0ab6",
+     "items": [
+      {
+       "id": "ot7k84ab6",
+       "type": "expr",
+       "start": 0,
+       "ch": "pybz6fab5",
+       "expr": "ex-mxf0fk9r0hy",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 3.8333
+      }
+     ]
+    },
+    {
+     "id": "tlw051ab6",
+     "items": [
+      {
+       "id": "5mwhr3ab6",
+       "type": "tts",
+       "start": 0,
+       "text": "Part 2: Talking About Parents",
+       "lang": "en",
+       "voice": "edge:en-US-AriaNeural",
+       "ch": "pybz6fab5",
+       "rate": 1,
+       "pitch": 1,
+       "vol": 1,
+       "dur": 3.1,
+       "media": "heaogkn1r",
+       "off": 0,
+       "baked": {
+        "rate": 1,
+        "pitch": 1,
+        "eng": "edge",
+        "text": "Part 2: Talking About Parents",
+        "voice": "edge:en-US-AriaNeural"
+       }
+      }
+     ]
+    },
+    {
+     "id": "u1pfsuab6",
+     "items": [
+      {
+       "id": "i0cg8cab6",
+       "type": "dlg",
+       "start": 0,
+       "rx": 0,
+       "ry": 0,
+       "zi": 0,
+       "sx": 1,
+       "sy": 1,
+       "lock": true,
+       "nm": false,
+       "anim": "none",
+       "animd": 0.35,
+       "lang": "vi",
+       "voice": "",
+       "rate": 1,
+       "pitch": 1,
+       "vol": 1,
+       "who": "Nhân vật",
+       "font": "Be Vietnam Pro",
+       "text": "Part 2\nTalking About Parents",
+       "size": 82,
+       "color": "#ffffff",
+       "x": 37.7,
+       "y": 50.72,
+       "rot": 0,
+       "opacity": 1,
+       "dur": 3.2
+      }
+     ]
+    }
+   ],
+   "lights": [
+    {
+     "id": "e5rmc0ab6",
+     "name": "Môi trường 1",
+     "lt": "amb",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": -1.2,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 1.2,
+     "y": 3
+    },
+    {
+     "id": "9fsomuab6",
+     "name": "Bán cầu 1",
+     "lt": "hemi",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": -1.2,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 2.2,
+     "color2": "#666070",
+     "y": 3
+    }
+   ],
+   "bgt": "pano",
+   "bg2": "#5b3fa8",
+   "bga": 135,
+   "bgfit": "cover",
+   "bgz": 100,
+   "bgx": 0,
+   "bgy": 0,
+   "camk": {
+    "id": "gwsr6hve6",
+    "name": "Camera",
+    "isCam": true,
+    "cpx": -1.085,
+    "cpy": 1.3,
+    "cpz": 4.24954,
+    "ctx": -1.085,
+    "cty": 0.9,
+    "ctz": 0,
+    "cfov": 35
+   },
+   "env": {
+    "preset": "river",
+    "layers": [],
+    "anchor": true,
+    "pbd": 0.2,
+    "rot": -87,
+    "pzoom": 0.5
+   },
+   "bgm": "lib:lang-que-pastel-ben-san-khau-hoa-mxj5tskdyax"
   }
  ],
  "fmt": {
