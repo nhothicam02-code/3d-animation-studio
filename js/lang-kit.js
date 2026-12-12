@@ -121,27 +121,40 @@ function whoosh(buf) {
     buf[i] = .7 * s * s * y;
   }
 }
-/* nhạc nền tập trung: hợp âm đệm chậm (4 giây / hợp âm) + tiếng gảy thưa, lặp đều, không có trống hay giai điệu lấn lời */
+/* nhạc nền tập trung (bản êm): hợp âm đệm nằm ở quãng trung (không còn nốt trầm < 160 Hz làm loa rè),
+   mỗi nốt chỉ một sóng sin + hoạ âm rất nhẹ (không còn cặp sin lệch tần gây “rung / ù”), chuyển hợp âm bằng đường cong cosin,
+   gảy thưa và mềm; cuối cùng lọc thông cao ~150 Hz + thông thấp ~2,4 kHz để loại tiếng “xè” và tiếng ù. */
 function focusMusic(buf, total) {
-  const chords = [[48, 55, 64, 71], [45, 52, 60, 67], [41, 48, 57, 64], [43, 50, 59, 64]], bar = 4;
+  const chords = [[60, 64, 67, 71], [57, 60, 64, 67], [53, 57, 60, 64], [55, 59, 62, 64]], bar = 4, ov = 1.5;   // C△7 · Am7 · F△7 · G (nốt cao nhất 71 ≈ 494 Hz)
   for (let k = 0; k * bar < total; k++) {
-    const c = chords[k % 4], at = k * bar;
-    c.forEach(m => {
-      const f = hz(m), i0 = Math.round(at * SR), n = Math.round((bar + 1) * SR);   // chồng 1 giây sang hợp âm sau cho liền
+    const c = chords[k % 4], at = k * bar, len = bar + ov;
+    c.forEach((m, j) => {
+      const f = hz(m), i0 = Math.round(at * SR), n = Math.round(len * SR), ph = j * 1.7;   // lệch pha từng nốt → không cộng đỉnh cùng lúc
       for (let i = 0; i < n && i0 + i < buf.length; i++) {
-        const t = i / SR, env = Math.min(1, t, bar + 1 - t);
-        buf[i0 + i] += .11 * env * (Math.sin(2 * Math.PI * f * t) + .5 * Math.sin(2 * Math.PI * f * 1.003 * t));
+        const t = i / SR, up = Math.min(1, t / ov), dn = Math.min(1, (len - t) / ov), env = Math.sin(Math.PI / 2 * up) * Math.sin(Math.PI / 2 * dn);   // vào / ra êm, tổng công suất hai hợp âm liền nhau gần như không đổi
+        buf[i0 + i] += .075 * env * (Math.sin(2 * Math.PI * f * t + ph) + .12 * Math.sin(4 * Math.PI * f * t + ph * 2));
       }
     });
-    note(buf, at + .5, c[2] + 12, 2, .07, 2.5, .02);
-    note(buf, at + 2.5, c[3] + 12, 1.5, .05, 3, .02);
+    note(buf, at + .5, c[2] + 12, 2.2, .035, 2, .04);
+    note(buf, at + 2.5, c[3] + 12, 1.8, .028, 2.4, .04);
+  }
+}
+/* lọc vòng kín trên đúng một chu kỳ lặp (chạy 2 vòng, giữ vòng 2) nên chỗ nối đầu–cuối vẫn liền, không “khấc” */
+function smooth(x, hp, lp, gain = 1) {
+  const a = Math.exp(-2 * Math.PI * hp / SR), b = Math.exp(-2 * Math.PI * lp / SR);
+  let l1 = 0, l2 = 0, l3 = 0, px = 0, py = 0;
+  for (let pass = 0; pass < 2; pass++) for (let i = 0; i < x.length; i++) {
+    l1 = (1 - b) * x[i] + b * l1; l2 = (1 - b) * l1 + b * l2;   // thông thấp 2 bậc (mềm hơn 1 bậc)
+    const y = a * (py + l2 - px); px = l2; py = y;               // thông cao 1 bậc
+    if (pass) x[i] = y * gain;
   }
 }
 /* Tiếng môi trường & nhạc: tính MỘT chu kỳ rồi lặp lại (nhanh); phần đuôi tràn chu kỳ được cuộn về đầu nên không bị “khấc”. */
-function loop(buf, sec, make) {
+function loop(buf, sec, make, post) {
   const n = Math.round(sec * SR), x = new Float32Array(n + 2 * SR), one = x.subarray(0, n);
   make(x, sec);
   for (let i = n; i < x.length; i++) x[i - n] += x[i];
+  if (post) post(one);
   for (let i = 0; i < buf.length; i++) buf[i] = one[i % n];
 }
 const rnd = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -186,7 +199,7 @@ export const SOUNDS = [
   { id: 'synth:tick', name: 'Đếm ngược 3 giây', cat: 'sfx', dur: 3, make: b => [0, 1, 2].forEach(i => note(b, i, 84 + (i === 2 ? 5 : 0), .12, .35, 30, .002)) },
   { id: 'synth:correct', name: 'Đáp án (ting)', cat: 'sfx', dur: 1, make: b => { note(b, 0, 83, .5, .3, 6); note(b, .12, 88, .85, .3, 4); } },
   { id: 'synth:outro', name: 'Kết bài (chuông đi xuống)', cat: 'sfx', dur: 2, make: b => { [84, 79, 76].forEach((m, i) => note(b, i * .2, m, .8, .25, 4)); note(b, .6, 72, 1.4, .3, 2.5); } },
-  { id: 'synth:focus', name: 'Nhạc nền tập trung', cat: 'bgmusic', dur: 180, make: b => loop(b, 16, focusMusic) },
+  { id: 'synth:focus', name: 'Nhạc nền tập trung', cat: 'bgmusic', dur: 180, make: b => loop(b, 16, focusMusic, x => smooth(x, 150, 2400, 1.5)) },
   { id: 'synth:amb-birds', name: 'Môi trường: ngoài trời (gió, chim)', cat: 'sfx', dur: 180, make: b => loop(b, 30, birds) },
   { id: 'synth:amb-rain', name: 'Môi trường: mưa nhẹ', cat: 'sfx', dur: 180, make: b => loop(b, 30, rain) },
 ];
@@ -202,6 +215,9 @@ export function synthWav(id) {
   for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.round(Math.max(-1, Math.min(1, buf[i])) * 32767), true);
   return out;
 }
+
+/* Độ dài tối đa (giây) của tiếng hiệu ứng lấy từ thư viện, theo vai trò — để không làm lệch nhịp video (tick = đúng 3 giây đếm ngược). */
+const SFX_CAP = { intro: 4, whoosh: 2, pop: 1.5, tick: 3, correct: 2.5, outro: 5 };
 
 /* ================= 2 · BỘ DỰNG CẢNH (dùng chung cho mọi mẫu) ================= */
 const DLG_DEF = { nm: false, anim: 'none', animd: .35, lang: 'vi', voice: '', rate: 1, pitch: 1, vol: 1, who: '', font: 'Be Vietnam Pro', text: '', size: 34, color: '#ffffff', x: 50, y: 88, rot: 0, opacity: 1, dur: 3 };
@@ -309,16 +325,25 @@ function makeKit(ctx, cat, learn) {
           b.put('ex' + ch.id, { id: uid(), type: 'expr', ch: ch.id, expr: m.id, amt: 1, sync: true, rest: 0, mamp: .5, blink: true, start: r2(start), dur: r2(dur) }, false); stats.expr++;
         },
         later(fn) { fills.push(fn); },
-        /* Tiếng hiệu ứng tại thời điểm start. count = true: kéo dài cảnh cho đủ tiếng. */
+        /* Tiếng hiệu ứng tại thời điểm start. count = true: kéo dài cảnh cho đủ tiếng.
+           Người dùng chọn âm thanh thư viện cho vai trò này (learn.sfxIds[id]) thì dùng nó; không chọn thì dùng âm tự tạo. */
         sfx(id, start, vol = .35, count = false) {
           if (learn.sfx === false) return;
-          const d = SOUNDS.find(x => x.id === 'synth:' + id);
-          b.put('sfx', { id: uid(), type: 'aud', media: d.id, name: d.name, vol, start: r2(Math.max(0, start)), dur: d.dur }, count);
+          const d = SOUNDS.find(x => x.id === 'synth:' + id), at = r2(Math.max(0, start)), lib = (cat.audio || []).find(a => a.id === (learn.sfxIds || {})[id]);
+          const put = (m, s0, dur) => b.put('sfx', { id: uid(), type: 'aud', media: m.id, name: m.name, vol, start: r2(s0), dur: r2(dur) }, count);
+          if (!lib) return put(d, at, d.dur);
+          const len = lib.dur > 0 ? lib.dur : d.dur;
+          if (id === 'tick' && len <= 1.5) { for (let i = 0; i < 3; i++) put(lib, at + i, Math.min(len, 1)); return; }   // tiếng “tích” ngắn → lặp 3 lần, mỗi giây một lần (đếm ngược 3 giây)
+          put(lib, at, Math.min(len, SFX_CAP[id] || d.dur));
         },
         finish(tail = .4) {
           sc.duration = Math.max(1, r2(b.end + tail));
           fills.forEach(f => f(sc.duration));
-          if (learn.music !== false) { const d = SOUNDS.find(x => x.id === 'synth:focus'); b.put('bgm', { id: uid(), type: 'aud', media: d.id, name: d.name, vol: windowsVol, start: 0, dur: Math.min(sc.duration, d.dur) }, false); }
+          if (learn.music !== false) {
+            const lm = (cat.audio || []).find(a => a.id === learn.musicId);   // bài nhạc nền người dùng chọn từ thư viện
+            if (lm) b.put('bgm', { id: uid(), type: 'aud', media: lm.id, name: lm.name, vol: windowsVol, start: 0, dur: sc.duration, loop: true }, false);   // loop: Studio tự lặp bài cho hết cảnh
+            else { const d = SOUNDS.find(x => x.id === 'synth:focus'); b.put('bgm', { id: uid(), type: 'aud', media: d.id, name: d.name, vol: windowsVol, start: 0, dur: Math.min(sc.duration, d.dur) }, false); }
+          }
           const amb = SOUNDS.find(x => x.id === 'synth:amb-' + (learn.amb ?? 'birds'));
           if (amb) b.put('amb', { id: uid(), type: 'aud', media: amb.id, name: amb.name, vol: r2(windowsVol * (amb.id === 'synth:amb-rain' ? 2 : 3)), start: 0, dur: Math.min(sc.duration, amb.dur) }, false);
           sc.tracks = tr.map(t => ({ id: uid(), items: t.items }));
