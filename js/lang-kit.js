@@ -99,6 +99,110 @@ export const UI = {
   ko: { full: ['다시 보기', '전체 대화'], host: '진행자', part: n => '파트 ' + n, note: '언어 노트', review: '복습', reviewSub: '어휘와 퀴즈', vocab: '어휘', phrases: '자주 쓰는 표현', quiz: '퀵 퀴즈', qn: (n, m) => n + '/' + m + '번', think: '잠깐 생각해 보세요…', thanks: '시청해 주셔서 감사합니다!', see: '다음 수업에서 만나요!' },
 };
 
+/* ================= ÂM THANH TỰ TẠO (không cần file trong thư viện) =================
+   Studio đăng ký các mục này như âm thanh thư viện; mẫu video chèn khối 'aud' trỏ tới id của chúng. */
+const SR = 22050;
+const hz = m => 440 * Math.pow(2, (m - 69) / 12);   // số nốt MIDI → tần số
+/* một nốt ấm: cơ bản + hoạ âm nhẹ, vào êm rồi tắt dần */
+function note(buf, at, m, len, amp, decay = 4, attack = .006) {
+  const f = hz(m), i0 = Math.round(at * SR), n = Math.round(len * SR);
+  for (let i = 0; i < n && i0 + i < buf.length; i++) {
+    const t = i / SR, env = Math.min(1, t / attack) * Math.exp(-decay * t) * Math.min(1, (len - t) / .03);
+    buf[i0 + i] += amp * env * (Math.sin(2 * Math.PI * f * t) + .25 * Math.sin(4 * Math.PI * f * t) * Math.exp(-6 * t));
+  }
+}
+/* tiếng “vút” chuyển phần: nhiễu lọc thông thấp, sáng dần rồi tối lại */
+function whoosh(buf) {
+  let y = 0, seed = 1;
+  for (let i = 0; i < buf.length; i++) {
+    const u = i / buf.length, s = Math.sin(Math.PI * u);
+    seed = (seed * 16807) % 2147483647;
+    y += (.02 + .3 * s * s) * ((seed / 2147483647) * 2 - 1 - y);
+    buf[i] = .7 * s * s * y;
+  }
+}
+/* nhạc nền tập trung: hợp âm đệm chậm (4 giây / hợp âm) + tiếng gảy thưa, lặp đều, không có trống hay giai điệu lấn lời */
+function focusMusic(buf, total) {
+  const chords = [[48, 55, 64, 71], [45, 52, 60, 67], [41, 48, 57, 64], [43, 50, 59, 64]], bar = 4;
+  for (let k = 0; k * bar < total; k++) {
+    const c = chords[k % 4], at = k * bar;
+    c.forEach(m => {
+      const f = hz(m), i0 = Math.round(at * SR), n = Math.round((bar + 1) * SR);   // chồng 1 giây sang hợp âm sau cho liền
+      for (let i = 0; i < n && i0 + i < buf.length; i++) {
+        const t = i / SR, env = Math.min(1, t, bar + 1 - t);
+        buf[i0 + i] += .11 * env * (Math.sin(2 * Math.PI * f * t) + .5 * Math.sin(2 * Math.PI * f * 1.003 * t));
+      }
+    });
+    note(buf, at + .5, c[2] + 12, 2, .07, 2.5, .02);
+    note(buf, at + 2.5, c[3] + 12, 1.5, .05, 3, .02);
+  }
+}
+/* Tiếng môi trường & nhạc: tính MỘT chu kỳ rồi lặp lại (nhanh); phần đuôi tràn chu kỳ được cuộn về đầu nên không bị “khấc”. */
+function loop(buf, sec, make) {
+  const n = Math.round(sec * SR), x = new Float32Array(n + 2 * SR), one = x.subarray(0, n);
+  make(x, sec);
+  for (let i = n; i < x.length; i++) x[i - n] += x[i];
+  for (let i = 0; i < buf.length; i++) buf[i] = one[i % n];
+}
+const rnd = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+/* nhiễu lọc thông thấp (k càng nhỏ càng trầm), to nhỏ dần theo gain(t); giây cuối hoà vào giây đầu */
+function noise(x, sec, k, amp, gain, seed) {
+  const r = rnd(seed), n = Math.round(sec * SR), tail = SR;
+  let y = 0;
+  for (let i = 0; i < n + tail; i++) {
+    y += k * (r() * 2 - 1 - y);
+    const fade = i < tail ? Math.sin(Math.PI / 2 * i / tail) : i >= n ? Math.cos(Math.PI / 2 * (i - n) / tail) : 1;
+    x[i] += amp * fade * gain((i % n) / SR) * y;
+  }
+}
+/* gió nhẹ + chim hót thưa */
+function birds(x, sec) {
+  noise(x, sec, .04, .35, t => .7 + .3 * Math.sin(2 * Math.PI * t / 10), 7);
+  const r = rnd(11);
+  for (let at = 1; at < sec - 1; at += 2 + r() * 3.5) {
+    const f = 2600 + r() * 1800, k = 2 + Math.floor(r() * 3), amp = .03 + r() * .05, up = r() < .5 ? 900 : -700;
+    for (let j = 0; j < k; j++) {
+      const i0 = Math.round((at + j * .13) * SR), n = Math.round(.09 * SR);
+      let ph = 0;
+      for (let i = 0; i < n; i++) { const u = i / n; ph += 2 * Math.PI * (f + up * u) / SR; x[i0 + i] += amp * Math.sin(Math.PI * u) ** 2 * Math.sin(ph); }
+    }
+  }
+}
+/* mưa rơi đều + vài giọt gần */
+function rain(x, sec) {
+  noise(x, sec, .35, .16, () => 1, 3);
+  noise(x, sec, .05, .3, t => .8 + .2 * Math.sin(2 * Math.PI * t / 15), 5);
+  const r = rnd(23);
+  for (let at = .1; at < sec; at += .05 + r() * .2) {
+    const i0 = Math.round(at * SR), f = 900 + r() * 2200, amp = .015 + r() * .035;
+    for (let i = 0; i < 400; i++) x[i0 + i] += amp * Math.min(1, i / 30) * Math.exp(-i / 90) * Math.sin(2 * Math.PI * f * i / SR);
+  }
+}
+
+export const SOUNDS = [
+  { id: 'synth:intro', name: 'Mở bài (chuông đi lên)', cat: 'sfx', dur: 1.4, make: b => [72, 76, 79, 84].forEach((m, i) => note(b, i * .14, m, .9, .3, 4)) },
+  { id: 'synth:whoosh', name: 'Chuyển phần (vút)', cat: 'sfx', dur: .7, make: whoosh },
+  { id: 'synth:pop', name: 'Hiện ý mới (pop)', cat: 'sfx', dur: .2, make: b => note(b, 0, 86, .2, .35, 22) },
+  { id: 'synth:tick', name: 'Đếm ngược 3 giây', cat: 'sfx', dur: 3, make: b => [0, 1, 2].forEach(i => note(b, i, 84 + (i === 2 ? 5 : 0), .12, .35, 30, .002)) },
+  { id: 'synth:correct', name: 'Đáp án (ting)', cat: 'sfx', dur: 1, make: b => { note(b, 0, 83, .5, .3, 6); note(b, .12, 88, .85, .3, 4); } },
+  { id: 'synth:outro', name: 'Kết bài (chuông đi xuống)', cat: 'sfx', dur: 2, make: b => { [84, 79, 76].forEach((m, i) => note(b, i * .2, m, .8, .25, 4)); note(b, .6, 72, 1.4, .3, 2.5); } },
+  { id: 'synth:focus', name: 'Nhạc nền tập trung', cat: 'bgmusic', dur: 180, make: b => loop(b, 16, focusMusic) },
+  { id: 'synth:amb-birds', name: 'Môi trường: ngoài trời (gió, chim)', cat: 'sfx', dur: 180, make: b => loop(b, 30, birds) },
+  { id: 'synth:amb-rain', name: 'Môi trường: mưa nhẹ', cat: 'sfx', dur: 180, make: b => loop(b, 30, rain) },
+];
+/** Tạo file WAV (mono 16-bit) của một âm thanh trong SOUNDS → Uint8Array. */
+export function synthWav(id) {
+  const d = SOUNDS.find(x => x.id === id);
+  if (!d) return null;
+  const n = Math.round(d.dur * SR), buf = new Float32Array(n), out = new Uint8Array(44 + n * 2), v = new DataView(out.buffer);
+  d.make(buf);
+  const str = (o, s) => { for (let i = 0; i < s.length; i++) out[o + i] = s.charCodeAt(i); };
+  str(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); str(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, SR, true); v.setUint32(28, SR * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); str(36, 'data'); v.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.round(Math.max(-1, Math.min(1, buf[i])) * 32767), true);
+  return out;
+}
+
 /* ================= 2 · BỘ DỰNG CẢNH (dùng chung cho mọi mẫu) ================= */
 const DLG_DEF = { nm: false, anim: 'none', animd: .35, lang: 'vi', voice: '', rate: 1, pitch: 1, vol: 1, who: '', font: 'Be Vietnam Pro', text: '', size: 34, color: '#ffffff', x: 50, y: 88, rot: 0, opacity: 1, dur: 3 };
 const COL = { tgt: '#ffffff', rom: '#9ee7ff', tr: '#ffe08a', head: '#c9b6ff' };   // chữ gốc · phiên âm · nghĩa · tiêu đề (màu của mẫu)
@@ -162,6 +266,7 @@ function makeKit(ctx, cat, learn) {
     },
     /* Một cảnh đang dựng: put() xếp khối vào track không chồng giờ; finish() chốt thời lượng rồi điền clip nền. */
     scene(name, st, chars) {
+      const windowsVol = /^Hội thoại|^Ghi chú/.test(name) ? .1 : .16;   // cảnh học chính thì nhạc nhỏ hơn
       const tr = [], fills = [], clone = o => JSON.parse(JSON.stringify(o));
       const sc = { id: uid(), name: String(name).slice(0, 60), duration: 5, bg: '#171923', cam: null, chars, props: (st.props || []).map(p => ({ ...clone(p), id: uid() })), tracks: [], lights: (st.lights || []).map(l => ({ ...clone(l), id: uid() })),
         ...K.bg(st), bg2: '#5b3fa8', bga: 135, bgfit: 'cover', bgz: 100, bgx: 0, bgy: 0, camk: { id: uid(), name: 'Camera', isCam: true }, env: null };
@@ -204,9 +309,18 @@ function makeKit(ctx, cat, learn) {
           b.put('ex' + ch.id, { id: uid(), type: 'expr', ch: ch.id, expr: m.id, amt: 1, sync: true, rest: 0, mamp: .5, blink: true, start: r2(start), dur: r2(dur) }, false); stats.expr++;
         },
         later(fn) { fills.push(fn); },
+        /* Tiếng hiệu ứng tại thời điểm start. count = true: kéo dài cảnh cho đủ tiếng. */
+        sfx(id, start, vol = .35, count = false) {
+          if (learn.sfx === false) return;
+          const d = SOUNDS.find(x => x.id === 'synth:' + id);
+          b.put('sfx', { id: uid(), type: 'aud', media: d.id, name: d.name, vol, start: r2(Math.max(0, start)), dur: d.dur }, count);
+        },
         finish(tail = .4) {
           sc.duration = Math.max(1, r2(b.end + tail));
           fills.forEach(f => f(sc.duration));
+          if (learn.music !== false) { const d = SOUNDS.find(x => x.id === 'synth:focus'); b.put('bgm', { id: uid(), type: 'aud', media: d.id, name: d.name, vol: windowsVol, start: 0, dur: Math.min(sc.duration, d.dur) }, false); }
+          const amb = SOUNDS.find(x => x.id === 'synth:amb-' + (learn.amb ?? 'birds'));
+          if (amb) b.put('amb', { id: uid(), type: 'aud', media: amb.id, name: amb.name, vol: r2(windowsVol * (amb.id === 'synth:amb-rain' ? 2 : 3)), start: 0, dur: Math.min(sc.duration, amb.dur) }, false);
           sc.tracks = tr.map(t => ({ id: uid(), items: t.items }));
           return sc;
         },
@@ -408,6 +522,7 @@ QUY TẮC NỘI DUNG:
     const bow = (b, ch, at) => { if (clips.bow) { ch.clips.push({ id: K.uid(), clip: clips.bow.id, start: r2(at), dur: r2(clips.bow.dur), loop: false }); b.bump(at + clips.bow.dur); } };
     const heading = (b, big, small) => {   // tiêu đề to giữa màn hình (Phần n / Ôn tập)
       const t = b.say(b.sc.chars[0], big + ': ' + small, 'I', .3);
+      b.sfx('whoosh', 0, .5);
       b.dlg('title1', big, I.code, ui.host, { size: fit(big, 110, 1500), color: COL.tgt, x: 50, y: 39.5 }, 0, t.end + .1);
       b.dlg('title2', small, I.code, ui.host, { size: fit(small, 80, 1600), color: COL.tgt, x: 50, y: 60 }, 0, t.end + .1);
     };
@@ -417,6 +532,7 @@ QUY TẮC NỘI DUNG:
     {
       const { b, ch, st } = hostStage('Mở đầu', X.open), g = c.intro.greet;
       if (g.t) { const t = b.tts(ch, g.r || g.t, L.code, voice.hostT, 0, K.est(g.r || g.t, L), null); b.stack(g, 0, t.dur, ui.host, { x: 50, ys: BOT, sizes: [66, 46, 46], maxW: 1700 }); bow(b, ch, Math.max(0, t.dur - 1)); }
+      b.sfx('intro', 0, .3);
       b.cam(ch, st.cam); b.expr(ch, H, MAU1_EXPR.hostGreet, 0, b.end + .7);
       b.later(dur => { const e = clips.bow ? Math.max(0, (g.t ? b.end - clips.bow.dur : dur) ) : dur; if (idle) ch.clips.unshift({ id: K.uid(), clip: idle.id, start: 0, dur: r2(Math.max(.1, Math.min(dur, e + .1))), loop: true }); });
       scenes.push(b.finish(.1));
@@ -444,6 +560,7 @@ QUY TẮC NỘI DUNG:
           b.expr(ch, ent, MAU1_EXPR[who][seen[who]++ ? 'rest' : 'first'], cur, Math.min(d + .2, 2));
           win[who].push([cur, cur + d]); cur += d + .5;
         });
+        if (g.label) b.sfx('whoosh', g0 - .2, .25);
         if (g.label) b.dlg('lbl', g.label, I.code, ui.host, { size: 40, color: COL.head, x: 50, y: 8 }, g0, cur - g0 - .2);
         cur += .5;   // nghỉ giữa các phần
       });
@@ -478,6 +595,7 @@ QUY TẮC NỘI DUNG:
         let pi2 = 0;
         blocks.forEach(bl => {
           b.dlg('sub', wrap(bl.parts.join(' '), CJK.test(bl.parts.join('')) ? 22 : 36), I.code, ui.host, { size: 42, color: COL.tgt, x: left.x, y: 89.5 }, bl.s, bl.e - bl.s);
+          if (bl.point && pi2 < 2) b.sfx('pop', bl.s, .3);
           if (bl.point && pi2 < 2) b.dlg('pt' + pi2, bl.point, I.code, ui.host, { size: fit(bl.point, 40, left.maxW), color: COL.tgt, x: left.x, y: 64.5 + 9 * pi2++ }, bl.s, full - bl.s);
         });
         b.cam(ch, st.cam); b.expr(ch, H, MAU1_EXPR.hostTalk, 0, full - .1); K.loopClips(b, ch, talk, null);
@@ -511,6 +629,7 @@ QUY TẮC NỘI DUNG:
       const full = b.end + .6;
       b.dlg('head', head, I.code, ui.host, { size: 40, color: COL.head, x: 38, y: 8 }, 0, full);
       rowEnds.forEach(([s, y, r]) => {
+        b.sfx('pop', s, .3);
         b.dlg('c1', r.t, L.code, ui.host, { size: fit(r.t, 40, cw), color: COL.tgt, x: x[0], y }, s, full - s);
         if (rom && r.rom) b.dlg('c2', r.rom, 'en', ui.host, { size: fit(r.rom, twoLine ? 32 : 40, cw), color: COL.rom, x: x[1], y: twoLine ? y + 7.8 : y }, s, full - s);
         if (tr && r.tr) b.dlg('c3', r.tr, I.code, ui.host, { size: fit(r.tr, 40, twoLine ? 700 : 560), color: COL.tr, x: x[2], y }, s, full - s);
@@ -531,6 +650,7 @@ QUY TẮC NỘI DUNG:
         b.dlg('qh', ui.quiz + ' · ' + ui.qn(s.i + 1, qs.length), I.code, ui.host, { size: 40, color: COL.head, x: left.x, y: 12 }, s.qs0, s.next - s.qs0 - .2);
         const qt = wrap(s.q.q, CJK.test(s.q.q) ? 18 : 26);
         b.dlg('qq', qt, I.code, ui.host, { size: fit(qt, 52, left.maxW), color: COL.tgt, x: left.x, y: 30 }, s.qs0, s.next - s.qs0 - .2);
+        b.sfx('tick', s.th, .35); b.sfx('correct', s.as - .25, .35);
         b.dlg('qt', ui.think, I.code, ui.host, { size: 40, color: COL.tr, x: left.x, y: 49 }, s.th, 3);
         b.dlg('qa', s.q.a.t, L.code, ui.host, { size: fit(s.q.a.t, 88, left.maxW), color: COL.tgt, x: left.x, y: 68 }, s.as, s.ae - s.as + .3);
         if (K.showRom && s.q.a.rom) b.dlg('qr', s.q.a.rom, 'en', ui.host, { size: fit(s.q.a.rom, 50, left.maxW), color: COL.rom, x: left.x, y: 82 }, s.as, s.ae - s.as + .3);
@@ -543,6 +663,7 @@ QUY TẮC NỘI DUNG:
       const { b, ch, st } = hostStage('Kết thúc', X.host), t = b.say(ch, ui.thanks + ' ' + ui.see, 'I', .5), by = c.outro.bye; let e = t.end;
       if (by.t) { const tb = b.tts(ch, by.r || by.t, L.code, voice.hostT, t.end + .5, K.est(by.r || by.t, L), null); e = tb.start + tb.dur;
         b.stack(by, tb.start, tb.dur, ui.host, { x: left.x, ys: [[70], [64, 78], [62, 75, 86]], sizes: [70, 46, 46], maxW: 1400 }); bow(b, ch, Math.max(0, e - 1)); }
+      b.sfx('outro', e, .35, true);
       b.dlg('t1', ui.thanks, I.code, ui.host, { size: fit(ui.thanks, 90, 1400), color: COL.tgt, x: left.x, y: 30 }, 0, b.end + .3);
       b.dlg('t2', ui.see, I.code, ui.host, { size: fit(ui.see, 56, 1400), color: COL.tr, x: left.x, y: 44 }, 0, b.end + .3);
       b.cam(ch, st.cam); b.expr(ch, H, MAU1_EXPR.hostTalk, 0, b.end + .3);
