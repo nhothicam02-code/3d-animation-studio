@@ -225,7 +225,7 @@ const SFX_CAP = { intro: 4, whoosh: 2, pop: 1.5, tick: 3, correct: 2.5, outro: 5
 
 /* ================= 2 · BỘ DỰNG CẢNH (dùng chung cho mọi mẫu) ================= */
 const DLG_DEF = { nm: false, anim: 'none', animd: .35, lang: 'vi', voice: '', rate: 1, pitch: 1, vol: 1, who: '', font: 'Be Vietnam Pro', text: '', size: 34, color: '#ffffff', x: 50, y: 88, rot: 0, opacity: 1, dur: 3 };
-const COL = { tgt: '#ffffff', rom: '#9ee7ff', tr: '#ffe08a', head: '#c9b6ff' };   // chữ gốc · phiên âm · nghĩa · tiêu đề (màu của mẫu)
+const COL = { tgt: '#ffffff', rom: '#9ee7ff', tr: '#ffe08a', head: '#c9b6ff', pt: '#b8f5c8' };   // chữ gốc · phiên âm · nghĩa · tiêu đề (màu của mẫu)
 
 /* Câu chủ yếu là chữ CJK? (câu tiếng Việt chỉ chèn một vài chữ như の vẫn ngắt dòng theo kiểu La-tinh) */
 const mostlyCJK = s => [...s].filter(ch => CJK.test(ch)).length > s.replace(/\s/g, '').length / 2;
@@ -252,6 +252,21 @@ function fit(text, size, maxW) {
   const w = (CJK.test(text) ? 1 : .55) * size * Math.max(...String(text).split('\n').map(l => l.length), 1);
   return w <= maxW ? size : Math.max(Math.round(size * .5), Math.floor(size * maxW / w));
 }
+
+/* Cỡ chữ vừa khít một PANEL cố định (px trên khung 1920×1080): vừa bề ngang maxW và bề cao maxH, theo số dòng thật. */
+function fitBox(text, size, maxW, maxH, bold) {
+  const ln = String(text).split('\n'), cw = (CJK.test(text) ? 1 : bold ? .62 : .56) * size * Math.max(...ln.map(l => l.length), 1), ch = ln.length * size * 1.25;
+  return Math.max(14, Math.floor(size * Math.min(1, maxW / cw, maxH / ch)));
+}
+/* PANEL của từng vùng chữ: col = màu chữ, bg = nền, bd = viền (cùng tông màu chữ để vùng nào ra vùng đó). */
+const PAN = {
+  head: { col: COL.head, bg: 'rgba(58,40,112,.92)', bd: COL.head },
+  tgt: { col: COL.tgt, bg: 'rgba(22,18,46,.90)', bd: '#ffffff', bold: true },
+  rom: { col: COL.rom, bg: 'rgba(8,38,54,.90)', bd: COL.rom, bold: true },
+  tr: { col: COL.tr, bg: 'rgba(58,44,6,.90)', bd: COL.tr, bold: true },
+  pt: { col: COL.tgt, bg: 'rgba(18,54,40,.92)', bd: COL.pt },
+  sub: { col: COL.tgt, bg: 'rgba(0,0,0,.78)', bd: 'rgba(255,255,255,.28)' },
+};
 
 /** Chọn 2 nhân vật cho mẫu: ô người dùng chọn → tên ưa thích của mẫu → nhân vật đầu tiên còn lại. */
 export function pickCast(cat, learn = {}) {
@@ -314,7 +329,7 @@ function makeKit(ctx, cat, learn) {
           if (!S(text)) return null;
           const base = ctx.dlgDefaults ? ctx.dlgDefaults() : DLG_DEF; stats.sub++;
           return b.put(key, { id: uid(), type: 'dlg', ...base, rx: 0, ry: 0, zi: 0, sx: 1, sy: 1, lock: true, nm: false, anim: 'none', animd: .35, lang, voice: '', who, text: String(text).trim(), rot: 0, opacity: 1,
-            size: o.size, color: o.color, x: o.x ?? 50, y: o.y, start: r2(start), dur: r2(Math.max(.3, dur)) });
+            size: o.size, color: o.color, x: o.x ?? 50, y: o.y, ...(o.p || {}), start: r2(start), dur: r2(Math.max(.3, dur)) });
         },
         /* Chồng chữ gốc / phiên âm / nghĩa của một câu (L = { t, rom, tr }) — vị trí dọc chia theo số lớp thực có. */
         stack(line, start, dur, who, o) {
@@ -656,32 +671,39 @@ QUY TẮC NỘI DUNG:
         const bl0 = nt.blocks.length ? nt.blocks : [{ say: [], point: '' }];
         bl0.forEach((bk, i) => { const bl = { parts: [], point: bk.point }; blocks.push(bl); (i === 0 ? [{ t: ph.t, rom: ph.rom, r: ph.r }, ...bk.say] : bk.say).forEach(s => speak(s, bl)); });
         const end = b.end;   // hết lời → các lớp chữ cố định kéo tới hết cảnh
-        const full = end + .4;
-        b.dlg('head', ui.part(n) + ' · ' + ui.note + ' ' + n + '.' + (ni + 1), I.code, ui.host, { size: 40, color: COL.head, x: left.x, y: 12 }, 0, full);
-        const lay = [['tgt', ph.t, L.code, COL.tgt, 88]]; if (K.showRom && ph.rom) lay.push(['rom', ph.rom, 'en', COL.rom, 50]); if (K.showTr && ph.tr) lay.push(['tr', ph.tr, I.code, COL.tr, 50]);
-        lay.forEach(([k, tx, lg, col, sz], i) => b.dlg('N' + k, tx, lg, ui.host, { size: fit(tx, sz, left.maxW), color: col, x: left.x, y: NOTE_Y[lay.length - 1][i] }, 0, full));
-        // hàng cột: từ / phiên âm / nghĩa — bề ngang mỗi cột theo chữ dài nhất, câu dài thì thu nhỏ đều
-        const hasW = words.length > 0;
+        const full = end + .4, hasW = words.length > 0;
+        /* BỐ CỤC THEO VÙNG — mỗi vùng là MỘT PANEL riêng (khung + nền + viền màu), kích thước cố định tính theo % khung hình
+           nên các vùng nằm chồng lên nhau là không thể: tiêu đề → câu chính (gốc / phiên âm / nghĩa) → thẻ từng từ → ghi chú → phụ đề.
+           Chữ trong panel tự thu nhỏ cho vừa khung (fitBox), không bao giờ tràn ra ngoài. */
+        const PX = left.x, PW = 72, px2 = v => v * 19.2, py2 = v => v * 10.8;   // vùng chữ: x 2% → 74%, nhường bên phải cho nhân vật
+        const pan = (key, text, lang, kind, x, y, w, h, size, s0, d) => b.dlg(key, text, lang, ui.host,
+          { size: fitBox(text, size, px2(w) - 64, py2(h) - 14, PAN[kind].bold), color: PAN[kind].col, x, y, p: { pw: r2(w), ph: r2(h), pbg: PAN[kind].bg, pbd: PAN[kind].bd, ...(PAN[kind].bold ? { bold: true } : {}) } }, s0, d);
+        pan('head', ui.part(n) + ' · ' + ui.note + ' ' + n + '.' + (ni + 1), I.code, 'head', 2 + 18, 5, 36, 5.5, 34, 0, full);
+        // vùng 1 · câu chính: 3 panel xếp liền nhau (chữ gốc / phiên âm / nghĩa)
+        let y0 = 8; const rows = [['tgt', ph.t, L.code, 15, 88]];
+        if (K.showRom && ph.rom) rows.push(['rom', ph.rom, 'en', 7.5, 50]);
+        if (K.showTr && ph.tr) rows.push(['tr', ph.tr, I.code, 7.5, 50]);
+        rows.forEach(([k, tx, lg, hh, sz]) => { pan('N' + k, tx, lg, k, PX, r2(y0 + hh / 2), PW, hh, sz, 0, full); y0 += hh + 1.2; });
+        // vùng 2 · thẻ từng từ: mỗi từ một thẻ gồm 3 panel (từ / phiên âm / nghĩa), bề ngang theo chữ dài nhất; hiện đúng lúc từ được đọc
+        let yw = y0 + .3;
         if (hasW) {
-          const BASE = [52, 30, 32], GAP = 44;
-          const cols = words.map(w => [w.t, K.showRom ? w.rom : '', wrap(w.tr, 14)]);
-          const widths = cols.map(c => Math.max(...c.map((tx, j) => Math.max(...tx.split('\n').map(l => l.length)) * (CJK.test(tx) ? 1 : .55) * BASE[j])));
-          const sum = widths.reduce((a, v) => a + v, 0), gaps = GAP * (cols.length - 1), k = Math.min(1, (left.maxW - gaps) / sum);
-          const ys = cols.some(c => c[1]) ? [61, 67.5, 74] : [62, 62, 70];
-          let px = left.x * 19.2 - (sum * k + gaps) / 2;   // px trên khung 1920
+          const BASE = [52, 30, 32], GAP = 14, PADW = 48, hasR = K.showRom && words.some(w => w.rom), HH = hasR ? [10.5, 5.8, 9] : [10.5, 0, 9];
+          const cols = words.map(w => [w.t, K.showRom ? w.rom : '', wrap(w.tr, 14)]), kinds = ['tgt', 'rom', 'tr'], langs = [L.code, 'en', I.code];
+          const widths = cols.map(c => Math.max(...c.map((tx, j) => Math.max(...tx.split('\n').map(l => l.length)) * (CJK.test(tx) ? 1 : .6) * BASE[j])));
+          const sum = widths.reduce((a, v) => a + v, 0), gaps = GAP * (cols.length - 1), k = Math.min(1, (px2(PW) - gaps - PADW * cols.length) / sum);
+          let px = px2(PX) - (sum * k + gaps + PADW * cols.length) / 2;   // px trên khung 1920
           cols.forEach((c, i) => {
-            const x = r2((px + widths[i] * k / 2) / 19.2), s0 = shownAt[i];
-            px += widths[i] * k + GAP;
-            [['t', L.code, COL.tgt], ['r', 'en', COL.rom], ['m', I.code, COL.tr]].forEach(([key, lg, col], j) =>
-              b.dlg('w' + i + key, c[j], lg, ui.host, { size: Math.floor(BASE[j] * k), color: col, x, y: ys[j] }, s0, full - s0));
+            const cw = widths[i] * k + PADW, x = r2((px + cw / 2) / 19.2), s0 = shownAt[i]; let yy = yw;
+            px += cw + GAP;
+            c.forEach((tx, j) => { if (!HH[j] || !tx) return; pan('w' + i + 'trm'[j], tx, langs[j], kinds[j], x, r2(yy + HH[j] / 2), r2(cw / 19.2), HH[j], Math.floor(BASE[j] * k), s0, full - s0); yy += HH[j] + .8; });
           });
+          yw += HH.reduce((a, v) => a + (v ? v + .8 : 0), 0) + .6;
         }
-        const maxPt = hasW ? 1 : 2;   // có hàng phân tích từ thì chỉ còn chỗ cho 1 ghi chú ngắn
-        let pi2 = 0;
+        // vùng 3 · ghi chú (xanh lá) và vùng 4 · phụ đề lời giảng (đáy màn hình)
+        const maxPt = hasW ? 1 : 2, PH = hasW ? 8.5 : 11; let pi2 = 0;
         blocks.forEach(bl => {
-          b.dlg('sub', wrap(bl.parts.join(' '), mostlyCJK(bl.parts.join('')) ? (hasW ? 28 : 22) : (hasW ? 48 : 36)), I.code, ui.host, { size: 42, color: COL.tgt, x: left.x, y: hasW ? 91 : 89.5 }, bl.s, bl.e - bl.s);
-          if (bl.point && pi2 < maxPt) b.sfx('pop', bl.s, .3);
-          if (bl.point && pi2 < maxPt) b.dlg('pt' + pi2, bl.point, I.code, ui.host, { size: fit(bl.point, 40, left.maxW), color: COL.tgt, x: left.x, y: hasW ? (pi2++, 82) : 64.5 + 9 * pi2++ }, bl.s, full - bl.s);
+          pan('sub', wrap(bl.parts.join(' '), mostlyCJK(bl.parts.join('')) ? 30 : 52), I.code, 'sub', PX, 91.5, PW, 12, 40, bl.s, bl.e - bl.s);
+          if (bl.point && pi2 < maxPt) { b.sfx('pop', bl.s, .3); pan('pt' + pi2, bl.point, I.code, 'pt', PX, r2(yw + PH / 2 + pi2 * (PH + 1.2)), PW, PH, hasW ? 38 : 42, bl.s, full - bl.s); pi2++; }
         });
         b.cam(ch, st.cam); b.expr(ch, H, MAU1_EXPR.hostTalk, 0, full - .1); K.loopClips(b, ch, talk, null);
         scenes.push(b.finish(.4));
