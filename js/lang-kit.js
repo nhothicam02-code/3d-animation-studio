@@ -248,6 +248,15 @@ function wrap(text, max) {
   return out.join('\n');
 }
 /* Thu nhỏ cỡ chữ khi câu dài hơn bề ngang cho phép (px trên khung 1920): CJK ≈ 1 × cỡ chữ mỗi ký tự, chữ La-tinh ≈ 0,55. */
+let CAMN = 0;   // đếm để xoay vòng kiểu chuyển động camera nhẹ giữa các cảnh
+const CAM_MV = ['push', 'truckL', 'pull', 'truckR'];
+function wrap2(tx, max = 24) {   // chữ dài (ngôn ngữ có dấu cách) → ngắt đôi ở khoảng trắng gần giữa
+  tx = String(tx).trim();
+  if (tx.length <= max) return tx;
+  const mid = tx.length / 2; let best = -1, bd = 1e9;
+  [...tx].forEach((c, i) => { if (c === ' ' && Math.abs(i - mid) < bd) { bd = Math.abs(i - mid); best = i; } });
+  return best < 0 ? tx : tx.slice(0, best) + '\n' + tx.slice(best + 1);
+}
 function fit(text, size, maxW) {
   const w = (CJK.test(text) ? 1 : .55) * size * Math.max(...String(text).split('\n').map(l => l.length), 1);
   return w <= maxW ? size : Math.max(Math.round(size * .5), Math.floor(size * maxW / w));
@@ -337,10 +346,16 @@ function makeKit(ctx, cat, learn) {
           if (showRom && line.rom) lay.push(['rom', line.rom, 'en', COL.rom]);
           if (showTr && line.tr) lay.push(['tr', line.tr, I.code, COL.tr]);
           const ys = o.ys[lay.length - 1];
-          lay.forEach(([k, tx, lg, col], i) => b.dlg('L' + k, tx, lg, who, { size: fit(tx, o.sizes[Math.min(i, o.sizes.length - 1)], o.maxW), color: col, x: o.x, y: ys[i] }, start, dur));
+          lay.forEach(([k, tx, lg, col], i) => b.dlg('L' + k, tx, lg, who, { size: fit(tx, o.sizes[Math.min(i, o.sizes.length - 1)], o.maxW), color: col, x: o.x, y: ys[i], p: o.anims && o.anims[i] ? { anim: o.anims[i], animd: o.animd || .4 } : null }, start, dur));
         },
-        cam(ch, c) {
-          const it = b.put('cam', { id: uid(), type: 'cam', ...(ctx.CAMD || {}), target: ch.id, shot: 'free', fp: c.fp.slice(), fa: c.fa.slice(), ffov: c.fov, fov: c.fov, yaw: 0, hgt: 0, pin: 0, mv: 'none', mva: 1, fxk: 'none', fxi: 1, tin: 0, tout: 0, start: 0, dur: 1 }, false);
+        cam(ch, c, o = {}) {
+          const mk = (start, dur, mv, tin) => b.put('cam', { id: uid(), type: 'cam', ...(ctx.CAMD || {}), target: ch.id, shot: 'free', fp: c.fp.slice(), fa: c.fa.slice(), ffov: c.fov, fov: c.fov, yaw: 0, hgt: 0, pin: 0, mv, mva: o.mva ?? .3, fxk: o.fxk ?? 'handheld', fxi: o.fxi ?? .45, tin, tout: 0, start, dur }, false);
+          if (o.total) {   // nhiều shot nối nhau, mỗi shot một kiểu chuyển động (cảnh hook)
+            const mvs = o.moves || CAM_MV, n = Math.max(1, Math.round(o.total / (o.seg || 4.5))), seg = o.total / n;
+            for (let i = 0; i < n; i++) mk(r2(i * seg), r2(i === n - 1 ? o.total - i * seg + .4 : seg), mvs[(CAMN + i) % mvs.length], i ? .5 : 0);
+            CAMN += n; return;
+          }
+          const it = mk(0, 1, o.mv ?? CAM_MV[CAMN++ % CAM_MV.length], 0);
           b.later(d => { it.dur = r2(d); });   // camera phủ trọn cảnh
         },
         expr(ch, entry, ids, start, dur) {
@@ -600,27 +615,34 @@ QUY TẮC NỘI DUNG:
     const heading = (b, big, small) => {   // tiêu đề to giữa màn hình (Phần n / Ôn tập)
       const t = b.say(b.sc.chars[0], big + ': ' + small, 'I', .3);
       b.sfx('whoosh', 0, .5);
-      b.dlg('title1', big, I.code, ui.host, { size: fit(big, 110, 1500), color: COL.tgt, x: 50, y: 39.5 }, 0, t.end + .1);
-      b.dlg('title2', small, I.code, ui.host, { size: fit(small, 80, 1600), color: COL.tgt, x: 50, y: 60 }, 0, t.end + .1);
+      b.dlg('title1', big, I.code, ui.host, { size: fit(big, 110, 1500), color: COL.tgt, x: 50, y: 39.5, p: { anim: 'pop', animd: .45 } }, 0, t.end + .1);
+      b.dlg('title2', small, I.code, ui.host, { size: fit(small, 80, 1600), color: COL.tgt, x: 50, y: 60, p: { anim: 'up', animd: .45 } }, 0, t.end + .1);
     };
     const left = { x: 38, maxW: 1400 };
 
-    /* 0 · Hook ~30 giây đầu: câu gây tò mò → vài câu hay nhất của bài → mời xem tiếp */
+    /* 0 · Hook ~30 giây đầu: câu gây tò mò (gõ chữ, ở phía trên) → vài câu hay nhất (nảy / mờ / bay lên) → mời xem tiếp */
     if (c.hook && c.hook.picks.length) {
-      const { b, ch, st } = hostStage('Hook', X.open), HK = 30;
+      const { b, ch, st } = hostStage('Hook', X.open), HK = 30, n = c.hook.picks.length;
       let cur = .2;
       b.sfx('whoosh', 0, .4);
-      const sayI = (tx, y) => { const t = b.say(ch, tx, 'I', cur); b.dlg('hook' + y, tx, I.code, ui.host, { size: fit(tx, 64, 1600), color: COL.tgt, x: 50, y }, cur, t.end - cur + .1); cur = t.end + .5; };
-      if (c.hook.lead) sayI(c.hook.lead, 38);
+      const sayI = (tx, anim) => {
+        const t = b.say(ch, tx, 'I', cur), w = wrap2(tx), dur = t.end - cur + .3;
+        b.dlg('hookI', w, I.code, ui.host, { size: fit(w, 68, 1500), color: COL.tgt, x: 50, y: 19, p: { anim, animd: .45 } }, cur, dur);
+        cur = t.end + .55;
+      };
+      if (c.hook.lead) sayI(c.hook.lead, 'type');
+      let shown = 0;
       for (const g of c.hook.picks) {
         if (cur + K.est(g.r || g.t, L) + .6 > HK) break;   // giữ trong ~30 s
-        const t = b.say(ch, g.r || g.t, 'T', cur);
-        b.sfx('pop', cur, .3);
-        b.stack(g, cur, t.end - cur + .1, ui.host, { x: 50, ys: BOT, sizes: [66, 46, 46], maxW: 1700 });
-        cur = t.end + .45;
+        const t = b.say(ch, g.r || g.t, 'T', cur), dur = t.end - cur + .25;
+        b.sfx('pop', cur, .3); shown++;
+        if (n > 1) b.dlg('hookN', shown + ' / ' + n, 'en', ui.host, { size: 40, color: COL.rom, x: 50, y: 14, p: { anim: 'fade', animd: .3 } }, cur, dur);
+        b.stack(g, cur, dur, ui.host, { x: 50, ys: BOT, sizes: [66, 46, 46], maxW: 1700, anims: ['pop', 'fade', 'up'], animd: .4 });
+        cur = t.end + .5;
       }
-      if (c.hook.cta && cur + 3 < HK + 5) sayI(c.hook.cta, 38);
-      b.cam(ch, st.cam); b.expr(ch, H, MAU1_EXPR.hostTalk, 0, b.end + .5);
+      if (c.hook.cta && cur + 3 < HK + 5) sayI(c.hook.cta, 'pop');
+      b.cam(ch, st.cam, { total: r2(b.end + .3), seg: 4.5, mva: .45, fxi: .55 });   // vài shot nối nhau, mỗi shot một kiểu chuyển động nhẹ
+      b.expr(ch, H, MAU1_EXPR.hostTalk, 0, b.end + .5);
       b.later(dur => { if (talk) ch.clips.push({ id: K.uid(), clip: talk.id, start: 0, dur: r2(dur), loop: true }); });
       scenes.push(b.finish(.3));
     }
@@ -672,7 +694,7 @@ QUY TẮC NỘI DUNG:
         if (p.tl && p.tl.t) {   // tiêu đề bằng ngôn ngữ học: hiện chữ gốc (+ phiên âm) + nghĩa bên dưới, và đọc luôn
           const tt = b.say(ch, p.tl.r || p.tl.t, 'T', .3);
           b.sfx('whoosh', 0, .5);
-          b.stack(p.tl, 0, tt.end + .1, ui.host, { x: 50, ys: [[48], [38, 58], [32, 50, 68]], sizes: [100, 56, 64], maxW: 1600 });
+          b.stack(p.tl, 0, tt.end + .1, ui.host, { x: 50, ys: [[48], [38, 58], [32, 50, 68]], sizes: [100, 56, 64], maxW: 1600, anims: ['pop', 'fade', 'up'] });
         } else heading(b, ui.part(n), p.title || '');
         b.cam(ch, st.cam); b.expr(ch, H, MAU1_EXPR.hostTitle, 0, b.end + .6); K.loopClips(b, ch, clips.nod || idle, null);
         scenes.push(b.finish(.7));
