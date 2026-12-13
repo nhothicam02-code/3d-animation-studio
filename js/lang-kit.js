@@ -225,12 +225,8 @@ const SFX_CAP = { intro: 4, whoosh: 2, pop: 1.5, tick: 3, correct: 2.5, outro: 5
 
 /* ================= 2 · BỘ DỰNG CẢNH (dùng chung cho mọi mẫu) ================= */
 const DLG_DEF = { nm: false, anim: 'none', animd: .35, lang: 'vi', voice: '', rate: 1, pitch: 1, vol: 1, who: '', font: 'Be Vietnam Pro', text: '', size: 34, color: '#ffffff', x: 50, y: 88, rot: 0, opacity: 1, dur: 3 };
-const COL = { tgt: '#ffffff', rom: '#9ee7ff', tr: '#ffe08a', head: '#c9b6ff', pt: '#b8f5c8' };   // chữ gốc · phiên âm · nghĩa · tiêu đề (màu của mẫu)
+const COL = { tgt: '#ffffff', rom: '#9ee7ff', tr: '#ffe08a', head: '#c9b6ff' };   // chữ gốc · phiên âm · nghĩa · tiêu đề (màu của mẫu)
 
-/* Câu chủ yếu là chữ CJK? (câu tiếng Việt chỉ chèn một vài chữ như の vẫn ngắt dòng theo kiểu La-tinh) */
-const mostlyCJK = s => [...s].filter(ch => CJK.test(ch)).length > s.replace(/\s/g, '').length / 2;
-/* Bỏ “Phần 1:”, “Part 2 -”… ở đầu tiêu đề: nhãn và tên cảnh đã tự thêm số phần. */
-const bareTitle = s => S(s).replace(/^(?:(?:phần|part|パート|파트)\s*[0-9０-９]+|第\s*[0-9０-９一二三四五六七八九十]+\s*部分)\s*[:：.．·、|\-–—]*\s*/i, '').replace(/[.。]$/, '');
 /* Ngắt dòng cho phụ đề: có dấu cách → theo từ; chữ liền (CJK) → theo số ký tự, ưu tiên sau dấu câu. */
 function wrap(text, max) {
   text = S(text);
@@ -252,21 +248,6 @@ function fit(text, size, maxW) {
   const w = (CJK.test(text) ? 1 : .55) * size * Math.max(...String(text).split('\n').map(l => l.length), 1);
   return w <= maxW ? size : Math.max(Math.round(size * .5), Math.floor(size * maxW / w));
 }
-
-/* Cỡ chữ vừa khít một PANEL cố định (px trên khung 1920×1080): vừa bề ngang maxW và bề cao maxH, theo số dòng thật. */
-function fitBox(text, size, maxW, maxH, bold) {
-  const ln = String(text).split('\n'), cw = (CJK.test(text) ? 1 : bold ? .62 : .56) * size * Math.max(...ln.map(l => l.length), 1), ch = ln.length * size * 1.25;
-  return Math.max(14, Math.floor(size * Math.min(1, maxW / cw, maxH / ch)));
-}
-/* PANEL của từng vùng chữ: col = màu chữ, bg = nền, bd = viền (cùng tông màu chữ để vùng nào ra vùng đó). */
-const PAN = {
-  head: { col: COL.head, bg: 'rgba(58,40,112,.92)', bd: COL.head },
-  tgt: { col: COL.tgt, bg: 'rgba(22,18,46,.90)', bd: '#ffffff', bold: true },
-  rom: { col: COL.rom, bg: 'rgba(8,38,54,.90)', bd: COL.rom, bold: true },
-  tr: { col: COL.tr, bg: 'rgba(58,44,6,.90)', bd: COL.tr, bold: true },
-  pt: { col: COL.tgt, bg: 'rgba(18,54,40,.92)', bd: COL.pt },
-  sub: { col: COL.tgt, bg: 'rgba(0,0,0,.78)', bd: 'rgba(255,255,255,.28)' },
-};
 
 /** Chọn 2 nhân vật cho mẫu: ô người dùng chọn → tên ưa thích của mẫu → nhân vật đầu tiên còn lại. */
 export function pickCast(cat, learn = {}) {
@@ -329,7 +310,7 @@ function makeKit(ctx, cat, learn) {
           if (!S(text)) return null;
           const base = ctx.dlgDefaults ? ctx.dlgDefaults() : DLG_DEF; stats.sub++;
           return b.put(key, { id: uid(), type: 'dlg', ...base, rx: 0, ry: 0, zi: 0, sx: 1, sy: 1, lock: true, nm: false, anim: 'none', animd: .35, lang, voice: '', who, text: String(text).trim(), rot: 0, opacity: 1,
-            size: o.size, color: o.color, x: o.x ?? 50, y: o.y, ...(o.p || {}), start: r2(start), dur: r2(Math.max(.3, dur)) });
+            size: o.size, color: o.color, x: o.x ?? 50, y: o.y, start: r2(start), dur: r2(Math.max(.3, dur)) });
         },
         /* Chồng chữ gốc / phiên âm / nghĩa của một câu (L = { t, rom, tr }) — vị trí dọc chia theo số lớp thực có. */
         stack(line, start, dur, who, o) {
@@ -477,44 +458,32 @@ const NOTE_Y = [[27], [27, 41.5], [27, 41.5, 52.5]];
 
 TEMPLATES.mau1 = {
   id: 'mau1', name: 'Mẫu 1 — Hội thoại · Ghi chú · Ôn tập',
-  desc: 'Mở đầu → chủ đề → nhiều PHẦN (tiêu đề · hội thoại 2 nhân vật · ghi chú phân tích nghĩa từng từ + giải thích) → ôn tập (từ vựng · câu hay dùng · câu đố nhanh) → kết. Mỗi câu hiện 3 lớp chữ: gốc / phiên âm / nghĩa.',
+  desc: 'Mở đầu → chủ đề → nhiều PHẦN (tiêu đề · hội thoại 2 nhân vật · ghi chú giải thích từng cụm) → ôn tập (từ vựng · câu hay dùng · câu đố nhanh) → kết. Mỗi câu hiện 3 lớp chữ: gốc / phiên âm / nghĩa.',
   roles: { host: 'Người dẫn (giáo viên)', partner: 'Bạn hội thoại' },
   cast: { host: ['Sói xám cute'], partner: ['cừu cute'] },
 
   rules(learn, L, I) {
     const parts = +learn.parts > 0 ? 'đúng ' + Math.round(+learn.parts) + ' PHẦN' : 'từ 2 đến 5 PHẦN (tự chia theo lượng nội dung)';
     return `CẤU TRÚC VIDEO (Studio tự dựng cảnh, nhân vật, camera, giọng đọc — bạn CHỈ viết nội dung):
-  Lời chào mở đầu → chủ đề hôm nay → lặp lại cho từng PHẦN [tiêu đề phần → hội thoại A/B → các ghi chú ngôn ngữ (phân tích nghĩa từng từ → giải thích) cho từng câu / cụm quan trọng của hội thoại] → ôn tập (bảng từ vựng · bảng câu hay dùng · câu đố nhanh) → lời kết.
+  Lời chào mở đầu → chủ đề hôm nay → lặp lại cho từng PHẦN [tiêu đề phần → hội thoại A/B → các ghi chú ngôn ngữ giải thích từng cụm quan trọng của hội thoại] → ôn tập (bảng từ vựng · bảng câu hay dùng · câu đố nhanh) → lời kết.
 
 QUY TẮC NỘI DUNG:
-- ${parts}; mỗi phần một chủ đề nhỏ, phần sau khó hơn một chút, và là đoạn TIẾP THEO của cùng một câu chuyện. Ý TƯỞNG chỉ có chủ đề thì tự chọn những gì người học cần nhất.
-- TỪ VỰNG BẮT BUỘC: nếu Ý TƯỞNG có kèm danh sách từ vựng / câu thì MỌI mục phải được nhân vật NÓI trong \"dialogue\" (chỉ nhắc trong ghi chú hay ôn tập là KHÔNG ĐẠT).
-  • Trước khi viết thoại, chia các mục vào từng phần theo cốt truyện; dùng tự nhiên, không đọc liệt kê.
-  • Danh sách dài thì tăng số câu (tối đa 8 câu mỗi phần, vẫn là số chẵn) hoặc thêm phần nếu số phần chưa cố định; không được bỏ mục nào.
-  • Mục trong danh sách vẫn phải dùng dù vượt trình độ; các câu xung quanh giữ đúng trình độ.
-  • Ghi đủ từng mục vào \"must\": \"w\" = mục đúng như trong danh sách, \"t\" = đúng chuỗi ${L.name} xuất hiện trong câu thoại (kể cả khi đã chia động từ / đổi dạng). Không có danh sách thì \"must\": [].
-- CỐT TRUYỆN LIỀN MẠCH: hội thoại của TẤT CẢ các phần ghép lại theo thứ tự phải thành MỘT bộ phim giao tiếp hoàn chỉnh. Viết \"story\" TRƯỚC (2–4 câu ${I.name}: A và B là ai, đang ở đâu, chuyện gì xảy ra ở từng phần, kết thúc ra sao), rồi viết hội thoại bám đúng cốt truyện đó.
-  • Từ đầu đến cuối vẫn là hai người đó, giữ nguyên tên, thông tin cá nhân và mức độ thân mật đã nói.
-  • Chỉ phần 1 có chào hỏi mở đầu / làm quen; chỉ phần cuối có lời chia tay, kết chuyện.
-  • Câu đầu mỗi phần (từ phần 2) phải nối tiếp tự nhiên từ câu cuối phần trước, chuyển ý bằng lời thoại (nhắc lại điều vừa biết, hỏi tiếp, rủ làm việc tiếp theo); KHÔNG chào lại, không hỏi lại điều đã biết.
-  • Bối cảnh chỉ có hai người đứng nói chuyện một chỗ: chọn tình huống hợp với điều đó, việc ở nơi khác hay lúc khác thì để nhân vật kể lại hoặc hẹn.
-  • \"intro.theme\" giới thiệu luôn tình huống của câu chuyện.
-- \"title\" của mỗi phần là đối tượng L: "t" là tiêu đề ngắn bằng ${L.name} (≤ 40 ký tự), BẮT ĐẦU bằng số phần đúng cách nói của ${L.name} (vd "Part 1: …", "パート1：…"); "rom" cũng bắt đầu bằng số phần; "tr" là nghĩa ${I.name}, bắt đầu bằng số phần theo ${I.name} (vd "Phần 1: …"). Studio hiện và ĐỌC "t" bằng giọng ${L.name}.
-- "dialogue": 4 hoặc 6 câu mỗi phần (số chẵn, để B nói câu cuối), luân phiên A rồi B (A nói câu đầu), ngắn, tự nhiên như người bản xứ nói, mỗi câu MỘT ý, đúng trình độ; cụm trọng tâm của phần phải nằm trong hội thoại.
+- ${parts}; mỗi phần một chủ đề nhỏ, phần sau khó hơn một chút. Ý TƯỞNG là danh sách từ / câu thì MỌI mục phải xuất hiện trong hội thoại hoặc ghi chú, gom các mục cùng nhóm vào một phần; là chủ đề thì tự chọn những gì người học cần nhất.
+- "title" của mỗi phần là đối tượng L: "t" là tiêu đề ngắn bằng ${L.name} (≤ 40 ký tự), BẮT ĐẦU bằng số phần đúng cách nói của ${L.name} (vd "Part 1: …", "パート1：…"); "rom" cũng bắt đầu bằng số phần; "tr" là nghĩa ${I.name}, bắt đầu bằng số phần theo ${I.name} (vd "Phần 1: …"). Studio hiện và ĐỌC "t" bằng giọng ${L.name}.
+- "dialogue": 4–6 câu mỗi phần, luân phiên A rồi B (A nói câu đầu), ngắn, tự nhiên như người bản xứ nói, mỗi câu MỘT ý, đúng trình độ; cụm trọng tâm của phần phải nằm trong hội thoại.
 - "notes": 2–4 ghi chú mỗi phần; mỗi ghi chú giải thích MỘT câu / cụm lấy từ hội thoại ("phrase"): nghĩa, cách dùng, cách đọc, chữ / từ ghép nên, mẹo nhớ, khác biệt văn hóa. Mỗi ghi chú có 2–4 "blocks".
-  • "words": phân tích "phrase" thành 2–7 từ / cụm theo ĐÚNG thứ tự trong câu, ghép lại phải đủ cả câu (bỏ dấu câu). Mỗi mục: "t" là từ ${L.name}, ${L.rom ? '"rom" là phiên âm của từ đó, ' : ''}"tr" là nghĩa hoặc vai trò ngữ pháp bằng ${I.name}, thật ngắn (≤ 20 ký tự, vd "tôi", "trợ từ chủ đề"), KHÔNG chứa chữ ${L.name}. Studio tự đọc từng từ kèm nghĩa và hiện thành hàng cột — KHÔNG lặp lại việc phân tích này trong "say".
   • Studio tự đọc "phrase" 2 lần ở đầu ghi chú và tự đọc lại nó ở đầu khối 1 — KHÔNG chép lại "phrase" trong "say" của khối 1; khối 1 bắt đầu thẳng bằng lời giảng (vd "nghĩa là…").
   • "say" là các đoạn đọc nối tiếp: { "i": "lời giảng" } đọc bằng giọng ${I.name}; { "t": "từ / câu mẫu", "rom": "…" } đọc bằng giọng ${L.name}. Trong "i" KHÔNG viết chữ ${L.name}: muốn nói từ ${L.name} nào thì tách thành đoạn "t" riêng (giọng sẽ tự đổi). Mỗi đoạn "i" ngắn (≤ ~90 ký tự).
   • "point": dòng ghi chú ngắn (≤ 60 ký tự) hiện trên màn hình từ lúc khối đó bắt đầu, vd công thức hoặc nghĩa của từng chữ; không cần thì "". Chỉ 2 "point" đầu tiên của mỗi ghi chú được hiển thị.
 - "review": "vocab" 6–9 mục (từ đã dạy) · "phrases" 3–5 câu hay dùng nhất · "quiz" 3–4 câu: "q" là câu hỏi bằng ${I.name} (vd hỏi cách nói một ý bằng ${L.name}), "a" là đáp án (đối tượng L).
-- "intro.greet": lời chào + chào mừng người học; "intro.theme": giới thiệu chủ đề hôm nay; "outro.bye": lời chào tạm biệt. Cả ba bằng ${L.name} (đối tượng L, có "tr").`;
+- "intro.greet": lời chào + chào mừng người học; "intro.theme": giới thiệu chủ đề hôm nay; "outro.bye": lời chào tạm biệt. Cả ba bằng ${L.name} (đối tượng L, có "tr").
+- "hook" là đoạn mở ~30 giây để giữ chân người xem: "lead" = 1 câu bằng ${I.name} (≤ 80 ký tự) nêu lợi ích hoặc câu hỏi gây tò mò (vd "Chỉ 5 câu này là bạn nói chuyện được với người bản xứ!"); "picks" = 3–4 câu ${L.name} NGẮN, hay, dễ nhớ nhất, chép NGUYÊN VĂN từ chính bài (hội thoại / ghi chú / ôn tập), mỗi câu là đối tượng L; "cta" = 1 câu bằng ${I.name} (≤ 60 ký tự) mời xem tiếp.`;
   },
   schema(learn, L, I) {
     const l = `{ "t": "<${L.name}>", "rom": "${L.rom ? '<' + L.rom + '>' : ''}", "tr": "<nghĩa ${I.name}>"${L.ttsRule ? ', "r": "<tuỳ chọn>"' : ''} }`;
     return `{
   "title": "<tên bài học, bằng ${I.name}>",
-  "story": "<cốt truyện xuyên suốt, bằng ${I.name}>",
-  "must": [ { "w": "<mục trong danh sách>", "t": "<dạng ${L.name} có trong hội thoại>" } ],
+  "hook": { "lead": "<câu gây tò mò bằng ${I.name}>", "picks": [ ${l}, ${l}, ${l} ], "cta": "<câu mời xem tiếp bằng ${I.name}>" },
   "intro": { "greet": ${l}, "theme": ${l} },
   "parts": [
     {
@@ -523,7 +492,6 @@ QUY TẮC NỘI DUNG:
       "notes": [
         {
           "phrase": ${l},
-          "words": [ { "t": "<từ 1 trong phrase>", "rom": "${L.rom ? '<' + L.rom + '>' : ''}", "tr": "<nghĩa ngắn bằng ${I.name}>" }, { "t": "<từ 2>", "rom": "", "tr": "<…>" } ],
           "blocks": [
             { "say": [ { "i": "<lời giảng bằng ${I.name}>" } ], "point": "" },
             { "say": [ { "i": "<…>" }, { "t": "<từ ${L.name}>", "rom": "${L.rom ? '<' + L.rom + '>' : ''}" }, { "i": "<…>" } ], "point": "<ghi chú ngắn trên màn hình>" }
@@ -551,10 +519,11 @@ QUY TẮC NỘI DUNG:
     const lines = v => arr(v).map(line).filter(chk);
     const c = { title: S(raw.title), intro: { greet: line(raw.intro && raw.intro.greet), theme: line(raw.intro && raw.intro.theme) }, parts: [], review: {}, outro: { bye: line(raw.outro && raw.outro.bye) } };
     [c.intro.greet, c.intro.theme, c.outro.bye].forEach(l => l.t && chk(l));
+    const hk = raw.hook || {};
+    c.hook = { lead: S(hk.lead), cta: S(hk.cta), picks: lines(hk.picks).filter(l => l.t && chk(l)).slice(0, 4) };
     for (const p of arr(raw.parts)) {
       const notes = arr(p && p.notes).map(n => ({
         phrase: line(n && n.phrase),
-        words: arr(n && n.words).map(line).filter(w => w.t),
         blocks: arr(n && n.blocks).map(b => ({
           say: arr(b && b.say).map(s => (s && s.i !== undefined ? { i: S(s.i) } : { t: S(pick(s, 't', 'text')), rom: S(pick(s, 'rom', 'romaji', 'pinyin', 'romaja')), r: S(pick(s, 'r', 'reading')) })).filter(s => s.i || s.t),
           point: S(b && b.point),
@@ -562,18 +531,12 @@ QUY TẮC NỘI DUNG:
       })).filter(n => n.phrase.t && chk(n.phrase));
       const tl = p && p.title && typeof p.title === 'object' ? line(p.title) : { t: '', rom: '', tr: S(p && p.title), r: '' };
       if (tl.t) chk(tl);
-      c.parts.push({ title: bareTitle(tl.tr || tl.t), tl, dialogue: lines(p && p.dialogue), notes });
+      c.parts.push({ title: tl.tr || tl.t, tl, dialogue: lines(p && p.dialogue), notes });
     }
     const rv = raw.review || {};
     c.review = { vocab: lines(rv.vocab), phrases: lines(rv.phrases), quiz: arr(rv.quiz).map(q => ({ q: S(q && q.q), a: line(q && q.a) })).filter(q => q.q && q.a.t && chk(q.a)) };
     c.parts = c.parts.filter(p => p.dialogue.length || p.notes.length);
     if (!c.parts.length) throw new Error('Nội dung bài học không có mảng "parts" hợp lệ.');
-    const allNotes = c.parts.flatMap(p => p.notes), noW = allNotes.filter(n => !n.words.length).length, longW = allNotes.filter(n => n.words.length > 7).length;
-    if (noW) W.push(noW + ' ghi chú thiếu phân tích từ ("words") nên không có hàng nghĩa từng từ.');
-    if (longW) W.push(longW + ' ghi chú có hơn 7 từ trong "words" — chỉ hiện 7 từ đầu.');
-    const key = v => S(v).toLowerCase().replace(/[\s\p{P}]/gu, ''), said = c.parts.flatMap(p => p.dialogue).map(l => key(l.t));
-    const missing = arr(raw.must).filter(m => { const k = key(m && m.t); return !k || !said.some(x => x.includes(k)); }).map(m => S(m && (m.w || m.t))).filter(Boolean);
-    if (missing.length) W.push(missing.length + ' từ trong danh sách CHƯA có trong hội thoại: ' + missing.join(', ') + ' — nên yêu cầu AI viết lại.');
     if (badScript) W.push(badScript + ' câu không phải ' + L.name + ' (không có ký tự ' + L.native + ') — nên yêu cầu AI viết lại.');
     if (noRom) W.push(noRom + ' câu thiếu phiên âm ("rom") nên lớp chữ phiên âm bị bỏ ở các câu đó.');
     if (noTr) W.push(noTr + ' câu thiếu nghĩa ("tr") nên lớp chữ nghĩa bị bỏ ở các câu đó.');
@@ -601,6 +564,25 @@ QUY TẮC NỘI DUNG:
     };
     const left = { x: 38, maxW: 1400 };
 
+    /* 0 · Hook ~30 giây đầu: câu gây tò mò → vài câu hay nhất của bài → mời xem tiếp */
+    if (c.hook && c.hook.picks.length) {
+      const { b, ch, st } = hostStage('Hook', X.open), HK = 30;
+      let cur = .2;
+      b.sfx('whoosh', 0, .4);
+      const sayI = (tx, y) => { const t = b.say(ch, tx, 'I', cur); b.dlg('hook' + y, tx, I.code, ui.host, { size: fit(tx, 64, 1600), color: COL.tgt, x: 50, y }, cur, t.end - cur + .1); cur = t.end + .5; };
+      if (c.hook.lead) sayI(c.hook.lead, 38);
+      for (const g of c.hook.picks) {
+        if (cur + K.est(g.r || g.t, L) + .6 > HK) break;   // giữ trong ~30 s
+        const t = b.say(ch, g.r || g.t, 'T', cur);
+        b.sfx('pop', cur, .3);
+        b.stack(g, cur, t.end - cur + .1, ui.host, { x: 50, ys: BOT, sizes: [66, 46, 46], maxW: 1700 });
+        cur = t.end + .45;
+      }
+      if (c.hook.cta && cur + 3 < HK + 5) sayI(c.hook.cta, 38);
+      b.cam(ch, st.cam); b.expr(ch, H, MAU1_EXPR.hostTalk, 0, b.end + .5);
+      b.later(dur => { if (talk) ch.clips.push({ id: K.uid(), clip: talk.id, start: 0, dur: r2(dur), loop: true }); });
+      scenes.push(b.finish(.3));
+    }
     /* 1 · Mở đầu */
     {
       const { b, ch, st } = hostStage('Mở đầu', X.open), g = c.intro.greet;
@@ -659,51 +641,21 @@ QUY TẮC NỘI DUNG:
         const st = X.host, { b, ch } = hostStage('Ghi chú ' + n + '.' + (ni + 1) + ': ' + (nt.phrase.rom || nt.phrase.t), st), ph = nt.phrase, pt = ph.r || ph.t;
         let cur = .5; const blocks = [], speak = (seg, bl) => {
           const isT = seg.t !== undefined, tx = isT ? (seg.r || seg.t) : seg.i, t = b.say(ch, tx, isT ? 'T' : 'I', cur);
-          bl.s = bl.s ?? t.start; bl.e = t.end; bl.parts.push(isT ? seg.t : seg.i); cur = t.end + .3;   // phụ đề giữ đúng chữ được đọc
+          bl.s = bl.s ?? t.start; bl.e = t.end; bl.parts.push(isT ? ((K.showRom && seg.rom) || seg.t) : seg.i); cur = t.end + .3;
         };
         cur = b.say(ch, pt, 'T', cur).end + .45;   // đọc mẫu lần 1 (chưa có phụ đề)
-        // phân tích từ: đọc từng từ rồi nghĩa; cột chữ hiện từ lúc từ đó được đọc
-        const words = (nt.words || []).slice(0, 7), shownAt = words.map(w => {
-          const t = b.say(ch, w.r || w.t, 'T', cur); cur = t.end + .15;
-          if (w.tr) cur = b.say(ch, w.tr, 'I', cur).end + .35;
-          return t.start;
-        });
         const bl0 = nt.blocks.length ? nt.blocks : [{ say: [], point: '' }];
         bl0.forEach((bk, i) => { const bl = { parts: [], point: bk.point }; blocks.push(bl); (i === 0 ? [{ t: ph.t, rom: ph.rom, r: ph.r }, ...bk.say] : bk.say).forEach(s => speak(s, bl)); });
         const end = b.end;   // hết lời → các lớp chữ cố định kéo tới hết cảnh
-        const full = end + .4, hasW = words.length > 0;
-        /* BỐ CỤC THEO VÙNG — mỗi vùng là MỘT PANEL riêng (khung + nền + viền màu), kích thước cố định tính theo % khung hình
-           nên các vùng nằm chồng lên nhau là không thể: tiêu đề → câu chính (gốc / phiên âm / nghĩa) → thẻ từng từ → ghi chú → phụ đề.
-           Chữ trong panel tự thu nhỏ cho vừa khung (fitBox), không bao giờ tràn ra ngoài. */
-        const PX = left.x, PW = 72, px2 = v => v * 19.2, py2 = v => v * 10.8;   // vùng chữ: x 2% → 74%, nhường bên phải cho nhân vật
-        const pan = (key, text, lang, kind, x, y, w, h, size, s0, d) => b.dlg(key, text, lang, ui.host,
-          { size: fitBox(text, size, px2(w) - 64, py2(h) - 14, PAN[kind].bold), color: PAN[kind].col, x, y, p: { pw: r2(w), ph: r2(h), pbg: PAN[kind].bg, pbd: PAN[kind].bd, ...(PAN[kind].bold ? { bold: true } : {}) } }, s0, d);
-        pan('head', ui.part(n) + ' · ' + ui.note + ' ' + n + '.' + (ni + 1), I.code, 'head', 2 + 18, 5, 36, 5.5, 34, 0, full);
-        // vùng 1 · câu chính: 3 panel xếp liền nhau (chữ gốc / phiên âm / nghĩa)
-        let y0 = 8; const rows = [['tgt', ph.t, L.code, 15, 88]];
-        if (K.showRom && ph.rom) rows.push(['rom', ph.rom, 'en', 7.5, 50]);
-        if (K.showTr && ph.tr) rows.push(['tr', ph.tr, I.code, 7.5, 50]);
-        rows.forEach(([k, tx, lg, hh, sz]) => { pan('N' + k, tx, lg, k, PX, r2(y0 + hh / 2), PW, hh, sz, 0, full); y0 += hh + 1.2; });
-        // vùng 2 · thẻ từng từ: mỗi từ một thẻ gồm 3 panel (từ / phiên âm / nghĩa), bề ngang theo chữ dài nhất; hiện đúng lúc từ được đọc
-        let yw = y0 + .3;
-        if (hasW) {
-          const BASE = [52, 30, 32], GAP = 14, PADW = 48, hasR = K.showRom && words.some(w => w.rom), HH = hasR ? [10.5, 5.8, 9] : [10.5, 0, 9];
-          const cols = words.map(w => [w.t, K.showRom ? w.rom : '', wrap(w.tr, 14)]), kinds = ['tgt', 'rom', 'tr'], langs = [L.code, 'en', I.code];
-          const widths = cols.map(c => Math.max(...c.map((tx, j) => Math.max(...tx.split('\n').map(l => l.length)) * (CJK.test(tx) ? 1 : .6) * BASE[j])));
-          const sum = widths.reduce((a, v) => a + v, 0), gaps = GAP * (cols.length - 1), k = Math.min(1, (px2(PW) - gaps - PADW * cols.length) / sum);
-          let px = px2(PX) - (sum * k + gaps + PADW * cols.length) / 2;   // px trên khung 1920
-          cols.forEach((c, i) => {
-            const cw = widths[i] * k + PADW, x = r2((px + cw / 2) / 19.2), s0 = shownAt[i]; let yy = yw;
-            px += cw + GAP;
-            c.forEach((tx, j) => { if (!HH[j] || !tx) return; pan('w' + i + 'trm'[j], tx, langs[j], kinds[j], x, r2(yy + HH[j] / 2), r2(cw / 19.2), HH[j], Math.floor(BASE[j] * k), s0, full - s0); yy += HH[j] + .8; });
-          });
-          yw += HH.reduce((a, v) => a + (v ? v + .8 : 0), 0) + .6;
-        }
-        // vùng 3 · ghi chú (xanh lá) và vùng 4 · phụ đề lời giảng (đáy màn hình)
-        const maxPt = hasW ? 1 : 2, PH = hasW ? 8.5 : 11; let pi2 = 0;
+        const full = end + .4;
+        b.dlg('head', ui.part(n) + ' · ' + ui.note + ' ' + n + '.' + (ni + 1), I.code, ui.host, { size: 40, color: COL.head, x: left.x, y: 12 }, 0, full);
+        const lay = [['tgt', ph.t, L.code, COL.tgt, 88]]; if (K.showRom && ph.rom) lay.push(['rom', ph.rom, 'en', COL.rom, 50]); if (K.showTr && ph.tr) lay.push(['tr', ph.tr, I.code, COL.tr, 50]);
+        lay.forEach(([k, tx, lg, col, sz], i) => b.dlg('N' + k, tx, lg, ui.host, { size: fit(tx, sz, left.maxW), color: col, x: left.x, y: NOTE_Y[lay.length - 1][i] }, 0, full));
+        let pi2 = 0;
         blocks.forEach(bl => {
-          pan('sub', wrap(bl.parts.join(' '), mostlyCJK(bl.parts.join('')) ? 30 : 52), I.code, 'sub', PX, 91.5, PW, 12, 40, bl.s, bl.e - bl.s);
-          if (bl.point && pi2 < maxPt) { b.sfx('pop', bl.s, .3); pan('pt' + pi2, bl.point, I.code, 'pt', PX, r2(yw + PH / 2 + pi2 * (PH + 1.2)), PW, PH, hasW ? 38 : 42, bl.s, full - bl.s); pi2++; }
+          b.dlg('sub', wrap(bl.parts.join(' '), CJK.test(bl.parts.join('')) ? 22 : 36), I.code, ui.host, { size: 42, color: COL.tgt, x: left.x, y: 89.5 }, bl.s, bl.e - bl.s);
+          if (bl.point && pi2 < 2) b.sfx('pop', bl.s, .3);
+          if (bl.point && pi2 < 2) b.dlg('pt' + pi2, bl.point, I.code, ui.host, { size: fit(bl.point, 40, left.maxW), color: COL.tgt, x: left.x, y: 64.5 + 9 * pi2++ }, bl.s, full - bl.s);
         });
         b.cam(ch, st.cam); b.expr(ch, H, MAU1_EXPR.hostTalk, 0, full - .1); K.loopClips(b, ch, talk, null);
         scenes.push(b.finish(.4));
@@ -804,7 +756,7 @@ MỖI ĐỐI TƯỢNG L (một câu / cụm / từ) gồm:
 
 ${T.rules(learn, L, I)}
 
-TỰ KIỂM TRA TRƯỚC KHI TRẢ LỜI: (1) mọi mục trong Ý TƯỞNG đã được dạy, và nếu có danh sách từ vựng thì từng mục đều nằm trong hội thoại? (2) mọi "t" đều 100% ${L.name} và đúng trình độ ${lvl}? (3) ${L.rom ? 'mọi "t" đều có "rom" đúng hệ ' + L.rom + '? (4) ' : ''}mọi câu đều có "tr"? (${L.rom ? 5 : 4}) mỗi ghi chú có "blocks" và khối 1 không chép lại "phrase"? Thiếu mục nào thì sửa rồi mới trả.
+TỰ KIỂM TRA TRƯỚC KHI TRẢ LỜI: (1) mọi mục trong Ý TƯỞNG đã được dạy? (2) mọi "t" đều 100% ${L.name} và đúng trình độ ${lvl}? (3) ${L.rom ? 'mọi "t" đều có "rom" đúng hệ ' + L.rom + '? (4) ' : ''}mọi câu đều có "tr"? (${L.rom ? 5 : 4}) mỗi ghi chú có "blocks" và khối 1 không chép lại "phrase"? Thiếu mục nào thì sửa rồi mới trả.
 Chỉ trả về MỘT khối JSON hợp lệ theo mẫu, không giải thích thêm.
 
 MẪU JSON:
