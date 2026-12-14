@@ -742,7 +742,13 @@ function camSubject(id){
    /* Tâm thân = nửa chiều cao đo theo xương đầu (không dùng tâm bbox skinned mesh: bbox cache sai khi nhân vật chưa có clip → cảnh “Toàn cảnh” ngắm lệch, không thấy người) */
    S.cy=g.getWorldPosition(_cHd).y+S.h*.5;S.ht=g.getWorldPosition(_cHd).y+S.h}}   /* ht = đỉnh đầu (m) — dùng để không cắt đầu khi camera tiến vào */
  if(!S.prop&&r.bx){const B=r.bx,sy=Math.abs(g.scale.y),oy=g.getWorldPosition(_cHd).y,Y=v=>oy+v*sy,yf=Y(B.yf),yt=Y(B.yt),sp=Math.max(.1,yt-yf);S.bx={yf,yt,yh:Y(B.yh),yc:Y(B.yc),hh:B.hh*sy,sp};S.ht=yt;S.w=Math.max(.4*sp,Math.min(B.xw*sy,.7*sp),.45*B.zw*sy)}
- g.getWorldQuaternion(_cQt);_cFw.set(0,0,1).applyQuaternion(_cQt);const L=Math.hypot(_cFw.x,_cFw.z);if(L>1e-3){S.fx=_cFw.x/L;S.fz=_cFw.z/L}
+ /* Đo MESH thật (không chỉ xương): đỉnh/đáy/bề ngang thực của model — tai, mũ, đuôi… không bị cắt. Đo 1 lần / mỗi mức scale, theo đơn vị cục bộ của g. */
+ if(!S.prop&&S.bx){if(!r.mm||r.mm.k!==k){r.mm=null;try{g.traverse(n=>{if(n.isSkinnedMesh&&n.skeleton)n.skeleton.update()});const bb=new THREE.Box3().setFromObject(g,true),oy0=g.getWorldPosition(new THREE.Vector3()).y,sy0=Math.abs(g.scale.y)||1;if(!bb.isEmpty()){const sz=bb.getSize(new THREE.Vector3());r.mm={k,yt:(bb.max.y-oy0)/sy0,yb:(bb.min.y-oy0)/sy0,w:Math.max(sz.x,sz.z)/sy0}}}catch{}}
+  if(r.mm){const sy=Math.abs(g.scale.y),oy=g.getWorldPosition(_cHd).y,B=S.bx,mt=oy+r.mm.yt*sy,mb=oy+r.mm.yb*sy,lim=B.yf+2.2*B.sp;
+   if(Number.isFinite(mt)&&mt>B.yt){const hdY=r.hd?r.hd.getWorldPosition(new THREE.Vector3()).y:B.yh;B.yt=Math.min(mt,lim);B.sp=Math.max(.1,B.yt-B.yf);S.ht=B.yt;B.hh=Math.max(B.hh,(B.yt-hdY)*.85);S.hh=B.hh}
+   if(Number.isFinite(mb)&&mb<B.yf&&mb>B.yf-.5*B.sp){B.yf=mb;B.sp=Math.max(.1,B.yt-B.yf)}
+   S.w=Math.max(S.w,Math.min(r.mm.w*sy,1.2*B.sp))}}
+ g.getWorldQuaternion(_cQt);_cFw.set(r.ff&&!r.prop?r.ff.x:0,0,r.ff&&!r.prop?r.ff.z:1).applyQuaternion(_cQt);const L=Math.hypot(_cFw.x,_cFw.z);if(L>1e-3){S.fx=_cFw.x/L;S.fz=_cFw.z/L}
  return S}
 /* Tránh xuyên qua / bị che bởi nhân vật khác: thử xoay camera quanh đối tượng (0, ±12°, ±24°…) lấy góc nhỏ nhất mà camera không nằm trong người khác và tia nhìn tới điểm nhắm không đi qua người khác. */
 function camBlockers(S){const a=[];for(const k in R){if(k===S.id)continue;const r=R[k];if(!r||!r.g||r.lt||r.prop)continue;const g=r.g,p=g.getWorldPosition(new THREE.Vector3()),h=(r.cs&&r.cs.h)||1.7,w=(r.cs&&r.cs.w)||.5;a.push({x:p.x,z:p.z,y0:p.y,y1:p.y+h,r:Math.max(.2,w*.5)+.08})}return a}
@@ -822,16 +828,16 @@ function camPrev(){if(tab!=='cam'||!P||busy)return null;const c=camCur();if(c)re
 /* Góc tự do: đang sửa tay → dùng thẳng camera của viewport (xoay / kéo / zoom), tự lưu vào clip */
 const camFreeEdit=()=>{const pv=camPrev();return pv&&pv.shot==='free'&&!playing&&!camCur()?pv:null};
 /* Xem thử góc khác: kéo / zoom chuột trong lúc đang có clip camera → chỉ đổi cái đang thấy ở đúng thời điểm đó, KHÔNG ghi vào clip. Tua / phát / xuất vẫn dùng góc của clip. */
-let CAMFB=null,CAMH=0,CAMDRAG=false,PEEK=null;const peekOn=()=>PEEK!==null&&!playing&&!EXP&&Math.abs(FXT-PEEK)<1e-6;
+let CAMFB=null,CAMH=0,CAMDRAG=false,PEEK=null,CAMMOVED=false;const peekOn=()=>PEEK!==null&&!playing&&!EXP&&Math.abs(FXT-PEEK)<1e-6;
 /* Vừa chỉnh cỡ cảnh / thông số camera → ưu tiên xem trước đúng thứ đang chỉnh (clip đang chọn hoặc clip mới) kể cả khi đường đỏ nằm trong một clip camera khác.
    Hết ưu tiên khi di chuyển đường đỏ, phát, hoặc đổi clip đang chọn. */
 let CAMED=null;
-const camEdit=()=>{PEEK=null;const c=camCur();CAMED={t,id:c?c.id:''}},camEdOn=()=>!!CAMED&&CAMED.t===t&&!playing&&CAMED.id===((camCur()||{}).id||'');
+const camEdit=()=>{PEEK=null;CAMMOVED=false;const c=camCur();CAMED={t,id:c?c.id:''}},camEdOn=()=>!!CAMED&&CAMED.t===t&&!playing&&CAMED.id===((camCur()||{}).id||'');
 const camCap=()=>{const o=camCur()||CAMD;o.fp=camera.position.toArray().map(r5);o.fa=controls.target.toArray().map(r5);o.ffov=r5(camera.fov)};
 function camFreeze(o){const ov=_cP[0],b=o.id?o:{...o,start:FXT,dur:3},ok=o.shot!=='free'&&camPose(b,Math.min(Math.max(FXT,b.start),b.start+b.dur),ov);
  if(ok){o.fp=ov.p.toArray().map(r5);o.fa=ov.a.toArray().map(r5);o.ffov=r5(ov.fov)}else if(!o.fp){o.fp=camera.position.toArray().map(r5);o.fa=controls.target.toArray().map(r5);o.ffov=r5(camera.fov)}
  o.shot='free'}
-function camFreeTick(){if(!CAMH){CAMH=1;controls.addEventListener('start',()=>{CAMDRAG=true;holdShown()});controls.addEventListener('end',()=>{CAMDRAG=false;if(camFreeEdit()){camCap();if(camCur())touchSoon();renderPanel()}else{const ft=freeTrack();if(ft){freeCap(ft);if(ft!==CAMD)renderTL();touchSoon()}}});controls.addEventListener('change',()=>{if(!CAMDRAG)return;if(camFreeEdit())camCap();else{const ft=freeTrack();if(ft)freeCap(ft)}})}
+function camFreeTick(){if(!CAMH){CAMH=1;controls.addEventListener('start',()=>{CAMDRAG=true;if(tab==='cam')CAMMOVED=true;holdShown()});controls.addEventListener('end',()=>{CAMDRAG=false;if(camFreeEdit()){camCap();if(camCur())touchSoon();renderPanel()}else{const ft=freeTrack();if(ft){freeCap(ft);if(ft!==CAMD)renderTL();touchSoon()}}});controls.addEventListener('change',()=>{if(!CAMDRAG)return;if(camFreeEdit())camCap();else{const ft=freeTrack();if(ft)freeCap(ft)}})}
  const fe=camFreeEdit();
  if(fe&&!CAMFB){CAMFB={p:camera.position.clone(),t:controls.target.clone(),f:camera.fov};if(Array.isArray(fe.fp)&&Array.isArray(fe.fa)){camera.position.fromArray(fe.fp);controls.target.fromArray(fe.fa);camera.fov=FX.nz(fe.ffov,35);camera.updateProjectionMatrix();controls.update()}}
  else if(!fe&&CAMFB){CAMFB=null}   /* viewport của tab Camera là chuẩn: không nhảy về góc cũ */
@@ -865,7 +871,8 @@ function addCam(){holdShown();const s=sc();
  if(!camObjs(s).length){say('Cảnh chưa có nhân vật / mô hình để camera nhắm tới — thêm ở tab “Nhân vật” hoặc “Bối cảnh”.');setTimeout(()=>say(''),3200);return}
  if(!camObjs(s).some(x=>x.id===CAMD.target))CAMD.target=camDefTarget();
  const st=snap(t),dur=3,tr=s.tracks.find(x=>x.items.length&&x.items.every(y=>y.type==='cam')&&!x.items.some(y=>y.start<st+dur-1e-6&&st<y.start+y.dur-1e-6));
- addItem('cam',{start:st,dur,target:CAMD.target},tr&&tr.id);tab='cam';renderTabs();renderPanel();apply()}
+ const vp=(CAMD.shot==='free'||CAMMOVED)?{shot:'free',fp:camera.position.toArray().map(r5),fa:controls.target.toArray().map(r5),ffov:r5(camera.fov)}:{};   /* đã chỉnh góc ở viewport → clip mới lấy đúng góc đang thấy */
+ CAMMOVED=false;addItem('cam',{start:st,dur,target:CAMD.target,...vp},tr&&tr.id);tab='cam';renderTabs();renderPanel();apply()}
 function camAddFx(id){const c=camCur();if(!FX.FX[id])return;const st=c?c.start:snap(t),dur=c?c.dur:3,keep=c&&c.id;
  addItem('fx',{...FX.fxDefaults(id),start:st,dur});if(keep)sel={id:keep};tab='cam';renderAll();apply();say('✓ Đã thêm “'+FX.FX[id].name+'” vào timeline'+(c?' cùng khoảng với clip camera.':' tại đường đỏ.'));setTimeout(()=>say(''),2600)}
 function camPanel(s){
@@ -2013,8 +2020,18 @@ function bodyMeasure(r,bs){try{r.g.updateMatrixWorld(true);
  if(hd){const ph=W(hd);hh=he?Math.max(.05,W(he).distanceTo(ph)):Math.max(.05,Math.abs(ph.y)*.13);yt=he?W(he).y:ph.y+hh}
  const sp0=Math.max(.1,yt-y0),yf=y0>.15*yt?y0-.03*sp0:Math.min(y0,0),sp=Math.max(.1,yt-yf);if(!hd)hh=.13*sp;
  const pick=(...ks)=>{for(const k of ks)if(pos.has(k))return pos.get(k).y;return null},yh=pick('hips','pelvis','hip'),yc=pick('chest','spine2','upperchest','spine1','spine');
- return{yf,yt,yh:yh!==null?yh:yf+.53*sp,yc:yc!==null?yc:yt-.28*sp,xw:x1-x0,zw:z1-z0,hh}}catch{return null}}
-function headInit(r){const bs=[];r.o.traverse(n=>{if(n.isBone)bs.push(n)});r.hd=bs.find(b=>norm(b.name)==='head');r.bx=bodyMeasure(r,bs);if(!r.hd)return;r.eyes=bs.filter(b=>/eye/i.test(b.name)&&!/brow|lash|lid|target|look|\bik\b/i.test(b.name)).slice(0,6);   // xương mắt (RPM / VRM / ARKit…) nếu có
+ let yt2=yt;try{const bb=new THREE.Box3().setFromObject(r.g,true);if(!bb.isEmpty()){const lt=r.g.worldToLocal(new THREE.Vector3(0,bb.max.y,0)).y;if(Number.isFinite(lt))yt2=Math.max(yt,Math.min(lt,yf+1.4*(yt-yf)))}}catch{}
+ return{yf,yt:yt2,yh:yh!==null?yh:yf+.53*sp,yc:yc!==null?yc:yt-.28*sp,xw:x1-x0,zw:z1-z0,hh}}catch{return null}}
+/* Dò hướng MẶT thật của model (trong toạ độ cục bộ của g): forward = (trái − phải) × lên. Dùng cặp xương trái/phải; không có thì dùng ngón chân so với cổ chân. Không dò được → null (giữ +Z như cũ). */
+function faceDir(r,bs){try{r.g.updateMatrixWorld(true);const W=n=>r.g.worldToLocal(n.getWorldPosition(new THREE.Vector3())),L=new Map(),R_=new Map();
+ for(const b of bs){const raw=String(b.name||'').replace(/([a-z0-9])([A-Z])/g,'$1 $2').replace(/mixamorig\d*/ig,' ').replace(/bip\d*/ig,' ').replace(/[^A-Za-z0-9]+/g,' ').trim().toLowerCase().split(' ').filter(Boolean);
+  let side=null;const rest=[];for(const w of raw){if(!side&&(w==='left'||w==='l'))side='l';else if(!side&&(w==='right'||w==='r'))side='r';else rest.push(w)}
+  if(!side)continue;const key=rest.join('');if(!key||/ik|pole|target|ctrl|control|eye|brow|lash|lid|ear|tail|hair|finger|thumb|index|middle|ring|pinky|toe/.test(key))continue;(side==='l'?L:R_).set(key,b)}
+ let sx=0,sz=0;const want=/arm|shoulder|clavicle|leg|thigh|hand|foot|knee|elbow|hip|ankle/;
+ for(const[k,a]of L){const b=R_.get(k);if(!b||!want.test(k))continue;const pa=W(a),pb=W(b),dx=pa.x-pb.x,dz=pa.z-pb.z,dy=pa.y-pb.y,h=Math.hypot(dx,dz);if(h<1e-4||Math.abs(dy)>h*.6)continue;const w=h;sx+=-dz/h*w;sz+=dx/h*w}   // forward = (trái − phải) × lên
+ const n=Math.hypot(sx,sz);if(n>1e-4)return{x:sx/n,z:sz/n};
+ }catch{}return null}
+function headInit(r){const bs=[];r.o.traverse(n=>{if(n.isBone)bs.push(n)});r.hd=bs.find(b=>norm(b.name)==='head');r.bx=bodyMeasure(r,bs);r.ff=faceDir(r,bs);if(!r.hd)return;r.eyes=bs.filter(b=>/eye/i.test(b.name)&&!/brow|lash|lid|target|look|\bik\b/i.test(b.name)).slice(0,6);   // xương mắt (RPM / VRM / ARKit…) nếu có
  r.g.updateMatrixWorld(true);
  const he=bs.find(b=>/^head(top)?end$/.test(norm(b.name))),W=n=>r.g.worldToLocal(n.getWorldPosition(new THREE.Vector3()));const wh=W(r.hd),hh0=he?Math.max(.05,W(he).distanceTo(wh)):Math.max(.05,Math.abs(wh.y)*.13);r.hh=hh0;r.m0={h:Math.abs(wh.y)+hh0,hh:hh0}}   /* m0 = số đo lúc vừa nạp (tư thế gốc), tính theo đơn vị cục bộ của g → không phụ thuộc clip đang chạy / đơn vị cm-m của model */
 
