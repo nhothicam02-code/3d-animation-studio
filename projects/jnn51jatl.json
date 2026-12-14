@@ -2,12 +2,12 @@
  "id": "jnn51jatl",
  "name": "tam cám",
  "created": 1797234530313,
- "updated": 1797258614094,
+ "updated": 1797259803353,
  "scenes": [
   {
    "id": "wagoj1atl",
    "name": "Cảnh 1",
-   "duration": 7.5,
+   "duration": 7.433333333333334,
    "bg": "#171923",
    "cam": null,
    "chars": [
@@ -38,7 +38,7 @@
        "id": "duq8wktyc",
        "clip": "nhay-len-vui-suong-mxnbxj54",
        "start": 0,
-       "dur": 2.63,
+       "dur": 2.6333,
        "loop": false
       },
       {
@@ -52,7 +52,7 @@
        "id": "50gdfzc46",
        "clip": "nay-ra-sang-kien-mxncz289",
        "start": 3.966666666666667,
-       "dur": 3.4667,
+       "dur": 3.4,
        "loop": false
       }
      ]
@@ -82,7 +82,7 @@
        "fxi": 1,
        "tin": 0,
        "tout": 0,
-       "dur": 6.9333
+       "dur": 6.8667
       }
      ]
     },
@@ -183,21 +183,21 @@
        "id": "1xpxkdjmc",
        "type": "tts",
        "start": 4,
-       "text": "Í! Mình đi chơi cho đã luôn~",
+       "text": "Í! Em đi chơi cho đã luôn~",
        "lang": "vi",
        "voice": "",
        "ch": "e7jio8mqj",
        "rate": 1,
        "pitch": 1.3,
        "vol": 1,
-       "dur": 3.5,
-       "media": "lurllwgxx",
+       "dur": 3.433333333333333,
+       "media": "l0mq6sm70",
        "off": 0,
        "baked": {
         "rate": 1,
         "pitch": 1.3,
         "eng": "edge",
-        "text": "Í! Mình đi chơi cho đã luôn~",
+        "text": "Í! Em đi chơi cho đã luôn~",
         "voice": "edge:vi-VN-HoaiMyNeural"
        }
       }
@@ -225,7 +225,113 @@
        "fxi": 1,
        "tin": 0,
        "tout": 0,
-       "dur": 3
+       "dur": 2.9333
+      }
+     ]
+    },
+    {
+     "id": "x1083ebbt",
+     "items": []
+    },
+    {
+     "id": "llhalaiq5",
+     "subs": true,
+     "items": [
+      {
+       "id": "wdv7qriq5",
+       "type": "dlg",
+       "nm": false,
+       "anim": "fade",
+       "animd": 0.35,
+       "lang": "vi",
+       "voice": "",
+       "rate": 1,
+       "pitch": 1.3,
+       "vol": 1,
+       "who": "cừu cute",
+       "font": "Be Vietnam Pro",
+       "text": "yeah!",
+       "size": 34,
+       "color": "#ffffff",
+       "x": 50,
+       "y": 88,
+       "rot": 0,
+       "opacity": 1,
+       "dur": 1.9,
+       "rx": 0,
+       "ry": 0,
+       "zi": 0,
+       "sx": 1,
+       "sy": 1,
+       "lock": true,
+       "start": 0.6333333333333333,
+       "from": "c9s05n1n6"
+      },
+      {
+       "id": "f2n4bciq5",
+       "type": "dlg",
+       "nm": false,
+       "anim": "fade",
+       "animd": 0.35,
+       "lang": "vi",
+       "voice": "",
+       "rate": 1,
+       "pitch": 1.3,
+       "vol": 1,
+       "who": "cừu cute",
+       "font": "Be Vietnam Pro",
+       "text": "Í! Mình đi chơi cho đã luôn~",
+       "size": 34,
+       "color": "#ffffff",
+       "x": 50,
+       "y": 88,
+       "rot": 0,
+       "opacity": 1,
+       "dur": 3.4333,
+       "rx": 0,
+       "ry": 0,
+       "zi": 0,
+       "sx": 1,
+       "sy": 1,
+       "lock": true,
+       "start": 4,
+       "from": "1xpxkdjmc"
+      }
+     ]
+    },
+    {
+     "id": "smd2hxiq5",
+     "subs": true,
+     "items": [
+      {
+       "id": "0h90w5iq5",
+       "type": "dlg",
+       "nm": false,
+       "anim": "fade",
+       "animd": 0.35,
+       "lang": "vi",
+       "voice": "",
+       "rate": 1,
+       "pitch": 1.3,
+       "vol": 1,
+       "who": "cừu cute",
+       "font": "Be Vietnam Pro",
+       "text": "ngoài ruộng đẹp quá đi",
+       "size": 34,
+       "color": "#ffffff",
+       "x": 50,
+       "y": 88,
+       "rot": 0,
+       "opacity": 1,
+       "dur": 2.2,
+       "rx": 0,
+       "ry": 0,
+       "zi": 0,
+       "sx": 1,
+       "sy": 1,
+       "lock": true,
+       "start": 2.066666666666667,
+       "from": "co3sdlf20"
       }
      ]
     }
@@ -269,13 +375,329 @@
     "pzoom": 0.91,
     "pgh": 2
    }
+  },
+  {
+   "id": "78kdmhlwe",
+   "name": "Cảnh 1 (bản sao)",
+   "duration": 2.63,
+   "bg": "#171923",
+   "cam": null,
+   "chars": [
+    {
+     "id": "s6r7ui6t8",
+     "file": "Soi_xam.character.json",
+     "name": "Sói xám cute",
+     "custom": {
+      "id": "soi-xam-cute-mxf6k1cw",
+      "dataPath": "characters/custom/soi-xam-cute-mxf6k1cw.json",
+      "name": "Sói xám cute"
+     },
+     "x": 0,
+     "z": 0,
+     "rot": -165.9,
+     "scale": 1,
+     "opacity": 1,
+     "y": 0,
+     "rx": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": false,
+     "clips": [
+      {
+       "id": "6aza7fwf3",
+       "clip": "dung-tho-tay-tha",
+       "start": 0,
+       "dur": 2.6333333333333333,
+       "loop": true
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "tracks": [
+    {
+     "id": "2phwqz8fu",
+     "items": [
+      {
+       "id": "fybblo8fu",
+       "type": "cam",
+       "start": 0,
+       "target": "s6r7ui6t8",
+       "shot": "free",
+       "fp": [
+        0.25557,
+        0.9733,
+        -3.81763
+       ],
+       "fa": [
+        0,
+        0.9,
+        0
+       ],
+       "ffov": 35,
+       "yaw": 0,
+       "hgt": 0,
+       "pin": 0,
+       "fov": 35,
+       "mv": "none",
+       "mva": 1,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "dur": 2.6333333333333333
+      }
+     ]
+    },
+    {
+     "id": "ajv8vgfqu",
+     "items": [
+      {
+       "id": "345htrfqu",
+       "type": "expr",
+       "start": 0,
+       "ch": "s6r7ui6t8",
+       "expr": "ex-mxf0hjjgc91",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2.6333333333333333
+      }
+     ]
+    },
+    {
+     "id": "zypaqzoin",
+     "items": [
+      {
+       "id": "nlppyroim",
+       "type": "tts",
+       "start": 0.03333333333333333,
+       "text": "Mẹ dặn mình đi bắt chuột mà?",
+       "lang": "vi",
+       "voice": "",
+       "ch": "s6r7ui6t8",
+       "rate": 1,
+       "pitch": 1.35,
+       "vol": 1,
+       "dur": 2.57,
+       "media": "ruf8l6wtv",
+       "off": 0,
+       "baked": {
+        "rate": 1,
+        "pitch": 1.35,
+        "eng": "edge",
+        "text": "Mẹ dặn mình đi bắt chuột mà?",
+        "voice": "edge:vi-VN-HoaiMyNeural"
+       }
+      }
+     ]
+    }
+   ],
+   "lights": [
+    {
+     "id": "nnnph0lwe",
+     "name": "Bán cầu 1",
+     "lt": "hemi",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": -2.4,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 6.6,
+     "color2": "#666070",
+     "y": 3
+    }
+   ],
+   "bgt": "pano",
+   "bg2": "#5b3fa8",
+   "bga": 135,
+   "bgfit": "cover",
+   "bgz": 100,
+   "bgx": 0,
+   "bgy": 0,
+   "camk": {
+    "id": "25116gauk",
+    "name": "Camera",
+    "isCam": true
+   },
+   "bgm": "lib:dong-que-mua-he-ben-ho-yen-a-mxn9wq3i4em",
+   "env": {
+    "preset": "sky",
+    "pzoom": 0.91,
+    "pgh": 2
+   }
+  },
+  {
+   "id": "wvwi3qpl8",
+   "name": "Cảnh 1 (bản sao)",
+   "duration": 8.6,
+   "bg": "#171923",
+   "cam": null,
+   "chars": [
+    {
+     "id": "bxg1dopl8",
+     "file": "Cuu.character.json",
+     "name": "cừu cute",
+     "custom": {
+      "id": "cuu-cute-mxf6sn9u",
+      "dataPath": "characters/custom/cuu-cute-mxf6sn9u.json",
+      "name": "cừu cute"
+     },
+     "x": -0.52,
+     "z": -1.58,
+     "rot": 16.5,
+     "scale": 1,
+     "opacity": 1,
+     "y": -0.02,
+     "rx": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "clips": [
+      {
+       "id": "h72h1jpl8",
+       "clip": "tuc-gian-giam-chan-ngang-au-nhin-thang-mxh3cz7p",
+       "start": 0,
+       "dur": 4.5,
+       "loop": false
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "tracks": [
+    {
+     "id": "asjbbgpl8",
+     "items": [
+      {
+       "id": "lik2gvpl8",
+       "type": "cam",
+       "start": 0,
+       "target": "bxg1dopl8",
+       "shot": "medium",
+       "fp": null,
+       "fa": null,
+       "ffov": 35,
+       "yaw": 0,
+       "hgt": 0,
+       "pin": 0,
+       "fov": 35,
+       "mv": "pull",
+       "mva": 1,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "dur": 8.5667
+      }
+     ]
+    },
+    {
+     "id": "gjjho8pl8",
+     "items": [
+      {
+       "id": "8eamfipl8",
+       "type": "expr",
+       "start": 0,
+       "ch": "bxg1dopl8",
+       "expr": "ex-mxf1m3uki6q",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 4.4667
+      }
+     ]
+    },
+    {
+     "id": "z5wkckpl8",
+     "items": [
+      {
+       "id": "yvq5rupl8",
+       "type": "tts",
+       "start": 0.6333333333333333,
+       "text": "Tụt hứng thiệt á! Em biết mà!",
+       "lang": "vi",
+       "voice": "",
+       "ch": "bxg1dopl8",
+       "rate": 1,
+       "pitch": 1.3,
+       "vol": 1,
+       "dur": 3.6,
+       "media": "fztuaazlc",
+       "off": 0,
+       "baked": {
+        "rate": 1,
+        "pitch": 1.3,
+        "eng": "edge",
+        "text": "Tụt hứng thiệt á! Em biết mà!",
+        "voice": "edge:vi-VN-HoaiMyNeural"
+       }
+      }
+     ]
+    }
+   ],
+   "lights": [
+    {
+     "id": "m3h6pcpl8",
+     "name": "Bán cầu 1",
+     "lt": "hemi",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": -2.4,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 4.3,
+     "color2": "#666070",
+     "y": 3
+    }
+   ],
+   "bgt": "pano",
+   "bg2": "#5b3fa8",
+   "bga": 135,
+   "bgfit": "cover",
+   "bgz": 100,
+   "bgx": 0,
+   "bgy": 0,
+   "camk": {
+    "id": "25116gauk",
+    "name": "Camera",
+    "isCam": true
+   },
+   "bgm": "lib:dong-que-mua-he-ben-ho-yen-a-mxn9wq3i4em",
+   "env": {
+    "preset": "sky",
+    "pzoom": 0.91,
+    "pgh": 2
+   }
   }
  ],
  "fmt": {
-  "aspect": "16:9",
+  "aspect": "4:3",
   "res": 1080,
   "fps": 30,
-  "w": 1920,
+  "w": 1440,
   "h": 1080
  },
  "genClips": {},
