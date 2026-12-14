@@ -741,17 +741,20 @@ function camSubject(id){
    else{S.ex=S.hx;S.ez=S.hz;S.ey=_cHd.y+r.cs.hh*EYEK}
    /* Tâm thân = nửa chiều cao đo theo xương đầu (không dùng tâm bbox skinned mesh: bbox cache sai khi nhân vật chưa có clip → cảnh “Toàn cảnh” ngắm lệch, không thấy người) */
    S.cy=g.getWorldPosition(_cHd).y+S.h*.5;S.ht=g.getWorldPosition(_cHd).y+S.h}}   /* ht = đỉnh đầu (m) — dùng để không cắt đầu khi camera tiến vào */
+ if(!S.prop&&r.bx){const B=r.bx,sy=Math.abs(g.scale.y),oy=g.getWorldPosition(_cHd).y,Y=v=>oy+v*sy,yf=Y(B.yf),yt=Y(B.yt),sp=Math.max(.1,yt-yf);S.bx={yf,yt,yh:Y(B.yh),yc:Y(B.yc),hh:B.hh*sy,sp};S.ht=yt;S.w=Math.max(.4*sp,Math.min(B.xw*sy,.7*sp),.45*B.zw*sy)}
  g.getWorldQuaternion(_cQt);_cFw.set(0,0,1).applyQuaternion(_cQt);const L=Math.hypot(_cFw.x,_cFw.z);if(L>1e-3){S.fx=_cFw.x/L;S.fz=_cFw.z/L}
  return S}
 /* Tránh xuyên qua / bị che bởi nhân vật khác: thử xoay camera quanh đối tượng (0, ±12°, ±24°…) lấy góc nhỏ nhất mà camera không nằm trong người khác và tia nhìn tới điểm nhắm không đi qua người khác. */
 function camBlockers(S){const a=[];for(const k in R){if(k===S.id)continue;const r=R[k];if(!r||!r.g||r.lt||r.prop)continue;const g=r.g,p=g.getWorldPosition(new THREE.Vector3()),h=(r.cs&&r.cs.h)||1.7,w=(r.cs&&r.cs.w)||.5;a.push({x:p.x,z:p.z,y0:p.y,y1:p.y+h,r:Math.max(.2,w*.5)+.08})}return a}
-function camHit(B,px,py,pz,ax,az_){ /* đoạn camera→điểm nhắm (xz) cắt trụ của người khác? */
- for(const b of B){const dx=ax-px,dz=az_-pz,L2=dx*dx+dz*dz;let t=L2>1e-9?((b.x-px)*dx+(b.z-pz)*dz)/L2:0;t=Math.min(1,Math.max(0,t));
-  const cx=px+dx*t-b.x,cz=pz+dz*t-b.z;if(cx*cx+cz*cz<b.r*b.r&&py>b.y0-.1&&py<b.y1+.3)return true}return false}
-function camClear(S,az,dist,ay,hOff,lat,B){
+function camHit(B,px,py,pz,ax,ay,az_,hw){ /* tia từ camera → điểm nhắm: có nhân vật khác chắn giữa không? Bóng của mục tiêu rộng dần về phía nó (hw tại điểm nhắm, 0 tại camera) nên người đứng sát bên cũng bị tính khi che mất một phần khung */
+ const dx=ax-px,dz=az_-pz,L2=dx*dx+dz*dz;
+ for(const b of B){const tr=L2>1e-9?((b.x-px)*dx+(b.z-pz)*dz)/L2:0;if(tr>=1)continue;   /* nằm sau / ngang mục tiêu: không che */
+  const t=Math.max(0,tr),cx=px+dx*t-b.x,cz=pz+dz*t-b.z,rr=b.r+hw*t,y=py+(ay-py)*t;
+  if(cx*cx+cz*cz<rr*rr&&y>b.y0-.1&&y<b.y1+.3)return true}return false}
+function camClear(S,az,dist,camY,aimY,hw,lat,B){
  const ca=Math.cos(az),sa=Math.sin(az),dx=S.fx*ca+S.fz*sa,dz=-S.fx*sa+S.fz*ca,rx=dz,rz=-dx;
- const px=S.hx+dx*dist+rx*lat,pz=S.hz+dz*dist+rz*lat,py=ay+hOff;
- return !camHit(B,px,py,pz,S.hx+rx*0,S.hz+rz*0)}
+ const px=S.hx+dx*dist+rx*lat,pz=S.hz+dz*dist+rz*lat;
+ return !camHit(B,px,camY,pz,S.hx,aimY,S.hz,hw)}
 /* Tư thế camera của một clip tại thời điểm tt → o={p,a,fov,roll} */
 function camPose(c,tt,o){
  const free=c.shot==='free'&&Array.isArray(c.fp)&&Array.isArray(c.fa)&&c.fp.length>2&&c.fa.length>2,S=free?{prop:1,fx:0,fz:1,hx:+c.fa[0],hz:+c.fa[2],cy:+c.fa[1],m:1,w:1,h:1}:camSubject(c.target);if(!S)return false;
@@ -760,6 +763,9 @@ function camPose(c,tt,o){
  let V,ay,hv=0,hy3=0;
  if(free){hv=Math.hypot(c.fp[0]-c.fa[0],c.fp[2]-c.fa[2]);hy3=c.fp[1]-c.fa[1];V=2*Math.max(.1,Math.hypot(hv,hy3))*th;ay=+c.fa[1];if(hv>1e-3){S.fx=(c.fp[0]-c.fa[0])/hv;S.fz=(c.fp[2]-c.fa[2])/hv}}
  else if(S.prop){V=S.m*({wide:2.1,medium:1.4,close:.9,xclose:.5}[sh]||1.4);ay=S.cy}
+ else if(S.bx){const B=S.bx,hh=Math.max(.04,S.hh>0?S.hh:B.hh),top=B.yt;   /* Toàn: chân→đỉnh đầu · Trung: hông→đầu · Cận: ngực→đầu · Đặc tả: lấy mắt làm điểm nhấn. Có đệm trên/dưới và mức nhỏ nhất theo cỡ đầu (thú bốn chân không bị chỉ còn cái đầu). */
+  if(sh==='xclose'){V=1.27*hh;ay=S.ey!==undefined?S.ey:top-hh*.55}
+  else{const bot=sh==='wide'?B.yf:sh==='medium'?Math.min(B.yh,top-.38*B.sp):Math.min(B.yc,top-.2*B.sp),sl=top-bot,pad=sh==='close'?.1:.08;V=Math.max(sl*(1+2*pad),({wide:0,medium:3,close:2}[sh]||2)*hh);ay=top+pad*sl-V/2}}
  else{const hf=S.hh>0?Math.min(1.8,Math.max(.75,S.hh/S.h/HEAD0)):1;V=S.h*({wide:1.5,medium:.62,close:.27*hf,xclose:.14*hf}[sh]||.27);ay=sh==='wide'?S.cy:((sh==='xclose'||sh==='close')&&S.ey!==undefined?S.ey:S.hy-V*({medium:.28,close:.06,xclose:0}[sh]||0))}
  if(!free)ay+=FX.nz(c.pin,0)*V*.5;   // “Dời khung”: đẩy cả điểm nhắm lên / xuống (khác “Độ cao camera” chỉ hạ / nâng máy)
  let d=V/2/th;if(!free&&(sh==='wide'||S.prop))d=Math.max(d,S.w*.65/(th*asp));d=Math.max(d,.12);if(free)d=Math.max(hv,.05);
@@ -779,8 +785,9 @@ function camPose(c,tt,o){
  /* Giữ đầu luôn trong khung: khi camera tiến vào (push / vertigo / nhịp tim) khung dọc co lại; nếu đỉnh đầu sắp chạm mép trên thì nâng điểm nhắm lên vừa đủ, để không bị chiếu ngực/bụng mà cắt mất đầu. Không áp cho Đặc tả (cố tình cắt sát mắt). */
  if(!free&&!S.prop&&S.ht!==undefined&&sh!=='xclose'){const Vd=2*dist*Math.tan(fov*D2R/2),ymin=S.ht+.06*Vd-Vd/2;if(ay<ymin)ay=ymin}
  const P0=!free&&!S.prop&&(sh==='xclose'||sh==='close')&&S.ex!==undefined?{...S,hx:S.ex,hz:S.ez}:S;   // Đặc tả + Cận cảnh: tâm xoay / tiến vào = mắt
- if(!free&&!S.prop&&S.id){const B=camBlockers(S);if(B.length){const base=az,hh=ay+hOff+vy;let best=null;
-   for(let i=0;i<=15&&best===null;i++){for(const sg of(i?[1,-1]:[1])){const t=base+sg*i*.2094;if(camClear(P0,t,dist,hh,0,lat,B)){best=t;break}}}
+ if(!free&&!S.prop&&S.id){const B=camBlockers(S);if(B.length){const base=az,cy=ay+hOff+vy,hw0=Math.max(.08,(V||1)*asp*.2);let best=null;   /* hw0: nửa bề ngang “bóng” mục tiêu trong khung (~20% bề ngang khung) */
+   /* Thử xoay camera quanh mục tiêu: ưu tiên góc nhỏ & không ra sau lưng (±72°), nới dần độ rộng bóng, cuối cùng mới cho ra sau (±180°) */
+   for(const[lim,k]of[[6,1],[6,.5],[15,1],[15,.5],[6,0],[15,0]]){for(let i=0;i<=lim&&best===null;i++){for(const sg of(i?[1,-1]:[1])){const t=base+sg*i*.2094;if(camClear(P0,t,dist,cy,ay,hw0*k,lat,B)){best=t;break}}}if(best!==null)break}
    if(best!==null)az=best}}
  const ca=Math.cos(az),sa=Math.sin(az),dx=P0.fx*ca+P0.fz*sa,dz=-P0.fx*sa+P0.fz*ca,rx=dz,rz=-dx;   // dx,dz: hướng từ mặt ra camera · rx,rz: phải màn hình
  o.a.set(P0.hx+rx*(lat+jx),ay+jy,P0.hz+rz*(lat+jx));
@@ -1992,7 +1999,18 @@ function mouthOpen(s,ch,tt,rest=0,amp=.3){let best=null;
   best=best==null?v:Math.max(best,v)}
  return best==null?rest:best}
 /* Tìm xương đầu để camera biết chỗ khung mặt */
-function headInit(r){const bs=[];r.o.traverse(n=>{if(n.isBone)bs.push(n)});r.hd=bs.find(b=>norm(b.name)==='head');if(!r.hd)return;r.eyes=bs.filter(b=>/eye/i.test(b.name)&&!/brow|lash|lid|target|look|\bik\b/i.test(b.name)).slice(0,6);   // xương mắt (RPM / VRM / ARKit…) nếu có
+/* Số đo toàn thân từ XƯƠNG (đơn vị cục bộ của g, tư thế gốc): chân · đỉnh đầu · hông · ngực · bề ngang. Camera Toàn / Trung / Cận dựa vào đây nên ăn theo mọi kích thước & dáng (người, thú bốn chân…). */
+function bodyMeasure(r,bs){try{r.g.updateMatrixWorld(true);
+ const W=n=>r.g.worldToLocal(n.getWorldPosition(new THREE.Vector3())),skip=/(^|[^a-z])ik([^a-z]|$)|pole|target|ctrl|control|socket|attach|lookat/i;
+ let y0=1e9,y1=-1e9,x0=1e9,x1=-1e9,z0=1e9,z1=-1e9,n=0;const pos=new Map();
+ for(const b of bs){if(skip.test(b.name))continue;const p=W(b);if(!Number.isFinite(p.x+p.y+p.z))continue;pos.set(norm(b.name),p);n++;y0=Math.min(y0,p.y);y1=Math.max(y1,p.y);x0=Math.min(x0,p.x);x1=Math.max(x1,p.x);z0=Math.min(z0,p.z);z1=Math.max(z1,p.z)}
+ if(n<3)return null;
+ const hd=bs.find(b=>norm(b.name)==='head'),he=bs.find(b=>/^head(top)?end$/.test(norm(b.name)));let yt=y1,hh=0;
+ if(hd){const ph=W(hd);hh=he?Math.max(.05,W(he).distanceTo(ph)):Math.max(.05,Math.abs(ph.y)*.13);yt=he?W(he).y:ph.y+hh}
+ const sp0=Math.max(.1,yt-y0),yf=y0>.15*yt?y0-.03*sp0:Math.min(y0,0),sp=Math.max(.1,yt-yf);if(!hd)hh=.13*sp;
+ const pick=(...ks)=>{for(const k of ks)if(pos.has(k))return pos.get(k).y;return null},yh=pick('hips','pelvis','hip'),yc=pick('chest','spine2','upperchest','spine1','spine');
+ return{yf,yt,yh:yh!==null?yh:yf+.53*sp,yc:yc!==null?yc:yt-.28*sp,xw:x1-x0,zw:z1-z0,hh}}catch{return null}}
+function headInit(r){const bs=[];r.o.traverse(n=>{if(n.isBone)bs.push(n)});r.hd=bs.find(b=>norm(b.name)==='head');r.bx=bodyMeasure(r,bs);if(!r.hd)return;r.eyes=bs.filter(b=>/eye/i.test(b.name)&&!/brow|lash|lid|target|look|\bik\b/i.test(b.name)).slice(0,6);   // xương mắt (RPM / VRM / ARKit…) nếu có
  r.g.updateMatrixWorld(true);
  const he=bs.find(b=>/^head(top)?end$/.test(norm(b.name))),W=n=>r.g.worldToLocal(n.getWorldPosition(new THREE.Vector3()));const wh=W(r.hd),hh0=he?Math.max(.05,W(he).distanceTo(wh)):Math.max(.05,Math.abs(wh.y)*.13);r.hh=hh0;r.m0={h:Math.abs(wh.y)+hh0,hh:hh0}}   /* m0 = số đo lúc vừa nạp (tư thế gốc), tính theo đơn vị cục bộ của g → không phụ thuộc clip đang chạy / đơn vị cm-m của model */
 
