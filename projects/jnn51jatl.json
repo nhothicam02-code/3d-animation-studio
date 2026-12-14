@@ -2,7 +2,7 @@
  "id": "jnn51jatl",
  "name": "tam cám",
  "created": 1797234530313,
- "updated": 1797258395156,
+ "updated": 1797258614094,
  "scenes": [
   {
    "id": "wagoj1atl",
@@ -60,37 +60,6 @@
    ],
    "props": [],
    "tracks": [
-    {
-     "id": "5apu3jx3e",
-     "items": []
-    },
-    {
-     "id": "nubscld07",
-     "items": [
-      {
-       "id": "y6a1ryd07",
-       "type": "tts",
-       "start": 0,
-       "text": "con ơi ra đồng bắt chuột đi",
-       "lang": "vi",
-       "voice": "",
-       "ch": "hzpiz5vw0",
-       "rate": 1,
-       "pitch": 1,
-       "vol": 1,
-       "dur": 3.3667,
-       "media": "ggmabfyzb",
-       "off": 0,
-       "baked": {
-        "rate": 1,
-        "pitch": 1,
-        "eng": "edge",
-        "text": "con ơi ra đồng bắt chuột đi",
-        "voice": "edge:vi-VN-HoaiMyNeural"
-       }
-      }
-     ]
-    },
     {
      "id": "ahtzx6px6",
      "items": [
@@ -277,7 +246,7 @@
      "rz": 0,
      "distance": 0,
      "decay": 2,
-     "intensity": 3.5,
+     "intensity": 4.3,
      "color2": "#666070",
      "y": 3
     }
