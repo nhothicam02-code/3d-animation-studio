@@ -70,7 +70,7 @@ import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
 import * as K from './js/character-kit.js?v=phys14';
 import * as FX from './js/fx-kit.js?v=toon1';
 import * as SKIT from './js/script-kit.js?v=ai13';
-import * as LKIT from './js/lang-kit.js?v=3';
+import * as LKIT from './js/lang-kit.js?v=5';
 import * as TKIT from './js/template-kit.js?v=3';
 import * as AK from './js/action-kit.js?v=ak3';
 import * as CMK from './js/clip-maker.js?v=cm7';
@@ -1205,10 +1205,10 @@ function aiLangPanel(){const Lc=LKIT.LANGS[AI.learnLang]||LKIT.LANGS.ja,T=LKIT.T
   return '<div class="hint">Gõ chủ đề hoặc danh sách từ vựng → AI chỉ viết <b>nội dung bài học</b> (hội thoại, ghi chú, ôn tập, câu đố) → Studio tự dựng video theo mẫu: sân khấu, nhân vật, camera, biểu cảm, chữ 3 lớp và giọng đọc.</div>'+aiKindSel()
   +'<div class="r"><div><label>Ngôn ngữ học</label>'+lg('learnLang',AI.learnLang)+'</div><div><label>Ngôn ngữ hướng dẫn</label>'+lg('ilang',AI.ilang)+'</div></div>'
   +(AI.learnLang===AI.ilang?'<div class="hint" style="color:#ffb74d">Hai ngôn ngữ đang trùng nhau — phần “nghĩa” sẽ là diễn giải cùng ngôn ngữ.</div>':'')
-  +'<div class="r"><div><label>Trình độ</label><select data-ai="level">'+Lc.levels.map(l=>op(l[0],l[1],l[0]===AI.level)).join('')+'</select></div><div><label>Số phần (0 = AI tự chia)</label><input type="text" inputmode="numeric" data-ai="parts" value="'+esc(AI.parts)+'"></div></div>'
+  +'<div class="r"><div><label>Trình độ</label><select data-ai="level">'+Lc.levels.map(l=>op(l[0],l[1],l[0]===AI.level)).join('')+'</select></div><div><label>'+esc(T.partsLabel||'Số phần (0 = AI tự chia)')+'</label><input type="text" inputmode="numeric" data-ai="parts" value="'+esc(AI.parts)+'"></div></div>'
   +'<label>Mẫu video</label><select data-ai="tplId">'+Object.values(LKIT.TEMPLATES).map(m=>op(m.id,m.name,m.id===AI.tplId)).join('')+'</select><div class="hint" style="margin-top:4px">'+esc(T.desc)+'</div>'
   +'<div class="r">'+who('host',T.roles.host)+who('partner',T.roles.partner)+'</div>'
-  +'<label>Hiện trên video</label>'+(Lc.rom?ck('rom','Phiên âm ('+Lc.rom+')'):'')+ck('tr','Nghĩa bằng ngôn ngữ hướng dẫn')+ck('split','Hai nhân vật hội thoại dùng hai giọng khác nhau')+ck('full','🎬 Thêm cảnh xem lại TOÀN BỘ hội thoại liền một mạch (trước phần ôn tập)')
+  +'<label>Hiện trên video</label>'+(Lc.rom?ck('rom','Phiên âm ('+Lc.rom+')'):'')+ck('tr','Nghĩa bằng ngôn ngữ hướng dẫn')+ck('split','Hai nhân vật hội thoại dùng hai giọng khác nhau')+(T.full?ck('full','🎬 Thêm cảnh xem lại TOÀN BỘ hội thoại liền một mạch (trước phần ôn tập)'):'')
   +'<label>Âm thanh</label>'+ck('sfx','🔔 Tiếng hiệu ứng (chuyển phần, hiện ý mới, đếm ngược, đáp án)')+ck('music','🎵 Nhạc nền nhẹ để tập trung')
   +'<label>🎼 Nguồn nhạc nền</label><div class="r"><select data-ai="musicSrc">'+aiAudOpts(aiLibAud('bgmusic'),AI.musicSrc)+'</select>'+aiPvBtn('music',AI.musicSrc)+'</div><div class="hint" style="margin-top:4px">Chọn bài trong thư viện thì mọi cảnh dùng bài đó (tự lặp lại cho hết cảnh). “Tự tạo” = nhạc êm có sẵn. Chưa thấy bài mới? Bấm “↻ Làm mới thư viện”.</div>'
   +'<details data-aiopen'+(AI.sfxOpen?' open':'')+' style="margin-top:6px"><summary style="cursor:pointer">🔔 Chọn tiếng hiệu ứng từ thư viện</summary>'+SFXR.map(([k,n])=>'<label>'+n+'</label><div class="r"><select data-aisfx="'+k+'">'+aiAudOpts(aiLibAud('sfx'),AI.sfxSrc[k])+'</select>'+aiPvBtn('sfx:'+k,AI.sfxSrc[k])+'</div>').join('')+'</details>'
