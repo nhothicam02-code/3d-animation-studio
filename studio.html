@@ -76,7 +76,7 @@ import * as AK from './js/action-kit.js?v=ak3';
 import * as CMK from './js/clip-maker.js?v=cm7';
 import * as SK from './js/skin-kit.js?v=uv3';
 import * as BS from './js/body-shape.js?v=shape2';
-import * as ENVK from './js/env-kit.js?v=toon1';
+import * as ENVK from './js/env-kit.js?v=toon2';
 const $=id=>document.getElementById(id),KEY='3dis.projects',LW=130,esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-3),fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'),r2=v=>Math.round(v*100)/100;
 const FONTS=['Be Vietnam Pro','Roboto','Montserrat','Playfair Display','Pacifico','Lobster','Dancing Script','Oswald','Arial','Georgia','Courier New','Impact'],V2=['txt','dlg','img','vid'],ICON={clip:'🎞',txt:'T',dlg:'💬',img:'🖼',vid:'🎬',aud:'🎵',tts:'🗣',expr:'😀',bg:'■',fx:'',cam:'🎥'};
@@ -290,7 +290,7 @@ function ldShow(n,lab){clearInterval(LD.tm);LD.id++;LD.n=n;LD.d=0;LD.v=0;LD.lab=
  LD.tm=setInterval(()=>{const lim=Math.min(.97,(LD.d+.85)/(LD.n+1));if(LD.v<lim)LD.v+=(lim-LD.v)*.08;ldDraw()},120)}
 function ldStep(){LD.d++;LD.v=Math.max(LD.v,LD.d/(LD.n+1));ldDraw()}
 function ldEnd(){clearInterval(LD.tm);const e=$('ldr');if(e.hidden)return;LD.v=1;LD.d=LD.n;LD.sub='';ldDraw();const id=++LD.id;setTimeout(()=>{if(LD.id===id)e.hidden=true},450)}
-async function loadScene(resume){const s=sc(),my=++tok;if(!EXP&&Date.now()-SKT>3000)SKINS=null;if(!resume)pause();for(const k in R){if(R[k].skin)R[k].skin.dispose();tscene.remove(R[k].g);delete R[k]}for(const k in OV){OV[k].remove();delete OV[k]}for(const k in spoken)delete spoken[k];busy=true;t=0;syncTp();renderTL();let err=0;const lab=LDL||'Đang tải cảnh';LDL='';const nIt=s.chars.length+s.props.length,stp=()=>{if(my===tok)ldStep()};if(nIt)ldShow(nIt,lab);else ldEnd();say(s.chars.length||s.props.length?'Đang tải cảnh…':'Thêm nhân vật ở tab “Nhân vật”, mô hình ở tab “Bối cảnh”.');
+async function loadScene(resume){const s=sc(),my=++tok;if(!EXP&&Date.now()-SKT>3000)SKINS=null;if(!resume)pause();for(const k in R){if(R[k].skin)R[k].skin.dispose();tscene.remove(R[k].g);delete R[k]}for(const k in OV){OV[k].remove();delete OV[k]}for(const k in spoken)delete spoken[k];busy=true;t=0;PEEK=null;syncTp();renderTL();let err=0;const lab=LDL||'Đang tải cảnh';LDL='';const nIt=s.chars.length+s.props.length,stp=()=>{if(my===tok)ldStep()};if(nIt)ldShow(nIt,lab);else ldEnd();say(s.chars.length||s.props.length?'Đang tải cảnh…':'Thêm nhân vật ở tab “Nhân vật”, mô hình ở tab “Bối cảnh”.');
  await Promise.all([...s.chars.map(ch=>addRt(ch,my).catch(e=>{err=1;say('Lỗi '+ch.file+': '+e.message+' (cần chạy qua web server)')}).finally(stp)),...s.props.map(pr=>addProp(pr,my).catch(e=>{err=1;say('Lỗi mô hình “'+pr.name+'”: '+e.message)}).finally(stp))]);if(my!==tok)return;ldEnd();busy=false;if(DFOV===null)DFOV=camera.fov;else if(camera.fov!==DFOV){camera.fov=DFOV;camera.updateProjectionMatrix()}await skinPre(s);if(s.cam){camera.position.fromArray(s.cam.p);controls.target.fromArray(s.cam.t);controls.update()}else autoCam();if(!err&&(s.chars.length||s.props.length))say('');apply();renderOv();if(resume){playing=true;clock.getDelta()}}
 /* ✨ Hành động AI tự sáng tạo lưu trong dự án (P.genClips: định nghĩa gọn, clip xương dựng khi cần) — hiện chung danh sách với clip thư viện */
 const genAnims=()=>Object.values((P&&P.genClips)||{}).map(g=>({id:g.id,name:'✨ '+g.name,duration:g.dur,loop:!!g.loop,category:'AI',gen:true}));
@@ -400,19 +400,19 @@ function audioSync(){const s=sc(),live={};for(const tr of s.tracks)for(const a o
 }
  for(const k in AU)if(!live[k]){AU[k].pause();delete AU[k]}}
 function syncTp(){if(!P)return;$('tm').textContent=fmt(t)+' / '+fmt(sc().duration);const h=$('ph');if(h)h.style.left=(LW+t*pps)+'px';const k=$('kph');if(k){k.style.left=(LW+t*pps)+'px';k.firstChild.textContent=curF()+1}}
-function play(all){if(!P||busy)return;allMode=all;if(t>=sc().duration-.01)t=0;for(const k in spoken)delete spoken[k];for(const tr of sc().tracks)for(const x of tr.items)if(x.type==='tts'&&x.start<t-.05)spoken[x.id]=1;playing=true;clock.getDelta()}
+function play(all){if(!P||busy)return;PEEK=null;allMode=all;if(t>=sc().duration-.01)t=0;for(const k in spoken)delete spoken[k];for(const tr of sc().tracks)for(const x of tr.items)if(x.type==='tts'&&x.start<t-.05)spoken[x.id]=1;playing=true;clock.getDelta()}
 function pause(){playing=false;if(P){audioSync();renderOv();bgApply();floorSync(sc(),t)}window.speechSynthesis&&speechSynthesis.cancel()}
 async function nextScene(){playing=false;si++;renderAll();await loadScene(true)}
-function seek(v){t=Math.min(Math.max(0,v),sc().duration);for(const k in AU)AU[k].pause();for(const k in spoken)delete spoken[k];window.speechSynthesis&&speechSynthesis.cancel();apply();renderOv();syncTp()}
+function seek(v){PEEK=null;t=Math.min(Math.max(0,v),sc().duration);for(const k in AU)AU[k].pause();for(const k in spoken)delete spoken[k];window.speechSynthesis&&speechSynthesis.cancel();apply();renderOv();syncTp()}
 function tick(){requestAnimationFrame(tick);const dt=Math.min(clock.getDelta(),.06);syncPlayBtn();
- if(P&&camera&&controls){if(LTAB==='cam'&&tab!=='cam'&&LASTP){camera.position.copy(LASTP.p);controls.target.copy(LASTP.a);if(Math.abs(camera.fov-LASTP.fov)>1e-4){camera.fov=LASTP.fov;camera.updateProjectionMatrix()}controls.update();LASTP=null}if(LTAB==='cam'&&tab!=='cam')VHOLD=FXT;if(tab==='cam'){VHOLD=null;const fc=camCur();FREEID=fc?fc.id:'__d'}if(tab==='cam')LASTP=null;LTAB=tab}
+ if(P&&camera&&controls){if(LTAB==='cam'&&tab!=='cam'&&LASTP){camera.position.copy(LASTP.p);controls.target.copy(LASTP.a);if(Math.abs(camera.fov-LASTP.fov)>1e-4){camera.fov=LASTP.fov;camera.updateProjectionMatrix()}controls.update();LASTP=null}if(LTAB==='cam'&&tab!=='cam')VHOLD=FXT;if(tab==='cam'){VHOLD=null;const fc=camCur();FREEID=fc?fc.id:'__d'}if(tab==='cam')LASTP=null;LTAB=tab;if(PEEK!==null&&Math.abs(FXT-PEEK)>=1e-6)PEEK=null}
  let stepN=0;   /* số KHUNG VIDEO vừa trôi qua trong lần vẽ này: tư thế + vật lý chỉ đổi đúng lúc sang khung mới, mỗi khung mô phỏng đúng 1/fps giây (y hệt lúc xuất video) */
  if(P&&playing&&!busy){const fps=P.fmt.fps,f0=Math.floor(t*fps+1e-6);t+=dt;const s=sc();if(t>=s.duration){t=s.duration;if(allMode&&si<P.scenes.length-1){nextScene();return}pause()}
   const f1=Math.floor(t*fps+1e-6);stepN=Math.min(Math.max(f1-f0,0),4);
   if(stepN&&!EXP){const tr=t;for(let k=stepN-1;k>=0;k--){t=(f1-k)/fps;apply();K.stepPhysics(1/fps)}t=tr}else apply();
   renderOv();syncTp();audioSync()}
  if(!EXP){const sim=P&&playing&&!busy;if(!sim){K.snapPhysics();K.stepPhysics(0)}else if(!stepN)K.stepPhysics(0)}   /* khi xuất video: vòng xuất tự mô phỏng theo từng khung — không được snap/reset ở đây */   /* đang dừng: tóc / váy / đồ vật lý bám đúng nhân vật khi kéo, xoay, tua */
- if(EXP)return;vgStep(dt);{const fe=P?camFreeTick():null,ca=!!(P&&!fe&&!(tab!=='cam'&&holdOn())&&(camActive(sc(),FXT)||camPrev()));controls.enabled=!ca||(!playing&&!EXP);if(ca!==CAMON){CAMON=ca;$('flab').textContent=flabTxt()}}controls.update();const co=fxCamOn();updSel3D();drawVG();updGiz();ENVE.render(renderer,tscene,camera,FXE);fxCamOff(co)}
+ if(EXP)return;vgStep(dt);{const fe=P?camFreeTick():null,ca=!!(P&&!fe&&!(tab!=='cam'&&holdOn())&&(camActive(sc(),FXT)||(camEdOn()&&camPrev())));controls.enabled=!ca||(!playing&&!EXP);if(ca!==CAMON){CAMON=ca;$('flab').textContent=flabTxt()}}controls.update();const co=fxCamOn();updSel3D();drawVG();updGiz();ENVE.render(renderer,tscene,camera,FXE);fxCamOff(co)}
 $('bPlay').onclick=()=>togglePlay();$('bAll').onclick=()=>{if(playing){pause();return}if(si){si=0;renderAll();loadScene().then(()=>play(true))}else play(true)};
 /* Phát / tạm dừng: một nút + phím Space (tiếp tục đúng chế độ Cảnh / Phim đang chạy) */
 function togglePlay(){if(!P)return;if(playing)pause();else play(allMode)}
@@ -445,11 +445,11 @@ function drawVG(){if(!P||!camera)return;const g=VGC.getContext('2d'),q=_vq.copy(
   if(p.sg>0){g.fillStyle='#10121a';g.font='bold 12px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(p.n.toUpperCase(),p.x,p.y+.5)}}}
 function vgHit(e){const b=VGC.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*110,y=(e.clientY-b.top)/b.height*110;
  for(let i=VG.pts.length-1;i>=0;i--){const p=VG.pts[i];if(Math.hypot(p.x-x,p.y-y)<=(p.sg>0?11:8))return p}return null}
-function viewAxis(id){const d=new THREE.Vector3(id[1]==='x'?1:0,id[1]==='y'?1:0,id[1]==='z'?1:0).multiplyScalar(id[0]==='-'?-1:1);
+function viewAxis(id){holdShown();const d=new THREE.Vector3(id[1]==='x'?1:0,id[1]==='y'?1:0,id[1]==='z'?1:0).multiplyScalar(id[0]==='-'?-1:1);
  if(id[1]==='y')d.z=.001;   /* tránh nhìn thẳng song song trục lên → camera không bị lật */
  d.normalize();const dist=Math.max(.5,camera.position.distanceTo(controls.target));
  VG.a={from:camera.position.clone().sub(controls.target).normalize(),to:d,k:0,dist};say('Góc nhìn: '+VNAME[id]);setTimeout(()=>{if($('say').textContent==='Góc nhìn: '+VNAME[id])say('')},1500)}
-function vgReset(){VG.a=null;const s=sc();if(s.cam){camera.position.fromArray(s.cam.p);controls.target.fromArray(s.cam.t);controls.update()}else autoCam();say('Đã về góc camera của cảnh.');setTimeout(()=>say(''),1500)}
+function vgReset(){holdShown();VG.a=null;const s=sc();if(s.cam){camera.position.fromArray(s.cam.p);controls.target.fromArray(s.cam.t);controls.update()}else autoCam();say('Đã về góc camera của cảnh.');setTimeout(()=>say(''),1500)}
 function vgStep(dt){const a=VG.a;if(!a)return;a.k=Math.min(1,a.k+dt/.28);const e=a.k*a.k*(3-2*a.k),q=new THREE.Quaternion().slerp(new THREE.Quaternion().setFromUnitVectors(a.from,a.to),e);
  camera.position.copy(controls.target).addScaledVector(a.from.clone().applyQuaternion(q),a.dist);if(a.k>=1)VG.a=null}
 VGC.onpointermove=e=>{const h=vgHit(e);VG.hov=h&&h.id};VGC.onpointerleave=()=>{VG.hov=null};
@@ -471,7 +471,7 @@ $('frame').addEventListener('pointerdown',e=>{const h=e.target.closest('.rh'),sh
  else if(h){const it=cur();if(it){if(h.parentElement.id==='cbox')vd={m:'rc',it,x:e.clientX,r:it.rot||0};else{const b=h.parentElement.getBoundingClientRect();vd={m:'r2',it,c:[b.left+b.width/2,b.top+b.height/2]}}hit=true}}
  else if(o&&tab!=='cam'){setSel(o.dataset.id,'props');const it=cur();if(it){vd={m:'m2',it,x:e.clientX,y:e.clientY,ox:it.x,oy:it.y};hit=true}}
  else if(e.target===renderer.domElement&&tab==='cam'){/* Tab Camera: chạm vào đối tượng = đổi đối tượng nhắm tới (cỡ cảnh Toàn/Trung/Cận/Đặc tả), KHÔNG đổi tab, KHÔNG bỏ chọn clip → góc nhìn giữ nguyên */
-  const pv=camPrev();if(pv&&pv.shot!=='free'&&!playing){const ch=pick(e);if(ch&&camObjs(sc()).some(x=>x.id===ch.id)){const c=camCur(),o=c||CAMD;if(o.target!==ch.id){o.target=ch.id;if(c){touch();renderTL()}renderPanel()}}}}
+  const pv=camPrev();if(pv&&pv.shot!=='free'&&!playing){const ch=pick(e);if(ch&&camObjs(sc()).some(x=>x.id===ch.id)){const c=camCur(),o=c||CAMD;if(o.target!==ch.id){o.target=ch.id;camEdit();if(c){touch();renderTL()}renderPanel()}}}}
  else if(e.target===renderer.domElement){const gh=gizHit(e);if(gh!==null){vd=gizStart(e,gh);hit=true}else{const ch=pick(e);if(ch){setSel(ch.id,'props');if(ch.fixed){vd=null}else{ndc(e);ray.ray.intersectPlane(plane,pt);vd={m:'mc',it:ch,ox:ch.x-pt.x,oz:ch.z-pt.z};hit=true}}else vd={m:'bg',x:e.clientX,y:e.clientY}}}
  if(hit){e.stopPropagation();e.preventDefault()}},true);
 addEventListener('pointermove',e=>{if(!vd||vd.m==='bg')return;const fr=$('frame').getBoundingClientRect(),it=vd.it;
@@ -796,7 +796,11 @@ function camPose(c,tt,o){
 const _cP=[0,1,2].map(()=>({p:new THREE.Vector3(),a:new THREE.Vector3(),fov:35,roll:0})),_cS={p:new THREE.Vector3(),q:new THREE.Quaternion(),f:35,on:false};
 const camMix=(a,b,w)=>{b.p.lerpVectors(a.p,b.p,w);b.a.lerpVectors(a.a,b.a,w);b.fov=a.fov+(b.fov-a.fov)*w;b.roll=a.roll+(b.roll-a.roll)*w};
 const camAll=s=>{const a=[];for(const tr of s.tracks)for(const x of tr.items)if(x.type==='cam'&&(x.shot==='free'||(x.target&&R[x.target])))a.push(x);return a.sort((p,q)=>p.start-q.start)};
-const camActive=(s,tt)=>{let c=null;const all=camAll(s);for(const x of all)if(tt>=x.start-1e-6&&tt<x.start+x.dur-1e-6)c=x;return c||(camGapSpan(all,tt)?true:null)};
+/* Sau clip camera cuối (không còn clip nào phía sau): viewport lấy góc CUỐI của clip đó làm chuẩn. Nếu clip cuối đặt “chuyển mượt ra về góc thường” > 0 thì vẫn về góc thường như cũ. */
+const camTail=(all,tt)=>{let L=null;for(const x of all)if(!L||x.start+x.dur>=L.start+L.dur-1e-6)L=x;if(!L||tt<L.start+L.dur-1e-6||Math.max(0,FX.nz(L.tout,0))>0)return null;return L};
+const camActive=(s,tt)=>{let c=null;const all=camAll(s);for(const x of all)if(tt>=x.start-1e-6&&tt<x.start+x.dur-1e-6)c=x;return c||(camGapSpan(all,tt)?true:camTail(all,tt)?true:null)};
+/* Chốt góc đang thấy làm góc của viewport và GIỮ nguyên tới khi đường đỏ đổi chỗ: đổi tab, thêm clip camera, chọn clip đều không làm khung nhảy. */
+function holdShown(){if(!P||playing||EXP||camFreeEdit()||peekOn())return;const o=_cP[0];if(camState(sc(),FXT,o)){camera.position.copy(o.p);controls.target.copy(o.a);if(o.fov>1&&o.fov<170&&Math.abs(camera.fov-o.fov)>1e-4){camera.fov=o.fov;camera.updateProjectionMatrix()}controls.update()}PEEK=FXT}
 /* Khoảng hở giữa hai clip camera: trả {pv,nx,e,gp} (clip trước, clip sau, thời điểm kết thúc clip trước, độ dài khoảng hở) hoặc null */
 function camGapSpan(all,tt){let pv=null,nx=null;
  for(const x of all){const e=x.start+x.dur;if(tt>=x.start-1e-6&&tt<e-1e-6)return null;if(e<=tt+1e-6){if(!pv||e>=pv.start+pv.dur)pv=x}else if(x.start>tt&&!nx)nx=x}
@@ -827,7 +831,7 @@ const camCap=()=>{const o=camCur()||CAMD;o.fp=camera.position.toArray().map(r5);
 function camFreeze(o){const ov=_cP[0],b=o.id?o:{...o,start:FXT,dur:3},ok=o.shot!=='free'&&camPose(b,Math.min(Math.max(FXT,b.start),b.start+b.dur),ov);
  if(ok){o.fp=ov.p.toArray().map(r5);o.fa=ov.a.toArray().map(r5);o.ffov=r5(ov.fov)}else if(!o.fp){o.fp=camera.position.toArray().map(r5);o.fa=controls.target.toArray().map(r5);o.ffov=r5(camera.fov)}
  o.shot='free'}
-function camFreeTick(){if(!CAMH){CAMH=1;controls.addEventListener('start',()=>{CAMDRAG=true;if(P&&!playing&&!EXP&&!camFreeEdit()&&!peekOn()){const o=_cP[0];if(camState(sc(),FXT,o)){camera.position.copy(o.p);controls.target.copy(o.a);if(o.fov>1&&o.fov<170&&Math.abs(camera.fov-o.fov)>1e-4){camera.fov=o.fov;camera.updateProjectionMatrix()}controls.update();PEEK=FXT}}});controls.addEventListener('end',()=>{CAMDRAG=false;if(camFreeEdit()){camCap();if(camCur())touchSoon();renderPanel()}else{const ft=freeTrack();if(ft){freeCap(ft);if(ft!==CAMD)renderTL();touchSoon()}}});controls.addEventListener('change',()=>{if(!CAMDRAG)return;if(camFreeEdit())camCap();else{const ft=freeTrack();if(ft)freeCap(ft)}})}
+function camFreeTick(){if(!CAMH){CAMH=1;controls.addEventListener('start',()=>{CAMDRAG=true;holdShown()});controls.addEventListener('end',()=>{CAMDRAG=false;if(camFreeEdit()){camCap();if(camCur())touchSoon();renderPanel()}else{const ft=freeTrack();if(ft){freeCap(ft);if(ft!==CAMD)renderTL();touchSoon()}}});controls.addEventListener('change',()=>{if(!CAMDRAG)return;if(camFreeEdit())camCap();else{const ft=freeTrack();if(ft)freeCap(ft)}})}
  const fe=camFreeEdit();
  if(fe&&!CAMFB){CAMFB={p:camera.position.clone(),t:controls.target.clone(),f:camera.fov};if(Array.isArray(fe.fp)&&Array.isArray(fe.fa)){camera.position.fromArray(fe.fp);controls.target.fromArray(fe.fa);camera.fov=FX.nz(fe.ffov,35);camera.updateProjectionMatrix();controls.update()}}
  else if(!fe&&CAMFB){CAMFB=null}   /* viewport của tab Camera là chuẩn: không nhảy về góc cũ */
@@ -837,7 +841,7 @@ function camState(s,tt,o){
  if(tab!=='cam'&&holdOn())return false;   /* vừa rời tab Camera: giữ viewport đang thấy, không để clip camera đè lên */
  if(camEdOn()){const pv=camPrev();if(pv)return camPose(pv,Math.min(Math.max(tt,pv.start),pv.start+pv.dur),o)}
  const all=camAll(s);let c=null,i=-1;all.forEach((x,j)=>{if(tt>=x.start-1e-6&&tt<x.start+x.dur-1e-6){c=x;i=j}});
- if(!c){if(camGap(all,tt,o))return true;const pv=camPrev();return !!pv&&camPose(pv,Math.min(Math.max(tt,pv.start),pv.start+pv.dur),o)}   // xem trước: clip đang chọn / cài đặt đang chỉnh
+ if(!c){if(camGap(all,tt,o))return true;const L=camTail(all,tt);return !!L&&camPose(L,L.start+L.dur,o)}   // xem trước: clip đang chọn / cài đặt đang chỉnh
  if(!camPose(c,tt,o))return false;
  const base=_cP[2];base.p.copy(camera.position);base.a.copy(controls.target);base.fov=camera.fov;base.roll=0;
  const tin=Math.max(0,FX.nz(c.tin,0)),dt=tt-c.start;
@@ -857,7 +861,7 @@ const fxCamOn=()=>{const c=camClipBegin(),f=!!(FXE&&FXI.length&&FXE.camBegin(FXI
  fxCamOff=o=>{if(!o)return;if(o.f)FXE.camEnd();if(o.c)camClipEnd()};
 let CAMON=false,LASTP=null,LTAB='',VHOLD=null,FREEID=null;const freeTrack=()=>{if(!FREEID||tab==='cam'||!holdOn()||!P)return null;if(FREEID==='__d')return CAMD;return null},freeCap=c=>{c.shot='free';c.fp=camera.position.toArray().map(r5);c.fa=controls.target.toArray().map(r5);c.ffov=r5(camera.fov)};const holdOn=()=>VHOLD!==null&&!playing&&!EXP&&Math.abs(FXT-VHOLD)<1e-6;
 function camPeek(c){}
-function addCam(){PEEK=null;const s=sc();
+function addCam(){holdShown();const s=sc();
  if(!camObjs(s).length){say('Cảnh chưa có nhân vật / mô hình để camera nhắm tới — thêm ở tab “Nhân vật” hoặc “Bối cảnh”.');setTimeout(()=>say(''),3200);return}
  if(!camObjs(s).some(x=>x.id===CAMD.target))CAMD.target=camDefTarget();
  const st=snap(t),dur=3,tr=s.tracks.find(x=>x.items.length&&x.items.every(y=>y.type==='cam')&&!x.items.some(y=>y.start<st+dur-1e-6&&st<y.start+y.dur-1e-6));
@@ -869,7 +873,7 @@ function camPanel(s){
  const o=c||CAMD,N=(k,d)=>FX.nz(o[k],d),
   rng=(k,l,mn,mx,st)=>'<label>'+l+' <b data-camv="'+k+'" style="color:var(--text)">'+r2(N(k,0))+'</b></label><input type="range" data-camk="'+k+'" min="'+mn+'" max="'+mx+'" step="'+st+'" value="'+N(k,0)+'">',
   sel_=(k,a)=>'<select data-camk="'+k+'">'+a.map(x=>'<option value="'+x[0]+'"'+(x[0]===o[k]?' selected':'')+'>'+esc(x[1])+'</option>').join('')+'</select>';
- let h='<div class="hint">Camera là một <b>clip trên track</b> như mọi khối khác. Chọn đối tượng + cỡ cảnh rồi bấm “＋ Thêm clip camera”: camera đặt <b>thẳng trước mặt</b> đối tượng và bám theo khi nó di chuyển. Giữa hai clip camera nếu có <b>khoảng hở</b> thì camera tự chạy từ góc cũ sang góc mới trong khoảng hở đó. Ngoài các clip camera, khung hình trở về góc nhìn thường.</div>';
+ let h='<div class="hint">Camera là một <b>clip trên track</b> như mọi khối khác. Chọn đối tượng + cỡ cảnh rồi bấm “＋ Thêm clip camera”: camera đặt <b>thẳng trước mặt</b> đối tượng và bám theo khi nó di chuyển. Giữa hai clip camera nếu có <b>khoảng hở</b> thì camera tự chạy từ góc cũ sang góc mới trong khoảng hở đó. Sau clip camera cuối, khung giữ nguyên góc cuối của clip đó. Góc bạn đang chỉnh ở viewport được giữ nguyên khi đổi tab, thêm clip hoặc chọn clip — chỉ khi tua sang đoạn khác mới lấy theo video.</div>';
  h+=c?'<div class="r" style="margin-top:8px"><b style="flex:1">🎥 Đang sửa: '+esc(camLabel(c))+'</b><button data-camnew="1">＋ Clip mới</button></div>':'<b style="display:block;margin-top:8px">🎥 Clip camera mới</b>';
  const fr_=o.shot==='free';
  if(!fr_)h+='<label>Đối tượng camera nhắm tới</label>'+(objs.length?objs.map(x=>'<div class="li'+(x.id===o.target?' on':'')+'" data-camt="'+x.id+'"><span>'+x.ic+' '+esc(x.name)+'</span>'+(x.id===o.target?'<span>🎯</span>':'')+'</div>').join(''):'<div class="hint">Chưa có nhân vật / mô hình trong cảnh.</div>');
@@ -878,7 +882,7 @@ function camPanel(s){
  h+=fr_?'<div class="hint">🖐 <b>Góc tự do</b>: kéo chuột trong khung để xoay, giữ chuột phải để dời, cuộn để zoom — góc nhìn bắt đầu từ khung bạn đang thấy; với clip đã đặt thì bấm “💾 Lưu góc đang xem” để ghi lại. Chuyển động và rung bên dưới vẫn cộng thêm khi tua / phát.</div>'+rng('ffov','Ống kính — FOV (độ, nhỏ = tele)',15,90,1):rng('yaw','Góc ngang (độ) — 0 = thẳng vào mặt, + = sang phải khung hình',-180,180,1)+rng('hgt','Độ cao camera (− thấp, + cao)',-1,1,.05)+(o.shot==='xclose'?'<div class="hint">👁 <b>Đặc tả ghim vào mắt</b>: dùng xương mắt của model nếu có, không thì ước lượng từ xương đầu. Khung còn lệch (thấy trán / mũi nhiều) thì chỉnh “Dời khung”.</div>':'')+rng('pin','Dời khung (− xuống, + lên)',-1,1,.05)+rng('fov','Ống kính — FOV (độ, nhỏ = tele)',15,90,1);
  h+='<label>Chuyển động camera trong clip</label>'+sel_('mv',CAMMV)+rng('mva','Mức độ chuyển động',0,2,.05);
  h+='<label>Hiệu ứng rung / nhịp</label>'+sel_('fxk',CAMFX)+rng('fxi','Cường độ hiệu ứng',0,3,.05);
- h+=rng('tin','Chuyển mượt vào từ góc trước (giây, 0 = cắt thẳng)',0,3,.1)+rng('tout','Chuyển mượt ra về góc thường (giây)',0,3,.1);
+ h+=rng('tin','Chuyển mượt vào từ góc trước (giây, 0 = cắt thẳng)',0,3,.1)+rng('tout','Chuyển mượt ra về góc thường (giây · 0 = giữ góc cuối)',0,3,.1);
  if(c)h+='<div class="r"><div><label>Bắt đầu (s)</label><input type="number" step="any" data-camk="start" value="'+r2(c.start)+'"></div><div><label>Độ dài (s)</label><input type="number" step="any" min="0.04" data-camk="dur" value="'+r2(c.dur)+'"></div></div>';
  h+=c?'<div class="hint" style="margin-top:10px">Kéo / cuộn chuột trong khung để <b>xem thử</b> góc khác tại thời điểm này — clip, lúc phát và lúc xuất không bị đổi. Tua hoặc phát là về lại góc của clip.</div><button style="width:100%" data-camsave="1" title="Ghi góc đang xem vào clip này (thành góc tự do)">💾 Lưu góc đang xem vào clip</button><div class="r" style="margin-top:8px"><button class="pri" data-camgo="1">👁 Xem khung hình</button><button class="del" data-camdel="'+c.id+'">Xóa clip</button></div>':'<button class="pri" style="width:100%;margin-top:12px" data-camadd="1">＋ Thêm clip camera tại đường đỏ</button>';
  h+='<label>Hiệu ứng ống kính kèm theo'+(c?' (cùng khoảng thời gian clip)':' (tại đường đỏ)')+'</label><div class="chips c2">'+CAMLENS.map(x=>'<button class="chip" data-camfx="'+x[0]+'">'+x[1]+'</button>').join('')+'</div><div class="hint">Rung, lia, orbit, zoom, nghiêng… còn có ở tab ✨ Hiệu ứng → Camera và <b>cộng dồn</b> lên clip camera (orbit / dolly quay quanh đối tượng đang nhắm).</div>';
@@ -995,7 +999,7 @@ function bgUI(s){const ty=s.bgt||'color',bgOpt=x=>'<option value="'+x[0]+'"'+(x[
  if(ty==='color')h+='<label>Màu</label><input type="color" data-sc="bg" value="'+s.bg+'">';
  if(ty==='grad')h+='<div class="r"><div><label>Màu 1</label><input type="color" data-sc="bg" value="'+s.bg+'"></div><div><label>Màu 2</label><input type="color" data-sc="bg2" value="'+(s.bg2||'#000000')+'"></div><div><label>Góc (độ)</label><input type="number" step="any" data-sc="bga" value="'+(s.bga??135)+'"></div></div><div class="grid">'+GP.map(g=>{const[a,b]=g.split(',');return '<button class="cd" data-gp="'+g+'" style="height:30px;background:linear-gradient(135deg,'+a+','+b+')"></button>'}).join('')+'</div>';
  if(ty==='img'||ty==='vid'||ty==='pano'){const mt=ty==='pano'?'img':ty,l=media.filter(m=>m.type===mt&&!m.lib);h+='<input type="file" id="fbg" accept="'+(mt==='img'?'image/*':'video/*')+'" hidden><button id="bgimp" class="pri" style="width:100%;margin-top:8px">+ Nhập '+(ty==='pano'?'ảnh 360°':mt==='img'?'ảnh':'video')+' từ máy…</button><div class="grid">'+l.map(m=>'<div class="cd" data-bgm="'+m.id+'"'+(m.id===s.bgm?' style="border-color:var(--ac);background:#2a2740"':'')+'>'+(mt==='img'?'<img alt="" loading="lazy" src="'+esc(m.thumb||murl[m.id])+'">':'<video src="'+murl[m.id]+'#t=0.5" preload="metadata" muted></video>')+'<b>'+esc(m.name)+'</b></div>').join('')+'</div>'+(l.length?'':'<div class="hint">Chưa có file nào, hãy nhập file ở trên.</div>')+'<label>Thư viện GitHub</label>'+libHtml('bg',[mt],s.bgm)+'<label>Cách vừa khung</label><select data-sc="bgfit">'+[['cover','Phủ kín (cắt phần thừa)'],['contain','Vừa khung (giữ nguyên tỉ lệ)'],['fill','Kéo giãn đầy khung']].map(x=>'<option value="'+x[0]+'"'+(x[0]===(s.bgfit||'cover')?' selected':'')+'>'+x[1]+'</option>').join('')+'</select><div class="r"><div><label>Thu phóng (%)</label><input type="number" step="any" min="10" max="500" data-sc="bgz" value="'+(s.bgz??100)+'"></div><div><label>Lệch X (%)</label><input type="number" step="any" data-sc="bgx" value="'+(s.bgx||0)+'"></div><div><label>Lệch Y (%)</label><input type="number" step="any" data-sc="bgy" value="'+(s.bgy||0)+'"></div></div><div class="r"><button data-bgreset="1">Đặt lại kích thước nền</button></div>'}
- if(ty==='pano'){const k=h.indexOf('<label>Cách vừa khung</label>');if(k>=0)h=h.slice(0,k);const P=ENVK.envParams(s);h+='<div class="hint">Chọn ảnh toàn cảnh <b>equirectangular (tỉ lệ 2:1)</b>. Dùng Lia / Orbit ở tab ✨ Hiệu ứng để nhìn quanh trong ảnh. Nếu nhân vật lệch tỉ lệ / lơ lửng so với sàn trong ảnh (rõ nhất ở cỡ Toàn cảnh), đặt “độ cao máy chụp” ≈ 1.5 để gắn sàn ảnh vào sàn nhân vật.</div>'+ENVK.envFields(P,'pano').map(f=>envField(f,P)).join('')}
+ if(ty==='pano'){const k=h.indexOf('<label>Cách vừa khung</label>');if(k>=0)h=h.slice(0,k);const P=ENVK.envParams(s);h+='<div class="hint">Chọn ảnh toàn cảnh <b>equirectangular (tỉ lệ 2:1)</b>. Dùng Lia / Orbit ở tab ✨ Hiệu ứng để nhìn quanh trong ảnh. Nếu nhân vật lệch tỉ lệ / lơ lửng so với sàn trong ảnh (rõ nhất ở cỡ Toàn cảnh), đặt “độ cao máy chụp” ≈ 1.5 để gắn sàn ảnh vào sàn nhân vật. Mô hình mặt đất (plane) bị cắt vào nhà hoặc quá thấp thì kéo “Nâng / hạ nền 360°”.</div>'+ENVK.envFields(P,'pano').map(f=>envField(f,P)).join('')}
  if(ty==='env')h+=envBgUI(s);
  return h}
 
