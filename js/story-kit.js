@@ -12,6 +12,19 @@ export { extractJSON } from './script-kit.js';
    Tất cả cùng nhìn về phía máy nên người nói luôn nhìn thẳng ống kính, nền 360° giữ nguyên trong cả cảnh. */
 export const LAYOUT = { gap: 1.3, depth: .7, tilt: 18, step: .55, max: 6 };
 export const TIMING = { lead: .3, capHold: 1.8, gap: .35, tail: .6, reactMin: 1.2, reactMax: 4, perChar: .08 };
+/* ---- Mẫu phụ đề dựng sẵn (ghi đè kiểu chữ của khối 'dlg'). Mọi mẫu đều đặt ĐỦ trường để không sót kiểu cũ.
+   stk/stw = viền chữ (màu / độ dày), bgc/bdc/brad = nền / viền / bo góc hộp chữ ('transparent' = không nền),
+   hlm = tô màu theo chữ đang đọc (none | color | flash | pop | jump), hlc = màu chữ đang đọc. */
+export const SUBSTY = {
+  story:  { name: '📖 Kể chuyện — trắng đậm, nền tối', f: { font: 'Be Vietnam Pro', size: 36, bold: true, italic: false, color: '#ffffff', bgc: '#000000a6', bdc: '', brad: 14, stk: '', stw: 0, hlm: 'color', hlc: '#ffd54a', anim: 'fade', animd: .3 } },
+  yellow: { name: '⭐ Vàng nổi bật — viền đen', f: { font: 'Be Vietnam Pro', size: 40, bold: true, italic: false, color: '#ffe066', bgc: 'transparent', bdc: '', brad: 8, stk: '#1b1b1b', stw: 9, hlm: 'pop', hlc: '#ffffff', anim: 'pop', animd: .3 } },
+  cute:   { name: '🌸 Dễ thương — hồng pastel', f: { font: 'Be Vietnam Pro', size: 36, bold: true, italic: false, color: '#6b3a4f', bgc: '#ffe3ecf2', bdc: '#ff9ebd', brad: 28, stk: '', stw: 0, hlm: 'jump', hlc: '#ff4f8b', anim: 'drop', animd: .5 } },
+  fairy:  { name: '📜 Cổ tích — kem, viền nâu', f: { font: 'Playfair Display', size: 36, bold: false, italic: false, color: '#4a2c17', bgc: '#fff4d6ee', bdc: '#a86f3c', brad: 10, stk: '', stw: 0, hlm: 'color', hlc: '#c2410c', anim: 'up', animd: .4 } },
+  neon:   { name: '💜 Neon karaoke — viền tím', f: { font: 'Montserrat', size: 38, bold: true, italic: false, color: '#ffffff', bgc: 'transparent', bdc: '', brad: 8, stk: '#7c3aed', stw: 9, hlm: 'jump', hlc: '#22e5ff', anim: 'zoom', animd: .35 } },
+  clean:  { name: '✨ Gọn sạch — chữ trắng viền mảnh', f: { font: 'Be Vietnam Pro', size: 36, bold: true, italic: false, color: '#ffffff', bgc: 'transparent', bdc: '', brad: 8, stk: '#000000', stw: 6, hlm: 'none', hlc: '#ffd54a', anim: 'fade', animd: .3 } },
+};
+export const DEFAULT_SUBSTY = 'story';
+
 export const SHOT_FOV = { medium: 35, close: 30, xclose: 26 };
 
 const r2 = v => Math.round(v * 100) / 100;
@@ -89,7 +102,7 @@ QUY TẮC
 3) LỜI THOẠI (${lang}): mỗi câu 6–18 từ, MỘT ý; nói thẳng ý định / cảm xúc; gọi tên nhau; KHÔNG dùng "nó / chuyện đó / cái đó" khi người xem chưa biết; câu sau đáp đúng câu trước (hỏi → đáp, ra lệnh → cãi hoặc vâng, khoe → ghen). Mỗi nhân vật một giọng riêng, nhất quán cả phim. Một người nói liền tối đa 2 lượt.
 4) LỜI DẪN ("who":"narrator"): chỉ để nối thời gian hoặc tóm phần bị lược; tối đa 1 câu mỗi cảnh, không thay cho đoạn thoại.
 5) CẢM XÚC: mỗi câu có "emo" (1–2 từ: vui, giận, buồn, ngạc nhiên, sợ, tự mãn, nghi ngờ, xấu hổ, ghen, bình thường…) và "expr" = đúng id / tên trong DANH SÁCH BIỂU CẢM của CHÍNH nhân vật đó (không có thì bỏ trống). Nét mặt phải đổi theo diễn biến. Mỗi cảnh đánh dấu "peak": true cho ĐÚNG MỘT câu cảm xúc mạnh nhất (sẽ quay siêu cận). Cuối cảnh nên có một lượt KHÔNG LỜI để bắt phản ứng, vd {"who":"B","emo":"giận","expr":"…","hold":2} (hold 1,5–3 giây, không có "text").
-6) DÀN VAI ("cast") cho CẢ PHIM, khai một lần: mỗi vai một "ref" (A, B, C…), "name" = tên vai trong truyện, "character" = MỘT nhân vật thư viện, mỗi vai một nhân vật KHÁC nhau (ưu tiên nhân vật có trong DANH SÁCH BIỂU CẢM; hợp tính cách / giới tính / loài với vai). Ở mọi cảnh chỉ dùng lại đúng "ref". Tối đa 5 vai.
+6) DÀN VAI ("cast") cho CẢ PHIM, khai một lần: mỗi vai một "ref" (A, B, C…), "name" = tên vai trong truyện, "character" = MỘT nhân vật thư viện, mỗi vai một nhân vật KHÁC nhau (ưu tiên nhân vật có trong DANH SÁCH BIỂU CẢM; hợp tính cách / giới tính / loài với vai). Ở mọi cảnh chỉ dùng lại đúng "ref". Tối đa 5 vai. KHÔNG cần dùng hết nhân vật được đưa; không tự thêm vai phụ để ai cũng có đất diễn. Thiếu nhân vật cho một vai nhỏ thì gộp vào lời dẫn (narrator), đừng để một nhân vật đóng hai vai.
 7) NỀN ("bg"): id trong DANH SÁCH NỀN, ưu tiên loại pano; cùng địa điểm thì cùng id ở mọi cảnh; không có nền hợp thì bỏ trống.
 8) CỬ CHỈ ("clip", TÙY CHỌN): chỉ khi câu thoại cần động tác rõ nghĩa (vẫy tay, chỉ tay, gật / lắc đầu, cúi chào…) và có clip gần nghĩa trong DANH SÁCH CLIP; tối đa 1–2 lần mỗi cảnh. Không có thì bỏ.
 9) ĐỪNG ghi camera, vị trí, hiệu ứng, âm thanh, thời gian — Studio tự dựng.`;
@@ -158,7 +171,7 @@ function checkStory(raw, scenesInfo, W) {
 
 /**
  * Chuẩn hóa JSON AI → cảnh Studio.
- * ctx: { uid, CAMD, estDur(text, rate), lang, subs, subOpts(), dlgDefaults() }
+ * ctx: { subStyle (một mục SUBSTY[...].f), pool (nhân vật được gắn @, bỏ trống = cả thư viện), uid, CAMD, estDur(text, rate), lang, subs, subOpts(), dlgDefaults() }
  * Trả { title, scenes, warnings, exprCount, subCount, cuts, outline }.
  */
 export function normalize(raw, cat, ctx = {}) {
@@ -169,10 +182,11 @@ export function normalize(raw, cat, ctx = {}) {
   raw = Array.isArray(raw) ? { scenes: raw } : raw;
 
   /* Dàn vai toàn phim: ref → { m (nhân vật thư viện), nm (tên vai) } */
-  const cast = new Map(), usedId = new Set(), pool = [...cat.chars].sort((a, b) => (b.exprs || []).length - (a.exprs || []).length);
+  const only = Array.isArray(ctx.pool) && ctx.pool.length ? ctx.pool : null, src = only || cat.chars;   // có thẻ @ → chỉ lấy trong số đã gắn
+  const cast = new Map(), usedId = new Set(), pool = [...src].sort((a, b) => (b.exprs || []).length - (a.exprs || []).length);
   const take = () => pool.find(c => !usedId.has(c.id)) || null;
   const addCast = (ref, nm, q) => {
-    let m = q ? findBy(cat.chars, q) : null;
+    let m = q ? findBy(src, q) : null;
     if (!m) { m = take(); if (m) W.push('Vai “' + (nm || ref) + '”: không tìm thấy nhân vật' + (q ? ' “' + q + '”' : '') + ' — tạm dùng “' + m.name + '”.'); }
     if (!m) { W.push('Vai “' + (nm || ref) + '”: thư viện không có nhân vật nào để dùng.'); return null; }
     if (usedId.has(m.id)) W.push('“' + m.name + '” được dùng cho nhiều vai — người xem khó phân biệt.');
@@ -187,9 +201,9 @@ export function normalize(raw, cat, ctx = {}) {
 
   const idle = pickIdle(cat.anims);
   if (!idle) W.push('Thư viện không có clip đứng yên / thở (idle) — nhân vật có thể bị T-pose.');
-  const subsOn = ctx.subs !== false, SO = ctx.subOpts ? ctx.subOpts() : {};
+  const subsOn = ctx.subs !== false, SO = ctx.subOpts ? ctx.subOpts() : {}, SS = ctx.subStyle || {};
   const mkSub = (nm, text, st, dur, from, extra) => ({ id: uid(), type: 'dlg', ...(ctx.dlgDefaults ? ctx.dlgDefaults() : DLG_MIN), rx: 0, ry: 0, zi: 0, sx: 1, sy: 1, lock: true,
-    who: nm || '', nm: SO.nm !== false, anim: SO.anim || 'none', animd: .35, text, lang: ctx.lang || 'vi', voice: '', start: st, dur, ...(from ? { from } : {}), ...(extra || {}) });
+    who: nm || '', nm: SO.nm !== false, anim: SO.anim || 'none', animd: .35, text, lang: ctx.lang || 'vi', voice: '', start: st, dur, ...SS, ...(from ? { from } : {}), ...(extra || {}) });
   const bgCache = new Map(), noEx = new Set();
   let exprCount = 0, subCount = 0, cuts = 0, prevPlace = '';
   const scenes = [], info = [];
@@ -287,7 +301,7 @@ export function normalize(raw, cat, ctx = {}) {
     }
     if (tts.length) s.tracks.push({ id: uid(), items: tts });
     if (subsOn && (subs.length || caption)) {
-      const items = [...(caption ? [mkSub('', caption, 0, r2(TIMING.capHold - .1), null, { y: 12, size: 30 })] : []), ...subs];
+      const items = [...(caption ? [mkSub('', caption, 0, r2(TIMING.capHold - .1), null, { y: 12, size: 30, hlm: 'none' })] : []), ...subs];
       s.tracks.push({ id: uid(), subs: true, items }); subCount += items.length;
     }
 
