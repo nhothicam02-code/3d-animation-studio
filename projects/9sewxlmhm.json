@@ -2,7 +2,7 @@
  "id": "9sewxlmhm",
  "name": "bắt chuột (bản sao)",
  "created": 1797296958559,
- "updated": 1797320459531,
+ "updated": 1797321640913,
  "scenes": [
   {
    "id": "yy51ssjl8",
@@ -3110,7 +3110,7 @@
   {
    "id": "3026s3ddl",
    "name": "Cám lấy trộm giỏ chuột",
-   "duration": 25.866666666666667,
+   "duration": 22.33333,
    "bg": "#171923",
    "cam": null,
    "chars": [
@@ -3141,8 +3141,16 @@
        "id": "9g1wxpddl",
        "clip": "dung-tho-don-trong-tam",
        "start": 0,
-       "dur": 14.0333,
+       "dur": 1.9,
        "loop": true
+      },
+      {
+       "id": "l5od4cjjj",
+       "clip": "dung-tho-don-trong-tam",
+       "start": 5.1,
+       "dur": 12.1333,
+       "loop": true,
+       "off": 1.9
       },
       {
        "id": "e0286eddl",
@@ -3155,7 +3163,14 @@
        "id": "zp41leddl",
        "clip": "dung-tho-don-trong-tam",
        "start": 16.4,
-       "dur": 9.4333,
+       "dur": 5.93333,
+       "loop": true
+      },
+      {
+       "id": "6hkv6duxn",
+       "clip": "nhun-tung-tung-mxncc8k2",
+       "start": 1.9,
+       "dur": 3.2,
        "loop": true
       }
      ]
@@ -3187,7 +3202,22 @@
        "id": "qew1d1ddl",
        "clip": "dung-tho-tay-tha",
        "start": 0,
-       "dur": 25.8333,
+       "dur": 5.866666666666666,
+       "loop": true
+      },
+      {
+       "id": "gjur5eazo",
+       "clip": "dung-tho-tay-tha",
+       "start": 10.033333333333333,
+       "dur": 12.3,
+       "loop": true,
+       "off": 5.866666666666666
+      },
+      {
+       "id": "pgry3do8v",
+       "clip": "noi-chuyen-soi-noi",
+       "start": 5.866666666666666,
+       "dur": 4.066666666666667,
        "loop": true
       }
      ]
@@ -3262,10 +3292,18 @@
        "id": "d7frkiddl",
        "type": "cam",
        "target": "lbg28uddl",
-       "shot": "close",
-       "fp": null,
-       "fa": null,
-       "ffov": 35,
+       "shot": "free",
+       "fp": [
+        -1.38407,
+        -0.37762,
+        0.76142
+       ],
+       "fa": [
+        0.48619,
+        1.36588,
+        3.90689
+       ],
+       "ffov": 30,
        "yaw": 0,
        "hgt": 0,
        "pin": 0,
@@ -3325,10 +3363,18 @@
        "id": "aj6oguddl",
        "type": "cam",
        "target": "lbg28uddl",
-       "shot": "close",
-       "fp": null,
-       "fa": null,
-       "ffov": 35,
+       "shot": "free",
+       "fp": [
+        -1.70869,
+        -0.21916,
+        1.42215
+       ],
+       "fa": [
+        0.53024,
+        1.29865,
+        3.87709
+       ],
+       "ffov": 30,
        "yaw": 0,
        "hgt": 0,
        "pin": 0,
@@ -3340,28 +3386,7 @@
        "tin": 0,
        "tout": 0,
        "start": 18.033333333333335,
-       "dur": 4.3333
-      },
-      {
-       "id": "6pp9u3ddl",
-       "type": "cam",
-       "target": "asv2n7ddl",
-       "shot": "close",
-       "fp": null,
-       "fa": null,
-       "ffov": 35,
-       "yaw": 0,
-       "hgt": 0,
-       "pin": 0,
-       "fov": 30,
-       "mv": "push",
-       "mva": 0.45,
-       "fxk": "none",
-       "fxi": 1,
-       "tin": 0,
-       "tout": 0,
-       "start": 22.366666666666667,
-       "dur": 3.4667
+       "dur": 4.3
       }
      ]
     },
@@ -3752,7 +3777,7 @@
        "id": "3e62bmddm",
        "type": "expr",
        "ch": "asv2n7ddl",
-       "expr": "ex-mxf1gttppsp",
+       "expr": "ex-mxf1hdjghr9",
        "amt": 1,
        "sync": true,
        "rest": 0,
@@ -3760,19 +3785,6 @@
        "blink": true,
        "start": 14.033333333333333,
        "dur": 3.8667
-      },
-      {
-       "id": "hrpxkpddm",
-       "type": "expr",
-       "ch": "asv2n7ddl",
-       "expr": "ex-mxf1hdjghr9",
-       "amt": 1,
-       "sync": true,
-       "rest": 0,
-       "mamp": 0.5,
-       "blink": true,
-       "start": 22.366666666666667,
-       "dur": 2.2
       }
      ]
     },
@@ -3783,7 +3795,7 @@
        "id": "rhhyq9ddm",
        "type": "expr",
        "ch": "lbg28uddl",
-       "expr": "ex-mxf0f233nih",
+       "expr": "ex-mxf0mdj5eq7",
        "amt": 1,
        "sync": true,
        "rest": 0,
@@ -3821,12 +3833,17 @@
    "bga": 135,
    "bgz": 100,
    "bgx": 0,
-   "bgy": 0
+   "bgy": 0,
+   "camk": {
+    "id": "lk0tfg6ub",
+    "name": "Camera",
+    "isCam": true
+   }
   },
   {
    "id": "a0c784ddm",
    "name": "Cám ôm giỏ chuột bỏ đi",
-   "duration": 26.433333333333334,
+   "duration": 22.76667,
    "bg": "#171923",
    "cam": null,
    "chars": [
@@ -3856,8 +3873,15 @@
       {
        "id": "n1vv1kddm",
        "clip": "dung-tho-don-trong-tam",
+       "start": 16.2,
+       "dur": 6.56667,
+       "loop": true
+      },
+      {
+       "id": "nepbw32r8",
+       "clip": "i-bo-mwrip8n1",
        "start": 0,
-       "dur": 26.4,
+       "dur": 16.13,
        "loop": true
       }
      ]
@@ -3889,8 +3913,23 @@
        "id": "ppqecrddm",
        "clip": "dung-tho-tay-tha",
        "start": 0,
-       "dur": 26.4,
+       "dur": 16.8,
        "loop": true
+      },
+      {
+       "id": "omp9cpe3v",
+       "clip": "dung-tho-tay-tha",
+       "start": 18.766666666666666,
+       "dur": 4,
+       "loop": true,
+       "off": 16.8
+      },
+      {
+       "id": "xjt38sqyo",
+       "clip": "nay-ra-sang-kien-mxncz289",
+       "start": 16.8,
+       "dur": 2.2,
+       "loop": false
       }
      ]
     }
@@ -3943,15 +3982,23 @@
        "id": "9hhp8pddm",
        "type": "cam",
        "target": "zo8wn9ddm",
-       "shot": "medium",
-       "fp": null,
-       "fa": null,
+       "shot": "free",
+       "fp": [
+        -2.45459,
+        3.20453,
+        2.86449
+       ],
+       "fa": [
+        0.51242,
+        1.03059,
+        0.44996
+       ],
        "ffov": 35,
        "yaw": 0,
        "hgt": 0,
        "pin": 0,
        "fov": 35,
-       "mv": "none",
+       "mv": "orbL",
        "mva": 0.45,
        "fxk": "none",
        "fxi": 1,
@@ -3964,10 +4011,18 @@
        "id": "cs6agsddm",
        "type": "cam",
        "target": "4jyepaddm",
-       "shot": "close",
-       "fp": null,
-       "fa": null,
-       "ffov": 35,
+       "shot": "free",
+       "fp": [
+        -1.79026,
+        -1.1974,
+        1.39787
+       ],
+       "fa": [
+        0.58866,
+        1.37753,
+        3.99956
+       ],
+       "ffov": 30,
        "yaw": 0,
        "hgt": 0,
        "pin": 0,
@@ -3993,7 +4048,7 @@
        "hgt": 0,
        "pin": 0,
        "fov": 26,
-       "mv": "push",
+       "mv": "up",
        "mva": 0.8,
        "fxk": "none",
        "fxi": 1,
@@ -4006,43 +4061,30 @@
        "id": "0zxsymddm",
        "type": "cam",
        "target": "4jyepaddm",
-       "shot": "close",
-       "fp": null,
-       "fa": null,
-       "ffov": 35,
+       "shot": "free",
+       "fp": [
+        -1.06375,
+        -0.45093,
+        1.48842
+       ],
+       "fa": [
+        0.57258,
+        1.12428,
+        3.93617
+       ],
+       "ffov": 30,
        "yaw": 0,
        "hgt": 0,
        "pin": 0,
        "fov": 30,
-       "mv": "push",
-       "mva": 0.45,
+       "mv": "pull",
+       "mva": 0.2,
        "fxk": "none",
-       "fxi": 1,
+       "fxi": 0.8,
        "tin": 0,
        "tout": 0,
        "start": 14.366666666666667,
-       "dur": 8.6
-      },
-      {
-       "id": "w79e85ddm",
-       "type": "cam",
-       "target": "zo8wn9ddm",
-       "shot": "close",
-       "fp": null,
-       "fa": null,
-       "ffov": 35,
-       "yaw": 0,
-       "hgt": 0,
-       "pin": 0,
-       "fov": 30,
-       "mv": "push",
-       "mva": 0.45,
-       "fxk": "none",
-       "fxi": 1,
-       "tin": 0,
-       "tout": 0,
-       "start": 22.966666666666665,
-       "dur": 3.4333
+       "dur": 8.4
       }
      ]
     },
@@ -4428,19 +4470,6 @@
        "blink": true,
        "start": 10.166666666666666,
        "dur": 4.0667
-      },
-      {
-       "id": "yb0iladdm",
-       "type": "expr",
-       "ch": "zo8wn9ddm",
-       "expr": "ex-mxf1h3p6c8t",
-       "amt": 1,
-       "sync": true,
-       "rest": 0,
-       "mamp": 0.5,
-       "blink": true,
-       "start": 22.966666666666665,
-       "dur": 2.2
       }
      ]
     },
@@ -4484,7 +4513,7 @@
        "mamp": 0.5,
        "blink": true,
        "start": 18.733333333333334,
-       "dur": 4.0667
+       "dur": 4.03333
       }
      ]
     }
@@ -4502,7 +4531,12 @@
    "bga": 135,
    "bgz": 100,
    "bgx": 0,
-   "bgy": 0
+   "bgy": 0,
+   "camk": {
+    "id": "r8b7sphpy",
+    "name": "Camera",
+    "isCam": true
+   }
   },
   {
    "id": "pe7cvvddm",
