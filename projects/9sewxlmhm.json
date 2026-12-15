@@ -2,7 +2,7 @@
  "id": "9sewxlmhm",
  "name": "bắt chuột (bản sao)",
  "created": 1797296958559,
- "updated": 1797325517871,
+ "updated": 1797325827185,
  "scenes": [
   {
    "id": "yy51ssjl8",
@@ -5184,7 +5184,7 @@
      },
      "x": 2.78,
      "z": 0,
-     "y": -0.06,
+     "y": 1.73,
      "rot": -45,
      "scale": 1,
      "opacity": 1,
@@ -5692,7 +5692,7 @@
   {
    "id": "qfpwg927f",
    "name": "Bụt hiện ra hỏi chuyện (phần 2)",
-   "duration": 16.87,
+   "duration": 16.4,
    "bg": "#171923",
    "cam": null,
    "chars": [
@@ -5723,14 +5723,14 @@
        "id": "cygx1pp9s",
        "clip": "tuc-gian-giam-chan-ngang-au-nhin-thang-mxh3cz7p",
        "start": 0,
-       "dur": 2.4,
+       "dur": 2.6667,
        "loop": true
       },
       {
        "id": "8op488bf9",
        "clip": "mot-tay-chi-phia-truoc-mxodo0eu",
-       "start": 2.033333333333333,
-       "dur": 3.7333,
+       "start": 2.2666666666666666,
+       "dur": 3.9,
        "loop": false
       }
      ],
@@ -5775,14 +5775,14 @@
       {
        "id": "qhs6th3y2",
        "clip": "nam-ung-day-mxdfsj13",
-       "start": 4.3,
-       "dur": 4.5667,
+       "start": 4.7,
+       "dur": 1.8333,
        "loop": true
       },
       {
        "id": "7gf9rlcc8",
        "clip": "nhun-nguoi-va-tho-mxod2ses",
-       "start": 12.766666666666667,
+       "start": 13.6,
        "dur": 2.0333,
        "loop": true
       }
@@ -5860,12 +5860,12 @@
        "fxi": 1,
        "tin": 0,
        "tout": 0,
-       "dur": 2.1
+       "dur": 2.3333
       },
       {
        "id": "7ls6sau0b",
        "type": "cam",
-       "start": 2.1,
+       "start": 2.3333333333333335,
        "target": "l7rnav27g",
        "shot": "free",
        "fp": [
@@ -5889,12 +5889,12 @@
        "fxi": 1,
        "tin": 0,
        "tout": 0,
-       "dur": 2.1
+       "dur": 2.2667
       },
       {
        "id": "s8hppgbz4",
        "type": "cam",
-       "start": 4.3,
+       "start": 4.7,
        "target": "efkbrn27g",
        "shot": "free",
        "fp": [
@@ -5923,7 +5923,7 @@
       {
        "id": "guizige1a",
        "type": "cam",
-       "start": 7.666666666666667,
+       "start": 8.066666666666666,
        "target": "l7rnav27g",
        "shot": "free",
        "fp": [
@@ -5947,12 +5947,12 @@
        "fxi": 1,
        "tin": 0,
        "tout": 0,
-       "dur": 5.1
+       "dur": 5.5333
       },
       {
        "id": "83jwevtw4",
        "type": "cam",
-       "start": 12.766666666666667,
+       "start": 13.6,
        "target": "efkbrn27g",
        "shot": "free",
        "fp": [
@@ -5981,7 +5981,7 @@
       {
        "id": "0q9yex76h",
        "type": "cam",
-       "start": 14.866666666666667,
+       "start": 15.7,
        "target": "l7rnav27g",
        "shot": "free",
        "fp": [
@@ -6005,7 +6005,7 @@
        "fxi": 1,
        "tin": 0,
        "tout": 0,
-       "dur": 0.67
+       "dur": 0.6667
       }
      ]
     },
@@ -6020,15 +6020,15 @@
        "lang": "vi",
        "voice": "edge:vi-VN-NamMinhNeural",
        "ch": "l7rnav27g",
-       "rate": 1,
-       "pitch": 1,
+       "rate": 0.9,
+       "pitch": 0.85,
        "vol": 1,
-       "dur": 3.7,
-       "media": "ge2ukch3w",
+       "dur": 4.1,
+       "media": "8iak1yftg",
        "off": 0,
        "baked": {
-        "rate": 1,
-        "pitch": 1,
+        "rate": 0.9,
+        "pitch": 0.85,
         "eng": "edge",
         "text": "Ký đầu bây giờ! Ông đây là bụt~",
         "voice": "edge:vi-VN-NamMinhNeural"
@@ -6050,12 +6050,12 @@
        "rest": 0,
        "mamp": 0.5,
        "blink": true,
-       "dur": 2
+       "dur": 2.2
       },
       {
        "id": "tvxe2nn5i",
        "type": "expr",
-       "start": 7.733333333333333,
+       "start": 8.133333333333333,
        "ch": "l7rnav27g",
        "expr": "ex-mxf0v6oj0lm",
        "amt": 1,
@@ -6063,12 +6063,12 @@
        "rest": 0,
        "mamp": 0.5,
        "blink": true,
-       "dur": 5
+       "dur": 5.4333
       },
       {
        "id": "cm32a20bu",
        "type": "expr",
-       "start": 14.866666666666667,
+       "start": 15.7,
        "ch": "l7rnav27g",
        "expr": "ex-mxf0vynlgbk",
        "amt": 1,
@@ -6076,7 +6076,7 @@
        "rest": 0,
        "mamp": 0.5,
        "blink": true,
-       "dur": 2
+       "dur": 0.7
       }
      ]
     },
@@ -6090,7 +6090,7 @@
       {
        "id": "8sj7ahczf",
        "type": "expr",
-       "start": 4.733333333333333,
+       "start": 5.133333333333334,
        "ch": "efkbrn27g",
        "expr": "ex-mxf0h8vgzqz",
        "amt": 1,
@@ -6098,12 +6098,12 @@
        "rest": 0,
        "mamp": 0.5,
        "blink": true,
-       "dur": 5.3667
+       "dur": 5.6
       },
       {
        "id": "7ed59dpjc",
        "type": "expr",
-       "start": 12.766666666666667,
+       "start": 13.6,
        "ch": "efkbrn27g",
        "expr": "ex-mxf0gy1rryc",
        "amt": 1,
@@ -6121,7 +6121,7 @@
       {
        "id": "q2f27jnw5",
        "type": "tts",
-       "start": 4.233333333333333,
+       "start": 4.633333333333334,
        "text": "Bụt ơi con bị lấy hết chuột rồi huhu",
        "lang": "vi",
        "voice": "",
@@ -6143,7 +6143,7 @@
       {
        "id": "6kvt5qb1v",
        "type": "tts",
-       "start": 12.766666666666667,
+       "start": 13.6,
        "text": "Mẹo gì dạ ông",
        "lang": "vi",
        "voice": "",
@@ -6188,7 +6188,7 @@
        "y": 88,
        "rot": 0,
        "opacity": 1,
-       "dur": 3.7,
+       "dur": 4.1,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -6227,7 +6227,7 @@
        "y": 88,
        "rot": 0,
        "opacity": 1,
-       "dur": 3.2667,
+       "dur": 3.26667,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -6243,8 +6243,86 @@
        "brad": 14,
        "hlm": "color",
        "hlc": "#ffd54a",
-       "start": 4.233333333333333,
+       "start": 4.63333,
        "from": "q2f27jnw5"
+      },
+      {
+       "id": "k611f23xs",
+       "type": "dlg",
+       "nm": false,
+       "anim": "fade",
+       "animd": 0.35,
+       "lang": "vi",
+       "voice": "edge:vi-VN-NamMinhNeural",
+       "rate": 0.9,
+       "pitch": 0.85,
+       "vol": 1,
+       "who": "Hổ cute",
+       "font": "Be Vietnam Pro",
+       "text": "Ta có cách. Muốn đòi lại chuột phải dùng mẹo",
+       "size": 36,
+       "color": "#ffffff",
+       "x": 50,
+       "y": 88,
+       "rot": 0,
+       "opacity": 1,
+       "dur": 4.7,
+       "rx": 0,
+       "ry": 0,
+       "zi": 0,
+       "sx": 1,
+       "sy": 1,
+       "lock": true,
+       "bold": true,
+       "italic": false,
+       "stk": "",
+       "stw": 0,
+       "bgc": "#000000a6",
+       "bdc": "",
+       "brad": 14,
+       "hlm": "color",
+       "hlc": "#ffd54a",
+       "start": 8.16667,
+       "from": "pamse95un"
+      },
+      {
+       "id": "l4r9vg3xt",
+       "type": "dlg",
+       "nm": false,
+       "anim": "fade",
+       "animd": 0.35,
+       "lang": "vi",
+       "voice": "",
+       "rate": 1,
+       "pitch": 1.5,
+       "vol": 1,
+       "who": "Sói xám cute",
+       "font": "Be Vietnam Pro",
+       "text": "Mẹo gì dạ ông",
+       "size": 36,
+       "color": "#ffffff",
+       "x": 50,
+       "y": 88,
+       "rot": 0,
+       "opacity": 1,
+       "dur": 2.06667,
+       "rx": 0,
+       "ry": 0,
+       "zi": 0,
+       "sx": 1,
+       "sy": 1,
+       "lock": true,
+       "bold": true,
+       "italic": false,
+       "stk": "",
+       "stw": 0,
+       "bgc": "#000000a6",
+       "bdc": "",
+       "brad": 14,
+       "hlm": "color",
+       "hlc": "#ffd54a",
+       "start": 13.6,
+       "from": "6kvt5qb1v"
       }
      ]
     },
@@ -6254,20 +6332,20 @@
       {
        "id": "pamse95un",
        "type": "tts",
-       "start": 7.766666666666667,
+       "start": 8.166666666666666,
        "text": "Ta có cách. Muốn đòi lại chuột phải dùng mẹo",
        "lang": "vi",
        "voice": "edge:vi-VN-NamMinhNeural",
        "ch": "l7rnav27g",
-       "rate": 1,
-       "pitch": 1,
+       "rate": 0.9,
+       "pitch": 0.85,
        "vol": 1,
-       "dur": 4.266666666666667,
-       "media": "xxnexlpx9",
+       "dur": 4.7,
+       "media": "ve8qifknd",
        "off": 0,
        "baked": {
-        "rate": 1,
-        "pitch": 1,
+        "rate": 0.9,
+        "pitch": 0.85,
         "eng": "edge",
         "text": "Ta có cách. Muốn đòi lại chuột phải dùng mẹo",
         "voice": "edge:vi-VN-NamMinhNeural"
