@@ -28,8 +28,16 @@ h1,h2{margin:0 0 10px}h1{font-size:20px}h2{font-size:15px}
 .status{margin-top:8px;font-size:12px;color:var(--muted);min-height:16px}.status.good{color:var(--green)}.status.bad{color:var(--red)}
 .empty{color:var(--muted);padding:30px;text-align:center}
 .hide{display:none!important}
-#meCv{max-width:100%;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border:1px solid var(--line);border-radius:10px;touch-action:none;cursor:crosshair;background:repeating-conic-gradient(#1b1d27 0 25%,#232634 0 50%) 0 0/16px 16px;display:block}
+#meCv,#beCv{max-width:100%;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border:1px solid var(--line);border-radius:10px;touch-action:none;cursor:crosshair;background:repeating-conic-gradient(#1b1d27 0 25%,#232634 0 50%) 0 0/16px 16px;display:block}
 .me3{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}input[type=range]{padding:0}
+.seg button.on{border-color:var(--accent);background:#2a2740}
+.bf{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;padding:4px 0 8px}
+.bf button{padding:5px;display:grid;gap:4px;justify-items:center}
+.bf button.on{border-color:var(--accent);background:#2a2740}
+.bf canvas{width:100%;height:auto;border-radius:6px;background:repeating-conic-gradient(#1b1d27 0 25%,#232634 0 50%) 0 0/12px 12px}
+.bf .bn{font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bd{display:flex;gap:3px}.bd i{font-style:normal;font-size:10px;width:17px;line-height:15px;text-align:center;border-radius:4px;border:1px solid var(--line);color:var(--muted)}
+.bd i.ok{color:var(--green);border-color:#3b6b59}.bd i.pe{color:#171322;background:var(--accent);border-color:var(--accent)}.bd i.df{border-style:dashed;color:#c9cdd9}
 @media(max-width:800px){main{grid-template-columns:1fr}#list{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);max-height:240px}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -51,7 +59,7 @@ import * as SH from './js/sheet-kit.js?v=sh1';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const MAX_BYTES = 20 * 1048576;
-const St = {skins: [], sel: '', busy: false, me: '', mk: 'mouth'};   // me = id biểu cảm đang khoanh miệng
+const St = {skins: [], sel: '', busy: false, me: '', mk: 'mouth', batch: false};   // me = id biểu cảm đang khoanh miệng
 const fresh = new Map();   // đường dẫn → object URL của ảnh vừa tải lên (xem được ngay, không đợi GitHub Pages)
 const say = (m, t) => { const e = $('status'); if (e) { e.textContent = m; e.className = 'status ' + (t || ''); } };
 const cur = () => St.skins.find(s => s.id === St.sel);
@@ -80,11 +88,12 @@ function renderDetail() {
     '<div class="card"><h2>Biểu cảm <span class="muted" style="font-weight:400">(' + s.expressions.length + ')</span></h2>' +
     '<div class="muted">Thêm nhanh theo tên rồi chọn ảnh, hoặc chọn nhiều ảnh một lần (tên file thành tên biểu cảm).</div>' +
     '<div class="chips">' + SK.PRESET_EXPRS.map(n => '<button class="chip" data-add="' + esc(n) + '"' + (have.has(n.toLowerCase()) ? ' disabled title="Đã có"' : '') + '>＋ ' + esc(n) + '</button>').join('') + '</div>' +
-    '<div class="row"><input type="text" id="exName" maxlength="40" placeholder="Tên biểu cảm khác…"><button id="exAdd">＋ Thêm</button><button id="exMulti">🖼 Chọn nhiều ảnh</button><button id="exSheet" class="primary" title="Một ảnh chứa nhiều biểu cảm xếp lưới → tự cắt, xóa nền, căn vào khuôn mặt">🧩 Nhập ảnh gộp</button>' + (missingThumbs(s) ? '<button id="skThumbs">⚡ Tạo thumbnail (' + missingThumbs(s) + ' ảnh)</button>' : '') + '</div><div class="status" id="status"></div></div>' +
+    '<div class="row"><input type="text" id="exName" maxlength="40" placeholder="Tên biểu cảm khác…"><button id="exAdd">＋ Thêm</button><button id="exMulti">🖼 Chọn nhiều ảnh</button><button id="exSheet" class="primary" title="Một ảnh chứa nhiều biểu cảm xếp lưới → tự cắt, xóa nền, căn vào khuôn mặt">🧩 Nhập ảnh gộp</button>' + (s.base && s.expressions.length ? '<button id="exBatch" class="primary" title="Khoanh miệng / mắt cho nhiều biểu cảm liên tiếp rồi lưu một lần">🗂 Khoanh hàng loạt</button>' : '') + (missingThumbs(s) ? '<button id="skThumbs">⚡ Tạo thumbnail (' + missingThumbs(s) + ' ảnh)</button>' : '') + '</div><div class="status" id="status"></div></div>' +
     (s.expressions.length ? '<div class="grid">' + s.expressions.map(e => '<div class="ex" data-ex="' + esc(e.id) + '"><img ' + imgAttr(e.thumb || e.file) + ' alt=""><input type="text" data-rn="' + esc(e.id) + '" value="' + esc(e.name) + '" maxlength="40"><div class="bt"><button data-paint="' + esc(e.id) + '" title="Vẽ lên ảnh biểu cảm này rồi ghi đè bản cũ">🖌 Vẽ</button><button data-mouth="' + esc(e.id) + '" title="Khoanh vùng miệng để nhép theo thoại">🗣 Miệng' + (e.mouth ? ' ✓' : '') + '</button><button data-eye="' + esc(e.id) + '" data-side="eyeL" title="Khoanh riêng mắt trái (bên trái người nhìn ảnh) để nháy — không dính mũi / miệng">👁 Mắt trái' + (e.eyeL ? ' ✓' : '') + '</button><button data-eye="' + esc(e.id) + '" data-side="eyeR" title="Khoanh riêng mắt phải (bên phải người nhìn ảnh) để nháy">👁 Mắt phải' + (e.eyeR ? ' ✓' : '') + '</button>' + (e.eye ? '<button data-eye="' + esc(e.id) + '" data-side="eye" title="Vùng mắt kiểu cũ (một vùng chung cả hai mắt) — chỉ dùng khi chưa khoanh mắt trái / phải">👁 Mắt (cũ) ✓</button>' : '') + '<button data-rep="' + esc(e.id) + '">Thay ảnh</button><button class="danger" data-rm="' + esc(e.id) + '">Xóa</button></div></div>').join('') + '</div>'
       : '<div class="empty">Skin này chưa có biểu cảm nào.</div>');
   hydrate(d);
   mountMouth();
+  mountBatch();
 }
 function renderAll() { renderList(); renderDetail(); }
 
@@ -115,7 +124,8 @@ function meSync() {
   for (const k of ['X', 'Y', 'W', 'H']) { const key = k.toLowerCase(); $('me' + k).value = m ? Math.round(m[key] * 1000) : (k === 'W' || k === 'H' ? 10 : 0); $('me' + k + 'v').textContent = m ? (m[key] * 100).toFixed(1) + '%' : '—'; }
   $('meSave').disabled = !m;
 }
-const rdef = () => St.mk === 'eyeL' ? {x: 0.28, y: 0.3, w: 0.18, h: 0.1, a: 0.5, min: 0.05, f: 0.2} : St.mk === 'eyeR' ? {x: 0.54, y: 0.3, w: 0.18, h: 0.1, a: 0.5, min: 0.05, f: 0.2} : St.mk === 'eye' ? {x: 0.3, y: 0.3, w: 0.4, h: 0.1, a: 0.5, min: 0.05, f: 0.2} : {x: 0.4, y: 0.6, w: 0.2, h: 0.12, a: 0.4, min: 0.06, f: 0.18};   // vùng mặc định theo loại (miệng / mắt)
+const rdefFor = kd => kd === 'eyeL' ? {x: 0.28, y: 0.3, w: 0.18, h: 0.1, a: 0.5, min: 0.05, f: 0.2} : kd === 'eyeR' ? {x: 0.54, y: 0.3, w: 0.18, h: 0.1, a: 0.5, min: 0.05, f: 0.2} : kd === 'eye' ? {x: 0.3, y: 0.3, w: 0.4, h: 0.1, a: 0.5, min: 0.05, f: 0.2} : {x: 0.4, y: 0.6, w: 0.2, h: 0.12, a: 0.4, min: 0.06, f: 0.18};   // vùng mặc định theo loại (miệng / mắt)
+const rdef = () => rdefFor(St.mk);
 const meBox = () => ME.m || (ME.m = rdef());
 function meSet(key, v) {   // đặt x / y / w / h, giữ vùng nằm trong ảnh
   const m = meBox(); m[key] = Math.max(0, Math.min(1, v));
@@ -175,6 +185,203 @@ async function mouthAction(id) {
   }
 }
 
+/* ---------------- Khoanh vùng hàng loạt: nhiều biểu cảm liên tiếp, lưu một lần ---------------- */
+const BE = {sid: '', kd: 'mouth', i: 0, pend: {}, def: {}, last: {}, k: 1, auto: true, base: null, imgs: new Map(), cv: null, tmp: document.createElement('canvas'), drag: null, tok: 0, gtok: 0};
+// pend: id biểu cảm → {mouth|eyeL|eyeR: vùng | null (null = xóa vùng đã lưu)}; def: vùng mặc định cả skin chờ lưu; last: vùng vừa dùng gần nhất của từng loại (làm mẫu cho biểu cảm kế tiếp)
+const BE_KINDS = [['mouth', '🗣 Miệng', 'miệng', 'M'], ['eyeL', '👁 Mắt trái', 'mắt trái', 'T'], ['eyeR', '👁 Mắt phải', 'mắt phải', 'P']];
+const BE_SL = [['x', 'Vị trí ngang (X)', 0, 1000, 1000], ['y', 'Vị trí dọc (Y)', 0, 1000, 1000], ['w', 'Rộng', 10, 1000, 1000], ['h', 'Cao', 10, 1000, 1000], ['a', 'Đường khép', 0, 100, 100], ['min', 'Độ khép tối đa (còn lại)', 0, 40, 100], ['f', 'Độ mềm viền', 0, 45, 100]];
+const BE_COL = {mouth: '#b79cff', eyeL: '#4fd1ff', eyeR: '#ffb454'};   // màu khung: miệng tím · mắt trái xanh dương · mắt phải cam
+const beKind = kd => BE_KINDS.find(k => k[0] === kd);
+const beEx = () => { const s = cur(); return s && s.expressions[BE.i]; };
+const beOwn = (e, kd) => { const p = BE.pend[e.id]; return p && kd in p ? p[kd] : (e[kd] || null); };
+const beCount = () => Object.values(BE.pend).reduce((n, p) => n + Object.keys(p).length, 0) + Object.keys(BE.def).length;
+const beSay = (m, t) => { const el = $('beSt'); if (el) { el.textContent = m; el.className = 'status ' + (t || ''); } };
+const beMark = (e, kd) => { const p = BE.pend[e.id]; if (p && kd in p) return p[kd] ? 'pe' : ''; return e[kd] ? 'ok' : ((cur()[kd] || BE.def[kd]) ? 'df' : ''); };
+const beDiscardOk = () => !St.batch || !beCount() || confirm('Còn ' + beCount() + ' vùng chưa lưu. Bỏ các thay đổi này?');
+const beExit = () => { St.batch = false; BE.pend = {}; BE.def = {}; BE.drag = null; };
+function beSet(e, kd, v) { (BE.pend[e.id] || (BE.pend[e.id] = {}))[kd] = v; }
+function beDrop(e, kd) { const p = BE.pend[e.id]; if (!p) return; delete p[kd]; if (!Object.keys(p).length) delete BE.pend[e.id]; }
+/** Vùng bản nháp của biểu cảm; chưa có thì nhân bản từ vùng đã lưu, hoặc vùng vừa khoanh gần nhất, hoặc vùng mặc định (không bao giờ sửa trực tiếp dữ liệu đã lưu). */
+function beBox(e, kd) {
+  const p = BE.pend[e.id]; if (p && p[kd]) return p[kd];
+  const m = {...((p && kd in p ? null : e[kd]) || BE.last[kd] || rdefFor(kd))}; beSet(e, kd, m); return m;
+}
+/** Mọi vùng của một biểu cảm để vẽ: vùng riêng (nét liền) hoặc vùng mặc định của skin (nét đứt). */
+function beBoxes(e) {
+  const s = cur(), out = [];
+  for (const [kd] of BE_KINDS) { const own = beOwn(e, kd), m = own || s[kd] || BE.def[kd]; if (m) out.push({kd, m, own: !!own}); }
+  return out;
+}
+function beOutline(ctx, W, H, e, lw, label) {   // loại đang chọn vẽ dày hơn
+  for (const {kd, m, own} of beBoxes(e)) {
+    ctx.lineWidth = kd === BE.kd ? lw * 1.8 : lw; ctx.strokeStyle = BE_COL[kd]; ctx.setLineDash(own ? [] : [lw * 2.5, lw * 2.5]);
+    ctx.strokeRect(m.x * W, m.y * H, m.w * W, m.h * H);
+    if (label) { ctx.setLineDash([]); ctx.fillStyle = BE_COL[kd]; ctx.font = 'bold ' + Math.round(W / 38) + 'px sans-serif'; ctx.textBaseline = 'bottom'; ctx.fillText(beKind(kd)[3], m.x * W + 2, m.y * H - 2); }
+  }
+  ctx.setLineDash([]);
+}
+function beTile(i) {   // ô nhỏ của biểu cảm i: ảnh ghép + khung mọi vùng, để nhìn một lượt thấy cái nào lệch
+  const s = cur(), e = s && s.expressions[i], c = e && document.querySelector('#batchEd [data-bi="' + i + '"] canvas'), x = e && BE.imgs.get(e.file); if (!c || !BE.base || !x) return;
+  const W = c.width, H = c.height, ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, W, H); ctx.drawImage(BE.base, 0, 0, W, H); ctx.drawImage(x, 0, 0, W, H); beOutline(ctx, W, H, e, Math.max(1.5, W / 110), false);
+}
+const beTiles = () => { const s = cur(); if (s) s.expressions.forEach((_, i) => beTile(i)); };
+function beField(key, v) {
+  const m = beBox(beEx(), BE.kd);
+  if (['x', 'y', 'w', 'h'].includes(key)) {
+    m[key] = Math.max(0, Math.min(1, v));
+    if (key === 'x') m.x = Math.min(m.x, 1 - m.w); if (key === 'y') m.y = Math.min(m.y, 1 - m.h);
+    if (key === 'w') m.w = Math.max(0.01, Math.min(m.w, 1 - m.x)); if (key === 'h') m.h = Math.max(0.01, Math.min(m.h, 1 - m.y));
+  } else m[key] = key === 'min' ? Math.max(0.01, v) : v;
+  BE.last[BE.kd] = {...m}; beDraw(); beSync();
+}
+function beDraw() {
+  const cv = BE.cv, s = cur(), e = beEx(), x = e && BE.imgs.get(e.file); if (!cv || !BE.base || !x || !s) return;
+  const ctx = cv.getContext('2d'), W = cv.width, H = cv.height, kd = BE.kd, m = beOwn(e, kd), ok = kd === 'eyeL' ? 'eyeR' : kd === 'eyeR' ? 'eyeL' : '', om = ok && (beOwn(e, ok) || s[ok]);
+  ctx.clearRect(0, 0, W, H); ctx.drawImage(BE.base, 0, 0, W, H); ctx.drawImage(x, 0, 0, W, H);
+  if (m && BE.k < 0.995) {   // xem thử: vẽ lại vùng đã co từ ảnh ghép (miệng / mắt mở)
+    const src = document.createElement('canvas'); src.width = W; src.height = H; const sx = src.getContext('2d'); sx.drawImage(BE.base, 0, 0, W, H); sx.drawImage(x, 0, 0, W, H);
+    SK.squashMouth(ctx, src, BE.base, m, BE.k, BE.tmp, kd !== 'mouth');
+    if (om) SK.squashMouth(ctx, src, BE.base, om, BE.k, BE.tmp, true);
+  }
+  const lw = Math.max(2, W / 400); beOutline(ctx, W, H, e, lw, true);   // khung cả miệng + hai mắt của biểu cảm này
+  if (m) { ctx.lineWidth = lw; ctx.strokeStyle = '#66d6a3'; ctx.setLineDash([8, 6]); ctx.beginPath(); ctx.moveTo(m.x * W, (m.y + m.a * m.h) * H); ctx.lineTo((m.x + m.w) * W, (m.y + m.a * m.h) * H); ctx.stroke(); ctx.setLineDash([]); }   // đường khép của loại đang chọn
+}
+function beSync() {
+  const s = cur(), e = beEx(); if (!s || !e || !$('batchEd')) return;
+  const kd = BE.kd, m = beOwn(e, kd), c = beCount(), kv = beKind(kd), n = s.expressions.length;
+  $('beTitle').textContent = (BE.i + 1) + '/' + n + ' · ' + e.name + ' — ' + kv[2] + (m ? '' : (s[kd] || BE.def[kd] ? ' (đang dùng vùng mặc định của skin)' : ' (chưa khoanh)'));
+  document.querySelectorAll('#batchEd [data-bk]').forEach(b => b.classList.toggle('on', b.dataset.bk === kd));
+  document.querySelectorAll('#batchEd [data-bi]').forEach(b => {
+    const i = +b.dataset.bi, x = s.expressions[i]; b.classList.toggle('on', i === BE.i);
+    b.querySelectorAll('i').forEach(t => { t.className = x ? beMark(x, t.dataset.k) : ''; });
+  });
+  beTile(BE.i);
+  for (const [key, , lo, , sc] of BE_SL) {
+    const inp = $('bs_' + key), isBox = 'xywh'.includes(key); inp.disabled = !m && !isBox;
+    inp.value = m ? Math.round(m[key] * sc) : (key === 'w' || key === 'h' ? 10 : 0);
+    $('bv_' + key).textContent = m ? (isBox ? (m[key] * 100).toFixed(1) : Math.round(m[key] * 100)) + '%' : '—';
+  }
+  $('bv_k').textContent = Math.round(BE.k * 100) + '%';
+  $('beP').disabled = BE.i <= 0; $('beN').disabled = BE.i >= n - 1; $('beFromPrev').disabled = BE.i <= 0;
+  $('beAll').disabled = $('beMissing').disabled = $('beDef').disabled = $('beClr').disabled = !m;
+  $('beDef').textContent = BE.def[kd] ? '⭐ Mặc định cả skin ✓' : '⭐ Đặt làm mặc định cả skin';
+  $('beSave').disabled = !c; $('beSave').textContent = '💾 Lưu tất cả' + (c ? ' (' + c + ' vùng)' : '');
+}
+async function beGo(i) {
+  const s = cur(); if (!s || !BE.cv) return;
+  BE.i = Math.max(0, Math.min(s.expressions.length - 1, i)); BE.drag = null; beSync();
+  const e = s.expressions[BE.i], my = ++BE.gtok;
+  if (!BE.imgs.has(e.file)) {
+    try { BE.imgs.set(e.file, await SK.loadImage(e.file)); } catch (err) { return beSay('Không tải được ảnh “' + e.name + '”: ' + err.message, 'bad'); }
+    if (my !== BE.gtok) return;
+  }
+  beDraw(); beTile(BE.i);
+}
+function beKindSwitch(kd) {   // đổi loại vùng → nhảy tới biểu cảm đầu tiên chưa khoanh loại đó để làm liền một lượt
+  const s = cur(); BE.kd = kd; beTiles(); const first = s.expressions.findIndex(x => !beOwn(x, kd));
+  beGo(first >= 0 ? first : BE.i);
+}
+function beOpen() {
+  const s = cur(); if (!s) return;
+  if (!s.base || !s.expressions.length) return say('Cần có ảnh nền và ít nhất một biểu cảm.', 'bad');
+  if (St.batch && BE.sid === s.id) return;
+  Object.assign(BE, {sid: s.id, kd: 'mouth', i: 0, pend: {}, def: {}, last: {}, k: 1, imgs: new Map(), drag: null});
+  St.batch = true; St.me = ''; renderDetail(); window.scrollTo({top: 0, behavior: 'smooth'});
+}
+async function mountBatch() {
+  const s = cur(); if (!St.batch) return;
+  if (!s || BE.sid !== s.id || !s.base || !s.expressions.length) { St.batch = false; return; }
+  BE.i = Math.min(BE.i, s.expressions.length - 1);
+  const my = ++BE.tok, card = document.createElement('div'); card.className = 'card'; card.id = 'batchEd';
+  card.innerHTML = '<h2>🗂 Khoanh vùng hàng loạt <span class="muted" style="font-weight:400">(' + s.expressions.length + ' biểu cảm)</span></h2>' +
+    '<div class="muted" style="margin-bottom:10px">Chọn loại vùng, rồi kéo chuột khoanh lần lượt trên từng biểu cảm — xong một cái tự nhảy sang cái kế. Các biểu cảm cùng khung UV nên có thể chép vùng sang hàng loạt rồi chỉnh lại những cái lệch. Mọi thay đổi nằm trên máy tới khi bấm <b>Lưu tất cả</b> (chỉ ghi lên GitHub một lần). Phím ← → để chuyển biểu cảm, phím C để lấy vùng của biểu cảm trước.</div>' +
+    '<div class="seg row">' + BE_KINDS.map(k => '<button data-bk="' + k[0] + '">' + k[1] + '</button>').join('') + '</div>' +
+    '<div class="row" style="margin:10px 0 8px"><b id="beTitle"></b></div><canvas id="beCv"></canvas>' +
+    '<div class="row" style="margin:10px 0"><button id="beP">◀ Trước</button><button id="beN">Sau ▶</button><label style="display:flex;gap:6px;align-items:center;margin:0 0 0 6px;cursor:pointer"><input type="checkbox" id="beAuto" style="width:auto"' + (BE.auto ? ' checked' : '') + '> Tự chuyển sang biểu cảm kế khi khoanh xong</label></div>' +
+    '<div class="bf" id="beStrip">' + s.expressions.map((e, i) => '<button data-bi="' + i + '"><canvas width="200" height="200"></canvas><span class="bn">' + esc(e.name) + '</span><span class="bd">' + BE_KINDS.map(k => '<i data-k="' + k[0] + '" title="' + k[2] + '">' + k[3] + '</i>').join('') + '</span></button>').join('') + '</div>' +
+    '<div class="muted" style="font-size:12px;margin-top:2px"><b style="color:' + BE_COL.mouth + '">▭ Miệng (M)</b> · <b style="color:' + BE_COL.eyeL + '">▭ Mắt trái (T)</b> · <b style="color:' + BE_COL.eyeR + '">▭ Mắt phải (P)</b>. Mọi ô bên trên đều hiện đủ các vùng: khung dày là loại đang chọn, khung nét đứt là vùng mặc định của skin. Ô nào khung lệch khỏi miệng / mắt thì bấm vào ô đó để chỉnh. Ô M/T/P dưới tên: xanh đã lưu · tím chờ lưu.</div>' +
+    '<div class="me3">' + BE_SL.map(([key, label, lo, hi]) => '<div><label>' + label + ' <b id="bv_' + key + '"></b></label><input type="range" id="bs_' + key + '" min="' + lo + '" max="' + hi + '"></div>').join('') +
+    '<div><label>Độ mở (xem thử) <b id="bv_k"></b></label><input type="range" id="bs_k" min="0" max="100" value="' + Math.round(BE.k * 100) + '"></div></div>' +
+    '<div class="row"><button id="beFromPrev" title="Lấy vùng của biểu cảm gần nhất phía trước đã khoanh (phím C)">⎘ Lấy vùng biểu cảm trước</button><button id="beMissing" title="Chép vùng này sang mọi biểu cảm chưa khoanh loại vùng này">Chép sang biểu cảm chưa khoanh</button><button id="beAll" title="Chép vùng này sang mọi biểu cảm khác (ghi đè)">Chép sang tất cả</button><button id="beDef" title="Biểu cảm nào không có vùng riêng sẽ dùng vùng này">⭐ Đặt làm mặc định cả skin</button><button class="danger" id="beClr">Xóa vùng này</button></div>' +
+    '<div class="row" style="margin-top:12px"><button class="primary" id="beSave">💾 Lưu tất cả</button><button class="quiet" id="beClose">Đóng</button></div><div class="status" id="beSt"></div>';
+  const d = $('detail'); d.insertBefore(card, d.children[1] || null); hydrate(card);
+  BE.cv = $('beCv'); BE.base = null;
+  $('beAuto').onchange = ev => { BE.auto = ev.target.checked; };
+  for (const [key, , , , sc] of BE_SL) $('bs_' + key).oninput = ev => beField(key, ev.target.value / sc);
+  $('bs_k').oninput = ev => { BE.k = ev.target.value / 100; beDraw(); beSync(); };
+  try {
+    const b = await SK.loadImage(s.base); if (my !== BE.tok) return;
+    BE.base = b; const sc = Math.min(1, 1024 / Math.max(b.width, b.height)); BE.cv.width = Math.round(b.width * sc); BE.cv.height = Math.round(b.height * sc);
+    card.querySelectorAll('[data-bi] canvas').forEach(c => { c.width = 200; c.height = Math.max(1, Math.round(200 * b.height / b.width)); });
+  } catch (err) { beSay('Không tải được ảnh nền: ' + err.message, 'bad'); return; }
+  const cv = BE.cv, pos = ev => { const r = cv.getBoundingClientRect(); return {x: Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width)), y: Math.min(1, Math.max(0, (ev.clientY - r.top) / r.height))}; };
+  cv.onpointerdown = ev => { try { cv.setPointerCapture(ev.pointerId); } catch (_) {} BE.drag = {...pos(ev), moved: false}; ev.preventDefault(); };
+  cv.onpointermove = ev => {
+    if (!BE.drag) return; const p = pos(ev), x0 = Math.min(BE.drag.x, p.x), y0 = Math.min(BE.drag.y, p.y), w = Math.abs(p.x - BE.drag.x), h = Math.abs(p.y - BE.drag.y);
+    if (w < 0.01 || h < 0.01) return;
+    Object.assign(beBox(beEx(), BE.kd), {x: x0, y: y0, w, h}); BE.drag.moved = true; beDraw(); beSync();
+  };
+  cv.onpointerup = () => {
+    const d = BE.drag; BE.drag = null; if (!d || !d.moved) return;
+    const s2 = cur(), e = beEx(); BE.last[BE.kd] = {...beOwn(e, BE.kd)};
+    if (BE.auto && BE.i < s2.expressions.length - 1) beGo(BE.i + 1); else beSay(BE.i >= s2.expressions.length - 1 ? 'Đã tới biểu cảm cuối. Kiểm tra lại rồi bấm “Lưu tất cả”.' : '');
+  };
+  cv.onpointercancel = () => { BE.drag = null; };
+  cv.addEventListener('touchmove', ev => ev.preventDefault(), {passive: false});
+  s.expressions.forEach((x, i) => SK.loadImage(x.file).then(b => { BE.imgs.set(x.file, b); beTile(i); }).catch(() => {}));   // nạp sẵn mọi biểu cảm để chuyển qua lại không chờ
+  beSync(); await beGo(BE.i);
+}
+async function beSave() {
+  const s = cur(), n = beCount(); if (!s || !n) return;
+  const sid = s.id, pend = JSON.parse(JSON.stringify(BE.pend)), def = JSON.parse(JSON.stringify(BE.def)), cnt = Object.keys(pend).length;
+  const ok = await run(async () => {
+    await mutate(l => {   // một lần đọc – sửa tất cả – ghi: chỉ một commit
+      const k = l.find(x => x.id === sid); if (!k) throw Error('Skin đã bị xóa.');
+      for (const [id, p] of Object.entries(pend)) { const x = k.expressions.find(y => y.id === id); if (!x) continue; for (const [kd, v] of Object.entries(p)) { if (v) x[kd] = mClean(v); else delete x[kd]; } }
+      for (const [kd, v] of Object.entries(def)) k[kd] = mClean(v);
+      k.updatedAt = new Date().toISOString();
+    }, 'Set mouth / eye regions (batch)');
+    beExit();
+  }, 'Đã lưu ' + n + ' vùng' + (cnt ? ' cho ' + cnt + ' biểu cảm' : '') + ' trong một lần.');
+  if (!ok) { beSync(); beSay(St.err || 'Chưa lưu được.', 'bad'); }   // lỗi: giữ nguyên bản nháp để bấm lưu lại
+}
+function beAction(id) {
+  const s = cur(), e = beEx(); if (!s || !e) return;
+  const kd = BE.kd, m = beOwn(e, kd), vn = beKind(kd)[2];
+  if (id === 'beClose') { if (!beDiscardOk()) return; beExit(); return renderDetail(); }
+  if (id === 'beSave') return beSave();
+  if (id === 'beP') return beGo(BE.i - 1);
+  if (id === 'beN') return beGo(BE.i + 1);
+  if (id === 'beFromPrev') {
+    let src = null; for (let j = BE.i - 1; j >= 0 && !src; j--) src = beOwn(s.expressions[j], kd);
+    if (!src) return beSay('Các biểu cảm phía trước chưa có vùng ' + vn + '.', 'bad');
+    beSet(e, kd, {...src}); BE.last[kd] = {...src}; beDraw(); beSync(); return beSay('Đã lấy vùng ' + vn + ' từ biểu cảm trước.', 'good');
+  }
+  if (id === 'beDef') {
+    if (!m) return; if (BE.def[kd]) delete BE.def[kd]; else BE.def[kd] = {...m};
+    beTiles(); beSync(); return beSay(BE.def[kd] ? 'Sẽ lưu vùng này làm mặc định cả skin (cho biểu cảm không có vùng riêng).' : 'Đã bỏ đặt mặc định.');
+  }
+  if (id === 'beClr') {
+    if (!m) return; if (e[kd]) beSet(e, kd, null); else beDrop(e, kd);
+    beDraw(); beSync(); return beSay('Đã xóa vùng ' + vn + ' của biểu cảm này (áp dụng khi lưu).');
+  }
+  if (id === 'beAll' || id === 'beMissing') {
+    if (!m) return;
+    const targets = s.expressions.filter((x, j) => j !== BE.i && (id === 'beAll' || !beOwn(x, kd))), over = targets.filter(x => beOwn(x, kd)).length;
+    if (!targets.length) return beSay('Không có biểu cảm nào cần chép.');
+    if (over && !confirm('Ghi đè vùng ' + vn + ' của ' + over + ' biểu cảm đã khoanh?')) return;
+    for (const x of targets) beSet(x, kd, {...m});
+    BE.last[kd] = {...m}; beTiles(); beSync(); return beSay('Đã chép vùng ' + vn + ' sang ' + targets.length + ' biểu cảm — mở từng cái chỉnh lại nếu bị lệch.', 'good');
+  }
+}
+document.addEventListener('keydown', ev => {
+  if (!St.batch || !$('batchEd') || ev.target.closest('input,textarea,select') || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+  if (ev.key === 'ArrowLeft') { ev.preventDefault(); beGo(BE.i - 1); }
+  else if (ev.key === 'ArrowRight') { ev.preventDefault(); beGo(BE.i + 1); }
+  else if (ev.key === 'c' || ev.key === 'C') beAction('beFromPrev');
+});
+
 /* ---------------- Ghi lên GitHub ---------------- */
 const needToken = () => { if (!K.auth().token) { St.err = 'Chưa có GitHub token — nhập ở trang Cài đặt (index.html) để thêm / sửa / xóa.'; say(St.err, 'bad'); return true; } return false; };
 async function mutate(fn, msg) {
@@ -232,7 +439,7 @@ $('newSkin').onclick = async () => {
   const name = (prompt('Tên skin mới (ví dụ: Skin 1):', 'Skin ' + (St.skins.length + 1)) || '').trim(); if (!name) return;
   await run(async () => { const id = SK.newId('skin'); await mutate(l => l.push({id, name, base: '', expressions: [], updatedAt: new Date().toISOString()}), 'Add skin ' + name); St.sel = id; });
 };
-$('skins').onclick = e => { const b = e.target.closest('[data-id]'); if (b) { St.sel = b.dataset.id; renderAll(); } };
+$('skins').onclick = e => { const b = e.target.closest('[data-id]'); if (b) { if (b.dataset.id !== St.sel) { if (!beDiscardOk()) return; beExit(); } St.sel = b.dataset.id; renderAll(); } };
 
 const pick = (input, cb) => { input.value = ''; input.onchange = () => { if (input.files.length) cb([...input.files]); }; input.click(); };
 async function addExprs(items) {   // items: [{name, file}]
@@ -248,8 +455,12 @@ async function addExprs(items) {   // items: [{name, file}]
 }
 $('detail').onclick = async e => {
   const s = cur(); if (!s) return; const t = e.target.closest('button'); if (!t) return;
-  if (t.dataset.mouth) { St.me = t.dataset.mouth; St.mk = 'mouth'; ME.k = 1; return renderDetail(); }
-  if (t.dataset.eye) { St.me = t.dataset.eye; St.mk = t.dataset.side || 'eyeL'; ME.k = 1; return renderDetail(); }
+  if (t.id === 'exBatch') return beOpen();
+  if (t.dataset.bk) return beKindSwitch(t.dataset.bk);
+  if (t.dataset.bi) return beGo(+t.dataset.bi);
+  if (/^be[A-Z]/.test(t.id)) return beAction(t.id);
+  if (t.dataset.mouth) { if (!beDiscardOk()) return; beExit(); St.me = t.dataset.mouth; St.mk = 'mouth'; ME.k = 1; return renderDetail(); }
+  if (t.dataset.eye) { if (!beDiscardOk()) return; beExit(); St.me = t.dataset.eye; St.mk = t.dataset.side || 'eyeL'; ME.k = 1; return renderDetail(); }
   if (['meSave', 'meAll', 'meClr', 'meClose'].includes(t.id)) return mouthAction(t.id);
   if (t.id === 'skPaint') return paintOpen('');
   if (t.dataset.paint) return paintOpen(t.dataset.paint);
