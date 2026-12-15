@@ -2,7 +2,7 @@
  "id": "9sewxlmhm",
  "name": "bắt chuột (bản sao)",
  "created": 1797296958559,
- "updated": 1797319172657,
+ "updated": 1797319459897,
  "scenes": [
   {
    "id": "yy51ssjl8",
@@ -766,10 +766,10 @@
      "x": 0.65,
      "z": 0.21,
      "y": 0,
-     "rot": -7.2,
+     "rot": -4.8,
      "scale": 1,
      "opacity": 1,
-     "rx": 0,
+     "rx": -0.2,
      "rz": 0,
      "sx": 1,
      "sy": 1,
@@ -820,7 +820,7 @@
      "x": 0.55,
      "z": 3.95,
      "y": 0,
-     "rot": -124.1,
+     "rot": -51,
      "scale": 1,
      "opacity": 1,
      "rx": 0,
@@ -1611,7 +1611,7 @@
   {
    "id": "cmubykwuj",
    "name": "Cám giả vờ quan tâm (phần 2)",
-   "duration": 24.66667,
+   "duration": 24.67,
    "bg": "#171923",
    "cam": null,
    "chars": [
@@ -1718,9 +1718,17 @@
        "id": "be03dihqh",
        "clip": "dung-tho-tay-tha",
        "start": 7.133333333333334,
-       "dur": 13.5,
+       "dur": 5.366666666666666,
        "loop": true,
        "off": 4.166666666666667
+      },
+      {
+       "id": "kw7cb6r9j",
+       "clip": "dung-tho-tay-tha",
+       "start": 13.9,
+       "dur": 6.9,
+       "loop": true,
+       "off": 9.533333333333333
       },
       {
        "id": "kzo823g2k",
@@ -1743,6 +1751,13 @@
        "start": 20.633333333333333,
        "dur": 3.2,
        "loop": true
+      },
+      {
+       "id": "r6rj7k88e",
+       "clip": "lac-au-mxh0pgyb",
+       "start": 12.5,
+       "dur": 2,
+       "loop": false
       }
      ]
     }
