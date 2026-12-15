@@ -771,6 +771,8 @@ function camClear(S,az,dist,camY,aimY,hw,lat,B){
  const px=S.hx+dx*dist+rx*lat,pz=S.hz+dz*dist+rz*lat;
  return !camHit(B,px,camY,pz,S.hx,aimY,S.hz,hw)}
 /* Tư thế camera của một clip tại thời điểm tt → o={p,a,fov,roll} */
+/* Bề ngang tối thiểu cần thấy (so với chiều cao khung V) — khổ đứng 9:16 hẹp ngang nên phải lùi camera để không cắt mặt/mũ */
+const FITW={xclose:1.25,close:1.25,medium:.9,wide:.5};
 function camPose(c,tt,o){
  const free=c.shot==='free'&&Array.isArray(c.fp)&&Array.isArray(c.fa)&&c.fp.length>2&&c.fa.length>2,S=free?{prop:1,fx:0,fz:1,hx:+c.fa[0],hz:+c.fa[2],cy:+c.fa[1],m:1,w:1,h:1}:camSubject(c.target);if(!S)return false;
  const fv=Math.min(120,Math.max(8,FX.nz(free?c.ffov:c.fov,35))),th=Math.tan(fv*Math.PI/360),asp=camera.aspect||16/9,sh=c.shot,
@@ -783,7 +785,7 @@ function camPose(c,tt,o){
   else{const bot=sh==='wide'?B.yf:sh==='medium'?Math.min(B.yh,top-.38*B.sp):Math.min(B.yc,top-.2*B.sp),sl=top-bot,pad=sh==='close'?.1:.08;V=Math.max(sl*(1+2*pad),({wide:0,medium:3,close:2}[sh]||2)*hh);ay=top+pad*sl-V/2}}
  else{const hf=S.hh>0?Math.min(1.8,Math.max(.75,S.hh/S.h/HEAD0)):1;V=S.h*({wide:1.5,medium:.62,close:.27*hf,xclose:.14*hf}[sh]||.27);ay=sh==='wide'?S.cy:((sh==='xclose'||sh==='close')&&S.ey!==undefined?S.ey:S.hy-V*({medium:.28,close:.06,xclose:0}[sh]||0))}
  if(!free)ay+=FX.nz(c.pin,0)*V*.5;   // “Dời khung”: đẩy cả điểm nhắm lên / xuống (khác “Độ cao camera” chỉ hạ / nâng máy)
- let d=V/2/th;if(!free&&(sh==='wide'||S.prop))d=Math.max(d,S.w*.65/(th*asp));d=Math.max(d,.12);if(free)d=Math.max(hv,.05);
+ let d=V/2/th;if(!free&&(sh==='wide'||S.prop))d=Math.max(d,S.w*.65/(th*asp));if(!free&&!S.prop)d=Math.max(d,(FITW[sh]||1)*V/2/(th*asp));d=Math.max(d,.12);if(free)d=Math.max(hv,.05);
  let dist=d,az=free?0:FX.nz(c.yaw,0)*D2R,vy=0,lat=0,fov=fv,roll=0,jx=0,jy=0;
  const hOff=free?hy3:FX.nz(c.hgt,0)*V*.5+(sh==='wide'&&!S.prop?(S.hy-ay)*.5:0);
  switch(c.mv){case'push':dist=d*(1-.4*A*e);break;case'pull':dist=d*(1+.6*A*e);break;case'orbL':az-=.75*A*e;break;case'orbR':az+=.75*A*e;break;
