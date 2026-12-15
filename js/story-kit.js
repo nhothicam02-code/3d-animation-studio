@@ -119,6 +119,172 @@ export function castVoice(kind, lang = 'vi', nth = 0) {
   return { voice: pair ? 'edge:' + pair[g] : '', pitch: r2(pitch + VOICE_STEP[nth % VOICE_STEP.length]), rate };
 }
 
+/* ---------- ÂM THANH HIỆU ỨNG TỰ TẠO ----------
+   Không cần tải / tìm file: mọi tiếng được tổng hợp bằng code (WAV 16-bit mono) rồi đăng ký vào kho media
+   (xem regSynth trong studio.html), nên xuất video vẫn trộn được như file thật.
+   Dựng tự động: chuyển cảnh = vút · chú thích = ting nhẹ · cảm xúc đổi = tiếng ngắn theo cảm xúc (tối đa vài lần / cảnh)
+   · câu "peak" = tiếng nhấn · cử chỉ = vút nhỏ · nền theo tên bối cảnh (mưa, biển, đêm, vườn, gió) = âm thanh môi trường lặp. */
+export const SFX = { vol: { whoosh: .4, caption: .3, sting: .38, impact: .45, swish: .28, amb: .12, rain: .15 }, maxStings: 3, gapMin: 2.6 };
+const SR = 32000;
+const hash32 = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+const mkRng = seed => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+const mkBuf = d => new Float32Array(Math.max(1, Math.ceil(d * SR)));
+const span = (b, t0, d) => { const i0 = Math.max(0, Math.floor(t0 * SR)); return [i0, Math.max(0, Math.min(b.length - i0, Math.floor(d * SR)))]; };
+
+/** Một nốt: f0→f1 (trượt theo hàm mũ), a = attack (s), dec = độ tắt dần, wave = sine | soft | tri | saw, vib/trem = rung cao độ / rung biên độ. */
+function tone(b, o) {
+  const { f0, f1 = f0, t0 = 0, d, g = .5, a = .008, dec = 3, wave = 'sine', vib = 0, vhz = 5, trem = 0, thz = 10 } = o, [i0, n] = span(b, t0, d); let ph = 0;
+  for (let i = 0; i < n; i++) {
+    const u = i / n, tt = i / SR, f = f0 * Math.pow(f1 / f0, u) * (1 + vib * Math.sin(2 * Math.PI * vhz * tt));
+    ph += 2 * Math.PI * f / SR;
+    let w = Math.sin(ph);
+    if (wave === 'tri') w = (2 / Math.PI) * Math.asin(w);
+    else if (wave === 'soft') w += .3 * Math.sin(2 * ph) + .1 * Math.sin(3 * ph);
+    else if (wave === 'saw') w += .5 * Math.sin(2 * ph) + .33 * Math.sin(3 * ph) + .25 * Math.sin(4 * ph);
+    let e = Math.min(1, tt / a) * Math.exp(-dec * u) * Math.min(1, (n - i) / (SR * .012));
+    if (trem) e *= 1 - trem + trem * (.5 + .5 * Math.sin(2 * Math.PI * thz * tt));
+    b[i0 + i] += g * w * e;
+  }
+}
+/** Nhiễu trắng qua lowpass (lp) / highpass (hp) một cực. */
+function noise(b, R, o) {
+  const { t0 = 0, d, g = .5, a = .004, dec = 5, lp = 0, hp = 0 } = o, [i0, n] = span(b, t0, d);
+  const kl = lp ? 1 - Math.exp(-2 * Math.PI * lp / SR) : 1, kh = hp ? 1 - Math.exp(-2 * Math.PI * hp / SR) : 0; let yl = 0, yh = 0;
+  for (let i = 0; i < n; i++) {
+    let x = R() * 2 - 1; if (lp) { yl += kl * (x - yl); x = yl; } if (hp) { yh += kh * (x - yh); x -= yh; }
+    b[i0 + i] += g * x * Math.min(1, i / (a * SR)) * Math.exp(-dec * i / n) * Math.min(1, (n - i) / (SR * .01));
+  }
+}
+/** Nhiễu qua bộ lọc băng thông quét tần số f0→f1 — tiếng "vút". */
+function sweep(b, R, o) {
+  const { t0 = 0, d, f0, f1, q = 2.5, g = .6 } = o, [i0, n] = span(b, t0, d); let low = 0, band = 0;
+  for (let i = 0; i < n; i++) {
+    const u = i / n, fc = Math.min(f0 * Math.pow(f1 / f0, u), SR / 6), f = 2 * Math.sin(Math.PI * fc / SR), x = R() * 2 - 1;
+    low += f * band; const high = x - low - band / q; band += f * high;
+    b[i0 + i] += g * band * Math.pow(Math.sin(Math.PI * u), 1.5);
+  }
+}
+/** Cắt N mẫu đầu, trộn đuôi (X mẫu thừa) vào đầu để vòng lặp không bị "cạch". */
+function loopable(b, N, X) { const o = new Float32Array(N); for (let i = 0; i < N; i++) o[i] = b[i]; for (let i = 0; i < X; i++) { const w = i / X * Math.PI / 2; o[i] = b[i] * Math.sin(w) + b[N + i] * Math.cos(w); } return o; }
+const bell = (b, f, t0, d, g, dec = 4) => { tone(b, { f0: f, t0, d, g, a: .003, dec }); tone(b, { f0: f * 2.76, t0, d: d * .6, g: g * .25, a: .003, dec: dec * 1.6 }); tone(b, { f0: f * 5.4, t0, d: d * .3, g: g * .1, a: .002, dec: dec * 2 }); };
+
+const RECIPES = {
+  'stk-whoosh':   { name: '🌬 Vút chuyển cảnh', dur: .8, make(R) { const b = mkBuf(.8); sweep(b, R, { d: .8, f0: 250, f1: 3400, q: 2.2 }); return b; } },
+  'stk-swish':    { name: '🌬 Vút nhỏ (cử chỉ)', dur: .35, make(R) { const b = mkBuf(.35); sweep(b, R, { d: .33, f0: 700, f1: 2800, q: 3 }); return b; } },
+  'stk-caption':  { name: '🔔 Hiện chú thích', dur: .7, make() { const b = mkBuf(.7); tone(b, { f0: 700, f1: 1000, d: .12, g: .3, dec: 3 }); bell(b, 1318, .06, .6, .5, 5.5); return b; } },
+  'stk-ding':     { name: '😄 Ting vui', dur: 1.1, make() { const b = mkBuf(1.1); bell(b, 1175, 0, 1, .5); bell(b, 1568, .16, .9, .45); return b; } },
+  'stk-surprise': { name: '😮 Ồ! ngạc nhiên', dur: .9, make() { const b = mkBuf(.9); tone(b, { f0: 350, f1: 900, d: .3, g: .5, dec: 1.2, vib: .01, wave: 'soft' }); tone(b, { f0: 700, f1: 1400, d: .3, g: .22, dec: 1.2, t0: .02 }); bell(b, 1568, .3, .55, .4, 5); return b; } },
+  'stk-anger':    { name: '😠 Bùm giận', dur: 1, make(R) { const b = mkBuf(1); tone(b, { f0: 110, f1: 40, d: .95, g: 1, dec: 4, a: .004 }); noise(b, R, { d: .4, g: .6, dec: 6, lp: 420 }); tone(b, { f0: 180, d: .5, g: .22, dec: 3, wave: 'saw' }); tone(b, { f0: 187, d: .5, g: .22, dec: 3, wave: 'saw' }); return b; } },
+  'stk-sad':      { name: '😢 Buồn', dur: 1.7, make() { const b = mkBuf(1.7); tone(b, { f0: 392, f1: 370, d: .8, g: .5, dec: 1.6, a: .04, vib: .008, vhz: 5.5, wave: 'soft' }); tone(b, { f0: 330, f1: 311, d: 1.1, t0: .55, g: .5, dec: 2.2, a: .04, vib: .01, vhz: 5.5, wave: 'soft' }); return b; } },
+  'stk-fear':     { name: '😨 Sợ hãi', dur: 1.5, make(R) { const b = mkBuf(1.5); tone(b, { f0: 932, d: 1.4, g: .3, dec: 2, a: .5, trem: .6, thz: 11 }); tone(b, { f0: 988, d: 1.4, g: .3, dec: 2, a: .5, trem: .6, thz: 11 }); tone(b, { f0: 55, d: .9, g: .8, dec: 3, a: .02 }); noise(b, R, { d: 1, g: .05, a: .3, dec: 2, hp: 3000 }); return b; } },
+  'stk-doubt':    { name: '🤨 Hmm nghi ngờ', dur: 1.1, make() { const b = mkBuf(1.1); tone(b, { f0: 220, f1: 310, d: .55, g: .5, dec: 1.5, vib: .015, vhz: 7, wave: 'tri' }); tone(b, { f0: 330, f1: 440, d: .5, t0: .5, g: .4, dec: 2.5, wave: 'tri' }); return b; } },
+  'stk-smug':     { name: '😏 Tự mãn', dur: 1.1, make() { const b = mkBuf(1.1); tone(b, { f0: 392, d: .26, g: .5, dec: 2, wave: 'tri' }); tone(b, { f0: 349, t0: .3, d: .26, g: .5, dec: 2, wave: 'tri' }); tone(b, { f0: 311, t0: .6, d: .5, g: .5, dec: 3, wave: 'tri', vib: .02, vhz: 6 }); return b; } },
+  'stk-shy':      { name: '😳 Tim đập (xấu hổ)', dur: 1, make() { const b = mkBuf(1); tone(b, { f0: 80, f1: 45, d: .22, g: 1, dec: 5, a: .004 }); tone(b, { f0: 80, f1: 45, t0: .28, d: .22, g: .8, dec: 5, a: .004 }); tone(b, { f0: 1760, t0: .55, d: .3, g: .22, dec: 7 }); return b; } },
+  'stk-touch':    { name: '🥹 Cảm động', dur: 1.9, make() { const b = mkBuf(1.9); [523.25, 659.25, 783.99, 1046.5].forEach((f, k) => bell(b, f, k * .2, 1.1, .35, 3.6)); return b; } },
+  'stk-impact':   { name: '💥 Nhấn mạnh', dur: 1.2, make(R) { const b = mkBuf(1.2); tone(b, { f0: 150, f1: 38, d: 1.1, g: 1, dec: 4.5, a: .003 }); noise(b, R, { d: .3, g: .7, dec: 7, lp: 1400 }); noise(b, R, { d: .6, g: .12, dec: 6, hp: 4000 }); return b; } },
+  'stk-amb-rain':  { name: '🌧 Mưa (môi trường, lặp)', dur: 6, loop: true, make(R) {
+    const N = 6 * SR, X = Math.floor(.3 * SR), b = new Float32Array(N + X); let yl = 0, yh = 0;
+    for (let i = 0; i < b.length; i++) { yl += .6 * ((R() * 2 - 1) - yl); yh += .02 * (yl - yh); b[i] = (yl - yh) * .5; }
+    for (let k = 0, m = Math.floor((N + X) / SR * 40); k < m; k++) { const t0 = R() * (N + X) / SR, f = 2000 + R() * 3000, g = .12 + R() * .2; tone(b, { f0: f, f1: f * .6, t0, d: .02, g, a: .001, dec: 5 }); }
+    return loopable(b, N, X); } },
+  'stk-amb-wind':  { name: '🍃 Gió (môi trường, lặp)', dur: 6, loop: true, make(R) {
+    const N = 6 * SR, X = Math.floor(.3 * SR), b = new Float32Array(N + X); let low = 0, band = 0;
+    for (let i = 0; i < b.length; i++) { const t = i / SR, fc = 380 + 260 * Math.sin(2 * Math.PI * t / 6) + 120 * Math.sin(2 * Math.PI * t / 3 + 1), f = 2 * Math.sin(Math.PI * fc / SR), x = R() * 2 - 1;
+      low += f * band; const high = x - low - band / 1.6; band += f * high; b[i] = band * (.55 + .45 * Math.sin(2 * Math.PI * t / 2 + .5)); }
+    return loopable(b, N, X); } },
+  'stk-amb-waves': { name: '🌊 Sóng biển (môi trường, lặp)', dur: 6, loop: true, make(R) {
+    const N = 6 * SR, X = Math.floor(.3 * SR), b = new Float32Array(N + X); let yl = 0, yf = 0, yh = 0;
+    for (let i = 0; i < b.length; i++) { const t = i / SR, e = .25 + .75 * Math.pow(Math.sin(Math.PI * t / 3), 2); yl += .06 * ((R() * 2 - 1) - yl); yf += .4 * ((R() * 2 - 1) - yf); yh += .25 * (yf - yh); b[i] = yl * 2.2 * e + (yf - yh) * .35 * Math.pow(e, 3); }
+    return loopable(b, N, X); } },
+  'stk-amb-birds': { name: '🐦 Chim hót (môi trường)', dur: 6, loop: true, make(R) {
+    const b = mkBuf(6);
+    for (let k = 0; k < 10; k++) { let t = .3 + R() * 4.8; const syl = 1 + Math.floor(R() * 3), f0 = 2600 + R() * 1800, up = R() < .5 ? 1.35 : .7;
+      for (let j = 0; j < syl; j++) { const d = .07 + R() * .07; tone(b, { f0: f0 * (1 + j * .08), f1: f0 * (1 + j * .08) * up, t0: t, d, g: .4, dec: 2.5, a: .01, vib: .01, vhz: 30 }); t += d + .04; } }
+    return b; } },
+  'stk-amb-night': { name: '🌙 Dế đêm (môi trường)', dur: 6, loop: true, make() {
+    const b = mkBuf(6);
+    for (let k = 0; k < 8; k++) for (let p = 0; p < 3; p++) tone(b, { f0: 4400, t0: k * .75 + .05 + p * .045, d: .03, g: .35, a: .004, dec: 1.2 });
+    for (let k = 0; k < 10; k++) for (let p = 0; p < 4; p++) tone(b, { f0: 4900, t0: k * .6 + .2 + p * .04, d: .028, g: .22, a: .004, dec: 1.2 });
+    return b; } },
+};
+export const SOUNDS = Object.entries(RECIPES).map(([id, r]) => ({ id, name: r.name, cat: 'sfx', dur: r.dur, loop: !!r.loop }));
+const SND_DUR = Object.fromEntries(SOUNDS.map(s => [s.id, s.dur]));
+const SND_NAME = Object.fromEntries(SOUNDS.map(s => [s.id, s.name.replace(/^\S+\s/, '')]));
+
+/** Tổng hợp WAV 16-bit mono. Ném lỗi nếu id không phải âm thanh của bộ này. */
+export function synthWav(id) {
+  const r = RECIPES[id]; if (!r) throw new Error('Không có âm thanh tự tạo: ' + id);
+  const b = r.make(mkRng(hash32(id))); let pk = 0;
+  for (let i = 0; i < b.length; i++) pk = Math.max(pk, Math.abs(b[i]));
+  const k = pk > 0 ? .9 / pk : 1, fi = Math.floor(.002 * SR), fo = Math.floor(.015 * SR), n = b.length, out = new Uint8Array(44 + n * 2), v = new DataView(out.buffer);
+  const W = (o, s) => { for (let i = 0; i < s.length; i++) out[o + i] = s.charCodeAt(i); };
+  W(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); W(8, 'WAVE'); W(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, SR, true); v.setUint32(28, SR * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); W(36, 'data'); v.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) { let x = b[i] * k; if (!r.loop) { if (i < fi) x *= i / fi; if (n - i < fo) x *= (n - i) / fo; } v.setInt16(44 + i * 2, Math.max(-32768, Math.min(32767, Math.round(x * 32767))), true); }
+  return out;
+}
+
+/* ---- Cảm xúc → tiếng; tên bối cảnh → âm thanh môi trường ---- */
+const SFX_EMO = [
+  ['stk-ding', ['vui', 'vui ve', 'hanh phuc', 'happy', 'joy', 'mung', 'hao hung', 'phan khich', 'thich thu', 'cuoi', 'cuoi lon', 'haha', 'smile', 'to mo', 'hai huoc', 'buon cuoi']],
+  ['stk-surprise', ['ngac nhien', 'bat ngo', 'soc', 'surprise', 'shock', 'wow', 'hoang hot', 'ngo ngang']],
+  ['stk-anger', ['gian', 'tuc', 'buc', 'gian du', 'angry', 'ghen', 'no', 'cau']],
+  ['stk-sad', ['buon', 'khoc', 'thuong tam', 'tui than', 'sad', 'cry', 'that vong', 'ton thuong']],
+  ['stk-fear', ['so', 'so hai', 'hoang so', 'lo so', 'lo lang', 'scared', 'fear', 'run']],
+  ['stk-doubt', ['nghi ngo', 'hoai nghi', 'kho chiu', 'chan', 'chan nan', 'khong tin', 'luom', 'bored', 'mat mo']],
+  ['stk-smug', ['tu man', 'dac y', 'nham hiem', 'gian xao', 'khinh', 'smug', 'mia mai', 'kieu ngao', 'tu tin']],
+  ['stk-shy', ['xau ho', 'ngai', 'e then', 'then', 'shy', 'dang yeu']],
+  ['stk-touch', ['cam dong', 'yeu thuong', 'xuc dong', 'am ap', 'bieu lo']],
+];
+/** emo (chữ AI viết: "vui", "giận, ngạc nhiên"…) → id tiếng, hoặc null (bình thường / không nhận ra). */
+export function sfxForEmo(emo) {
+  const e = fold(emo); if (!e) return null;
+  const toks = e.split(/\s*[,;\/+]\s*/).filter(Boolean);
+  for (const [id, keys] of SFX_EMO) if (toks.some(t => keys.includes(t))) return id;                        // khớp nguyên cụm trước ("gian xao" = tự mãn, không phải giận)
+  for (const [id, keys] of SFX_EMO) if (keys.some(k => (k.length > 3 ? e.includes(k) : wordRe(k).test(e)))) return id;
+  return null;
+}
+const AMB_RAW = [['stk-amb-rain', /mưa|rain|storm|bão|giông/i], ['stk-amb-night', /đêm|night|khuya|trăng|moon|starry/i]];
+const AMB_FOLD = [['stk-amb-waves', ['bien', 'song', 'suoi', 'thac', 'beach', 'ocean', 'sea', 'bai bien', 'waves']], ['stk-amb-birds', ['vuon', 'rung', 'cong vien', 'san', 'nui', 'dong co', 'forest', 'garden', 'park', 'ngoai troi', 'lang que', 'sang', 'morning', 'cay']], ['stk-amb-wind', ['gio', 'wind', 'tuyet', 'snow', 'sa mac', 'desert', 'doi', 'cao nguyen', 'vach da']]];
+export function ambForBg(text) {
+  const raw = String(text || ''); if (!raw.trim()) return null;
+  for (const [id, re] of AMB_RAW) if (re.test(raw)) return id;
+  const f = fold(raw); for (const [id, keys] of AMB_FOLD) if (keys.some(k => wordRe(k).test(f))) return id;
+  return null;
+}
+
+/**
+ * Lên kế hoạch tiếng cho MỘT cảnh (hàm thuần, test được bằng node).
+ * evs: [{ start, text(có lời?), emo, peak, narr }] · gests: [thời điểm cử chỉ] · trả [{ snd, start, vol, loop?, dur? }]
+ */
+export function planSfx({ idx = 0, caption = false, evs = [], gests = [], dur = 10, bgText = '', amb = true, S = SFX } = {}) {
+  const out = [];
+  if (amb) { const a = ambForBg(bgText); if (a) out.push({ snd: a, start: 0, dur, loop: true, vol: a === 'stk-amb-rain' ? S.vol.rain : S.vol.amb, amb: true }); }
+  if (idx > 0) out.push({ snd: 'stk-whoosh', start: 0, vol: S.vol.whoosh });
+  if (caption) out.push({ snd: 'stk-caption', start: idx > 0 ? .25 : .1, vol: S.vol.caption });
+  let last = '', lastT = -99, n = 0;
+  for (const ev of evs) {
+    if (ev.narr || !ev.emo) { if (ev.peak) { out.push({ snd: 'stk-impact', start: ev.start, vol: S.vol.impact }); lastT = ev.start; n++; } continue; }
+    const snd = sfxForEmo(ev.emo);
+    if (ev.peak) { out.push({ snd: snd || 'stk-impact', start: ev.start, vol: snd ? S.vol.sting + .08 : S.vol.impact }); last = snd || last; lastT = ev.start; n++; continue; }
+    if (!snd) continue;
+    const quiet = !ev.text;                                                                                    // lượt im lặng cuối cảnh = cú bắt phản ứng
+    if (quiet ? ev.start - lastT >= 1 : (snd !== last && ev.start - lastT >= S.gapMin && n < S.maxStings)) { out.push({ snd, start: ev.start + .05, vol: S.vol.sting }); last = snd; lastT = ev.start; n++; }
+  }
+  for (const g of gests) out.push({ snd: 'stk-swish', start: g, vol: S.vol.swish });
+  return out.filter(x => x.start < dur - .2).sort((p, q) => p.start - q.start);
+}
+/** Xếp tiếng lên các track không chồng nhau (mỗi track một dãy) → mảng track Studio. */
+export function packSfx(items, uid, sceneDur) {
+  const lanes = [], mk = x => { const d = x.dur ?? SND_DUR[x.snd] ?? 1, dd = Math.min(d, sceneDur - x.start); return dd >= .15 ? { id: uid(), type: 'aud', media: x.snd, name: SND_NAME[x.snd] || x.snd, vol: x.vol, start: r2(x.start), dur: r2(dd), off: 0, url: '', ...(x.loop ? { loop: true } : {}) } : null; };
+  for (const x of items.filter(i => i.amb).concat(items.filter(i => !i.amb))) {
+    const it = mk(x); if (!it) continue;
+    let ln = x.amb ? null : lanes.find(l => !l.amb && l.end <= it.start + 1e-6);
+    if (!ln) { ln = { id: uid(), items: [], end: 0, amb: !!x.amb }; lanes.push(ln); }
+    ln.items.push(it); ln.end = it.start + it.dur;
+  }
+  return lanes.map(l => ({ id: l.id, items: l.items }));
+}
+
 /* ---------- PROMPT ---------- */
 const RULES = lang => `MỤC TIÊU DUY NHẤT: người xem CHƯA đọc truyện vẫn hiểu ngay — ai đang nói, họ ở đâu, muốn gì, vừa xảy ra chuyện gì, vì sao có cảnh tiếp theo.
 
@@ -202,7 +368,7 @@ function checkStory(raw, scenesInfo, W) {
 
 /**
  * Chuẩn hóa JSON AI → cảnh Studio.
- * ctx: { subStyle (một mục SUBSTY[...].f), pool (nhân vật được gắn @, bỏ trống = cả thư viện), uid, CAMD, estDur(text, rate), lang, subs, subOpts(), dlgDefaults() }
+ * ctx: { sfx (true = tự chèn tiếng hiệu ứng), amb (false = không chèn âm thanh môi trường), subStyle (một mục SUBSTY[...].f), pool (nhân vật được gắn @, bỏ trống = cả thư viện), uid, CAMD, estDur(text, rate), lang, subs, subOpts(), dlgDefaults() }
  * Trả { title, scenes, warnings, exprCount, subCount, cuts, outline }.
  */
 export function normalize(raw, cat, ctx = {}) {
@@ -237,7 +403,7 @@ export function normalize(raw, cat, ctx = {}) {
   const mkSub = (nm, text, st, dur, from, extra) => ({ id: uid(), type: 'dlg', ...(ctx.dlgDefaults ? ctx.dlgDefaults() : DLG_MIN), rx: 0, ry: 0, zi: 0, sx: 1, sy: 1, lock: true,
     who: nm || '', nm: SO.nm !== false, anim: SO.anim || 'none', animd: .35, text, lang: ctx.lang || 'vi', voice: '', start: st, dur, ...SS, ...(from ? { from } : {}), ...(extra || {}) });
   const bgCache = new Map(), noEx = new Set();
-  let exprCount = 0, subCount = 0, cuts = 0, prevPlace = '';
+  let exprCount = 0, subCount = 0, cuts = 0, sfxCount = 0, prevPlace = '';
   const scenes = [], info = [];
 
   list.forEach((rs, i) => {
@@ -294,7 +460,7 @@ export function normalize(raw, cat, ctx = {}) {
     /* Dựng thời gian */
     const caption = String(rs.caption || '').trim();
     let t = caption ? TIMING.capHold : TIMING.lead;
-    const blocks = [], speech = [], exprEv = [], gest = new Map();
+    const blocks = [], speech = [], exprEv = [], gest = new Map(), evs = [];
     let prev = heroCh, firstBlock = true;
     for (const l of lines) {
       const ch = l.c ? chOf.get(l.c) : null;
@@ -304,6 +470,7 @@ export function normalize(raw, cat, ctx = {}) {
       const target = ch || fch || prev || heroCh;
       const shot = firstBlock || l.narr ? 'medium' : l.peak ? 'xclose' : 'close';
       blocks.push({ target, shot, start: firstBlock ? 0 : t, end: t + dur + (l.text ? TIMING.gap : 0), peak: l.peak });
+      evs.push({ start: r2(t), text: !!l.text, emo: l.emo, peak: l.peak, narr: l.narr });
       if (l.text) speech.push({ ch, v: l.c && l.c.v, text: l.text, nm: l.narr ? '' : l.c.nm, start: t, dur });
       if (ch) {
         const ex = pickExpr(l.c.m.exprs, l.emo, l.expr);
@@ -355,6 +522,13 @@ export function normalize(raw, cat, ctx = {}) {
     }
     for (const L of byCh.values()) s.tracks.push({ id: uid(), items: L.items });
 
+    /* Âm thanh hiệu ứng tự tạo (ctx.sfx) + âm thanh môi trường theo tên nền (ctx.amb) */
+    if (ctx.sfx) {
+      const gt = []; for (const arr of gest.values()) for (const x of arr) gt.push(r2(x.start));
+      const plan = planSfx({ idx: i, caption: !!caption, evs, gests: gt, dur: s.duration, bgText: (bm ? bm.name + ' ' : '') + String(bgq ?? ''), amb: ctx.amb !== false });
+      for (const tr of packSfx(plan, uid, s.duration)) { s.tracks.push(tr); sfxCount += tr.items.length; }
+    }
+
     if (!s.chars.length) W.push(tag + 'cảnh không có nhân vật hợp lệ nào.');
     if (rs.goal) s.note = String(rs.goal).slice(0, 300);
     scenes.push(s);
@@ -369,5 +543,5 @@ export function normalize(raw, cat, ctx = {}) {
 
   if (noEx.size) W.push('Chưa có skin / biểu cảm: ' + [...noEx].join(', ') + ' — mặt sẽ đơ. Gắn skin ở trang Custom.');
   checkStory(raw, info, W);
-  return { title: String(raw.title || '').slice(0, 80), scenes, warnings: W, exprCount, subCount, cuts, outline: Array.isArray(raw.outline) ? raw.outline.map(String) : [] };
+  return { title: String(raw.title || '').slice(0, 80), scenes, warnings: W, exprCount, subCount, cuts, sfxCount, outline: Array.isArray(raw.outline) ? raw.outline.map(String) : [] };
 }
