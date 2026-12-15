@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-15T05:03:49.759Z",
+ "updatedAt": "2026-12-15T05:04:21.364Z",
  "skins": [
   {
    "id": "skin-mx1cstzikjr",
@@ -2414,7 +2414,16 @@
      "id": "ex-mxf105ks6aq",
      "name": "Cau có",
      "file": "library/skins/skin-mxf0odtun08/ex-mxf105ks6aq-mxf105ks.png",
-     "thumb": "library/skins/skin-mxf0odtun08/ex-mxf105ks6aq-mxf105ks.thumb.webp"
+     "thumb": "library/skins/skin-mxf0odtun08/ex-mxf105ks6aq-mxf105ks.thumb.webp",
+     "mouth": {
+      "x": 0.4353,
+      "y": 0.6387,
+      "w": 0.0987,
+      "h": 0.0542,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxf10aoph6u",
@@ -2507,7 +2516,7 @@
      "thumb": "library/skins/skin-mxf0odtun08/ex-mxf12rhvgrm-mxf12rhv.thumb.webp"
     }
    ],
-   "updatedAt": "2026-12-08T18:23:55.796Z",
+   "updatedAt": "2026-12-15T05:04:21.364Z",
    "baseThumb": "library/skins/skin-mxf0odtun08/base-mxf0stwt.thumb.webp"
   },
   {
