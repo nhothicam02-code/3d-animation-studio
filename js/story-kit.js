@@ -109,6 +109,16 @@ function pickBg(bgs, q) {
   return bs >= 1 ? best : null;
 }
 
+/* ---- Giọng từng vai. Edge chỉ có 1 nữ + 1 nam cho mỗi thứ tiếng → trẻ / già / trùng loại được tách bằng cao độ + tốc độ. */
+const VOICE_PAIR = { vi: ['vi-VN-HoaiMyNeural', 'vi-VN-NamMinhNeural'], en: ['en-US-AriaNeural', 'en-US-GuyNeural'], zh: ['zh-CN-XiaoxiaoNeural', 'zh-CN-YunxiNeural'], ja: ['ja-JP-NanamiNeural', 'ja-JP-KeitaNeural'], ko: ['ko-KR-SunHiNeural', 'ko-KR-InJoonNeural'] };
+const VOICE_KIND = { 'nữ': [0, 1, 1], 'nam': [1, 1, 1], 'bé gái': [0, 1.3, 1.05], 'bé trai': [1, 1.35, 1.05], 'bà': [0, .85, .9], 'ông': [1, .85, .9] };   // [0 nữ | 1 nam, cao độ, tốc độ]
+const VOICE_STEP = [0, .12, -.1, .22, -.18];
+/** kind: loại giọng AI chọn; nth: người thứ mấy (từ 0) dùng cùng loại. Giữ dấu vì “bà” (bà cụ) khác “ba”. */
+export function castVoice(kind, lang = 'vi', nth = 0) {
+  const [g, pitch, rate] = VOICE_KIND[String(kind || '').trim().toLowerCase().normalize('NFC')] || VOICE_KIND['nữ'], pair = VOICE_PAIR[lang];
+  return { voice: pair ? 'edge:' + pair[g] : '', pitch: r2(pitch + VOICE_STEP[nth % VOICE_STEP.length]), rate };
+}
+
 /* ---------- PROMPT ---------- */
 const RULES = lang => `MỤC TIÊU DUY NHẤT: người xem CHƯA đọc truyện vẫn hiểu ngay — ai đang nói, họ ở đâu, muốn gì, vừa xảy ra chuyện gì, vì sao có cảnh tiếp theo.
 
@@ -125,10 +135,11 @@ QUY TẮC
 7) NỀN ("bg"): id trong DANH SÁCH NỀN, ưu tiên loại pano; cùng địa điểm thì cùng id ở mọi cảnh; không có nền hợp thì bỏ trống.
 8) CỬ CHỈ ("clip", TÙY CHỌN): chỉ khi câu thoại cần động tác rõ nghĩa (vẫy tay, chỉ tay, gật / lắc đầu, cúi chào…) và có clip gần nghĩa trong DANH SÁCH CLIP; tối đa 1–2 lần mỗi cảnh. Không có thì bỏ.
 9) VỊ TRÍ: mỗi cảnh ghi "stage" = các "ref" có mặt, xếp theo thứ tự TRÁI → PHẢI trên khung hình, và "layout" = "vòng cung" (trò chuyện thường), "đối mặt" (cãi nhau, thách thức; hai phe đứng hai bên) hoặc "hàng ngang" (cùng đứng trước một người / sự kiện). Cùng địa điểm thì giữ nguyên bên đứng của mỗi người giữa các cảnh; chỉ đổi khi truyện có lý do.
-10) ĐỪNG ghi camera, tọa độ, hiệu ứng, âm thanh, thời gian — Studio tự dựng.`;
+10) GIỌNG: mỗi vai trong "cast" có "voice" = đúng một trong "nữ", "nam", "bé gái", "bé trai", "bà", "ông", theo tuổi và giới của VAI trong truyện.
+11) ĐỪNG ghi camera, tọa độ, hiệu ứng, âm thanh, thời gian — Studio tự dựng.`;
 
 const SCHEMA = hasEx => ['{', '  "title": "tên phim",', '  "outline": ["1. ai muốn gì → chuyện gì → hệ quả", "2. …"],',
-  '  "cast": [ { "ref": "A", "name": "tên vai trong truyện", "character": "<id trong DANH SÁCH NHÂN VẬT>" } ],', '  "scenes": [', '    {',
+  '  "cast": [ { "ref": "A", "name": "tên vai trong truyện", "character": "<id trong DANH SÁCH NHÂN VẬT>", "voice": "nữ" } ],', '  "scenes": [', '    {',
   '      "name": "tên cảnh", "beat": 1, "bg": "<id nền>", "caption": "Sáng hôm sau · sân nhà", "focus": "A",', '      "layout": "đối mặt", "stage": ["A", "B"],', '      "goal": "điều thay đổi khi hết cảnh",', '      "lines": [',
   '        { "who": "narrator", "text": "lời dẫn ngắn (nếu cần)", "focus": "A" },',
   '        { "who": "A", "text": "lời thoại", "emo": "vui"' + (hasEx ? ', "expr": "<id biểu cảm của A>"' : '') + ', "clip": "<id clip, tùy chọn>" },',
@@ -196,23 +207,24 @@ function checkStory(raw, scenesInfo, W) {
  */
 export function normalize(raw, cat, ctx = {}) {
   const W = [], uid = ctx.uid || (() => Math.random().toString(36).slice(2, 10));
-  const est = t => (ctx.estDur ? ctx.estDur(t, 1) : Math.max(1, r2(String(t).length * TIMING.perChar)));
+  const est = (t, rate = 1) => (ctx.estDur ? ctx.estDur(t, rate) : Math.max(1, r2(String(t).length * TIMING.perChar)));
   const list = Array.isArray(raw && raw.scenes) ? raw.scenes : Array.isArray(raw) ? raw : null;
   if (!list || !list.length) throw new Error('Kịch bản không có mảng "scenes".');
   raw = Array.isArray(raw) ? { scenes: raw } : raw;
 
   /* Dàn vai toàn phim: ref → { m (nhân vật thư viện), nm (tên vai) } */
   const only = Array.isArray(ctx.pool) && ctx.pool.length ? ctx.pool : null, src = only || cat.chars;   // có thẻ @ → chỉ lấy trong số đã gắn
-  const cast = new Map(), usedId = new Set(), pool = [...src].sort((a, b) => (b.exprs || []).length - (a.exprs || []).length);
+  const cast = new Map(), kinds = new Map(), usedId = new Set(), pool = [...src].sort((a, b) => (b.exprs || []).length - (a.exprs || []).length);
   const take = () => pool.find(c => !usedId.has(c.id)) || null;
-  const addCast = (ref, nm, q) => {
+  const addCast = (ref, nm, q, vk) => {
     let m = q ? findBy(src, q) : null;
     if (!m) { m = take(); if (m) W.push('Vai “' + (nm || ref) + '”: không tìm thấy nhân vật' + (q ? ' “' + q + '”' : '') + ' — tạm dùng “' + m.name + '”.'); }
     if (!m) { W.push('Vai “' + (nm || ref) + '”: thư viện không có nhân vật nào để dùng.'); return null; }
     if (usedId.has(m.id)) W.push('“' + m.name + '” được dùng cho nhiều vai — người xem khó phân biệt.');
-    usedId.add(m.id); const c = { m, nm: String(nm || m.name) }; cast.set(String(ref), c); return c;
+    usedId.add(m.id); const kind = String(vk || 'nữ').trim().toLowerCase(), nth = kinds.get(kind) || 0; kinds.set(kind, nth + 1);
+    const c = { m, nm: String(nm || m.name), v: castVoice(kind, ctx.lang || 'vi', nth) }; cast.set(String(ref), c); return c;
   };
-  for (const [k, rc] of (Array.isArray(raw.cast) ? raw.cast : []).entries()) if (rc) addCast(rc.ref ?? String.fromCharCode(65 + k), rc.name || rc.role, rc.character || rc.id);
+  for (const [k, rc] of (Array.isArray(raw.cast) ? raw.cast : []).entries()) if (rc) addCast(rc.ref ?? String.fromCharCode(65 + k), rc.name || rc.role, rc.character || rc.id, rc.voice);
   const castOf = ref => {
     const r = String(ref ?? '').trim(); if (cast.has(r)) return cast.get(r);
     const byName = [...cast.values()].find(c => fold(c.nm) === fold(r) || fold(c.m.name) === fold(r)); if (byName) return byName;
@@ -287,12 +299,12 @@ export function normalize(raw, cat, ctx = {}) {
     for (const l of lines) {
       const ch = l.c ? chOf.get(l.c) : null;
       if (l.c && !ch) continue;                                         // người bị cắt vì quá đông
-      const dur = l.text ? est(l.text) : clampN(l.hold, TIMING.reactMin, TIMING.reactMax);
+      const dur = l.text ? est(l.text, l.c ? l.c.v.rate : 1) : clampN(l.hold, TIMING.reactMin, TIMING.reactMax);
       const fch = l.narr && l.focus ? chOf.get(castOf(l.focus)) : null;
       const target = ch || fch || prev || heroCh;
       const shot = firstBlock || l.narr ? 'medium' : l.peak ? 'xclose' : 'close';
       blocks.push({ target, shot, start: firstBlock ? 0 : t, end: t + dur + (l.text ? TIMING.gap : 0), peak: l.peak });
-      if (l.text) speech.push({ ch, text: l.text, nm: l.narr ? '' : l.c.nm, start: t, dur });
+      if (l.text) speech.push({ ch, v: l.c && l.c.v, text: l.text, nm: l.narr ? '' : l.c.nm, start: t, dur });
       if (ch) {
         const ex = pickExpr(l.c.m.exprs, l.emo, l.expr);
         if (ex) exprEv.push({ ch, expr: ex.id, start: t, dur: dur + TIMING.gap * .6 });
@@ -326,7 +338,7 @@ export function normalize(raw, cat, ctx = {}) {
     /* Giọng đọc + phụ đề */
     const tts = [], subs = [];
     for (const sp of speech) {
-      const v = { id: uid(), type: 'tts', text: sp.text, lang: ctx.lang || 'vi', voice: '', ch: sp.ch ? sp.ch.id : '', rate: 1, pitch: 1, vol: 1, start: r2(sp.start), dur: sp.dur };
+      const v = { id: uid(), type: 'tts', text: sp.text, lang: ctx.lang || 'vi', ch: sp.ch ? sp.ch.id : '', ...(sp.v || { voice: '', rate: 1, pitch: 1 }), vol: 1, start: r2(sp.start), dur: sp.dur };
       tts.push(v); if (subsOn) subs.push(mkSub(sp.nm, sp.text, r2(sp.start), sp.dur, v.id));
     }
     if (tts.length) s.tracks.push({ id: uid(), items: tts });
