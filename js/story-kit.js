@@ -35,6 +35,7 @@ const DLG_MIN = { nm: true, anim: 'none', animd: .35, lang: 'vi', voice: '', rat
 const wordRe = w => new RegExp('(^|[^a-z0-9])' + w + '([^a-z0-9]|$)');
 
 /* ---- Clip đứng yên (nền) ---- */
+const BREATH_RE = /(^|[^a-z0-9])(dung tho|hit tho|breath)/;
 const IDLE_KEYS = ['idle', 'dung yen', 'tho', 'dung', 'nghi', 'cho', 'stand', 'breath'];
 export function pickIdle(anims) {
   for (const k of IDLE_KEYS) {
@@ -42,6 +43,13 @@ export function pickIdle(anims) {
     if (hit.length) { const lp = hit.filter(a => a.loop !== false); return (lp.length ? lp : hit).sort((p, q) => fold(p.name).length - fold(q.name).length)[0]; }
   }
   return null;
+}
+
+/** Mọi clip đứng thở (mỗi vai một kiểu cho đỡ giống nhau); thư viện không có clip thở thì lùi về clip đứng yên. */
+export function idleSet(anims) {
+  const br = anims.filter(a => a.loop !== false && BREATH_RE.test(fold(a.name + ' ' + a.id)));
+  if (br.length) return br;
+  const one = pickIdle(anims); return one ? [one] : [];
 }
 
 /* ---- Cảm xúc (từ AI viết) → biểu cảm có thật của nhân vật ---- */
@@ -80,6 +88,17 @@ export function layout(n, L = LAYOUT) {
   return out;
 }
 
+/* ---- Vị trí do AI chọn: đội hình + thứ tự trái → phải (AI không ghi tọa độ để khỏi đứng chồng nhau) ---- */
+export function formation(kind, n, L = LAYOUT) {
+  const k = fold(kind).replace(/[^a-z]/g, '');
+  return Array.from({ length: n }, (_, i) => {
+    const m = i - (n - 1) / 2;
+    if (k === 'hangngang' || n < 2) return { x: r2(m * L.gap), z: 0, rot: 0 };
+    if (k === 'doimat') { const side = m < 0 ? -1 : 1; return { x: r2(m * L.gap * 1.2), z: 0, rot: m ? -side * 45 : 0 }; }
+    return { x: r2(m * L.gap), z: r2(Math.abs(m) * L.depth * .6), rot: r2(-m * L.tilt * .8) };   // vòng cung
+  });
+}
+
 /* ---- Chọn nền theo id / tên / từ khóa; cùng địa điểm → cùng nền ---- */
 function pickBg(bgs, q) {
   if (q === undefined || q === null || q === '') return null;
@@ -105,11 +124,12 @@ QUY TẮC
 6) DÀN VAI ("cast") cho CẢ PHIM, khai một lần: mỗi vai một "ref" (A, B, C…), "name" = tên vai trong truyện, "character" = MỘT nhân vật thư viện, mỗi vai một nhân vật KHÁC nhau (ưu tiên nhân vật có trong DANH SÁCH BIỂU CẢM; hợp tính cách / giới tính / loài với vai). Ở mọi cảnh chỉ dùng lại đúng "ref". Tối đa 5 vai. KHÔNG cần dùng hết nhân vật được đưa; không tự thêm vai phụ để ai cũng có đất diễn. Thiếu nhân vật cho một vai nhỏ thì gộp vào lời dẫn (narrator), đừng để một nhân vật đóng hai vai.
 7) NỀN ("bg"): id trong DANH SÁCH NỀN, ưu tiên loại pano; cùng địa điểm thì cùng id ở mọi cảnh; không có nền hợp thì bỏ trống.
 8) CỬ CHỈ ("clip", TÙY CHỌN): chỉ khi câu thoại cần động tác rõ nghĩa (vẫy tay, chỉ tay, gật / lắc đầu, cúi chào…) và có clip gần nghĩa trong DANH SÁCH CLIP; tối đa 1–2 lần mỗi cảnh. Không có thì bỏ.
-9) ĐỪNG ghi camera, vị trí, hiệu ứng, âm thanh, thời gian — Studio tự dựng.`;
+9) VỊ TRÍ: mỗi cảnh ghi "stage" = các "ref" có mặt, xếp theo thứ tự TRÁI → PHẢI trên khung hình, và "layout" = "vòng cung" (trò chuyện thường), "đối mặt" (cãi nhau, thách thức; hai phe đứng hai bên) hoặc "hàng ngang" (cùng đứng trước một người / sự kiện). Cùng địa điểm thì giữ nguyên bên đứng của mỗi người giữa các cảnh; chỉ đổi khi truyện có lý do.
+10) ĐỪNG ghi camera, tọa độ, hiệu ứng, âm thanh, thời gian — Studio tự dựng.`;
 
 const SCHEMA = hasEx => ['{', '  "title": "tên phim",', '  "outline": ["1. ai muốn gì → chuyện gì → hệ quả", "2. …"],',
   '  "cast": [ { "ref": "A", "name": "tên vai trong truyện", "character": "<id trong DANH SÁCH NHÂN VẬT>" } ],', '  "scenes": [', '    {',
-  '      "name": "tên cảnh", "beat": 1, "bg": "<id nền>", "caption": "Sáng hôm sau · sân nhà", "focus": "A",', '      "goal": "điều thay đổi khi hết cảnh",', '      "lines": [',
+  '      "name": "tên cảnh", "beat": 1, "bg": "<id nền>", "caption": "Sáng hôm sau · sân nhà", "focus": "A",', '      "layout": "đối mặt", "stage": ["A", "B"],', '      "goal": "điều thay đổi khi hết cảnh",', '      "lines": [',
   '        { "who": "narrator", "text": "lời dẫn ngắn (nếu cần)", "focus": "A" },',
   '        { "who": "A", "text": "lời thoại", "emo": "vui"' + (hasEx ? ', "expr": "<id biểu cảm của A>"' : '') + ', "clip": "<id clip, tùy chọn>" },',
   '        { "who": "B", "text": "lời đáp", "emo": "ngạc nhiên"' + (hasEx ? ', "expr": "<id biểu cảm của B>"' : '') + ', "peak": true },',
@@ -124,7 +144,7 @@ export function buildPrompt(brief, cat, { scenes = 0, total = 0, lang = 'vi', an
   const bgs = [...(cat.bgs || [])].sort((p, q) => (q.kind === 'pano') - (p.kind === 'pano')).slice(0, maxBgs);
   const size = scenes > 0 ? `Viết khoảng ${scenes} cảnh${total ? `, tổng khoảng ${total} giây` : ''}; nếu Ý TƯỞNG dài hơn thì tăng số cảnh để không bỏ nhịp nào.`
     : `Số cảnh = số nhịp truyện (mỗi nhịp lớn một cảnh)${total ? `, tổng khoảng ${total} giây` : ''}; Ý TƯỞNG dài thì nhiều cảnh, đừng nén nhiều nhịp vào một cảnh.`;
-  return `Bạn là biên kịch phim hoạt hình 3D ngắn theo phong cách TRUYỆN KỂ BẰNG HỘI THOẠI CẮT QUA LẠI: mỗi cảnh chỉ vài nhân vật nói chuyện, máy quay luôn ở NGƯỜI ĐANG NÓI (cận mặt, nét mặt rõ), nói xong thì cắt sang người đáp lại, cuối cảnh có một cú cắt phản ứng im lặng. Studio tự dựng camera, vị trí, giọng đọc, phụ đề — BẠN CHỈ VIẾT NỘI DUNG: dàn ý, vai diễn, lời thoại, cảm xúc, nền. Trả về KỊCH BẢN JSON.
+  return `Bạn là biên kịch phim hoạt hình 3D ngắn theo phong cách TRUYỆN KỂ BẰNG HỘI THOẠI CẮT QUA LẠI: mỗi cảnh chỉ vài nhân vật nói chuyện, máy quay luôn ở NGƯỜI ĐANG NÓI (cận mặt, nét mặt rõ), nói xong thì cắt sang người đáp lại, cuối cảnh có một cú cắt phản ứng im lặng. Studio tự dựng camera, vị trí, giọng đọc, phụ đề — BẠN CHỈ VIẾT NỘI DUNG: dàn ý, vai diễn, lời thoại, cảm xúc, nền, chỗ đứng trái / phải. Trả về KỊCH BẢN JSON.
 
 Ý TƯỞNG:
 ${String(brief).trim()}
@@ -199,8 +219,8 @@ export function normalize(raw, cat, ctx = {}) {
     return addCast(r, r, null);
   };
 
-  const idle = pickIdle(cat.anims);
-  if (!idle) W.push('Thư viện không có clip đứng yên / thở (idle) — nhân vật có thể bị T-pose.');
+  const idles = idleSet(cat.anims);
+  if (!idles.length) W.push('Thư viện không có clip đứng yên / thở (idle) — nhân vật có thể bị T-pose.');
   const subsOn = ctx.subs !== false, SO = ctx.subOpts ? ctx.subOpts() : {}, SS = ctx.subStyle || {};
   const mkSub = (nm, text, st, dur, from, extra) => ({ id: uid(), type: 'dlg', ...(ctx.dlgDefaults ? ctx.dlgDefaults() : DLG_MIN), rx: 0, ry: 0, zi: 0, sx: 1, sy: 1, lock: true,
     who: nm || '', nm: SO.nm !== false, anim: SO.anim || 'none', animd: .35, text, lang: ctx.lang || 'vi', voice: '', start: st, dur, ...SS, ...(from ? { from } : {}), ...(extra || {}) });
@@ -241,14 +261,23 @@ export function normalize(raw, cat, ctx = {}) {
     add(focusC || firstSp);
     for (const l of lines) { add(l.c); if (l.narr && l.focus) add(castOf(l.focus)); }
     for (const p of (rs.present || [])) add(castOf(p));
+    const stage = (Array.isArray(rs.stage) ? rs.stage : []).map(r => cast.get(String(r).trim())).filter(Boolean);   // chỉ nhận vai đã khai, không tự thêm người
+    for (const c of stage) add(c);
     if (order.length > LAYOUT.max) { W.push(tag + 'quá ' + LAYOUT.max + ' nhân vật — chỉ giữ ' + LAYOUT.max + ' người đầu.'); order.length = LAYOUT.max; }
-    const pos = layout(order.length), chOf = new Map();
+    const chOf = new Map();
+    let pos = layout(order.length);
+    if (stage.length || rs.layout) {   // AI đã chọn chỗ đứng; người không có trong "stage" đứng tiếp bên phải
+      const rank = c => { const i = stage.indexOf(c); return i < 0 ? stage.length + order.indexOf(c) : i; };
+      const line = [...order].sort((a, b) => rank(a) - rank(b)), f = formation(rs.layout, line.length);
+      pos = order.map(c => f[line.indexOf(c)]);
+    }
     order.forEach((c, k) => {
       const m = c.m, ch = { id: uid(), file: m.custom ? m.custom.base : m.file, name: m.name, ...(m.custom ? { custom: { id: m.custom.id, dataPath: m.custom.dataPath, name: m.custom.name } } : {}),
         x: pos[k].x, z: pos[k].z, y: 0, rot: pos[k].rot, scale: 1, opacity: 1, rx: 0, rz: 0, sx: 1, sy: 1, sz: 1, lock: true, fixed: true, clips: [] };
       s.chars.push(ch); chOf.set(c, ch);
     });
     const heroCh = chOf.get(order[0]) || null;
+    const castList = [...cast.values()], idleOf = new Map(order.map(c => [chOf.get(c), idles[castList.indexOf(c) % idles.length]]));   // cùng vai → cùng kiểu thở ở mọi cảnh
 
     /* Dựng thời gian */
     const caption = String(rs.caption || '').trim();
@@ -287,6 +316,7 @@ export function normalize(raw, cat, ctx = {}) {
 
     /* Clip: đứng yên suốt cảnh, nhường chỗ cho cử chỉ rồi nối lại */
     for (const ch of s.chars) {
+      const idle = idleOf.get(ch);
       const g = (gest.get(ch.id) || []).sort((a, b) => a.start - b.start); let cur = 0; const dd = s.duration;
       const putIdle = (a, b) => { if (idle && b - a > .15) ch.clips.push({ id: uid(), clip: idle.id, start: r2(a), dur: r2(b - a), loop: true }); };
       for (const x of g) { if (x.start < cur) continue; putIdle(cur, x.start); ch.clips.push({ id: uid(), clip: x.an.id, start: r2(x.start), dur: r2(x.dur), loop: false }); cur = x.start + x.dur; }
