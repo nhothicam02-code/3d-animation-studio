@@ -2,7 +2,7 @@
  "id": "9sewxlmhm",
  "name": "bắt chuột (bản sao)",
  "created": 1797296958559,
- "updated": 1797322278762,
+ "updated": 1797322593808,
  "scenes": [
   {
    "id": "yy51ssjl8",
@@ -4541,7 +4541,7 @@
   {
    "id": "pe7cvvddm",
    "name": "Tấm phát hiện mất giỏ",
-   "duration": 24.5,
+   "duration": 24.47,
    "bg": "#171923",
    "cam": null,
    "chars": [
@@ -4572,7 +4572,7 @@
        "id": "jxyldnddm",
        "clip": "dung-tho-tay-tha",
        "start": 0,
-       "dur": 24.5,
+       "dur": 24.4667,
        "loop": true
       }
      ]
@@ -4662,7 +4662,7 @@
        "tin": 0,
        "tout": 0,
        "start": 5.633333333333334,
-       "dur": 8.1
+       "dur": 8.0667
       },
       {
        "id": "4cb1mqddm",
@@ -4682,7 +4682,7 @@
        "fxi": 1,
        "tin": 0,
        "tout": 0,
-       "start": 13.733333333333333,
+       "start": 13.7,
        "dur": 3.8
       },
       {
@@ -4703,7 +4703,7 @@
        "fxi": 1,
        "tin": 0,
        "tout": 0,
-       "start": 17.533333333333335,
+       "start": 17.5,
        "dur": 6.9667
       }
      ]
@@ -4758,7 +4758,7 @@
       {
        "id": "tx2hmjddm",
        "type": "tts",
-       "text": "Cám đã hứa trông giỏ giúp mình, sao em lại biến mất?",
+       "text": "Em đã hứa trông giỏ giúp mình, sao ẻm lại biến mất?",
        "lang": "vi",
        "ch": "082t0qddm",
        "voice": "edge:vi-VN-HoaiMyNeural",
@@ -4766,14 +4766,14 @@
        "rate": 1,
        "vol": 1,
        "start": 9.433333333333334,
-       "dur": 3.933333333333333,
-       "media": "aur795996",
+       "dur": 3.9,
+       "media": "urypurtty",
        "off": 0,
        "baked": {
         "rate": 1,
         "pitch": 1.5,
         "eng": "edge",
-        "text": "Cám đã hứa trông giỏ giúp mình, sao em lại biến mất?",
+        "text": "Em đã hứa trông giỏ giúp mình, sao ẻm lại biến mất?",
         "voice": "edge:vi-VN-HoaiMyNeural"
        }
       },
@@ -4787,7 +4787,7 @@
        "pitch": 1.5,
        "rate": 1,
        "vol": 1,
-       "start": 13.733333333333333,
+       "start": 13.7,
        "dur": 3.433333333333333,
        "media": "h5zih4jff",
        "off": 0,
@@ -4809,7 +4809,7 @@
        "pitch": 1.5,
        "rate": 1,
        "vol": 1,
-       "start": 17.533333333333335,
+       "start": 17.5,
        "dur": 3.8333333333333335,
        "media": "szrhvtk8a",
        "off": 0,
@@ -4956,14 +4956,14 @@
        "vol": 1,
        "who": "Sói xám cute",
        "font": "Be Vietnam Pro",
-       "text": "Cám đã hứa trông giỏ giúp mình, sao em lại biến mất?",
+       "text": "Em đã hứa trông giỏ giúp mình, sao ẻm lại biến mất?",
        "size": 36,
        "color": "#ffffff",
        "x": 50,
        "y": 88,
        "rot": 0,
        "opacity": 1,
-       "dur": 3.9333,
+       "dur": 3.9,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -5009,7 +5009,7 @@
        "sx": 1,
        "sy": 1,
        "lock": true,
-       "start": 13.733333333333333,
+       "start": 13.7,
        "bold": true,
        "italic": false,
        "bgc": "#000000a6",
@@ -5048,7 +5048,7 @@
        "sx": 1,
        "sy": 1,
        "lock": true,
-       "start": 17.533333333333335,
+       "start": 17.5,
        "bold": true,
        "italic": false,
        "bgc": "#000000a6",
@@ -5102,7 +5102,7 @@
        "mamp": 0.5,
        "blink": true,
        "start": 9.433333333333334,
-       "dur": 4.1667
+       "dur": 4.1333
       },
       {
        "id": "fs02xyddm",
@@ -5114,7 +5114,7 @@
        "rest": 0,
        "mamp": 0.5,
        "blink": true,
-       "start": 13.733333333333333,
+       "start": 13.7,
        "dur": 3.6667
       },
       {
@@ -5127,7 +5127,7 @@
        "rest": 0,
        "mamp": 0.5,
        "blink": true,
-       "start": 17.533333333333335,
+       "start": 17.5,
        "dur": 4.0333
       },
       {
@@ -5140,7 +5140,7 @@
        "rest": 0,
        "mamp": 0.5,
        "blink": true,
-       "start": 21.733333333333334,
+       "start": 21.7,
        "dur": 2.2
       }
      ]
@@ -5169,7 +5169,7 @@
   {
    "id": "8d3dxlddn",
    "name": "Bụt hiện ra hỏi chuyện",
-   "duration": 32.166666666666664,
+   "duration": 32.13,
    "bg": "#171923",
    "cam": null,
    "chars": [
@@ -5200,7 +5200,7 @@
        "id": "j5hszcddn",
        "clip": "dung-tho-chap-tay",
        "start": 0,
-       "dur": 32.0667,
+       "dur": 32.1333,
        "loop": true
       }
      ]
@@ -5232,7 +5232,7 @@
        "id": "l264juddn",
        "clip": "dung-tho-tay-tha",
        "start": 0,
-       "dur": 32.0667,
+       "dur": 32.1333,
        "loop": true
       }
      ]
@@ -5301,7 +5301,7 @@
        "tin": 0,
        "tout": 0,
        "start": 0,
-       "dur": 6.2667
+       "dur": 6.3333
       },
       {
        "id": "2urs04ddn",
@@ -5321,7 +5321,7 @@
        "fxi": 1,
        "tin": 0,
        "tout": 0,
-       "start": 6.266666666666667,
+       "start": 6.333333333333333,
        "dur": 4.6
       },
       {
@@ -5342,7 +5342,7 @@
        "fxi": 1,
        "tin": 0,
        "tout": 0,
-       "start": 10.866666666666667,
+       "start": 10.933333333333334,
        "dur": 4.4
       },
       {
@@ -5363,7 +5363,7 @@
        "fxi": 1,
        "tin": 0,
        "tout": 0,
-       "start": 15.266666666666667,
+       "start": 15.333333333333334,
        "dur": 4.7
       },
       {
@@ -5384,7 +5384,7 @@
        "fxi": 1,
        "tin": 0,
        "tout": 0,
-       "start": 19.966666666666665,
+       "start": 20.033333333333335,
        "dur": 4.4
       },
       {
@@ -5405,7 +5405,7 @@
        "fxi": 1,
        "tin": 0,
        "tout": 0,
-       "start": 24.366666666666667,
+       "start": 24.433333333333334,
        "dur": 4.6667
       },
       {
@@ -5426,7 +5426,7 @@
        "fxi": 1,
        "tin": 0,
        "tout": 0,
-       "start": 29.033333333333335,
+       "start": 29.1,
        "dur": 3.0333
       }
      ]
@@ -5437,7 +5437,7 @@
       {
        "id": "owyfjwddn",
        "type": "tts",
-       "text": "Hu hu, con đã vất vả bắt chuột mà chẳng còn gì cả!",
+       "text": "Hu hu, mình đã vất vả bắt chuột mà chẳng còn gì cả!",
        "lang": "vi",
        "ch": "21axpdddn",
        "voice": "edge:vi-VN-HoaiMyNeural",
@@ -5445,14 +5445,14 @@
        "rate": 1,
        "vol": 1,
        "start": 1.8,
-       "dur": 4.133333333333334,
-       "media": "25mob3ltw",
+       "dur": 4.2,
+       "media": "rj1mk9l6i",
        "off": 0,
        "baked": {
         "rate": 1,
         "pitch": 1.5,
         "eng": "edge",
-        "text": "Hu hu, con đã vất vả bắt chuột mà chẳng còn gì cả!",
+        "text": "Hu hu, mình đã vất vả bắt chuột mà chẳng còn gì cả!",
         "voice": "edge:vi-VN-HoaiMyNeural"
        }
       },
@@ -5466,7 +5466,7 @@
        "pitch": 0.85,
        "rate": 0.9,
        "vol": 1,
-       "start": 6.266666666666667,
+       "start": 6.333333333333333,
        "dur": 4.266666666666667,
        "media": "15ldjujzz",
        "off": 0,
@@ -5488,7 +5488,7 @@
        "pitch": 1.5,
        "rate": 1,
        "vol": 1,
-       "start": 10.866666666666667,
+       "start": 10.933333333333334,
        "dur": 4.033333333333333,
        "media": "7hue7wmub",
        "off": 0,
@@ -5510,7 +5510,7 @@
        "pitch": 0.85,
        "rate": 0.9,
        "vol": 1,
-       "start": 15.266666666666667,
+       "start": 15.333333333333334,
        "dur": 4.366666666666666,
        "media": "jyxhuwmmu",
        "off": 0,
@@ -5532,7 +5532,7 @@
        "pitch": 1.5,
        "rate": 1,
        "vol": 1,
-       "start": 19.966666666666665,
+       "start": 20.033333333333335,
        "dur": 4.066666666666666,
        "media": "h2mfn5nr5",
        "off": 0,
@@ -5554,7 +5554,7 @@
        "pitch": 0.85,
        "rate": 0.9,
        "vol": 1,
-       "start": 24.366666666666667,
+       "start": 24.433333333333334,
        "dur": 4.3,
        "media": "2ykp0fpdu",
        "off": 0,
@@ -5623,14 +5623,14 @@
        "vol": 1,
        "who": "Sói xám cute",
        "font": "Be Vietnam Pro",
-       "text": "Hu hu, con đã vất vả bắt chuột mà chẳng còn gì cả!",
+       "text": "Hu hu, mình đã vất vả bắt chuột mà chẳng còn gì cả!",
        "size": 36,
        "color": "#ffffff",
        "x": 50,
        "y": 88,
        "rot": 0,
        "opacity": 1,
-       "dur": 4.1333,
+       "dur": 4.2,
        "rx": 0,
        "ry": 0,
        "zi": 0,
@@ -5676,7 +5676,7 @@
        "sx": 1,
        "sy": 1,
        "lock": true,
-       "start": 6.266666666666667,
+       "start": 6.333333333333333,
        "bold": true,
        "italic": false,
        "bgc": "#000000a6",
@@ -5715,7 +5715,7 @@
        "sx": 1,
        "sy": 1,
        "lock": true,
-       "start": 10.866666666666667,
+       "start": 10.933333333333334,
        "bold": true,
        "italic": false,
        "bgc": "#000000a6",
@@ -5754,7 +5754,7 @@
        "sx": 1,
        "sy": 1,
        "lock": true,
-       "start": 15.266666666666667,
+       "start": 15.333333333333334,
        "bold": true,
        "italic": false,
        "bgc": "#000000a6",
@@ -5793,7 +5793,7 @@
        "sx": 1,
        "sy": 1,
        "lock": true,
-       "start": 19.966666666666665,
+       "start": 20.033333333333335,
        "bold": true,
        "italic": false,
        "bgc": "#000000a6",
@@ -5832,7 +5832,7 @@
        "sx": 1,
        "sy": 1,
        "lock": true,
-       "start": 24.366666666666667,
+       "start": 24.433333333333334,
        "bold": true,
        "italic": false,
        "bgc": "#000000a6",
@@ -5850,19 +5850,6 @@
      "id": "f4hkixddn",
      "items": [
       {
-       "id": "hdp29uddn",
-       "type": "expr",
-       "ch": "21axpdddn",
-       "expr": "ex-mxf0h8vgzqz",
-       "amt": 1,
-       "sync": true,
-       "rest": 0,
-       "mamp": 0.5,
-       "blink": true,
-       "start": 1.8,
-       "dur": 4.3333
-      },
-      {
        "id": "rpbfb1ddn",
        "type": "expr",
        "ch": "21axpdddn",
@@ -5872,7 +5859,7 @@
        "rest": 0,
        "mamp": 0.5,
        "blink": true,
-       "start": 10.866666666666667,
+       "start": 10.933333333333334,
        "dur": 4.2667
       },
       {
@@ -5885,7 +5872,7 @@
        "rest": 0,
        "mamp": 0.5,
        "blink": true,
-       "start": 19.966666666666665,
+       "start": 20.033333333333335,
        "dur": 4.2667
       },
       {
@@ -5898,8 +5885,21 @@
        "rest": 0,
        "mamp": 0.5,
        "blink": true,
-       "start": 29.033333333333335,
+       "start": 29.1,
        "dur": 2.2
+      },
+      {
+       "id": "1uxigmzmz",
+       "type": "expr",
+       "start": 0,
+       "ch": "21axpdddn",
+       "expr": "ex-mxf0hekis5b",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
       }
      ]
     },
@@ -5916,7 +5916,7 @@
        "rest": 0,
        "mamp": 0.5,
        "blink": true,
-       "start": 6.266666666666667,
+       "start": 6.333333333333333,
        "dur": 4.4667
       },
       {
@@ -5929,7 +5929,7 @@
        "rest": 0,
        "mamp": 0.5,
        "blink": true,
-       "start": 15.266666666666667,
+       "start": 15.333333333333334,
        "dur": 4.5667
       },
       {
@@ -5942,7 +5942,7 @@
        "rest": 0,
        "mamp": 0.5,
        "blink": true,
-       "start": 24.366666666666667,
+       "start": 24.433333333333334,
        "dur": 4.5
       }
      ]
