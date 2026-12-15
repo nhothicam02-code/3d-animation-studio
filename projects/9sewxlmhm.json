@@ -2,7 +2,7 @@
  "id": "9sewxlmhm",
  "name": "bắt chuột (bản sao)",
  "created": 1797296958559,
- "updated": 1797321640913,
+ "updated": 1797322278762,
  "scenes": [
   {
    "id": "yy51ssjl8",
@@ -4541,7 +4541,7 @@
   {
    "id": "pe7cvvddm",
    "name": "Tấm phát hiện mất giỏ",
-   "duration": 24.6,
+   "duration": 24.5,
    "bg": "#171923",
    "cam": null,
    "chars": [
@@ -4714,7 +4714,7 @@
       {
        "id": "j1ahjgddm",
        "type": "tts",
-       "text": "Ơ, chiếc giỏ chuột đầy của chị đâu mất rồi?",
+       "text": "Ủa, chiếc giỏ chuột đầy của mình đâu mất rồi?",
        "lang": "vi",
        "ch": "082t0qddm",
        "voice": "edge:vi-VN-HoaiMyNeural",
@@ -4723,20 +4723,20 @@
        "vol": 1,
        "start": 1.8,
        "dur": 3.5,
-       "media": "prpwveggl",
+       "media": "kb8ra7ex6",
        "off": 0,
        "baked": {
         "rate": 1,
         "pitch": 1.5,
         "eng": "edge",
-        "text": "Ơ, chiếc giỏ chuột đầy của chị đâu mất rồi?",
+        "text": "Ủa, chiếc giỏ chuột đầy của mình đâu mất rồi?",
         "voice": "edge:vi-VN-HoaiMyNeural"
        }
       },
       {
        "id": "xwpx69ddm",
        "type": "tts",
-       "text": "Chị đã để giỏ chuột ngay cạnh bờ ao mà!",
+       "text": "Mình đã để giỏ chuột ngay cạnh bờ ao mà!",
        "lang": "vi",
        "ch": "082t0qddm",
        "voice": "edge:vi-VN-HoaiMyNeural",
@@ -4745,20 +4745,20 @@
        "vol": 1,
        "start": 5.633333333333334,
        "dur": 3.433333333333333,
-       "media": "mu3q9ghbu",
+       "media": "m967dm61c",
        "off": 0,
        "baked": {
         "rate": 1,
         "pitch": 1.5,
         "eng": "edge",
-        "text": "Chị đã để giỏ chuột ngay cạnh bờ ao mà!",
+        "text": "Mình đã để giỏ chuột ngay cạnh bờ ao mà!",
         "voice": "edge:vi-VN-HoaiMyNeural"
        }
       },
       {
        "id": "tx2hmjddm",
        "type": "tts",
-       "text": "Em đã hứa trông giỏ giúp chị, sao em lại biến mất?",
+       "text": "Cám đã hứa trông giỏ giúp mình, sao em lại biến mất?",
        "lang": "vi",
        "ch": "082t0qddm",
        "voice": "edge:vi-VN-HoaiMyNeural",
@@ -4767,13 +4767,13 @@
        "vol": 1,
        "start": 9.433333333333334,
        "dur": 3.933333333333333,
-       "media": "xvo9s4il0",
+       "media": "aur795996",
        "off": 0,
        "baked": {
         "rate": 1,
         "pitch": 1.5,
         "eng": "edge",
-        "text": "Em đã hứa trông giỏ giúp chị, sao em lại biến mất?",
+        "text": "Cám đã hứa trông giỏ giúp mình, sao em lại biến mất?",
         "voice": "edge:vi-VN-HoaiMyNeural"
        }
       },
@@ -4878,7 +4878,7 @@
        "vol": 1,
        "who": "Sói xám cute",
        "font": "Be Vietnam Pro",
-       "text": "Ơ, chiếc giỏ chuột đầy của chị đâu mất rồi?",
+       "text": "Ủa, chiếc giỏ chuột đầy của mình đâu mất rồi?",
        "size": 36,
        "color": "#ffffff",
        "x": 50,
@@ -4917,7 +4917,7 @@
        "vol": 1,
        "who": "Sói xám cute",
        "font": "Be Vietnam Pro",
-       "text": "Chị đã để giỏ chuột ngay cạnh bờ ao mà!",
+       "text": "Mình đã để giỏ chuột ngay cạnh bờ ao mà!",
        "size": 36,
        "color": "#ffffff",
        "x": 50,
@@ -4956,7 +4956,7 @@
        "vol": 1,
        "who": "Sói xám cute",
        "font": "Be Vietnam Pro",
-       "text": "Em đã hứa trông giỏ giúp chị, sao em lại biến mất?",
+       "text": "Cám đã hứa trông giỏ giúp mình, sao em lại biến mất?",
        "size": 36,
        "color": "#ffffff",
        "x": 50,
@@ -4995,7 +4995,7 @@
        "vol": 1,
        "who": "Sói xám cute",
        "font": "Be Vietnam Pro",
-       "text": "Chắc em đã lấy trộm cả giỏ chuột của chị rồi!",
+       "text": "Chắc ẻm đã lấy trộm cả giỏ chuột của mình rồi!",
        "size": 36,
        "color": "#ffffff",
        "x": 50,
@@ -5108,7 +5108,7 @@
        "id": "fs02xyddm",
        "type": "expr",
        "ch": "082t0qddm",
-       "expr": "ex-mxf0gs9l0m7",
+       "expr": "ex-mxf0k94d5en",
        "amt": 1,
        "sync": true,
        "rest": 0,
@@ -5159,7 +5159,12 @@
    "bga": 135,
    "bgz": 100,
    "bgx": 0,
-   "bgy": 0
+   "bgy": 0,
+   "camk": {
+    "id": "dfyofyie8",
+    "name": "Camera",
+    "isCam": true
+   }
   },
   {
    "id": "8d3dxlddn",
@@ -5956,7 +5961,12 @@
    "bga": 135,
    "bgz": 100,
    "bgx": 0,
-   "bgy": 0
+   "bgy": 0,
+   "camk": {
+    "id": "lpylk721v",
+    "name": "Camera",
+    "isCam": true
+   }
   }
  ],
  "fmt": {
