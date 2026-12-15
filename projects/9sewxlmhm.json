@@ -2,7 +2,7 @@
  "id": "9sewxlmhm",
  "name": "bắt chuột (bản sao)",
  "created": 1797296958559,
- "updated": 1797319459897,
+ "updated": 1797320459531,
  "scenes": [
   {
    "id": "yy51ssjl8",
@@ -2423,7 +2423,7 @@
   {
    "id": "nuob0xddk",
    "name": "Tấm xuống ao gội lông",
-   "duration": 26.5,
+   "duration": 23.16667,
    "bg": "#171923",
    "cam": null,
    "chars": [
@@ -2436,10 +2436,10 @@
       "dataPath": "characters/custom/soi-xam-cute-mxf6k1cw.json",
       "name": "Sói xám cute"
      },
-     "x": 0.55,
-     "z": 3.95,
+     "x": 3.32,
+     "z": -0.51,
      "y": 0,
-     "rot": -124.1,
+     "rot": 56.7,
      "scale": 1,
      "opacity": 1,
      "rx": 0,
@@ -2448,13 +2448,42 @@
      "sy": 1,
      "sz": 1,
      "lock": true,
-     "fixed": true,
+     "fixed": false,
      "clips": [
       {
        "id": "nqjesqddl",
        "clip": "dung-tho-tay-tha",
+       "start": 2.8666666666666667,
+       "dur": 8.366666666666665,
+       "loop": true
+      },
+      {
+       "id": "iu3c7rfb1",
+       "clip": "dung-tho-tay-tha",
+       "start": 22,
+       "dur": 1.16667,
+       "loop": true,
+       "off": 8.366666666666665
+      },
+      {
+       "id": "btpmjhe2d",
+       "clip": "mot-tay-chi-phia-truoc-mxodo0eu",
        "start": 0,
-       "dur": 26.4333,
+       "dur": 3.1,
+       "loop": false
+      },
+      {
+       "id": "74swsqs7k",
+       "clip": "chay-bo-mxdfsj0y",
+       "start": 11.233333333333333,
+       "dur": 4.53,
+       "loop": true
+      },
+      {
+       "id": "3978ysbbz",
+       "clip": "nhun-nguoi-va-tho-mxod2ses",
+       "start": 19.266666666666666,
+       "dur": 3.2,
        "loop": true
       }
      ]
@@ -2486,7 +2515,22 @@
        "id": "t6247cddl",
        "clip": "dung-tho-don-trong-tam",
        "start": 0,
-       "dur": 26.4333,
+       "dur": 7.066666666666666,
+       "loop": true
+      },
+      {
+       "id": "qpd3ues6y",
+       "clip": "dung-tho-don-trong-tam",
+       "start": 9.8,
+       "dur": 13.36667,
+       "loop": true,
+       "off": 7.066666666666666
+      },
+      {
+       "id": "to2g9c9m1",
+       "clip": "nhun-nguoi-va-tho-mxod2ses",
+       "start": 7.066666666666666,
+       "dur": 3.2,
        "loop": true
       }
      ]
@@ -2555,7 +2599,7 @@
        "tin": 0,
        "tout": 0,
        "start": 0,
-       "dur": 6.5667
+       "dur": 7.0333
       },
       {
        "id": "tqaujuddl",
@@ -2575,28 +2619,36 @@
        "fxi": 1,
        "tin": 0,
        "tout": 0,
-       "start": 6.566666666666666,
+       "start": 7.033333333333333,
        "dur": 4.3667
       },
       {
        "id": "6tf765ddl",
        "type": "cam",
        "target": "9vc43cddk",
-       "shot": "close",
-       "fp": null,
-       "fa": null,
-       "ffov": 35,
+       "shot": "free",
+       "fp": [
+        0.33971,
+        1.63365,
+        4.31918
+       ],
+       "fa": [
+        3.36775,
+        1.12891,
+        -0.46407
+       ],
+       "ffov": 30,
        "yaw": 0,
        "hgt": 0,
        "pin": 0,
        "fov": 30,
-       "mv": "push",
+       "mv": "orbL",
        "mva": 0.45,
        "fxk": "none",
        "fxi": 1,
        "tin": 0,
        "tout": 0,
-       "start": 10.933333333333334,
+       "start": 11.4,
        "dur": 3.8333
       },
       {
@@ -2617,7 +2669,7 @@
        "fxi": 1,
        "tin": 0,
        "tout": 0,
-       "start": 14.766666666666667,
+       "start": 15.233333333333333,
        "dur": 4.0667
       },
       {
@@ -2638,29 +2690,8 @@
        "fxi": 1,
        "tin": 0,
        "tout": 0,
-       "start": 18.833333333333332,
-       "dur": 4.2
-      },
-      {
-       "id": "mzx28addl",
-       "type": "cam",
-       "target": "910xe0ddk",
-       "shot": "close",
-       "fp": null,
-       "fa": null,
-       "ffov": 35,
-       "yaw": 0,
-       "hgt": 0,
-       "pin": 0,
-       "fov": 30,
-       "mv": "push",
-       "mva": 0.45,
-       "fxk": "none",
-       "fxi": 1,
-       "tin": 0,
-       "tout": 0,
-       "start": 23.033333333333335,
-       "dur": 3.4
+       "start": 19.3,
+       "dur": 3.86667
       }
      ]
     },
@@ -2670,22 +2701,22 @@
       {
        "id": "k1hjzyddl",
        "type": "tts",
-       "text": "Em ơi, chị để giỏ chuột cạnh bờ ao, em trông giúp chị!",
+       "text": "Em ơi, chị để giỏ chuột cạnh bờ ao nè. Em ngồi chơi sẵn tiện trông giúp chị nha em",
        "lang": "vi",
        "ch": "9vc43cddk",
        "voice": "edge:vi-VN-HoaiMyNeural",
        "pitch": 1.5,
        "rate": 1,
        "vol": 1,
-       "start": 1.8,
-       "dur": 4.4,
-       "media": "c8yda2i84",
+       "start": 0,
+       "dur": 6.89,
+       "media": "7e2md7kds",
        "off": 0,
        "baked": {
         "rate": 1,
         "pitch": 1.5,
         "eng": "edge",
-        "text": "Em ơi, chị để giỏ chuột cạnh bờ ao, em trông giúp chị!",
+        "text": "Em ơi, chị để giỏ chuột cạnh bờ ao nè. Em ngồi chơi sẵn tiện trông giúp chị nha em",
         "voice": "edge:vi-VN-HoaiMyNeural"
        }
       },
@@ -2699,7 +2730,7 @@
        "pitch": 1.3,
        "rate": 1.05,
        "vol": 1,
-       "start": 6.566666666666666,
+       "start": 7.033333333333333,
        "dur": 4,
        "media": "qg2uxgyzt",
        "off": 0,
@@ -2721,7 +2752,7 @@
        "pitch": 1.5,
        "rate": 1,
        "vol": 1,
-       "start": 10.933333333333334,
+       "start": 11.4,
        "dur": 3.5,
        "media": "ad2ggg8gl",
        "off": 0,
@@ -2743,7 +2774,7 @@
        "pitch": 1.3,
        "rate": 1.05,
        "vol": 1,
-       "start": 14.766666666666667,
+       "start": 15.233333333333333,
        "dur": 3.7,
        "media": "f1fnh91tv",
        "off": 0,
@@ -2765,7 +2796,7 @@
        "pitch": 1.5,
        "rate": 1,
        "vol": 1,
-       "start": 18.833333333333332,
+       "start": 19.3,
        "dur": 3.8333333333333335,
        "media": "mmm9gr9n5",
        "off": 0,
@@ -2784,44 +2815,6 @@
      "subs": true,
      "items": [
       {
-       "id": "ipzj14ddl",
-       "type": "dlg",
-       "nm": true,
-       "anim": "fade",
-       "animd": 0.3,
-       "lang": "vi",
-       "voice": "",
-       "rate": 1,
-       "pitch": 1,
-       "vol": 1,
-       "who": "",
-       "font": "Be Vietnam Pro",
-       "text": "Bờ ao · Chị Tấm xuống nước",
-       "size": 30,
-       "color": "#ffffff",
-       "x": 50,
-       "y": 12,
-       "rot": 0,
-       "opacity": 1,
-       "dur": 1.7,
-       "rx": 0,
-       "ry": 0,
-       "zi": 0,
-       "sx": 1,
-       "sy": 1,
-       "lock": true,
-       "start": 0,
-       "bold": true,
-       "italic": false,
-       "bgc": "#000000a6",
-       "bdc": "",
-       "brad": 14,
-       "stk": "",
-       "stw": 0,
-       "hlm": "none",
-       "hlc": "#ffd54a"
-      },
-      {
        "id": "9dmbjjddl",
        "type": "dlg",
        "nm": false,
@@ -2834,21 +2827,21 @@
        "vol": 1,
        "who": "Sói xám cute",
        "font": "Be Vietnam Pro",
-       "text": "Em ơi, chị để giỏ chuột cạnh bờ ao, em trông giúp chị!",
+       "text": "Em ơi, chị để giỏ chuột cạnh bờ ao, em trông giúp chị nha em",
        "size": 36,
        "color": "#ffffff",
        "x": 50,
        "y": 88,
        "rot": 0,
        "opacity": 1,
-       "dur": 4.4,
+       "dur": 6.87,
        "rx": 0,
        "ry": 0,
        "zi": 0,
        "sx": 1,
        "sy": 1,
        "lock": true,
-       "start": 1.8,
+       "start": 0,
        "bold": true,
        "italic": false,
        "bgc": "#000000a6",
@@ -2887,7 +2880,7 @@
        "sx": 1,
        "sy": 1,
        "lock": true,
-       "start": 6.566666666666666,
+       "start": 7.033333333333333,
        "bold": true,
        "italic": false,
        "bgc": "#000000a6",
@@ -2926,7 +2919,7 @@
        "sx": 1,
        "sy": 1,
        "lock": true,
-       "start": 10.933333333333334,
+       "start": 11.4,
        "bold": true,
        "italic": false,
        "bgc": "#000000a6",
@@ -2965,7 +2958,7 @@
        "sx": 1,
        "sy": 1,
        "lock": true,
-       "start": 14.766666666666667,
+       "start": 15.233333333333333,
        "bold": true,
        "italic": false,
        "bgc": "#000000a6",
@@ -3004,7 +2997,7 @@
        "sx": 1,
        "sy": 1,
        "lock": true,
-       "start": 18.833333333333332,
+       "start": 19.3,
        "bold": true,
        "italic": false,
        "bgc": "#000000a6",
@@ -3025,14 +3018,14 @@
        "id": "go9cp7ddl",
        "type": "expr",
        "ch": "9vc43cddk",
-       "expr": "ex-mxf0f233nih",
+       "expr": "ex-mxf0fp4jpya",
        "amt": 1,
        "sync": true,
        "rest": 0,
        "mamp": 0.5,
        "blink": true,
-       "start": 1.8,
-       "dur": 4.6333
+       "start": 0,
+       "dur": 4.9
       },
       {
        "id": "2aihkuddl",
@@ -3044,7 +3037,7 @@
        "rest": 0,
        "mamp": 0.5,
        "blink": true,
-       "start": 10.933333333333334,
+       "start": 11.4,
        "dur": 3.7
       },
       {
@@ -3057,8 +3050,8 @@
        "rest": 0,
        "mamp": 0.5,
        "blink": true,
-       "start": 18.833333333333332,
-       "dur": 4.0333
+       "start": 19.3,
+       "dur": 3.86667
       }
      ]
     },
@@ -3075,7 +3068,7 @@
        "rest": 0,
        "mamp": 0.5,
        "blink": true,
-       "start": 6.566666666666666,
+       "start": 7.033333333333333,
        "dur": 4.2333
       },
       {
@@ -3088,21 +3081,8 @@
        "rest": 0,
        "mamp": 0.5,
        "blink": true,
-       "start": 14.766666666666667,
+       "start": 15.233333333333333,
        "dur": 3.9333
-      },
-      {
-       "id": "drmcl3ddl",
-       "type": "expr",
-       "ch": "910xe0ddk",
-       "expr": "ex-mxf1mskt6bp",
-       "amt": 1,
-       "sync": true,
-       "rest": 0,
-       "mamp": 0.5,
-       "blink": true,
-       "start": 23.033333333333335,
-       "dur": 2.2
       }
      ]
     }
