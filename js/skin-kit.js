@@ -34,7 +34,7 @@ export function restoreMouth(ctx, src, m) {
   ctx.clearRect(r.x, r.y, r.w, r.h); ctx.drawImage(src, r.x, r.y, r.w, r.h, r.x, r.y, r.w, r.h);
 }
 /** Vẽ miệng co lại lên ctx. src = ảnh ghép (nền + biểu cảm, miệng mở), base = ảnh nền (da, để lấp chỗ miệng bỏ trống), tmp = canvas đệm. */
-export function squashMouth(ctx, src, base, m, k, tmp, edge) {   // edge = true (mắt): vùng trống lấp bằng da kéo giãn từ mép trên / dưới vùng, KHÔNG lấy từ ảnh nền (nền đã có sẵn mắt mở → bị mắt chồng mắt)
+export function squashMouth(ctx, src, base, m, k, tmp, edge) {   // edge = true (mắt và miệng): vùng trống lấp bằng da kéo giãn từ mép trên / dưới vùng, KHÔNG lấy từ ảnh nền (nền đã có sẵn mắt mở → bị mắt chồng mắt)
   const W = src.width, H = src.height, r = mouthRect(m, W, H); if (r.w < 2 || r.h < 2) return;
   const a = clamp01(m.a ?? 0.4), mn = Math.min(1, Math.max(0.01, m.min ?? 0.06)), f = Math.min(0.45, Math.max(0, m.f ?? 0.18));
   const sc = mn + (1 - mn) * clamp01(k);
@@ -334,7 +334,7 @@ export function createSkinRuntime(model, cfg, skins) {
         sig = s; mreg = null; msig = -1; breg = null; besig = ''; bsig = -1;
       }
       else { if (mreg) restoreMouth(ctx, comp, mreg); if (breg) for (const r of breg) restoreMouth(ctx, comp, r); }   // chỉ đổi độ mở miệng / mắt → vẽ lại đúng vùng đó
-      if (want >= 0) { squashMouth(ctx, comp, bmps.get(skin.base), reg, want / MOUTH_LV, mcv); mreg = reg; } else mreg = null;
+      if (want >= 0) { squashMouth(ctx, comp, bmps.get(skin.base), reg, want / MOUTH_LV, mcv, true); mreg = reg; } else mreg = null;
       if (bwant >= 0) { for (const r of ereg) squashMouth(ctx, comp, bmps.get(skin.base), r, bwant / BLINK_LV, mcv, true); breg = ereg; besig = esig; } else { breg = null; besig = ''; }
       msig = want; bsig = bwant; touch();
     },
