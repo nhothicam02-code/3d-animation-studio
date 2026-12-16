@@ -1776,8 +1776,9 @@ function bVoice(key,voice,rate,pitch){let n=0;
   if((c?bKey(c):'')+'#'+langOf(it)!==key)continue;it.voice=voice;it.rate=rate;it.pitch=pitch;n++}
  return n}
 const BBG=['bg','bg2','bga','bgt','bgm','bgfit','bgz','bgx','bgy','floor'];
+const BPANO=['rot','exp','ibl','plock','pzoom','pbd','pgh','poff'];   /* thông số nền 360° (khớp envFields('pano') trong env-kit.js) */
 /* Các mục có thể chép sang cảnh khác (id ô tích, nhãn, mặc định). Luôn GIỮ NGUYÊN ở cảnh đích: nhân vật, chữ / tiêu đề, phụ đề, camera, giọng đọc, biểu cảm, hiệu ứng camera & màn hình. */
-const BSET=[['bBg','Nền (ảnh / video / 360° / màu / sàn)',1],['bEnv','Môi trường (địa điểm, cây cối, cỏ, đá… đã rải)',1],['bPr','Mô hình 3D và vật thể',1],['bLt','Ánh sáng',1],['bMd','Ảnh / video 2D đặt trong khung hình',1],['bFx','Hiệu ứng cảnh (không gồm hiệu ứng camera / màn hình)',1],['bAu','Âm thanh trên timeline (nhạc nền, môi trường, hiệu ứng)',0]];
+const BSET=[['bBg','Nền (ảnh / video / 360° kèm xoay, độ sáng, gắn sàn, thu phóng / màu / sàn)',1],['bEnv','Môi trường (địa điểm, cây cối, cỏ, đá… đã rải)',1],['bPr','Mô hình 3D và vật thể',1],['bLt','Ánh sáng',1],['bMd','Ảnh / video 2D đặt trong khung hình',1],['bFx','Hiệu ứng cảnh (không gồm hiệu ứng camera / màn hình)',1],['bAu','Âm thanh trên timeline (nhạc nền, môi trường, hiệu ứng)',0]];
 /* khối trên timeline thuộc mục nào: bg = nền màu · md = ảnh / video 2D · fx = hiệu ứng cảnh · aud = âm thanh; '' = không bao giờ chép (chữ, phụ đề, camera, giọng, biểu cảm, khối gắn nhân vật…) */
 const bTl=it=>{if(!it||it.ch||it.isCam)return'';const t=it.type;if(t==='bg')return'bg';if(t==='img'||t==='vid')return'md';if(t==='aud')return'aud';if(t==='fx'){const f=FX.FX[it.fx];return f&&!f.cam&&!f.screen?'fx':''}return''};
 function bScene(src,groups,o){let n=0;const clone=v=>v===undefined?undefined:JSON.parse(JSON.stringify(v)),srcD=+src.duration||0;
@@ -1785,6 +1786,8 @@ function bScene(src,groups,o){let n=0;const clone=v=>v===undefined?undefined:JSO
  for(const s of P.scenes){if(s===src||!groups.includes(bGroup(s.name)))continue;n++;
   if(o.bg)for(const k of BBG){if(src[k]===undefined)delete s[k];else s[k]=clone(src[k])}
   if(o.env){if(src.env===undefined)delete s.env;else s.env=clone(src.env)}
+  else if(o.bg){   /* thông số ảnh 360° nằm trong env của cảnh: tích “Nền” thì chép riêng các thông số này (không đụng bầu trời, cây cối, sương…) */
+   for(const k of BPANO){if(src.env&&src.env[k]!==undefined){(s.env||(s.env={preset:'sky'}))[k]=clone(src.env[k])}else if(s.env)delete s.env[k]}}
   const pm={};
   if(o.props)s.props=(clone(src.props)||[]).map(x=>{const c={...x,id:uid()};pm[x.id]=c.id;kfReid(c);return c});
   if(o.lights)s.lights=(clone(src.lights)||[]).map(x=>{const c={...x,id:uid()};kfReid(c);return c});

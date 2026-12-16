@@ -496,3 +496,6 @@ Kho tài nguyên → thanh trái → **🤖 Nhờ AI tạo ảnh** (hoặc mở 
 - Prompt có hai bản English / Tiếng Việt; nút “Tải .txt” khi sao chép bị cắt.
 
 File thay đổi: js/ai-image-kit.js (MỚI), library.html, tests/ai-image-kit.test.mjs (MỚI). Kiểm thử lõi (không cần trình duyệt): `node tests/ai-image-kit.test.mjs`.
+
+## Studio › Đổi cả bài › Chép bối cảnh: nền 360° kèm thông số
+Tích “Nền” giờ chép luôn thông số ảnh 360° của cảnh nguồn (xoay, độ sáng, ánh sáng phản chiếu, khoá nền, thu phóng, nền co giãn, độ cao máy chụp / gắn sàn, nâng hạ nền) sang cảnh đích; trước đây chỉ chép ảnh. Bầu cảnh, sương, cây cối… vẫn chỉ chép khi tích “Môi trường”. File thay đổi: studio.html.
