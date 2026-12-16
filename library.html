@@ -35,6 +35,16 @@ section{padding:22px;min-width:0}
 .status{padding:10px 12px;border-radius:9px;background:#151720;color:var(--muted);font-size:12px;line-height:1.5;margin-top:12px}.status.good{color:var(--green)}.status.bad{color:var(--red)}
 .up{display:grid;gap:6px;margin-top:10px;font-size:12px}.up div{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;background:#151720;border-radius:8px}.up span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hide{display:none!important}
+textarea{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px;outline:none;font:inherit;resize:vertical;line-height:1.45}textarea:focus{border-color:var(--accent)}
+.cat.aibtn{background:linear-gradient(135deg,#2f2750,#27304a);border:1px solid #4a3f86;color:#e6dfff}.cat.aibtn:hover{border-color:var(--accent)}
+.dialog.wide{width:min(1060px,100%)}.dialog h3{margin:16px 0 8px;font-size:14px}
+.seg{display:inline-flex;gap:6px;flex-wrap:wrap}.seg button{padding:7px 12px}.seg button.on{border-color:var(--accent);background:#2a2740;color:#e6dfff}
+.aigrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}.aigrid>div{min-width:0}
+.chk{display:flex!important;gap:8px;align-items:center;margin:10px 0 0;color:var(--text)}.chk input{width:auto}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+details.notes{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#151720}details.notes summary{cursor:pointer;font-weight:650}details.notes li{margin:6px 0;color:var(--muted);line-height:1.5}
+canvas.aiprev{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:repeating-conic-gradient(#1b1d27 0 25%,#232634 0 50%) 0 0/16px 16px;display:block;margin-top:10px}
+@media(max-width:800px){.aigrid{grid-template-columns:1fr}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:800px){main{grid-template-columns:1fr}#cats{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);max-height:210px}section{padding:14px}.hact .opt{display:none}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -59,6 +69,18 @@ section{padding:22px;min-width:0}
  <div class="up" id="upList"></div>
  <div class="row" style="justify-content:flex-end"><button data-close="upModal">Đóng</button><button class="primary" id="upGo">☁ Tải lên &amp; đồng bộ GitHub</button></div>
 </div></div>
+<div class="modal" id="aiModal"><div class="dialog wide">
+ <div class="dh"><h2>🤖 Nhờ AI tạo ảnh</h2><button class="quiet" data-close="aiModal">✕</button></div>
+ <div class="muted" style="margin-bottom:12px;line-height:1.5">Không cần API key: tạo prompt chuẩn → dán vào Claude / ChatGPT / Gemini / Dola… → tải ảnh về → kiểm tra &amp; đưa vào kho ở bước ③.</div>
+ <div class="row" style="margin-top:0"><div class="seg" id="aiTypes"></div><div class="seg" id="aiLang" style="margin-left:auto" title="Ngôn ngữ của prompt gửi cho AI. Tiếng Anh thường cho kết quả ổn định hơn."><button data-lang="en">Prompt English</button><button data-lang="vi">Prompt Tiếng Việt</button></div></div>
+ <div class="aigrid">
+  <div><h3>① Mô tả</h3><div id="aiForm"></div></div>
+  <div><h3>② Prompt gửi cho AI</h3><textarea id="aiPrompt" rows="18" readonly onfocus="this.select()"></textarea>
+   <div class="row"><button class="primary" id="aiCopy">📋 Sao chép prompt</button><button id="aiTxt" title="Tải prompt thành file .txt khi sao chép bị cắt vì quá dài">⬇ Tải .txt</button></div>
+   <div class="status" id="aiAttach"></div><details class="notes" id="aiNotes"></details></div>
+ </div>
+ <h3>③ Nhận ảnh AI vừa tạo → kiểm tra → đưa vào kho</h3><div id="aiStep3"></div>
+</div></div>
 <div class="modal" id="detail"><div class="dialog"><div class="dh"><h2 id="dTitle"></h2><button class="quiet" id="dClose">✕</button></div><div id="dBody"></div></div></div>
 
 <script type="module">
@@ -67,6 +89,7 @@ import * as M from './js/model-loader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import * as K from './js/character-kit.js';
 import * as P from './js/character-pack.js';
+import * as AI from './js/ai-image-kit.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -98,7 +121,7 @@ if (S.cat && !catOf(S.cat)) S.cat = '';
 function renderCats() {
   const n = id => allItems().filter(x => x.category === id).length;
   const btn = (id, label, icon, count) => '<button class="cat' + (S.cat === id ? ' active' : '') + '" data-cat="' + id + '"><span>' + icon + ' ' + esc(label) + '</span><b>' + count + '</b></button>';
-  $('cats').innerHTML = btn('', 'Tất cả', '📚', allItems().length) + '<div class="cg">Nhân vật</div>' + btn(CHAR_CAT.id, CHAR_CAT.label + ' (gốc + Custom)', CHAR_CAT.icon, n(CHAR_CAT.id)) + '<div class="cg">Skin nhân vật</div><a href="./skins.html" style="display:block;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text)">🎨 Skin &amp; biểu cảm →</a>' + '<div class="cg">Dự án</div>' + btn(PROJ_CAT.id, PROJ_CAT.label, PROJ_CAT.icon, n(PROJ_CAT.id)) + '<div class="cg">Nền &amp; âm thanh</div>' + MEDIA.map(c => btn(c.id, c.label, c.icon, n(c.id))).join('') +
+  $('cats').innerHTML = btn('', 'Tất cả', '📚', allItems().length) + '<div class="cg">Tạo bằng AI</div><button class="cat aibtn" data-ai="1" title="Tạo prompt cho ảnh thường, ảnh 360°, ảnh biểu cảm"><span>🤖 Nhờ AI tạo ảnh</span><b>3 loại</b></button><div class="cg">Nhân vật</div>' + btn(CHAR_CAT.id, CHAR_CAT.label + ' (gốc + Custom)', CHAR_CAT.icon, n(CHAR_CAT.id)) + '<div class="cg">Skin nhân vật</div><a href="./skins.html" style="display:block;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text)">🎨 Skin &amp; biểu cảm →</a>' + '<div class="cg">Dự án</div>' + btn(PROJ_CAT.id, PROJ_CAT.label, PROJ_CAT.icon, n(PROJ_CAT.id)) + '<div class="cg">Nền &amp; âm thanh</div>' + MEDIA.map(c => btn(c.id, c.label, c.icon, n(c.id))).join('') +
     '<div class="cg">Bối cảnh 3D</div>' + ENV.map(c => btn(c.id, c.label, c.icon, n(c.id))).join('') +
     '<div class="cg">Trang phục &amp; phụ kiện</div>' + WEAR.map(c => btn(c.id, c.label, c.icon, n(c.id))).join('');
 }
@@ -137,7 +160,7 @@ function render() {
   }
   $('pager').innerHTML = html;
 }
-$('cats').onclick = e => { const b = e.target.closest('[data-cat]'); if (!b) return; S.cat = b.dataset.cat; S.page = 1; history.replaceState(null, '', S.cat ? '?cat=' + S.cat : location.pathname); render(); };
+$('cats').onclick = e => { if (e.target.closest('[data-ai]')) return openAI(); const b = e.target.closest('[data-cat]'); if (!b) return; S.cat = b.dataset.cat; S.page = 1; history.replaceState(null, '', S.cat ? '?cat=' + S.cat : location.pathname); render(); };
 $('pager').onclick = e => { const b = e.target.closest('[data-pg]'); if (!b || b.disabled) return; S.page = +b.dataset.pg; render(); scrollTo({top: 0, behavior: 'smooth'}); };
 $('q').oninput = e => { S.q = e.target.value; S.page = 1; render(); };
 $('sort').onchange = e => { S.sort = e.target.value; S.page = 1; render(); };
@@ -562,6 +585,173 @@ async function loadChars() {
     S.chars = out; render();
   } catch (e) { console.warn('Không nạp được danh sách nhân vật:', e); }
 }
+
+/* ---------------- Nhờ AI tạo ảnh (js/ai-image-kit.js) ---------------- */
+const A = {type: 'pano', lang: 'en', src: null, res: null,
+  f: {style: '', purpose: 'scene', desc: '', aspect: '16:9', stage: true, bg: '', place: 'indoor', scene: '', front: '', right: '', back: '', left: '', cam: 1.5, stageW: 4, stageD: 2, clear: 5, atlas: 1, ebg: '', extra: ''}};
+const inp = (n, ph, type = 'text', x = '') => '<input data-f="' + n + '" type="' + type + '" value="' + esc(A.f[n]) + '" placeholder="' + esc(ph || '') + '" ' + x + '>';
+const tarea = (n, rows, ph) => '<textarea data-f="' + n + '" rows="' + rows + '" placeholder="' + esc(ph || '') + '">' + esc(A.f[n]) + '</textarea>';
+const sel = (n, opts) => '<select data-f="' + n + '">' + opts.map(o => '<option value="' + esc(o[0]) + '"' + (String(A.f[n]) === String(o[0]) ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join('') + '</select>';
+const chk = (n, label) => '<label class="chk"><input type="checkbox" data-f="' + n + '"' + (A.f[n] ? ' checked' : '') + '> ' + label + '</label>';
+const lab = (t, h) => '<label style="margin-top:12px">' + t + '</label>' + h;
+const canvasBlob = (c, type, q) => new Promise(r => c.toBlob(r, type, q));
+const styleField = () => lab('Phong cách (để trống = mặc định)', inp('style', AI.DEFAULTS.style[A.lang]));
+
+function aiForm() {
+  const f = A.f; let h = '';
+  if (A.type === 'normal') {
+    h = lab('Loại ảnh', sel('purpose', [['scene', 'Cảnh nền 2D (đặt nhân vật lên trên)'], ['object', 'Đồ vật rời, nền trơn (để xóa nền)']])) +
+      lab(f.purpose === 'object' ? 'Đồ vật' : 'Mô tả cảnh', tarea('desc', 3, f.purpose === 'object' ? 'VD: cái ba lô học sinh màu xanh' : 'VD: sân trường buổi sáng, có cây phượng và ghế đá')) +
+      lab('Tỉ lệ khung', sel('aspect', AI.ASPECTS)) + (f.purpose === 'object' ? lab('Màu nền trơn', inp('bg', 'VD: white / #00ff00')) : chk('stage', 'Chừa khu sàn phẳng cho nhân vật đứng + mốc tỉ lệ người')) + styleField();
+  } else if (A.type === 'pano') {
+    h = lab('Địa điểm', sel('place', [['indoor', 'Trong nhà (có trần)'], ['outdoor', 'Ngoài trời (có bầu trời)']])) +
+      lab('Mô tả cảnh', tarea('scene', 3, 'VD: lớp học có cửa sổ lớn, bảng đen, bàn ghế xếp sát tường')) +
+      lab('Mỗi hướng 1–3 vật (tùy chọn)', '<div class="nums" style="grid-template-columns:repeat(2,minmax(0,1fr))">' + inp('front', 'Trước (giữa ảnh, ở xa)') + inp('right', 'Bên phải') + inp('back', 'Phía sau (hai mép ảnh)') + inp('left', 'Bên trái') + '</div>') +
+      lab('Số đo (m)', '<div class="nums">' + ['cam:Cao máy', 'stageW:Rộng khu đứng', 'stageD:Cách máy', 'clear:Chừa quanh'].map(s => { const [n, t] = s.split(':'); return '<div><label style="font-size:11px">' + t + '</label>' + inp(n, '', 'number', 'step="0.1" min="0.5"') + '</div>'; }).join('') + '</div>') + styleField();
+  } else {
+    h = lab('Atlas', sel('atlas', AI.ATLAS_TITLES.map((t, i) => [i + 1, 'Atlas 0' + (i + 1) + ' — ' + t[0] + ' (biểu cảm ' + (i * 9 + 1) + '–' + (i * 9 + 9) + ')']))) +
+      lab('Màu nền = màu da (hex, tùy chọn)', '<div class="row" style="margin:0"><input type="color" id="aiPick" value="' + (/^#[0-9a-f]{6}$/i.test(f.ebg) ? f.ebg : '#f5d0b5') + '" style="width:56px;padding:2px;height:40px">' + inp('ebg', 'VD: #f5d0b5 — để trống = lấy theo ảnh gốc').replace('<input', '<input style="flex:1;width:auto"') + '</div>') +
+      lab('Ghi chú thêm (tùy chọn)', tarea('extra', 2, 'VD: mắt to, mi dài, má hồng nhạt'));
+  }
+  $('aiForm').innerHTML = h;
+}
+function aiOpts() {
+  const f = A.f, o = {lang: A.lang, style: f.style};
+  if (A.type === 'normal') Object.assign(o, {purpose: f.purpose, desc: f.desc, aspect: f.aspect, stage: f.stage, bg: f.bg});
+  else if (A.type === 'pano') Object.assign(o, {place: f.place, scene: f.scene, front: f.front, right: f.right, back: f.back, left: f.left, cam: f.cam, stageW: f.stageW, stageD: f.stageD, clear: f.clear});
+  else Object.assign(o, {atlas: f.atlas, bg: f.ebg, extra: f.extra});
+  return o;
+}
+function aiRefresh() {
+  $('aiPrompt').value = AI.build(A.type, aiOpts());
+  const n = +A.f.atlas;
+  $('aiAttach').innerHTML = '<b>Đính kèm khi gửi:</b> ' + ({normal: 'không cần ảnh (có thể đính kèm ảnh tham khảo phong cách nếu muốn).', pano: 'không cần ảnh. Chọn tỉ lệ khung <b>rộng nhất</b> có thể (2:1 hoặc 21:9) và độ phân giải cao nhất.',
+    expr: 'ảnh khuôn mặt gốc của nhân vật' + (n > 1 ? ' <b>+ Atlas 01 đã ưng ý</b> (để giữ y nguyên tọa độ). Chọn khung <b>vuông 1:1</b>.' : '. Chọn khung <b>vuông 1:1</b>. Làm Atlas 01 trước, rồi tới 02–04.')})[A.type];
+  $('aiNotes').innerHTML = '<summary>💡 Vì sao prompt viết như vậy</summary><ul style="margin:6px 0 0;padding-left:18px">' + AI.NOTES[A.type].map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>';
+}
+function aiSeg() {
+  $('aiTypes').innerHTML = AI.TYPES.map(t => '<button data-type="' + t.id + '" class="' + (A.type === t.id ? 'on' : '') + '">' + t.icon + ' ' + esc(t.label) + '</button>').join('');
+  $('aiLang').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.lang === A.lang));
+}
+function openAI(type) {
+  if (AI.TYPES.some(t => t.id === type)) A.type = type;
+  aiSeg(); aiForm(); aiRefresh(); aiStep3(); $('aiModal').classList.add('open');
+}
+$('aiTypes').onclick = e => { const b = e.target.closest('[data-type]'); if (!b || b.dataset.type === A.type) return; A.type = b.dataset.type; A.src = A.res = null; aiSeg(); aiForm(); aiRefresh(); aiStep3(); };
+$('aiLang').onclick = e => { const b = e.target.closest('[data-lang]'); if (!b) return; A.lang = b.dataset.lang; aiSeg(); aiForm(); aiRefresh(); };
+const aiField = e => {
+  const el = e.target.closest('[data-f]'); if (!el) return;
+  const n = el.dataset.f; A.f[n] = el.type === 'checkbox' ? el.checked : el.value;
+  if (e.type === 'change' && (n === 'purpose' || n === 'ebg')) { aiForm(); }
+  if (n === 'ebg') { const p = $('aiPick'); if (p && /^#[0-9a-f]{6}$/i.test(el.value)) p.value = el.value; }
+  aiRefresh(); if (A.type === 'pano' && A.res && ['cam', 'stageW', 'stageD'].includes(n)) paintPano();
+};
+$('aiForm').addEventListener('input', e => { if (e.target.id === 'aiPick') { A.f.ebg = e.target.value; const t = $('aiForm').querySelector('[data-f=ebg]'); if (t) t.value = e.target.value; aiRefresh(); return; } aiField(e); });
+$('aiForm').addEventListener('change', e => { if (e.target.id !== 'aiPick') aiField(e); });
+$('aiCopy').onclick = async () => {
+  const t = $('aiPrompt').value; let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true; } catch { $('aiPrompt').select(); try { ok = document.execCommand('copy'); } catch { } }
+  $('aiCopy').textContent = ok ? '✓ Đã sao chép (' + t.length.toLocaleString('vi-VN') + ' ký tự)' : 'Chọn hết ô prompt rồi copy thủ công';
+  setTimeout(() => { $('aiCopy').textContent = '📋 Sao chép prompt'; }, 2500);
+};
+$('aiTxt').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([$('aiPrompt').value], {type: 'text/plain;charset=utf-8'})); a.download = 'prompt-' + A.type + (A.type === 'expr' ? '-atlas' + A.f.atlas : '') + '.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+
+/* Bước ③: nhận ảnh, kiểm tra, đưa vào kho */
+function aiStep3() {
+  const lbl = {normal: 'Chọn ảnh AI vừa tạo', pano: 'Chọn ảnh 360° AI vừa tạo (PNG / JPG / WebP)', expr: 'Chọn ảnh atlas biểu cảm AI vừa tạo'}[A.type];
+  $('aiStep3').innerHTML = '<div class="row" style="margin-top:0"><div class="f"><label>' + lbl + '</label><input type="file" id="aiFile" accept="image/*"></div></div><div id="aiRes"></div>';
+  $('aiFile').onchange = e => aiLoad(e.target.files[0]);
+}
+async function aiLoad(file) {
+  if (!file) return;
+  $('aiRes').innerHTML = '<div class="status">Đang đọc ảnh…</div>';
+  try {
+    const bmp = await createImageBitmap(file), c = document.createElement('canvas'); c.width = bmp.width; c.height = bmp.height; c.getContext('2d').drawImage(bmp, 0, 0); if (bmp.close) bmp.close();
+    A.src = {canvas: c, file, name: file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim() || 'Ảnh AI'}; A.res = null; aiResult();
+  } catch (e) { $('aiRes').innerHTML = '<div class="status bad">Không đọc được ảnh: ' + esc(e.message) + '</div>'; }
+}
+function paintPrev(c) {
+  const p = $('aiPrev'), k = Math.min(1, 1500 / c.width); p.width = Math.round(c.width * k); p.height = Math.round(c.height * k);
+  const x = p.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, p.width, p.height); return p;
+}
+function aiResult() {
+  const s = A.src, c = s.canvas, r = c.width / c.height, ratioTxt = r.toFixed(2) + ':1';
+  const nameRow = (n, def) => '<div class="row"><div class="f"><label>Tên hiển thị</label><input id="aiName" maxlength="80" value="' + esc(def) + '"></div></div>';
+  const upRow = (extra = '') => '<div class="row" style="justify-content:flex-end">' + extra + '<button class="primary" id="aiUp">☁ Tải lên Ảnh nền (GitHub)</button></div><div class="status" id="aiUpStatus">Ảnh được lưu vào mục “Ảnh nền” của kho và hiện trong Studio.</div>';
+  if (A.type === 'normal') {
+    $('aiRes').innerHTML = '<div class="status" id="aiInfo">' + c.width + '×' + c.height + ' (' + ratioTxt + ')</div><canvas id="aiPrev" class="aiprev"></canvas>' + nameRow(0, s.name) + upRow();
+    paintPrev(c); $('aiUp').onclick = () => aiUpload(s.file, '', {});
+  } else if (A.type === 'pano') {
+    const auto = Math.abs(r - 2) < 0.01 ? 'none' : 'stretch';
+    $('aiRes').innerHTML = '<div class="row" style="margin-top:0;align-items:flex-end"><div class="f"><label>Đưa về tỉ lệ 2:1</label><select id="aiFit"><option value="none">Giữ nguyên (đã 2:1)</option><option value="stretch">Kéo giãn ngang (giữ trọn nội dung)</option><option value="crop">Cắt bớt trên / dưới</option></select></div>' +
+      '<div class="f"><label>Làm mượt mép nối trái–phải (% bề ngang, 0 = tắt)</label><input id="aiBlend" type="number" min="0" max="20" step="1" value="8"></div>' +
+      '<label class="chk" style="margin-bottom:10px"><input type="checkbox" id="aiPoles" checked> Làm phẳng đỉnh / đáy</label><button class="primary" id="aiRun">⚙ Chuẩn hóa</button></div>' +
+      '<div class="row"><label class="chk" style="margin:0"><input type="checkbox" id="aiSeam"> Xem chỗ nối (dịch nửa vòng, vạch trắng = đường nối)</label><label class="chk" style="margin:0"><input type="checkbox" id="aiStage" checked> Khung vùng nhân vật đứng (đỏ) — phải trống trơn</label></div>' +
+      '<div class="status" id="aiInfo"></div><canvas id="aiPrev" class="aiprev"></canvas>' + nameRow(0, s.name + ' (360°)') +
+      upRow('<button id="aiDl">⬇ Tải ảnh đã chuẩn hóa</button>');
+    $('aiFit').value = auto; $('aiRun').onclick = aiProcess; $('aiSeam').onchange = $('aiStage').onchange = paintPano;
+    $('aiDl').onclick = async () => { if (!A.res) return; const b = await canvasBlob(A.res.canvas, 'image/png'), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = K.slug($('aiName').value || s.name) + '-360.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+    $('aiUp').onclick = () => { if (!A.res) return; aiUpload(A.res.canvas, '360', {tag: '360'}); };
+    aiProcess();
+  } else {
+    $('aiRes').innerHTML = '<div class="status ' + (Math.abs(r - 1) > 0.06 ? 'bad' : 'good') + '" id="aiInfo">' + c.width + '×' + c.height + ' (' + ratioTxt + ') — ' + (Math.abs(r - 1) > 0.06 ? '⚠ không vuông: lưới 3 × 3 sẽ lệch ô. Hãy yêu cầu AI tạo lại khung 1:1 hoặc cắt vuông trước khi nhập.' : '✓ vuông, hợp lưới 3 × 3.') + '</div>' +
+      '<label class="chk"><input type="checkbox" id="aiGrid" checked> Phủ lưới 3 × 3 để kiểm tra: mỗi khuôn mặt phải nằm gọn trong ô, không chạm vạch</label><canvas id="aiPrev" class="aiprev"></canvas>' +
+      '<div class="row" style="justify-content:flex-end"><a href="./skins.html"><button class="primary" type="button">🎨 Mở Skin &amp; biểu cảm để nhập ảnh này →</button></a></div>' +
+      '<div class="status">Ở trang Skin &amp; biểu cảm: chọn skin → “Nhập ảnh gộp” → chọn lại file này (lưới 3 × 3, tên biểu cảm tự điền theo bộ 36). Các Atlas cùng cỡ dùng chung phép căn nên chỉ căn một lần.</div>';
+    const draw = () => { paintPrev(c); if ($('aiGrid').checked) AI.drawGrid($('aiPrev')); }; $('aiGrid').onchange = draw; draw();
+  }
+}
+function aiProcess() {
+  const s = A.src; if (!s) return;
+  const fit = $('aiFit').value, b = Math.max(0, Math.min(20, +$('aiBlend').value || 0)) / 100;
+  A.res = AI.process360(s.canvas, {fit: fit === 'none' ? false : fit, blend: b, poles: $('aiPoles').checked ? 0.04 : 0});
+  const r = A.res, W = r.canvas.width, H = r.canvas.height, v = {ok: '✓ liền mạch', warn: '⚠ hơi lệch', bad: '✗ lộ đường nối'};
+  const bad = r.ratio < 1.5 || r.ratio > 2.6, cls = r.after.verdict === 'ok' && !bad ? 'good' : r.after.verdict === 'bad' ? 'bad' : '';
+  $('aiInfo').className = 'status ' + cls;
+  $('aiInfo').textContent = 'Gốc ' + s.canvas.width + '×' + s.canvas.height + ' (' + r.ratio.toFixed(2) + ':1) → ' + W + '×' + H + '. Mép nối: ' + r.before.ratio.toFixed(1) + '× → ' + r.after.ratio.toFixed(1) + '× (' + v[r.after.verdict] + '; 1× = như hai cột liền kề).' +
+    (bad ? ' ⚠ Ảnh gốc không giống toàn cảnh (tỉ lệ ' + r.ratio.toFixed(2) + ':1) nên kéo về 2:1 sẽ méo — nên yêu cầu AI tạo khung 2:1 / 21:9.' : '') +
+    (r.after.verdict !== 'ok' ? ' Nếu vật thể bị cắt đôi ở mép thì làm mượt không cứu được: hãy tạo lại.' : '');
+  paintPano();
+}
+function paintPano() {
+  if (!A.res) return;
+  const seam = $('aiSeam').checked, c = seam ? AI.rollHalf(A.res.canvas) : A.res.canvas, p = paintPrev(c), x = p.getContext('2d');
+  if (seam) { x.save(); x.strokeStyle = '#fff'; x.setLineDash([8, 6]); x.lineWidth = 2; x.beginPath(); x.moveTo(p.width / 2, 0); x.lineTo(p.width / 2, p.height); x.stroke(); x.restore(); }
+  else if ($('aiStage').checked) AI.drawStage(p, +A.f.cam || AI.DEFAULTS.cam, +A.f.stageW || AI.DEFAULTS.stageW, +A.f.stageD || AI.DEFAULTS.stageD);
+}
+/** Đưa một File / canvas vào danh mục “Ảnh nền” của kho (cùng cách với nút Thêm item). */
+async function addMediaItem(file, c, name, extra) {
+  const ext = (file.name.split('.').pop() || 'png').toLowerCase(), th = await makeThumb(c, file), base = file.name.replace(/\.[^.]+$/, '');
+  const id = K.slug(base) + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  const path = 'library/assets/' + c.id + '/' + id + '.' + ext, tp = 'library/thumbnails/assets/' + id + '.' + (th.data.startsWith('data:image/jpeg') ? 'jpg' : 'png');
+  await K.ghPutBytes(path, new Uint8Array(await file.arrayBuffer()), 'Add library item ' + name);
+  await K.ghPutDataUrl(tp, th.data, 'Add library thumbnail ' + name);
+  S.pending.push({id, name, category: c.id, kind: c.kind, ext, size: file.size, path, thumbPath: tp, thumbnail: './' + tp, ...extra, createdAt: new Date().toISOString()});
+  S.fresh.set(id, {thumb: th.data, blob: URL.createObjectURL(file)});
+  await flushIndex();
+}
+async function aiUpload(src, tag, extra) {
+  const st = $('aiUpStatus'), btn = $('aiUp');
+  if (!K.auth().token) { say(st, 'Chưa có GitHub token — nhập ở Thư viện → ⚙ Cài đặt (index.html) trước khi tải lên.', 'bad'); return; }
+  btn.disabled = true;
+  try {
+    let file = src;
+    const name = ($('aiName').value.trim() || 'Ảnh AI').slice(0, 80);
+    if (!(src instanceof File)) {
+      say(st, 'Đang mã hóa ảnh…');
+      let blob = await canvasBlob(src, 'image/png'), ext = 'png';
+      if (blob.size > 40 * 1048576) { blob = await canvasBlob(src, 'image/jpeg', .93); ext = 'jpg'; }
+      file = new File([blob], K.slug(name) + '.' + ext, {type: blob.type});
+    }
+    if (file.size > MAX_BYTES) throw Error('ảnh quá lớn (' + fmtSize(file.size) + ' > 90 MB)');
+    say(st, 'Đang tải lên GitHub (' + fmtSize(file.size) + ')…');
+    await addMediaItem(file, catOf('bgimage'), name, extra);
+    S.cat = 'bgimage'; S.page = 1; render();
+    say(st, '✓ Đã vào “Ảnh nền”. ' + (tag === '360' ? 'Trong Studio: Nền → 🌐 Ảnh 360° → Thư viện GitHub; đặt “độ cao máy chụp” = ' + (+A.f.cam || 1.5) + ' để gắn sàn ảnh vào sàn nhân vật.' : 'Trong Studio: Nền → Ảnh → Thư viện GitHub.'), 'good');
+  } catch (e) { say(st, 'Chưa tải lên được: ' + e.message, 'bad'); }
+  btn.disabled = false;
+}
+if (new URLSearchParams(location.search).get('ai')) setTimeout(() => openAI(new URLSearchParams(location.search).get('ai')), 0);
 
 /* ---------------- Khởi động ---------------- */
 (async function init() {

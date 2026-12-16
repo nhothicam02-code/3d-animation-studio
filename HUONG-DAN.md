@@ -487,3 +487,12 @@ Cách dùng: thấy cảnh báo nào thì dán nguyên dòng đó cho AI kèm JS
 - Đã thêm `</div>` đúng chỗ. Test mới `tests/index-structure.test.mjs` kiểm bốn lớp phủ (settingsModal, importModal, detailModal, cmOv) phải nằm ngang hàng nhau, không lọt vào nhau.
 - Đã tăng số phiên bản import (`action-kit.js?v=ak3`, `clip-maker.js?v=cm7`) trong `index.html` và `studio.html` để trình duyệt không dùng bản cũ trong cache. Nếu `js/script-kit.js` của bạn cũng import `action-kit.js?v=ak2` thì đổi thành `?v=ak3` cho prompt của Studio dùng bản mới.
 
+
+## Nhờ AI tạo ảnh (Kho tài nguyên)
+Kho tài nguyên → thanh trái → **🤖 Nhờ AI tạo ảnh** (hoặc mở `library.html?ai=pano`, `?ai=normal`, `?ai=expr`). Không cần API key: tạo prompt chuẩn → dán vào Claude / ChatGPT / Gemini / Dola… → tải ảnh về → kiểm tra rồi đưa vào kho.
+- **🖼️ Ảnh thường**: cảnh nền 2D (có khu sàn phẳng cho nhân vật đứng + mốc tỉ lệ người: cửa ~2 m, bàn ~0,75 m → nhân vật đưa vào không quá to, không lún / lơ lửng) hoặc đồ vật rời nền trơn.
+- **🌐 Ảnh 360° chuẩn**: prompt equirectangular 2:1, máy cao 1,5 m, khu đứng 4 × 4 m cách máy 2 m, mỗi hướng 1–3 vật. Số mét được quy ra % vị trí trên ảnh bằng phép chiếu thật (vd. 38–63% ngang, 58–70% dọc). Bước ③: ép về 2:1, làm mượt mép nối trái–phải (đo độ lệch mép trước / sau), làm phẳng đỉnh / đáy, xem chỗ nối (dịch nửa vòng) và khung vùng nhân vật đứng (đỏ, phải trống) rồi tải lên mục **Ảnh nền** (tên thêm “(360°)”). Trong Studio: Nền → 🌐 Ảnh 360° → Thư viện GitHub; “độ cao máy chụp” = số mét đã nhập.
+- **🙂 Ảnh biểu cảm (36)**: 4 prompt Atlas (9 biểu cảm / atlas, lưới 3 × 3, tên khớp bộ 36 trong Skin & biểu cảm), mỗi biểu cảm có công thức mắt – mày – miệng riêng. Atlas 02–04: đính kèm cả ảnh gốc lẫn Atlas 01 để giữ tọa độ. Có ô chọn màu nền (màu da). Ảnh nhận về được phủ lưới 3 × 3 để kiểm tra, rồi nhập ở trang Skin & biểu cảm.
+- Prompt có hai bản English / Tiếng Việt; nút “Tải .txt” khi sao chép bị cắt.
+
+File thay đổi: js/ai-image-kit.js (MỚI), library.html, tests/ai-image-kit.test.mjs (MỚI). Kiểm thử lõi (không cần trình duyệt): `node tests/ai-image-kit.test.mjs`.
