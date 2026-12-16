@@ -105,7 +105,7 @@ function meDraw() {
   ctx.clearRect(0, 0, W, H); ctx.drawImage(ME.base, 0, 0, W, H); ctx.drawImage(ME.ex, 0, 0, W, H);
   if (m && ME.k < 0.995) {   // xem thử: ảnh ghép (miệng mở) làm nguồn, vẽ lại vùng miệng đã co
     const src = document.createElement('canvas'); src.width = W; src.height = H; const sx = src.getContext('2d'); sx.drawImage(ME.base, 0, 0, W, H); sx.drawImage(ME.ex, 0, 0, W, H);
-    SK.squashMouth(ctx, src, ME.base, m, ME.k, ME.tmp, St.mk !== 'mouth');
+    SK.squashMouth(ctx, src, ME.base, m, ME.k, ME.tmp, true);
     if (ME.other) SK.squashMouth(ctx, src, ME.base, ME.other, ME.k, ME.tmp, true);   // xem thử cả mắt còn lại (đã lưu) co cùng lúc
   }
   if (ME.other) {   // mắt còn lại: khung xám nét đứt, chỉ để đối chiếu
@@ -241,7 +241,7 @@ function beDraw() {
   ctx.clearRect(0, 0, W, H); ctx.drawImage(BE.base, 0, 0, W, H); ctx.drawImage(x, 0, 0, W, H);
   if (m && BE.k < 0.995) {   // xem thử: vẽ lại vùng đã co từ ảnh ghép (miệng / mắt mở)
     const src = document.createElement('canvas'); src.width = W; src.height = H; const sx = src.getContext('2d'); sx.drawImage(BE.base, 0, 0, W, H); sx.drawImage(x, 0, 0, W, H);
-    SK.squashMouth(ctx, src, BE.base, m, BE.k, BE.tmp, kd !== 'mouth');
+    SK.squashMouth(ctx, src, BE.base, m, BE.k, BE.tmp, true);
     if (om) SK.squashMouth(ctx, src, BE.base, om, BE.k, BE.tmp, true);
   }
   const lw = Math.max(2, W / 400); beOutline(ctx, W, H, e, lw, true);   // khung cả miệng + hai mắt của biểu cảm này
