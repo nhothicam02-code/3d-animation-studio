@@ -89,6 +89,7 @@ function clips(list,r,tt){for(const m of list)if(tt>=m.start&&tt<m.start+m.dur){
 export function run(s,tt,R,place){const on=new Map(),mm=new Map();
  for(const tr of s.tracks)for(const it of tr.items)if(it.type==='mot'){if(!mm.has(it.ch))mm.set(it.ch,[]);mm.get(it.ch).push(it)}else if(it.type==='att'&&tt>=it.start&&tt<it.start+it.dur&&it.ch!==it.target&&R[it.ch]&&R[it.target])on.set(it.target,it);
  const objs=[...s.chars,...(s.props||[])];
+ for(const o of objs){const a=o.stick;if(a&&a.on&&!on.has(o.id)&&a.host!==o.id&&R[o.id]&&R[a.host])on.set(o.id,{...a,ch:a.host,target:o.id,start:0,dur:s.duration})}
  for(const o of objs){const r=R[o.id];if(r&&(r.att||r.mot||mm.has(o.id))){r.att=r.mot=false;place(o);if(mm.has(o.id))clips(mm.get(o.id),r,tt)}}
  const done=new Set(),go=id=>{const it=on.get(id);if(!it||done.has(id))return;done.add(id);go(it.ch);const o=objs.find(x=>x.id===id);if(!o)return;place(o);stick(it,R[it.ch],R[id],tt)};
  for(const id of on.keys())go(id)}
