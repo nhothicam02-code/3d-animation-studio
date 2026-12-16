@@ -4,8 +4,8 @@
    Mẫu rút từ 2 video: mỗi cảnh 1 nơi, 2–3 nhân vật; máy luôn ở NGƯỜI ĐANG NÓI (cận mặt, nét mặt rõ);
    nói xong cắt sang người đáp; cuối cảnh có cú cắt phản ứng im lặng. Không rung, không hiệu ứng.
    Phần thuần (không DOM / three) để test bằng node. Dùng lại helper của script-kit.js. */
-import { SHOTS, MAX_SCENE, PANO_ZOOM, fold, findBy, findMentions, stripMentions, filterClips, parseClipFilter, camAngle, splitLongCams, fillBackgrounds } from './script-kit.js?v=ai16';
-export { extractJSON } from './script-kit.js?v=ai16';
+import { SHOTS, MAX_SCENE, PANO_ZOOM, fold, findBy, findMentions, stripMentions, filterClips, parseClipFilter, camAngle, splitLongCams, swapXclose, fillBackgrounds } from './script-kit.js?v=ai17';
+export { extractJSON } from './script-kit.js?v=ai17';
 
 /* ---- Hằng số chỉnh nhanh ---- */
 /* Bố cục: nhân vật chính (hero) đứng giữa; người khác đứng hai bên, hơi gần máy hơn (depth) và xoay vào trong (tilt độ).
@@ -502,7 +502,8 @@ export function normalize(raw, cat, ctx = {}) {
       const d = r2(b.end - b.start), mv = b.shot === 'xclose' ? 'push' : b.shot === 'close' && d >= 3.2 ? 'push' : 'none';
       return { id: uid(), type: 'cam', ...(ctx.CAMD || {}), target: b.target.id, shot: SHOTS.includes(b.shot) ? b.shot : 'medium', mv, fxk: b.peak ? 'pulse' : 'none', start: r2(b.start), dur: Math.max(.5, d), ...camAngle({ angle: b.angle }), fov: SHOT_FOV[b.shot] || 35, mva: b.shot === 'xclose' ? .8 : .45 };
     });
-    const shots = ctx.autoCut === false ? camItems : splitLongCams(camItems, speech.map(x => x.start), uid);
+    const cams = swapXclose(camItems, ctx.xshot);
+    const shots = ctx.autoCut === false ? cams : splitLongCams(cams, speech.map(x => x.start), uid);
     if (shots.length) s.tracks.push({ id: uid(), items: shots }); cuts += Math.max(0, shots.length - 1);
 
     /* Clip: đứng yên suốt cảnh, nhường chỗ cho cử chỉ rồi nối lại */

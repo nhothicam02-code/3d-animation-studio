@@ -11,6 +11,11 @@ export const ANGLES = {
   low: { hgt: -.6, pit: -14 }, verylow: { hgt: -.8, pit: -24 }, high: { hgt: .6, pit: 18 }, top: { hgt: .8, pit: 42 },
   dutchL: { yaw: -20, rol: -10 }, dutchR: { yaw: 20, rol: 10 }, back: { yaw: 155 },
 };
+/** ctx.xshot = 'close' | 'medium': đổi mọi khối Đặc tả sang cỡ này (đặc tả dễ bị che mặt) và không cho ống kính quá tele. */
+export function swapXclose(items, xshot) {
+  if (xshot !== 'close' && xshot !== 'medium') return items;
+  return items.map(c => c.shot === 'xclose' ? { ...c, shot: xshot, fov: Math.max(c.fov || 35, xshot === 'medium' ? 35 : 30) } : c);
+}
 export const LONG_CAM = 7;   // khối camera dài hơn số giây này sẽ được tự chia và đổi góc nhẹ (ctx.autoCut = false để tắt)
 
 /** Đọc góc máy AI ghi: "angle" là tên trong ANGLES; yaw / pitch / height / tilt (số) ghi đè. */
@@ -471,7 +476,8 @@ export function normalize(raw, cat, ctx) {
       prevEnd = st + dur; bump(st, dur);
     }
     const lines = (rs.speech || []).map(x => num(x.start, 0));
-    if (camItems.length) track(ctx.autoCut === false ? camItems : splitLongCams(camItems, lines, uid));
+    const cams = swapXclose(camItems, ctx.xshot);
+    if (cams.length) track(ctx.autoCut === false ? cams : splitLongCams(cams, lines, uid));
 
     for (const f of rs.fx || []) {
       const d = findBy(cat.fx, f.fx || f.id);
