@@ -69,7 +69,7 @@ import {clone as skClone} from 'three/addons/utils/SkeletonUtils.js';
 import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
 import * as K from './js/character-kit.js?v=phys14';
 import * as FX from './js/fx-kit.js?v=toon1';
-import * as SKIT from './js/script-kit.js?v=ai13';
+import * as SKIT from './js/script-kit.js?v=ai15';
 import * as LKIT from './js/lang-kit.js?v=5';
 import * as STK from './js/story-kit.js?v=5';
 import * as TKIT from './js/template-kit.js?v=3';
@@ -730,7 +730,7 @@ const CAMSH=[['wide','Toàn cảnh','🧍'],['medium','Trung cảnh','🙂'],['c
  CAMLENS=[['letterbox','▬ Viền đen điện ảnh'],['vignette','◉ Tối viền'],['grain','▒ Nhiễu hạt phim'],['tint','🎨 Phủ màu'],['toon','✏️ 2D nét vẽ']];
 const camObjs=s=>[...s.chars.map(c=>({id:c.id,name:c.name||c.file||'Nhân vật',ic:'🧍'})),...(s.props||[]).map(c=>({id:c.id,name:c.name||'Mô hình',ic:'📦'}))];
 const camDefTarget=()=>{const o=camObjs(sc());return sel&&o.some(x=>x.id===sel.id)?sel.id:(o[0]||{}).id||''};
-const CAMD={target:'',shot:'close',fp:null,fa:null,ffov:35,yaw:0,hgt:0,pin:0,fov:35,mv:'none',mva:1,fxk:'none',fxi:1,tin:0,tout:0};
+const CAMD={target:'',shot:'close',fp:null,fa:null,ffov:35,yaw:0,hgt:0,pit:0,rol:0,pin:0,fov:35,mv:'none',mva:1,fxk:'none',fxi:1,tin:0,tout:0};
 DEFS.cam=()=>({...CAMD,target:camDefTarget(),dur:3});
 const camLabel=it=>{if(it.shot==='free')return 'Góc tự do';const s=sc(),o=camObjs(s).find(x=>x.id===it.target),sh=CAMSH.find(x=>x[0]===it.shot);return (sh?sh[1]:'Camera')+' · '+(o?o.name:'(mất đối tượng)')};
 const camCur=()=>{const c=cur();return c&&c.type==='cam'?c:null};
@@ -790,29 +790,30 @@ function camPose(c,tt,o){
  else{const hf=S.hh>0?Math.min(1.8,Math.max(.75,S.hh/S.h/HEAD0)):1;V=S.h*({wide:1.5,medium:.62,close:.27*hf,xclose:.14*hf}[sh]||.27);ay=sh==='wide'?S.cy:((sh==='xclose'||sh==='close')&&S.ey!==undefined?S.ey:S.hy-V*({medium:.28,close:.06,xclose:0}[sh]||0))}
  if(!free)ay+=FX.nz(c.pin,0)*V*.5;   // “Dời khung”: đẩy cả điểm nhắm lên / xuống (khác “Độ cao camera” chỉ hạ / nâng máy)
  let d=V/2/th;if(!free&&(sh==='wide'||S.prop))d=Math.max(d,S.w*.65/(th*asp));if(!free&&!S.prop)d=Math.max(d,(FITW[sh]||1)*V/2/(th*asp));d=Math.max(d,.12);if(free)d=Math.max(hv,.05);
- let dist=d,az=free?0:FX.nz(c.yaw,0)*D2R,vy=0,lat=0,fov=fv,roll=0,jx=0,jy=0;
+ let dist=d,az=free?0:FX.nz(c.yaw,0)*D2R,vy=0,lat=0,fov=fv,roll=free?0:FX.nz(c.rol,0)*D2R,jx=0,jy=0;
  const hOff=free?hy3:FX.nz(c.hgt,0)*V*.5+(sh==='wide'&&!S.prop?(S.hy-ay)*.5:0);
  switch(c.mv){case'push':dist=d*(1-.4*A*e);break;case'pull':dist=d*(1+.6*A*e);break;case'orbL':az-=.75*A*e;break;case'orbR':az+=.75*A*e;break;
   case'up':vy=V*.7*A*e;break;case'down':vy=-V*.7*A*e;break;case'truckL':lat=-d*.4*A*e;break;case'truckR':lat=d*.4*A*e;break;
   case'vertigo':{const k=1+1.2*A*e;dist=d*k;fov=2*Math.atan(th/k)/D2R}}
  const nz=(f,sd)=>FX.noise1(tt*f,sd);
  switch(c.fxk){
-  case'handheld':jx=nz(.9,1)*.012*d*I;jy=nz(1.1,2)*.012*d*I;roll=nz(.7,3)*.35*I*D2R;lat+=nz(.5,4)*.01*d*I;break;
-  case'shake':jx=nz(11,5)*.04*d*I;jy=nz(13,6)*.04*d*I;roll=nz(9,7)*1.4*I*D2R;break;
-  case'sway':lat+=Math.sin(tt*1.1)*.09*d*I;vy+=Math.sin(tt*.8+1)*.03*V*I;roll=Math.sin(tt*.9)*.6*I*D2R;break;
+  case'handheld':jx=nz(.9,1)*.012*d*I;jy=nz(1.1,2)*.012*d*I;roll+=nz(.7,3)*.35*I*D2R;lat+=nz(.5,4)*.01*d*I;break;
+  case'shake':jx=nz(11,5)*.04*d*I;jy=nz(13,6)*.04*d*I;roll+=nz(9,7)*1.4*I*D2R;break;
+  case'sway':lat+=Math.sin(tt*1.1)*.09*d*I;vy+=Math.sin(tt*.8+1)*.03*V*I;roll+=Math.sin(tt*.9)*.6*I*D2R;break;
   case'pulse':dist*=1-.06*I*Math.pow(Math.max(0,Math.sin(tt*Math.PI*2*1.2)),8);break;
-  case'drift':lat+=nz(.25,8)*.08*d*I;vy+=nz(.2,9)*.04*V*I;roll=nz(.15,10)*.5*I*D2R;break}
+  case'drift':lat+=nz(.25,8)*.08*d*I;vy+=nz(.2,9)*.04*V*I;roll+=nz(.15,10)*.5*I*D2R;break}
  dist=Math.max(dist,d*.15);
  /* Giữ đầu luôn trong khung: khi camera tiến vào (push / vertigo / nhịp tim) khung dọc co lại; nếu đỉnh đầu sắp chạm mép trên thì nâng điểm nhắm lên vừa đủ, để không bị chiếu ngực/bụng mà cắt mất đầu. Không áp cho Đặc tả (cố tình cắt sát mắt). */
  if(!free&&!S.prop&&S.ht!==undefined&&sh!=='xclose'){const Vd=2*dist*Math.tan(fov*D2R/2),ymin=S.ht+.06*Vd-Vd/2;if(ay<ymin)ay=ymin}
  const P0=!free&&!S.prop&&(sh==='xclose'||sh==='close')&&S.ex!==undefined?{...S,hx:S.ex,hz:S.ez}:S;   // Đặc tả + Cận cảnh: tâm xoay / tiến vào = mắt
- if(!free&&!S.prop&&S.id){const B=camBlockers(S);if(B.length){const base=az,cy=ay+hOff+vy,hw0=Math.max(.08,(V||1)*asp*.2);let best=null;   /* hw0: nửa bề ngang “bóng” mục tiêu trong khung (~20% bề ngang khung) */
+  const pit=free?0:Math.min(60,Math.max(-35,FX.nz(c.pit,0)))*D2R,lift=dist*Math.sin(pit);dist*=Math.cos(pit);   // Góc trên / dưới
+ if(!free&&!S.prop&&S.id){const B=camBlockers(S);if(B.length){const base=az,cy=ay+hOff+vy+lift,hw0=Math.max(.08,(V||1)*asp*.2);let best=null;   /* hw0: nửa bề ngang “bóng” mục tiêu trong khung (~20% bề ngang khung) */
    /* Thử xoay camera quanh mục tiêu: ưu tiên góc nhỏ & không ra sau lưng (±72°), nới dần độ rộng bóng, cuối cùng mới cho ra sau (±180°) */
    for(const[lim,k]of[[6,1],[6,.5],[15,1],[15,.5],[6,0],[15,0]]){for(let i=0;i<=lim&&best===null;i++){for(const sg of(i?[1,-1]:[1])){const t=base+sg*i*.2094;if(camClear(P0,t,dist,cy,ay,hw0*k,lat,B)){best=t;break}}}if(best!==null)break}
    if(best!==null)az=best}}
  const ca=Math.cos(az),sa=Math.sin(az),dx=P0.fx*ca+P0.fz*sa,dz=-P0.fx*sa+P0.fz*ca,rx=dz,rz=-dx;   // dx,dz: hướng từ mặt ra camera · rx,rz: phải màn hình
  o.a.set(P0.hx+rx*(lat+jx),ay+jy,P0.hz+rz*(lat+jx));
- o.p.set(P0.hx+dx*dist+rx*(lat+jx*.5),ay+hOff+vy+jy*.5,P0.hz+dz*dist+rz*(lat+jx*.5));
+ o.p.set(P0.hx+dx*dist+rx*(lat+jx*.5),ay+hOff+vy+lift+jy*.5,P0.hz+dz*dist+rz*(lat+jx*.5));
  o.fov=fov;o.roll=roll;return true}
 const _cP=[0,1,2].map(()=>({p:new THREE.Vector3(),a:new THREE.Vector3(),fov:35,roll:0})),_cS={p:new THREE.Vector3(),q:new THREE.Quaternion(),f:35,on:false};
 const camMix=(a,b,w)=>{b.p.lerpVectors(a.p,b.p,w);b.a.lerpVectors(a.a,b.a,w);b.fov=a.fov+(b.fov-a.fov)*w;b.roll=a.roll+(b.roll-a.roll)*w};
@@ -901,7 +902,7 @@ function camPanel(s){
  if(!fr_)h+='<label>Đối tượng camera nhắm tới</label>'+(objs.length?objs.map(x=>'<div class="li'+(x.id===o.target?' on':'')+'" data-camt="'+x.id+'"><span>'+x.ic+' '+esc(x.name)+'</span>'+(x.id===o.target?'<span>🎯</span>':'')+'</div>').join(''):'<div class="hint">Chưa có nhân vật / mô hình trong cảnh.</div>');
  if(c&&!fr_&&!objs.some(x=>x.id===c.target))h+='<div class="hint" style="color:var(--red)">Đối tượng của clip này không còn trong cảnh — hãy chọn lại.</div>';
  h+='<label>Cỡ cảnh</label><div class="chips" style="grid-template-columns:repeat(5,1fr)">'+CAMSH.map(x=>'<button class="chip'+(o.shot===x[0]?' on':'')+'" data-cams="'+x[0]+'" title="'+x[1]+'">'+x[2]+'<br>'+x[1]+'</button>').join('')+'</div>';
- h+=fr_?'<div class="hint">🖐 <b>Góc tự do</b>: kéo chuột trong khung để xoay, giữ chuột phải để dời, cuộn để zoom — góc nhìn bắt đầu từ khung bạn đang thấy; với clip đã đặt thì bấm “💾 Lưu góc đang xem” để ghi lại. Chuyển động và rung bên dưới vẫn cộng thêm khi tua / phát.</div>'+rng('ffov','Ống kính — FOV (độ, nhỏ = tele)',15,90,1):rng('yaw','Góc ngang (độ) — 0 = thẳng vào mặt, + = sang phải khung hình',-180,180,1)+rng('hgt','Độ cao camera (− thấp, + cao)',-1,1,.05)+(o.shot==='xclose'?'<div class="hint">👁 <b>Đặc tả ghim vào mắt</b>: dùng xương mắt của model nếu có, không thì ước lượng từ xương đầu. Khung còn lệch (thấy trán / mũi nhiều) thì chỉnh “Dời khung”.</div>':'')+rng('pin','Dời khung (− xuống, + lên)',-1,1,.05)+rng('fov','Ống kính — FOV (độ, nhỏ = tele)',15,90,1);
+ h+=fr_?'<div class="hint">🖐 <b>Góc tự do</b>: kéo chuột trong khung để xoay, giữ chuột phải để dời, cuộn để zoom — góc nhìn bắt đầu từ khung bạn đang thấy; với clip đã đặt thì bấm “💾 Lưu góc đang xem” để ghi lại. Chuyển động và rung bên dưới vẫn cộng thêm khi tua / phát.</div>'+rng('ffov','Ống kính — FOV (độ, nhỏ = tele)',15,90,1):rng('yaw','Góc ngang (độ) — 0 = thẳng vào mặt, + = sang phải khung hình',-180,180,1)+rng('hgt','Độ cao camera (− thấp, + cao)',-1,1,.05)+rng('pit','Góc trên / dưới (độ) — − = từ dưới lên, + = từ trên xuống',-35,60,1)+rng('rol','Nghiêng khung (độ)',-20,20,1)+(o.shot==='xclose'?'<div class="hint">👁 <b>Đặc tả ghim vào mắt</b>: dùng xương mắt của model nếu có, không thì ước lượng từ xương đầu. Khung còn lệch (thấy trán / mũi nhiều) thì chỉnh “Dời khung”.</div>':'')+rng('pin','Dời khung (− xuống, + lên)',-1,1,.05)+rng('fov','Ống kính — FOV (độ, nhỏ = tele)',15,90,1);
  h+='<label>Chuyển động camera trong clip</label>'+sel_('mv',CAMMV)+rng('mva','Mức độ chuyển động',0,2,.05);
  h+='<label>Hiệu ứng rung / nhịp</label>'+sel_('fxk',CAMFX)+rng('fxi','Cường độ hiệu ứng',0,3,.05);
  h+=rng('tin','Chuyển mượt vào từ góc trước (giây, 0 = cắt thẳng)',0,3,.1)+rng('tout','Chuyển mượt ra về góc thường (giây · 0 = giữ góc cuối)',0,3,.1);
@@ -1332,7 +1333,7 @@ async function aiBuild(text){
  {const c0=aiCat(),used=[];for(const rs of(Array.isArray(raw)?raw:raw&&raw.scenes)||[])for(const rc of(rs&&rs.chars)||[]){const m=SKIT.findBy(c0.chars,rc&&(rc.character||rc.name||rc.id));if(m&&m.custom&&!used.includes(m))used.push(m)}if(used.length)await aiExprLoad(used)}
  if(AI.kind==='tale')regSynth();
  const gen=aiGenActions(raw),gcat=()=>{const c=aiCat();c.anims.push(...gen.anims);return c};
- const res=AI.kind==='tale'?STK.normalize(raw,gcat(),{sfx:AI.tsfx!==false,amb:AI.tamb!==false,subs:AI.subs!==false,subStyle:(STK.SUBSTY[AI.sty]||STK.SUBSTY.story).f,pool:SKIT.findMentions(AI.brief,aiCat()),uid,CAMD,estDur:aiEst(),lang:'vi',subOpts:subO,dlgDefaults:()=>DEFS.dlg()}):AI.kind==='lang'?LKIT.normalize(raw,aiCat(),{uid,CAMD,dlgDefaults:()=>DEFS.dlg(),learn:aiLearn()}):SKIT.normalize(raw,gcat(),{uid,CAMD,fxDefaults:FX.fxDefaults,fxDur:FX.defaultDur,estDur:aiEst(),lang:aiLearn()?aiLearn().lang:'vi',learn:aiLearn(),subOpts:subO,dlgDefaults:()=>DEFS.dlg(),film:aiFilm(),humor:aiSize().humor});
+ const res=AI.kind==='tale'?STK.normalize(raw,gcat(),{sfx:AI.tsfx!==false,amb:AI.tamb!==false,subs:AI.subs!==false,subStyle:(STK.SUBSTY[AI.sty]||STK.SUBSTY.story).f,pool:SKIT.findMentions(AI.brief,aiCat()),uid,CAMD,estDur:aiEst(),lang:'vi',subOpts:subO,dlgDefaults:()=>DEFS.dlg()}):AI.kind==='lang'?LKIT.normalize(raw,aiCat(),{uid,CAMD,dlgDefaults:()=>DEFS.dlg(),learn:aiLearn()}):SKIT.normalize(raw,gcat(),{autoBg:true,uid,CAMD,fxDefaults:FX.fxDefaults,fxDur:FX.defaultDur,estDur:aiEst(),lang:aiLearn()?aiLearn().lang:'vi',learn:aiLearn(),subOpts:subO,dlgDefaults:()=>DEFS.dlg(),film:aiFilm(),humor:aiSize().humor});
  if(AI.replace&&!confirm('Thay toàn bộ '+P.scenes.length+' cảnh hiện có bằng '+res.scenes.length+' cảnh mới? (Có thể hoàn tác bằng Ctrl+Z)'))return aiMsg('Đã huỷ.');
  pause();const first=AI.replace?0:P.scenes.length;if(AI.replace)P.scenes=[];P.scenes.push(...res.scenes);Object.assign(P.genClips||(P.genClips={}),gen.defs);
  if(AI.replace){const used=new Set(P.scenes.flatMap(x=>(x.chars||[]).flatMap(c=>(c.clips||[]).map(k=>k.clip))));for(const id in P.genClips)if(id.startsWith('gen-')&&!used.has(id))delete P.genClips[id]}

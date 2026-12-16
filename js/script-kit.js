@@ -4,7 +4,47 @@
    Thể loại HỌC NGÔN NGỮ (theo mẫu video) nằm ở js/lang-kit.js. */
 
 export const SHOTS = ['medium', 'close', 'xclose'];   // không có toàn cảnh (wide): AI lỡ ghi wide → rơi về medium
-export const MOVES = ['none', 'push', 'pull', 'up', 'down', 'truckL', 'truckR', 'vertigo'];
+export const MOVES = ['none', 'push', 'pull', 'up', 'down', 'truckL', 'truckR', 'orbL', 'orbR', 'vertigo'];
+/* Góc máy có tên → yaw (độ quanh nhân vật, − = máy lệch sang trái khung hình) · pit (độ, + = nhìn từ trên xuống) · hgt (nâng / hạ máy) · rol (nghiêng khung) */
+export const ANGLES = {
+  front: {}, frontL: { yaw: -35 }, frontR: { yaw: 35 }, sideL: { yaw: -65 }, sideR: { yaw: 65 }, profileL: { yaw: -90 }, profileR: { yaw: 90 },
+  low: { hgt: -.6, pit: -14 }, verylow: { hgt: -.8, pit: -24 }, high: { hgt: .6, pit: 18 }, top: { hgt: .8, pit: 42 },
+  dutchL: { yaw: -20, rol: -10 }, dutchR: { yaw: 20, rol: 10 }, back: { yaw: 155 },
+};
+export const LONG_CAM = 7;   // khối camera dài hơn số giây này sẽ được tự chia và đổi góc nhẹ (ctx.autoCut = false để tắt)
+
+/** Đọc góc máy AI ghi: "angle" là tên trong ANGLES; yaw / pitch / height / tilt (số) ghi đè. */
+export function camAngle(cm) {
+  const key = Object.keys(ANGLES).find(k => k.toLowerCase() === String(cm.angle || '').toLowerCase().trim());
+  const a = ANGLES[key] || {};
+  return {
+    yaw: clampN(num(cm.yaw, a.yaw || 0), -180, 180), hgt: clampN(num(cm.height, a.hgt || 0), -1, 1),
+    pit: clampN(num(cm.pitch, a.pit || 0), -35, 60), rol: clampN(num(cm.tilt, a.rol || 0), -20, 20),
+  };
+}
+
+/** Chia khối camera quá dài thành các đoạn ~4–5 giây, đổi góc / cỡ cảnh xen kẽ; ưu tiên cắt đúng lúc bắt đầu câu thoại. */
+export function splitLongCams(items, starts, uid) {
+  const out = [];
+  for (const it of items) {
+    if (it.dur <= LONG_CAM) { out.push(it); continue; }
+    const end = it.start + it.dur, n = Math.ceil(it.dur / 5), step = it.dur / n, cuts = [it.start];
+    for (let i = 1; i < n; i++) {
+      const want = it.start + step * i;
+      const near = starts.filter(t => Math.abs(t - want) <= 1.5 && t - cuts[i - 1] >= 2 && end - t >= 2).sort((a, b) => Math.abs(a - want) - Math.abs(b - want))[0];
+      cuts.push(r2(near ?? want));
+    }
+    cuts.push(end);
+    const side = it.yaw > 0 ? 1 : -1;   // giữ nguyên một phía để không "nhảy trục"
+    for (let i = 0; i < n; i++) {
+      const part = { ...it, id: i ? uid() : it.id, start: cuts[i], dur: r2(cuts[i + 1] - cuts[i]) };
+      if (i % 2) { part.yaw = Math.abs(it.yaw) >= 20 ? 0 : side * 30; part.shot = it.shot === 'medium' ? 'close' : 'medium'; }
+      if (i && part.mv === 'none') { part.mv = 'push'; part.mva = .35; }
+      out.push(part);
+    }
+  }
+  return out;
+}
 export const CAMSHAKE = ['none', 'handheld', 'shake', 'sway', 'pulse', 'drift'];
 export const MAX_SCENE = 120;
 /* Nền ảnh 360°: độ thu phóng cố định cho mọi cảnh (khoảng 0.5–1). key = tên tham số trong s.env của env-kit.js — studio có thể truyền ctx.panoZoom = {key, value} để đúng với dự án. */
@@ -128,7 +168,7 @@ function schemaOf(film, hasEx) {
     '      "duration": 8,', '      "bg": "#171923",', '      "bgm": "<id trong DANH SÁCH NỀN, hoặc bỏ trống>",',
     '      "chars": [ { "ref": "A", "character": "<id hoặc tên trong DANH SÁCH NHÂN VẬT>", "x": -1, "z": 0, "rot": 0, "scale": 1 } ],',
     '      "actions": [ { "who": "A", "clip": "<id hoặc tên trong DANH SÁCH CLIP>", "start": 0, "dur": 3, "loop": true } ],',
-    '      "camera": [ { "target": "A", "shot": "medium|close|xclose", "fov": 35, "move": "none|push|pull|up|down|truckL|truckR|vertigo", "shake": "none|handheld|shake|sway|pulse|drift", "start": 0, "dur": 4 } ],',
+    '      "camera": [ { "target": "A", "shot": "medium|close|xclose", "angle": "front|frontL|frontR|sideL|sideR|profileL|profileR|low|verylow|high|top|dutchL|dutchR", "fov": 35, "move": "none|push|pull|up|down|truckL|truckR|vertigo", "shake": "none|handheld|shake|sway|pulse|drift", "start": 0, "dur": 4 } ],',
     '      "fx": [ { "fx": "<id trong DANH SÁCH HIỆU ỨNG>", "start": 0, "dur": 8, "intensity": 1 } ],',
     '      "speech": [ { "who": "A", "text": "lời thoại", "start": 1 } ],',
     '      "subtitles": [ { "who": "A", "text": "chú thích / lời dẫn không có giọng đọc (tùy chọn)", "start": 0, "dur": 3 } ],',
@@ -189,18 +229,21 @@ const CAST_RULE = `2) PHÂN VAI (truyện có nhiều nhân vật): liệt kê M
 const STAGE_RULE = `3) DÀN CẢNH & CHỌN CLIP — chỉ dùng clip trong DANH SÁCH CLIP:
   • CHỌN CLIP: đọc tên cả danh sách, chọn clip GẦN NGHĨA NHẤT với việc nhân vật làm; một clip dùng lại được cho nhiều việc cùng loại. Không có clip khớp thì KHÔNG bịa id và KHÔNG tự thiết kế hành động mới — xử lý bằng các cách bên dưới.
   • KHÔNG T-POSE: MỖI nhân vật trong cảnh (kể cả người chỉ nghe) có một clip nền đứng yên / thở / chờ (tìm theo tên: đứng, thở, idle, nghỉ, chờ, stand) với start 0, loop true, dur bằng cả cảnh; sau mỗi hành động không lặp thì nối lại clip nền đó. Thư viện không có clip đứng yên thì dùng clip tĩnh nhất và ghi "THIẾU clip đứng yên" vào "note" cảnh đầu.
-  • THIẾU CLIP TƯ THẾ (ngồi, nằm, ngồi xe, đứng sau quầy, cúi xuống…): đừng "đóng giả" bằng clip đứng / đi. Hãy ĐẶT SÁT NHAU (~0,6–0,9 m, vai kề vai hoặc chéo nhẹ như chung bàn / chung ghế), chỉ quay phần trên cơ thể: ai nói thì camera nhắm đúng người đó (medium, chính diện), người kia là phản ứng (medium, biểu cảm); xclose cho khoảnh khắc cảm xúc. Không để lộ chân / sàn trong lúc tư thế đó diễn ra. Nhân vật giữ clip nền (được khung hình che). Tư thế được "nói" ra bằng nền, lời thoại và "note" (vd "Mai và Hùng ngồi cùng bàn cuối lớp").
+  • THIẾU CLIP TƯ THẾ (ngồi, nằm, ngồi xe, đứng sau quầy, cúi xuống…): đừng "đóng giả" bằng clip đứng / đi. Hãy ĐẶT SÁT NHAU (~0,6–0,9 m, vai kề vai hoặc chéo nhẹ như chung bàn / chung ghế), chỉ quay phần trên cơ thể: ai nói thì camera nhắm đúng người đó (medium, chính diện hoặc 3/4, không dùng góc thấp để khỏi lộ chân), người kia là phản ứng (medium, biểu cảm); xclose cho khoảnh khắc cảm xúc. Không để lộ chân / sàn trong lúc tư thế đó diễn ra. Nhân vật giữ clip nền (được khung hình che). Tư thế được "nói" ra bằng nền, lời thoại và "note" (vd "Mai và Hùng ngồi cùng bàn cuối lớp").
   • THIẾU CLIP CẢM XÚC / HÀNH ĐỘNG KHÁC: diễn đạt bằng clip gần nghĩa nhất + biểu cảm + lời thoại + cỡ cảnh (xclose + fov nhỏ + push khi xúc động, low khi uy quyền…) + hiệu ứng, để các cảnh không quay giống nhau.
   • VỊ TRÍ & HƯỚNG NHÌN: x, z là mét trên sàn (−3…3). rot: 0 = nhìn +z, 90 = nhìn +x, −90 = nhìn −x, 180 = nhìn −z; để A nhìn về B thì rot(A) = atan2(xB − xA, zB − zA) tính bằng độ. Hai người nói chuyện / đối đầu phải ĐỐI DIỆN nhau (cách 1–1,8 m), có thể lệch chéo ±10–20° cho tự nhiên — vd A (x −0.7, z 0, rot 90), B (x 0.7, z 0, rot −90). Nhóm ≥ 3 người xếp vòng cung quay vào nhau hoặc vào người đang nói; người nghe luôn quay về người nói; nhân vật đi hướng nào thì rot theo hướng đó; không để hai nhân vật cách nhau dưới 0,6 m (trừ cảnh ngồi chung ở trên).
 `;
 
 /* 4 · CAMERA */
 const CAMERA_RULE = `4) CAMERA — phục vụ nội dung và dễ nhìn. Camera bám vào "target" nên không cần tọa độ.
-  • AI NÓI THÌ CAMERA Ở NGƯỜI ĐÓ: mỗi khi người nói đổi, khối camera chuyển "target" sang người vừa nói, luôn chính diện và mặc định "medium"; chèn khối ngắn 1–2 giây vào người nghe khi họ có phản ứng. Một người nói liên tục thì KHÔNG cắt — dùng "move". Mỗi khối ≥ 2 giây và bao trọn câu thoại.
+  • AI NÓI THÌ CAMERA Ở NGƯỜI ĐÓ: mỗi khi người nói đổi, khối camera chuyển "target" sang người vừa nói, mặc định "medium"; chèn khối ngắn 1–2 giây vào người nghe khi họ có phản ứng. Một người nói liên tục quá 6 giây thì đổi "angle" hoặc cỡ cảnh ở đầu câu thoại kế tiếp. Mỗi khối ≥ 2 giây và bao trọn câu thoại.
   • KHÔNG DÙNG TOÀN CẢNH: cấm "wide". ≥ 80% khối camera là "medium" vào người đang nói; "close" / "xclose" rất ít, đúng khoảnh khắc cảm xúc cao nhất. Giới thiệu địa điểm bằng nền, hiệu ứng và lời thoại / phụ đề, không bằng cảnh rộng.
   • CHUYỂN ĐỘNG: hầu như khối nào cũng có "move" (push khi căng thẳng / xúc động, pull khi lộ thông tin hoặc bỏ đi, truckL / truckR khi hai người nói chuyện, up / down khi uy quyền hay nhỏ bé, vertigo cho cú sốc) và "shake" hợp tâm trạng (handheld khi hồi hộp / hành động, drift hoặc sway khi mơ màng); "amount" 0.4–0.8 cho cảnh nhẹ, 1–1.5 cho cảnh mạnh. Hai khối liền nhau phải khác cỡ cảnh HOẶC fov; cả phim đừng lặp mãi một kiểu.
-  • GÓC MÁY: CHỈ DÙNG GÓC CHÍNH DIỆN CỦA NHÂN VẬT — máy đặt thẳng trước mặt nhân vật ĐANG NÓI (người đó nói thì quay chính diện người đó), ngang tầm mắt. KHÔNG dùng góc chéo, nghiêng mặt, từ phía sau, góc thấp / cao và KHÔNG ghi "angle", "yaw", "height". "fov" 15–90 (mặc định 35): 20–28 tele, thân mật; 60–80 góc rộng, kịch tính / hỗn loạn.
-  • Gợi ý (vẫn chính diện): thoại hai người → cắt qua lại đúng người đang nói; xúc động → xclose + fov nhỏ + push; hỗn loạn / hành động → fov rộng + handheld; mở cảnh → medium vào người nói đầu tiên + move chậm.
+  • GÓC MÁY ("angle"): front (thẳng mặt) · frontL / frontR (3/4, dùng nhiều nhất khi đối thoại) · sideL / sideR (nghiêng nhiều) · profileL / profileR (ngang mặt, lúc im lặng suy tư) · low / verylow (từ dưới lên: uy quyền, đe dọa, quyết tâm) · high / top (từ trên xuống: nhỏ bé, yếu thế, cô đơn) · dutchL / dutchR (khung nghiêng: bất an, cú sốc) · back (sau lưng, rất hiếm).
+    - Góc phải có LÝ DO cảm xúc; phần lớn là front / frontL / frontR, góc mạnh (verylow, top, dutch, profile) chỉ ở khoảnh khắc đáng nhấn.
+    - Giữ trục đối thoại: người đứng bên TRÁI (nhìn sang phải, rot 90) dùng frontL / sideL; người đứng bên PHẢI (rot −90) dùng frontR / sideR, giữ vậy suốt cuộc nói chuyện.
+    - "fov" 15–90 (mặc định 35): 20–28 tele, thân mật; 60–80 góc rộng, kịch tính / hỗn loạn.
+  • ĐOẠN THOẠI DÀI không được đứng yên một góc: cứ 4–6 giây đổi một thứ (người nghe phản ứng 1,5–2 giây, đổi angle, medium ↔ close, biểu cảm phụ, hoặc một cử chỉ nhỏ bằng clip thư viện). Chuyển động nền nhẹ: push / pull / orbL / orbR với "amount" 0.2–0.5.
 `;
 
 /* 5 · BIỂU CẢM (chỉ chèn khi có nhân vật có biểu cảm) */
@@ -217,6 +260,14 @@ const WORLD_RULE = lang => `6) NỀN · HIỆU ỨNG · ÂM THANH · LỜI THO�
   • ÂM THANH: chọn trong DANH SÁCH ÂM THANH theo tên cho hợp không khí; không có mục hợp thì bỏ.
   • LỜI THOẠI viết bằng ngôn ngữ "${lang}", tự nhiên, đủ ý; mỗi câu một khối "speech", các câu cách nhau đủ thời gian đọc (~0,08 giây mỗi ký tự).
   • PHỤ ĐỀ: mỗi "speech" Studio tự hiện thành phụ đề (tên người nói + lời thoại) nên KHÔNG chép lại vào "subtitles"; "subtitles" chỉ cho chú thích / lời dẫn / địa điểm – thời gian không có giọng đọc: ngắn (≤ 60 ký tự), không chồng giờ.`;
+
+/* 7 · CAO TRÀO & CÚ NGOẶT */
+const PEAK_RULE = `7) CAO TRÀO & CÚ NGOẶT — khoảnh khắc mạnh nhất phải khác hẳn phần còn lại, người xem hiểu ngay điều gì vừa đổi. Dựng thành 4 nhịp:
+  • DỒN NÉN: thoại ngắn dần, camera "close" + "push" chậm, nhạc căng.
+  • NÍN LẶNG: 1–2 giây không thoại, "xclose" người sắp bị tác động, biểu cảm bắt đầu đổi.
+  • BẬT RA: sự thật nói bằng MỘT câu ngắn, rõ, riêng một khối speech; dùng một góc chưa dùng trước đó (verylow hoặc dutchL / dutchR), shake "pulse", một hiệu ứng mạnh và âm thanh nhấn (nếu có trong danh sách).
+  • DƯ CHẤN: cận phản ứng của người nghe (biểu cảm khác hẳn lúc trước), 1 câu nhắc lại chi tiết đã gài để nối nghĩa, rồi "pull" chậm, góc "high".
+  Góc và hiệu ứng mạnh chỉ để dành cho đoạn này thì mới có sức nặng.`;
 
 /** Prompt gửi cho AI (dán vào Claude / ChatGPT, hoặc gửi qua API).
  *  mode 'film' → kịch bản PHIM HOÀN CHỈNH (hook, mâu thuẫn, xung đột, hài, kết bất ngờ, thông điệp); mặc định 'scenes'.
@@ -249,8 +300,9 @@ ${first}
 - Thời gian (start, dur) tính bằng giây, bắt đầu từ 0 trong từng cảnh.
 
 ${ADAPT_RULE + CAST_RULE}${STAGE_RULE}${CAMERA_RULE}${hasEx ? EXPR_RULE + '\n' : ''}${WORLD_RULE(lang)}
+${PEAK_RULE}
 
-TỰ KIỂM TRA TRƯỚC KHI TRẢ LỜI: (1) mọi sự kiện của Ý TƯỞNG đều đã có trong phim? (2) mỗi cảnh có thoại / lời kể, không có cảnh câm lia máy? (3) camera đang chính diện người nói, không có wide? (4) mọi id đều lấy đúng từ DANH SÁCH? Thiếu mục nào thì sửa rồi mới trả.
+TỰ KIỂM TRA TRƯỚC KHI TRẢ LỜI: (1) mọi sự kiện của Ý TƯỞNG đều đã có trong phim? (2) mỗi cảnh có thoại / lời kể, không có cảnh câm lia máy? (3) camera đúng người nói, không có wide, đoạn thoại dài có đổi góc / phản ứng? (4) cao trào đủ 4 nhịp? (5) mọi id đều lấy đúng từ DANH SÁCH? Thiếu mục nào thì sửa rồi mới trả.
 Chỉ trả về MỘT khối JSON hợp lệ theo mẫu, không giải thích thêm.
 
 MẪU JSON:
@@ -324,6 +376,30 @@ export function checkFilm(raw, { humor = 3 } = {}) {
   return W;
 }
 
+function setBg(s, m, ctx) {
+  s.bgt = m.kind === 'video' ? 'vid' : m.kind === 'pano' ? 'pano' : 'img'; s.bgm = m.id; s.bgfit = 'cover';
+  if (s.bgt === 'pano') { const pz = ctx.panoZoom || PANO_ZOOM; s.env = { ...(s.env || { preset: 'sky' }), plock: true, [pz.key]: r2(clampN(num(pz.value, PANO_ZOOM.value), pz.min ?? PANO_ZOOM.min, pz.max ?? PANO_ZOOM.max)) }; }
+}
+
+/** Cảnh AI quên / ghi sai nền → lấy nền của cảnh liền trước (hoặc liền sau). Cả kịch bản không có nền nào → chọn theo tên khớp nội dung, ưu tiên 360°. */
+function fillBackgrounds(scenes, texts, bgs, ctx, W) {
+  if (!bgs.length) return W.push('Thư viện chưa có nền nào (hoặc chưa tải xong) — bấm “↻ Làm mới thư viện” rồi tạo lại.');
+  const pool = [...bgs].sort((p, q) => (q.kind === 'pano') - (p.kind === 'pano'));
+  const byName = text => {
+    const words = [...new Set(fold(text).split(/[^a-z0-9]+/).filter(w => w.length >= 3))];
+    const score = b => { const n = fold(b.name).replace(/[^a-z0-9]/g, ''); return words.filter(w => n.includes(w)).length; };
+    return pool.reduce((best, b) => (score(b) > score(best) ? b : best), pool[0]);
+  };
+  const own = scenes.map(s => bgs.find(b => b.id === s.bgm));
+  let filled = 0;
+  scenes.forEach((s, i) => {
+    if (own[i]) return;
+    const near = own.slice(0, i).reverse().find(Boolean) || own.slice(i + 1).find(Boolean);
+    setBg(s, near || byName(texts[i]), ctx); filled++;
+  });
+  if (filled) W.push('Đã tự đặt nền cho ' + filled + ' cảnh AI không chọn được nền — hãy xem lại cho đúng địa điểm.');
+}
+
 /**
  * Chuẩn hóa kịch bản AI thành cảnh Studio.
  * ctx: { uid, CAMD, fxDefaults(id), fxDur(id, sceneDur, start), estDur(text, rate), lang, spacing, subs (false = không tạo phụ đề), subOpts() → {nm, anim}, dlgDefaults(), panoZoom, film, humor }
@@ -350,8 +426,7 @@ export function normalize(raw, cat, ctx) {
       if (want !== null) {
         const m = findBy(cat.bgs || [], want);
         if (m) {
-          s.bgt = m.kind === 'video' ? 'vid' : m.kind === 'pano' ? 'pano' : 'img'; s.bgm = m.id; s.bgfit = 'cover';
-          if (s.bgt === 'pano') { const pz = ctx.panoZoom || PANO_ZOOM; s.env = { ...(s.env || { preset: 'sky' }), plock: true, [pz.key]: r2(clampN(num(pz.value, PANO_ZOOM.value), pz.min ?? PANO_ZOOM.min, pz.max ?? PANO_ZOOM.max)) }; }
+          setBg(s, m, ctx);
         }
         else if (has) W.push(tag + 'không tìm thấy nền “' + bgq + '” — dùng màu nền.');
       }
@@ -391,11 +466,12 @@ export function normalize(raw, cat, ctx) {
       if (!c) { W.push(tag + 'camera nhắm vào nhân vật không có: “' + cm.target + '”.'); continue; }
       const st = Math.max(prevEnd, r2(num(cm.start, 0))), dur = Math.max(.5, r2(num(cm.dur, 3)));
             camItems.push({ id: uid(), type: 'cam', ...ctx.CAMD, target: c.id, shot: SHOTS.includes(cm.shot) ? cm.shot : 'medium', mv: MOVES.includes(cm.move) ? cm.move : 'none', fxk: CAMSHAKE.includes(cm.shake) ? cm.shake : 'none', start: st, dur,
-        yaw: 0, hgt: 0,   // luôn góc chính diện, bỏ qua angle / yaw / height AI ghi
+        ...camAngle(cm),
         fov: r2(clampN(num(cm.fov, (ctx.CAMD && ctx.CAMD.fov) || 35), 15, 90)), mva: r2(clampN(num(cm.amount, (ctx.CAMD && ctx.CAMD.mva) ?? 1), 0, 2)) });
       prevEnd = st + dur; bump(st, dur);
     }
-    if (camItems.length) track(camItems);
+    const lines = (rs.speech || []).map(x => num(x.start, 0));
+    if (camItems.length) track(ctx.autoCut === false ? camItems : splitLongCams(camItems, lines, uid));
 
     for (const f of rs.fx || []) {
       const d = findBy(cat.fx, f.fx || f.id);
@@ -475,6 +551,7 @@ export function normalize(raw, cat, ctx) {
     if (Array.isArray(rs.gags) && rs.gags.length) s.gags = rs.gags.map(g => String(g).slice(0, 200)).filter(Boolean);
     scenes.push(s);
   });
+  if (ctx.autoBg) fillBackgrounds(scenes, list.map(r => [r && r.name, r && r.note, r && r.bgm, raw && raw.title].join(' ')), cat.bgs || [], ctx, W);
   const isFilm = !!(ctx.film || (raw && !Array.isArray(raw) && ['logline', 'theme', 'twist', 'hook', 'conflict'].some(k => raw[k])));
   let film = null;
   if (isFilm && raw && !Array.isArray(raw)) {
