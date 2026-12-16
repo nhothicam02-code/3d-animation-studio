@@ -71,7 +71,7 @@ import * as K from './js/character-kit.js?v=phys14';
 import * as FX from './js/fx-kit.js?v=toon1';
 import * as SKIT from './js/script-kit.js?v=ai17';
 import * as LKIT from './js/lang-kit.js?v=5';
-import * as STK from './js/story-kit.js?v=7';
+import * as STK from './js/story-kit.js?v=7'; import * as FMUS from './js/film-music.js?v=1';
 import * as TKIT from './js/template-kit.js?v=3';
 import * as AK from './js/action-kit.js?v=ak6';
 import * as CMK from './js/clip-maker.js?v=cm11';
@@ -403,7 +403,8 @@ const eff=it=>(+it.rate||1)/((it.baked&&it.baked.rate)||1);
 let PV;function speak(a){const u=srcOf(a);if(!u){say('Chưa có file giọng — bấm “Tự tạo giọng” hoặc “Tải wav/mp3”.');return}if(PV)PV.pause();PV=new Audio(u);PV.volume=Math.min(1,a.vol??1);PV.playbackRate=eff(a);PV.preservesPitch=true;PV.play().catch(()=>{})}
 function audioSync(){const s=sc(),live={};for(const tr of s.tracks)for(const a of tr.items){if(a.type==='aud'||a.type==='tts'){live[a.id]=1;const e=AU[a.id]||(AU[a.id]=new Audio()),u=srcOf(a);if(u&&e.dataset.u!==u){e.dataset.u=u;e.src=u}e.volume=Math.min(1,Math.max(0,+a.vol||0));e.playbackRate=eff(a);e.preservesPitch=true;e.loop=!!a.loop;const on=playing&&u&&t>=a.start&&t<a.start+a.dur;if(on&&e.paused){try{let ct=(t-a.start)*eff(a)+offOf(a);if(a.loop&&e.duration>0&&isFinite(e.duration))ct%=e.duration;e.currentTime=ct}catch{}e.play().catch(()=>{})}if(!on&&!e.paused)e.pause()}
 }
- for(const k in AU)if(!live[k]){AU[k].pause();delete AU[k]}}
+ for(const k in AU)if(!live[k]){AU[k].pause();delete AU[k]}
+ FMUS.sync(P,si,t,playing,id=>murl[id])}
 function syncTp(){if(!P)return;$('tm').textContent=fmt(t)+' / '+fmt(sc().duration);const h=$('ph');if(h)h.style.left=(LW+t*pps)+'px';const k=$('kph');if(k){k.style.left=(LW+t*pps)+'px';k.firstChild.textContent=curF()+1}}
 function play(all){if(!P||busy)return;PEEK=null;allMode=all;if(t>=sc().duration-.01)t=0;for(const k in spoken)delete spoken[k];for(const tr of sc().tracks)for(const x of tr.items)if(x.type==='tts'&&x.start<t-.05)spoken[x.id]=1;playing=true;clock.getDelta()}
 function pause(){playing=false;if(P){audioSync();renderOv();bgApply();floorSync(sc(),t)}window.speechSynthesis&&speechSynthesis.cancel()}
@@ -1494,7 +1495,7 @@ function renderPanel(){const s=sc();let h='';if(tab==='props'&&stype()==='cam'){
  if(tab==='fx')h=fxPanel(s);
  if(tab==='expr')h=exprPanel();
  if(tab==='src'){h='<div class="r"><button data-q="txt">+ Văn bản</button><button data-q="dlg">+ Phụ đề</button><button data-q="tts">+ Giọng đọc</button><button data-q="bg">+ Nền màu</button></div><div class="hint" style="margin-top:8px">Phụ đề tự động từ Giọng đọc</div><label class="chk" style="margin-top:4px"><input type="checkbox" data-so="nm"'+(subO().nm?' checked':'')+'> Kèm tên nhân vật trước lời thoại</label><label>🎨 Mẫu phụ đề</label><select data-so="sty"><option value="">Giữ kiểu hiện có</option>'+Object.entries(STK.SUBSTY).map(([k,v])=>'<option value="'+k+'"'+(k===subO().sty?' selected':'')+'>'+esc(v.name)+'</option>').join('')+'</select><div class="hint" style="margin-top:4px">Chọn mẫu rồi bấm nút bên dưới: áp dụng kiểu chữ, viền, nền, hiệu ứng và tô màu theo chữ đang đọc cho mọi phụ đề. Muốn chỉnh riêng từng phụ đề: bấm phụ đề → tab Thuộc tính.</div><button data-act="subsall" class="pri" style="width:100%;margin-top:6px" title="Áp dụng mẫu đang chọn cho MỌI phụ đề ở tất cả các cảnh (kể cả phụ đề tự thêm tay)">🎨 Áp dụng mẫu cho TẤT CẢ phụ đề trong dự án</button><label>Hiệu ứng phụ đề (khi để “Giữ kiểu hiện có”)</label><select data-so="anim">'+subFxList().map(([k,n])=>'<option value="'+k+'"'+(k===subO().anim?' selected':'')+'>'+n+'</option>').join('')+'</select><button data-act="autosub" class="pri" style="width:100%;margin-top:6px" title="Với mọi khối Giọng đọc có nội dung ở TẤT CẢ các cảnh: chưa có phụ đề thì tạo mới, đã có rồi thì cập nhật nội dung, người nói, thời điểm, độ dài, hiệu ứng và việc hiện tên cho khớp">💬 Tự tạo / cập nhật phụ đề từ Giọng đọc (mọi cảnh)</button>'+srcBar()+'<label>Tệp của bạn</label><input type="file" id="fi" multiple accept="image/*,video/*,audio/*" hidden><button id="fib" class="pri" style="width:100%">+ Nhập file từ máy…</button><div class="hint">Kéo file từ máy thả vào đây, hoặc kéo thẻ vào khung video / timeline. Bấm thẻ để thêm tại đường đỏ. Mỗi lần thả sẽ tạo một track mới (thả đúng vào track có sẵn để dùng chung).</div><div class="'+gridCls()+'">'+sortMedia(media.filter(m=>!m.lib)).map(srcCard).join('')+'</div><label>Thư viện GitHub (ảnh, video, nhạc nền, âm thanh hiệu ứng)</label>'+libHtml('src',['img','vid','aud'])}
- if(tab==='audio'){const loc=sortMedia(media.filter(m=>!m.lib&&m.type==='aud'&&!/^giong-/.test(m.name)));h='<div class="hint">Bấm thẻ (hoặc kéo vào timeline) để thêm âm thanh tại đường đỏ; bấm ▶ để nghe thử. Danh sách lấy từ Kho tài nguyên: nhạc nền và âm thanh hiệu ứng. Mới thêm vào kho mà chưa thấy? Bấm “↻ Làm mới thư viện” ở thanh trên.</div>'+srcBar()+'<label>Thư viện: nhạc nền &amp; âm thanh hiệu ứng</label>'+libHtml('audio',['aud'])+'<label>Âm thanh của bạn ('+loc.length+')</label><input type="file" id="fi" multiple accept="audio/*" hidden><button id="fib" class="pri" style="width:100%">+ Nhập file âm thanh từ máy…</button><div class="'+gridCls()+'">'+loc.map(srcCard).join('')+'</div>'}
+ if(tab==='audio'){const loc=sortMedia(media.filter(m=>!m.lib&&m.type==='aud'&&!/^giong-/.test(m.name)));h=FMUS.panel(P,media,esc)+'<div class="hint">Bấm thẻ (hoặc kéo vào timeline) để thêm âm thanh tại đường đỏ; bấm ▶ để nghe thử. Danh sách lấy từ Kho tài nguyên: nhạc nền và âm thanh hiệu ứng. Mới thêm vào kho mà chưa thấy? Bấm “↻ Làm mới thư viện” ở thanh trên.</div>'+srcBar()+'<label>Thư viện: nhạc nền &amp; âm thanh hiệu ứng</label>'+libHtml('audio',['aud'])+'<label>Âm thanh của bạn ('+loc.length+')</label><input type="file" id="fi" multiple accept="audio/*" hidden><button id="fib" class="pri" style="width:100%">+ Nhập file âm thanh từ máy…</button><div class="'+gridCls()+'">'+loc.map(srcCard).join('')+'</div>'}
  if(tab==='chars'){const sw=swapId&&s.chars.find(c=>c.id===swapId);if(swapId&&!sw)swapId=null;h=arrBar(s)+(sw?'<div class="hint" style="border:1px solid var(--accent,#7c8cff);padding:6px;border-radius:6px">⇄ Đang đổi nhân vật <b>'+esc(sw.name)+'</b>: bấm một nhân vật bên dưới để thay model (giữ nguyên vị trí, clip, keyframe). <button data-swap="'+sw.id+'" style="margin-left:6px">Huỷ</button></div>':'<div class="hint">Bấm nhân vật để thêm vào cảnh “'+esc(s.name)+'”. Muốn thay model của nhân vật đã có: bấm ⇄ ở mục “Trong cảnh”. Vừa tạo/lưu nhân vật mới? Bấm “↻ Làm mới thư viện” ở thanh trên.</div>')+'<label>✦ Nhân vật Custom ('+custom.length+')</label><div class="grid">'+(custom.map(customCard).join('')||'<div class="hint">Chưa có nhân vật nào lưu ở trang Custom.</div>')+'</div><label>Nhân vật gốc</label><div class="grid">'+Object.entries(manifest.characters).map(([f,c])=>'<button class="cd" data-add="'+esc(f)+'"><img alt="" src="'+esc(c.thumbnail||'')+'" onerror="this.style.visibility=\'hidden\'"><b>'+esc(M.stripExt(f))+'</b></button>').join('')+'</div><label>Trong cảnh</label>'+(s.chars.map(c=>'<div class="li'+onc(c.id)+'" data-sel="'+c.id+'"><span>'+(c.custom?'✦':'🧍')+' '+esc(c.name)+'</span><span style="display:flex;gap:4px"><button data-swap="'+c.id+'" title="Đổi sang nhân vật khác, giữ nguyên vị trí / clip / keyframe"'+(swapId===c.id?' class="pri"':'')+'>⇄ Đổi</button><button class="del" data-rm="'+c.id+'">✕</button></span></div>').join('')||'<div class="hint">Chưa có nhân vật.</div>')}
  if(tab==='env')h=envPanel(s);
  if(tab==='clip')h=clipPanel();
@@ -1506,7 +1507,7 @@ function renderPanel(){const s=sc();let h='';if(tab==='props'&&stype()==='cam'){
 $('panel').addEventListener('dragstart',e=>{const c=e.target.closest('[data-mid]');if(c)e.dataTransfer.setData('text/mid',c.dataset.mid);const pc=e.target.closest('[data-addp]');if(pc)e.dataTransfer.setData('text/prop',pc.dataset.addp)});
 for(const ev of['input','change'])$('panel').addEventListener(ev,e=>{if(e.target.dataset.k&&['char','prop'].includes(stype()))holdShown()},true);
 $('panel').ondragover=e=>e.preventDefault();$('panel').ondrop=e=>{e.preventDefault();const fs=[...e.dataTransfer.files],ms=fs.filter(isModelFile);if(ms.length)importModels(ms);const rest=fs.filter(f=>!isModelFile(f));if(rest.length)importFiles(rest)};
-$('panel').onclick=async e=>{const el=e.target,d=el.dataset,s=sc();
+$('panel').onclick=async e=>{if(FMUS.handle(P,e,media,()=>{touch();renderPanel()}))return;const el=e.target,d=el.dataset,s=sc();
  const ar=el.closest('[data-arr]');if(ar)return arrDo(ar.dataset.arr);
  if(el.id==='fib')return $('fi').click();
  if(el.id==='fmb')return $('fm').click();
@@ -1568,7 +1569,8 @@ $('panel').addEventListener('click',e=>{const x=e.target.closest&&e.target.close
 $('panel').addEventListener('focusout',e=>{if(e.target.dataset&&e.target.dataset.ai==='brief')setTimeout(aiMnClose,120)});
 /* chỉnh thông số realtime */
 $('panel').addEventListener('toggle',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.aiopen!==undefined)AI.sfxOpen=t.open},true);
-$('panel').oninput=e=>{const el=e.target,d=el.dataset,s=sc();
+$('panel').addEventListener('change',e=>{if(FMUS.handle(P,e,media,()=>{touch();renderPanel()}))return;});
+$('panel').oninput=e=>{if(e.target.dataset.fm!==undefined)return;const el=e.target,d=el.dataset,s=sc();
  if(d.aisfx!==undefined){AI.sfxSrc[d.aisfx]=el.value;return}
  if(el.id==='aiDocFile'){const fs=[...el.files];el.value='';aiDocFiles(fs);return}
  if(el.id==='aiFile'){const fs=[...el.files];el.value='';aiLoadFiles(fs);return}
@@ -1963,7 +1965,8 @@ async function mixAudio(SR,total,sceneDur){const oc=new OfflineAudioContext(2,Ma
  for(let k=0;k<P.scenes.length;k++){for(const tr of P.scenes[k].tracks)for(const it of tr.items){if(!['aud','tts','vid'].includes(it.type))continue;const u=srcOf(it);if(!u)continue;
   try{const buf=DEC[u]||(DEC[u]=await new OfflineAudioContext(2,1,SR).decodeAudioData(await(await fetch(u)).arrayBuffer())),sr=oc.createBufferSource(),g=oc.createGain(),rate=it.type==='tts'?eff(it):1;sr.buffer=buf;sr.playbackRate.value=rate;g.gain.value=Math.min(1,Math.max(0,+(it.vol??1)));sr.connect(g).connect(oc.destination);{const lp=!!it.loop&&it.type==='aud';let o0=+it.off||0;if(lp&&buf.duration>0)o0%=buf.duration;else if(o0>=buf.duration-.05)o0=0;const d0=lp?it.dur*rate:Math.min(it.dur*rate,buf.duration-o0);if(d0<=0)continue;if(lp){sr.loop=true;sr.loopStart=0;sr.loopEnd=buf.duration}sr.start(off+it.start,o0,d0)}n++}catch(e){console.warn('mixAudio: bỏ qua',it.type,it.id,e)}}
   off+=sceneDur[k]}
- return n?await oc.startRendering():null}
+ n+=await FMUS.mix(oc,P,sceneDur,id=>murl[id],DEC,SR);
+  return n?await oc.startRendering():null}
 /* Trước khi xuất: quét mọi thoại (giọng đọc) chưa có file giọng → tự tạo, xong mới dựng video */
 async function ensureVoices(onP){
  const todo=[];P.scenes.forEach((sc0,k)=>{for(const tr of sc0.tracks)for(const it of tr.items)if(it.type==='tts'&&!srcOf(it)&&String(it.text||'').trim())todo.push({sc0,k,it})});
