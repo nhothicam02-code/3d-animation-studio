@@ -1,0 +1,55 @@
+{
+  "format": "3DiS-Character-1.0",
+  "id": "rai-ca-cute-mxpsf6sz",
+  "name": "Rái cá cute",
+  "base": "Rai_ca_cam.character.json",
+  "updatedAt": "2026-12-16T07:06:59.507Z",
+  "items": [],
+  "body": {},
+  "tone": {
+    "color": "#ffe3d0",
+    "amt": 1,
+    "mat": ""
+  },
+  "finish": {
+    "gloss": -1,
+    "contrast": -0.12,
+    "metal": -0.03,
+    "alpha": 1,
+    "ior": 1.5,
+    "mat": "face"
+  },
+  "skin": {
+    "id": "skin-mxezc1nx9gs",
+    "mat": "face",
+    "meshes": {
+      "face": {
+        "on": true,
+        "x": 0,
+        "y": 0,
+        "sx": 1,
+        "sy": 1,
+        "rot": 0,
+        "fx": false,
+        "fy": false,
+        "wrap": "clamp"
+      }
+    },
+    "exprUv": {
+      "ex-mxezh47afx0": {
+        "face": {
+          "on": true,
+          "x": 0,
+          "y": 0,
+          "sx": 1,
+          "sy": 1,
+          "rot": 0,
+          "fx": false,
+          "fy": false,
+          "wrap": "clamp"
+        }
+      }
+    }
+  },
+  "hiddenMeshes": []
+}
