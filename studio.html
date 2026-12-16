@@ -69,9 +69,9 @@ import {clone as skClone} from 'three/addons/utils/SkeletonUtils.js';
 import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
 import * as K from './js/character-kit.js?v=phys14';
 import * as FX from './js/fx-kit.js?v=toon1';
-import * as SKIT from './js/script-kit.js?v=ai15';
+import * as SKIT from './js/script-kit.js?v=ai16';
 import * as LKIT from './js/lang-kit.js?v=5';
-import * as STK from './js/story-kit.js?v=5';
+import * as STK from './js/story-kit.js?v=6';
 import * as TKIT from './js/template-kit.js?v=3';
 import * as AK from './js/action-kit.js?v=ak6';
 import * as CMK from './js/clip-maker.js?v=cm11';
@@ -1333,7 +1333,7 @@ async function aiBuild(text){
  {const c0=aiCat(),used=[];for(const rs of(Array.isArray(raw)?raw:raw&&raw.scenes)||[])for(const rc of(rs&&rs.chars)||[]){const m=SKIT.findBy(c0.chars,rc&&(rc.character||rc.name||rc.id));if(m&&m.custom&&!used.includes(m))used.push(m)}if(used.length)await aiExprLoad(used)}
  if(AI.kind==='tale')regSynth();
  const gen=aiGenActions(raw),gcat=()=>{const c=aiCat();c.anims.push(...gen.anims);return c};
- const res=AI.kind==='tale'?STK.normalize(raw,gcat(),{sfx:AI.tsfx!==false,amb:AI.tamb!==false,subs:AI.subs!==false,subStyle:(STK.SUBSTY[AI.sty]||STK.SUBSTY.story).f,pool:SKIT.findMentions(AI.brief,aiCat()),uid,CAMD,estDur:aiEst(),lang:'vi',subOpts:subO,dlgDefaults:()=>DEFS.dlg()}):AI.kind==='lang'?LKIT.normalize(raw,aiCat(),{uid,CAMD,dlgDefaults:()=>DEFS.dlg(),learn:aiLearn()}):SKIT.normalize(raw,gcat(),{autoBg:true,uid,CAMD,fxDefaults:FX.fxDefaults,fxDur:FX.defaultDur,estDur:aiEst(),lang:aiLearn()?aiLearn().lang:'vi',learn:aiLearn(),subOpts:subO,dlgDefaults:()=>DEFS.dlg(),film:aiFilm(),humor:aiSize().humor});
+ const res=AI.kind==='tale'?STK.normalize(raw,gcat(),{autoBg:true,sfx:AI.tsfx!==false,amb:AI.tamb!==false,subs:AI.subs!==false,subStyle:(STK.SUBSTY[AI.sty]||STK.SUBSTY.story).f,pool:SKIT.findMentions(AI.brief,aiCat()),uid,CAMD,estDur:aiEst(),lang:'vi',subOpts:subO,dlgDefaults:()=>DEFS.dlg()}):AI.kind==='lang'?LKIT.normalize(raw,aiCat(),{uid,CAMD,dlgDefaults:()=>DEFS.dlg(),learn:aiLearn()}):SKIT.normalize(raw,gcat(),{autoBg:true,uid,CAMD,fxDefaults:FX.fxDefaults,fxDur:FX.defaultDur,estDur:aiEst(),lang:aiLearn()?aiLearn().lang:'vi',learn:aiLearn(),subOpts:subO,dlgDefaults:()=>DEFS.dlg(),film:aiFilm(),humor:aiSize().humor});
  if(AI.replace&&!confirm('Thay toàn bộ '+P.scenes.length+' cảnh hiện có bằng '+res.scenes.length+' cảnh mới? (Có thể hoàn tác bằng Ctrl+Z)'))return aiMsg('Đã huỷ.');
  pause();const first=AI.replace?0:P.scenes.length;if(AI.replace)P.scenes=[];P.scenes.push(...res.scenes);Object.assign(P.genClips||(P.genClips={}),gen.defs);
  if(AI.replace){const used=new Set(P.scenes.flatMap(x=>(x.chars||[]).flatMap(c=>(c.clips||[]).map(k=>k.clip))));for(const id in P.genClips)if(id.startsWith('gen-')&&!used.has(id))delete P.genClips[id]}

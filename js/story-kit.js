@@ -4,8 +4,8 @@
    Mẫu rút từ 2 video: mỗi cảnh 1 nơi, 2–3 nhân vật; máy luôn ở NGƯỜI ĐANG NÓI (cận mặt, nét mặt rõ);
    nói xong cắt sang người đáp; cuối cảnh có cú cắt phản ứng im lặng. Không rung, không hiệu ứng.
    Phần thuần (không DOM / three) để test bằng node. Dùng lại helper của script-kit.js. */
-import { SHOTS, MAX_SCENE, PANO_ZOOM, fold, findBy, findMentions, stripMentions, filterClips, parseClipFilter } from './script-kit.js';
-export { extractJSON } from './script-kit.js';
+import { SHOTS, MAX_SCENE, PANO_ZOOM, fold, findBy, findMentions, stripMentions, filterClips, parseClipFilter, camAngle, splitLongCams, fillBackgrounds } from './script-kit.js?v=ai16';
+export { extractJSON } from './script-kit.js?v=ai16';
 
 /* ---- Hằng số chỉnh nhanh ---- */
 /* Bố cục: nhân vật chính (hero) đứng giữa; người khác đứng hai bên, hơi gần máy hơn (depth) và xoay vào trong (tilt độ).
@@ -26,6 +26,15 @@ export const SUBSTY = {
 export const DEFAULT_SUBSTY = 'story';
 
 export const SHOT_FOV = { medium: 35, close: 30, xclose: 26 };
+
+/** Góc máy theo cảm xúc và chỗ đứng: đang giận / đắc thắng → từ dưới lên, buồn / sợ → từ trên xuống, cú sốc ở câu peak → nghiêng khung; còn lại 3/4 về phía mình đứng. */
+export function storyAngle(emo, peak, x = 0) {
+  const e = fold(emo), side = x > 0 ? 'R' : 'L';
+  if (/gian|tuc|tu man|quyet tam|de doa|dac thang/.test(e)) return peak ? 'verylow' : 'low';
+  if (/buon|so|xau ho|co don|that vong|toi loi/.test(e)) return 'high';
+  if (peak) return 'dutch' + side;
+  return x ? 'front' + side : 'front';
+}
 
 const r2 = v => Math.round(v * 100) / 100;
 const num = (v, d) => (Number.isFinite(+v) && v !== null && v !== '' ? +v : d);
@@ -302,7 +311,8 @@ QUY TẮC
 8) CỬ CHỈ ("clip", TÙY CHỌN): chỉ khi câu thoại cần động tác rõ nghĩa (vẫy tay, chỉ tay, gật / lắc đầu, cúi chào…) và có clip gần nghĩa trong DANH SÁCH CLIP; tối đa 1–2 lần mỗi cảnh. Không có thì bỏ.
 9) VỊ TRÍ: mỗi cảnh ghi "stage" = các "ref" có mặt, xếp theo thứ tự TRÁI → PHẢI trên khung hình, và "layout" = "vòng cung" (trò chuyện thường), "đối mặt" (cãi nhau, thách thức; hai phe đứng hai bên) hoặc "hàng ngang" (cùng đứng trước một người / sự kiện). Cùng địa điểm thì giữ nguyên bên đứng của mỗi người giữa các cảnh; chỉ đổi khi truyện có lý do.
 10) GIỌNG: mỗi vai trong "cast" có "voice" = đúng một trong "nữ", "nam", "bé gái", "bé trai", "bà", "ông", theo tuổi và giới của VAI trong truyện.
-11) ĐỪNG ghi camera, tọa độ, hiệu ứng, âm thanh, thời gian — Studio tự dựng.`;
+11) ĐỪNG ghi camera, tọa độ, hiệu ứng, âm thanh, thời gian — Studio tự dựng.
+12) CAO TRÀO & CÚ NGOẶT: người xem phải hiểu ngay điều gì vừa đổi. Dựng bằng lượt thoại: vài câu ngắn dần → một lượt KHÔNG LỜI ("hold": 1.5) của người sắp bị tác động → sự thật nói bằng MỘT câu ngắn, rõ, đánh "peak": true → lượt KHÔNG LỜI phản ứng ("hold": 2, nét mặt khác hẳn) → một câu nối lại chi tiết đã gài ở cảnh trước. Đoạn thoại dài thì xen lượt phản ứng không lời hoặc đổi nét mặt, đừng để một người nói liền quá 2 lượt.`;
 
 const SCHEMA = hasEx => ['{', '  "title": "tên phim",', '  "outline": ["1. ai muốn gì → chuyện gì → hệ quả", "2. …"],',
   '  "cast": [ { "ref": "A", "name": "tên vai trong truyện", "character": "<id trong DANH SÁCH NHÂN VẬT>", "voice": "nữ" } ],', '  "scenes": [', '    {',
@@ -469,7 +479,8 @@ export function normalize(raw, cat, ctx = {}) {
       const fch = l.narr && l.focus ? chOf.get(castOf(l.focus)) : null;
       const target = ch || fch || prev || heroCh;
       const shot = firstBlock || l.narr ? 'medium' : l.peak ? 'xclose' : 'close';
-      blocks.push({ target, shot, start: firstBlock ? 0 : t, end: t + dur + (l.text ? TIMING.gap : 0), peak: l.peak });
+      blocks.push({ target, shot, start: firstBlock ? 0 : t, end: t + dur + (l.text ? TIMING.gap : 0), peak: l.peak,
+        angle: firstBlock || l.narr ? 'front' : storyAngle(l.emo, l.peak, target ? target.x : 0) });
       evs.push({ start: r2(t), text: !!l.text, emo: l.emo, peak: l.peak, narr: l.narr });
       if (l.text) speech.push({ ch, v: l.c && l.c.v, text: l.text, nm: l.narr ? '' : l.c.nm, start: t, dur });
       if (ch) {
@@ -485,13 +496,14 @@ export function normalize(raw, cat, ctx = {}) {
 
     /* Camera: gộp các lượt liền nhau cùng người + cùng cỡ cảnh; các khối liền mạch, không chồng */
     const merged = [];
-    for (const b of blocks) { const p = merged[merged.length - 1]; if (p && p.target === b.target && p.shot === b.shot && !b.peak) p.end = b.end; else merged.push({ ...b }); }
+    for (const b of blocks) { const p = merged[merged.length - 1]; if (p && p.target === b.target && p.shot === b.shot && p.angle === b.angle && !b.peak) p.end = b.end; else merged.push({ ...b }); }
     merged.forEach((b, k) => { b.start = k ? merged[k - 1].end : 0; if (k === merged.length - 1) b.end = s.duration; });
     const camItems = merged.map(b => {
       const d = r2(b.end - b.start), mv = b.shot === 'xclose' ? 'push' : b.shot === 'close' && d >= 3.2 ? 'push' : 'none';
-      return { id: uid(), type: 'cam', ...(ctx.CAMD || {}), target: b.target.id, shot: SHOTS.includes(b.shot) ? b.shot : 'medium', mv, fxk: 'none', start: r2(b.start), dur: Math.max(.5, d), yaw: 0, hgt: 0, fov: SHOT_FOV[b.shot] || 35, mva: b.shot === 'xclose' ? .8 : .45 };
+      return { id: uid(), type: 'cam', ...(ctx.CAMD || {}), target: b.target.id, shot: SHOTS.includes(b.shot) ? b.shot : 'medium', mv, fxk: b.peak ? 'pulse' : 'none', start: r2(b.start), dur: Math.max(.5, d), ...camAngle({ angle: b.angle }), fov: SHOT_FOV[b.shot] || 35, mva: b.shot === 'xclose' ? .8 : .45 };
     });
-    if (camItems.length) s.tracks.push({ id: uid(), items: camItems }); cuts += Math.max(0, camItems.length - 1);
+    const shots = ctx.autoCut === false ? camItems : splitLongCams(camItems, speech.map(x => x.start), uid);
+    if (shots.length) s.tracks.push({ id: uid(), items: shots }); cuts += Math.max(0, shots.length - 1);
 
     /* Clip: đứng yên suốt cảnh, nhường chỗ cho cử chỉ rồi nối lại */
     for (const ch of s.chars) {
@@ -542,6 +554,7 @@ export function normalize(raw, cat, ctx = {}) {
   });
 
   if (noEx.size) W.push('Chưa có skin / biểu cảm: ' + [...noEx].join(', ') + ' — mặt sẽ đơ. Gắn skin ở trang Custom.');
+  if (ctx.autoBg) fillBackgrounds(scenes, list.map(r => [r && r.name, r && r.caption, r && r.bg, raw.title].join(' ')), cat.bgs || [], ctx, W);
   checkStory(raw, info, W);
   return { title: String(raw.title || '').slice(0, 80), scenes, warnings: W, exprCount, subCount, cuts, sfxCount, outline: Array.isArray(raw.outline) ? raw.outline.map(String) : [] };
 }

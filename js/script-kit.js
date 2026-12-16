@@ -382,7 +382,7 @@ function setBg(s, m, ctx) {
 }
 
 /** Cảnh AI quên / ghi sai nền → lấy nền của cảnh liền trước (hoặc liền sau). Cả kịch bản không có nền nào → chọn theo tên khớp nội dung, ưu tiên 360°. */
-function fillBackgrounds(scenes, texts, bgs, ctx, W) {
+export function fillBackgrounds(scenes, texts, bgs, ctx, W) {
   if (!bgs.length) return W.push('Thư viện chưa có nền nào (hoặc chưa tải xong) — bấm “↻ Làm mới thư viện” rồi tạo lại.');
   const pool = [...bgs].sort((p, q) => (q.kind === 'pano') - (p.kind === 'pano'));
   const byName = text => {
