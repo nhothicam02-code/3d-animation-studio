@@ -499,3 +499,6 @@ File thay đổi: js/ai-image-kit.js (MỚI), library.html, tests/ai-image-kit.t
 
 ## Studio › Đổi cả bài › Chép bối cảnh: nền 360° kèm thông số
 Tích “Nền” giờ chép luôn thông số ảnh 360° của cảnh nguồn (xoay, độ sáng, ánh sáng phản chiếu, khoá nền, thu phóng, nền co giãn, độ cao máy chụp / gắn sàn, nâng hạ nền) sang cảnh đích; trước đây chỉ chép ảnh. Bầu cảnh, sương, cây cối… vẫn chỉ chép khi tích “Môi trường”. File thay đổi: studio.html.
+
+## 📎 Dính đồ vật / nhân vật vào nhân vật (Studio)
+Đặt đường đỏ tại lúc muốn dính → chọn đồ vật (hoặc nhân vật được dính vào) → bấm **📎 Dính** trên thanh timeline. Ở tab Thuộc tính chọn vật đem dính, nhân vật, chỗ dính, cỡ, độ lệch và góc xoay. Kéo / kéo dãn / Split khối để đổi thời gian; hết khối thì vật về chỗ cũ. File: js/attach-kit.js (MỚI), studio.html.
