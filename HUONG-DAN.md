@@ -499,3 +499,9 @@ File thay đổi: js/ai-image-kit.js (MỚI), library.html, tests/ai-image-kit.t
 
 ## Studio › Đổi cả bài › Chép bối cảnh: nền 360° kèm thông số
 Tích “Nền” giờ chép luôn thông số ảnh 360° của cảnh nguồn (xoay, độ sáng, ánh sáng phản chiếu, khoá nền, thu phóng, nền co giãn, độ cao máy chụp / gắn sàn, nâng hạ nền) sang cảnh đích; trước đây chỉ chép ảnh. Bầu cảnh, sương, cây cối… vẫn chỉ chép khi tích “Môi trường”. File thay đổi: studio.html.
+
+## Studio › 🎥 Camera: góc máy nghiêng / cao / thấp, nhấn cao trào, tự đổi góc ở thoại dài
+- **Góc máy**: 12 nút dựng sẵn (Chính diện, Nghiêng trái / phải, Ngang mặt, Qua vai, Góc cao, Cao + nghiêng, Góc thấp, Thấp + nghiêng, Từ trên xuống). Mỗi nút chỉ đặt “Góc ngang” + “Độ cao camera”, giữ nguyên cỡ cảnh (Toàn / Trung / Cận / Đặc tả) nên kết hợp tự do; thanh trượt bên dưới vẫn tinh chỉnh được. Mặc định clip mới vẫn là chính diện.
+- **⚡ Nhấn cao trào tại đường đỏ**: thêm clip 2,5 s Đặc tả + tiến vào + nhịp tim. Kèm biểu cảm mạnh / tiếng động / viền đen cho rõ cú twist.
+- **🎬 Tự đổi góc ở đoạn thoại dài**: gom khối Giọng đọc / Phụ đề liền nhau (hở ≤ 0,8 s), đoạn dài hơn ngưỡng (mặc định 6 s) được chia nhịp ~4,5 s; mỗi nhịp một clip camera (xoay vòng Trung / Cận, góc nghiêng, cao, thấp, push / trượt / orbit nhẹ), nhắm người đang nói. Tuỳ chọn thêm biểu cảm phụ (Suy nghĩ, Nghi hoặc, Mỉm cười, Lo lắng…) nếu nhân vật có skin biểu cảm; mặc định không đè clip camera / biểu cảm đã có. Một lần bấm = một bước Ctrl+Z.
+File thay đổi: studio.html.

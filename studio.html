@@ -732,6 +732,43 @@ const camObjs=s=>[...s.chars.map(c=>({id:c.id,name:c.name||c.file||'Nhân vật'
 const camDefTarget=()=>{const o=camObjs(sc());return sel&&o.some(x=>x.id===sel.id)?sel.id:(o[0]||{}).id||''};
 const CAMD={target:'',shot:'close',fp:null,fa:null,ffov:35,yaw:0,hgt:0,pin:0,fov:35,mv:'none',mva:1,fxk:'none',fxi:1,tin:0,tout:0};
 DEFS.cam=()=>({...CAMD,target:camDefTarget(),dur:3});
+/* Góc máy dựng sẵn = (góc ngang yaw, độ cao hgt) quanh đối tượng; dấu của yaw giống thanh “Góc ngang” (− trái, + phải). Cỡ cảnh giữ nguyên. */
+const CAMANG=[['front','Chính diện',0,0],['l35','Nghiêng trái',-35,.1],['r35','Nghiêng phải',35,.1],['l80','Ngang mặt trái',-80,0],['r80','Ngang mặt phải',80,0],['l150','Qua vai trái',-150,.15],['r150','Qua vai phải',150,.15],['hi','Góc cao',0,.6],['hi35','Cao + nghiêng',35,.55],['lo','Góc thấp',0,-.55],['lo35','Thấp + nghiêng',-35,-.5],['top','Từ trên xuống',0,1]];
+const CAMAUTO={min:6,beat:4.5,ex:true,keep:true};
+/* mẫu xoay vòng cho từng nhịp thoại: cỡ cảnh + góc + chuyển động nhẹ; yaw đảo dấu luân phiên để hai bên nhân vật đều được lên hình */
+const CAMPAT=[{shot:'medium',yaw:0,hgt:0,mv:'push',mva:.5,fxk:'none'},{shot:'close',yaw:30,hgt:.1,mv:'none',fxk:'drift',fxi:.6},{shot:'medium',yaw:-30,hgt:.05,mv:'truckR',mva:.4,fxk:'none'},{shot:'close',yaw:-20,hgt:-.3,mv:'push',mva:.4,fxk:'none'},{shot:'medium',yaw:45,hgt:.4,mv:'orbL',mva:.3,fxk:'none'}];
+const CAMREACT=['suy nghi','nghi hoac','mim cuoi','lo lang','ngac nhien','boi roi','tinh nghich'];
+function camClimax(){const s=sc(),o=camCur()||CAMD;
+ if(!camObjs(s).length){say('Cảnh chưa có nhân vật để camera nhắm tới.');setTimeout(()=>say(''),3000);return}
+ const tg=camObjs(s).some(x=>x.id===o.target)?o.target:camDefTarget();
+ addItem('cam',{start:snap(t),dur:2.5,target:tg,shot:'xclose',yaw:-10,hgt:-.1,mv:'push',mva:1.2,fxk:'pulse',fxi:.8,tin:.25,tout:.6});
+ tab='cam';renderTabs();renderPanel();apply();say('✓ Đã thêm clip nhấn cao trào (Đặc tả + tiến vào + nhịp tim). Thêm biểu cảm mạnh / tiếng động / viền đen để rõ cú twist hơn.');setTimeout(()=>say(''),4200)}
+/* Tự tạo clip camera cho các đoạn thoại dài (giọng đọc / phụ đề liền nhau): mỗi nhịp một cỡ cảnh + góc khác, nhắm người đang nói; tuỳ chọn thêm biểu cảm phụ. */
+function camAuto(){const s=sc(),O=CAMAUTO,objs=camObjs(s);
+ if(!objs.length){say('Cảnh chưa có nhân vật để camera nhắm tới.');setTimeout(()=>say(''),3000);return}
+ const who=it=>it.type==='tts'?it.ch:((s.chars.find(c=>c.name===it.who)||{}).id||''),talk=[];
+ for(const tr of s.tracks)for(const it of tr.items)if((it.type==='tts'||it.type==='dlg')&&+it.dur>0)talk.push({a:+it.start,b:+it.start+ +it.dur,ch:who(it)});
+ talk.sort((x,y)=>x.a-y.a);
+ const blocks=[];for(const x of talk){const l=blocks[blocks.length-1];if(l&&x.a-l.b<=.8){l.b=Math.max(l.b,x.b);l.parts.push(x)}else blocks.push({a:x.a,b:x.b,parts:[x]})}
+ const fallback=(s.chars[0]||{}).id||camDefTarget(),spk=(bl,m)=>{const p=bl.parts.find(x=>x.a<=m&&m<=x.b)||bl.parts.reduce((q,x)=>Math.abs((x.a+x.b)/2-m)<Math.abs((q.a+q.b)/2-m)?x:q);return objs.some(o=>o.id===p.ch)?p.ch:fallback};
+ const exAll=s.tracks.flatMap(tr=>tr.items).filter(x=>x.type==='expr'),minL=Math.max(2,+O.min||6),beat=Math.max(1.5,+O.beat||4.5);
+ const clips=[],exs={},ranges=[];let ne=0,bi=0;
+ for(const bl of blocks){const len=bl.b-bl.a;if(len<minL)continue;const n=Math.max(2,Math.round(len/beat)),seg=len/n;
+  for(let i=0;i<n;i++){const a=snap(bl.a+i*seg),b=i===n-1?bl.b:snap(bl.a+(i+1)*seg),dur=r2(b-a);if(dur<.5)continue;
+   if(O.keep&&s.tracks.some(tr=>tr.items.some(c=>c.type==='cam'&&c.start<b-.05&&a<c.start+c.dur-.05)))continue;
+   const p=CAMPAT[(bi*2+i)%CAMPAT.length],tg=spk(bl,(a+b)/2),flip=(bi+i)%2?-1:1;
+   clips.push({id:uid(),type:'cam',...DEFS.cam(),start:a,dur,target:tg,...p,yaw:p.yaw*flip});ranges.push([a,b]);
+   if(O.ex&&i>0){const L=exprList(tg),F=CAMREACT.map(w=>L.find(x=>bFold(x.name)===w)).filter(Boolean);
+    if(F.length){const e=F[(bi+i)%F.length],ea=snap(a+dur*.2),ed=r2(Math.min(2,dur*.6));
+     if(ed>=.4&&!exAll.some(x=>x.ch===tg&&x.start<ea+ed&&ea<x.start+x.dur)&&!(exs[tg]||{items:[]}).items.some(x=>x.start<ea+ed&&ea<x.start+x.dur)){
+      (exs[tg]||(exs[tg]={id:uid(),items:[]})).items.push({id:uid(),type:'expr',...DEFS.expr(),ch:tg,expr:e.id,start:ea,dur:ed});ne++}}}}
+  bi++}
+ if(!clips.length){say('Không có đoạn thoại nào dài từ '+minL+' giây'+(O.keep?' (hoặc chỗ đó đã có clip camera — bỏ tick “Giữ clip camera đã có” để thay).':'.')+' Cần khối Giọng đọc hoặc Phụ đề trên timeline.');setTimeout(()=>say(''),4800);return}
+ if(!O.keep){for(const tr of s.tracks)tr.items=tr.items.filter(c=>!(c.type==='cam'&&ranges.some(([a,b])=>c.start<b-.05&&a<c.start+c.dur-.05)));s.tracks=s.tracks.filter(tr=>tr.items.length)}
+ s.tracks.push({id:uid(),items:clips});for(const k in exs)s.tracks.push(exs[k]);
+ for(const c of clips)if(c.start+c.dur>s.duration)s.duration=Math.ceil(c.start+c.dur);
+ sel=null;tab='cam';touch();renderAll();apply();say('✓ Đã tạo '+clips.length+' clip camera'+(ne?' và '+ne+' biểu cảm phụ':'')+'. Bấm từng clip để chỉnh; sai thì Ctrl+Z.');setTimeout(()=>say(''),4200)}
+$('panel').addEventListener('input',e=>{const k=e.target.dataset.caa;if(!k)return;CAMAUTO[k]=e.target.type==='checkbox'?e.target.checked:(+e.target.value||CAMAUTO[k])});
 const camLabel=it=>{if(it.shot==='free')return 'Góc tự do';const s=sc(),o=camObjs(s).find(x=>x.id===it.target),sh=CAMSH.find(x=>x[0]===it.shot);return (sh?sh[1]:'Camera')+' · '+(o?o.name:'(mất đối tượng)')};
 const camCur=()=>{const c=cur();return c&&c.type==='cam'?c:null};
 const _cBox=new THREE.Box3(),_cSz=new THREE.Vector3(),_cCt=new THREE.Vector3(),_cHd=new THREE.Vector3(),_cQt=new THREE.Quaternion(),_cFw=new THREE.Vector3(),_cEy=new THREE.Vector3(),EYEK=.38,HEAD0=.11;   // EYEK: không có xương mắt thì mắt ≈ xương đầu + 38% chiều cao đầu
@@ -895,23 +932,29 @@ function camPanel(s){
  const o=c||CAMD,N=(k,d)=>FX.nz(o[k],d),
   rng=(k,l,mn,mx,st)=>'<label>'+l+' <b data-camv="'+k+'" style="color:var(--text)">'+r2(N(k,0))+'</b></label><input type="range" data-camk="'+k+'" min="'+mn+'" max="'+mx+'" step="'+st+'" value="'+N(k,0)+'">',
   sel_=(k,a)=>'<select data-camk="'+k+'">'+a.map(x=>'<option value="'+x[0]+'"'+(x[0]===o[k]?' selected':'')+'>'+esc(x[1])+'</option>').join('')+'</select>';
+ const angChips=()=>'<label>Góc máy (nghiêng / cao / thấp)</label><div class="chips" style="grid-template-columns:repeat(3,1fr)">'+CAMANG.map(a=>'<button class="chip'+(Math.abs(N('yaw',0)-a[2])<.5&&Math.abs(N('hgt',0)-a[3])<.02?' on':'')+'" data-camang="'+a[0]+'" title="Góc ngang '+a[2]+'° · độ cao '+a[3]+'">'+a[1]+'</button>').join('')+'</div>';
  let h='<div class="hint">Camera là một <b>clip trên track</b> như mọi khối khác. Chọn đối tượng + cỡ cảnh rồi bấm “＋ Thêm clip camera”: camera đặt <b>thẳng trước mặt</b> đối tượng và bám theo khi nó di chuyển. Giữa hai clip camera nếu có <b>khoảng hở</b> thì camera tự chạy từ góc cũ sang góc mới trong khoảng hở đó. Sau clip camera cuối, khung giữ nguyên góc cuối của clip đó. Góc bạn đang chỉnh ở viewport được giữ nguyên khi đổi tab, thêm clip hoặc chọn clip — chỉ khi tua sang đoạn khác mới lấy theo video.</div>';
  h+=c?'<div class="r" style="margin-top:8px"><b style="flex:1">🎥 Đang sửa: '+esc(camLabel(c))+'</b><button data-camnew="1">＋ Clip mới</button></div>':'<b style="display:block;margin-top:8px">🎥 Clip camera mới</b>';
  const fr_=o.shot==='free';
  if(!fr_)h+='<label>Đối tượng camera nhắm tới</label>'+(objs.length?objs.map(x=>'<div class="li'+(x.id===o.target?' on':'')+'" data-camt="'+x.id+'"><span>'+x.ic+' '+esc(x.name)+'</span>'+(x.id===o.target?'<span>🎯</span>':'')+'</div>').join(''):'<div class="hint">Chưa có nhân vật / mô hình trong cảnh.</div>');
  if(c&&!fr_&&!objs.some(x=>x.id===c.target))h+='<div class="hint" style="color:var(--red)">Đối tượng của clip này không còn trong cảnh — hãy chọn lại.</div>';
  h+='<label>Cỡ cảnh</label><div class="chips" style="grid-template-columns:repeat(5,1fr)">'+CAMSH.map(x=>'<button class="chip'+(o.shot===x[0]?' on':'')+'" data-cams="'+x[0]+'" title="'+x[1]+'">'+x[2]+'<br>'+x[1]+'</button>').join('')+'</div>';
- h+=fr_?'<div class="hint">🖐 <b>Góc tự do</b>: kéo chuột trong khung để xoay, giữ chuột phải để dời, cuộn để zoom — góc nhìn bắt đầu từ khung bạn đang thấy; với clip đã đặt thì bấm “💾 Lưu góc đang xem” để ghi lại. Chuyển động và rung bên dưới vẫn cộng thêm khi tua / phát.</div>'+rng('ffov','Ống kính — FOV (độ, nhỏ = tele)',15,90,1):rng('yaw','Góc ngang (độ) — 0 = thẳng vào mặt, + = sang phải khung hình',-180,180,1)+rng('hgt','Độ cao camera (− thấp, + cao)',-1,1,.05)+(o.shot==='xclose'?'<div class="hint">👁 <b>Đặc tả ghim vào mắt</b>: dùng xương mắt của model nếu có, không thì ước lượng từ xương đầu. Khung còn lệch (thấy trán / mũi nhiều) thì chỉnh “Dời khung”.</div>':'')+rng('pin','Dời khung (− xuống, + lên)',-1,1,.05)+rng('fov','Ống kính — FOV (độ, nhỏ = tele)',15,90,1);
+ h+=fr_?'<div class="hint">🖐 <b>Góc tự do</b>: kéo chuột trong khung để xoay, giữ chuột phải để dời, cuộn để zoom — góc nhìn bắt đầu từ khung bạn đang thấy; với clip đã đặt thì bấm “💾 Lưu góc đang xem” để ghi lại. Chuyển động và rung bên dưới vẫn cộng thêm khi tua / phát.</div>'+rng('ffov','Ống kính — FOV (độ, nhỏ = tele)',15,90,1):angChips()+rng('yaw','Góc ngang (độ) — 0 = thẳng vào mặt, + = sang phải khung hình',-180,180,1)+rng('hgt','Độ cao camera (− thấp, + cao)',-1,1,.05)+(o.shot==='xclose'?'<div class="hint">👁 <b>Đặc tả ghim vào mắt</b>: dùng xương mắt của model nếu có, không thì ước lượng từ xương đầu. Khung còn lệch (thấy trán / mũi nhiều) thì chỉnh “Dời khung”.</div>':'')+rng('pin','Dời khung (− xuống, + lên)',-1,1,.05)+rng('fov','Ống kính — FOV (độ, nhỏ = tele)',15,90,1);
  h+='<label>Chuyển động camera trong clip</label>'+sel_('mv',CAMMV)+rng('mva','Mức độ chuyển động',0,2,.05);
  h+='<label>Hiệu ứng rung / nhịp</label>'+sel_('fxk',CAMFX)+rng('fxi','Cường độ hiệu ứng',0,3,.05);
  h+=rng('tin','Chuyển mượt vào từ góc trước (giây, 0 = cắt thẳng)',0,3,.1)+rng('tout','Chuyển mượt ra về góc thường (giây · 0 = giữ góc cuối)',0,3,.1);
  if(c)h+='<div class="r"><div><label>Bắt đầu (s)</label><input type="number" step="any" data-camk="start" value="'+r2(c.start)+'"></div><div><label>Độ dài (s)</label><input type="number" step="any" min="0.04" data-camk="dur" value="'+r2(c.dur)+'"></div></div>';
  h+=c?'<div class="hint" style="margin-top:10px">Kéo / cuộn chuột trong khung để <b>xem thử</b> góc khác tại thời điểm này — clip, lúc phát và lúc xuất không bị đổi. Tua hoặc phát là về lại góc của clip.</div><button style="width:100%" data-camsave="1" title="Ghi góc đang xem vào clip này (thành góc tự do)">💾 Lưu góc đang xem vào clip</button><div class="r" style="margin-top:8px"><button class="pri" data-camgo="1">👁 Xem khung hình</button><button class="del" data-camdel="'+c.id+'">Xóa clip</button></div>':'<button class="pri" style="width:100%;margin-top:12px" data-camadd="1">＋ Thêm clip camera tại đường đỏ</button>';
  h+='<label>Hiệu ứng ống kính kèm theo'+(c?' (cùng khoảng thời gian clip)':' (tại đường đỏ)')+'</label><div class="chips c2">'+CAMLENS.map(x=>'<button class="chip" data-camfx="'+x[0]+'">'+x[1]+'</button>').join('')+'</div><div class="hint">Rung, lia, orbit, zoom, nghiêng… còn có ở tab ✨ Hiệu ứng → Camera và <b>cộng dồn</b> lên clip camera (orbit / dolly quay quanh đối tượng đang nhắm).</div>';
+ h+='<label>⚡ Nhấn cao trào / cú twist</label><div class="hint">Thêm clip camera 2,5 giây tại đường đỏ: Đặc tả vào mắt + tiến vào + nhịp tim. Nên đặt trùng biểu cảm mạnh, tiếng động, và thêm 🎞 viền đen / tối viền ở nút hiệu ứng ống kính bên dưới.</div><button class="pri" style="width:100%" data-camclimax="1">⚡ Nhấn cao trào tại đường đỏ</button>';
+ h+='<label>🎬 Tự đổi góc ở đoạn thoại dài</label><div class="hint">Tìm các đoạn thoại (giọng đọc / phụ đề) liền nhau dài hơn ngưỡng, chia thành nhịp ngắn, mỗi nhịp một clip camera: cỡ cảnh + góc nghiêng / cao / thấp + chuyển động nhẹ thay đổi, camera nhắm người đang nói.</div><div class="r"><div><label>Đoạn dài từ (giây)</label><input type="number" data-caa="min" min="3" step="0.5" value="'+CAMAUTO.min+'"></div><div><label>Mỗi nhịp (giây)</label><input type="number" data-caa="beat" min="2" step="0.5" value="'+CAMAUTO.beat+'"></div></div><label class="chk"><input type="checkbox" data-caa="ex"'+(CAMAUTO.ex?' checked':'')+'> Thêm biểu cảm phụ cho người đang nói (suy nghĩ, mỉm cười, lo lắng…)</label><label class="chk"><input type="checkbox" data-caa="keep"'+(CAMAUTO.keep?' checked':'')+'> Giữ clip camera đã có (không đè)</label><button class="pri" style="width:100%;margin-top:6px" data-camauto="1">🎬 Tạo góc máy cho cảnh này</button>';
  const all=s.tracks.flatMap(tr=>tr.items).filter(x=>x.type==='cam').sort((a,b)=>a.start-b.start);
  h+='<label>Clip camera trong cảnh ('+all.length+')</label>'+(all.map(x=>'<div class="li'+(c&&c.id===x.id?' on':'')+'" data-camsel="'+x.id+'"><span>🎥 '+esc(camLabel(x))+' · '+r2(x.start)+'–'+r2(x.start+x.dur)+'s</span><button class="del" data-camdel="'+x.id+'">✕</button></div>').join('')||'<div class="hint">Chưa có clip camera nào.</div>');
  return h}
-$('panel').addEventListener('click',e=>{const el=e.target.closest('[data-camt],[data-cams],[data-camadd],[data-camnew],[data-camsel],[data-camdel],[data-camfx],[data-camgo],[data-camsave]');if(!el||!P)return;const d=el.dataset,c=camCur(),o=c||CAMD;
+$('panel').addEventListener('click',e=>{const el=e.target.closest('[data-camt],[data-cams],[data-camadd],[data-camnew],[data-camsel],[data-camdel],[data-camfx],[data-camgo],[data-camsave],[data-camang],[data-camclimax],[data-camauto]');if(!el||!P)return;const d=el.dataset,c=camCur(),o=c||CAMD;
+ if(d.camang!==undefined){const a=CAMANG.find(x=>x[0]===d.camang);if(a){o.yaw=a[2];o.hgt=a[3];camEdit();if(c){touch();renderTL();camPeek(c)}renderPanel();if(c)apply()}return}
+ if(d.camclimax!==undefined)return camClimax();
+ if(d.camauto!==undefined)return camAuto();
  if(d.camt!==undefined||d.cams!==undefined){if(d.camt!==undefined)o.target=d.camt;else if(d.cams==='free'){if(o.shot!=='free')camFreeze(o)}else o.shot=d.cams;camEdit();if(c){touch();renderTL();camPeek(c)}renderPanel();return}
  if(d.camadd!==undefined)return addCam();
  if(d.camnew!==undefined){sel=null;renderTL();renderPanel();renderOv();return}
