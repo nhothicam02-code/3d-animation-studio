@@ -120,7 +120,12 @@ function jointD(k, p) {
 export const LEG_ROOTS = ['lUp', 'rUp'];
 function jointD2(k, P, opt) {
   const d = jointD(k, P[k]);
-  return opt && opt.lockLegs && LEG_ROOTS.includes(k) ? qm(qi(jointD('hips', P.hips)), d) : d;
+  const w = opt ? (opt.lockW ?? (opt.lockLegs ? 1 : 0)) : 0;
+  if (!w || !LEG_ROOTS.includes(k)) return d;
+  const c = qm(qi(jointD('hips', P.hips)), d);
+  if (w >= 1) return c;
+  const sg = d[0] * c[0] + d[1] * c[1] + d[2] * c[2] + d[3] * c[3] < 0 ? -1 : 1;
+  return qn(d.map((v, j) => v * (1 - w) + sg * c[j] * w));
 }
 
 /** Tư thế đủ tham số: lấy mặc định rồi ghi đè bằng pose (đã sanitize hoặc thô). */
@@ -222,6 +227,7 @@ export function sanitizeAction(raw, idx = 0) {
     if (!k || typeof k !== 'object') continue;
     const t = clamp(num(k.t ?? k.time, 0), 0, dur), key = { t: r5(t), pose: {} };
     const e = String(k.ease || '').toLowerCase(); if (EASES.includes(e) && e !== 'flow') key.ease = e;
+    if (typeof k.lock === 'boolean') key.lock = k.lock;
     const root = k.root || {}; key.root = {};
     for (const [n, r] of Object.entries(ROOT_P)) if (root[n] !== undefined && Number.isFinite(+root[n])) key.root[n] = r5(cl(+root[n], r));
     for (const [bn, val] of Object.entries(k.pose || k.joints || k.bones || {})) {
@@ -242,7 +248,7 @@ export function sanitizeAction(raw, idx = 0) {
   const merged = [];                                      // gộp các key trùng thời điểm (key sau ghi đè key trước)
   for (const k of keys) {
     const p = merged[merged.length - 1];
-    if (p && Math.abs(p.t - k.t) < 1e-4) { for (const b of Object.keys(k.pose)) p.pose[b] = { ...(p.pose[b] || {}), ...k.pose[b] }; p.root = { ...p.root, ...k.root }; if (k.ease) p.ease = k.ease; }
+    if (p && Math.abs(p.t - k.t) < 1e-4) { for (const b of Object.keys(k.pose)) p.pose[b] = { ...(p.pose[b] || {}), ...k.pose[b] }; p.root = { ...p.root, ...k.root }; if (k.lock !== undefined) p.lock = k.lock; if (k.ease) p.ease = k.ease; }
     else merged.push(k);
   }
   if (clipped) W.push(tag + clipped + ' góc vượt giới hạn cơ thể → đã kẹp lại.');
@@ -282,14 +288,14 @@ export function buildClip(def, fps = FPS) {
   for (const b of BONES) Q[b] = [];
   const prev = {};
   for (let i = 0; i < n; i++) {
-    const t = def.dur * i / (n - 1), { pose, root } = sampleAt(def, t, cv), loc = poseToLocal(pose, def);
+    const t = def.dur * i / (n - 1), { pose, root } = sampleAt(def, t, cv), opt = { ...def, lockW: lockWeight(def, t) }, loc = poseToLocal(pose, opt);
     times.push(r5(t));
     for (const b of BONES) {
       let q = loc[b], p = prev[b];
       if (p && p[0] * q[0] + p[1] * q[1] + p[2] * q[2] + p[3] * q[3] < 0) q = [-q[0], -q[1], -q[2], -q[3]];   // giữ cùng nửa cầu → nội suy không quay vòng dài
       prev[b] = q; Q[b].push(...q.map(r5));
     }
-    const gy = def.ground === false ? 0 : groundShift(pose, def);
+    const gy = def.ground === false ? 0 : groundShift(pose, opt);
     pv.push(r5(root.x * 100), r5((HIPS_H + gy + root.lift) * 100), r5(root.z * 100));
   }
   const tracks = BONES.map(b => ({ name: mixamoName(b) + '.quaternion', times, values: Q[b], type: 'quaternion' }));
@@ -323,9 +329,9 @@ export function lintAction(def, desc = '') {
   }
   // 2) xoay quanh trục đứng mà vẫn khóa chân
   const tw = fr.map(f => f.pose.hips.twist), twMax = Math.max(...tw.map(Math.abs));
-  if (def.lockLegs && twMax >= 45) out.push('hips.twist tới ' + Math.round(twMax) + '° nhưng "Khóa chân" đang bật nên chân không xoay theo (hai bàn chân lệch khỏi chỗ). Bỏ tick "Khóa chân" / đặt "lockLegs": false.');
+  if (def.lockLegs && !def.keys.some(k => k.lock === false) && twMax >= 45) out.push('hips.twist tới ' + Math.round(twMax) + '° nhưng "Khóa chân" đang bật nên chân không xoay theo (hai bàn chân lệch khỏi chỗ). Bỏ tick "Khóa chân" / đặt "lockLegs": false.');
   const bd = Math.max(...fr.map(f => Math.max(Math.abs(f.pose.hips.bend), Math.abs(f.pose.hips.side))));
-  if (def.lockLegs && bd >= 60) out.push('hips nghiêng / gập tới ' + Math.round(bd) + '° nhưng "Khóa chân" đang bật nên chỉ thân trên nằm xuống, hai chân vẫn đứng thẳng (không ra dáng nằm / ngã / lộn). Bỏ tick "Khóa chân" / đặt "lockLegs": false.');
+  if (def.lockLegs && !def.keys.some(k => k.lock === false) && bd >= 60) out.push('hips nghiêng / gập tới ' + Math.round(bd) + '° nhưng "Khóa chân" đang bật nên chỉ thân trên nằm xuống, hai chân vẫn đứng thẳng (không ra dáng nằm / ngã / lộn). Bỏ tick "Khóa chân" / đặt "lockLegs": false.');
   // 3) hips.twist nhảy > 200° giữa hai key liền nhau mà không có "hold"
   const tk = def.keys.filter(k => k.pose && k.pose.hips && k.pose.hips.twist !== undefined);
   for (let i = 1; i < tk.length; i++) {
@@ -364,6 +370,23 @@ export function lintAction(def, desc = '') {
 }
 
 /* ---------- Phần prompt cho AI ---------- */
+/** Khóa chân: 'on' luôn khóa · 'off' không khóa · 'auto' mở khóa riêng các key có hips xoay / gập lớn (và key kề bên). Trả true nếu vừa mở khóa. */
+export function applyLock(def, mode = 'auto') {
+  const big = k => { const h = (k && k.pose && k.pose.hips) || {}; return Math.abs(h.twist || 0) >= 45 || Math.abs(h.bend || 0) >= 60 || Math.abs(h.side || 0) >= 60; };
+  if (mode !== 'auto') { for (const k of def.keys) delete k.lock; if (mode === 'on') def.lockLegs = true; else delete def.lockLegs; return false; }
+  let opened = false;
+  def.keys.forEach((k, i, a) => { if (k.lock === undefined && def.lockLegs && [a[i - 1], k, a[i + 1]].some(big)) { k.lock = false; opened = true; } });
+  return opened;
+}
+/** Độ khóa chân tại thời điểm t (0 = mở, 1 = khóa): key.lock ghi đè def.lockLegs, chuyển êm giữa hai key. */
+export function lockWeight(def, t) {
+  const w = k => ((k.lock ?? !!def.lockLegs) ? 1 : 0), K = def.keys, i = K.findIndex(k => k.t >= t);
+  if (i < 0) return w(K[K.length - 1]);
+  if (i === 0) return w(K[0]);
+  const u = (t - K[i - 1].t) / (K[i].t - K[i - 1].t || 1), s = u * u * (3 - 2 * u);
+  return w(K[i - 1]) * (1 - s) + w(K[i]) * s;
+}
+
 export const CREATIVE = ['off', 'auto', 'full'];
 export const CREATIVE_LABELS = {
   off: '📚 Chỉ dùng clip có sẵn (như cũ)',
@@ -402,6 +425,7 @@ export function actionGuide(mode = 'auto') {
     : '- QUY TRÌNH CHO MỖI HÀNH ĐỘNG: (1) phân tích nội dung cảnh để biết nhân vật cần làm gì, với cảm xúc / tính cách ra sao; (2) tìm trong DANH SÁCH CLIP một clip THẬT SỰ khớp (đúng loại chuyển động, thời lượng gần đúng) → dùng luôn clip đó, KHÔNG sáng tạo lại; (3) chỉ khi không có clip nào khớp (hoặc danh sách trống) mới tự thiết kế trong \"customActions\" và trỏ tới bằng \"clip\".';
   return `HÀNH ĐỘNG TỰ SÁNG TẠO (\"customActions\") — Studio đọc rồi chạy thẳng, không cần clip có sẵn:
 ${how}
+- Mỗi key có thể thêm \"lock\": true (giữ chân) hoặc false (chân theo hông) để đổi khóa chân theo từng đoạn; không ghi thì theo \"lockLegs\". VD: đoạn cúi chào lock true, đoạn xoay người lock false.
 - Mỗi hành động gồm các KEY (tư thế quan trọng) theo thời gian \"t\" (giây, từ 0). Mỗi key ghi góc (độ) của các khớp cần đổi; Studio tự nội suy mượt giữa các key, tự đặt chân / thân chạm sàn (không bay, không lún) và chống xuyên thịt. Khớp / tham số không ghi = giữ mặc định (đứng thả lỏng) ở key đầu, rồi giữ nguyên giá trị gần nhất. Key t = 0 có thể để \"pose\": {} (bắt đầu từ dáng đứng thả lỏng).
 - Hành động dài 1–30 giây, 3–12 key cho động tác đơn giản; động tác nhiều bước chân / nhiều pha (xoay vòng, chạy, ngã rồi đứng dậy…) cần 12–24 key (tối đa 48), và mỗi lần đổi pha phải có ít nhất 2 key trung gian cách nhau 0.15–0.3 s chứ không nhảy thẳng từ dáng này sang dáng kia; \"loop\": true cho động tác lặp (thở, đi, vẫy…) — Studio tự khép vòng cho liền mạch. Một hành động dùng lại được ở nhiều cảnh / nhân vật qua cùng \"id\" (id chỉ gồm chữ thường, số, gạch ngang). Có thể đặt thẳng khối \"customActions\" ở cùng cấp với \"scenes\".
 - Phân tích như một diễn viên: động tác lớn trước (thân, hông, chân), rồi vai, tay, đầu; thêm chuyển động phụ (đầu nghiêng, thân lắc nhẹ, tay trễ hơn thân một nhịp) để tự nhiên. Làm theo mục "NGUYÊN TẮC DIỄN XUẤT" ở cuối: chuẩn bị trước khi làm, các khớp tới đích lệch nhau, dư chấn sau khi dừng, giữ dáng vẫn thở. Dáng mạnh → key gần nhau + \"ease\": \"out\" / \"back\"; dáng nhẹ → key thưa.

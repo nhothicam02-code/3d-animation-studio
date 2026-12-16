@@ -3,7 +3,7 @@
    nên clip dựng bằng AK.buildClip, retarget sang mọi nhân vật và lưu như clip AI.
    Phần thuần (không đụng DOM) ở trên để kiểm thử bằng node: tests/clip-maker.test.mjs.
    Phần giao diện: mount(ctx) ở cuối file — studio.html truyền vào ctx (xem chú thích ở mount). */
-import * as AK from './action-kit.js';
+import * as AK from './action-kit.js?v=ak6';
 
 const r5 = v => Math.round(v * 1e5) / 1e5;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -146,7 +146,7 @@ export function finalize(def, name) {
 export function compactDef(def) {
   const out = { name: def.name, dur: def.dur, loop: !!def.loop, ...(def.lockLegs ? { lockLegs: true } : {}), keys: [] };
   for (const k of def.keys) {
-    const ck = { t: k.t }; if (k.ease) ck.ease = k.ease;
+    const ck = { t: k.t }; if (k.ease) ck.ease = k.ease; if (typeof k.lock === 'boolean') ck.lock = k.lock;
     const root = {}; for (const [n, v] of Object.entries(k.root || {})) if (Math.abs(v - ROOT_RANGE[n][2]) > 1e-3) root[n] = r5(v);
     if (Object.keys(root).length) ck.root = root;
     const pose = {};
@@ -179,6 +179,7 @@ export function parseAI(text, dflt = {}) {
   const a = list ? list[0] : (ca && typeof ca === 'object' ? ca : raw);
   const { def, warnings } = AK.sanitizeAction(a && typeof a === 'object' && a.lockLegs === undefined && dflt.lockLegs ? { ...a, lockLegs: true } : a, 0);   // AI không ghi lockLegs → giữ chế độ của clip đang mở
   if (list && list.length > 1) warnings.push('AI trả ' + list.length + ' hành động — chỉ dùng hành động đầu tiên.');
+  if (!dflt.lockLegs && AK.applyLock(def)) warnings.push('Đã tự mở khóa chân vì hips xoay / gập lớn (chỉnh lại ở ô “Chân” của từng key).');
   AK.buildClip(def);
   return { def, warnings };
 }
@@ -306,7 +307,7 @@ ${ctx.noProject ? '' : '<button class="pri" data-a="proj" style="width:100%;marg
 <button data-a="undo" title="Hoàn tác">↶</button><button data-a="redo" title="Làm lại">↷</button>
 <button data-a="home" title="Về đầu">⏮</button><button class="pri" data-a="play" id="cmplay">${ctx.preview.playing() ? '⏸ Dừng' : '▶ Chạy thử'}</button><span class="tm" id="cmtm"></span>
 <button data-a="addkey" class="pri" title="Đặt key tại đường đỏ cho XƯƠNG ĐANG CHỌN (giữ nguyên số đo hiện tại); xương khác không bị thêm key">◆ Thêm key xương</button><button data-a="addall" title="Đặt key tại đường đỏ cho TẤT CẢ xương (chụp tư thế hiện tại, hình không đổi)">◆ Key cả người</button><button data-a="dupkey" title="Nhân đôi key đang chọn sang đường đỏ">⧉ Nhân đôi</button><button data-a="delbone" class="del" title="Xóa key của XƯƠNG ĐANG CHỌN tại đường đỏ; xương khác giữ nguyên">🗑 Xóa key xương</button><button data-a="delkey" class="del" title="Xóa key đang chọn cùng số đo của mọi xương trong key đó">🗑 Xóa cả key</button>
-<select data-a="ease" title="Kiểu nội suy từ key này sang key kế">${Object.entries(EASE_VI).map(([k, v]) => `<option value="${k}"${(S.key && S.key.ease || 'flow') === k ? ' selected' : ''}>${v}</option>`).join('')}</select>
+<select data-a="ease" title="Kiểu nội suy từ key này sang key kế">${Object.entries(EASE_VI).map(([k, v]) => `<option value="${k}"${(S.key && S.key.ease || 'flow') === k ? ' selected' : ''}>${v}</option>`).join('')}</select><select data-a="klock" title="Khóa chân tại key đang chọn"><option value="">Chân: theo clip</option><option value="1"${S.key && S.key.lock === true ? ' selected' : ''}>Chân: khóa</option><option value="0"${S.key && S.key.lock === false ? ' selected' : ''}>Chân: mở</option></select>
 <button data-a="prevkey">◀ Key</button><button data-a="nextkey">Key ▶</button>
 <span style="color:var(--muted);font-size:11px">Zoom</span><input type="range" data-a="zoom" min="40" max="400" step="10" value="${S.pps}"></div>
 <div id="cmsc"><div class="cmc" style="width:${LW + W}px">
@@ -327,6 +328,7 @@ ${ctx.noProject ? '' : '<button class="pri" data-a="proj" style="width:100%;marg
     S.key = keyAt(S.def, S.t); updatePlayhead(); refreshValues();
     for (const el of tl.querySelectorAll('.cmk')) el.classList.toggle('sel', S.def.keys[+el.dataset.k] === S.key);
     const sel = tl.querySelector('select[data-a=ease]'); if (sel) sel.value = (S.key && S.key.ease) || 'flow';
+    const kl = tl.querySelector('select[data-a=klock]'); if (kl) kl.value = S.key && typeof S.key.lock === 'boolean' ? (S.key.lock ? '1' : '0') : '';
     const pb = tl.querySelector('#cmplay'); if (pb) pb.textContent = '▶ Chạy thử';
   }
   const snap = c => S.hist.push(S.def, c);
@@ -445,6 +447,7 @@ ${ctx.noProject ? '' : '<button class="pri" data-a="proj" style="width:100%;marg
   tl.addEventListener('click', e => { if (!S) return; const a = e.target.closest('[data-a]'); if (a && a.tagName === 'BUTTON' && !a.disabled) act(a.dataset.a, a); });
   tl.addEventListener('change', e => {
     if (!S) return; const el = e.target;
+    if (el.dataset.a === 'klock') { if (!S.key) return say('Chọn một key (bấm ◆) rồi đổi khóa chân.'); snap(); if (el.value === '') delete S.key.lock; else S.key.lock = el.value === '1'; dirty(); drawTL(); }
     if (el.dataset.a === 'ease') { if (!S.key) return say('Chọn một key (bấm ◆) rồi đổi kiểu nội suy.'); snap(); if (el.value === 'flow') delete S.key.ease; else S.key.ease = el.value; dirty(); drawTL(); }
   });
   tl.addEventListener('input', e => { if (S && e.target.dataset.a === 'zoom') { S.pps = +e.target.value; const sc = tl.querySelector('#cmsc'), l = sc ? sc.scrollLeft : 0; drawTL(); tl.querySelector('#cmsc').scrollLeft = l; } });
