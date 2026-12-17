@@ -19,6 +19,8 @@ const MAX_SAMPLES = 9000;
 const REACH = 0.06;         // bán kính tìm mặt thân gần nhất (mét): sâu hơn mức này coi như không xét
 const TS = 1 << 15;
 
+const LEG_ONLY = true;          // true = VẢI trang phục chỉ va chạm với CHÂN (đùi, cẳng, bàn chân); thân / tay / đầu / bàn tay bị bỏ qua. Tóc / đuôi không đổi. false = hành vi cũ
+const LEG_NAME = /up_?per_?leg|thigh|calf|shin|knee|leg|foot|toe/i;   // dự phòng theo tên xương nếu không suy được từ xương hông → bàn chân
 const SKIP_HAND_OFF = false;   // true = vải lại va chạm với cả bàn tay (hành vi cũ)
 const OUTFIT_SKIP_SLOT = /^(hair|tail|hat|mask|ear)$/;   // tóc / đuôi là thứ đang va chạm; mũ, mặt nạ, hoa tai nằm ở đầu — không dùng làm collider
 const isPieceMesh = m => { for (let o = m; o; o = o.parent) if ((o.userData && o.userData.pieceUid) || /^holder_/.test(o.name || '')) return true; return false; };
@@ -196,6 +198,24 @@ export class BodyCollider {
       for (let q = 0; q < st.n; q++) { let bi = 0, bw = -1; for (let c = 0; c < 4; c++) if (st.bw[4 * q + c] > bw) { bw = st.bw[4 * q + c]; bi = st.bi[4 * q + c]; } this.isHand[st.off + q] = flag[bi]; }
     }
     for (let i = 0; i < this.n; i++) this.isCloth[i] = this.isOutfit[i] | this.isHand[i];
+    // CHỈ CHÂN (chỉ áp dụng cho VẢI trang phục): mẫu thân mà xương chủ đạo KHÔNG thuộc chân thì vải bỏ qua. Tóc / đuôi giữ nguyên như cũ (hashNH).
+    if (LEG_ONLY) {
+      const legRoots = new Set();
+      for (const f of [this.rig.bone('lFoot'), this.rig.bone('rFoot')]) {   // leo từ bàn chân lên tới xương ngay dưới hông = gốc đùi
+        const chain = []; for (let o = f; o; o = o.parent) { if (o === boneHips) break; chain.push(o); }
+        if (chain.length && chain[chain.length - 1].parent === boneHips) legRoots.add(chain[chain.length - 1]);
+      }
+      let legN = 0;
+      for (const st of this.sets) {
+        if (st.outfit) continue;
+        const bones = st.mesh.skeleton.bones, flag = bones.map(b => { for (let o = b; o; o = o.parent) { if (o === boneHips) return 0; if (legRoots.has(o)) return 1; } return LEG_NAME.test(b.name || '') ? 1 : 0; });
+        for (let q = 0; q < st.n; q++) {
+          let bi = 0, bw = -1; for (let c = 0; c < 4; c++) if (st.bw[4 * q + c] > bw) { bw = st.bw[4 * q + c]; bi = st.bi[4 * q + c]; }
+          if (flag[bi]) legN++; else this.isCloth[st.off + q] = 1;
+        }
+      }
+      if (!legN) { console.warn('[body-collider] không tìm thấy xương chân → tắt LEG_ONLY cho lần dựng này'); for (let i = 0; i < this.n; i++) this.isCloth[i] = this.isOutfit[i] | this.isHand[i]; }
+    }
     this.ok = true;
     // 3) bản ở dáng gốc (hệ toạ độ rig.rest): đồng dạng bind → rest, neo ở xương hông
     try { this.buildRest(bindPos, ref || ms[0], bpm, boneHead, boneFoot, boneHips); } catch (e) { console.warn('[body-collider] rest', e); this.hasRest = false; }
@@ -247,9 +267,11 @@ export class BodyCollider {
     this.restNH = true;
     // kiểm tra phép đổi bind → rest: xương hông / thân / đầu phải nằm TRONG thân. Lệch hệ toạ độ thì bỏ bản rest (vải quay về cách đo ở khung đầu tiên)
     let good = 0;
+    const chk = new Hash(); chk.build(rp, this.n, REACH * this.restUpm, null);   // lưới đủ mọi mẫu (lưới rhash có thể đã bỏ thân / đầu)
     for (const b of [boneHips, rig.bone('spine1') || rig.bone('spine'), boneHead]) {
       const r = b && rest.get(b); if (!r) continue;
-      const d = this.restProbeRaw(r.pos.x, r.pos.y, r.pos.z);
+      const s = chk.nearest(rp, r.pos.x, r.pos.y, r.pos.z);
+      const d = s < 0 ? Infinity : (r.pos.x - rp[3 * s]) * rn[3 * s] + (r.pos.y - rp[3 * s + 1]) * rn[3 * s + 1] + (r.pos.z - rp[3 * s + 2]) * rn[3 * s + 2];
       if (Number.isFinite(d) && d < 0.02 * this.restUpm) good++;
     }
     this.hasRest = good >= 2;

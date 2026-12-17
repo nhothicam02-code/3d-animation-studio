@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 console.info('[cloth-physics] build phys15 (chạm thật cho MỌI trang phục: pháp tuyến nội suy mượt, giảm tốc trước khi chạm, trượt dọc bề mặt, dừng hẳn khi gần đứng yên, chỉ dội rất nhẹ)');
-import {getBodyCollider} from './body-collider.js?v=col5';
+import {getBodyCollider} from './body-collider.js?v=col6';
 import {STRAND_K, rootRange, makeStrand, setStiffness, resetStrand, refreshLen, substep, strandQuats, fitStrand, contactResolve, strandRods, CONTACT_DEFAULT} from './strand-core.js?v=phys15';
 
 /**
