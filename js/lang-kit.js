@@ -281,6 +281,8 @@ const PAN = {
 export function pickCast(cat, learn = {}) {
   const T = TEMPLATES[learn.tpl] || TEMPLATES[DEFAULT_TEMPLATE], chars = cat.chars || [];
   const pick = (want, prefer, other) => (want && findBy(chars, want)) || prefer.map(p => findBy(chars, p)).find(Boolean) || chars.find(c => c !== other) || other || null;
+  const pool = (learn.pool || []).map(id => chars.find(c => c.id === id)).filter(Boolean), ep = Math.abs(+learn.episode || 0);
+  if (pool.length > 1 && !learn.host && !learn.partner) return { host: pool[ep % pool.length], partner: pool[(ep + 1) % pool.length] };
   const host = pick(learn.host, T.cast.host, null);
   return { host, partner: pick(learn.partner, T.cast.partner, host) };
 }
@@ -1510,6 +1512,39 @@ ${baseRules(learn, L, I, V)}`;
   },
 };
 
+/* ---- Đa dạng hóa theo số tập: giao diện chữ · cảnh mở đầu · ảnh đúng từ đang dạy ---- */
+const SKINS = [   // [font, chữ gốc, phiên âm, nghĩa, tiêu đề, ghi chú]
+  null,
+  ['Roboto', '#fff6e5', '#ffc2a1', '#a8f0e0', '#ff9f80', '#ffe08a'],
+  ['Montserrat', '#f2fbff', '#b7f46e', '#ffc1e3', '#7fd8ff', '#ffd166'],
+  ['Georgia', '#fffdf5', '#d7c4ff', '#ffd27f', '#9be7b0', '#ffb3b3'],
+];
+function diversify(scenes, c, K, learn) {
+  const ep = K.seed || 0, skin = SKINS[ep % SKINS.length];
+  if (skin) {
+    const map = new Map([COL.tgt, COL.rom, COL.tr, COL.head, COL.pt].map((v, i) => [v, skin[i + 1]]));
+    for (const s of scenes) for (const t of s.tracks) for (const it of t.items) if (it.type === 'dlg') { it.color = map.get(it.color) || it.color; it.font = skin[0]; }
+  }
+  const h = scenes.findIndex(s => s.name.includes('Hook')), o = scenes.findIndex(s => s.name.includes('Mở đầu'));
+  if (h >= 0 && o > h) {
+    if (ep % 3 === 1) scenes.splice(h, 0, ...scenes.splice(o, 1));   // chào trước
+    else if (ep % 3 === 2) scenes.splice(h, 1);                      // vào thẳng bài
+  }
+  const key = s => fold(String(s || '').replace(/\.(png|jpe?g|webp|gif)$/i, '').replace(/[。．.!?！？]/g, ''));
+  const pics = c.review.vocab.map(v => ({ v, m: (learn.images || []).find(m => [key(v.t), key(v.tr)].includes(key(m.name))) })).filter(x => x.m);
+  for (const s of scenes) {
+    const items = [];
+    for (const it of s.tracks.flatMap(t => t.items).filter(x => x.type === 'tts').sort((a, b) => a.start - b.start)) {
+      const p = pics.find(x => it.text.includes(x.v.r || x.v.t) || it.text.includes(x.v.t));
+      if (!p) continue;
+      const last = items[items.length - 1], start = last ? Math.max(it.start, r2(last.start + last.dur)) : it.start, dur = r2(Math.min(s.duration, it.start + it.dur + .8) - start);
+      if (dur > .4) items.push({ id: K.uid(), type: 'img', media: p.m.id, name: p.m.name, w: 18, x: 84, y: 28, rot: 0, opacity: 1, rx: 0, ry: 0, zi: 1, sx: 1, sy: 1, lock: true, start, dur });
+    }
+    if (items.length) s.tracks.push({ id: K.uid(), key: 'img', items });
+  }
+  return scenes;
+}
+
 /* ================= 4 · PROMPT + CHUẨN HÓA ================= */
 /** learn = { lang, ilang, level, tpl, parts, host, partner, rom, tr, split } */
 export function buildPrompt(brief, learn = {}) {
@@ -1534,6 +1569,10 @@ MỖI ĐỐI TƯỢNG L (một câu / cụm / từ) gồm:
 
 ${T.rules(learn, L, I)}
 
+CHỐNG NỘI DUNG CHUNG CHUNG (bắt buộc):
+- Xoay quanh MỘT tình huống cụ thể có trở ngại thật và cách giải quyết (chi tiết rõ: món gì, giá bao nhiêu, hiểu nhầm gì). Lời giảng nêu VÌ SAO nói như vậy, khi nào KHÔNG dùng, lỗi người nói ${I.name} hay mắc. Không viết câu sáo rỗng áp vào bài nào cũng được.
+- Không bịa trải nghiệm cá nhân, số liệu.
+${learn.mine ? '- GÓC NHÌN CỦA TÁC GIẢ (đây là phần riêng của kênh): "' + learn.mine + '". Đưa ý này vào phần mở đầu và ít nhất một ghi chú giải thích, giữ đúng ý, không thêm chi tiết.\n' : ''}${(learn.history || []).length ? '- CÁC BÀI ĐÃ LÀM, không lặp tình huống, tiêu đề, cách mở đầu: ' + learn.history.map(h => h.title + (h.hook ? ' / ' + h.hook : '')).join(' | ') + '\n' : ''}
 TỰ KIỂM TRA TRƯỚC KHI TRẢ LỜI: ${T.check ? T.check(L) + ' Thiếu mục nào thì sửa rồi mới trả.' : `(1) mọi mục trong Ý TƯỞNG đã được dạy, và nếu có danh sách từ vựng thì từng mục đều nằm trong hội thoại? (2) mọi "t" đều 100% ${L.name} và đúng trình độ ${lvl}? (3) ${L.rom ? 'mọi "t" đều có "rom" đúng hệ ' + L.rom + '? (4) ' : ''}mọi câu đều có "tr"? (${L.rom ? 5 : 4}) mỗi ghi chú có "blocks" và khối 1 không chép lại "phrase"? Thiếu mục nào thì sửa rồi mới trả.`}
 Chỉ trả về MỘT khối JSON hợp lệ theo mẫu, không giải thích thêm.
 
@@ -1555,6 +1594,6 @@ export function normalize(raw, cat, ctx) {
   K.theme = pickTheme(cat, learn, c, K.seed);   // bối cảnh xoay vòng theo chủ đề / số tập
   if (K.theme) { if (learn.amb === undefined) learn.amb = 'none'; }   // trong nhà: bỏ tiếng chim hót
   else K.W.push('Thư viện chưa có NỀN nào tên chứa: lớp học / quán cà phê / văn phòng / cửa hàng / nhà bếp — video vẫn dùng sân nhà cũ (dễ bị coi là lặp). Hãy thêm nền ảnh và đặt tên theo bối cảnh.');
-  const scenes = T.build(c, K);
+  const scenes = diversify(T.build(c, K), c, K, learn);
   return { title: c.title.slice(0, 80), scenes, warnings: K.W, film: null, exprCount: K.stats.expr, subCount: K.stats.sub, vocabCount: c.review.vocab.length, learn: true, meta: c.meta, theme: K.theme ? K.theme.id : null, seed: K.seed };
 }
