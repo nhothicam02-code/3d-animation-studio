@@ -74,7 +74,7 @@ import * as LKIT from './js/lang-kit.js?v=9';
 import * as STK from './js/story-kit.js?v=7'; import * as FMUS from './js/film-music.js?v=1';
 import * as AT from './js/attach-kit.js?v=7';
 import * as AK from './js/action-kit.js?v=ak6';
-import * as CMK from './js/clip-maker.js?v=cm11';
+import * as CMK from './js/clip-maker.js?v=cm12';
 import * as SK from './js/skin-kit.js?v=uv3';
 import * as BS from './js/body-shape.js?v=shape2';
 import * as ENVK from './js/env-kit.js?v=toon2';
@@ -696,7 +696,7 @@ async function ccSave(){if(!DRAFT||CLC.busy||CLC.saved)return;
   ccMsg('⏳ Thêm vào danh sách clip (manifest)…');
   m.animations=[entry,...m.animations.filter(x=>x.id!==id)];
   await K.ghPutText('library/manifest.json',JSON.stringify(m,null,2),'Register animation clip '+name);
-  manifest.animations=[{...entry,thumbnail:th||''},...manifest.animations.filter(x=>x.id!==id)];jc[id]={clip};   // có ngay trong lưới, không phải chờ GitHub Pages
+  manifest.animations=[{...entry,thumbnail:th||''},...manifest.animations.filter(x=>x.id!==id)];jc[id]={clip,action:d2};   // có ngay trong lưới, không phải chờ GitHub Pages
   CLC.saved=name;CLC.busy=false;clPick=id;renderPanel();
   ccMsg('✓ Đã lưu lên GitHub và thêm vào danh sách clip (đang được chọn trong lưới bên dưới). Bấm “+ Thêm clip vào timeline” để dùng.')}
  catch(e){CLC.busy=false;renderPanel();ccMsg('Lưu chưa hoàn tất: '+e.message+'\nKiểm tra token (quyền Contents: Read and write) rồi bấm lưu lại — bấm lại sẽ ghi tiếp vào cùng một clip, không tạo bản trùng.')}}
@@ -712,8 +712,11 @@ $('panel').addEventListener('input',e=>{const f=e.target.dataset&&e.target.datas
 $('panel').addEventListener('toggle',e=>{if(e.target.id==='ccBox')CLC.open=e.target.open},true);
 $('panel').addEventListener('click',e=>{const b=e.target.closest('[data-cc]');if(b&&P&&!b.disabled)ccAct(b.dataset.cc)});
 /* ---------- ✋ Tạo clip thủ công (js/clip-maker.js): chọn xương → thanh trượt → key trên timeline → chạy thành clip ---------- */
-const CMS={pid:''};
-const cmBtn=()=>chOf()?'<div class="r" style="margin-top:10px"><button class="pri" data-cm="new" style="flex:1" title="Mở trình tạo clip: chỉnh từng xương, đặt key trên timeline, chạy thử rồi lưu">✋ Tạo clip thủ công (chỉnh từng xương)</button>'+(DRAFT?'<button data-cm="edit" title="Mở bản nháp đang xem thử (clip AI) trong trình chỉnh tay">✎ Chỉnh tay bản nháp</button>':'')+'</div>':'';
+const CMS={pid:'',mode:'new',item:null,keep:null,clc:null};   // mode: new | draft (bản nháp AI) | clip (clip đang chọn trên timeline)
+/** Định nghĩa góc khớp của clip đang chọn trên timeline: clip AI trong dự án, hoặc clip thư viện có lưu kèm "action". Không có → null. */
+const clipDef=id=>(P&&P.genClips&&P.genClips[id])||(jc[id]&&jc[id].action)||null;
+const selClipDef=()=>{const{it}=clipCtx();return it?clipDef(it.clip):null};
+const cmBtn=()=>chOf()?(selClipDef()?'<button class="pri" data-cm="clip" style="width:100%;margin-top:10px" title="Mở clip đang chọn trên timeline trong trình chỉnh tay">✎ Chỉnh tay clip đang chọn</button>':'')+'<div class="r" style="margin-top:10px"><button class="pri" data-cm="new" style="flex:1" title="Mở trình tạo clip: chỉnh từng xương, đặt key trên timeline, chạy thử rồi lưu">✋ Tạo clip thủ công (chỉnh từng xương)</button>'+(DRAFT?'<button data-cm="edit" title="Mở bản nháp đang xem thử (clip AI) trong trình chỉnh tay">✎ Chỉnh tay bản nháp</button>':'')+'</div>':'';
 const CM=CMK.mount({panel:$('cmP'),tl:$('cmT'),cats:CLC_CATS,say:m=>say(m),
  preview:{
   open(def){DRAFT={def};ccDropCache();ccPlay();if(CPV){CPV.hold=true;CPV.t=0}},
@@ -722,15 +725,23 @@ const CM=CMK.mount({panel:$('cmP'),tl:$('cmT'),cats:CLC_CATS,say:m=>say(m),
   play(){if(!CPV)ccPlay();if(CPV)CPV.hold=false},
   pause(){if(CPV)CPV.hold=true},
   time:()=>CPV?CPV.t:0,playing:()=>!!(CPV&&!CPV.hold),alive:()=>!!CPV,
-  close(){ccStop();DRAFT=null;ccDropCache()}},
- async save(def,o){DRAFT={def};CLC.name=o.name;CLC.cat=o.cat;CLC.desc=CLC.desc.trim()||'Tạo thủ công trong Studio (chỉnh từng xương)';CLC.saved='';await ccSave();if(CPV)CPV.hold=true;return{ok:!!CLC.saved,msg:CLC.msg}},
- addToProject(def){const ch=chOf();if(!ch)return 'Chọn nhân vật trước.';const first=!CMS.pid;if(first)CMS.pid='tay-'+K.slug(def.name||'clip')+'-'+Date.now().toString(36);
-  P.genClips[CMS.pid]={...def,id:CMS.pid};for(const k in R)delete R[k].clips[CMS.pid];
-  if(first){clPick=CMS.pid;clipGo('add')}else{for(const s of P.scenes)for(const c of s.chars)for(const x of c.clips)if(x.clip===CMS.pid)x.dur=r2(def.dur);touch();renderTL();apply()}
-  return first?'✓ Đã lưu clip “'+def.name+'” trong dự án và đặt lên timeline của '+ch.name+' tại đường đỏ. Chỉnh tiếp rồi bấm lại để cập nhật clip.':'✓ Đã cập nhật clip “'+def.name+'” trong dự án.'},
+  close(){ccStop();DRAFT=CMS.keep;if(CMS.clc)Object.assign(CLC,CMS.clc);ccDropCache()}},   // trả lại bản nháp AI có trước khi mở trình chỉnh
+ async save(def,o){DRAFT={def};CLC.name=o.name;CLC.cat=o.cat;CLC.desc=CLC.desc.trim()||'Tạo thủ công trong Studio (chỉnh từng xương)';CLC.saved='';await ccSave();if(CPV)CPV.hold=true;const r={ok:!!CLC.saved,msg:CLC.msg};if(r.ok&&CMS.mode==='draft'){CMS.keep={def};CMS.clc={...CLC}}return r},
+ addToProject(def){const ch=chOf();if(!ch)return 'Chọn nhân vật trước.';if(CMS.mode==='draft'){CMS.keep={def};CMS.clc.name=def.name}
+  const first=!CMS.pid;if(first)CMS.pid='tay-'+K.slug(def.name||'clip')+'-'+Date.now().toString(36);
+  const old=P.genClips[CMS.pid]||(CMS.item&&clipDef(CMS.item.clip)),oldDur=old?r2(old.dur):null;
+  P.genClips[CMS.pid]={...def,id:CMS.pid};for(const k in R){delete R[k].clips[CMS.pid];if(R[k].cur===CMS.pid)R[k].cur='~'}
+  if(first&&!CMS.item){clPick=CMS.pid;clipGo('add')}else{
+   if(CMS.item&&CMS.item.clip!==CMS.pid){CMS.item.clip=clPick=CMS.pid}   // clip thư viện: chỉ khối đang chọn chuyển sang bản đã sửa, thư viện giữ nguyên
+   for(const s of P.scenes)for(const c of s.chars)for(const x of c.clips)if(x.clip===CMS.pid&&oldDur!==null&&Math.abs(x.dur-oldDur)<.011){x.dur=r2(def.dur);s.duration=Math.max(s.duration,Math.ceil(x.start+x.dur))}   // khối đã kéo giãn tay thì giữ độ dài
+   touch();renderTL();apply()}
+  return first&&!CMS.item?'✓ Đã lưu clip “'+def.name+'” trong dự án và đặt lên timeline của '+ch.name+' tại đường đỏ. Chỉnh tiếp rồi bấm lại để cập nhật clip.':'✓ Đã cập nhật clip “'+def.name+'” trên timeline.'},
+ projLabel:()=>CMS.mode==='clip'?'✓ Cập nhật clip trên timeline':'',
  onOpen(){document.body.classList.add('cm-on')},
  onClose(){document.body.classList.remove('cm-on');renderPanel();renderTL();apply()}});
-$('panel').addEventListener('click',e=>{const b=e.target.closest('[data-cm]');if(!b||!P)return;if(!chOf())return say('Chọn một nhân vật trước (bấm tên ở timeline hoặc click vào nhân vật trong khung).');CMS.pid='';CLC.pid='';CLC.saved='';CM.open(b.dataset.cm==='edit'&&DRAFT?DRAFT.def:null)});
+$('panel').addEventListener('click',e=>{const b=e.target.closest('[data-cm]');if(!b||!P||CM.isOpen())return;if(!chOf())return say('Chọn một nhân vật trước (bấm tên ở timeline hoặc click vào nhân vật trong khung).');
+ const mode=b.dataset.cm==='edit'?'draft':b.dataset.cm==='clip'?'clip':'new',def=mode==='draft'?DRAFT&&DRAFT.def:mode==='clip'?selClipDef():null;if(mode!=='new'&&!def)return say('Không đọc được dữ liệu của clip này.');
+ const item=mode==='clip'?clipCtx().it:null;Object.assign(CMS,{mode,item,pid:item&&P.genClips[item.clip]?item.clip:'',keep:DRAFT,clc:{...CLC}});CLC.pid='';CLC.saved='';CM.open(def)});
 
 /** Ngữ cảnh tab Biểu cảm: đang chọn 1 clip biểu cảm → {it, ch} (sửa clip) · đang chọn nhân vật → {it:null, ch} (thêm clip mới). */
 function exprCtx(){const it=cur();if(it&&stype()==='expr')return{it,ch:sc().chars.find(c=>c.id===it.ch)||null};return{it:null,ch:chOf()}}
