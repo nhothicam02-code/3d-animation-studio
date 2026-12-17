@@ -97,6 +97,73 @@ export function layout(n, L = LAYOUT) {
   return out;
 }
 
+/* ---- DÀN CẢNH (blocking): AI chọn ô trái/giữa/phải + xa/gần + hướng nhìn + tư thế; code đổi sang tọa độ rồi tự giãn cách, tránh che mặt / lọt khung ----
+   x: trục ngang (+ = phải màn hình). z: + = gần máy. rot: độ, + = quay mặt sang phải màn hình. */
+export const BLOCK = {
+  sp: { sat: 1.25, vua: 1.7, xa: 2.6 },          // bước giữa hai ô ngang liền kề ("spacing" của cảnh)
+  z: { xa: -.8, vua: 0, gan: .8 },               // độ xa / gần máy
+  minDx: 1.1, minDist: 1.3,                      // 2 người luôn cách nhau ít nhất từng ấy (ngang / thực), kể cả spacing "sát"
+  maxX: 3.6, zMin: -1.6, zMax: 1.6,              // giữ trong khung cảnh trung
+  clear: { close: 1.5, xclose: 1.8 },            // người khác phải đứng ngoài khoảng ngang này quanh người đang được quay cận
+  faceMin: 25, faceMax: 55, inward: 35           // góc nghiêng khi nhìn người khác (vẫn thấy mặt), góc "vào trong / ra ngoài"
+};
+const SLOT = { traixa: -2, trai: -1, giua: 0, phai: 1, phaixa: 2 };
+const kf = v => fold(v).replace(/[^a-z]/g, '');
+
+/** Đổi ô AI chọn → tọa độ thô. order = mảng vai; bySt = Map(vai → {slot, depth, face, clip}); spacing đã kf(). Người chưa có ô → ô trống gần giữa nhất. */
+function blockPlan(order, bySt, spacing) {
+  const G = BLOCK.sp[spacing] || BLOCK.sp.vua, items = order.map(c => {
+    const e = bySt.get(c) || {}, s = SLOT[kf(e.slot)], z = BLOCK.z[kf(e.depth)];
+    return { c, x: s === undefined ? null : s * G, z: z === undefined ? 0 : z, face: e.face };
+  });
+  const taken = new Set(items.filter(i => i.x !== null).map(i => i.x)), cand = [0, 1, -1, 2, -2, 3, -3].map(v => v * G);
+  for (const it of items) if (it.x === null) { it.x = cand.find(x => !taken.has(x)); if (it.x === undefined) it.x = 0; taken.add(it.x); }
+  return items;
+}
+
+/** Hướng mặt sau khi đã chốt chỗ đứng. face: "" (mặc định: nghiêng nhẹ vào trong) | máy | ref/tên người cần nhìn | vào trong | ra ngoài. Không bao giờ quay lưng. */
+function faceAll(items, refC) {
+  const at = new Map(items.map(i => [i.c, i])), sg = v => (v > 0 ? 1 : v < 0 ? -1 : 0);
+  for (const it of items) {
+    const f = kf(it.face);
+    let r = it.x ? -sg(it.x) * LAYOUT.tilt : 0;                                   // mặc định
+    if (/^(may|camera|ongkinh|thang)/.test(f)) r = 0;
+    else if (/^vaotrong|^trong/.test(f)) r = -sg(it.x) * BLOCK.inward;
+    else if (/^ra/.test(f)) r = sg(it.x) * BLOCK.inward;
+    else if (f) {
+      const t = at.get(refC(it.face));
+      if (t && t !== it) { const dx = t.x - it.x, dz = t.z - it.z, ang = Math.atan2(Math.abs(dx), dz) * 180 / Math.PI; r = sg(dx || 1) * clampN(ang, BLOCK.faceMin, BLOCK.faceMax); }
+    }
+    it.rot = r2(r); delete it.face;
+  }
+  return items;
+}
+
+/** Giãn cách + chống che / lọt khung. items [{c,x,z,...}] sửa tại chỗ (giữ nguyên thứ tự trái → phải, chỉ NỚI khoảng cách, rồi căn lại quanh tâm cũ).
+ *  camReq [{c, shot}] = các cú quay cận sẽ có trong cảnh: hàng xóm của người được quay cận phải cách ≥ B.clear[shot].
+ *  Quá đông thì thu về mức tối thiểu (minDx / minDist). Trả mảng câu cảnh báo cho chỗ không giải quyết được. */
+export function resolveBlocking(items, camReq = [], B = BLOCK) {
+  for (const it of items) { it.x = num(it.x, 0); it.z = clampN(num(it.z, 0), B.zMin, B.zMax); }
+  const need = (a, b) => Math.max(B.minDx, Math.sqrt(Math.max(0, B.minDist * B.minDist - (a.z - b.z) ** 2)));
+  const clr = new Map(); for (const r of camReq) { const t = items.find(i => i.c === r.c); if (t) clr.set(t, Math.max(clr.get(t) || 0, B.clear[r.shot] || 0)); }
+  const bad = [], srt = items.map((it, i) => ({ it, i })).sort((p, q) => p.it.x - q.it.x || p.i - q.i).map(p => p.it);
+  if (srt.length > 1) {
+    const mean = srt.reduce((t, i) => t + i.x, 0) / srt.length, lim = 2 * B.maxX, sum = a => a.reduce((t, v) => t + v, 0);
+    const G = srt.slice(1).map((b, k) => { const a = srt[k], hard = need(a, b), soft = Math.max(hard, clr.get(a) || 0, clr.get(b) || 0); return { a, b, hard, soft, d: b.x - a.x }; });
+    let gaps = G.map(g => Math.max(g.d, g.soft));
+    if (sum(gaps) > lim) gaps = G.map(g => g.soft);
+    if (sum(gaps) > lim) gaps = G.map(g => g.hard);
+    const span = sum(gaps); let x = clampN(mean - span / 2, -B.maxX, B.maxX - span);
+    srt[0].x = x; G.forEach((g, k) => { x += gaps[k]; g.b.x = x; });
+    G.forEach((g, k) => {
+      if (gaps[k] < g.hard - .05) bad.push(g.a.c.nm + ' và ' + g.b.c.nm + ' vẫn đứng quá gần (cảnh quá đông)');
+      else if (gaps[k] < g.soft - .05) bad.push('cận mặt ' + ((clr.get(g.a) || 0) >= (clr.get(g.b) || 0) ? g.a : g.b).c.nm + ' có người lọt vào khung (cảnh quá đông)');
+    });
+  }
+  items.forEach(i => { i.x = r2(i.x); i.z = r2(i.z); });
+  return [...new Set(bad)];
+}
+
 /* ---- Vị trí do AI chọn: đội hình + thứ tự trái → phải (AI không ghi tọa độ để khỏi đứng chồng nhau) ---- */
 export function formation(kind, n, L = LAYOUT) {
   const k = fold(kind).replace(/[^a-z]/g, '');
@@ -295,7 +362,7 @@ export function packSfx(items, uid, sceneDur) {
 }
 
 /* ---------- PROMPT ---------- */
-const RULES = lang => `MỤC TIÊU DUY NHẤT: người xem CHƯA đọc truyện vẫn hiểu ngay — ai đang nói, họ ở đâu, muốn gì, vừa xảy ra chuyện gì, vì sao có cảnh tiếp theo.
+const RULES = (lang, creative) => `MỤC TIÊU DUY NHẤT: người xem CHƯA đọc truyện vẫn hiểu ngay — ai đang nói, họ ở đâu, muốn gì, vừa xảy ra chuyện gì, vì sao có cảnh tiếp theo.
 
 QUY TẮC
 1) DÀN Ý TRƯỚC. Điền "outline": mỗi nhịp truyện lớn MỘT dòng theo dạng "ai muốn gì → chuyện gì xảy ra → hệ quả". Liệt kê đủ MỌI nhịp của Ý TƯỞNG theo đúng thứ tự; không bỏ, không đảo, không thêm nhân vật / tình tiết làm đổi kết truyện. Phần truyện nói kết quả mà thiếu quá trình thì thêm quá trình bằng THOẠI (người ta bàn bạc, giải thích, cãi nhau), đừng bỏ qua.
@@ -308,21 +375,29 @@ QUY TẮC
 5) CẢM XÚC: mỗi câu có "emo" (1–2 từ: vui, giận, buồn, ngạc nhiên, sợ, tự mãn, nghi ngờ, xấu hổ, ghen, bình thường…) và "expr" = đúng id / tên trong DANH SÁCH BIỂU CẢM của CHÍNH nhân vật đó (không có thì bỏ trống). Nét mặt phải đổi theo diễn biến. Mỗi cảnh đánh dấu "peak": true cho ĐÚNG MỘT câu cảm xúc mạnh nhất (sẽ quay siêu cận). Cuối cảnh nên có một lượt KHÔNG LỜI để bắt phản ứng, vd {"who":"B","emo":"giận","expr":"…","hold":2} (hold 1,5–3 giây, không có "text").
 6) DÀN VAI ("cast") cho CẢ PHIM, khai một lần: mỗi vai một "ref" (A, B, C…), "name" = tên vai trong truyện, "character" = MỘT nhân vật thư viện, mỗi vai một nhân vật KHÁC nhau (ưu tiên nhân vật có trong DANH SÁCH BIỂU CẢM; hợp tính cách / giới tính / loài với vai). Ở mọi cảnh chỉ dùng lại đúng "ref". Tối đa 5 vai. KHÔNG cần dùng hết nhân vật được đưa; không tự thêm vai phụ để ai cũng có đất diễn. Thiếu nhân vật cho một vai nhỏ thì gộp vào lời dẫn (narrator), đừng để một nhân vật đóng hai vai.
 7) NỀN ("bg"): id trong DANH SÁCH NỀN, ưu tiên loại pano; cùng địa điểm thì cùng id ở mọi cảnh; không có nền hợp thì bỏ trống.
-8) CỬ CHỈ ("clip", TÙY CHỌN): chỉ khi câu thoại cần động tác rõ nghĩa (vẫy tay, chỉ tay, gật / lắc đầu, cúi chào…) và có clip gần nghĩa trong DANH SÁCH CLIP; tối đa 1–2 lần mỗi cảnh. Không có thì bỏ.
-9) VỊ TRÍ: mỗi cảnh ghi "stage" = các "ref" có mặt, xếp theo thứ tự TRÁI → PHẢI trên khung hình, và "layout" = "vòng cung" (trò chuyện thường), "đối mặt" (cãi nhau, thách thức; hai phe đứng hai bên) hoặc "hàng ngang" (cùng đứng trước một người / sự kiện). Cùng địa điểm thì giữ nguyên bên đứng của mỗi người giữa các cảnh; chỉ đổi khi truyện có lý do.
+8) CỬ CHỈ ("clip"): ${creative
+   ? 'BẮT BUỘC khi chế độ sáng tạo đang bật. Mỗi cảnh phải có ít nhất 2–3 lượt ghi "clip" = id một hành động do BẠN TỰ SÁNG TẠO, khai trong mảng "customActions" ở cấp ngoài cùng của JSON. Câu nào có động từ / cảm xúc mạnh (chỉ tay, chạy, ngã, ôm, giậm chân, nhảy, run sợ, ăn mừng…) thì có hành động riêng, hợp đúng câu đó. ƯU TIÊN hành động tự sáng tạo, chỉ dùng clip thư viện khi có clip khớp hoàn toàn. Lượt không lời (hold) cũng nên có hành động phản ứng. Hành động mỗi lượt không dài hơn lượt đó.'
+   : 'chỉ khi câu thoại cần động tác rõ nghĩa (vẫy tay, chỉ tay, gật / lắc đầu, cúi chào…) và có clip gần nghĩa trong DANH SÁCH CLIP; tối đa 1–2 lần mỗi cảnh. Không có thì bỏ.'}
+9) DÀN CẢNH (BLOCKING). Trước khi viết thoại một cảnh, TỰ PHÂN TÍCH: ai là tâm điểm, ai đối đầu ai, ai phải thấy mặt ai, ai chỉ đứng nghe. Ghi 1–2 câu vào "blocking" (vd "A tâm điểm đứng giữa; B đối đầu bên phải, gần máy hơn; C chỉ nghe nên đứng xa bên trái"). Rồi mỗi người trong "stage" là MỘT đối tượng {"ref","slot","depth","face","clip"}:
+   • slot (vị trí ngang): "trái xa" | "trái" | "giữa" | "phải" | "phải xa". Hai phe đối đầu đứng hai bên; người được nhắc tới / bị hỏi đứng giữa. Mỗi người một ô riêng.
+   • depth (xa / gần máy): "xa" | "vừa" | "gần". Người đứng cạnh nhau theo chiều ngang thì cho khác depth; TUYỆT ĐỐI không để ai đứng ngay phía trước mặt người khác (che mặt khi quay cận).
+   • face (hướng nhìn): "máy" (mặc định) | ref của người họ đang nhìn (nghiêng tối đa ~55°, vẫn thấy mặt) | "vào trong" | "ra ngoài" (chỉ khi truyện có lý do). Không quay lưng.
+   • clip (TÙY CHỌN): tư thế / việc họ làm suốt cảnh (khoanh tay, ngồi, nhìn xa, ôm gối…) — id trong DANH SÁCH CLIP${creative ? ' hoặc id trong "customActions"' : ''}; không có thì bỏ.
+   Cả cảnh ghi "spacing": "vừa" (mặc định) | "xa" (xa cách, cãi nhau, đối đầu) | "sát" (CHỈ khi ôm, thì thầm, ghì nhau…). Mặc định đừng đứng sát nhau: tránh đè nhau và tránh lọt vào khung hình của người đang được quay cận. Người không dính đến cú quay cận thì đứng cách xa theo chiều ngang. Cùng địa điểm giữ nguyên chỗ đứng giữa các cảnh; chỉ đổi khi truyện có lý do (bước vào, bỏ đi, tiến lại gần).
 10) GIỌNG: mỗi vai trong "cast" có "voice" = đúng một trong "nữ", "nam", "bé gái", "bé trai", "bà", "ông", theo tuổi và giới của VAI trong truyện.
 11) ĐỪNG ghi camera, tọa độ, hiệu ứng, âm thanh, thời gian — Studio tự dựng.
 12) CAO TRÀO & CÚ NGOẶT: người xem phải hiểu ngay điều gì vừa đổi. Dựng bằng lượt thoại: vài câu ngắn dần → một lượt KHÔNG LỜI ("hold": 1.5) của người sắp bị tác động → sự thật nói bằng MỘT câu ngắn, rõ, đánh "peak": true → lượt KHÔNG LỜI phản ứng ("hold": 2, nét mặt khác hẳn) → một câu nối lại chi tiết đã gài ở cảnh trước. Đoạn thoại dài thì xen lượt phản ứng không lời hoặc đổi nét mặt, đừng để một người nói liền quá 2 lượt.`;
 
-const SCHEMA = hasEx => ['{', '  "title": "tên phim",', '  "outline": ["1. ai muốn gì → chuyện gì → hệ quả", "2. …"],',
+const SCHEMA = (hasEx, creative) => ['{', '  "title": "tên phim",', '  "outline": ["1. ai muốn gì → chuyện gì → hệ quả", "2. …"],',
   '  "cast": [ { "ref": "A", "name": "tên vai trong truyện", "character": "<id trong DANH SÁCH NHÂN VẬT>", "voice": "nữ" } ],', '  "scenes": [', '    {',
-  '      "name": "tên cảnh", "beat": 1, "bg": "<id nền>", "caption": "Sáng hôm sau · sân nhà", "focus": "A",', '      "layout": "đối mặt", "stage": ["A", "B"],', '      "goal": "điều thay đổi khi hết cảnh",', '      "lines": [',
+  '      "name": "tên cảnh", "beat": 1, "bg": "<id nền>", "caption": "Sáng hôm sau · sân nhà", "focus": "A",', '      "blocking": "phân tích 1–2 câu: ai tâm điểm, ai đối đầu, ai đứng xa vì sao", "spacing": "vừa",',
+  '      "stage": [ { "ref": "A", "slot": "trái", "depth": "vừa", "face": "B", "clip": "<id tư thế, tùy chọn>" }, { "ref": "B", "slot": "phải", "depth": "gần", "face": "máy" } ],', '      "goal": "điều thay đổi khi hết cảnh",', '      "lines": [',
   '        { "who": "narrator", "text": "lời dẫn ngắn (nếu cần)", "focus": "A" },',
-  '        { "who": "A", "text": "lời thoại", "emo": "vui"' + (hasEx ? ', "expr": "<id biểu cảm của A>"' : '') + ', "clip": "<id clip, tùy chọn>" },',
+  '        { "who": "A", "text": "lời thoại", "emo": "vui"' + (hasEx ? ', "expr": "<id biểu cảm của A>"' : '') + ', "clip": "' + (creative ? '<id trong customActions — BẮT BUỘC ở vài lượt mỗi cảnh>' : '<id clip, tùy chọn>') + '" },',
   '        { "who": "B", "text": "lời đáp", "emo": "ngạc nhiên"' + (hasEx ? ', "expr": "<id biểu cảm của B>"' : '') + ', "peak": true },',
   '        { "who": "A", "emo": "giận"' + (hasEx ? ', "expr": "<id biểu cảm của A>"' : '') + ', "hold": 2 }', '      ]', '    }', '  ]', '}'].join('\n');
 
-export function buildPrompt(brief, cat, { scenes = 0, total = 0, lang = 'vi', animFilter = '', maxAnims = 80, maxBgs = 80 } = {}) {
+export function buildPrompt(brief, cat, { scenes = 0, total = 0, lang = 'vi', animFilter = '', maxAnims = 80, maxBgs = 80, creative = false } = {}) {
   const L = (arr, f) => arr.length ? arr.map(f).join('\n') : '(trống)';
   const tagged = findMentions(brief, cat), chars = tagged.length ? tagged : cat.chars;
   brief = tagged.length ? stripMentions(brief, cat) : brief;
@@ -339,13 +414,13 @@ ${String(brief).trim()}
 ${size}
 ${tagged.length ? 'Chỉ dùng các nhân vật được gắn thẻ @ trong ý tưởng, không thêm nhân vật khác.\n' : ''}CHỈ DÙNG id / tên có trong các DANH SÁCH ở cuối; không bịa. Tên là manh mối duy nhất (bạn không nhìn thấy nhân vật / nền): suy nội dung từ tên, tên có thể viết dính liền hoặc không dấu.
 
-${RULES(lang)}
+${RULES(lang, creative)}
 
-TỰ KIỂM TRA TRƯỚC KHI TRẢ LỜI: (1) outline đủ mọi nhịp của Ý TƯỞNG, đúng thứ tự? (2) mỗi cảnh một nơi, câu đầu nêu rõ tình huống, cuối cảnh có thay đổi? (3) người chưa biết truyện đọc từng câu có hiểu "nó / chuyện đó" là gì không? (4) mỗi vai luôn dùng đúng một ref và một nhân vật? (5) mỗi cảnh có đúng một "peak" và nét mặt đổi theo diễn biến? (6) mọi id lấy đúng từ DANH SÁCH?
+TỰ KIỂM TRA TRƯỚC KHI TRẢ LỜI: (1) outline đủ mọi nhịp của Ý TƯỞNG, đúng thứ tự? (2) mỗi cảnh một nơi, câu đầu nêu rõ tình huống, cuối cảnh có thay đổi? (3) người chưa biết truyện đọc từng câu có hiểu "nó / chuyện đó" là gì không? (4) mỗi vai luôn dùng đúng một ref và một nhân vật? (5) mỗi cảnh có đúng một "peak" và nét mặt đổi theo diễn biến? (6) mọi id lấy đúng từ DANH SÁCH? (7) mỗi cảnh có \"blocking\", mỗi người có slot / depth / face; không ai đứng ngay trước mặt người khác; không đứng sát nhau trừ khi truyện cần?
 Chỉ trả về MỘT khối JSON hợp lệ theo mẫu, không giải thích thêm.
 
 MẪU JSON:
-${SCHEMA(hasEx)}
+${SCHEMA(hasEx, creative)}
 
 —— TÀI NGUYÊN THƯ VIỆN ——
 
@@ -370,6 +445,7 @@ function checkStory(raw, scenesInfo, W) {
     if (!si.bg) W.push(t + 'chưa có nền.');
     if (si.long) W.push(t + si.long + ' câu quá dài (>160 ký tự) — khó đọc phụ đề.');
     if (si.dur > 30) W.push(t + 'dài ' + si.dur + ' giây — nên tách cảnh.');
+    if (si.n >= 2 && !si.blocked) W.push(t + 'AI chưa dàn vị trí (slot / depth / face) — dùng bố cục mặc định.');
     if (!si.goal) W.push(t + 'thiếu "goal" (điều thay đổi khi hết cảnh).');
     if (i === 0 && !si.caption && !si.narr) W.push(t + 'cảnh đầu chưa có caption / lời dẫn giới thiệu bối cảnh.');
     if (i > 0 && si.newPlace && !si.caption && !si.narr) W.push(t + 'đổi nơi nhưng không có caption / lời dẫn báo trước.');
@@ -449,15 +525,30 @@ export function normalize(raw, cat, ctx = {}) {
     add(focusC || firstSp);
     for (const l of lines) { add(l.c); if (l.narr && l.focus) add(castOf(l.focus)); }
     for (const p of (rs.present || [])) add(castOf(p));
-    const stage = (Array.isArray(rs.stage) ? rs.stage : []).map(r => cast.get(String(r).trim())).filter(Boolean);   // chỉ nhận vai đã khai, không tự thêm người
+    const stEnt = [], bySt = new Map(), refC = r => cast.get(String(r ?? '').trim()) || [...cast.values()].find(c => fold(c.nm) === fold(r) || fold(c.m.name) === fold(r)) || null;
+    for (const e of (Array.isArray(rs.stage) ? rs.stage : [])) {   // chỉ nhận vai đã khai, không tự thêm người; nhận "A" hoặc {ref, slot, depth, face, clip}
+      const o = e && typeof e === 'object' ? e : { ref: e }, c = refC(o.ref ?? o.who ?? o.name);
+      if (c && !bySt.has(c)) { const en = { c, slot: o.slot ?? o.x, depth: o.depth ?? o.dist, face: o.face ?? o.facing, clip: o.clip ?? o.pose }; stEnt.push(en); bySt.set(c, en); }
+    }
+    const stage = stEnt.map(e => e.c);
     for (const c of stage) add(c);
     if (order.length > LAYOUT.max) { W.push(tag + 'quá ' + LAYOUT.max + ' nhân vật — chỉ giữ ' + LAYOUT.max + ' người đầu.'); order.length = LAYOUT.max; }
     const chOf = new Map();
-    let pos = layout(order.length);
-    if (stage.length || rs.layout) {   // AI đã chọn chỗ đứng; người không có trong "stage" đứng tiếp bên phải
-      const rank = c => { const i = stage.indexOf(c); return i < 0 ? stage.length + order.indexOf(c) : i; };
-      const line = [...order].sort((a, b) => rank(a) - rank(b)), f = formation(rs.layout, line.length);
-      pos = order.map(c => f[line.indexOf(c)]);
+    let pos = layout(order.length), blocked = false;
+    const camReq = lines.filter(l => l.c && l.text).map(l => ({ c: l.c, shot: l.peak ? 'xclose' : 'close' }));
+    const spKey = kf(rs.spacing ?? rs.gap ?? '');
+    if (stEnt.some(e => e.slot !== undefined && String(e.slot).trim() !== '')) {   // AI dàn chỗ đứng theo ô trái/giữa/phải + xa/gần
+      blocked = true;
+      const items = blockPlan(order, bySt, spKey), bad = resolveBlocking(items, camReq, spKey === 'sat' ? { ...BLOCK, clear: {} } : BLOCK);
+      faceAll(items, refC); pos = items; if (bad.length) W.push(tag + bad.join('; ') + '.');
+    } else {
+      if (stage.length || rs.layout) {   // kiểu cũ: AI chỉ nêu thứ tự trái → phải + layout
+        const rank = c => { const i = stage.indexOf(c); return i < 0 ? stage.length + order.indexOf(c) : i; };
+        const line = [...order].sort((a, b) => rank(a) - rank(b)), f = formation(rs.layout, line.length);
+        pos = order.map(c => f[line.indexOf(c)]);
+      }
+      const items = order.map((c, k) => ({ c, ...pos[k] })), bad = resolveBlocking(items, camReq);
+      pos = items; if (bad.length) W.push(tag + bad.join('; ') + '.');
     }
     order.forEach((c, k) => {
       const m = c.m, ch = { id: uid(), file: m.custom ? m.custom.base : m.file, name: m.name, ...(m.custom ? { custom: { id: m.custom.id, dataPath: m.custom.dataPath, name: m.custom.name } } : {}),
@@ -466,6 +557,10 @@ export function normalize(raw, cat, ctx = {}) {
     });
     const heroCh = chOf.get(order[0]) || null;
     const castList = [...cast.values()], idleOf = new Map(order.map(c => [chOf.get(c), idles[castList.indexOf(c) % idles.length]]));   // cùng vai → cùng kiểu thở ở mọi cảnh
+    for (const e of stEnt) if (e.clip !== undefined && String(e.clip).trim() !== '') {   // "làm gì" suốt cảnh: tư thế thay cho clip đứng yên
+      const ch = chOf.get(e.c), an = findBy(cat.anims, e.clip); if (!ch) continue;
+      if (an) idleOf.set(ch, an); else W.push(tag + 'không tìm thấy tư thế “' + e.clip + '” cho ' + e.c.nm + ' — dùng đứng yên.');
+    }
 
     /* Dựng thời gian */
     const caption = String(rs.caption || '').trim();
@@ -543,14 +638,14 @@ export function normalize(raw, cat, ctx = {}) {
     }
 
     if (!s.chars.length) W.push(tag + 'cảnh không có nhân vật hợp lệ nào.');
-    if (rs.goal) s.note = String(rs.goal).slice(0, 300);
+    if (rs.goal || rs.blocking) s.note = [rs.goal && String(rs.goal), rs.blocking && 'Dàn cảnh: ' + rs.blocking].filter(Boolean).join(' | ').slice(0, 450);
     scenes.push(s);
 
     /* thông tin kiểm tra */
     const sp = lines.filter(l => l.text), speakers = new Set(lines.filter(l => l.c).map(l => l.c)); let run = 0, mx = 0, lastC = null;
     for (const l of sp) { if (l.c && l.c === lastC) run++; else run = 1; lastC = l.c; mx = Math.max(mx, run); }
     const place = key || ''; 
-    info.push({ name: nm, speech: sp.length, speakers, run: mx, bg: !!bm, long: sp.filter(l => l.text.length > 160).length, dur: s.duration, goal: !!String(rs.goal || '').trim(), caption: !!caption, narr: lines.some(l => l.narr), newPlace: place !== prevPlace });
+    info.push({ name: nm, speech: sp.length, speakers, run: mx, bg: !!bm, long: sp.filter(l => l.text.length > 160).length, dur: s.duration, goal: !!String(rs.goal || '').trim(), caption: !!caption, narr: lines.some(l => l.narr), newPlace: place !== prevPlace, n: order.length, blocked });
     prevPlace = place;
   });
 
