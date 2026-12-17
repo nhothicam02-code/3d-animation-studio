@@ -20,6 +20,7 @@ const REACH = 0.06;         // bán kính tìm mặt thân gần nhất (mét): 
 const TS = 1 << 15;
 
 const LEG_ONLY = true;          // true = VẢI trang phục chỉ va chạm với CHÂN (đùi, cẳng, bàn chân); thân / tay / đầu / bàn tay bị bỏ qua. Tóc / đuôi không đổi. false = hành vi cũ
+const PELVIS_TOO = true;        // true = tính cả xương hông (mông / xương chậu) vào vùng chân, để váy không bị lún vào mông và không có mép cắt cụt ở đùi trên
 const LEG_NAME = /up_?per_?leg|thigh|calf|shin|knee|leg|foot|toe/i;   // dự phòng theo tên xương nếu không suy được từ xương hông → bàn chân
 const SKIP_HAND_OFF = false;   // true = vải lại va chạm với cả bàn tay (hành vi cũ)
 const OUTFIT_SKIP_SLOT = /^(hair|tail|hat|mask|ear)$/;   // tóc / đuôi là thứ đang va chạm; mũ, mặt nạ, hoa tai nằm ở đầu — không dùng làm collider
@@ -208,7 +209,7 @@ export class BodyCollider {
       let legN = 0;
       for (const st of this.sets) {
         if (st.outfit) continue;
-        const bones = st.mesh.skeleton.bones, flag = bones.map(b => { for (let o = b; o; o = o.parent) { if (o === boneHips) return 0; if (legRoots.has(o)) return 1; } return LEG_NAME.test(b.name || '') ? 1 : 0; });
+        const bones = st.mesh.skeleton.bones, flag = bones.map(b => { if (PELVIS_TOO && b === boneHips) return 1; for (let o = b; o; o = o.parent) { if (o === boneHips) return 0; if (legRoots.has(o)) return 1; } return LEG_NAME.test(b.name || '') ? 1 : 0; });
         for (let q = 0; q < st.n; q++) {
           let bi = 0, bw = -1; for (let c = 0; c < 4; c++) if (st.bw[4 * q + c] > bw) { bw = st.bw[4 * q + c]; bi = st.bi[4 * q + c]; }
           if (flag[bi]) legN++; else this.isCloth[st.off + q] = 1;
