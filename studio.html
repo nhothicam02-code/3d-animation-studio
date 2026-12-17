@@ -71,7 +71,7 @@ import * as K from './js/character-kit.js?v=phys14';
 import * as FX from './js/fx-kit.js?v=toon1';
 import * as SKIT from './js/script-kit.js?v=ai19';
 import * as LKIT from './js/lang-kit.js?v=9';
-import * as STK from './js/story-kit.js?v=7'; import * as FMUS from './js/film-music.js?v=1';
+import * as STK from './js/story-kit.js?v=9'; import * as FMUS from './js/film-music.js?v=1';
 import * as AT from './js/attach-kit.js?v=7';
 import * as AK from './js/action-kit.js?v=ak6';
 import * as CMK from './js/clip-maker.js?v=cm12';
@@ -1248,7 +1248,7 @@ const aiEp=()=>{try{return +localStorage.getItem('3dis.ai.ep')||aiHist().length}
 const aiLearn=()=>AI.kind==='lang'?{mine:(AI.mine||'').trim(),pool:AI.pool||[],images:media.filter(m=>m.lib&&m.type==='img'&&!String(m.cat).startsWith('bg')).map(m=>({id:m.id,name:m.name})),history:aiHist().slice(-12),episode:aiEp()+1,lang:AI.learnLang,ilang:AI.ilang,level:AI.level,tpl:AI.tplId,parts:parseInt(AI.parts)||0,host:AI.host,partner:AI.partner,rom:AI.rom,tr:AI.tr,split:AI.split,full:AI.full,sfx:AI.sfx,music:AI.music,amb:AI.amb,musicId:aiLibId(AI.musicSrc)||(t=>t.length?t[aiEp()%t.length].id:'')(aiLibAud('bgmusic').filter(m=>m.cat==='bgmusic')),sfxIds:aiSfxIds()}:null;
 const aiEst=()=>estDur;
 const aiFilm=()=>!aiLearn()&&AI.kind!=='tale'&&AI.mode==='film';
-const aiTaleOpts=()=>({scenes:parseInt(AI.n)||0,total:parseInt(AI.total)||0,lang:'vi',animFilter:AI.animQ});
+const aiTaleOpts=()=>({scenes:parseInt(AI.n)||0,total:parseInt(AI.total)||0,lang:'vi',animFilter:AI.animQ,creative:aiCreative()});
 const aiTaleSize=()=>'🧸 AI tự chia cảnh theo số nhịp truyện (mỗi cảnh ~10–20 giây). Muốn cố định: nhập “Số cảnh”.';
 const aiOpts=()=>({...aiOpts0(),sfx:AI.ssfx!==false,shots:AI.shots||[]});
 const aiCreative=()=>AI.kind!=='lang'&&AI.creative!=='off';
