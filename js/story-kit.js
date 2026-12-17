@@ -676,6 +676,7 @@ export function normalize(raw, cat, ctx = {}) {
   const list = Array.isArray(raw && raw.scenes) ? raw.scenes : Array.isArray(raw) ? raw : null;
   if (!list || !list.length) throw new Error('Kịch bản không có mảng "scenes".');
   raw = Array.isArray(raw) ? { scenes: raw } : raw;
+  if (raw._repaired) W.push('JSON của AI bị cắt giữa chừng (hết token) — đã cứu ' + list.length + ' cảnh; cảnh cuối có thể thiếu lời. Giảm số cảnh / chia truyện làm hai lần để đủ.');
 
   /* Dàn vai toàn phim: ref → { m (nhân vật thư viện), nm (tên vai) } */
   const only = Array.isArray(ctx.pool) && ctx.pool.length ? ctx.pool : null, src = only || cat.chars;   // có thẻ @ → chỉ lấy trong số đã gắn

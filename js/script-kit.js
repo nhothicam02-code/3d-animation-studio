@@ -357,19 +357,52 @@ DANH SÁCH ÂM THANH (id | tên | giây):
 ${L(audio, a => a.id + ' | ' + a.name + ' | ' + a.dur)}`;
 }
 
-/** Lấy JSON từ câu trả lời của AI (có thể kèm ```json … ``` hoặc chữ thừa). */
+/** Sửa các lỗi JSON hay gặp của AI: xuống dòng thật / dấu nháy kép chưa thoát trong chuỗi, dấu phẩy thừa. */
+function sanitizeJSON(s) {
+  let out = '', inStr = false;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (!inStr) { out += c; if (c === '"') inStr = true; continue; }
+    if (c === '\\') { out += c + (s[i + 1] ?? ''); i++; continue; }
+    if (c === '"') {
+      let j = i + 1; while (j < s.length && /\s/.test(s[j])) j++;
+      if (j >= s.length || ',}]:'.includes(s[j])) { out += c; inStr = false; } else out += '\\"';   // nháy kép nằm giữa lời thoại
+      continue;
+    }
+    if (c === '\n') out += '\\n'; else if (c === '\r') continue; else if (c === '\t') out += ' '; else out += c;
+  }
+  return out.replace(/,\s*([}\]])/g, '$1');
+}
+/** JSON bị cắt giữa chừng (AI hết token): lùi về phần tử hoàn chỉnh cuối cùng rồi đóng ngoặc. Trả null nếu không cứu được. */
+function repairTruncated(s) {
+  const st = []; let inStr = false, esc = false, cut = -1, cutStack = null;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (inStr) { if (esc) esc = false; else if (c === '\\') esc = true; else if (c === '"') inStr = false; continue; }
+    if (c === '"') inStr = true;
+    else if (c === '{' || c === '[') st.push(c);
+    else if (c === '}' || c === ']') { st.pop(); if (st.length) { cut = i + 1; cutStack = st.slice(); } }
+  }
+  if (cut < 0 || !cutStack.length) return null;
+  return s.slice(0, cut).replace(/,\s*$/, '') + cutStack.reverse().map(x => x === '{' ? '}' : ']').join('');
+}
+/** Lấy JSON từ câu trả lời của AI (có thể kèm ```json … ``` hoặc chữ thừa). Tự sửa lỗi cú pháp thường gặp; JSON bị cắt thì cứu phần đầu và gắn _repaired = true. */
 export function extractJSON(text) {
   let s = String(text ?? '').trim();
   const fence = s.match(/```(?:json)?\s*([\s\S]*?)```/i);
   if (fence) s = fence[1].trim();
-  const a = s.indexOf('{'), b = s.lastIndexOf('}');
-  if (a < 0 || b <= a) throw new Error('Không tìm thấy JSON trong nội dung đã dán.');
-  s = s.slice(a, b + 1);
-  try { return JSON.parse(s); }
-  catch (e) {
-    try { return JSON.parse(s.replace(/,\s*([}\]])/g, '$1')); }   // bỏ dấu phẩy thừa
-    catch { throw new Error('JSON sai cú pháp: ' + e.message); }
-  }
+  const a = s.indexOf('{');
+  if (a < 0) throw new Error('Không tìm thấy JSON trong nội dung đã dán.');
+  const b = s.lastIndexOf('}');
+  if (b <= a) s = s + '}';
+  const body = s.slice(a);
+  const tries = [() => JSON.parse(body.slice(0, body.lastIndexOf('}') + 1)), () => JSON.parse(body.replace(/,\s*([}\]])/g, '$1')),
+    () => JSON.parse(sanitizeJSON(body.slice(0, body.lastIndexOf('}') + 1)))];
+  let first;
+  for (const t of tries) { try { return t(); } catch (e) { first = first || e; } }
+  const fixed = repairTruncated(sanitizeJSON(body));
+  if (fixed) { try { const o = JSON.parse(fixed); if (o && typeof o === 'object') { o._repaired = true; return o; } } catch { /* rơi xuống lỗi gốc */ } }
+  throw new Error('JSON sai cú pháp: ' + first.message);
 }
 
 /** Kiểm tra cấu trúc phim (thuần, không đụng DOM): hook · mâu thuẫn/xung đột · hài · cú ngoặt kết · thông điệp.
@@ -443,6 +476,7 @@ export function normalize(raw, cat, ctx) {
   const list = Array.isArray(raw) ? raw : Array.isArray(raw && raw.scenes) ? raw.scenes : null;
   if (!list || !list.length) throw new Error('Kịch bản không có mảng "scenes".');
   const scenes = [];
+  if (raw && raw._repaired) W.push('JSON của AI bị cắt giữa chừng (hết token) — đã cứu ' + list.length + ' cảnh; cảnh cuối có thể thiếu lời. Giảm số cảnh hoặc chia truyện làm hai lần.');
 
   list.forEach((rs, i) => {
     const nm = (rs && rs.name) || 'Cảnh ' + (i + 1), tag = '“' + nm + '”: ';
