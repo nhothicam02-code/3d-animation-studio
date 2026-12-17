@@ -71,7 +71,7 @@ import * as K from './js/character-kit.js?v=phys14';
 import * as FX from './js/fx-kit.js?v=toon1';
 import * as SKIT from './js/script-kit.js?v=ai19';
 import * as LKIT from './js/lang-kit.js?v=9';
-import * as STK from './js/story-kit.js?v=9'; import * as FMUS from './js/film-music.js?v=1';
+import * as STK from './js/story-kit.js?v=10'; import * as FMUS from './js/film-music.js?v=1';
 import * as AT from './js/attach-kit.js?v=7';
 import * as AK from './js/action-kit.js?v=ak6';
 import * as CMK from './js/clip-maker.js?v=cm12';
@@ -825,6 +825,16 @@ function camClear(S,az,dist,camY,aimY,hw,lat,B){
  const ca=Math.cos(az),sa=Math.sin(az),dx=S.fx*ca+S.fz*sa,dz=-S.fx*sa+S.fz*ca,rx=dz,rz=-dx;
  const px=S.hx+dx*dist+rx*lat,pz=S.hz+dz*dist+rz*lat;
  return !camHit(B,px,camY,pz,S.hx,aimY,S.hz,hw)}
+/* Khung “thoáng”: người khác không được cắt ngang / sát mép khung, cũng không thành mảng lớn ở tiền cảnh. Trả true = ổn.
+   Chiếu theo hướng nhìn thật của camera: dep = độ sâu trước máy, lt = lệch ngang, nửa bề ngang khung tại độ sâu đó = dep·tan(fov/2)·aspect. */
+function camEdge(S,az,dist,camY,aimY,lat,B,th,asp){
+ const ca=Math.cos(az),sa=Math.sin(az),dx=S.fx*ca+S.fz*sa,dz=-S.fx*sa+S.fz*ca,rx=dz,rz=-dx,px=S.hx+dx*dist+rx*lat,pz=S.hz+dz*dist+rz*lat;
+ let fx=S.hx-px,fz=S.hz-pz;const L=Math.hypot(fx,fz);if(L<1e-6)return true;fx/=L;fz/=L;
+ for(const b of B){const vx=b.x-px,vz=b.z-pz,dep=vx*fx+vz*fz;if(dep<.05)continue;
+  const lt=Math.abs(-vx*fz+vz*fx),hf=dep*th*asp,inn=lt-b.r,out=lt+b.r;
+  if(inn<hf*1.05&&out>hf*.8)return false;      /* cắt ngang hoặc sát mép khung */
+  if(dep<dist*.45&&inn<hf*1.1)return false}    /* tiền cảnh quá gần máy */
+ return true}
 /* Tư thế camera của một clip tại thời điểm tt → o={p,a,fov,roll} */
 /* Bề ngang tối thiểu cần thấy (so với chiều cao khung V) — khổ đứng 9:16 hẹp ngang nên phải lùi camera để không cắt mặt/mũ */
 const FITW={xclose:1.25,close:1.25,medium:.9,wide:.5};
@@ -860,7 +870,9 @@ function camPose(c,tt,o){
   const pit=free?0:Math.min(60,Math.max(-35,FX.nz(c.pit,0)))*D2R,lift=dist*Math.sin(pit);dist*=Math.cos(pit);   // Góc trên / dưới
  if(!free&&!S.prop&&S.id){const B=camBlockers(S);if(B.length){const base=az,cy=ay+hOff+vy+lift,hw0=Math.max(.08,(V||1)*asp*.2);let best=null;   /* hw0: nửa bề ngang “bóng” mục tiêu trong khung (~20% bề ngang khung) */
    /* Thử xoay camera quanh mục tiêu: ưu tiên góc nhỏ & không ra sau lưng (±72°), nới dần độ rộng bóng, cuối cùng mới cho ra sau (±180°) */
-   for(const[lim,k]of[[6,1],[6,.5],[15,1],[15,.5],[6,0],[15,0]]){for(let i=0;i<=lim&&best===null;i++){for(const sg of(i?[1,-1]:[1])){const t=base+sg*i*.2094;if(camClear(P0,t,dist,cy,ay,hw0*k,lat,B)){best=t;break}}}if(best!==null)break}
+   const thv=Math.tan(fov*D2R/2);   /* Ưu tiên góc vừa không bị che vừa không có ai sát / cắt mép khung (trừ Toàn cảnh); không có thì quay về cách cũ */
+    if(sh!=='wide'){for(const[lim,k]of[[6,1],[6,.5],[15,1],[15,.5]]){for(let i=0;i<=lim&&best===null;i++){for(const sg of(i?[1,-1]:[1])){const t=base+sg*i*.2094;if(camClear(P0,t,dist,cy,ay,hw0*k,lat,B)&&camEdge(P0,t,dist,cy,ay,lat,B,thv,asp)){best=t;break}}}if(best!==null)break}}
+    if(best===null)for(const[lim,k]of[[6,1],[6,.5],[15,1],[15,.5],[6,0],[15,0]]){for(let i=0;i<=lim&&best===null;i++){for(const sg of(i?[1,-1]:[1])){const t=base+sg*i*.2094;if(camClear(P0,t,dist,cy,ay,hw0*k,lat,B)){best=t;break}}}if(best!==null)break}
    if(best!==null)az=best}}
  const ca=Math.cos(az),sa=Math.sin(az),dx=P0.fx*ca+P0.fz*sa,dz=-P0.fx*sa+P0.fz*ca,rx=dz,rz=-dx;   // dx,dz: hướng từ mặt ra camera · rx,rz: phải màn hình
  o.a.set(P0.hx+rx*(lat+jx),ay+jy,P0.hz+rz*(lat+jx));
