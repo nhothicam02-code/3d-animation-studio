@@ -404,7 +404,7 @@ QUY TẮC
 8) CỬ CHỈ ("clip"): ${creative
    ? 'BẮT BUỘC khi chế độ sáng tạo đang bật. Mỗi cảnh phải có ít nhất 2–3 lượt ghi "clip" = id một hành động do BẠN TỰ SÁNG TẠO, khai trong mảng "customActions" ở cấp ngoài cùng của JSON. Câu nào có động từ / cảm xúc mạnh (chỉ tay, chạy, ngã, ôm, giậm chân, nhảy, run sợ, ăn mừng…) thì có hành động riêng, hợp đúng câu đó. ƯU TIÊN hành động tự sáng tạo, chỉ dùng clip thư viện khi có clip khớp hoàn toàn. Lượt không lời (hold) cũng nên có hành động phản ứng. Hành động mỗi lượt không dài hơn lượt đó.'
    : 'chỉ khi câu thoại cần động tác rõ nghĩa (vẫy tay, chỉ tay, gật / lắc đầu, cúi chào…) và có clip gần nghĩa trong DANH SÁCH CLIP; tối đa 1–2 lần mỗi cảnh. Không có thì bỏ.'}
-8b) HÀNH ĐỘNG & ĐẠO CỤ: người xem phải THẤY chuyện xảy ra, không chỉ nghe kể. Mỗi cảnh có ít nhất 2 lượt ghi \"act\" (một trong: ${ACTS.join(', ')}) và, nếu truyện cho phép, một đạo cụ được chuyền tay: \"prop\" (một trong: ${Object.keys(PROPS).join(', ')}) kèm \"do\" (cầm | đưa | ném | đặt) và \"to\" (ref người nhận). Các hành động ôm, hôn, đánh, nắm tay, ngủ cạnh cũng phải ghi \"to\"; \"hôn\" CHỈ giữa hai nhân vật người lớn, không bao giờ với trẻ em. Lời thoại phải khớp hành động.
+8b) HÀNH ĐỘNG & ĐẠO CỤ: người xem phải THẤY chuyện xảy ra, không chỉ nghe kể. Mỗi cảnh có ít nhất 2 lượt ghi \"act\" (một trong: ${ACTS.join(', ')}) và, nếu truyện cho phép, một đạo cụ được chuyền tay: \"prop\" (một trong: ${Object.keys(PROPS).join(', ')}, hoặc TÊN MỚI do bạn khai ở \"customProps\") kèm \"do\" (cầm | đưa | ném | đặt) và \"to\" (ref người nhận). Các hành động ôm, hôn, đánh, nắm tay, ngủ cạnh cũng phải ghi \"to\"; \"hôn\" CHỈ giữa hai nhân vật người lớn, không bao giờ với trẻ em. Lời thoại phải khớp hành động. ĐẠO CỤ MỚI: vật không có trong danh sách thì khai ở \"customProps\" (cấp ngoài cùng JSON): {name, shape: hộp|cầu|trụ|tấm|cốc|sách|hoa, size: mét (0.15–0.8), color: #rrggbb}; mỗi vật một tên riêng (hai quả bóng khác màu = hai tên). Tối đa 3 đạo cụ chuyền tay mỗi cảnh; mỗi lượt chỉ một đạo cụ chính.
 9) DÀN CẢNH (BLOCKING). Trước khi viết thoại một cảnh, TỰ PHÂN TÍCH: ai là tâm điểm, ai đối đầu ai, ai phải thấy mặt ai, ai chỉ đứng nghe. Ghi 1–2 câu vào "blocking" (vd "A tâm điểm đứng giữa; B đối đầu bên phải, gần máy hơn; C chỉ nghe nên đứng xa bên trái"). Rồi mỗi người trong "stage" là MỘT đối tượng {"ref","slot","depth","face","clip"}:
    • slot (vị trí ngang): "trái xa" | "trái" | "giữa" | "phải" | "phải xa". Hai phe đối đầu đứng hai bên; người được nhắc tới / bị hỏi đứng giữa. Mỗi người một ô riêng.
    • depth (xa / gần máy): "xa" | "vừa" | "gần". Người đứng cạnh nhau theo chiều ngang thì cho khác depth; TUYỆT ĐỐI không để ai đứng ngay phía trước mặt người khác (che mặt khi quay cận). "gần" chỉ dành cho tâm điểm của cảnh; người phụ KHÔNG đứng gần máy hơn người chính (sẽ thành mảng lớn sát mép khung).
@@ -416,7 +416,7 @@ QUY TẮC
 12) CAO TRÀO & CÚ NGOẶT: người xem phải hiểu ngay điều gì vừa đổi. Dựng bằng lượt thoại: vài câu ngắn dần → một lượt KHÔNG LỜI ("hold": 1.5) của người sắp bị tác động → sự thật nói bằng MỘT câu ngắn, rõ, đánh "peak": true → lượt KHÔNG LỜI phản ứng ("hold": 2, nét mặt khác hẳn) → một câu nối lại chi tiết đã gài ở cảnh trước. Đoạn thoại dài thì xen lượt phản ứng không lời hoặc đổi nét mặt, đừng để một người nói liền quá 2 lượt.`;
 
 const SCHEMA = (hasEx, creative) => ['{', '  "title": "tên phim",', '  "outline": ["1. ai muốn gì → chuyện gì → hệ quả", "2. …"],',
-  '  "cast": [ { "ref": "A", "name": "tên vai trong truyện", "character": "<id trong DANH SÁCH NHÂN VẬT>", "voice": "nữ" } ],', '  "scenes": [', '    {',
+  '  "cast": [ { "ref": "A", "name": "tên vai trong truyện", "character": "<id trong DANH SÁCH NHÂN VẬT>", "voice": "nữ" } ],', '  "customProps": [ { "name": "chìa khóa", "shape": "tấm", "size": 0.2, "color": "#d4af37" } ],', '  "scenes": [', '    {',
   '      "name": "tên cảnh", "beat": 1, "bg": "<id nền>", "caption": "Sáng hôm sau · sân nhà", "focus": "A",', '      "blocking": "phân tích 1–2 câu: ai tâm điểm, ai đối đầu, ai đứng xa vì sao", "spacing": "vừa",',
   '      "stage": [ { "ref": "A", "slot": "trái", "depth": "vừa", "face": "B", "clip": "<id tư thế, tùy chọn>" }, { "ref": "B", "slot": "phải", "depth": "gần", "face": "máy" } ],', '      "goal": "điều thay đổi khi hết cảnh",', '      "lines": [',
   '        { "who": "narrator", "text": "lời dẫn ngắn (nếu cần)", "focus": "A" },',
@@ -484,12 +484,18 @@ function checkStory(raw, scenesInfo, W) {
 export const ACTS = ['lại gần', 'lùi', 'nhảy', 'giật mình', 'giậm chân', 'lắc người', 'cúi', 'ngã', 'xoay vòng', 'bỏ đi', 'ôm', 'hôn', 'đánh', 'nắm tay', 'ngủ cạnh'];
 /* đạo cụ dựng sẵn: [hình, kích thước, màu] */
 export const PROPS = { 'hộp quà': ['box', .34, 0xd83a56], 'quả bóng': ['ball', .3, 0xff8c1a], 'quyển sách': ['book', .32, 0x2f6fdb], 'cái cốc': ['cup', .22, 0xf2f2f2], 'điện thoại': ['phone', .24, 0x222831], 'bức thư': ['letter', .28, 0xfff1c9], 'bông hoa': ['flower', .36, 0xff5fa2], 'quả táo': ['ball', .18, 0xc81e1e] };
-export function genProp(T, kind) {
-  const [shape, , color] = PROPS[kind] || PROPS['hộp quà'], g = new T.Group();
+/** Hình mẫu cho đạo cụ AI tự khai (customProps): hộp | cầu | trụ | tấm | cốc | sách | hoa | điện thoại | thư. */
+const SHAPE_ALIAS = { hop: 'box', khoi: 'box', box: 'box', cau: 'ball', bong: 'ball', ball: 'ball', tru: 'cyl', ong: 'cyl', cyl: 'cyl', tam: 'flat', phang: 'flat', flat: 'flat', coc: 'cup', cup: 'cup', sach: 'book', book: 'book', hoa: 'flower', flower: 'flower', dienthoai: 'phone', phone: 'phone', thu: 'letter', letter: 'letter' };
+const shapeOf = v => SHAPE_ALIAS[fold(v).replace(/[^a-z]/g, '')] || 'box';
+const colorOf = v => { const m = /^#?([0-9a-f]{6})$/i.exec(String(v ?? '').trim()); return m ? parseInt(m[1], 16) : 0x9aa3b2; };
+export function genProp(T, kind, spec) {
+  const [shape, , color] = spec ? [spec.shape, 0, spec.color] : (PROPS[kind] || PROPS['hộp quà']), g = new T.Group();
   const add = (geo, c, x = 0, y = 0, z = 0) => { const m = new T.Mesh(geo, new T.MeshStandardMaterial({ color: c, roughness: .6 })); m.position.set(x, y, z); g.add(m); };
   const box = (w, h, d) => new T.BoxGeometry(w, h, d), ball = r => new T.SphereGeometry(r, 20, 14), cyl = (a, b, h) => new T.CylinderGeometry(a, b, h, 20);
   if (shape === 'box') { add(box(1, .8, 1), color); add(box(1.04, .82, .18), 0xffd84d); add(box(.18, .82, 1.04), 0xffd84d); }
   else if (shape === 'ball') add(ball(.5), color);
+  else if (shape === 'cyl') add(cyl(.3, .3, 1), color);
+  else if (shape === 'flat') add(box(1, .08, .7), color);
   else if (shape === 'cup') { add(cyl(.4, .32, .9), color); add(new T.TorusGeometry(.22, .06, 8, 20), color, .42); }
   else if (shape === 'flower') { add(cyl(.04, .04, 1), 0x3f8f3f); add(ball(.2), color, 0, .6); add(ball(.09), 0xffd84d, 0, .6, .18); }
   else if (shape === 'book') { add(box(.75, 1, .24), color); add(box(.7, .92, .18), 0xfff8e7, .05); }
@@ -507,7 +513,8 @@ function autoAct(emo, peak) {
   return '';
 }
 /** evs: [{ch, to, act, prop, verb, emo, peak, start, dur}] → ghi keyframe lên nhân vật / đạo cụ + khối gắn vật. */
-export function stageActs(s, evs, uid, walk = null, kids = new Set(), still = new Set()) {
+export function stageActs(s, evs, uid, walk = null, kids = new Set(), still = new Set(), defs = {}) {
+  const PD = k => defs[k] || PROPS[k];   // định nghĩa đạo cụ: AI tự khai (defs) hoặc mẫu có sẵn
   const key = (o, g, t, v, e = 'ease') => { o.kf = o.kf || {}; const a = o.kf[g] = o.kf[g] || []; t = r2(Math.max(t, a.length ? a[a.length - 1].t + .01 : 0)); a.push({ id: uid(), t, v: v.map(r2), e }); };
   const free = new Map(), gone = new Set(), items = new Map();   // free: thời điểm nhân vật rảnh
   const P = o => [o.x, o.y, o.z], R = o => [o.rx, o.rot, o.rz];
@@ -551,12 +558,12 @@ export function stageActs(s, evs, uid, walk = null, kids = new Set(), still = ne
   });
   const item = kind => {
     let it = items.get(kind); if (it) return it;
-    const [, size] = PROPS[kind], k = r2(size / 1.5);
-    const p = { id: uid(), name: kind, src: 'gen', ref: kind, cat: '', path: '', ext: '', x: 0, y: 0, z: 0, rx: 0, rot: 0, rz: 0, sx: k, sy: k, sz: k, lock: true, fixed: false, opacity: 1 };
-    s.props.push(p); items.set(kind, it = { p, holder: null, since: 0, att: [] }); return it;
+    const d = PD(kind), size = d[1], k = r2(size / 1.5);
+    const p = { id: uid(), name: kind, src: 'gen', ref: kind, ...(defs[kind] ? { gen: { shape: d[0], color: d[2] }, ph: true } : {}), cat: '', path: '', ext: '', x: 0, y: 0, z: 0, rx: 0, rot: 0, rz: 0, sx: k, sy: k, sz: k, lock: true, fixed: false, opacity: 1 };
+    s.props.push(p); items.set(kind, it = { p, holder: null, since: 0, att: [], chain: [] }); return it;
   };
   const release = (it, t) => { if (it.holder && t - it.since > .05) it.att.push({ id: uid(), type: 'att', ch: it.holder.id, target: it.p.id, part: 'rhand', anchor: 'center', k: 1, ox: 0, oy: 0, oz: 0, arx: 0, ary: 0, arz: 0, fx: 'none', fx2: 'none', fxa: 1, fxspd: 1, fxin: 0, fxout: 0, start: r2(it.since), dur: r2(t - it.since) }); it.holder = null; };
-  const hold = (it, c, t) => { release(it, t); it.holder = c; it.since = t; };
+  const hold = (it, c, t) => { release(it, t); it.holder = c; it.since = t; it.chain.push(c.name || c.nm || '?'); };
   const rest = (it, t, pos) => { key(it.p, 'pos', t, pos, 'hold'); [it.p.x, it.p.y, it.p.z] = pos; };
 
   const said = new Map();
@@ -569,7 +576,7 @@ export function stageActs(s, evs, uid, walk = null, kids = new Set(), still = ne
   for (const ev of evs) {
     const c = ev.ch, o = ev.to && ev.to !== c ? ev.to : null; if (gone.has(c)) continue;
     let t = Math.max(ev.start + .1, free.get(c) || 0);
-    if (PROPS[ev.prop]) {
+    if (PD(ev.prop)) {
       const it = item(ev.prop), front = [c.x + (c.x < 0 ? .35 : -.35), 0, c.z + .35];
       if (it.holder !== c && !(it.holder && ev.verb === 'đưa')) {   // chưa cầm → cúi xuống nhặt
         if (it.holder) { t += DO['lại gần'](c, t, it.holder); hold(it, c, t); t += .6; }   // giành / lấy từ tay người khác
@@ -590,6 +597,7 @@ export function stageActs(s, evs, uid, walk = null, kids = new Set(), still = ne
   const end = Math.max(s.duration, ...[...free.values()]);
   s.duration = r2(end);
   for (const it of items.values()) { if (it.holder) release(it, s.duration); if (it.att.length) s.tracks.push({ id: uid(), items: it.att }); }
+  return [...items].map(([name, it]) => ({ name, temp: !!defs[name], chain: it.chain }));   // bảng đạo cụ của cảnh
 }
 
 /**
@@ -623,6 +631,17 @@ export function normalize(raw, cat, ctx = {}) {
     return addCast(r, r, null);
   };
 
+  /* Đạo cụ AI tự khai (customProps): { name, shape, size (m), color #rrggbb } → khối mẫu tạm, thay mô hình thật sau. Mỗi tên là một vật riêng. */
+  const customProps = {};
+  for (const cp of (Array.isArray(raw.customProps) ? raw.customProps : [])) {
+    const nm = String(cp && (cp.name ?? cp.id) || '').trim().slice(0, 30); if (!nm || PROPS[nm]) continue;
+    customProps[nm] = [shapeOf(cp.shape), clampN(num(cp.size, .3), .1, 1.2), colorOf(cp.color)];
+  }
+  const propName = v => {   // tên AI ghi → tên chuẩn (có sẵn / tự khai); lạ thì tạo khối hộp xám tạm
+    const n = String(v ?? '').trim(); if (!n) return '';
+    const all = [...Object.keys(PROPS), ...Object.keys(customProps)], hit = all.find(k => k === n) || all.find(k => fold(k) === fold(n));
+    if (hit) return hit; customProps[n] = ['box', .3, 0x9aa3b2]; W.push('Đạo cụ “' + n + '” chưa được khai trong customProps — tạm dùng hộp xám.'); return n;
+  };
   const idles = idleSet(cat.anims);
   if (!idles.length) W.push('Thư viện không có clip đứng yên / thở (idle) — nhân vật có thể bị T-pose.');
   const subsOn = ctx.subs !== false, SO = ctx.subOpts ? ctx.subOpts() : {}, SS = ctx.subStyle || {};
@@ -654,7 +673,7 @@ export function normalize(raw, cat, ctx = {}) {
       const c = isNar ? null : castOf(who);
       if (!isNar && !c) continue;
       if (!text && (isNar || !(num(ln.hold, 0) > 0 || ln.emo || ln.expr))) continue;
-      lines.push({ c, text, narr: isNar, emo: ln.emo, expr: ln.expr ?? ln.expression, clip: ln.clip, peak: !!ln.peak, hold: num(ln.hold, 1.2), focus: ln.focus, act: ln.act, prop: ln.prop, verb: ln.do, to: ln.to });
+      lines.push({ c, text, narr: isNar, emo: ln.emo, expr: ln.expr ?? ln.expression, clip: ln.clip, peak: !!ln.peak, hold: num(ln.hold, 1.2), focus: ln.focus, act: ln.act, prop: propName(ln.prop), verb: ln.do, to: ln.to });
     }
     let pk = false; for (const l of lines) if (l.peak) { if (pk || !l.text) l.peak = false; pk = true; }
 
@@ -717,7 +736,11 @@ export function normalize(raw, cat, ctx = {}) {
       /* Chỉ giữ người đang nói + người tương tác trực tiếp; còn lại tạm ẩn. Lời dẫn: hiện đủ. */
       const toId = ch && l.to ? chOf.get(castOf(l.to))?.id : null;
       const duo = !!toId && (!!l.prop || ['ôm', 'hôn', 'đánh', 'nắm tay', 'ngủ cạnh'].includes(l.act));
-      const hide = ch && !l.narr ? [...chOf.values()].filter(x => x !== ch && !(duo && x.id === toId)).map(x => x.id) : [];
+      /* Chỉ giữ người đang được quay (+ người tương tác trực tiếp khi 'duo'). Lời dẫn / lượt im lặng cũng ẩn người thừa,
+         trừ lời dẫn mở đầu không có focus (cảnh giới thiệu cho thấy đủ mọi người). Tránh người đứng nghe như tượng lọt khung. */
+      const keepAll = l.narr && !fch && firstBlock;
+      const keepIds = new Set([target && target.id, duo ? toId : null].filter(Boolean));
+      const hide = keepAll ? [] : [...chOf.values()].filter(x => !keepIds.has(x.id)).map(x => x.id);
       const shot = l.narr || !ch ? 'medium' : duo ? 'medium' : l.peak ? 'xclose' : 'close';
       blocks.push({ target, hide, shot, start: firstBlock ? 0 : t, end: t + dur + (l.text ? TIMING.gap : 0), peak: l.peak,
         angle: l.narr || !ch ? 'front' : storyAngle(l.emo, l.peak, target ? target.x : 0) });
@@ -795,7 +818,9 @@ export function normalize(raw, cat, ctx = {}) {
     if (rs.goal || rs.blocking) s.note = [rs.goal && String(rs.goal), rs.blocking && 'Dàn cảnh: ' + rs.blocking].filter(Boolean).join(' | ').slice(0, 450);
     scenes.push(s);
 
-    stageActs(s, acts, uid, cat.anims.find(a => /(^|[^a-z])(walk|walking|di bo)([^a-z]|$)/.test(fold(a.name + ' ' + a.id))), kids, new Set([...still].map(c => c.id)));
+    const propTable = stageActs(s, acts, uid, cat.anims.find(a => /(^|[^a-z])(walk|walking|di bo)([^a-z]|$)/.test(fold(a.name + ' ' + a.id))), kids, new Set([...still].map(c => c.id)), customProps) || [];
+    if (propTable.length > 3) W.push(tag + 'có ' + propTable.length + ' đồ vật chuyền tay — nhiều quá, khó theo dõi (nên ≤ 3 / cảnh).');
+    if (propTable.length) W.push(tag + 'Đạo cụ: ' + propTable.map(p => p.name + (p.temp ? ' (mẫu tạm — thay mô hình)' : '') + (p.chain.length ? ' [' + p.chain.join(' → ') + ']' : '')).join(' · '));
 
     /* thông tin kiểm tra */
     const sp = lines.filter(l => l.text), speakers = new Set(lines.filter(l => l.c).map(l => l.c)); let run = 0, mx = 0, lastC = null;
