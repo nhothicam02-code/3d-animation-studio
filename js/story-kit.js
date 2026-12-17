@@ -381,6 +381,7 @@ QUY TẮC
 8) CỬ CHỈ ("clip"): ${creative
    ? 'BẮT BUỘC khi chế độ sáng tạo đang bật. Mỗi cảnh phải có ít nhất 2–3 lượt ghi "clip" = id một hành động do BẠN TỰ SÁNG TẠO, khai trong mảng "customActions" ở cấp ngoài cùng của JSON. Câu nào có động từ / cảm xúc mạnh (chỉ tay, chạy, ngã, ôm, giậm chân, nhảy, run sợ, ăn mừng…) thì có hành động riêng, hợp đúng câu đó. ƯU TIÊN hành động tự sáng tạo, chỉ dùng clip thư viện khi có clip khớp hoàn toàn. Lượt không lời (hold) cũng nên có hành động phản ứng. Hành động mỗi lượt không dài hơn lượt đó.'
    : 'chỉ khi câu thoại cần động tác rõ nghĩa (vẫy tay, chỉ tay, gật / lắc đầu, cúi chào…) và có clip gần nghĩa trong DANH SÁCH CLIP; tối đa 1–2 lần mỗi cảnh. Không có thì bỏ.'}
+8b) HÀNH ĐỘNG & ĐẠO CỤ: người xem phải THẤY chuyện xảy ra, không chỉ nghe kể. Mỗi cảnh có ít nhất 2 lượt ghi \"act\" (một trong: ${ACTS.join(', ')}) và, nếu truyện cho phép, một đạo cụ được chuyền tay: \"prop\" (một trong: ${Object.keys(PROPS).join(', ')}) kèm \"do\" (cầm | đưa | ném | đặt) và \"to\" (ref người nhận). Các hành động ôm, hôn, đánh, nắm tay, ngủ cạnh cũng phải ghi \"to\"; \"hôn\" CHỈ giữa hai nhân vật người lớn, không bao giờ với trẻ em. Lời thoại phải khớp hành động.
 9) DÀN CẢNH (BLOCKING). Trước khi viết thoại một cảnh, TỰ PHÂN TÍCH: ai là tâm điểm, ai đối đầu ai, ai phải thấy mặt ai, ai chỉ đứng nghe. Ghi 1–2 câu vào "blocking" (vd "A tâm điểm đứng giữa; B đối đầu bên phải, gần máy hơn; C chỉ nghe nên đứng xa bên trái"). Rồi mỗi người trong "stage" là MỘT đối tượng {"ref","slot","depth","face","clip"}:
    • slot (vị trí ngang): "trái xa" | "trái" | "giữa" | "phải" | "phải xa". Hai phe đối đầu đứng hai bên; người được nhắc tới / bị hỏi đứng giữa. Mỗi người một ô riêng.
    • depth (xa / gần máy): "xa" | "vừa" | "gần". Người đứng cạnh nhau theo chiều ngang thì cho khác depth; TUYỆT ĐỐI không để ai đứng ngay phía trước mặt người khác (che mặt khi quay cận). "gần" chỉ dành cho tâm điểm của cảnh; người phụ KHÔNG đứng gần máy hơn người chính (sẽ thành mảng lớn sát mép khung).
@@ -397,7 +398,8 @@ const SCHEMA = (hasEx, creative) => ['{', '  "title": "tên phim",', '  "outline
   '      "stage": [ { "ref": "A", "slot": "trái", "depth": "vừa", "face": "B", "clip": "<id tư thế, tùy chọn>" }, { "ref": "B", "slot": "phải", "depth": "gần", "face": "máy" } ],', '      "goal": "điều thay đổi khi hết cảnh",', '      "lines": [',
   '        { "who": "narrator", "text": "lời dẫn ngắn (nếu cần)", "focus": "A" },',
   '        { "who": "A", "text": "lời thoại", "emo": "vui"' + (hasEx ? ', "expr": "<id biểu cảm của A>"' : '') + ', "clip": "' + (creative ? '<id trong customActions — BẮT BUỘC ở vài lượt mỗi cảnh>' : '<id clip, tùy chọn>') + '" },',
-  '        { "who": "B", "text": "lời đáp", "emo": "ngạc nhiên"' + (hasEx ? ', "expr": "<id biểu cảm của B>"' : '') + ', "peak": true },',
+  '        { "who": "A", "text": "cho cậu này", "emo": "vui", "prop": "hộp quà", "do": "đưa", "to": "B", "act": "" },',
+  '        { "who": "B", "text": "lời đáp", "act": "giật mình", "emo": "ngạc nhiên"' + (hasEx ? ', "expr": "<id biểu cảm của B>"' : '') + ', "peak": true },',
   '        { "who": "A", "emo": "giận"' + (hasEx ? ', "expr": "<id biểu cảm của A>"' : '') + ', "hold": 2 }', '      ]', '    }', '  ]', '}'].join('\n');
 
 export function buildPrompt(brief, cat, { scenes = 0, total = 0, lang = 'vi', animFilter = '', maxAnims = 80, maxBgs = 80, creative = false } = {}) {
@@ -455,6 +457,110 @@ function checkStory(raw, scenesInfo, W) {
   });
 }
 
+/* ---------- Hành động vật lí + đạo cụ ---------- */
+export const ACTS = ['lại gần', 'lùi', 'nhảy', 'giật mình', 'giậm chân', 'lắc người', 'cúi', 'ngã', 'xoay vòng', 'bỏ đi', 'ôm', 'hôn', 'đánh', 'nắm tay', 'ngủ cạnh'];
+/* đạo cụ dựng sẵn: [hình, kích thước, màu] */
+export const PROPS = { 'hộp quà': ['box', .34, 0xd83a56], 'quả bóng': ['ball', .3, 0xff8c1a], 'quyển sách': ['book', .32, 0x2f6fdb], 'cái cốc': ['cup', .22, 0xf2f2f2], 'điện thoại': ['phone', .24, 0x222831], 'bức thư': ['letter', .28, 0xfff1c9], 'bông hoa': ['flower', .36, 0xff5fa2], 'quả táo': ['ball', .18, 0xc81e1e] };
+export function genProp(T, kind) {
+  const [shape, , color] = PROPS[kind] || PROPS['hộp quà'], g = new T.Group();
+  const add = (geo, c, x = 0, y = 0, z = 0) => { const m = new T.Mesh(geo, new T.MeshStandardMaterial({ color: c, roughness: .6 })); m.position.set(x, y, z); g.add(m); };
+  const box = (w, h, d) => new T.BoxGeometry(w, h, d), ball = r => new T.SphereGeometry(r, 20, 14), cyl = (a, b, h) => new T.CylinderGeometry(a, b, h, 20);
+  if (shape === 'box') { add(box(1, .8, 1), color); add(box(1.04, .82, .18), 0xffd84d); add(box(.18, .82, 1.04), 0xffd84d); }
+  else if (shape === 'ball') add(ball(.5), color);
+  else if (shape === 'cup') { add(cyl(.4, .32, .9), color); add(new T.TorusGeometry(.22, .06, 8, 20), color, .42); }
+  else if (shape === 'flower') { add(cyl(.04, .04, 1), 0x3f8f3f); add(ball(.2), color, 0, .6); add(ball(.09), 0xffd84d, 0, .6, .18); }
+  else if (shape === 'book') { add(box(.75, 1, .24), color); add(box(.7, .92, .18), 0xfff8e7, .05); }
+  else if (shape === 'phone') { add(box(.5, 1, .1), color); add(box(.42, .86, .02), 0x6fd3ff, 0, 0, .06); }
+  else { add(box(1, .66, .05), color); add(ball(.09), 0xc0392b, 0, 0, .05); }
+  return g;
+}
+/** Không có "act" thì suy từ cảm xúc, để kịch bản cũ cũng có chuyển động. */
+function autoAct(emo, peak) {
+  const e = fold(emo);
+  if (/gian|tuc|buc/.test(e)) return peak ? 'giậm chân' : 'lại gần';
+  if (/so|hoang|ngac nhien|bat ngo|soc/.test(e.split(' ')[0]) || /ngac nhien|bat ngo|hoang/.test(e)) return 'giật mình';
+  if (/vui|mung|phan khich|hao huc/.test(e)) return 'nhảy';
+  if (/buon|xau ho|that vong|hoi han/.test(e)) return 'cúi';
+  return '';
+}
+/** evs: [{ch, to, act, prop, verb, emo, peak, start, dur}] → ghi keyframe lên nhân vật / đạo cụ + khối gắn vật. */
+export function stageActs(s, evs, uid, walk = null, kids = new Set()) {
+  const key = (o, g, t, v, e = 'ease') => { o.kf = o.kf || {}; const a = o.kf[g] = o.kf[g] || []; t = r2(Math.max(t, a.length ? a[a.length - 1].t + .01 : 0)); a.push({ id: uid(), t, v: v.map(r2), e }); };
+  const free = new Map(), gone = new Set(), items = new Map();   // free: thời điểm nhân vật rảnh
+  const P = o => [o.x, o.y, o.z], R = o => [o.rx, o.rot, o.rz];
+  const move = (c, t, d, to, hop = 0) => { const a = P(c); key(c, 'pos', t, a); const n = hop ? 3 : 1;
+    for (let i = 1; i <= n; i++) { const u = i / n, p = a.map((v, j) => v + (to[j] - v) * u); if (hop) key(c, 'pos', t + d * (i - .5) / n, [(p[0] + c.x) / 2, hop, (p[2] + c.z) / 2]); key(c, 'pos', t + d * u, p); [c.x, c.y, c.z] = p; } };
+  const turn = (c, frames) => { const base = R(c); for (const [t, rx, ry, rz] of frames) key(c, 'rot', t, [base[0] + rx, base[1] + ry, base[2] + rz]); };
+  const face = (c, o, t) => { const want = Math.atan2(o.x - c.x, o.z - c.z) * 180 / Math.PI, to = c.rot + ((want - c.rot) % 360 + 540) % 360 - 180; key(c, 'rot', t, R(c)); c.rot = to; key(c, 'rot', t + .3, R(c)); };
+  /* thay đoạn đứng yên trong [a, b] bằng clip đi bộ */
+  const stride = (c, a, b) => { if (!walk || !c.clips) return; const out = [];
+    for (const k of c.clips) { const e = k.start + k.dur; if (e <= a || k.start >= b) { out.push(k); continue; }
+      if (a - k.start > .05) out.push({ ...k, id: uid(), dur: r2(a - k.start) }); if (e - b > .05) out.push({ ...k, id: uid(), start: r2(b), dur: r2(e - b) }); }
+    out.push({ id: uid(), clip: walk.id, start: r2(a), dur: r2(b - a), loop: true }); c.clips = out.sort((p, q) => p.start - q.start); };
+  const DO = {
+    'lại gần'(c, t, o) { if (!o) return 0; face(c, o, t); const dx = o.x - c.x, dz = o.z - c.z, d = Math.hypot(dx, dz), go = Math.max(0, d - .9), k = go / (d || 1), sec = clampN(go / 1.1, .6, 2);
+      move(c, t + .35, sec, [c.x + dx * k, c.y, c.z + dz * k], walk ? 0 : .07); stride(c, t + .35, t + .35 + sec); return .35 + sec; },
+    'lùi'(c, t) { move(c, t, .7, [c.x + (c.x < 0 ? -.45 : .45), 0, c.z - .15], .06); },
+    'nhảy'(c, t) { for (let i = 0; i < 2; i++) { key(c, 'pos', t + i * .5, P(c)); key(c, 'pos', t + i * .5 + .22, [c.x, .4, c.z]); key(c, 'pos', t + i * .5 + .45, P(c)); } },
+    'giật mình'(c, t) { const x = c.x + (c.x < 0 ? -.3 : .3); key(c, 'pos', t, P(c)); key(c, 'pos', t + .14, [(c.x + x) / 2, .22, c.z]); c.x = x; key(c, 'pos', t + .3, P(c)); turn(c, [[t, 0, 0, 0], [t + .15, -12, 0, 0], [t + .8, 0, 0, 0]]); },
+    'giậm chân'(c, t) { for (let i = 0; i < 3; i++) { key(c, 'pos', t + i * .3, P(c)); key(c, 'pos', t + i * .3 + .15, [c.x, .14, c.z]); key(c, 'pos', t + i * .3 + .25, P(c)); } },
+    'lắc người'(c, t) { turn(c, [0, 8, -8, 8, -8, 0].map((z, i) => [t + i * .16, 0, 0, z])); },
+    'cúi'(c, t) { turn(c, [[t, 0, 0, 0], [t + .4, 22, 0, 0], [t + 1.1, 22, 0, 0], [t + 1.5, 0, 0, 0]]); },
+    'ngã'(c, t) { const z = c.x < 0 ? 78 : -78; turn(c, [[t, 0, 0, 0], [t + .35, 0, 0, z], [t + 1.3, 0, 0, z], [t + 1.8, 0, 0, 0]]); },
+    'xoay vòng'(c, t) { turn(c, [[t, 0, 0, 0], [t + .8, 0, 360, 0]]); },
+    'bỏ đi'(c, t) { const side = c.x < 0 ? -1 : 1; turn(c, [[t, 0, 0, 0], [t + .3, 0, side * 90 - c.rot, 0]]); c.rot = side * 90; move(c, t + .3, 1.5, [c.x + side * 3.5, 0, c.z], walk ? 0 : .07); stride(c, t + .3, t + 1.8); gone.add(c); }
+  };
+  /* hành động đôi: quay vào nhau, A tiến tới cách B một khoảng gap */
+  const near = (c, o, t, gap) => { face(c, o, t); face(o, c, t); const dx = o.x - c.x, dz = o.z - c.z, d = Math.hypot(dx, dz) || 1, k = (d - gap) / d, sec = clampN(Math.abs(d - gap) / 1.1, .5, 2);
+    move(c, t + .35, sec, [c.x + dx * k, c.y, c.z + dz * k], walk ? 0 : .06); stride(c, t + .35, t + .35 + sec); return .35 + sec; };
+  const lean = (c, t, deg, hold) => turn(c, [[t, 0, 0, 0], [t + .35, deg, 0, 0], [t + .35 + hold, deg, 0, 0], [t + .7 + hold, 0, 0, 0]]);
+  const busy = (o, t) => free.set(o, Math.max(free.get(o) || 0, t));
+  Object.assign(DO, {
+    'ôm'(c, t, o) { if (!o) return 0; const d = near(c, o, t, .35); lean(c, t + d, 10, 1.2); lean(o, t + d, 10, 1.2); busy(o, t + d + 2); return d + 2; },
+    'hôn'(c, t, o) { if (!o) return 0; if (kids.has(c.id) || kids.has(o.id)) return DO['ôm'](c, t, o); const d = near(c, o, t, .42); lean(c, t + d, 13, .9); lean(o, t + d, 13, .9); busy(o, t + d + 1.7); return d + 1.7; },
+    'đánh'(c, t, o) { if (!o) return 0; const d = near(c, o, t, .7), hit = t + d, a = P(c), dx = o.x - c.x, dz = o.z - c.z;
+      lean(c, hit, 20, .1); key(c, 'pos', hit, a); key(c, 'pos', hit + .2, [c.x + dx * .4, c.y, c.z + dz * .4]); key(c, 'pos', hit + .55, a);
+      key(o, 'pos', hit + .18, P(o)); o.x += dx * .7; o.z += dz * .7; key(o, 'pos', hit + .45, P(o)); lean(o, hit + .18, -25, .3); busy(o, hit + 1.3); return d + 1.3; },
+    'nắm tay'(c, t, o) { if (!o) return 0; const side = c.x < o.x ? -1 : 1, spot = { x: o.x + side * .6, z: o.z }; face(c, spot, t); move(c, t + .35, 1, [spot.x, c.y, spot.z], walk ? 0 : .06); stride(c, t + .35, t + 1.35);
+      for (const p of [c, o]) { key(p, 'rot', t + 1.4, R(p)); p.rot = 0; key(p, 'rot', t + 1.7, R(p)); } busy(o, t + 2.2); return 2.2; },
+    'ngủ cạnh'(c, t, o) { if (!o) return 0; const side = c.x < o.x ? -1 : 1; move(c, t, 1, [o.x + side * .7, c.y, o.z], walk ? 0 : .06); stride(c, t, t + 1);
+      for (const p of [c, o]) { key(p, 'rot', t + 1.1, R(p)); key(p, 'pos', t + 1.1, P(p)); p.rx = -90; p.rot = 0; p.y = .15; key(p, 'rot', t + 2, R(p)); key(p, 'pos', t + 2, P(p)); gone.add(p); } return 2.5; }
+  });
+  const item = kind => {
+    let it = items.get(kind); if (it) return it;
+    const [, size] = PROPS[kind], k = r2(size / 1.5);
+    const p = { id: uid(), name: kind, src: 'gen', ref: kind, cat: '', path: '', ext: '', x: 0, y: 0, z: 0, rx: 0, rot: 0, rz: 0, sx: k, sy: k, sz: k, lock: true, fixed: false, opacity: 1 };
+    s.props.push(p); items.set(kind, it = { p, holder: null, since: 0, att: [] }); return it;
+  };
+  const release = (it, t) => { if (it.holder && t - it.since > .05) it.att.push({ id: uid(), type: 'att', ch: it.holder.id, target: it.p.id, part: 'rhand', anchor: 'center', k: 1, ox: 0, oy: 0, oz: 0, arx: 0, ary: 0, arz: 0, fx: 'none', fx2: 'none', fxa: 1, fxspd: 1, fxin: 0, fxout: 0, start: r2(it.since), dur: r2(t - it.since) }); it.holder = null; };
+  const hold = (it, c, t) => { release(it, t); it.holder = c; it.since = t; };
+  const rest = (it, t, pos) => { key(it.p, 'pos', t, pos, 'hold'); [it.p.x, it.p.y, it.p.z] = pos; };
+
+  for (const ev of evs) {
+    const c = ev.ch, o = ev.to && ev.to !== c ? ev.to : null; if (gone.has(c)) continue;
+    let t = Math.max(ev.start + .1, free.get(c) || 0);
+    if (PROPS[ev.prop]) {
+      const it = item(ev.prop), front = [c.x + (c.x < 0 ? .35 : -.35), 0, c.z + .35];
+      if (it.holder !== c && !(it.holder && ev.verb === 'đưa')) {   // chưa cầm → cúi xuống nhặt
+        if (it.holder) { t += DO['lại gần'](c, t, it.holder); hold(it, c, t); t += .6; }   // giành / lấy từ tay người khác
+        else { rest(it, it.att.length ? t : 0, front); DO['cúi'](c, t); hold(it, c, t + .45); t += 1.5; }
+      }
+      const from = it.holder;
+      if (ev.verb === 'đưa' && o) { if (from === c) { face(o, c, t + .25); t += DO['lại gần'](c, t, o) + .25; hold(it, o, t); t += .6; free.set(o, t + .3); } else hold(it, c, t); }
+      else if (ev.verb === 'ném') { t += .2; turn(c, [[t - .2, 0, 0, 0], [t, -18, 0, 0], [t + .2, 15, 0, 0], [t + .6, 0, 0, 0]]); release(it, t);
+        const a = [c.x, 1.1, c.z + .2], b = o ? [o.x, 0, o.z + .45] : [c.x, 0, c.z + 1.2];
+        rest(it, t - .01, a); key(it.p, 'pos', t, a); key(it.p, 'pos', t + .3, [(a[0] + b[0]) / 2, 1.8, (a[2] + b[2]) / 2], 'lin'); rest(it, t + .65, b); t += .65; }
+      else if (ev.verb === 'đặt') { DO['cúi'](c, t); release(it, t + .45); rest(it, t + .45, front); t += 1.5; }
+    }
+    const act = ACTS.includes(ev.act) ? ev.act : (ev.prop ? '' : autoAct(ev.emo, ev.peak));
+    if (act) t += Math.max(1.8, DO[act](c, t, o) || 0);
+    free.set(c, t);
+  }
+  const end = Math.max(s.duration, ...[...free.values()]);
+  s.duration = r2(end);
+  for (const it of items.values()) { if (it.holder) release(it, s.duration); if (it.att.length) s.tracks.push({ id: uid(), items: it.att }); }
+}
+
 /**
  * Chuẩn hóa JSON AI → cảnh Studio.
  * ctx: { sfx (true = tự chèn tiếng hiệu ứng), amb (false = không chèn âm thanh môi trường), subStyle (một mục SUBSTY[...].f), pool (nhân vật được gắn @, bỏ trống = cả thư viện), uid, CAMD, estDur(text, rate), lang, subs, subOpts(), dlgDefaults() }
@@ -477,7 +583,7 @@ export function normalize(raw, cat, ctx = {}) {
     if (!m) { W.push('Vai “' + (nm || ref) + '”: thư viện không có nhân vật nào để dùng.'); return null; }
     if (usedId.has(m.id)) W.push('“' + m.name + '” được dùng cho nhiều vai — người xem khó phân biệt.');
     usedId.add(m.id); const kind = String(vk || 'nữ').trim().toLowerCase(), nth = kinds.get(kind) || 0; kinds.set(kind, nth + 1);
-    const c = { m, nm: String(nm || m.name), v: castVoice(kind, ctx.lang || 'vi', nth) }; cast.set(String(ref), c); return c;
+    const c = { m, nm: String(nm || m.name), kid: /bé|trẻ/.test(kind), v: castVoice(kind, ctx.lang || 'vi', nth) }; cast.set(String(ref), c); return c;
   };
   for (const [k, rc] of (Array.isArray(raw.cast) ? raw.cast : []).entries()) if (rc) addCast(rc.ref ?? String.fromCharCode(65 + k), rc.name || rc.role, rc.character || rc.id, rc.voice);
   const castOf = ref => {
@@ -517,7 +623,7 @@ export function normalize(raw, cat, ctx = {}) {
       const c = isNar ? null : castOf(who);
       if (!isNar && !c) continue;
       if (!text && (isNar || !(num(ln.hold, 0) > 0 || ln.emo || ln.expr))) continue;
-      lines.push({ c, text, narr: isNar, emo: ln.emo, expr: ln.expr ?? ln.expression, clip: ln.clip, peak: !!ln.peak, hold: num(ln.hold, 2), focus: ln.focus });
+      lines.push({ c, text, narr: isNar, emo: ln.emo, expr: ln.expr ?? ln.expression, clip: ln.clip, peak: !!ln.peak, hold: num(ln.hold, 2), focus: ln.focus, act: ln.act, prop: ln.prop, verb: ln.do, to: ln.to });
     }
     let pk = false; for (const l of lines) if (l.peak) { if (pk || !l.text) l.peak = false; pk = true; }
 
@@ -568,7 +674,7 @@ export function normalize(raw, cat, ctx = {}) {
     /* Dựng thời gian */
     const caption = String(rs.caption || '').trim();
     let t = caption ? TIMING.capHold : TIMING.lead;
-    const blocks = [], speech = [], exprEv = [], gest = new Map(), evs = [];
+    const blocks = [], speech = [], exprEv = [], gest = new Map(), evs = [], acts = [], kids = new Set([...chOf].filter(([k]) => k.kid).map(([, v]) => v.id));
     let prev = heroCh, firstBlock = true;
     for (const l of lines) {
       const ch = l.c ? chOf.get(l.c) : null;
@@ -582,6 +688,9 @@ export function normalize(raw, cat, ctx = {}) {
       evs.push({ start: r2(t), text: !!l.text, emo: l.emo, peak: l.peak, narr: l.narr });
       if (l.text) speech.push({ ch, v: l.c && l.c.v, text: l.text, nm: l.narr ? '' : l.c.nm, start: t, dur });
       if (ch) {
+        const toC = l.to ? chOf.get(castOf(l.to)) : (prev !== ch ? prev : null) || [...chOf.values()].find(x => x !== ch);
+        if (l.c.kid) kids.add(ch.id); if (l.to && castOf(l.to)?.kid && toC) kids.add(toC.id);
+        acts.push({ ch, to: toC, act: l.act, prop: l.prop, verb: l.verb, emo: l.emo, peak: l.peak, start: t, dur });
         const ex = pickExpr(l.c.m.exprs, l.emo, l.expr);
         if (ex) exprEv.push({ ch, expr: ex.id, start: t, dur: dur + TIMING.gap * .6 });
         else if ((l.emo || l.expr) && !(l.c.m.exprs || []).length) noEx.add(l.c.m.name);
@@ -643,6 +752,8 @@ export function normalize(raw, cat, ctx = {}) {
     if (!s.chars.length) W.push(tag + 'cảnh không có nhân vật hợp lệ nào.');
     if (rs.goal || rs.blocking) s.note = [rs.goal && String(rs.goal), rs.blocking && 'Dàn cảnh: ' + rs.blocking].filter(Boolean).join(' | ').slice(0, 450);
     scenes.push(s);
+
+    stageActs(s, acts, uid, cat.anims.find(a => /(^|[^a-z])(walk|walking|di bo)([^a-z]|$)/.test(fold(a.name + ' ' + a.id))), kids);
 
     /* thông tin kiểm tra */
     const sp = lines.filter(l => l.text), speakers = new Set(lines.filter(l => l.c).map(l => l.c)); let run = 0, mx = 0, lastC = null;
