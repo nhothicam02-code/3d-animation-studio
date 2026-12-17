@@ -431,10 +431,10 @@ QUY TẮC
 8) CỬ CHỈ ("clip"): ${creative
    ? 'BẮT BUỘC khi chế độ sáng tạo đang bật. Mỗi cảnh phải có ít nhất 2–3 lượt ghi "clip" = id một hành động do BẠN TỰ SÁNG TẠO, khai trong mảng "customActions" ở cấp ngoài cùng của JSON. Câu nào có động từ / cảm xúc mạnh (chỉ tay, chạy, ngã, ôm, giậm chân, nhảy, run sợ, ăn mừng…) thì có hành động riêng, hợp đúng câu đó. ƯU TIÊN hành động tự sáng tạo, chỉ dùng clip thư viện khi có clip khớp hoàn toàn. Lượt không lời (hold) cũng nên có hành động phản ứng. Hành động mỗi lượt không dài hơn lượt đó.'
    : 'chỉ khi câu thoại cần động tác rõ nghĩa (vẫy tay, chỉ tay, gật / lắc đầu, cúi chào…) và có clip gần nghĩa trong DANH SÁCH CLIP; tối đa 1–2 lần mỗi cảnh. Không có thì bỏ.'}
-8b) HÀNH ĐỘNG & ĐẠO CỤ — QUY TẮC "THẤY, KHÔNG CHỈ NGHE": người xem phải THẤY chuyện xảy ra, không chỉ nghe kể.
-   • MỌI vật cụ thể được nhắc tên trong lời thoại hoặc lời dẫn (ly trà sữa, cái cặp, cái quạt, bài tập / bài kiểm tra, cuốn nhật ký, chìa khóa, thư…) PHẢI hiện ra thành đạo cụ: ghi \"prop\" + \"do\" ngay ở lượt nhắc tới vật đó (hoặc lượt liền trước). Nói về một vật mà không thấy vật đó trên màn hình là LỖI.
+8b) HÀNH ĐỘNG & ĐẠO CỤ — CHỈ KHI CẦN: mặc định nhân vật nói chuyện bằng nét mặt và cử chỉ nhẹ. Chỉ thêm \\"act\\" / \\"prop\\" khi thiếu nó người xem không hiểu chuyện gì xảy ra. Thêm ít mà rõ, tránh rối.
+   • Vật chỉ được NHẮC TỚI trong lời nói thì KHÔNG cần đạo cụ. Chỉ ghi \\"prop\\" + \\"do\\" khi việc cầm / đưa / ném / khoe vật đó là tình tiết của truyện.
    • \"prop\" = một trong: ${Object.keys(PROPS).join(', ')}, hoặc TÊN MỚI khai ở \"customProps\". \"do\" = cầm | đưa | ném | đặt | giơ (giơ lên cho người khác / người xem thấy: khoe, chỉ vào bài, mở sổ) | uống (cốc / ly) | quạt (cái quạt). Có người nhận thì thêm \"to\" (ref).
-   • Mỗi cảnh: ít nhất 2 lượt có \"act\" (một trong: ${ACTS.join(', ')}) HOẶC có \"prop\"; nếu truyện có bất kỳ vật nào thì cảnh đó phải có đạo cụ. Đừng để nhân vật chỉ đứng nói: câu dài hoặc cảm xúc mạnh thì kèm act / prop hợp nghĩa (giận → giậm chân / ném; vui → nhảy; xấu hổ → cúi / giơ vật che mặt; bỏ giận dỗi → bỏ đi).
+   • Không bắt buộc cảnh nào cũng có hành động hay đạo cụ. \\"act\\" là một trong: ${ACTS.join(', ')}.
    • Các hành động ôm, hôn, đánh, nắm tay, ngủ cạnh cũng phải ghi \"to\"; \"hôn\" CHỈ giữa hai nhân vật người lớn, không bao giờ với trẻ em. Lời thoại phải khớp hành động.
    • ĐẠO CỤ MỚI: vật không có trong danh sách thì khai ở \"customProps\" (cấp ngoài cùng JSON): {name, shape: hộp|cầu|trụ|tấm|cốc|sách|hoa|ly trà sữa|cặp|quạt|giấy|nhật ký, size: mét (0.15–0.8), color: #rrggbb}; mỗi vật một tên riêng (hai quả bóng khác màu = hai tên). Tối đa 4 đạo cụ mỗi cảnh; mỗi lượt chỉ một đạo cụ chính. Vật còn liên quan ở cảnh sau thì khai lại ở cảnh đó.
 9) DÀN CẢNH (BLOCKING). Trước khi viết thoại một cảnh, TỰ PHÂN TÍCH: ai là tâm điểm, ai đối đầu ai, ai phải thấy mặt ai, ai chỉ đứng nghe. Ghi 1–2 câu vào "blocking" (vd "A tâm điểm đứng giữa; B đối đầu bên phải, gần máy hơn; C chỉ nghe nên đứng xa bên trái"). Rồi mỗi người trong "stage" là MỘT đối tượng {"ref","slot","depth","face","clip"}:
@@ -742,7 +742,7 @@ export function normalize(raw, cat, ctx = {}) {
     }
     let lastSp = null;
     for (const l of lines) {
-      const found = !l.prop && inferProp(l.text);
+      const found = null;   // không tự gắn đạo cụ chỉ vì lời thoại nhắc tên vật
       if (found) { l.prop = found.prop; l.verb = l.verb || found.verb; }
       if (l.narr && l.prop) l.actor = (l.focus && castOf(l.focus)) || [...cast.values()].find(c => l.text.includes(c.nm)) || lastSp || (lines.find(x => x.c) || {}).c;   // lời dẫn: chọn người cầm vật
       if (l.c) { if (found && found.verb === 'đưa' && !l.to) { const other = lines.find(x => x.c && x.c !== l.c); if (other) l.to = other.c.nm; } lastSp = l.c; }
@@ -813,11 +813,11 @@ export function normalize(raw, cat, ctx = {}) {
       const duo = !!toId && (!!l.prop || ['ôm', 'hôn', 'đánh', 'nắm tay', 'ngủ cạnh'].includes(l.act));
       /* Chỉ giữ người đang được quay (+ người tương tác trực tiếp khi 'duo'). Lời dẫn / lượt im lặng cũng ẩn người thừa,
          trừ lời dẫn mở đầu không có focus (cảnh giới thiệu cho thấy đủ mọi người). Tránh người đứng nghe như tượng lọt khung. */
-      const keepAll = firstBlock;   // mở cảnh bằng toàn cảnh: thấy đủ mọi người và bối cảnh
+      const keepAll = false;   // kể cả câu mở đầu cũng chỉ giữ người đang được quay
       const keepIds = new Set([target && target.id, duo ? toId : null].filter(Boolean));
       const hide = keepAll ? [] : [...chOf.values()].filter(x => !keepIds.has(x.id)).map(x => x.id);
       const bigAct = ['nhảy', 'ngã', 'xoay vòng', 'bỏ đi', 'lại gần', 'lùi', 'giậm chân', 'cúi', 'ôm', 'hôn', 'đánh', 'nắm tay', 'ngủ cạnh'].includes(l.act);
-      const shot = firstBlock || ['nhảy', 'ngã', 'xoay vòng', 'bỏ đi'].includes(l.act) ? 'wide' : l.narr || !ch ? 'medium' : (duo || l.prop || bigAct) ? 'medium' : l.peak ? 'xclose' : 'close';   // có đạo cụ / hành động toàn thân → lùi máy để thấy tay và dáng người
+      const shot = ['nhảy', 'ngã', 'xoay vòng', 'bỏ đi'].includes(l.act) ? 'wide' : l.narr || !ch ? 'medium' : (duo || l.prop || bigAct) ? 'medium' : l.peak ? 'xclose' : 'close';   // có đạo cụ / hành động toàn thân → lùi máy để thấy tay và dáng người
       blocks.push({ target, hide, shot, start: firstBlock ? 0 : t, end: t + dur + (l.text ? TIMING.gap : 0), peak: l.peak,
         angle: l.narr || !ch ? 'front' : storyAngle(l.emo, l.peak, target ? target.x : 0, angStep(target, l.peak)), ax: target ? target.x : 0 });
       if (l.narr && l.prop && fch) acts.push({ ch: fch, to: null, act: '', prop: l.prop, verb: l.verb, emo: l.emo, peak: false, start: t, dur });   // lời dẫn nhắc đồ vật → vẫn diễn
@@ -846,13 +846,13 @@ export function normalize(raw, cat, ctx = {}) {
     for (const b of blocks) { const p = merged[merged.length - 1]; if (p && p.target === b.target && p.shot === b.shot && p.angle === b.angle && String(p.hide) === String(b.hide) && !b.peak) p.end = b.end; else merged.push({ ...b }); }
     merged.forEach((b, k) => { b.start = k ? merged[k - 1].end : 0; if (k === merged.length - 1) b.end = s.duration; });
     const camItems = merged.map(b => {
-      const d = r2(b.end - b.start), mv = b.shot === 'xclose' || (b.peak && b.shot === 'medium') ? 'push' : b.shot === 'close' && d >= 3.2 ? 'push' : 'none';
-      return { id: uid(), type: 'cam', ...(ctx.CAMD || {}), target: b.target.id, shot: b.shot === 'wide' || SHOTS.includes(b.shot) ? b.shot : 'medium', mv, fxk: b.peak ? 'pulse' : 'none', start: r2(b.start), dur: Math.max(.5, d), ...storyAngleParams(b.angle, b.ax), fov: SHOT_FOV[b.shot] || 35, mva: b.shot === 'xclose' ? .8 : .45 };
+      const d = r2(b.end - b.start);
+      return { id: uid(), type: 'cam', ...(ctx.CAMD || {}), target: b.target.id, shot: b.shot === 'wide' || SHOTS.includes(b.shot) ? b.shot : 'medium', mv: 'none', fxk: 'none', ...(b.peak ? { climax: 1 } : {}), start: r2(b.start), dur: Math.max(.5, d), ...storyAngleParams(b.angle, b.ax), fov: SHOT_FOV[b.shot] || 35, mva: b.shot === 'xclose' ? .8 : .45 };
     });
     const cams = swapXclose(camItems, ctx.xshot);
-    const shots = ctx.autoCut === false ? cams : splitLongCams(cams, speech.map(x => x.start), uid);
+    const shots = ctx.autoCut === false ? cams : cams.flatMap(c => c.climax ? [c] : splitLongCams([c], speech.map(x => x.start), uid));   // cao trào giữ một khung, không chia khúc
     /* Chỉ góc 'front' mới ép yaw 0; gắn danh sách ẩn theo thời điểm, kể cả các khối đã bị chia nhỏ */
-    for (const it of shots) { const b = merged.find(m => it.start + it.dur / 2 < m.end) || merged[merged.length - 1]; if (b) { it.hide = b.hide; if (b.angle === 'front') it.yaw = 0; if (!/^low/.test(b.angle)) { if (it.pit < 0) it.pit = 0; if (it.hgt < 0) it.hgt = 0; } } }
+    for (const it of shots) { it.mv = 'none'; const b = merged.find(m => it.start + it.dur / 2 < m.end) || merged[merged.length - 1]; if (b) { it.hide = b.hide; if (b.angle === 'front') it.yaw = 0; if (!/^low/.test(b.angle)) { if (it.pit < 0) it.pit = 0; if (it.hgt < 0) it.hgt = 0; } } }
     if (shots.length) s.tracks.push({ id: uid(), items: shots }); cuts += Math.max(0, shots.length - 1);
 
     /* Clip: đứng yên suốt cảnh, nhường chỗ cho cử chỉ rồi nối lại */
