@@ -682,9 +682,13 @@ export function normalize(raw, cat, ctx = {}) {
       const dur = l.text ? est(l.text, l.c ? l.c.v.rate : 1) : clampN(l.hold, TIMING.reactMin, TIMING.reactMax);
       const fch = l.narr && l.focus ? chOf.get(castOf(l.focus)) : null;
       const target = ch || fch || prev || heroCh;
-      const shot = firstBlock || l.narr ? 'medium' : l.peak ? 'xclose' : 'close';
-      blocks.push({ target, shot, start: firstBlock ? 0 : t, end: t + dur + (l.text ? TIMING.gap : 0), peak: l.peak,
-        angle: firstBlock || l.narr ? 'front' : storyAngle(l.emo, l.peak, target ? target.x : 0) });
+      /* Chỉ giữ người đang nói + người tương tác trực tiếp; còn lại tạm ẩn. Lời dẫn: hiện đủ. */
+      const toId = ch && l.to ? chOf.get(castOf(l.to))?.id : null;
+      const duo = !!toId && (!!l.prop || ['ôm', 'hôn', 'đánh', 'nắm tay', 'ngủ cạnh'].includes(l.act));
+      const hide = ch && !l.narr ? [...chOf.values()].filter(x => x !== ch && !(duo && x.id === toId)).map(x => x.id) : [];
+      const shot = l.narr || !ch ? 'medium' : duo ? 'medium' : l.peak ? 'xclose' : 'close';
+      blocks.push({ target, hide, shot, start: firstBlock ? 0 : t, end: t + dur + (l.text ? TIMING.gap : 0), peak: l.peak,
+        angle: l.narr || !ch ? 'front' : storyAngle(l.emo, l.peak, target ? target.x : 0) });
       evs.push({ start: r2(t), text: !!l.text, emo: l.emo, peak: l.peak, narr: l.narr });
       if (l.text) speech.push({ ch, v: l.c && l.c.v, text: l.text, nm: l.narr ? '' : l.c.nm, start: t, dur });
       if (ch) {
@@ -703,7 +707,7 @@ export function normalize(raw, cat, ctx = {}) {
 
     /* Camera: gộp các lượt liền nhau cùng người + cùng cỡ cảnh; các khối liền mạch, không chồng */
     const merged = [];
-    for (const b of blocks) { const p = merged[merged.length - 1]; if (p && p.target === b.target && p.shot === b.shot && p.angle === b.angle && !b.peak) p.end = b.end; else merged.push({ ...b }); }
+    for (const b of blocks) { const p = merged[merged.length - 1]; if (p && p.target === b.target && p.shot === b.shot && p.angle === b.angle && String(p.hide) === String(b.hide) && !b.peak) p.end = b.end; else merged.push({ ...b }); }
     merged.forEach((b, k) => { b.start = k ? merged[k - 1].end : 0; if (k === merged.length - 1) b.end = s.duration; });
     const camItems = merged.map(b => {
       const d = r2(b.end - b.start), mv = b.shot === 'xclose' ? 'push' : b.shot === 'close' && d >= 3.2 ? 'push' : 'none';
@@ -711,6 +715,8 @@ export function normalize(raw, cat, ctx = {}) {
     });
     const cams = swapXclose(camItems, ctx.xshot);
     const shots = ctx.autoCut === false ? cams : splitLongCams(cams, speech.map(x => x.start), uid);
+    /* Quay thẳng mặt (yaw 0) và gắn danh sách ẩn theo thời điểm, kể cả các khối đã bị chia nhỏ */
+    for (const it of shots) { const b = merged.find(m => it.start + it.dur / 2 < m.end) || merged[merged.length - 1]; if (b) { it.hide = b.hide; if (b.hide.length) it.yaw = 0; } }
     if (shots.length) s.tracks.push({ id: uid(), items: shots }); cuts += Math.max(0, shots.length - 1);
 
     /* Clip: đứng yên suốt cảnh, nhường chỗ cho cử chỉ rồi nối lại */
