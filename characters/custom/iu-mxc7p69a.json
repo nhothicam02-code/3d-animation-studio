@@ -3,7 +3,7 @@
   "id": "iu-mxc7p69a",
   "name": "iu",
   "base": "thieu_nu_anime.character.json",
-  "updatedAt": "2026-12-07T12:31:06.710Z",
+  "updatedAt": "2026-12-17T16:53:13.296Z",
   "items": [
     {
       "id": "gnsf2vq3",
@@ -136,13 +136,13 @@
       ],
       "phys": {
         "on": true,
-        "stiff": 0.13,
-        "weight": 1,
-        "drag": 0.12,
-        "reach": 0.3,
+        "stiff": 0,
+        "weight": 0.25,
+        "drag": 0.6,
+        "reach": 1,
         "collide": true,
-        "body": 1,
-        "sway": 0.28
+        "body": 0.84,
+        "sway": 0.32
       }
     }
   ],
@@ -155,7 +155,8 @@
   "finish": null,
   "skin": {
     "id": "skin-mx1d23nshow",
-    "mat": "character"
+    "mat": "character",
+    "finish": null
   },
   "hiddenMeshes": []
 }
