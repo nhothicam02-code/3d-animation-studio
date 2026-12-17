@@ -283,7 +283,7 @@ const PEAK_RULE = `7) CAO TRÀO & CÚ NGOẶT — khoảnh khắc mạnh nhất 
 /** Prompt gửi cho AI (dán vào Claude / ChatGPT, hoặc gửi qua API).
  *  mode 'film' → kịch bản PHIM HOÀN CHỈNH (hook, mâu thuẫn, xung đột, hài, kết bất ngờ, thông điệp); mặc định 'scenes'.
  *  Tài nguyên (nhân vật, biểu cảm, clip, hiệu ứng, nền, âm thanh) chỉ lấy từ thư viện trong `cat`. */
-export function buildPrompt(brief, cat, { scenes = 3, total = 0, lang = 'vi', maxAnims = 250, maxAudio = 60, maxBgs = 120, animFilter = '', mode = 'scenes', genre = '', humor = 3, theme = '', sfx = true } = {}) {
+export function buildPrompt(brief, cat, { scenes = 3, total = 0, lang = 'vi', maxAnims = 250, maxAudio = 60, maxBgs = 120, animFilter = '', mode = 'scenes', genre = '', humor = 3, theme = '', sfx = true, shots = [] } = {}) {
   const L = (arr, f) => arr.length ? arr.map(f).join('\n') : '(trống)';
   const filtered = filterClips(cat.anims, animFilter), anims = filtered.slice(0, maxAnims), audio = [...cat.audio].sort((p, q) => String(q.id).startsWith('stk-') - String(p.id).startsWith('stk-')).slice(0, maxAudio), bgs = [...(cat.bgs || [])].sort((p, q) => (q.kind === 'pano') - (p.kind === 'pano')).slice(0, maxBgs);
   /* Có thẻ @nhân vật → chỉ đưa những nhân vật đó cho AI (prompt ngắn hơn, AI không chọn lung tung). Không có thẻ → đưa cả thư viện. */
@@ -310,7 +310,7 @@ ${first}
 - "ref" là nhãn ngắn do bạn đặt (A, B, C…) nối nhân vật với hành động, camera, thoại, biểu cảm trong CÙNG một cảnh.
 - Thời gian (start, dur) tính bằng giây, bắt đầu từ 0 trong từng cảnh.
 
-${ADAPT_RULE + CAST_RULE}${STAGE_RULE}${CAMERA_RULE}${hasEx ? EXPR_RULE + '\n' : ''}${WORLD_RULE(lang)}${sfx ? SOUND_RULE : ''}
+${ADAPT_RULE + CAST_RULE}${STAGE_RULE}${CAMERA_RULE}${hasEx ? EXPR_RULE + '\n' : ''}${WORLD_RULE(lang)}${sfx ? SOUND_RULE : ''}${shots.length && shots.length < 3 ? '\n   • CỠ CẢNH NGƯỜI DÙNG CHỌN (ưu tiên hơn mọi luật trên): "shot" CHỈ được là ' + shots.join(' hoặc ') + '.' : ''}
 ${PEAK_RULE}
 
 TỰ KIỂM TRA TRƯỚC KHI TRẢ LỜI: (1) mọi sự kiện của Ý TƯỞNG đều đã có trong phim? (2) mỗi cảnh có thoại / lời kể, không có cảnh câm lia máy? (3) camera đúng người nói, không có wide, đoạn thoại dài có đổi góc / phản ứng? (4) cao trào đủ 4 nhịp? (5) mọi id đều lấy đúng từ DANH SÁCH? Thiếu mục nào thì sửa rồi mới trả.
@@ -566,6 +566,13 @@ export function normalize(raw, cat, ctx) {
     if (Array.isArray(rs.gags) && rs.gags.length) s.gags = rs.gags.map(g => String(g).slice(0, 200)).filter(Boolean);
     scenes.push(s);
   });
+  const ok = ['medium', 'close', 'xclose'].filter(x => (ctx.shots || []).includes(x));
+  if (ok.length) for (const s of scenes) for (const t of s.tracks) for (const c of t.items) {
+    if (c.type !== 'cam' || c.shot === 'free' || ok.includes(c.shot)) continue;
+    const at = Math.max(0, ['medium', 'close', 'xclose'].indexOf(c.shot)), rank = x => Math.abs(['medium', 'close', 'xclose'].indexOf(x) - at);
+    c.shot = [...ok].sort((a, b) => rank(a) - rank(b))[0];
+    if (c.shot !== 'xclose') c.fov = Math.max(c.fov || 35, c.shot === 'medium' ? 35 : 30);
+  }
   if (ctx.autoBg) fillBackgrounds(scenes, list.map(r => [r && r.name, r && r.note, r && r.bgm, raw && raw.title].join(' ')), cat.bgs || [], ctx, W);
   const isFilm = !!(ctx.film || (raw && !Array.isArray(raw) && ['logline', 'theme', 'twist', 'hook', 'conflict'].some(k => raw[k])));
   let film = null;
