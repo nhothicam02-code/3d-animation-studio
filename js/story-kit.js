@@ -11,7 +11,7 @@ export { extractJSON } from './script-kit.js?v=ai17';
 /* Bố cục: nhân vật chính (hero) đứng giữa; người khác đứng hai bên, hơi gần máy hơn (depth) và xoay vào trong (tilt độ).
    Tất cả cùng nhìn về phía máy nên người nói luôn nhìn thẳng ống kính, nền 360° giữ nguyên trong cả cảnh. */
 export const LAYOUT = { gap: 1.3, depth: .7, tilt: 18, step: .55, max: 6 };
-export const TIMING = { lead: .3, capHold: 1.8, gap: .35, tail: .6, reactMin: 1.2, reactMax: 4, perChar: .08 };
+export const TIMING = { lead: .15, capHold: 1.4, gap: .15, tail: .3, reactMin: .8, reactMax: 1.8, perChar: .08 };
 /* ---- Mẫu phụ đề dựng sẵn (ghi đè kiểu chữ của khối 'dlg'). Mọi mẫu đều đặt ĐỦ trường để không sót kiểu cũ.
    stk/stw = viền chữ (màu / độ dày), bgc/bdc/brad = nền / viền / bo góc hộp chữ ('transparent' = không nền),
    hlm = tô màu theo chữ đang đọc (none | color | flash | pop | jump), hlc = màu chữ đang đọc. */
@@ -27,13 +27,36 @@ export const DEFAULT_SUBSTY = 'story';
 
 export const SHOT_FOV = { medium: 35, close: 30, xclose: 26 };
 
-/** Góc máy theo cảm xúc và chỗ đứng: đang giận / đắc thắng → từ dưới lên, buồn / sợ → từ trên xuống, cú sốc ở câu peak → nghiêng khung; còn lại 3/4 về phía mình đứng. */
+/** Góc máy: chủ yếu ngang tầm mắt, 3/4 về phía mình đứng. Từ dưới lên CHỈ cho câu cao trào đe dọa / đắc thắng; buồn / sợ → từ trên xuống; cú sốc / giận ở câu peak → nghiêng khung. */
 export function storyAngle(emo, peak, x = 0) {
   const e = fold(emo), side = x > 0 ? 'R' : 'L';
-  if (/gian|tuc|tu man|quyet tam|de doa|dac thang/.test(e)) return peak ? 'verylow' : 'low';
-  if (/buon|so|xau ho|co don|that vong|toi loi/.test(e)) return 'high';
+  if (peak && /de doa|dac thang/.test(e)) return 'low';
+  if (/buon|(^|[^a-z])so([^a-z]|$)|xau ho|co don|that vong|toi loi/.test(e)) return 'high';
   if (peak) return 'dutch' + side;
   return x ? 'front' + side : 'front';
+}
+
+/* ---- Tư thế khi nói: theo cảm xúc. kw = từ khóa dò trong tên clip của thư viện; body = các dáng người [cúi(+)/ngả(−), xoay, nghiêng, nhún] dùng luân phiên. ---- */
+const POSES = [
+  { re: /gian|tuc|buc|ghen|de doa/, kw: ['angry', 'gian', 'tuc gian', 'point', 'pointing', 'chi tay', 'argue', 'yell', 'chong nanh', 'hands on hips'], body: [[9, 0, 0, 0], [7, 9, 3, 0], [-5, -7, 0, 0]] },
+  { re: /buon|khoc|tui|that vong|co don|toi loi|hoi han/, kw: ['sad', 'buon', 'cry', 'crying', 'khoc', 'disappointed', 'that vong'], body: [[10, 0, 4, 0], [8, -12, -3, 0], [12, 6, 0, 0]] },
+  { re: /ngac nhien|bat ngo|soc|hoang hot/, kw: ['surprised', 'surprise', 'ngac nhien', 'bat ngo', 'shocked', 'giat minh'], body: [[-9, 0, 0, .07], [-7, 8, 4, 0], [6, -6, 0, 0]] },
+  { re: /(^|[^a-z])so([^a-z]|$)|so hai|lo lang|lo so|hoang so|run/, kw: ['scared', 'fear', 'so hai', 'nervous', 'worried', 'lo lang'], body: [[-7, 10, 3, 0], [-6, -10, -3, 0], [8, 0, 5, 0]] },
+  { re: /xau ho|ngai|then/, kw: ['shy', 'xau ho', 'ngai', 'bashful', 'embarrassed'], body: [[7, 14, 5, 0], [6, -14, -5, 0]] },
+  { re: /nghi ngo|hoai nghi|kho chiu|chan|khong tin|mia mai|khinh/, kw: ['shrug', 'nhun vai', 'crossed arms', 'arms crossed', 'khoanh tay', 'dismiss', 'shake head', 'lac dau'], body: [[-4, 12, 6, 0], [0, -10, -6, 0]] },
+  { re: /tu man|dac y|dac thang|tu tin|kieu ngao|quyet tam/, kw: ['proud', 'confident', 'tu tin', 'tu hao', 'hands on hips', 'chong nanh', 'crossed arms', 'khoanh tay'], body: [[-7, 8, 0, 0], [-5, -8, -4, 0]] },
+  { re: /suy nghi|tu lu|phan van|to mo/, kw: ['think', 'thinking', 'suy nghi', 'ponder', 'phan van'], body: [[3, 9, 7, 0], [5, -9, -7, 0]] },
+  { re: /vui|mung|hanh phuc|phan khich|hao huc|cuoi|thich/, kw: ['happy', 'vui', 'cheer', 'clap', 'vo tay', 'laugh', 'cuoi', 'excited', 'wave', 'vay tay', 'an mung'], body: [[-4, 0, 5, .1], [0, 10, -5, .08], [4, -8, 0, .06]] },
+  { re: /cam dong|yeu|am ap|xuc dong/, kw: ['love', 'yeu', 'heart', 'tim', 'thankful', 'cam on'], body: [[6, 6, 5, 0], [5, -6, -5, 0]] },
+  { re: /./, kw: ['talk', 'talking', 'noi chuyen', 'explain', 'explaining', 'giai thich', 'gesture', 'nod', 'gat dau', 'agree'], body: [[5, 0, 0, 0], [2, 9, 3, 0], [3, -9, -3, 0], [-4, 0, 4, 0]] },
+];
+const POSE_SKIP = /(^|[^a-z])(walk|walking|run|running|di bo|chay|sit|sitting|ngoi|lie|lying|nam xuong|sleep|ngu|dance|nhay mua|fall|falling|nga|die|dead|chet|fight|punch|kick|swim|crawl)([^a-z]|$)/;
+export const poseOf = emo => { const e = fold(emo || ''); return POSES.find(p => e && p.re.test(e)) || POSES[POSES.length - 1]; };
+/** Clip thư viện hợp cảm xúc (kèm clip nói chuyện chung), đã bỏ đi lại / ngồi / nằm… */
+export function talkClips(anims, emo) {
+  const own = poseOf(emo), generic = POSES[POSES.length - 1];
+  const find = kw => anims.filter(a => { const n = fold(a.name + ' ' + a.id).replace(/[_-]+/g, ' '); return !POSE_SKIP.test(n) && kw.some(k => wordRe(k).test(n)); });
+  const hit = find(own.kw); return hit.length ? hit : find(generic.kw);
 }
 
 const r2 = v => Math.round(v * 100) / 100;
@@ -190,7 +213,7 @@ function pickBg(bgs, q) {
 
 /* ---- Giọng từng vai. Edge chỉ có 1 nữ + 1 nam cho mỗi thứ tiếng → trẻ / già / trùng loại được tách bằng cao độ + tốc độ. */
 const VOICE_PAIR = { vi: ['vi-VN-HoaiMyNeural', 'vi-VN-NamMinhNeural'], en: ['en-US-AriaNeural', 'en-US-GuyNeural'], zh: ['zh-CN-XiaoxiaoNeural', 'zh-CN-YunxiNeural'], ja: ['ja-JP-NanamiNeural', 'ja-JP-KeitaNeural'], ko: ['ko-KR-SunHiNeural', 'ko-KR-InJoonNeural'] };
-const VOICE_KIND = { 'nữ': [0, 1, 1], 'nam': [1, 1, 1], 'bé gái': [0, 1.3, 1.05], 'bé trai': [1, 1.35, 1.05], 'bà': [0, .85, .9], 'ông': [1, .85, .9] };   // [0 nữ | 1 nam, cao độ, tốc độ]
+const VOICE_KIND = { 'nữ': [0, 1, 1.15], 'nam': [1, 1, 1.15], 'bé gái': [0, 1.3, 1.2], 'bé trai': [1, 1.35, 1.2], 'bà': [0, .85, 1.05], 'ông': [1, .85, 1.05] };   // [0 nữ | 1 nam, cao độ, tốc độ]
 const VOICE_STEP = [0, .12, -.1, .22, -.18];
 /** kind: loại giọng AI chọn; nth: người thứ mấy (từ 0) dùng cùng loại. Giữ dấu vì “bà” (bà cụ) khác “ba”. */
 export function castVoice(kind, lang = 'vi', nth = 0) {
@@ -375,7 +398,7 @@ QUY TẮC
    • Đổi nơi / đổi thời gian / đổi dàn nhân vật phải có "caption" báo trước (≤ 40 ký tự, vd "Sáng hôm sau · sân nhà"). Cảnh đầu tiên cũng có caption.
 3) LỜI THOẠI (${lang}): mỗi câu 6–18 từ, MỘT ý; nói thẳng ý định / cảm xúc; gọi tên nhau; KHÔNG dùng "nó / chuyện đó / cái đó" khi người xem chưa biết; câu sau đáp đúng câu trước (hỏi → đáp, ra lệnh → cãi hoặc vâng, khoe → ghen). Mỗi nhân vật một giọng riêng, nhất quán cả phim. Một người nói liền tối đa 2 lượt.
 4) LỜI DẪN ("who":"narrator"): chỉ để nối thời gian hoặc tóm phần bị lược; tối đa 1 câu mỗi cảnh, không thay cho đoạn thoại.
-5) CẢM XÚC: mỗi câu có "emo" (1–2 từ: vui, giận, buồn, ngạc nhiên, sợ, tự mãn, nghi ngờ, xấu hổ, ghen, bình thường…) và "expr" = đúng id / tên trong DANH SÁCH BIỂU CẢM của CHÍNH nhân vật đó (không có thì bỏ trống). Nét mặt phải đổi theo diễn biến. Mỗi cảnh đánh dấu "peak": true cho ĐÚNG MỘT câu cảm xúc mạnh nhất (sẽ quay siêu cận). Cuối cảnh nên có một lượt KHÔNG LỜI để bắt phản ứng, vd {"who":"B","emo":"giận","expr":"…","hold":2} (hold 1,5–3 giây, không có "text").
+5) CẢM XÚC: mỗi câu có "emo" (1–2 từ: vui, giận, buồn, ngạc nhiên, sợ, tự mãn, nghi ngờ, xấu hổ, ghen, bình thường…) và "expr" = đúng id / tên trong DANH SÁCH BIỂU CẢM của CHÍNH nhân vật đó (không có thì bỏ trống). Nét mặt phải đổi theo diễn biến. Mỗi cảnh đánh dấu "peak": true cho ĐÚNG MỘT câu cảm xúc mạnh nhất (sẽ quay siêu cận). Cuối cảnh nên có một lượt KHÔNG LỜI để bắt phản ứng, vd {"who":"B","emo":"giận","expr":"…","hold":2} (hold 0,8–1,8 giây, không có "text").
 6) DÀN VAI ("cast") cho CẢ PHIM, khai một lần: mỗi vai một "ref" (A, B, C…), "name" = tên vai trong truyện, "character" = MỘT nhân vật thư viện, mỗi vai một nhân vật KHÁC nhau (ưu tiên nhân vật có trong DANH SÁCH BIỂU CẢM; hợp tính cách / giới tính / loài với vai). Ở mọi cảnh chỉ dùng lại đúng "ref". Tối đa 5 vai. KHÔNG cần dùng hết nhân vật được đưa; không tự thêm vai phụ để ai cũng có đất diễn. Thiếu nhân vật cho một vai nhỏ thì gộp vào lời dẫn (narrator), đừng để một nhân vật đóng hai vai.
 7) NỀN ("bg"): id trong DANH SÁCH NỀN, ưu tiên loại pano; cùng địa điểm thì cùng id ở mọi cảnh; không có nền hợp thì bỏ trống.
 8) CỬ CHỈ ("clip"): ${creative
@@ -484,7 +507,7 @@ function autoAct(emo, peak) {
   return '';
 }
 /** evs: [{ch, to, act, prop, verb, emo, peak, start, dur}] → ghi keyframe lên nhân vật / đạo cụ + khối gắn vật. */
-export function stageActs(s, evs, uid, walk = null, kids = new Set()) {
+export function stageActs(s, evs, uid, walk = null, kids = new Set(), still = new Set()) {
   const key = (o, g, t, v, e = 'ease') => { o.kf = o.kf || {}; const a = o.kf[g] = o.kf[g] || []; t = r2(Math.max(t, a.length ? a[a.length - 1].t + .01 : 0)); a.push({ id: uid(), t, v: v.map(r2), e }); };
   const free = new Map(), gone = new Set(), items = new Map();   // free: thời điểm nhân vật rảnh
   const P = o => [o.x, o.y, o.z], R = o => [o.rx, o.rot, o.rz];
@@ -536,6 +559,13 @@ export function stageActs(s, evs, uid, walk = null, kids = new Set()) {
   const hold = (it, c, t) => { release(it, t); it.holder = c; it.since = t; };
   const rest = (it, t, pos) => { key(it.p, 'pos', t, pos, 'hold'); [it.p.x, it.p.y, it.p.z] = pos; };
 
+  const said = new Map();
+  /* dáng người khi nói: ngả / xoay / nghiêng / nhún theo cảm xúc, luân phiên, gọn trong lượt thoại */
+  const body = (c, ev, t) => { const len = ev.start + ev.dur - t; if (len < .7 || still.has(c.id)) return;
+    const set = poseOf(ev.emo).body, n = said.get(c) || 0, [rx, ry, rz, hop] = set[n % set.length]; said.set(c, n + 1);
+    const a = Math.min(.3, len * .25), mid = t + len * .55;
+    turn(c, [[t, 0, 0, 0], [t + a, rx, ry, rz], [mid, rx * .4, ry * .6, -rz * .5], [t + len - a, rx * .8, ry * .3, rz * .6], [t + len, 0, 0, 0]]);
+    if (hop) { key(c, 'pos', t, P(c)); key(c, 'pos', t + .18, [c.x, c.y + hop, c.z]); key(c, 'pos', t + .36, P(c)); } };
   for (const ev of evs) {
     const c = ev.ch, o = ev.to && ev.to !== c ? ev.to : null; if (gone.has(c)) continue;
     let t = Math.max(ev.start + .1, free.get(c) || 0);
@@ -553,7 +583,8 @@ export function stageActs(s, evs, uid, walk = null, kids = new Set()) {
       else if (ev.verb === 'đặt') { DO['cúi'](c, t); release(it, t + .45); rest(it, t + .45, front); t += 1.5; }
     }
     const act = ACTS.includes(ev.act) ? ev.act : (ev.prop ? '' : autoAct(ev.emo, ev.peak));
-    if (act) t += Math.max(1.8, DO[act](c, t, o) || 0);
+    if (act) t += Math.max(1.5, DO[act](c, t, o) || 0);
+    else if (!ev.prop) body(c, ev, t);
     free.set(c, t);
   }
   const end = Math.max(s.duration, ...[...free.values()]);
@@ -623,7 +654,7 @@ export function normalize(raw, cat, ctx = {}) {
       const c = isNar ? null : castOf(who);
       if (!isNar && !c) continue;
       if (!text && (isNar || !(num(ln.hold, 0) > 0 || ln.emo || ln.expr))) continue;
-      lines.push({ c, text, narr: isNar, emo: ln.emo, expr: ln.expr ?? ln.expression, clip: ln.clip, peak: !!ln.peak, hold: num(ln.hold, 2), focus: ln.focus, act: ln.act, prop: ln.prop, verb: ln.do, to: ln.to });
+      lines.push({ c, text, narr: isNar, emo: ln.emo, expr: ln.expr ?? ln.expression, clip: ln.clip, peak: !!ln.peak, hold: num(ln.hold, 1.2), focus: ln.focus, act: ln.act, prop: ln.prop, verb: ln.do, to: ln.to });
     }
     let pk = false; for (const l of lines) if (l.peak) { if (pk || !l.text) l.peak = false; pk = true; }
 
@@ -676,6 +707,7 @@ export function normalize(raw, cat, ctx = {}) {
     let t = caption ? TIMING.capHold : TIMING.lead;
     const blocks = [], speech = [], exprEv = [], gest = new Map(), evs = [], acts = [], kids = new Set([...chOf].filter(([k]) => k.kid).map(([, v]) => v.id));
     let prev = heroCh, firstBlock = true;
+    const used = new Map(), still = new Set(stEnt.filter(e => e.clip !== undefined && String(e.clip).trim() !== '').map(e => chOf.get(e.c)));   // đang ngồi / làm việc riêng thì giữ nguyên
     for (const l of lines) {
       const ch = l.c ? chOf.get(l.c) : null;
       if (l.c && !ch) continue;                                         // người bị cắt vì quá đông
@@ -698,12 +730,16 @@ export function normalize(raw, cat, ctx = {}) {
         const ex = pickExpr(l.c.m.exprs, l.emo, l.expr);
         if (ex) exprEv.push({ ch, expr: ex.id, start: t, dur: dur + TIMING.gap * .6 });
         else if ((l.emo || l.expr) && !(l.c.m.exprs || []).length) noEx.add(l.c.m.name);
+        if (!l.clip && !still.has(ch)) {   // AI không chọn → tự lấy tư thế theo cảm xúc, không lặp liền
+          const opts = talkClips(cat.anims, l.emo), n = used.get(ch) || 0;
+          if (opts.length) { const an = opts[n % opts.length]; used.set(ch, n + 1); (gest.get(ch.id) || gest.set(ch.id, []).get(ch.id)).push({ an, start: t, dur: Math.max(.5, Math.min(num(an.dur ?? an.duration, dur), dur)), auto: true }); }
+        }
         if (l.clip) { const an = findBy(cat.anims, l.clip); if (an) { (gest.get(ch.id) || gest.set(ch.id, []).get(ch.id)).push({ an, start: t, dur: Math.max(.5, Math.min(num(an.dur, dur), dur + TIMING.gap)) }); } else W.push(tag + 'không tìm thấy clip “' + l.clip + '” — đã bỏ.'); }
       }
       prev = target; firstBlock = false; t += dur + (l.text ? TIMING.gap : 0);
     }
     const end = t + TIMING.tail;
-    s.duration = Math.min(MAX_SCENE, Math.max(2, Math.ceil(end)));
+    s.duration = Math.min(MAX_SCENE, Math.max(2, Math.ceil(end * 10) / 10));
 
     /* Camera: gộp các lượt liền nhau cùng người + cùng cỡ cảnh; các khối liền mạch, không chồng */
     const merged = [];
@@ -716,7 +752,7 @@ export function normalize(raw, cat, ctx = {}) {
     const cams = swapXclose(camItems, ctx.xshot);
     const shots = ctx.autoCut === false ? cams : splitLongCams(cams, speech.map(x => x.start), uid);
     /* Quay thẳng mặt (yaw 0) và gắn danh sách ẩn theo thời điểm, kể cả các khối đã bị chia nhỏ */
-    for (const it of shots) { const b = merged.find(m => it.start + it.dur / 2 < m.end) || merged[merged.length - 1]; if (b) { it.hide = b.hide; if (b.hide.length) it.yaw = 0; } }
+    for (const it of shots) { const b = merged.find(m => it.start + it.dur / 2 < m.end) || merged[merged.length - 1]; if (b) { it.hide = b.hide; if (b.hide.length) it.yaw = 0; if (b.angle !== 'low') { if (it.pit < 0) it.pit = 0; if (it.hgt < 0) it.hgt = 0; } } }
     if (shots.length) s.tracks.push({ id: uid(), items: shots }); cuts += Math.max(0, shots.length - 1);
 
     /* Clip: đứng yên suốt cảnh, nhường chỗ cho cử chỉ rồi nối lại */
@@ -724,8 +760,8 @@ export function normalize(raw, cat, ctx = {}) {
       const idle = idleOf.get(ch);
       const g = (gest.get(ch.id) || []).sort((a, b) => a.start - b.start); let cur = 0; const dd = s.duration;
       const putIdle = (a, b) => { if (idle && b - a > .15) ch.clips.push({ id: uid(), clip: idle.id, start: r2(a), dur: r2(b - a), loop: true }); };
-      for (const x of g) { if (x.start < cur) continue; putIdle(cur, x.start); ch.clips.push({ id: uid(), clip: x.an.id, start: r2(x.start), dur: r2(x.dur), loop: false }); cur = x.start + x.dur; }
-      putIdle(cur, dd);
+      for (const x of g) { if (x.start < cur) continue; putIdle(cur ? cur + .25 : 0, x.start - .25); ch.clips.push({ id: uid(), clip: x.an.id, start: r2(x.start), dur: r2(x.dur), loop: false }); cur = x.start + x.dur; }
+      putIdle(cur ? cur + .25 : 0, dd);
     }
 
     /* Giọng đọc + phụ đề */
@@ -759,7 +795,7 @@ export function normalize(raw, cat, ctx = {}) {
     if (rs.goal || rs.blocking) s.note = [rs.goal && String(rs.goal), rs.blocking && 'Dàn cảnh: ' + rs.blocking].filter(Boolean).join(' | ').slice(0, 450);
     scenes.push(s);
 
-    stageActs(s, acts, uid, cat.anims.find(a => /(^|[^a-z])(walk|walking|di bo)([^a-z]|$)/.test(fold(a.name + ' ' + a.id))), kids);
+    stageActs(s, acts, uid, cat.anims.find(a => /(^|[^a-z])(walk|walking|di bo)([^a-z]|$)/.test(fold(a.name + ' ' + a.id))), kids, new Set([...still].map(c => c.id)));
 
     /* thông tin kiểm tra */
     const sp = lines.filter(l => l.text), speakers = new Set(lines.filter(l => l.c).map(l => l.c)); let run = 0, mx = 0, lastC = null;
