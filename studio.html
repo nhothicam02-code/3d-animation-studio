@@ -71,7 +71,7 @@ import * as K from './js/character-kit.js?v=phys14';
 import * as FX from './js/fx-kit.js?v=toon1';
 import * as SKIT from './js/script-kit.js?v=ai19';
 import * as LKIT from './js/lang-kit.js?v=9';
-import * as STK from './js/story-kit.js?v=act3'; import * as FMUS from './js/film-music.js?v=1';
+import * as STK from './js/story-kit.js?v=act4'; import * as FMUS from './js/film-music.js?v=1';
 import * as AT from './js/attach-kit.js?v=7';
 import * as AK from './js/action-kit.js?v=ak6';
 import * as CMK from './js/clip-maker.js?v=cm12';
@@ -868,7 +868,7 @@ function camPose(c,tt,o){
  if(!free&&!S.prop&&S.ht!==undefined&&sh!=='xclose'){const Vd=2*dist*Math.tan(fov*D2R/2),ymin=S.ht+.06*Vd-Vd/2;if(ay<ymin)ay=ymin}
  const P0=!free&&!S.prop&&(sh==='xclose'||sh==='close')&&S.ex!==undefined?{...S,hx:S.ex,hz:S.ez}:S;   // Đặc tả + Cận cảnh: tâm xoay / tiến vào = mắt
   const pit=free?0:Math.min(60,Math.max(-35,FX.nz(c.pit,0)))*D2R,lift=dist*Math.sin(pit);dist*=Math.cos(pit);   // Góc trên / dưới
- if(!free&&!S.prop&&S.id){const B=camBlockers(S);if(B.length){const base=az,cy=ay+hOff+vy+lift,hw0=Math.max(.08,(V||1)*asp*.2);let best=null;   /* hw0: nửa bề ngang “bóng” mục tiêu trong khung (~20% bề ngang khung) */
+ if(!free&&!S.prop&&S.id&&!c.hide?.length){const B=camBlockers(S);if(B.length){const base=az,cy=ay+hOff+vy+lift,hw0=Math.max(.08,(V||1)*asp*.2);let best=null;   /* hw0: nửa bề ngang “bóng” mục tiêu trong khung (~20% bề ngang khung) */
    /* Thử xoay camera quanh mục tiêu: ưu tiên góc nhỏ & không ra sau lưng (±72°), nới dần độ rộng bóng, cuối cùng mới cho ra sau (±180°) */
    const thv=Math.tan(fov*D2R/2);   /* Ưu tiên góc vừa không bị che vừa không có ai sát / cắt mép khung (trừ Toàn cảnh); không có thì quay về cách cũ */
     if(sh!=='wide'){for(const[lim,k]of[[6,1],[6,.5],[15,1],[15,.5]]){for(let i=0;i<=lim&&best===null;i++){for(const sg of(i?[1,-1]:[1])){const t=base+sg*i*.2094;if(camClear(P0,t,dist,cy,ay,hw0*k,lat,B)&&camEdge(P0,t,dist,cy,ay,lat,B,thv,asp)){best=t;break}}}if(best!==null)break}}
@@ -940,8 +940,11 @@ function camClipBegin(){
  _cS.p.copy(camera.position);_cS.q.copy(camera.quaternion);_cS.f=camera.fov;_cS.on=true;
  camera.position.copy(o.p);camera.up.set(0,1,0);camera.lookAt(o.a);if(o.roll)camera.rotateZ(o.roll);
  if(Math.abs(camera.fov-o.fov)>1e-4){camera.fov=o.fov;camera.updateProjectionMatrix()}
- camera.updateMatrixWorld(true);return o}
-function camClipEnd(){if(!_cS.on)return;_cS.on=false;camera.position.copy(_cS.p);camera.quaternion.copy(_cS.q);if(camera.fov!==_cS.f){camera.fov=_cS.f;camera.updateProjectionMatrix()}camera.updateMatrixWorld(true)}
+ camera.updateMatrixWorld(true);camHide();return o}
+let _cHid=[];
+function camHide(){const all=camAll(sc()),c=camCur()&&tab==='cam'?camCur():all.filter(x=>x.start<=FXT+1e-6).pop();
+ for(const id of (c&&c.hide)||[]){const r=R[id];if(r&&r.g&&r.g.visible){r.g.visible=false;_cHid.push(r.g)}}}
+function camClipEnd(){if(!_cS.on)return;_cS.on=false;for(const g of _cHid)g.visible=true;_cHid=[];camera.position.copy(_cS.p);camera.quaternion.copy(_cS.q);if(camera.fov!==_cS.f){camera.fov=_cS.f;camera.updateProjectionMatrix()}camera.updateMatrixWorld(true)}
 const fxCamOn=()=>{const c=camClipBegin(),f=!!(FXE&&FXI.length&&FXE.camBegin(FXI,FXT,c?c.a:controls.target));return c||f?{c:!!c,f}:false},
  fxCamOff=o=>{if(!o)return;if(o.f)FXE.camEnd();if(o.c)camClipEnd()};
 let CAMON=false,LASTP=null,LTAB='',VHOLD=null,FREEID=null;const freeTrack=()=>{if(!FREEID||tab==='cam'||!holdOn()||!P)return null;if(FREEID==='__d')return CAMD;return null},freeCap=c=>{c.shot='free';c.fp=camera.position.toArray().map(r5);c.fa=controls.target.toArray().map(r5);c.ffov=r5(camera.fov)};const holdOn=()=>VHOLD!==null&&!playing&&!EXP&&Math.abs(FXT-VHOLD)<1e-6;
