@@ -258,6 +258,12 @@ const EXPR_RULE = `5) BIỂU CẢM ("expressions") — nhân vật nào có tron
   • CHỈ chọn biểu cảm CÓ SẴN trong danh sách CỦA ĐÚNG NHÂN VẬT ĐÓ (id hoặc tên; "who" ref như ở actions). Với mỗi cảm xúc, đọc cả danh sách và chọn biểu cảm GẦN NGHĨA NHẤT; không có mục gần nghĩa thì dùng "Bình thường" hoặc bỏ trống khối đó — tuyệt đối không bịa tên biểu cảm mới. Nhân vật không có trong danh sách biểu cảm thì không viết khối biểu cảm.
   • Nhép miệng theo giọng đọc và nháy mắt do Studio tự làm — không cần ghi.`;
 
+const SOUND_RULE = `
+   • ÂM THANH LÀM PHIM SINH ĐỘNG (bắt buộc, ghi vào "audio" của từng cảnh): bạn là người dựng âm thanh.
+     - Mỗi cảnh 1–4 tiếng hiệu ứng đặt ĐÚNG giây xảy ra sự việc (hành động, phản ứng, bất ngờ, câu chốt, chuyển cảnh). Không chèn đều đặn theo một công thức; mỗi cảnh chọn khác theo diễn biến, được phép im lặng trước câu quan trọng.
+     - Tối đa một tiếng môi trường (mưa, gió, sóng, chim, dế…) khi hợp bối cảnh: start 0, vol 0.2.
+     - Hiệu ứng vol 0.3–0.7, không đè lên lời thoại quan trọng. Chỉ dùng mục có trong DANH SÁCH ÂM THANH.`;
+
 /* 6 · NỀN · HIỆU ỨNG · ÂM THANH · LỜI THOẠI */
 const WORLD_RULE = lang => `6) NỀN · HIỆU ỨNG · ÂM THANH · LỜI THOẠI:
   • NỀN: ƯU TIÊN TUYỆT ĐỐI nền loại "pano" (ảnh 360°) trong DANH SÁCH NỀN — điền id vào "bgm" của MỌI cảnh có pano hợp bối cảnh (cùng địa điểm dùng lại cùng id; địa điểm khác chọn pano khác hợp hơn). Chỉ khi không có pano nào hợp mới dùng nền "image" / "video"; không có gì hợp thì bỏ "bgm" và đặt màu "bg". Độ thu phóng nền 360° do Studio tự đặt — không cần ghi; muốn chuyển động hãy dùng camera (move, fov) thay vì đổi nền.
@@ -277,9 +283,9 @@ const PEAK_RULE = `7) CAO TRÀO & CÚ NGOẶT — khoảnh khắc mạnh nhất 
 /** Prompt gửi cho AI (dán vào Claude / ChatGPT, hoặc gửi qua API).
  *  mode 'film' → kịch bản PHIM HOÀN CHỈNH (hook, mâu thuẫn, xung đột, hài, kết bất ngờ, thông điệp); mặc định 'scenes'.
  *  Tài nguyên (nhân vật, biểu cảm, clip, hiệu ứng, nền, âm thanh) chỉ lấy từ thư viện trong `cat`. */
-export function buildPrompt(brief, cat, { scenes = 3, total = 0, lang = 'vi', maxAnims = 250, maxAudio = 60, maxBgs = 120, animFilter = '', mode = 'scenes', genre = '', humor = 3, theme = '' } = {}) {
+export function buildPrompt(brief, cat, { scenes = 3, total = 0, lang = 'vi', maxAnims = 250, maxAudio = 60, maxBgs = 120, animFilter = '', mode = 'scenes', genre = '', humor = 3, theme = '', sfx = true } = {}) {
   const L = (arr, f) => arr.length ? arr.map(f).join('\n') : '(trống)';
-  const filtered = filterClips(cat.anims, animFilter), anims = filtered.slice(0, maxAnims), audio = cat.audio.slice(0, maxAudio), bgs = [...(cat.bgs || [])].sort((p, q) => (q.kind === 'pano') - (p.kind === 'pano')).slice(0, maxBgs);
+  const filtered = filterClips(cat.anims, animFilter), anims = filtered.slice(0, maxAnims), audio = [...cat.audio].sort((p, q) => String(q.id).startsWith('stk-') - String(p.id).startsWith('stk-')).slice(0, maxAudio), bgs = [...(cat.bgs || [])].sort((p, q) => (q.kind === 'pano') - (p.kind === 'pano')).slice(0, maxBgs);
   /* Có thẻ @nhân vật → chỉ đưa những nhân vật đó cho AI (prompt ngắn hơn, AI không chọn lung tung). Không có thẻ → đưa cả thư viện. */
   const tagged = findMentions(brief, cat), chars = tagged.length ? tagged : cat.chars;
   brief = tagged.length ? stripMentions(brief, cat) : brief;
@@ -304,7 +310,7 @@ ${first}
 - "ref" là nhãn ngắn do bạn đặt (A, B, C…) nối nhân vật với hành động, camera, thoại, biểu cảm trong CÙNG một cảnh.
 - Thời gian (start, dur) tính bằng giây, bắt đầu từ 0 trong từng cảnh.
 
-${ADAPT_RULE + CAST_RULE}${STAGE_RULE}${CAMERA_RULE}${hasEx ? EXPR_RULE + '\n' : ''}${WORLD_RULE(lang)}
+${ADAPT_RULE + CAST_RULE}${STAGE_RULE}${CAMERA_RULE}${hasEx ? EXPR_RULE + '\n' : ''}${WORLD_RULE(lang)}${sfx ? SOUND_RULE : ''}
 ${PEAK_RULE}
 
 TỰ KIỂM TRA TRƯỚC KHI TRẢ LỜI: (1) mọi sự kiện của Ý TƯỞNG đều đã có trong phim? (2) mỗi cảnh có thoại / lời kể, không có cảnh câm lia máy? (3) camera đúng người nói, không có wide, đoạn thoại dài có đổi góc / phản ứng? (4) cao trào đủ 4 nhịp? (5) mọi id đều lấy đúng từ DANH SÁCH? Thiếu mục nào thì sửa rồi mới trả.
@@ -542,14 +548,17 @@ export function normalize(raw, cat, ctx) {
       for (const L of by.values()) track(L.items);
     }
 
+    const ambs = [];
     for (const au of rs.audio || []) {
       const m = findBy(cat.audio, au.id || au.name);
       if (!m) { W.push(tag + 'không tìm thấy âm thanh “' + (au.id || au.name) + '” — đã bỏ.'); continue; }
       const st = Math.max(0, r2(num(au.start, 0))), want = num(au.dur, m.dur || 5), dur = Math.max(.5, r2(m.dur > 0 ? Math.min(want, m.dur) : want));
-      track([{ id: uid(), type: 'aud', media: m.id, name: m.name, vol: Math.min(1, Math.max(0, num(au.vol, .8))), start: st, dur }]); bump(st, dur);
+      const amb = /-amb-/.test(m.id), item = { id: uid(), type: 'aud', media: m.id, name: m.name, vol: Math.min(1, Math.max(0, num(au.vol, amb ? .2 : .6))), start: st, dur };
+      track([item]); if (amb) ambs.push(item); else bump(st, dur);
     }
 
     s.duration = Math.min(MAX_SCENE, Math.max(1, Math.ceil(Math.max(num(rs.duration, 8), end))));
+    for (const a of ambs) { a.loop = true; a.dur = Math.max(.5, r2(s.duration - a.start)); }   // tiếng môi trường lặp hết cảnh
     if (!s.chars.length) W.push(tag + 'cảnh không có nhân vật hợp lệ nào.');
     if (BEATS[beat]) s.beat = beat;
     if (ACTS[act]) s.act = act;
