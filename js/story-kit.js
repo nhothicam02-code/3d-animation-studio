@@ -564,7 +564,7 @@ function autoAct(emo, peak) {
   return '';
 }
 /** evs: [{ch, to, act, prop, verb, emo, peak, start, dur}] → ghi keyframe lên nhân vật / đạo cụ + khối gắn vật. */
-export function stageActs(s, evs, uid, walk = null, kids = new Set(), still = new Set(), defs = {}) {
+export function stageActs(s, evs, uid, walk = null, kids = new Set(), still = new Set(), defs = {}, addProps = true) {
   const PD = k => defs[k] || PROPS[k];   // định nghĩa đạo cụ: AI tự khai (defs) hoặc mẫu có sẵn
   const key = (o, g, t, v, e = 'ease') => { o.kf = o.kf || {}; const a = o.kf[g] = o.kf[g] || []; t = r2(Math.max(t, a.length ? a[a.length - 1].t + .01 : 0)); a.push({ id: uid(), t, v: v.map(r2), e }); };
   const free = new Map(), gone = new Set(), items = new Map();   // free: thời điểm nhân vật rảnh
@@ -611,9 +611,10 @@ export function stageActs(s, evs, uid, walk = null, kids = new Set(), still = ne
     let it = items.get(kind); if (it) return it;
     const d = PD(kind), size = d[1], k = r2(size / 1.5 * 1.3);
     const p = { id: uid(), name: kind, src: 'gen', ref: kind, ...(defs[kind] ? { gen: { shape: d[0], color: d[2] }, ph: true } : {}), cat: '', path: '', ext: '', x: 0, y: 0, z: 0, rx: 0, rot: 0, rz: 0, sx: k, sy: k, sz: k, lock: true, fixed: false, opacity: 1 };
-    s.props.push(p); items.set(kind, it = { p, holder: null, since: 0, att: [], chain: [] }); return it;
+    if (addProps) s.props.push(p);   // tắt 'tự thêm vật' → nhân vật vẫn cúi / cầm / giơ / uống… nhưng cảnh không có vật nào
+    items.set(kind, it = { p, holder: null, since: 0, att: [], chain: [] }); return it;
   };
-  const release = (it, t) => { if (it.holder && t - it.since > .05) it.att.push({ id: uid(), type: 'att', ch: it.holder.id, target: it.p.id, part: 'rhand', anchor: 'center', k: 1, ox: 0, oy: 0, oz: 0, arx: 0, ary: 0, arz: 0, ...(it.pose || { oy: .2, oz: .18 }), fx: 'none', fx2: 'none', fxa: 1, fxspd: 1, fxin: 0, fxout: 0, start: r2(it.since), dur: r2(t - it.since) }); it.holder = null; it.pose = null; };
+  const release = (it, t) => { if (addProps && it.holder && t - it.since > .05) it.att.push({ id: uid(), type: 'att', ch: it.holder.id, target: it.p.id, part: 'rhand', anchor: 'center', k: 1, ox: 0, oy: 0, oz: 0, arx: 0, ary: 0, arz: 0, ...(it.pose || { oy: .2, oz: .18 }), fx: 'none', fx2: 'none', fxa: 1, fxspd: 1, fxin: 0, fxout: 0, start: r2(it.since), dur: r2(t - it.since) }); it.holder = null; it.pose = null; };
   /* đổi tư thế vật đang cầm (giơ lên / đưa sát miệng / vẫy): cắt đoạn gắn cũ, mở đoạn mới với lệch (m) và xoay (độ) */
   const cut = (it, t, pose) => { const h = it.holder; if (!h) return; release(it, t); it.holder = h; it.since = t; it.pose = pose || null; };
   const POSE = { gio: { oy: .42, oz: .24, k: 1.25 }, uong: { oy: .5, oz: .1, ox: 0, k: 1 } };
@@ -667,7 +668,7 @@ export function stageActs(s, evs, uid, walk = null, kids = new Set(), still = ne
 
 /**
  * Chuẩn hóa JSON AI → cảnh Studio.
- * ctx: { sfx (true = tự chèn tiếng hiệu ứng), amb (false = không chèn âm thanh môi trường), subStyle (một mục SUBSTY[...].f), pool (nhân vật được gắn @, bỏ trống = cả thư viện), uid, CAMD, estDur(text, rate), lang, subs, subOpts(), dlgDefaults() }
+ * ctx: { sfx (true = tự chèn tiếng hiệu ứng), amb (false = không chèn âm thanh môi trường), props (false = không tự thêm vật tương tác, nhân vật vẫn diễn động tác cầm / đưa / uống…), subStyle (một mục SUBSTY[...].f), pool (nhân vật được gắn @, bỏ trống = cả thư viện), uid, CAMD, estDur(text, rate), lang, subs, subOpts(), dlgDefaults() }
  * Trả { title, scenes, warnings, exprCount, subCount, cuts, outline }.
  */
 export function normalize(raw, cat, ctx = {}) {
@@ -895,9 +896,9 @@ export function normalize(raw, cat, ctx = {}) {
     if (rs.goal || rs.blocking) s.note = [rs.goal && String(rs.goal), rs.blocking && 'Dàn cảnh: ' + rs.blocking].filter(Boolean).join(' | ').slice(0, 450);
     scenes.push(s);
 
-    const propTable = stageActs(s, acts, uid, cat.anims.find(a => /(^|[^a-z])(walk|walking|di bo)([^a-z]|$)/.test(fold(a.name + ' ' + a.id))), kids, new Set([...still].map(c => c.id)), customProps) || [];
-    if (propTable.length > 4) W.push(tag + 'có ' + propTable.length + ' đồ vật chuyền tay — nhiều quá, khó theo dõi (nên ≤ 4 / cảnh).');
-    if (propTable.length) W.push(tag + 'Đạo cụ: ' + propTable.map(p => p.name + (p.temp ? ' (mẫu tạm — thay mô hình)' : '') + (p.chain.length ? ' [' + p.chain.join(' → ') + ']' : '')).join(' · '));
+    const propTable = stageActs(s, acts, uid, cat.anims.find(a => /(^|[^a-z])(walk|walking|di bo)([^a-z]|$)/.test(fold(a.name + ' ' + a.id))), kids, new Set([...still].map(c => c.id)), customProps, ctx.props !== false) || [];
+    if (ctx.props !== false && propTable.length > 4) W.push(tag + 'có ' + propTable.length + ' đồ vật chuyền tay — nhiều quá, khó theo dõi (nên ≤ 4 / cảnh).');
+    if (propTable.length) W.push(tag + (ctx.props === false ? 'Đạo cụ (chỉ diễn động tác, KHÔNG thêm vật vào cảnh): ' : 'Đạo cụ: ') + propTable.map(p => p.name + (p.temp ? ' (mẫu tạm — thay mô hình)' : '') + (p.chain.length ? ' [' + p.chain.join(' → ') + ']' : '')).join(' · '));
 
     /* thông tin kiểm tra */
     const sp = lines.filter(l => l.text), speakers = new Set(lines.filter(l => l.c).map(l => l.c)); let run = 0, mx = 0, lastC = null;
