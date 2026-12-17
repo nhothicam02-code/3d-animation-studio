@@ -1182,7 +1182,7 @@ const ENVCAT=[['','Tất cả'],['env-ground','Đất & mặt nền'],['env-tabl
 const ENVSIZE={'env-ground':12,'env-mountain':8,'env-cloud':3,'env-tree':3,'env-building':5,'env-room':6,'env-table':1.2,'env-chair':.9,'env-rock':.8,'env-prop':1},PM={};
 const isModelFile=f=>M.isItemFile(f.name),isProp=id=>!!(P&&sc().props.some(p=>p.id===id));
 function getPropModel(p){
- if(p.src==='gen')return Promise.resolve(STK.genProp(THREE,p.ref));
+ if(p.src==='gen')return Promise.resolve(STK.genProp(THREE,p.ref,p.gen));
  const key=p.src==='loc'?'loc:'+p.ref:p.path;
  return PM[key]||(PM[key]=(async()=>{let buf;
   if(p.src==='loc'){const r=lmodels.find(x=>x.id===p.ref);if(!r)throw Error('mô hình nhập từ máy không còn trong trình duyệt này');buf=await r.blob.arrayBuffer()}
