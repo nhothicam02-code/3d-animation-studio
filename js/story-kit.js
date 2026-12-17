@@ -559,7 +559,7 @@ function autoAct(emo, peak) {
   const e = fold(emo);
   if (/gian|tuc|buc/.test(e)) return peak ? 'giậm chân' : 'lại gần';
   if (/so|hoang|ngac nhien|bat ngo|soc/.test(e.split(' ')[0]) || /ngac nhien|bat ngo|hoang/.test(e)) return 'giật mình';
-  if (/vui|mung|phan khich|hao huc/.test(e)) return peak ? 'nhảy' : '';   // vui thường: nhún / nghiêng người, chỉ nhảy lúc cao trào
+  if (/vui|mung|phan khich|hao huc/.test(e)) return '';   // vui: không tự nhảy, chỉ nhảy khi kịch bản ghi rõ act 'nhảy'
   if (/buon|xau ho|that vong|hoi han/.test(e)) return 'cúi';
   return '';
 }
