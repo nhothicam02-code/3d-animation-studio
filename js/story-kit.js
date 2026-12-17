@@ -25,15 +25,42 @@ export const SUBSTY = {
 };
 export const DEFAULT_SUBSTY = 'story';
 
-export const SHOT_FOV = { medium: 35, close: 30, xclose: 26 };
+export const SHOT_FOV = { wide: 40, medium: 35, close: 30, xclose: 26 };
 
-/** Góc máy: chủ yếu ngang tầm mắt, 3/4 về phía mình đứng. Từ dưới lên CHỈ cho câu cao trào đe dọa / đắc thắng; buồn / sợ → từ trên xuống; cú sốc / giận ở câu peak → nghiêng khung. */
-export function storyAngle(emo, peak, x = 0) {
+/** Góc máy ĐA DẠNG: chính diện, 3/4 (cùng phía / ngược phía), nghiêng ngang gần profile, từ trên, từ dưới, nghiêng khung.
+ *  Cảm xúc chọn "nhóm góc" phù hợp; trong nhóm xoay vòng theo lượt n (mỗi lần đổi người nói) nên các cú cắt qua lại không giống nhau.
+ *  Tên góc: front | near3q / far3q (3/4 phía mình đứng / phía đối diện) | side (gần profile) | high / highSide | low / lowSide | dutchL / dutchR / highDutch */
+export function storyAngle(emo, peak, x = 0, n = 0) {
   const e = fold(emo), side = x > 0 ? 'R' : 'L';
-  if (peak && /de doa|dac thang/.test(e)) return 'low';
-  if (/buon|(^|[^a-z])so([^a-z]|$)|xau ho|co don|that vong|toi loi/.test(e)) return 'high';
-  if (peak) return 'dutch' + side;
-  return x ? 'front' + side : 'front';
+  const pick = a => a[((n % a.length) + a.length) % a.length];
+  if (peak && /de doa|dac thang/.test(e)) return pick(['low', 'lowSide', 'low']);
+  if (peak && /gian|tuc|soc|ngac nhien|bat ngo|hoang/.test(e)) return pick(['dutch' + side, 'near3q', 'dutch' + (side === 'L' ? 'R' : 'L'), 'high']);
+  if (/buon|khoc|(^|[^a-z])so([^a-z]|$)|xau ho|co don|that vong|toi loi/.test(e)) return pick(['high', 'highSide', 'far3q', 'highDutch']);
+  if (peak) return pick(['dutch' + side, 'near3q', 'low']);
+  if (/gian|tuc|buc|ghen/.test(e)) return pick(['near3q', 'low', 'side', 'front']);
+  if (/vui|cuoi|hao hung|hanh phuc|tu hao/.test(e)) return pick(['front', 'near3q', 'low', 'far3q']);
+  return pick(['front', 'near3q', 'far3q', 'side', 'high', 'front', 'low']);
+}
+
+/** Đổi tên góc → thông số camera. Dấu yaw lấy theo camAngle của script-kit (frontL / frontR) để luôn đúng chiều với Studio. */
+export function storyAngleParams(angle, x = 0) {
+  const sgnL = Math.sign((camAngle({ angle: 'frontL' }) || {}).yaw) || -1;   // chiều yaw khi camera lệch về TRÁI
+  const dir = x > 0 ? -sgnL : sgnL;                                          // phía nhân vật đang đứng
+  const near = m => ({ yaw: dir * m }), far = m => ({ yaw: -dir * m });
+  const T = {
+    front:     { yaw: 0, pit: 0, hgt: 0, rol: 0 },
+    near3q:    { ...near(24), pit: 2, hgt: 0, rol: 0 },
+    far3q:     { ...far(24), pit: 2, hgt: 0, rol: 0 },
+    side:      { ...far(52), pit: 0, hgt: 0, rol: 0 },
+    high:      { yaw: 0, pit: 26, hgt: .1, rol: 0 },
+    highSide:  { ...near(32), pit: 22, hgt: .1, rol: 0 },
+    highDutch: { ...far(18), pit: 20, hgt: .1, rol: sgnL * -7 },
+    low:       { yaw: 0, pit: -14, hgt: -.25, rol: 0 },
+    lowSide:   { ...far(30), pit: -12, hgt: -.2, rol: 0 },
+    dutchL:    { ...near(16), pit: 0, hgt: 0, rol: -10 },
+    dutchR:    { ...near(16), pit: 0, hgt: 0, rol: 10 },
+  };
+  return T[angle] || camAngle({ angle });   // tên cũ (frontL / frontR / ...) vẫn chạy qua camAngle
 }
 
 /* ---- Tư thế khi nói: theo cảm xúc. kw = từ khóa dò trong tên clip của thư viện; body = các dáng người [cúi(+)/ngả(−), xoay, nghiêng, nhún] dùng luân phiên. ---- */
@@ -404,7 +431,12 @@ QUY TẮC
 8) CỬ CHỈ ("clip"): ${creative
    ? 'BẮT BUỘC khi chế độ sáng tạo đang bật. Mỗi cảnh phải có ít nhất 2–3 lượt ghi "clip" = id một hành động do BẠN TỰ SÁNG TẠO, khai trong mảng "customActions" ở cấp ngoài cùng của JSON. Câu nào có động từ / cảm xúc mạnh (chỉ tay, chạy, ngã, ôm, giậm chân, nhảy, run sợ, ăn mừng…) thì có hành động riêng, hợp đúng câu đó. ƯU TIÊN hành động tự sáng tạo, chỉ dùng clip thư viện khi có clip khớp hoàn toàn. Lượt không lời (hold) cũng nên có hành động phản ứng. Hành động mỗi lượt không dài hơn lượt đó.'
    : 'chỉ khi câu thoại cần động tác rõ nghĩa (vẫy tay, chỉ tay, gật / lắc đầu, cúi chào…) và có clip gần nghĩa trong DANH SÁCH CLIP; tối đa 1–2 lần mỗi cảnh. Không có thì bỏ.'}
-8b) HÀNH ĐỘNG & ĐẠO CỤ: người xem phải THẤY chuyện xảy ra, không chỉ nghe kể. Mỗi cảnh có ít nhất 2 lượt ghi \"act\" (một trong: ${ACTS.join(', ')}) và, nếu truyện cho phép, một đạo cụ được chuyền tay: \"prop\" (một trong: ${Object.keys(PROPS).join(', ')}, hoặc TÊN MỚI do bạn khai ở \"customProps\") kèm \"do\" (cầm | đưa | ném | đặt) và \"to\" (ref người nhận). Các hành động ôm, hôn, đánh, nắm tay, ngủ cạnh cũng phải ghi \"to\"; \"hôn\" CHỈ giữa hai nhân vật người lớn, không bao giờ với trẻ em. Lời thoại phải khớp hành động. ĐẠO CỤ MỚI: vật không có trong danh sách thì khai ở \"customProps\" (cấp ngoài cùng JSON): {name, shape: hộp|cầu|trụ|tấm|cốc|sách|hoa, size: mét (0.15–0.8), color: #rrggbb}; mỗi vật một tên riêng (hai quả bóng khác màu = hai tên). Tối đa 3 đạo cụ chuyền tay mỗi cảnh; mỗi lượt chỉ một đạo cụ chính.
+8b) HÀNH ĐỘNG & ĐẠO CỤ — QUY TẮC "THẤY, KHÔNG CHỈ NGHE": người xem phải THẤY chuyện xảy ra, không chỉ nghe kể.
+   • MỌI vật cụ thể được nhắc tên trong lời thoại hoặc lời dẫn (ly trà sữa, cái cặp, cái quạt, bài tập / bài kiểm tra, cuốn nhật ký, chìa khóa, thư…) PHẢI hiện ra thành đạo cụ: ghi \"prop\" + \"do\" ngay ở lượt nhắc tới vật đó (hoặc lượt liền trước). Nói về một vật mà không thấy vật đó trên màn hình là LỖI.
+   • \"prop\" = một trong: ${Object.keys(PROPS).join(', ')}, hoặc TÊN MỚI khai ở \"customProps\". \"do\" = cầm | đưa | ném | đặt | giơ (giơ lên cho người khác / người xem thấy: khoe, chỉ vào bài, mở sổ) | uống (cốc / ly) | quạt (cái quạt). Có người nhận thì thêm \"to\" (ref).
+   • Mỗi cảnh: ít nhất 2 lượt có \"act\" (một trong: ${ACTS.join(', ')}) HOẶC có \"prop\"; nếu truyện có bất kỳ vật nào thì cảnh đó phải có đạo cụ. Đừng để nhân vật chỉ đứng nói: câu dài hoặc cảm xúc mạnh thì kèm act / prop hợp nghĩa (giận → giậm chân / ném; vui → nhảy; xấu hổ → cúi / giơ vật che mặt; bỏ giận dỗi → bỏ đi).
+   • Các hành động ôm, hôn, đánh, nắm tay, ngủ cạnh cũng phải ghi \"to\"; \"hôn\" CHỈ giữa hai nhân vật người lớn, không bao giờ với trẻ em. Lời thoại phải khớp hành động.
+   • ĐẠO CỤ MỚI: vật không có trong danh sách thì khai ở \"customProps\" (cấp ngoài cùng JSON): {name, shape: hộp|cầu|trụ|tấm|cốc|sách|hoa|ly trà sữa|cặp|quạt|giấy|nhật ký, size: mét (0.15–0.8), color: #rrggbb}; mỗi vật một tên riêng (hai quả bóng khác màu = hai tên). Tối đa 4 đạo cụ mỗi cảnh; mỗi lượt chỉ một đạo cụ chính. Vật còn liên quan ở cảnh sau thì khai lại ở cảnh đó.
 9) DÀN CẢNH (BLOCKING). Trước khi viết thoại một cảnh, TỰ PHÂN TÍCH: ai là tâm điểm, ai đối đầu ai, ai phải thấy mặt ai, ai chỉ đứng nghe. Ghi 1–2 câu vào "blocking" (vd "A tâm điểm đứng giữa; B đối đầu bên phải, gần máy hơn; C chỉ nghe nên đứng xa bên trái"). Rồi mỗi người trong "stage" là MỘT đối tượng {"ref","slot","depth","face","clip"}:
    • slot (vị trí ngang): "trái xa" | "trái" | "giữa" | "phải" | "phải xa". Hai phe đối đầu đứng hai bên; người được nhắc tới / bị hỏi đứng giữa. Mỗi người một ô riêng.
    • depth (xa / gần máy): "xa" | "vừa" | "gần". Người đứng cạnh nhau theo chiều ngang thì cho khác depth; TUYỆT ĐỐI không để ai đứng ngay phía trước mặt người khác (che mặt khi quay cận). "gần" chỉ dành cho tâm điểm của cảnh; người phụ KHÔNG đứng gần máy hơn người chính (sẽ thành mảng lớn sát mép khung).
@@ -483,14 +515,28 @@ function checkStory(raw, scenesInfo, W) {
 /* ---------- Hành động vật lí + đạo cụ ---------- */
 export const ACTS = ['lại gần', 'lùi', 'nhảy', 'giật mình', 'giậm chân', 'lắc người', 'cúi', 'ngã', 'xoay vòng', 'bỏ đi', 'ôm', 'hôn', 'đánh', 'nắm tay', 'ngủ cạnh'];
 /* đạo cụ dựng sẵn: [hình, kích thước, màu] */
-export const PROPS = { 'hộp quà': ['box', .34, 0xd83a56], 'quả bóng': ['ball', .3, 0xff8c1a], 'quyển sách': ['book', .32, 0x2f6fdb], 'cái cốc': ['cup', .22, 0xf2f2f2], 'điện thoại': ['phone', .24, 0x222831], 'bức thư': ['letter', .28, 0xfff1c9], 'bông hoa': ['flower', .36, 0xff5fa2], 'quả táo': ['ball', .18, 0xc81e1e] };
-/** Hình mẫu cho đạo cụ AI tự khai (customProps): hộp | cầu | trụ | tấm | cốc | sách | hoa | điện thoại | thư. */
-const SHAPE_ALIAS = { hop: 'box', khoi: 'box', box: 'box', cau: 'ball', bong: 'ball', ball: 'ball', tru: 'cyl', ong: 'cyl', cyl: 'cyl', tam: 'flat', phang: 'flat', flat: 'flat', coc: 'cup', cup: 'cup', sach: 'book', book: 'book', hoa: 'flower', flower: 'flower', dienthoai: 'phone', phone: 'phone', thu: 'letter', letter: 'letter' };
+export const PROPS = { 'hộp quà': ['box', .34, 0xd83a56], 'quả bóng': ['ball', .3, 0xff8c1a], 'quyển sách': ['book', .32, 0x2f6fdb], 'cái cốc': ['cup', .22, 0xf2f2f2], 'điện thoại': ['phone', .24, 0x222831], 'bức thư': ['letter', .28, 0xfff1c9], 'bông hoa': ['flower', .36, 0xff5fa2], 'quả táo': ['ball', .18, 0xc81e1e], 'ly trà sữa': ['tea', .26, 0xc8956d], 'cặp sách': ['bag', .5, 0x3a6ea5], 'cái quạt': ['fan', .42, 0xe85d75], 'bài tập toán': ['paper', .34, 0xffffff], 'cuốn nhật ký': ['diary', .3, 0xd45d8a] };
+/** Hình mẫu cho đạo cụ AI tự khai (customProps): hộp | cầu | trụ | tấm | cốc | sách | hoa | điện thoại | thư | ly trà sữa | cặp | quạt | giấy | nhật ký. */
+const SHAPE_ALIAS = { hop: 'box', khoi: 'box', box: 'box', cau: 'ball', bong: 'ball', ball: 'ball', tru: 'cyl', ong: 'cyl', cyl: 'cyl', tam: 'flat', phang: 'flat', flat: 'flat', coc: 'cup', cup: 'cup', sach: 'book', book: 'book', hoa: 'flower', flower: 'flower', dienthoai: 'phone', phone: 'phone', thu: 'letter', letter: 'letter', trasua: 'tea', tea: 'tea', tranchau: 'tea', ly: 'tea', cap: 'bag', bag: 'bag', balo: 'bag', tui: 'bag', quat: 'fan', fan: 'fan', giay: 'paper', paper: 'paper', baitap: 'paper', vo: 'paper', nhatky: 'diary', diary: 'diary', sotay: 'diary' };
+const VERBS = [[/^(cam|nam|giu|mang|xach)/, 'cầm'], [/^(dua|trao|tang|chuyen|nhuong)/, 'đưa'], [/^(nem|quang|phi|liang)/, 'ném'], [/^(dat|de|cat|bo xuong|thao)/, 'đặt'], [/^(gio|khoe|cho xem|show)/, 'giơ'], [/^(uong|hut|nhap|sup)/, 'uống'], [/^(quat|phe phay|phay)/, 'quạt']];
+const normVerb = v => { const f = fold(v).trim(); if (!f) return ''; const h = VERBS.find(([re]) => re.test(f)); return h ? h[1] : ''; };
+/* từ khóa trong tên vật AI ghi → đạo cụ dựng sẵn (nhờ vậy "ly trà sữa size L", "cái cặp", "tập bài toán" vẫn ra đúng hình) */
+const PROP_KW = [[/tra sua|tra dao|tran chau|ly nuoc|nuoc ngot/, 'ly trà sữa'], [/\bcap\b|balo|ba lo|cap sach|tui xach/, 'cặp sách'], [/quat/, 'cái quạt'], [/bai tap|bai toan|bai kiem tra|bai thi|phieu diem|giay kiem tra|vo bai|tap bai/, 'bài tập toán'], [/nhat ky|diary|so tay/, 'cuốn nhật ký']];
 const shapeOf = v => SHAPE_ALIAS[fold(v).replace(/[^a-z]/g, '')] || 'box';
 const colorOf = v => { const m = /^#?([0-9a-f]{6})$/i.exec(String(v ?? '').trim()); return m ? parseInt(m[1], 16) : 0x9aa3b2; };
+/* Vật được NHẮC trong lời thoại / lời dẫn mà AI quên ghi "prop" → tự gắn đạo cụ + động tác (so chữ có dấu để khỏi nhầm "cấp", "quát"). */
+const SAID_PROPS = [['ly trà sữa', /trà sữa|trân châu/, ''], ['cặp sách', /(cái|chiếc) cặp(?! đôi)|cặp sách|ba ?lô|túi xách/, ''], ['cái quạt', /(cái|chiếc|cây) quạt|quạt (giấy|mát|cho)|phe phẩy/, 'quạt'], ['bài tập toán', /bài tập|bài toán|đề toán|vở toán|(bài|giấy) kiểm tra/, 'giơ'], ['cuốn nhật ký', /nhật ký|sổ tay/, 'giơ']];
+export function inferProp(text) {
+  const t = String(text || '').normalize('NFC').toLowerCase(), hit = SAID_PROPS.find(([, re]) => re.test(t));
+  if (!hit) return null;
+  const verb = hit[0] === 'ly trà sữa' && /uống|hút|nhấp/.test(t) ? 'uống'
+    : /(tặng|đưa|trả) (cho )?(cậu|bạn|em|anh|chị|mày)|của (cậu|bạn|em) (này|đây|nè)/.test(t) ? 'đưa'
+    : /nhìn (này|nè|xem)|xem này/.test(t) ? 'giơ' : /(đặt|để) .*xuống/.test(t) ? 'đặt' : hit[2];
+  return { prop: hit[0], verb };
+}
 export function genProp(T, kind, spec) {
   const [shape, , color] = spec ? [spec.shape, 0, spec.color] : (PROPS[kind] || PROPS['hộp quà']), g = new T.Group();
-  const add = (geo, c, x = 0, y = 0, z = 0) => { const m = new T.Mesh(geo, new T.MeshStandardMaterial({ color: c, roughness: .6 })); m.position.set(x, y, z); g.add(m); };
+  const add = (geo, c, x = 0, y = 0, z = 0, rx = 0, rz = 0) => { const m = new T.Mesh(geo, new T.MeshStandardMaterial({ color: c, roughness: .6 })); m.position.set(x, y, z); m.rotation.set(rx, 0, rz); g.add(m); return m; };
   const box = (w, h, d) => new T.BoxGeometry(w, h, d), ball = r => new T.SphereGeometry(r, 20, 14), cyl = (a, b, h) => new T.CylinderGeometry(a, b, h, 20);
   if (shape === 'box') { add(box(1, .8, 1), color); add(box(1.04, .82, .18), 0xffd84d); add(box(.18, .82, 1.04), 0xffd84d); }
   else if (shape === 'ball') add(ball(.5), color);
@@ -500,6 +546,11 @@ export function genProp(T, kind, spec) {
   else if (shape === 'flower') { add(cyl(.04, .04, 1), 0x3f8f3f); add(ball(.2), color, 0, .6); add(ball(.09), 0xffd84d, 0, .6, .18); }
   else if (shape === 'book') { add(box(.75, 1, .24), color); add(box(.7, .92, .18), 0xfff8e7, .05); }
   else if (shape === 'phone') { add(box(.5, 1, .1), color); add(box(.42, .86, .02), 0x6fd3ff, 0, 0, .06); }
+  else if (shape === 'tea') { add(cyl(.4, .3, 1), color); add(cyl(.42, .42, .1), 0xffffff, 0, .55); add(cyl(.05, .05, .8), 0xff6fa5, .08, .95, 0, 0, -.12); for (let i = 0; i < 5; i++) add(ball(.07), 0x2b1d14, -.18 + (i % 3) * .18, -.42, (i < 3 ? -.06 : .1)); }
+  else if (shape === 'bag') { add(box(1, .8, .4), color); add(box(.8, .4, .12), 0xf4c542, 0, -.15, .26); add(new T.TorusGeometry(.2, .04, 8, 20), 0x222222, 0, .48); add(box(.14, .2, .05), 0xffffff, 0, .12, .33); }
+  else if (shape === 'fan') { add(cyl(.5, .5, .06), color, 0, .45, 0, Math.PI / 2); add(cyl(.5, .5, .07), 0xffffff, 0, .45, 0, Math.PI / 2).scale?.set?.(.6, 1, .6); add(cyl(.06, .06, .9), 0x8b5a2b, 0, -.2); }
+  else if (shape === 'paper') { add(box(.8, 1, .02), color); for (let i = 0; i < 4; i++) add(box(.56, .03, .025), 0x3b6fd8, 0, .3 - i * .17, .015); add(ball(.1), 0xd8283a, .25, -.38, .02); }
+  else if (shape === 'diary') { add(box(.75, 1, .26), color); add(box(.7, .92, .2), 0xfff8e7, .05); add(box(.08, .24, .29), 0xf4c542, .3, 0); add(box(.12, .5, .28), 0xffffff, -.3, .1); }
   else { add(box(1, .66, .05), color); add(ball(.09), 0xc0392b, 0, 0, .05); }
   return g;
 }
@@ -508,7 +559,7 @@ function autoAct(emo, peak) {
   const e = fold(emo);
   if (/gian|tuc|buc/.test(e)) return peak ? 'giậm chân' : 'lại gần';
   if (/so|hoang|ngac nhien|bat ngo|soc/.test(e.split(' ')[0]) || /ngac nhien|bat ngo|hoang/.test(e)) return 'giật mình';
-  if (/vui|mung|phan khich|hao huc/.test(e)) return 'nhảy';
+  if (/vui|mung|phan khich|hao huc/.test(e)) return peak ? 'nhảy' : '';   // vui thường: nhún / nghiêng người, chỉ nhảy lúc cao trào
   if (/buon|xau ho|that vong|hoi han/.test(e)) return 'cúi';
   return '';
 }
@@ -558,11 +609,19 @@ export function stageActs(s, evs, uid, walk = null, kids = new Set(), still = ne
   });
   const item = kind => {
     let it = items.get(kind); if (it) return it;
-    const d = PD(kind), size = d[1], k = r2(size / 1.5);
+    const d = PD(kind), size = d[1], k = r2(size / 1.5 * 1.3);
     const p = { id: uid(), name: kind, src: 'gen', ref: kind, ...(defs[kind] ? { gen: { shape: d[0], color: d[2] }, ph: true } : {}), cat: '', path: '', ext: '', x: 0, y: 0, z: 0, rx: 0, rot: 0, rz: 0, sx: k, sy: k, sz: k, lock: true, fixed: false, opacity: 1 };
     s.props.push(p); items.set(kind, it = { p, holder: null, since: 0, att: [], chain: [] }); return it;
   };
-  const release = (it, t) => { if (it.holder && t - it.since > .05) it.att.push({ id: uid(), type: 'att', ch: it.holder.id, target: it.p.id, part: 'rhand', anchor: 'center', k: 1, ox: 0, oy: 0, oz: 0, arx: 0, ary: 0, arz: 0, fx: 'none', fx2: 'none', fxa: 1, fxspd: 1, fxin: 0, fxout: 0, start: r2(it.since), dur: r2(t - it.since) }); it.holder = null; };
+  const release = (it, t) => { if (it.holder && t - it.since > .05) it.att.push({ id: uid(), type: 'att', ch: it.holder.id, target: it.p.id, part: 'rhand', anchor: 'center', k: 1, ox: 0, oy: 0, oz: 0, arx: 0, ary: 0, arz: 0, ...(it.pose || { oy: .2, oz: .18 }), fx: 'none', fx2: 'none', fxa: 1, fxspd: 1, fxin: 0, fxout: 0, start: r2(it.since), dur: r2(t - it.since) }); it.holder = null; it.pose = null; };
+  /* đổi tư thế vật đang cầm (giơ lên / đưa sát miệng / vẫy): cắt đoạn gắn cũ, mở đoạn mới với lệch (m) và xoay (độ) */
+  const cut = (it, t, pose) => { const h = it.holder; if (!h) return; release(it, t); it.holder = h; it.since = t; it.pose = pose || null; };
+  const POSE = { gio: { oy: .42, oz: .24, k: 1.25 }, uong: { oy: .5, oz: .1, ox: 0, k: 1 } };
+  const showOff = (c, it, t, len, pose, tilt) => { if (it.holder !== c) return 0; cut(it, t + .25, pose); turn(c, [[t, 0, 0, 0], [t + .3, tilt, 0, 0], [t + len - .3, tilt, 0, 0], [t + len, 0, 0, 0]]); cut(it, t + len, null); return len; };
+  const fanIt = (c, it, t, len) => { if (it.holder !== c) return 0; for (let i = 0; i * .22 < len - .3; i++) cut(it, t + .15 + i * .22, { oy: .3, oz: .26, arz: i % 2 ? 30 : -30 }); cut(it, t + len, null);
+    turn(c, [[t, 0, 0, 0], [t + .4, -5, 6, 0], [t + len * .6, -5, -6, 0], [t + len, 0, 0, 0]]); return len; };
+  const HANDY = new Set(['cup', 'tea', 'phone', 'letter', 'paper', 'diary', 'book', 'fan', 'flower', 'flat']);   // vật nhỏ: xuất hiện thẳng trong tay, không cúi nhặt dưới sàn
+  const shown = new Set();
   const hold = (it, c, t) => { release(it, t); it.holder = c; it.since = t; it.chain.push(c.name || c.nm || '?'); };
   const rest = (it, t, pos) => { key(it.p, 'pos', t, pos, 'hold'); [it.p.x, it.p.y, it.p.z] = pos; };
 
@@ -577,19 +636,25 @@ export function stageActs(s, evs, uid, walk = null, kids = new Set(), still = ne
     const c = ev.ch, o = ev.to && ev.to !== c ? ev.to : null; if (gone.has(c)) continue;
     let t = Math.max(ev.start + .1, free.get(c) || 0);
     if (PD(ev.prop)) {
-      const it = item(ev.prop), front = [c.x + (c.x < 0 ? .35 : -.35), 0, c.z + .35];
-      if (it.holder !== c && !(it.holder && ev.verb === 'đưa')) {   // chưa cầm → cúi xuống nhặt
+      const it = item(ev.prop), front = [c.x + (c.x < 0 ? .35 : -.35), 0, c.z + .35], vb = ev.verb || (o ? 'đưa' : 'cầm');
+      if (it.holder !== c && !(it.holder && vb === 'đưa')) {   // chưa cầm
         if (it.holder) { t += DO['lại gần'](c, t, it.holder); hold(it, c, t); t += .6; }   // giành / lấy từ tay người khác
+        else if (!it.att.length && !it.born && HANDY.has(PD(ev.prop)[0])) { it.born = 1; rest(it, 0, [c.x, -50, c.z]); hold(it, c, t); t += .3; }   // vật nhỏ: có sẵn trong tay
         else { rest(it, it.att.length ? t : 0, front); DO['cúi'](c, t); hold(it, c, t + .45); t += 1.5; }
       }
       const from = it.holder;
-      if (ev.verb === 'đưa' && o) { if (from === c) { face(o, c, t + .25); t += DO['lại gần'](c, t, o) + .25; hold(it, o, t); t += .6; free.set(o, t + .3); } else hold(it, c, t); }
-      else if (ev.verb === 'ném') { t += .2; turn(c, [[t - .2, 0, 0, 0], [t, -18, 0, 0], [t + .2, 15, 0, 0], [t + .6, 0, 0, 0]]); release(it, t);
+      if (vb === 'đưa' && o) { if (from === c) { face(o, c, t + .25); t += DO['lại gần'](c, t, o) + .25; hold(it, o, t); t += .6; free.set(o, t + .3); } else hold(it, c, t); }
+      else if (vb === 'ném') { t += .2; turn(c, [[t - .2, 0, 0, 0], [t, -18, 0, 0], [t + .2, 15, 0, 0], [t + .6, 0, 0, 0]]); release(it, t);
         const a = [c.x, 1.1, c.z + .2], b = o ? [o.x, 0, o.z + .45] : [c.x, 0, c.z + 1.2];
         rest(it, t - .01, a); key(it.p, 'pos', t, a); key(it.p, 'pos', t + .3, [(a[0] + b[0]) / 2, 1.8, (a[2] + b[2]) / 2], 'lin'); rest(it, t + .65, b); t += .65; }
-      else if (ev.verb === 'đặt') { DO['cúi'](c, t); release(it, t + .45); rest(it, t + .45, front); t += 1.5; }
+      else if (vb === 'đặt') { DO['cúi'](c, t); release(it, t + .45); rest(it, t + .45, front); t += 1.5; }
+      else if (vb === 'uống') t += showOff(c, it, t, 1.6, POSE.uong, -13);
+      else if (vb === 'quạt') t += fanIt(c, it, t, 1.8);
+      else if (vb === 'giơ') { t += showOff(c, it, t, 1.7, POSE.gio, -8); shown.add(it); }
+      /* lần đầu vật xuất hiện trong cảnh mà AI chỉ ghi "cầm" → giơ lên cho người xem thấy rõ */
+      if (!shown.has(it) && it.holder === c && (vb === 'cầm' || vb === 'đưa') && !o) { shown.add(it); t += showOff(c, it, t, 1.5, POSE.gio, -7); }
     }
-    const act = ACTS.includes(ev.act) ? ev.act : (ev.prop ? '' : autoAct(ev.emo, ev.peak));
+    const act = ACTS.includes(ev.act) ? ev.act : (ev.prop || ev.clip ? '' : autoAct(ev.emo, ev.peak));
     if (act) t += Math.max(1.5, DO[act](c, t, o) || 0);
     else if (!ev.prop) body(c, ev, t);
     free.set(c, t);
@@ -640,7 +705,7 @@ export function normalize(raw, cat, ctx = {}) {
   const propName = v => {   // tên AI ghi → tên chuẩn (có sẵn / tự khai); lạ thì tạo khối hộp xám tạm
     const n = String(v ?? '').trim(); if (!n) return '';
     const all = [...Object.keys(PROPS), ...Object.keys(customProps)], hit = all.find(k => k === n) || all.find(k => fold(k) === fold(n));
-    if (hit) return hit; customProps[n] = ['box', .3, 0x9aa3b2]; W.push('Đạo cụ “' + n + '” chưa được khai trong customProps — tạm dùng hộp xám.'); return n;
+    if (hit) return hit; const kw = PROP_KW.find(([re]) => re.test(fold(n))); if (kw && !customProps[n]) return kw[1]; if (customProps[n]) return n; customProps[n] = ['box', .3, 0x9aa3b2]; W.push('Đạo cụ “' + n + '” chưa được khai trong customProps — tạm dùng hộp xám.'); return n;
   };
   const idles = idleSet(cat.anims);
   if (!idles.length) W.push('Thư viện không có clip đứng yên / thở (idle) — nhân vật có thể bị T-pose.');
@@ -673,7 +738,14 @@ export function normalize(raw, cat, ctx = {}) {
       const c = isNar ? null : castOf(who);
       if (!isNar && !c) continue;
       if (!text && (isNar || !(num(ln.hold, 0) > 0 || ln.emo || ln.expr))) continue;
-      lines.push({ c, text, narr: isNar, emo: ln.emo, expr: ln.expr ?? ln.expression, clip: ln.clip, peak: !!ln.peak, hold: num(ln.hold, 1.2), focus: ln.focus, act: ln.act, prop: propName(ln.prop), verb: ln.do, to: ln.to });
+      lines.push({ c, text, narr: isNar, emo: ln.emo, expr: ln.expr ?? ln.expression, clip: ln.clip, peak: !!ln.peak, hold: num(ln.hold, 1.2), focus: ln.focus, act: ln.act, prop: propName(ln.prop), verb: normVerb(ln.do), to: ln.to });
+    }
+    let lastSp = null;
+    for (const l of lines) {
+      const found = !l.prop && inferProp(l.text);
+      if (found) { l.prop = found.prop; l.verb = l.verb || found.verb; }
+      if (l.narr && l.prop) l.actor = (l.focus && castOf(l.focus)) || [...cast.values()].find(c => l.text.includes(c.nm)) || lastSp || (lines.find(x => x.c) || {}).c;   // lời dẫn: chọn người cầm vật
+      if (l.c) { if (found && found.verb === 'đưa' && !l.to) { const other = lines.find(x => x.c && x.c !== l.c); if (other) l.to = other.c.nm; } lastSp = l.c; }
     }
     let pk = false; for (const l of lines) if (l.peak) { if (pk || !l.text) l.peak = false; pk = true; }
 
@@ -724,32 +796,37 @@ export function normalize(raw, cat, ctx = {}) {
     /* Dựng thời gian */
     const caption = String(rs.caption || '').trim();
     let t = caption ? TIMING.capHold : TIMING.lead;
-    const blocks = [], speech = [], exprEv = [], gest = new Map(), evs = [], acts = [], kids = new Set([...chOf].filter(([k]) => k.kid).map(([, v]) => v.id));
+    const blocks = [];
+    const angCnt = new Map(); let angPrev = null;   // xoay góc: tăng mỗi khi đổi người nói (hoặc câu cao trào)
+    const angStep = (tg, pk) => { const k = tg ? tg.id : '-'; if (tg !== angPrev || pk) angCnt.set(k, (angCnt.get(k) || 0) + 1); angPrev = tg; return angCnt.get(k) + (tg ? Math.abs(String(tg.id).length) : 0); };
+    const speech = [], exprEv = [], gest = new Map(), evs = [], acts = [], kids = new Set([...chOf].filter(([k]) => k.kid).map(([, v]) => v.id));
     let prev = heroCh, firstBlock = true;
     const used = new Map(), still = new Set(stEnt.filter(e => e.clip !== undefined && String(e.clip).trim() !== '').map(e => chOf.get(e.c)));   // đang ngồi / làm việc riêng thì giữ nguyên
     for (const l of lines) {
       const ch = l.c ? chOf.get(l.c) : null;
       if (l.c && !ch) continue;                                         // người bị cắt vì quá đông
       const dur = l.text ? est(l.text, l.c ? l.c.v.rate : 1) : clampN(l.hold, TIMING.reactMin, TIMING.reactMax);
-      const fch = l.narr && l.focus ? chOf.get(castOf(l.focus)) : null;
+      const fch = l.narr && l.actor ? chOf.get(l.actor) : l.narr && l.focus ? chOf.get(castOf(l.focus)) : null;
       const target = ch || fch || prev || heroCh;
       /* Chỉ giữ người đang nói + người tương tác trực tiếp; còn lại tạm ẩn. Lời dẫn: hiện đủ. */
       const toId = ch && l.to ? chOf.get(castOf(l.to))?.id : null;
       const duo = !!toId && (!!l.prop || ['ôm', 'hôn', 'đánh', 'nắm tay', 'ngủ cạnh'].includes(l.act));
       /* Chỉ giữ người đang được quay (+ người tương tác trực tiếp khi 'duo'). Lời dẫn / lượt im lặng cũng ẩn người thừa,
          trừ lời dẫn mở đầu không có focus (cảnh giới thiệu cho thấy đủ mọi người). Tránh người đứng nghe như tượng lọt khung. */
-      const keepAll = l.narr && !fch && firstBlock;
+      const keepAll = firstBlock;   // mở cảnh bằng toàn cảnh: thấy đủ mọi người và bối cảnh
       const keepIds = new Set([target && target.id, duo ? toId : null].filter(Boolean));
       const hide = keepAll ? [] : [...chOf.values()].filter(x => !keepIds.has(x.id)).map(x => x.id);
-      const shot = l.narr || !ch ? 'medium' : duo ? 'medium' : l.peak ? 'xclose' : 'close';
+      const bigAct = ['nhảy', 'ngã', 'xoay vòng', 'bỏ đi', 'lại gần', 'lùi', 'giậm chân', 'cúi', 'ôm', 'hôn', 'đánh', 'nắm tay', 'ngủ cạnh'].includes(l.act);
+      const shot = firstBlock || ['nhảy', 'ngã', 'xoay vòng', 'bỏ đi'].includes(l.act) ? 'wide' : l.narr || !ch ? 'medium' : (duo || l.prop || bigAct) ? 'medium' : l.peak ? 'xclose' : 'close';   // có đạo cụ / hành động toàn thân → lùi máy để thấy tay và dáng người
       blocks.push({ target, hide, shot, start: firstBlock ? 0 : t, end: t + dur + (l.text ? TIMING.gap : 0), peak: l.peak,
-        angle: l.narr || !ch ? 'front' : storyAngle(l.emo, l.peak, target ? target.x : 0) });
+        angle: l.narr || !ch ? 'front' : storyAngle(l.emo, l.peak, target ? target.x : 0, angStep(target, l.peak)), ax: target ? target.x : 0 });
+      if (l.narr && l.prop && fch) acts.push({ ch: fch, to: null, act: '', prop: l.prop, verb: l.verb, emo: l.emo, peak: false, start: t, dur });   // lời dẫn nhắc đồ vật → vẫn diễn
       evs.push({ start: r2(t), text: !!l.text, emo: l.emo, peak: l.peak, narr: l.narr });
       if (l.text) speech.push({ ch, v: l.c && l.c.v, text: l.text, nm: l.narr ? '' : l.c.nm, start: t, dur });
       if (ch) {
         const toC = l.to ? chOf.get(castOf(l.to)) : (prev !== ch ? prev : null) || [...chOf.values()].find(x => x !== ch);
         if (l.c.kid) kids.add(ch.id); if (l.to && castOf(l.to)?.kid && toC) kids.add(toC.id);
-        acts.push({ ch, to: toC, act: l.act, prop: l.prop, verb: l.verb, emo: l.emo, peak: l.peak, start: t, dur });
+        acts.push({ ch, to: toC, act: l.act, prop: l.prop, verb: l.verb, clip: !!l.clip, emo: l.emo, peak: l.peak, start: t, dur });
         const ex = pickExpr(l.c.m.exprs, l.emo, l.expr);
         if (ex) exprEv.push({ ch, expr: ex.id, start: t, dur: dur + TIMING.gap * .6 });
         else if ((l.emo || l.expr) && !(l.c.m.exprs || []).length) noEx.add(l.c.m.name);
@@ -769,13 +846,13 @@ export function normalize(raw, cat, ctx = {}) {
     for (const b of blocks) { const p = merged[merged.length - 1]; if (p && p.target === b.target && p.shot === b.shot && p.angle === b.angle && String(p.hide) === String(b.hide) && !b.peak) p.end = b.end; else merged.push({ ...b }); }
     merged.forEach((b, k) => { b.start = k ? merged[k - 1].end : 0; if (k === merged.length - 1) b.end = s.duration; });
     const camItems = merged.map(b => {
-      const d = r2(b.end - b.start), mv = b.shot === 'xclose' ? 'push' : b.shot === 'close' && d >= 3.2 ? 'push' : 'none';
-      return { id: uid(), type: 'cam', ...(ctx.CAMD || {}), target: b.target.id, shot: SHOTS.includes(b.shot) ? b.shot : 'medium', mv, fxk: b.peak ? 'pulse' : 'none', start: r2(b.start), dur: Math.max(.5, d), ...camAngle({ angle: b.angle }), fov: SHOT_FOV[b.shot] || 35, mva: b.shot === 'xclose' ? .8 : .45 };
+      const d = r2(b.end - b.start), mv = b.shot === 'xclose' || (b.peak && b.shot === 'medium') ? 'push' : b.shot === 'close' && d >= 3.2 ? 'push' : 'none';
+      return { id: uid(), type: 'cam', ...(ctx.CAMD || {}), target: b.target.id, shot: b.shot === 'wide' || SHOTS.includes(b.shot) ? b.shot : 'medium', mv, fxk: b.peak ? 'pulse' : 'none', start: r2(b.start), dur: Math.max(.5, d), ...storyAngleParams(b.angle, b.ax), fov: SHOT_FOV[b.shot] || 35, mva: b.shot === 'xclose' ? .8 : .45 };
     });
     const cams = swapXclose(camItems, ctx.xshot);
     const shots = ctx.autoCut === false ? cams : splitLongCams(cams, speech.map(x => x.start), uid);
-    /* Quay thẳng mặt (yaw 0) và gắn danh sách ẩn theo thời điểm, kể cả các khối đã bị chia nhỏ */
-    for (const it of shots) { const b = merged.find(m => it.start + it.dur / 2 < m.end) || merged[merged.length - 1]; if (b) { it.hide = b.hide; if (b.hide.length) it.yaw = 0; if (b.angle !== 'low') { if (it.pit < 0) it.pit = 0; if (it.hgt < 0) it.hgt = 0; } } }
+    /* Chỉ góc 'front' mới ép yaw 0; gắn danh sách ẩn theo thời điểm, kể cả các khối đã bị chia nhỏ */
+    for (const it of shots) { const b = merged.find(m => it.start + it.dur / 2 < m.end) || merged[merged.length - 1]; if (b) { it.hide = b.hide; if (b.angle === 'front') it.yaw = 0; if (!/^low/.test(b.angle)) { if (it.pit < 0) it.pit = 0; if (it.hgt < 0) it.hgt = 0; } } }
     if (shots.length) s.tracks.push({ id: uid(), items: shots }); cuts += Math.max(0, shots.length - 1);
 
     /* Clip: đứng yên suốt cảnh, nhường chỗ cho cử chỉ rồi nối lại */
@@ -819,7 +896,7 @@ export function normalize(raw, cat, ctx = {}) {
     scenes.push(s);
 
     const propTable = stageActs(s, acts, uid, cat.anims.find(a => /(^|[^a-z])(walk|walking|di bo)([^a-z]|$)/.test(fold(a.name + ' ' + a.id))), kids, new Set([...still].map(c => c.id)), customProps) || [];
-    if (propTable.length > 3) W.push(tag + 'có ' + propTable.length + ' đồ vật chuyền tay — nhiều quá, khó theo dõi (nên ≤ 3 / cảnh).');
+    if (propTable.length > 4) W.push(tag + 'có ' + propTable.length + ' đồ vật chuyền tay — nhiều quá, khó theo dõi (nên ≤ 4 / cảnh).');
     if (propTable.length) W.push(tag + 'Đạo cụ: ' + propTable.map(p => p.name + (p.temp ? ' (mẫu tạm — thay mô hình)' : '') + (p.chain.length ? ' [' + p.chain.join(' → ') + ']' : '')).join(' · '));
 
     /* thông tin kiểm tra */
