@@ -71,7 +71,7 @@ import * as K from './js/character-kit.js?v=phys14';
 import * as FX from './js/fx-kit.js?v=toon1';
 import * as SKIT from './js/script-kit.js?v=ai19';
 import * as LKIT from './js/lang-kit.js?v=9';
-import * as STK from './js/story-kit.js?v=10'; import * as FMUS from './js/film-music.js?v=1';
+import * as STK from './js/story-kit.js?v=act3'; import * as FMUS from './js/film-music.js?v=1';
 import * as AT from './js/attach-kit.js?v=7';
 import * as AK from './js/action-kit.js?v=ak6';
 import * as CMK from './js/clip-maker.js?v=cm12';
@@ -1172,6 +1172,7 @@ const ENVCAT=[['','Tất cả'],['env-ground','Đất & mặt nền'],['env-tabl
 const ENVSIZE={'env-ground':12,'env-mountain':8,'env-cloud':3,'env-tree':3,'env-building':5,'env-room':6,'env-table':1.2,'env-chair':.9,'env-rock':.8,'env-prop':1},PM={};
 const isModelFile=f=>M.isItemFile(f.name),isProp=id=>!!(P&&sc().props.some(p=>p.id===id));
 function getPropModel(p){
+ if(p.src==='gen')return Promise.resolve(STK.genProp(THREE,p.ref));
  const key=p.src==='loc'?'loc:'+p.ref:p.path;
  return PM[key]||(PM[key]=(async()=>{let buf;
   if(p.src==='loc'){const r=lmodels.find(x=>x.id===p.ref);if(!r)throw Error('mô hình nhập từ máy không còn trong trình duyệt này');buf=await r.blob.arrayBuffer()}
