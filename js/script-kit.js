@@ -3,7 +3,7 @@
    Luồng: buildPrompt() → AI trả JSON → extractJSON() → normalize() → mảng cảnh đúng định dạng Studio.
    Thể loại HỌC NGÔN NGỮ (theo mẫu video) nằm ở js/lang-kit.js. */
 
-export const SHOTS = ['medium', 'close', 'xclose'];   // không có toàn cảnh (wide): AI lỡ ghi wide → rơi về medium
+export const SHOTS = ['wide', 'medium', 'close', 'xclose'];   // wide dùng để giới thiệu địa điểm / chuyển cảnh (theo nhịp phim mẫu)
 export const MOVES = ['none', 'push', 'pull', 'up', 'down', 'truckL', 'truckR', 'orbL', 'orbR', 'vertigo'];
 /* Góc máy có tên → yaw (độ quanh nhân vật, − = máy lệch sang trái khung hình) · pit (độ, + = nhìn từ trên xuống) · hgt (nâng / hạ máy) · rol (nghiêng khung) */
 export const ANGLES = {
@@ -240,15 +240,15 @@ const STAGE_RULE = `3) DÀN CẢNH & CHỌN CLIP — chỉ dùng clip trong DANH
 `;
 
 /* 4 · CAMERA */
-const CAMERA_RULE = `4) CAMERA — phục vụ nội dung và dễ nhìn. Camera bám vào "target" nên không cần tọa độ.
-  • AI NÓI THÌ CAMERA Ở NGƯỜI ĐÓ: mỗi khi người nói đổi, khối camera chuyển "target" sang người vừa nói, mặc định "medium"; chèn khối ngắn 1–2 giây vào người nghe khi họ có phản ứng. Một người nói liên tục quá 6 giây thì đổi "angle" hoặc cỡ cảnh ở đầu câu thoại kế tiếp. Mỗi khối ≥ 2 giây và bao trọn câu thoại.
-  • KHÔNG DÙNG TOÀN CẢNH: cấm "wide". ≥ 80% khối camera là "medium" vào người đang nói; "close" / "xclose" rất ít, đúng khoảnh khắc cảm xúc cao nhất. Giới thiệu địa điểm bằng nền, hiệu ứng và lời thoại / phụ đề, không bằng cảnh rộng.
-  • CHUYỂN ĐỘNG: hầu như khối nào cũng có "move" (push khi căng thẳng / xúc động, pull khi lộ thông tin hoặc bỏ đi, truckL / truckR khi hai người nói chuyện, up / down khi uy quyền hay nhỏ bé, vertigo cho cú sốc) và "shake" hợp tâm trạng (handheld khi hồi hộp / hành động, drift hoặc sway khi mơ màng); "amount" 0.4–0.8 cho cảnh nhẹ, 1–1.5 cho cảnh mạnh. Hai khối liền nhau phải khác cỡ cảnh HOẶC fov; cả phim đừng lặp mãi một kiểu.
-  • GÓC MÁY ("angle"): front (thẳng mặt) · frontL / frontR (3/4, dùng nhiều nhất khi đối thoại) · sideL / sideR (nghiêng nhiều) · profileL / profileR (ngang mặt, lúc im lặng suy tư) · low / verylow (từ dưới lên: uy quyền, đe dọa, quyết tâm) · high / top (từ trên xuống: nhỏ bé, yếu thế, cô đơn) · dutchL / dutchR (khung nghiêng: bất an, cú sốc) · back (sau lưng, rất hiếm).
-    - Góc phải có LÝ DO cảm xúc; phần lớn là front / frontL / frontR, góc mạnh (verylow, top, dutch, profile) chỉ ở khoảnh khắc đáng nhấn.
-    - Giữ trục đối thoại: người đứng bên TRÁI (nhìn sang phải, rot 90) dùng frontL / sideL; người đứng bên PHẢI (rot −90) dùng frontR / sideR, giữ vậy suốt cuộc nói chuyện.
-    - "fov" 15–90 (mặc định 35): 20–28 tele, thân mật; 60–80 góc rộng, kịch tính / hỗn loạn.
-  • ĐOẠN THOẠI DÀI không được đứng yên một góc: cứ 4–6 giây đổi một thứ (người nghe phản ứng 1,5–2 giây, đổi angle, medium ↔ close, biểu cảm phụ, hoặc một cử chỉ nhỏ bằng clip thư viện). Chuyển động nền nhẹ: push / pull / orbL / orbR với "amount" 0.2–0.5.
+const CAMERA_RULE = `4) CAMERA — dựng theo nhịp phim hoạt hình gia đình / hài tình huống (đo từ một tập mẫu 23 phút: ~320 lần cắt, trung bình 4 giây một khung, phổ biến nhất 3–6 giây). Camera bám vào \"target\" nên không cần tọa độ.
+  • NHỊP CẮT: khung trung bình 3–5 giây. Hội thoại thường cắt 2–4 giây một lần; khung toàn cảnh 5–8 giây; khung phản ứng 1–2 giây. Chỉ giữ một khung > 8 giây khi có lời dẫn / hồi tưởng, và đổi cỡ cảnh hoặc góc ở giữa. Cứ vài khung thường lại có một khung rất ngắn (< 1 giây) cho cú giật mình / hiệu ứng.
+  • CẤU TRÚC MỖI CẢNH (lặp lại xuyên suốt): (1) MỞ cảnh hoặc sang địa điểm mới = \"wide\" 4–8 giây, fov 40–60, thường nhìn từ trên xuống nhẹ (angle high, pit nhỏ) để thấy cả nơi chốn lẫn nhân vật; (2) VÀO CHUYỆN = \"medium\" cả nhóm / hai người cùng khung 3–5 giây; (3) ĐỐI THOẠI = cắt qua lại \"medium\" ↔ \"close\" vào đúng người đang nói; (4) PHẢN ỨNG = khối \"close\" 1–2 giây vào người nghe ngay khi họ nghe xong câu quan trọng (nhướn mày, sững, nín cười…); (5) CAO TRÀO = \"xclose\" 1–3 giây, có \"fx\" nền hợp cảm xúc (tia sáng, vệt tốc độ, gạch đứng u ám…) ; (6) KẾT cảnh = quay lại \"wide\" hoặc \"medium\" nhóm rồi sang cảnh sau.
+  • TỈ LỆ CỠ CẢNH gợi ý: wide ≈ 10–15% (đầu cảnh, chuyển địa điểm, nhân vật đi / rời), medium ≈ 35–40%, close ≈ 35–40% (mặt người nói và người nghe), xclose ≈ 10% (chỉ cảm xúc đỉnh điểm hoặc chi tiết nhỏ). Hai khối liền nhau phải khác cỡ cảnh HOẶC đổi người.
+  • KHUNG CHI TIẾT (insert): khi có hành động nhỏ quan trọng (nắm tay, đưa đồ, nhìn đồ vật) chèn một khối \"xclose\" / \"close\" 1,5–3 giây vào đúng bộ phận hoặc đồ vật đó rồi quay lại người; đừng giữ lâu.
+  • AI NÓI THÌ CAMERA Ở NGƯỜI ĐÓ: đổi người nói thì đổi \"target\"; mỗi khối bao trọn câu thoại (≥ 1,5 giây). Một người nói liên tục quá 5 giây thì đổi cỡ cảnh hoặc chèn khung phản ứng của người nghe.
+  • GÓC MÁY (\"angle\"): phần lớn ngang tầm mắt, thẳng mặt hoặc 3/4 (front / frontL / frontR) — phim mẫu gần như chỉ dùng góc thẳng; high chỉ cho toàn cảnh mở cảnh hoặc nhân vật bé nhỏ / yếu thế; low chỉ cho khoảnh khắc uy quyền; dutch chỉ cho cú sốc. Giữ trục đối thoại: người bên TRÁI dùng frontL, người bên PHẢI dùng frontR suốt cuộc nói chuyện.
+  • CHUYỂN ĐỘNG: khung toàn cảnh và medium giữ gần như tĩnh hoặc push / pull rất nhẹ (\"amount\" 0.2–0.5); close / xclose cao trào có thể push 0.6–1 hoặc \"shake\" handheld; không rung đều mọi khung. fov: wide 40–60, medium 32–38, close 26–32, xclose 20–26.
+  • PHIM KHÔNG CẦN \"CHUYỂN CẢNH\" CẦU KỲ: cắt thẳng giữa các khung là chính; ngày–đêm, trong–ngoài nhà, đổi địa điểm đều bắt đầu bằng một khối \"wide\" mới.
 `;
 
 /* 5 · BIỂU CẢM (chỉ chèn khi có nhân vật có biểu cảm) */
@@ -313,7 +313,7 @@ ${first}
 ${ADAPT_RULE + CAST_RULE}${STAGE_RULE}${CAMERA_RULE}${hasEx ? EXPR_RULE + '\n' : ''}${WORLD_RULE(lang)}${sfx ? SOUND_RULE : ''}${shots.length && shots.length < 3 ? '\n   • CỠ CẢNH NGƯỜI DÙNG CHỌN (ưu tiên hơn mọi luật trên): "shot" CHỈ được là ' + shots.join(' hoặc ') + '.' : ''}
 ${PEAK_RULE}
 
-TỰ KIỂM TRA TRƯỚC KHI TRẢ LỜI: (1) mọi sự kiện của Ý TƯỞNG đều đã có trong phim? (2) mỗi cảnh có thoại / lời kể, không có cảnh câm lia máy? (3) camera đúng người nói, không có wide, đoạn thoại dài có đổi góc / phản ứng? (4) cao trào đủ 4 nhịp? (5) mọi id đều lấy đúng từ DANH SÁCH? Thiếu mục nào thì sửa rồi mới trả.
+TỰ KIỂM TRA TRƯỚC KHI TRẢ LỜI: (1) mọi sự kiện của Ý TƯỞNG đều đã có trong phim? (2) mỗi cảnh có thoại / lời kể, không có cảnh câm lia máy? (3) camera đúng người nói, đầu cảnh / đổi địa điểm có khối wide, đoạn thoại dài có cắt close và khung phản ứng? (4) cao trào đủ 4 nhịp? (5) mọi id đều lấy đúng từ DANH SÁCH? Thiếu mục nào thì sửa rồi mới trả.
 Chỉ trả về MỘT khối JSON hợp lệ theo mẫu, không giải thích thêm.
 
 MẪU JSON:
