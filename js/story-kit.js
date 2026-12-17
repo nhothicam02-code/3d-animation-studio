@@ -628,11 +628,10 @@ export function stageActs(s, evs, uid, walk = null, kids = new Set(), still = ne
 
   const said = new Map();
   /* dáng người khi nói: ngả / xoay / nghiêng / nhún theo cảm xúc, luân phiên, gọn trong lượt thoại */
-  const body = (c, ev, t) => { const len = ev.start + ev.dur - t; if (len < .7 || still.has(c.id)) return;
-    const set = poseOf(ev.emo).body, n = said.get(c) || 0, [rx, ry, rz, hop] = set[n % set.length]; said.set(c, n + 1);
-    const a = Math.min(.3, len * .25), mid = t + len * .55;
-    turn(c, [[t, 0, 0, 0], [t + a, rx, ry, rz], [mid, rx * .4, ry * .6, -rz * .5], [t + len - a, rx * .8, ry * .3, rz * .6], [t + len, 0, 0, 0]]);
-    if (hop) { key(c, 'pos', t, P(c)); key(c, 'pos', t + .18, [c.x, c.y + hop, c.z]); key(c, 'pos', t + .36, P(c)); } };
+  const body = (c, ev, t) => { const len = ev.start + ev.dur - t; if (len < 1 || still.has(c.id)) return;
+    const set = poseOf(ev.emo).body, n = said.get(c) || 0, [rx, ry] = set[n % set.length]; said.set(c, n + 1);
+    const k = .3, a = Math.min(.8, len * .4);   // biên độ nhỏ, vào/ra chậm; bỏ nghiêng bên (rz) và nhún (hop)
+    turn(c, [[t, 0, 0, 0], [t + a, rx * k, ry * k, 0], [t + len - a, rx * k * .8, ry * k * .8, 0], [t + len, 0, 0, 0]]); };
   for (const ev of evs) {
     const c = ev.ch, o = ev.to && ev.to !== c ? ev.to : null; if (gone.has(c)) continue;
     let t = Math.max(ev.start + .1, free.get(c) || 0);
