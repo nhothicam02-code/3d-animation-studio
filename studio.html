@@ -71,7 +71,7 @@ import * as K from './js/character-kit.js?v=phys14';
 import * as FX from './js/fx-kit.js?v=toon1';
 import * as SKIT from './js/script-kit.js?v=ai19';
 import * as LKIT from './js/lang-kit.js?v=9';
-import * as STK from './js/story-kit.js?v=act4'; import * as FMUS from './js/film-music.js?v=1';
+import * as STK from './js/story-kit.js?v=act5'; import * as FMUS from './js/film-music.js?v=1';
 import * as AT from './js/attach-kit.js?v=7';
 import * as AK from './js/action-kit.js?v=ak6';
 import * as CMK from './js/clip-maker.js?v=cm12';
@@ -83,7 +83,7 @@ const uid=()=>Math.random().toString(36).slice(2,8)+Date.now().toString(36).slic
 const FONTS=['Be Vietnam Pro','Roboto','Montserrat','Playfair Display','Pacifico','Lobster','Dancing Script','Oswald','Arial','Georgia','Courier New','Impact'],V2=['txt','dlg','img','vid'],ICON={att:'📎',mot:'✨',clip:'🎞',txt:'T',dlg:'💬',img:'🖼',vid:'🎬',aud:'🎵',tts:'🗣',expr:'😀',bg:'■',fx:'',cam:'🎥'};
 let projects=[];try{projects=JSON.parse(localStorage.getItem(KEY)||'[]')}catch{}
 let DRAFT=null,CPV=null;const DRAFT_ID='__draft';
-let P=null,si=0,sel=null,tab='src',pps=60,t=0,playing=false,allMode=false,busy=false,manifest={characters:{},animations:[]},cq='',media=[];const murl={},spoken={};let envLib=[],lmodels=[],lysel=null,swapId=null;
+let P=null,si=0,sel=null,tab='src',pps=60,t=0,playing=false,allMode=false,busy=false,manifest={characters:{},animations:[]},cq='',media=[];const murl={},spoken={};let envLib=[],lmodels=[],lysel=null,swapId=null,pswapId=null;
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(projects))}catch(e){say('Không lưu được: '+e.message)}},touch=()=>{P.updated=Date.now();persist();commit()};let tmr;const touchSoon=()=>{P.updated=Date.now();clearTimeout(tmr);tmr=setTimeout(()=>{persist();commit()},300)};
 const sc=()=>P.scenes[si],snap=v=>Math.max(0,Math.round(v*P.fmt.fps)/P.fmt.fps),say=m=>{$('say').textContent=m||'';$('say').hidden=!m},dl=(n,o)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));a.download=n;a.click()};
 const mkScene=n=>({id:uid(),name:'Cảnh '+n,duration:8,bg:'#171923',cam:null,chars:[],props:[],tracks:[]});
@@ -787,6 +787,8 @@ const camLabel=it=>{if(it.shot==='free')return 'Góc tự do';const s=sc(),o=cam
 const camCur=()=>{const c=cur();return c&&c.type==='cam'?c:null};
 const _cBox=new THREE.Box3(),_cSz=new THREE.Vector3(),_cCt=new THREE.Vector3(),_cHd=new THREE.Vector3(),_cQt=new THREE.Quaternion(),_cFw=new THREE.Vector3(),_cEy=new THREE.Vector3(),EYEK=.38,HEAD0=.11;   // EYEK: không có xương mắt thì mắt ≈ xương đầu + 38% chiều cao đầu
 /* Số đo đối tượng: tâm, đỉnh, vị trí khuôn mặt, hướng nhìn (mặt trước = +Z của mô hình) */
+/* Camera không nhảy theo nhân vật: nhún / nhảy quanh độ cao gốc (≤ 0.5 m) thì máy đứng yên, lên xuống nhiều hơn mới bám phần vượt. */
+function camGroundY(id,y){const c=sc().chars.find(x=>x.id===id);if(!c)return y;const k=c.kf&&c.kf.pos,base=k&&k.length?+k[0].v[1]||0:+c.y||0,d=y-base;return base+d-Math.min(.5,Math.max(-.5,d))}
 function camSubject(id){
  const r=R[id];if(!r||!r.g||r.lt)return null;   /* đối tượng hợp lệ cho camera */const g=r.g;g.updateMatrixWorld(true);
  _cBox.setFromObject(g);if(_cBox.isEmpty())return null;_cBox.getSize(_cSz);_cBox.getCenter(_cCt);
@@ -799,16 +801,21 @@ function camSubject(id){
   else r.cs={k,h:Math.max(.05,_cSz.y),w:Math.max(.05,Math.max(_cSz.x,_cSz.z)),m:Math.max(.05,_cSz.x,_cSz.y,_cSz.z)}}
  const S={id,prop:!!r.prop,cx:_cCt.x,cy:_cCt.y,cz:_cCt.z,h:r.cs.h,w:r.cs.w,m:r.cs.m,hh:r.cs.hh,hx:_cCt.x,hy:_cCt.y,hz:_cCt.z,ht:_cBox.max.y,fx:0,fz:1};
  if(!S.prop){S.hy=_cBox.max.y-S.h*.07;S.hx=_cCt.x;S.hz=_cCt.z;
-  if(r.hd){r.hd.getWorldPosition(_cHd);S.hx=_cHd.x;S.hz=_cHd.z;S.hy=_cHd.y+r.cs.hh*.45;
+  const gp=g.position,gy=camGroundY(id,gp.y);
+  if(r.hd){r.hd.getWorldPosition(_cHd);
+   /* Đầu lắc / nghiêng / nhún theo tư thế trong vùng đệm → máy giữ nguyên; ngồi, ngã, nằm (lệch nhiều) → vẫn bám */
+   let mx=0,my=0,mz=0;if(r.h0){const sc_=g.scale,a=g.rotation.y,lx=r.h0.x*sc_.x,lz=r.h0.z*sc_.z,x0=gp.x+lx*Math.cos(a)+lz*Math.sin(a),z0=gp.z-lx*Math.sin(a)+lz*Math.cos(a),y0=gp.y+r.h0.y*sc_.y,dx=_cHd.x-x0,dy=_cHd.y-y0,dz=_cHd.z-z0,L=Math.hypot(dx,dz),u=L>1e-6?Math.max(0,1-.2*r.cs.h/L):0,ey=Math.min(0,dy+.18*r.cs.h);
+    mx=x0+dx*u-_cHd.x;my=gy+r.h0.y*sc_.y+ey-_cHd.y;mz=z0+dz*u-_cHd.z;_cHd.x+=mx;_cHd.y+=my;_cHd.z+=mz}
+   S.hx=_cHd.x;S.hz=_cHd.z;S.hy=_cHd.y+r.cs.hh*.45;
    /* Điểm ghim cho Đặc tả = MẮT: trung bình các xương mắt (chính xác), không có thì ước lượng từ xương đầu */
-   if(r.eyes&&r.eyes.length){let ex=0,ey=0,ez=0;for(const b of r.eyes){b.getWorldPosition(_cEy);ex+=_cEy.x;ey+=_cEy.y;ez+=_cEy.z}const n=r.eyes.length;S.ex=ex/n;S.ey=ey/n;S.ez=ez/n}
+   if(r.eyes&&r.eyes.length){let ex=0,ey=0,ez=0;for(const b of r.eyes){b.getWorldPosition(_cEy);ex+=_cEy.x;ey+=_cEy.y;ez+=_cEy.z}const n=r.eyes.length;S.ex=ex/n+mx;S.ey=ey/n+my;S.ez=ez/n+mz}
    else{S.ex=S.hx;S.ez=S.hz;S.ey=_cHd.y+r.cs.hh*EYEK}
    /* Tâm thân = nửa chiều cao đo theo xương đầu (không dùng tâm bbox skinned mesh: bbox cache sai khi nhân vật chưa có clip → cảnh “Toàn cảnh” ngắm lệch, không thấy người) */
-   S.cy=g.getWorldPosition(_cHd).y+S.h*.5;S.ht=g.getWorldPosition(_cHd).y+S.h}}   /* ht = đỉnh đầu (m) — dùng để không cắt đầu khi camera tiến vào */
- if(!S.prop&&r.bx){const B=r.bx,sy=Math.abs(g.scale.y),oy=g.getWorldPosition(_cHd).y,Y=v=>oy+v*sy,yf=Y(B.yf),yt=Y(B.yt),sp=Math.max(.1,yt-yf);S.bx={yf,yt,yh:Y(B.yh),yc:Y(B.yc),hh:B.hh*sy,sp};S.ht=yt;S.w=Math.max(.4*sp,Math.min(B.xw*sy,.7*sp),.45*B.zw*sy)}
+   S.cy=gy+S.h*.5;S.ht=gy+S.h}}   /* ht = đỉnh đầu (m) — dùng để không cắt đầu khi camera tiến vào */
+ if(!S.prop&&r.bx){const B=r.bx,sy=Math.abs(g.scale.y),oy=camGroundY(id,g.position.y),Y=v=>oy+v*sy,yf=Y(B.yf),yt=Y(B.yt),sp=Math.max(.1,yt-yf);S.bx={yf,yt,yh:Y(B.yh),yc:Y(B.yc),hh:B.hh*sy,sp};S.ht=yt;S.w=Math.max(.4*sp,Math.min(B.xw*sy,.7*sp),.45*B.zw*sy)}
  /* Đo MESH thật (không chỉ xương): đỉnh/đáy/bề ngang thực của model — tai, mũ, đuôi… không bị cắt. Đo 1 lần / mỗi mức scale, theo đơn vị cục bộ của g. */
  if(!S.prop&&S.bx){if(!r.mm||r.mm.k!==k){r.mm=null;try{g.traverse(n=>{if(n.isSkinnedMesh&&n.skeleton)n.skeleton.update()});const bb=new THREE.Box3().setFromObject(g,true),oy0=g.getWorldPosition(new THREE.Vector3()).y,sy0=Math.abs(g.scale.y)||1;if(!bb.isEmpty()){const sz=bb.getSize(new THREE.Vector3());r.mm={k,yt:(bb.max.y-oy0)/sy0,yb:(bb.min.y-oy0)/sy0,w:Math.max(sz.x,sz.z)/sy0}}}catch{}}
-  if(r.mm){const sy=Math.abs(g.scale.y),oy=g.getWorldPosition(_cHd).y,B=S.bx,mt=oy+r.mm.yt*sy,mb=oy+r.mm.yb*sy,lim=B.yf+2.2*B.sp;
+  if(r.mm){const sy=Math.abs(g.scale.y),oy=camGroundY(id,g.position.y),B=S.bx,mt=oy+r.mm.yt*sy,mb=oy+r.mm.yb*sy,lim=B.yf+2.2*B.sp;
    if(Number.isFinite(mt)&&mt>B.yt){const hdY=r.hd?r.hd.getWorldPosition(new THREE.Vector3()).y:B.yh;B.yt=Math.min(mt,lim);B.sp=Math.max(.1,B.yt-B.yf);S.ht=B.yt;B.hh=Math.max(B.hh,(B.yt-hdY)*.85);S.hh=B.hh}
    if(Number.isFinite(mb)&&mb<B.yf&&mb>B.yf-.5*B.sp){B.yf=mb;B.sp=Math.max(.1,B.yt-B.yf)}
    S.w=Math.max(S.w,Math.min(r.mm.w*sy,1.2*B.sp))}}
@@ -1191,6 +1198,11 @@ async function addProp(p,my){
  o.position.set(-c.x,-bx.min.y,-c.z);                        // đáy chạm y=0, tâm ở giữa
  const g=new THREE.Group();g.add(o);tscene.add(g);
  R[p.id]={g,o,mats,fit:(ENVSIZE[p.cat]||1.5)/mx,prop:1};smoothObj(g);place(p);AT.snapshot(R[p.id])}
+/* Đổi model của vật thể: giữ id, tên tự đặt, vị trí, xoay, tỉ lệ, keyframe, khối gắn vào tay; chỉ thay mô hình. */
+function swapProp(p,ref){const k=ref.slice(0,3),id=ref.slice(4),m=k==='lib'?envLib.find(x=>x.id===id):lmodels.find(x=>x.id===id);pswapId=null;if(!m){renderPanel();return}
+ const oldM=p.src==='gen'?null:(p.src==='lib'?envLib:lmodels).find(x=>x.id===p.ref),old=oldM?M.stripExt(oldM.name):p.ref,nm=M.stripExt(m.name);if(!p.name||p.name===old)p.name=nm;
+ Object.assign(p,{src:k,ref:id,cat:m.cat||'',path:m.path||'',ext:m.ext});if(R[p.id]){tscene.remove(R[p.id].g);delete R[p.id]}
+ touch();renderPanel();renderTL();say('Đang đổi sang “'+nm+'”…');addProp(p,tok).then(()=>{apply();renderOv();say('')}).catch(x=>say('Lỗi mô hình “'+p.name+'”: '+x.message))}
 function addPropDef(ref,pos){
  const s=sc(),k=ref.slice(0,3),id=ref.slice(4),m=k==='lib'?envLib.find(x=>x.id===id):lmodels.find(x=>x.id===id);if(!m)return;
  const n=s.props.length,cat=m.cat||'',gr=cat==='env-ground',
@@ -1222,19 +1234,20 @@ function envPanel(s){
  const it=cur(),isP=it&&stype()==='prop';
  let h='<div class="hint">Bấm một mô hình để đặt vào cảnh “'+esc(s.name)+'”, hoặc kéo thẻ thả thẳng vào khung (vật rơi đúng chỗ thả trên mặt đất). Bấm vào vật trong khung để chọn; kéo thân vật để dời; dùng tay cầm 3 trục để dời ✥ / xoay ⟳ / đổi cỡ ⤢ (phím G / R / S, giữ Shift để xoay theo bước 15°).</div>';
  if(isP)h+='<label>Đang chọn: '+esc(it.name)+'</label>'+SCH.prop.map(([k,l,y])=>field(k,l,y,it[k]??EXDEF[k])).join('')+'<div class="r" style="margin-top:8px"><button data-pre="rot">Đặt lại xoay</button><button data-pre="scl">Đặt lại cỡ</button><button data-pre="gnd">Đặt xuống đất</button></div>';
- h+='<label>Trong cảnh ('+s.props.length+')</label>'+(s.props.map(p=>'<div class="li'+onc(p.id)+'" data-psel="'+p.id+'"><span>📦 '+esc(p.name)+'</span><button data-plock="'+p.id+'" title="'+(p.fixed?'Đang khóa — bấm để mở khóa kéo thả':'Bấm để khóa, không kéo nhầm')+'">'+(p.fixed?'🔒':'🔓')+'</button><button data-pdup="'+p.id+'" title="Nhân bản">⧉</button><button class="del" data-prm="'+p.id+'" title="Xóa">✕</button></div>').join('')||'<div class="hint">Chưa có mô hình nào.</div>');
+ h+=''+(s.props.some(p=>p.id===pswapId)?'<div class="hint" style="border:1px solid var(--accent,#7c8cff);padding:6px;border-radius:6px">⇄ Đang đổi vật thể: bấm một mô hình trong “Mô hình của bạn” hoặc “Thư viện GitHub” bên dưới. Bấm ⇄ lần nữa để huỷ.</div>':'')+'<label>Trong cảnh ('+s.props.length+')</label>'+(s.props.map(p=>'<div class="li'+onc(p.id)+'" data-psel="'+p.id+'"><span>📦 '+esc(p.name)+'</span><button data-plock="'+p.id+'" title="'+(p.fixed?'Đang khóa — bấm để mở khóa kéo thả':'Bấm để khóa, không kéo nhầm')+'">'+(p.fixed?'🔒':'🔓')+'</button><button data-pswap="'+p.id+'" title="Đổi sang mô hình khác, giữ nguyên vị trí / tỉ lệ / keyframe"'+(pswapId===p.id?' class="pri"':'')+'>⇄</button><button data-pdup="'+p.id+'" title="Nhân bản">⧉</button><button class="del" data-prm="'+p.id+'" title="Xóa">✕</button></div>').join('')||'<div class="hint">Chưa có mô hình nào.</div>');
  h+=floorUI(s);h+=scatterUI(s);
  h+='<label>Mô hình của bạn</label><input type="file" id="fm" accept="'+M.acceptOf(M.ITEM_EXTS)+'" multiple hidden><button id="fmb" class="pri" style="width:100%">+ Nhập mô hình từ máy (.glb .gltf .fbx .obj .dae .stl .ply .vrm)…</button><div class="grid">'+lmodels.map(m=>'<div class="cd" draggable="true" data-addp="loc:'+m.id+'" title="'+esc(m.name)+'"><div class="ic">📦</div><b>'+esc(m.name)+'</b><button class="x" style="right:auto;left:8px" data-lyadd="loc:'+m.id+'" title="Rải thành lớp lên địa điểm">🌱</button><button class="del x" data-delmdl="'+m.id+'">✕</button></div>').join('')+'</div><div class="hint">Mô hình nhập từ máy chỉ lưu trong trình duyệt này; nếu muốn dùng lâu dài và trên máy khác, hãy tải lên Kho tài nguyên.</div>';
  return h+'<label>Thư viện GitHub</label>'+envHtml()}
 function envClick(el,s){
  const q=a=>el.closest('['+a+']');let b;
  if(b=q('data-delmdl')){const id=b.dataset.delmdl;idb('readwrite',st=>st.delete(id));lmodels=lmodels.filter(m=>m.id!==id);delete PM['loc:'+id];if(s.props.some(p=>p.src==='loc'&&p.ref===id))say('Mô hình này vẫn đang dùng trong cảnh, nhưng sẽ không tải lại được khi mở lại dự án.');renderPanel();return true}
+ if(b=q('data-pswap')){pswapId=pswapId===b.dataset.pswap?null:b.dataset.pswap;if(pswapId)sel={id:pswapId};renderPanel();renderOv();return true}
  if(b=q('data-plock')){const p=s.props.find(x=>x.id===b.dataset.plock);if(p){p.fixed=!p.fixed;touch();renderPanel()}return true}
  if(b=q('data-pdup')){const p=s.props.find(x=>x.id===b.dataset.pdup);if(p){const c={...JSON.parse(JSON.stringify(p)),id:uid(),x:r2(p.x+.6),z:r2(p.z+.6),fixed:false};kfReid(c);s.props.push(c);for(const tr of[...s.tracks]){const m=tr.items.filter(x=>x.type==='mot'&&x.ch===p.id);if(m.length)s.tracks.push({id:uid(),items:m.map(x=>({...x,id:uid(),ch:c.id}))})}sel={id:c.id};touch();renderPanel();renderOv();addProp(c,tok).catch(x=>say('Lỗi mô hình “'+c.name+'”: '+x.message))}return true}
  if(b=q('data-prm')){const id=b.dataset.prm,i=s.props.findIndex(x=>x.id===id);if(i>=0){if(R[id]){tscene.remove(R[id].g);delete R[id]}s.props.splice(i,1);if(sel&&sel.id===id)sel=null;touch();renderPanel();renderOv()}return true}
  if(b=q('data-psel')){sel={id:b.dataset.psel};renderPanel();renderTL();renderOv();return true}
  if(b=q('data-pre')){const it=cur();if(it&&stype()==='prop'){const w=b.dataset.pre;if(w==='rot')it.rx=it.rot=it.rz=0;if(w==='scl')it.sx=it.sy=it.sz=1;if(w==='gnd')it.y=0;place(it);touch();renderPanel()}return true}
- if(b=q('data-addp')){addPropDef(b.dataset.addp);return true}
+ if(b=q('data-addp')){const p=pswapId&&sc().props.find(x=>x.id===pswapId);if(p)swapProp(p,b.dataset.addp);else addPropDef(b.dataset.addp);return true}
  return false}
 
 /* ---------- Panel ---------- */
@@ -2180,7 +2193,7 @@ function faceDir(r,bs){try{r.g.updateMatrixWorld(true);const W=n=>r.g.worldToLoc
  }catch{}return null}
 function headInit(r){const bs=[];r.o.traverse(n=>{if(n.isBone)bs.push(n)});r.hd=bs.find(b=>norm(b.name)==='head');r.bx=bodyMeasure(r,bs);r.ff=faceDir(r,bs);if(!r.hd)return;r.eyes=bs.filter(b=>/eye/i.test(b.name)&&!/brow|lash|lid|target|look|\bik\b/i.test(b.name)).slice(0,6);   // xương mắt (RPM / VRM / ARKit…) nếu có
  r.g.updateMatrixWorld(true);
- const he=bs.find(b=>/^head(top)?end$/.test(norm(b.name))),W=n=>r.g.worldToLocal(n.getWorldPosition(new THREE.Vector3()));const wh=W(r.hd),hh0=he?Math.max(.05,W(he).distanceTo(wh)):Math.max(.05,Math.abs(wh.y)*.13);r.hh=hh0;r.m0={h:Math.abs(wh.y)+hh0,hh:hh0}}   /* m0 = số đo lúc vừa nạp (tư thế gốc), tính theo đơn vị cục bộ của g → không phụ thuộc clip đang chạy / đơn vị cm-m của model */
+ const he=bs.find(b=>/^head(top)?end$/.test(norm(b.name))),W=n=>r.g.worldToLocal(n.getWorldPosition(new THREE.Vector3()));const wh=W(r.hd);r.h0={x:wh.x,y:wh.y,z:wh.z};const hh0=he?Math.max(.05,W(he).distanceTo(wh)):Math.max(.05,Math.abs(wh.y)*.13);r.hh=hh0;r.m0={h:Math.abs(wh.y)+hh0,hh:hh0}}   /* m0 = số đo lúc vừa nạp (tư thế gốc), tính theo đơn vị cục bộ của g → không phụ thuộc clip đang chạy / đơn vị cm-m của model */
 
 /* ---------- Nhiều nguồn sáng: điểm / rọi / hướng / bán cầu / môi trường (kéo thả, màu, cường độ, bóng đổ) ---------- */
 const BL=[],LT=s=>s.lights||(s.lights=[]),LTY=[['point','Điểm (bóng đèn)'],['spot','Đèn rọi (spot)'],['dir','Hướng (mặt trời)'],['hemi','Bán cầu (trời / đất)'],['amb','Môi trường (đều)']],LIC={point:'💡',spot:'🔦',dir:'☀️',hemi:'🌗',amb:'🌫'},
