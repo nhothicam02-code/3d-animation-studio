@@ -781,9 +781,9 @@ const CAMSH=[['wide','Toàn cảnh','🧍'],['medium','Trung cảnh','🙂'],['c
  CAMLENS=[['letterbox','▬ Viền đen điện ảnh'],['vignette','◉ Tối viền'],['grain','▒ Nhiễu hạt phim'],['tint','🎨 Phủ màu'],['toon','✏️ 2D nét vẽ']];
 const camObjs=s=>[...s.chars.map(c=>({id:c.id,name:c.name||c.file||'Nhân vật',ic:'🧍'})),...(s.props||[]).map(c=>({id:c.id,name:c.name||'Mô hình',ic:'📦'}))];
 const camDefTarget=()=>{const o=camObjs(sc());return sel&&o.some(x=>x.id===sel.id)?sel.id:(o[0]||{}).id||''};
-const CAMD={follow:0,target:'',shot:'close',fp:null,fa:null,ffov:35,yaw:0,hgt:0,pit:0,rol:0,pin:0,fov:35,mv:'none',mva:1,fxk:'none',fxi:1,tin:0,tout:0};
+const CAMD={follow:0,fsm:.4,target:'',shot:'close',fp:null,fa:null,ffov:35,yaw:0,hgt:0,pit:0,rol:0,pin:0,fov:35,mv:'none',mva:1,fxk:'none',fxi:1,tin:0,tout:0};
 DEFS.cam=()=>({...CAMD,target:camDefTarget(),dur:3});
-const camLabel=it=>{if(it.shot==='free')return 'Góc tự do';const s=sc(),o=camObjs(s).find(x=>x.id===it.target),sh=CAMSH.find(x=>x[0]===it.shot);return (sh?sh[1]:'Camera')+' · '+(o?o.name:'(mất đối tượng)')};
+const camLabel=it=>{const s=sc(),o=camObjs(s).find(x=>x.id===it.target);if(it.shot==='free')return 'Góc tự do'+(it.follow&&o?' · bám '+o.name:'');const sh=CAMSH.find(x=>x[0]===it.shot);return (sh?sh[1]:'Camera')+' · '+(o?o.name:'(mất đối tượng)')};
 const camCur=()=>{const c=cur();return c&&c.type==='cam'?c:null};
 const _cBox=new THREE.Box3(),_cSz=new THREE.Vector3(),_cCt=new THREE.Vector3(),_cHd=new THREE.Vector3(),_cQt=new THREE.Quaternion(),_cFw=new THREE.Vector3(),_cEy=new THREE.Vector3(),EYEK=.38,HEAD0=.11;   // EYEK: không có xương mắt thì mắt ≈ xương đầu + 38% chiều cao đầu
 /* Số đo đối tượng: tâm, đỉnh, vị trí khuôn mặt, hướng nhìn (mặt trước = +Z của mô hình) */
@@ -856,8 +856,18 @@ function camEdge(S,az,dist,camY,aimY,lat,B,th,asp){
 /* Tư thế camera của một clip tại thời điểm tt → o={p,a,fov,roll} */
 /* Bề ngang tối thiểu cần thấy (so với chiều cao khung V) — khổ đứng 9:16 hẹp ngang nên phải lùi camera để không cắt mặt/mũ */
 const FITW={xclose:1.25,close:1.25,medium:.9,wide:.5};
+/* ---- Bám nhân vật (follow) ----
+   camTP: chỗ đứng (x,z) của nhân vật tại giây `at` theo keyframe vị trí → tua / phát / xuất video cho kết quả giống hệt nhau.
+   camLag: độ trễ mượt — camera chạy chậm sau nhân vật (trung bình có trọng số các vị trí trong `fsm` giây vừa qua, không đi lùi trước đầu clip).
+   camShift: độ dời cần cộng cho camera. Góc tự do: (nhân vật ở tt − nhân vật ở đầu clip) + trễ · Cỡ cảnh thường: chỉ phần trễ (vì đã bám vị trí hiện tại). */
+const camTP=(id,at)=>{const r=R[id];if(!r||!r.g||r.lt||!sc().chars.some(x=>x.id===id))return null;const M=camPlace(id,r,at);return[M.p.x,M.p.z]};
+function camLag(c,tt){const lag=Math.max(0,FX.nz(c.fsm,0));if(!(lag>0))return[0,0];const N=8;let sx=0,sz=0,sw=0;for(let i=0;i<N;i++){const p=camTP(c.target,Math.max(c.start,tt-lag*i/(N-1)));if(!p)return[0,0];const w=Math.exp(-3*i/(N-1));sx+=p[0]*w;sz+=p[1]*w;sw+=w}const q=camTP(c.target,tt);return q?[sx/sw-q[0],sz/sw-q[1]]:[0,0]}
+function camShift(c,tt,free){if(!c||!c.follow||!c.target)return[0,0];const l=camLag(c,tt);if(!free)return l;const a=camTP(c.target,c.start),b=camTP(c.target,tt);return a&&b?[b[0]-a[0]+l[0],b[1]-a[1]+l[1]]:[0,0]}
+/* Chụp góc đang thấy ở viewport thành góc tự do của clip: trừ phần dời do bám để không bị cộng đôi */
+function camVP(o){const d=o&&o.id&&o.follow?camShift(o,FXT,true):[0,0],p=camera.position,a=controls.target;return{fp:[r5(p.x-d[0]),r5(p.y),r5(p.z-d[1])],fa:[r5(a.x-d[0]),r5(a.y),r5(a.z-d[1])],ffov:r5(camera.fov)}}
 function camPose(c,tt,o){
  const free=c.shot==='free'&&Array.isArray(c.fp)&&Array.isArray(c.fa)&&c.fp.length>2&&c.fa.length>2,S=free?{prop:1,fx:0,fz:1,hx:+c.fa[0],hz:+c.fa[2],cy:+c.fa[1],m:1,w:1,h:1}:camSubject(c.target,c.follow?null:c.start);if(!S)return false;
+ {const FS=camShift(c,tt,free);if(FS[0]||FS[1]){S.hx+=FS[0];S.cx+=FS[0];S.hz+=FS[1];S.cz+=FS[1];if(S.ex!==undefined){S.ex+=FS[0];S.ez+=FS[1]}}}   /* bám nhân vật */
  const fv=Math.min(120,Math.max(8,FX.nz(free?c.ffov:c.fov,35))),th=Math.tan(fv*Math.PI/360),asp=camera.aspect||16/9,sh=c.shot,
   u=Math.min(1,Math.max(0,(tt-c.start)/Math.max(+c.dur||1,1e-3))),e=u*u*(3-2*u),A=Math.max(0,FX.nz(c.mva,1)),I=Math.max(0,FX.nz(c.fxi,1)),D2R=Math.PI/180;
  let V,ay,hv=0,hy3=0;
@@ -930,9 +940,9 @@ let CAMFB=null,CAMH=0,CAMDRAG=false,PEEK=null,CAMMOVED=false;const peekOn=()=>PE
    Hết ưu tiên khi di chuyển đường đỏ, phát, hoặc đổi clip đang chọn. */
 let CAMED=null;
 const camEdit=()=>{PEEK=null;CAMMOVED=false;const c=camCur();CAMED={t,id:c?c.id:''}},camEdOn=()=>!!CAMED&&CAMED.t===t&&!playing&&CAMED.id===((camCur()||{}).id||'');
-const camCap=()=>{const o=camCur()||CAMD;o.fp=camera.position.toArray().map(r5);o.fa=controls.target.toArray().map(r5);o.ffov=r5(camera.fov)};
-function camFreeze(o){const ov=_cP[0],b=o.id?o:{...o,start:FXT,dur:3},ok=o.shot!=='free'&&camPose(b,Math.min(Math.max(FXT,b.start),b.start+b.dur),ov);
- if(ok){o.fp=ov.p.toArray().map(r5);o.fa=ov.a.toArray().map(r5);o.ffov=r5(ov.fov)}else if(!o.fp){o.fp=camera.position.toArray().map(r5);o.fa=controls.target.toArray().map(r5);o.ffov=r5(camera.fov)}
+const camCap=()=>{const o=camCur()||CAMD;Object.assign(o,camVP(o))};
+function camFreeze(o){const ov=_cP[0],b=o.id?o:{...o,start:FXT,dur:3},ok=o.shot!=='free'&&camPose(b,Math.min(Math.max(FXT,b.start),b.start+b.dur),ov),sh=ok?camShift(b,Math.min(Math.max(FXT,b.start),b.start+b.dur),true):[0,0];
+ if(ok){o.fp=[r5(ov.p.x-sh[0]),r5(ov.p.y),r5(ov.p.z-sh[1])];o.fa=[r5(ov.a.x-sh[0]),r5(ov.a.y),r5(ov.a.z-sh[1])];o.ffov=r5(ov.fov)}else if(!o.fp){o.fp=camera.position.toArray().map(r5);o.fa=controls.target.toArray().map(r5);o.ffov=r5(camera.fov)}
  o.shot='free'}
 function camFreeTick(){if(!CAMH){CAMH=1;controls.addEventListener('start',()=>{CAMDRAG=true;if(tab==='cam')CAMMOVED=true;holdShown();if(!playing&&!EXP)PEEK=FXT});controls.addEventListener('end',()=>{CAMDRAG=false;if(camFreeEdit()){camCap();if(camCur())touchSoon();renderPanel()}else{const ft=freeTrack();if(ft){freeCap(ft);if(ft!==CAMD)renderTL();touchSoon()}}});controls.addEventListener('change',()=>{if(!CAMDRAG)return;if(camFreeEdit())camCap();else{const ft=freeTrack();if(ft)freeCap(ft)}})}
  const fe=camFreeEdit();
@@ -944,7 +954,7 @@ function camDefault(s,o){const xs=s.chars.map(c=>c.x),a=Math.min(...xs,0),b=Math
 const camClipAt=tt=>camAll(sc()).filter(x=>tt>=x.start-1e-6&&tt<x.start+x.dur-1e-6).pop();
 $('bSaveView').onclick=()=>{const c=P&&camClipAt(FXT);if(!c)return;const tell=m=>{say(m);setTimeout(()=>say(''),2500)};
  if(!peekOn()&&!(tab!=='cam'&&holdOn()))return tell('Xoay / zoom khung hình trước rồi bấm lưu.');
- c.shot='free';c.mv='none';c.fp=camera.position.toArray().map(r5);c.fa=controls.target.toArray().map(r5);c.ffov=r5(camera.fov);
+ c.shot='free';c.mv='none';Object.assign(c,camVP(c));
  PEEK=VHOLD=null;touch();renderTL();renderPanel();apply();tell('✓ Đã lưu góc vào clip.')};
 function camState(s,tt,o){
  if(camFreeEdit()||peekOn())return false;
@@ -987,14 +997,14 @@ function camPanel(s){
  const o=c||CAMD,N=(k,d)=>FX.nz(o[k],d),
   rng=(k,l,mn,mx,st)=>'<label>'+l+' <b data-camv="'+k+'" style="color:var(--text)">'+r2(N(k,0))+'</b></label><input type="range" data-camk="'+k+'" min="'+mn+'" max="'+mx+'" step="'+st+'" value="'+N(k,0)+'">',
   sel_=(k,a)=>'<select data-camk="'+k+'">'+a.map(x=>'<option value="'+x[0]+'"'+(x[0]===o[k]?' selected':'')+'>'+esc(x[1])+'</option>').join('')+'</select>';
- let h='<div class="hint">Camera là một <b>clip trên track</b> như mọi khối khác. Chọn đối tượng + cỡ cảnh rồi bấm “＋ Thêm clip camera”: camera đặt <b>thẳng trước mặt</b> đối tượng và bám theo khi nó di chuyển. Giữa hai clip camera nếu có <b>khoảng hở</b> thì camera tự chạy từ góc cũ sang góc mới trong khoảng hở đó. Sau clip camera cuối, khung giữ nguyên góc cuối của clip đó. Góc bạn đang chỉnh ở viewport được giữ nguyên khi đổi tab, thêm clip hoặc chọn clip — chỉ khi tua sang đoạn khác mới lấy theo video.</div>';
+ let h='<div class="hint">Camera là một <b>clip trên track</b> như mọi khối khác. Chọn đối tượng + cỡ cảnh rồi bấm “＋ Thêm clip camera”: camera đặt <b>thẳng trước mặt</b> đối tượng và bám theo khi nó di chuyển (bật <b>🏃 Bám theo nhân vật</b>; dùng được cả với <b>Góc tự do</b>, kèm độ mượt). Giữa hai clip camera nếu có <b>khoảng hở</b> thì camera tự chạy từ góc cũ sang góc mới trong khoảng hở đó. Sau clip camera cuối, khung giữ nguyên góc cuối của clip đó. Góc bạn đang chỉnh ở viewport được giữ nguyên khi đổi tab, thêm clip hoặc chọn clip — chỉ khi tua sang đoạn khác mới lấy theo video.</div>';
  h+=c?'<div class="r" style="margin-top:8px"><b style="flex:1">🎥 Đang sửa: '+esc(camLabel(c))+'</b><button data-camnew="1">＋ Clip mới</button></div>':'<b style="display:block;margin-top:8px">🎥 Clip camera mới</b>';
  const fr_=o.shot==='free';
- if(!fr_)h+='<label>Đối tượng camera nhắm tới</label>'+(objs.length?objs.map(x=>'<div class="li'+(x.id===o.target?' on':'')+'" data-camt="'+x.id+'"><span>'+x.ic+' '+esc(x.name)+'</span>'+(x.id===o.target?'<span>🎯</span>':'')+'</div>').join(''):'<div class="hint">Chưa có nhân vật / mô hình trong cảnh.</div>');
- if(c&&!fr_&&!objs.some(x=>x.id===c.target))h+='<div class="hint" style="color:var(--red)">Đối tượng của clip này không còn trong cảnh — hãy chọn lại.</div>';
+ if(!fr_||o.follow)h+='<label>'+(fr_?'Nhân vật để camera bám theo':'Đối tượng camera nhắm tới')+'</label>'+(objs.length?objs.map(x=>'<div class="li'+(x.id===o.target?' on':'')+'" data-camt="'+x.id+'"><span>'+x.ic+' '+esc(x.name)+'</span>'+(x.id===o.target?'<span>🎯</span>':'')+'</div>').join(''):'<div class="hint">Chưa có nhân vật / mô hình trong cảnh.</div>');
+ if(c&&(!fr_||o.follow)&&!objs.some(x=>x.id===c.target))h+='<div class="hint" style="color:var(--red)">Đối tượng của clip này không còn trong cảnh — hãy chọn lại.</div>';
  h+='<label>Cỡ cảnh</label><div class="chips" style="grid-template-columns:repeat(5,1fr)">'+CAMSH.map(x=>'<button class="chip'+(o.shot===x[0]?' on':'')+'" data-cams="'+x[0]+'" title="'+x[1]+'">'+x[2]+'<br>'+x[1]+'</button>').join('')+'</div>';
  h+=fr_?'<div class="hint">🖐 <b>Góc tự do</b>: kéo chuột trong khung để xoay, giữ chuột phải để dời, cuộn để zoom — góc nhìn bắt đầu từ khung bạn đang thấy; với clip đã đặt thì bấm “💾 Lưu góc đang xem” để ghi lại. Chuyển động và rung bên dưới vẫn cộng thêm khi tua / phát.</div>'+rng('ffov','Ống kính — FOV (độ, nhỏ = tele)',15,90,1):rng('yaw','Góc ngang (độ) — 0 = thẳng vào mặt, + = sang phải khung hình',-180,180,1)+rng('hgt','Độ cao camera (− thấp, + cao)',-1,1,.05)+rng('pit','Góc trên / dưới (độ) — − = từ dưới lên, + = từ trên xuống',-35,60,1)+rng('rol','Nghiêng khung (độ)',-20,20,1)+(o.shot==='xclose'?'<div class="hint">👁 <b>Đặc tả ghim vào mắt</b>: dùng xương mắt của model nếu có, không thì ước lượng từ xương đầu. Khung còn lệch (thấy trán / mũi nhiều) thì chỉnh “Dời khung”.</div>':'')+rng('pin','Dời khung (− xuống, + lên)',-1,1,.05)+rng('fov','Ống kính — FOV (độ, nhỏ = tele)',15,90,1);
- if(!fr_)h+='<div class="chips c2"><button class="chip'+(o.follow?'':' on')+'" data-camfollow="0">📌 Máy đứng yên</button><button class="chip'+(o.follow?' on':'')+'" data-camfollow="1">🏃 Bám khi di chuyển</button></div>';
+ h+='<label>Khi nhân vật di chuyển</label><div class="chips c2"><button class="chip'+(o.follow?'':' on')+'" data-camfollow="0">📌 Máy đứng yên</button><button class="chip'+(o.follow?' on':'')+'" data-camfollow="1">🏃 Bám theo nhân vật</button></div>';if(o.follow)h+=rng('fsm','Độ mượt / trễ khi bám (giây · 0 = dính cứng)',0,2,.05)+'<div class="hint">🏃 Camera đi theo nhân vật suốt clip'+(fr_?', giữ nguyên khoảng cách và góc nhìn bạn đã đặt lúc đầu clip':'')+'. Tăng “độ mượt” để camera chạy chậm hơn nhân vật một nhịp cho giống quay thật; tua / xuất video vẫn ra đúng như xem trước.</div>';
  h+='<label>Chuyển động camera trong clip</label>'+sel_('mv',CAMMV)+rng('mva','Mức độ chuyển động',0,2,.05);
  h+='<label>Hiệu ứng rung / nhịp</label>'+sel_('fxk',CAMFX)+rng('fxi','Cường độ hiệu ứng',0,3,.05);
  h+=rng('tin','Chuyển mượt vào từ góc trước (giây, 0 = cắt thẳng)',0,3,.1)+rng('tout','Chuyển mượt ra về góc thường (giây · 0 = giữ góc cuối)',0,3,.1);
@@ -1004,7 +1014,7 @@ function camPanel(s){
  const all=s.tracks.flatMap(tr=>tr.items).filter(x=>x.type==='cam').sort((a,b)=>a.start-b.start);
  h+='<label>Clip camera trong cảnh ('+all.length+')</label>'+(all.map(x=>'<div class="li'+(c&&c.id===x.id?' on':'')+'" data-camsel="'+x.id+'"><span>🎥 '+esc(camLabel(x))+' · '+r2(x.start)+'–'+r2(x.start+x.dur)+'s</span><button class="del" data-camdel="'+x.id+'">✕</button></div>').join('')||'<div class="hint">Chưa có clip camera nào.</div>');
  return h}
-$('panel').addEventListener('click',e=>{const b=e.target.closest('[data-camfollow]');if(!b||!P)return;const c=camCur();(c||CAMD).follow=+b.dataset.camfollow;camEdit();if(c)touch();renderPanel();apply()});
+$('panel').addEventListener('click',e=>{const b=e.target.closest('[data-camfollow]');if(!b||!P)return;const c=camCur(),o_=c||CAMD;o_.follow=+b.dataset.camfollow;if(o_.follow&&!camObjs(sc()).some(x=>x.id===o_.target))o_.target=camDefTarget();camEdit();if(c)touch();renderPanel();apply()});
 $('panel').addEventListener('click',e=>{const el=e.target.closest('[data-camt],[data-cams],[data-camadd],[data-camnew],[data-camsel],[data-camdel],[data-camfx],[data-camgo],[data-camsave]');if(!el||!P)return;const d=el.dataset,c=camCur(),o=c||CAMD;
  if(d.camt!==undefined||d.cams!==undefined){if(d.camt!==undefined)o.target=d.camt;else if(d.cams==='free'){if(o.shot!=='free')camFreeze(o)}else o.shot=d.cams;camEdit();if(c){touch();renderTL();camPeek(c)}renderPanel();return}
  if(d.camadd!==undefined)return addCam();
