@@ -1531,7 +1531,9 @@ function diversify(scenes, c, K, learn) {
     else if (ep % 3 === 2) scenes.splice(h, 1);                      // vào thẳng bài
   }
   const key = s => fold(String(s || '').replace(/\.(png|jpe?g|webp|gif)$/i, '').replace(/[。．.!?！？]/g, ''));
-  const pics = c.review.vocab.map(v => ({ v, m: (learn.images || []).find(m => [key(v.t), key(v.tr)].includes(key(m.name))) })).filter(x => x.m);
+  const words = [], walk = o => { if (!o || typeof o !== 'object') return; if (typeof o.t === 'string' && o.t && o.tr) words.push(o); Object.values(o).forEach(walk); };
+  walk(c);
+  const pics = words.map(v => ({ v, m: (learn.images || []).find(m => [key(v.t), key(v.tr)].includes(key(m.name))) })).filter(x => x.m);
   for (const s of scenes) {
     const items = [];
     for (const it of s.tracks.flatMap(t => t.items).filter(x => x.type === 'tts').sort((a, b) => a.start - b.start)) {
