@@ -105,7 +105,7 @@ export const BLOCK = {
   minDx: 1.1, minDist: 1.3,                      // 2 người luôn cách nhau ít nhất từng ấy (ngang / thực), kể cả spacing "sát"
   maxX: 3.6, zMin: -1.6, zMax: 1.6,              // giữ trong khung cảnh trung
   clear: { close: 1.5, xclose: 1.8 },            // người khác phải đứng ngoài khoảng ngang này quanh người đang được quay cận
-  faceMin: 25, faceMax: 55, inward: 35           // góc nghiêng khi nhìn người khác (vẫn thấy mặt), góc "vào trong / ra ngoài"
+  faceMin: 20, faceMax: 45, inward: 30           // góc nghiêng khi nhìn người khác (vẫn thấy mặt), góc "vào trong / ra ngoài"
 };
 const SLOT = { traixa: -2, trai: -1, giua: 0, phai: 1, phaixa: 2 };
 const kf = v => fold(v).replace(/[^a-z]/g, '');
@@ -149,12 +149,15 @@ export function resolveBlocking(items, camReq = [], B = BLOCK) {
   const bad = [], srt = items.map((it, i) => ({ it, i })).sort((p, q) => p.it.x - q.it.x || p.i - q.i).map(p => p.it);
   if (srt.length > 1) {
     const mean = srt.reduce((t, i) => t + i.x, 0) / srt.length, lim = 2 * B.maxX, sum = a => a.reduce((t, v) => t + v, 0);
-    const G = srt.slice(1).map((b, k) => { const a = srt[k], hard = need(a, b), soft = Math.max(hard, clr.get(a) || 0, clr.get(b) || 0); return { a, b, hard, soft, d: b.x - a.x }; });
+    const fg = (t, o) => (clr.get(t) || 0) * (1 + .5 * Math.max(0, o.z - t.z));   // người đứng gần máy hơn người được quay trông to + bị đẩy ra mép → chừa rộng hơn
+    const G = srt.slice(1).map((b, k) => { const a = srt[k], hard = need(a, b), soft = Math.max(hard, fg(a, b), fg(b, a)); return { a, b, hard, soft, d: b.x - a.x }; });
     let gaps = G.map(g => Math.max(g.d, g.soft));
     if (sum(gaps) > lim) gaps = G.map(g => g.soft);
     if (sum(gaps) > lim) gaps = G.map(g => g.hard);
-    const span = sum(gaps); let x = clampN(mean - span / 2, -B.maxX, B.maxX - span);
-    srt[0].x = x; G.forEach((g, k) => { x += gaps[k]; g.b.x = x; });
+    const span = sum(gaps), orig = srt.map(i => i.x), rel = [0]; gaps.forEach(g => rel.push(rel[rel.length - 1] + g));
+    const piv = orig.reduce((bi, v, k) => (Math.abs(v - mean) < Math.abs(orig[bi] - mean) ? k : bi), 0);   // neo quanh người ở giữa nhóm để tâm điểm không bị lệch
+    const x0 = clampN(orig[piv] - rel[piv], -B.maxX, B.maxX - span);
+    srt.forEach((it, k) => { it.x = x0 + rel[k]; });
     G.forEach((g, k) => {
       if (gaps[k] < g.hard - .05) bad.push(g.a.c.nm + ' và ' + g.b.c.nm + ' vẫn đứng quá gần (cảnh quá đông)');
       else if (gaps[k] < g.soft - .05) bad.push('cận mặt ' + ((clr.get(g.a) || 0) >= (clr.get(g.b) || 0) ? g.a : g.b).c.nm + ' có người lọt vào khung (cảnh quá đông)');
@@ -380,8 +383,8 @@ QUY TẮC
    : 'chỉ khi câu thoại cần động tác rõ nghĩa (vẫy tay, chỉ tay, gật / lắc đầu, cúi chào…) và có clip gần nghĩa trong DANH SÁCH CLIP; tối đa 1–2 lần mỗi cảnh. Không có thì bỏ.'}
 9) DÀN CẢNH (BLOCKING). Trước khi viết thoại một cảnh, TỰ PHÂN TÍCH: ai là tâm điểm, ai đối đầu ai, ai phải thấy mặt ai, ai chỉ đứng nghe. Ghi 1–2 câu vào "blocking" (vd "A tâm điểm đứng giữa; B đối đầu bên phải, gần máy hơn; C chỉ nghe nên đứng xa bên trái"). Rồi mỗi người trong "stage" là MỘT đối tượng {"ref","slot","depth","face","clip"}:
    • slot (vị trí ngang): "trái xa" | "trái" | "giữa" | "phải" | "phải xa". Hai phe đối đầu đứng hai bên; người được nhắc tới / bị hỏi đứng giữa. Mỗi người một ô riêng.
-   • depth (xa / gần máy): "xa" | "vừa" | "gần". Người đứng cạnh nhau theo chiều ngang thì cho khác depth; TUYỆT ĐỐI không để ai đứng ngay phía trước mặt người khác (che mặt khi quay cận).
-   • face (hướng nhìn): "máy" (mặc định) | ref của người họ đang nhìn (nghiêng tối đa ~55°, vẫn thấy mặt) | "vào trong" | "ra ngoài" (chỉ khi truyện có lý do). Không quay lưng.
+   • depth (xa / gần máy): "xa" | "vừa" | "gần". Người đứng cạnh nhau theo chiều ngang thì cho khác depth; TUYỆT ĐỐI không để ai đứng ngay phía trước mặt người khác (che mặt khi quay cận). "gần" chỉ dành cho tâm điểm của cảnh; người phụ KHÔNG đứng gần máy hơn người chính (sẽ thành mảng lớn sát mép khung).
+   • face (hướng nhìn): "máy" (mặc định) | ref của người họ đang nhìn (nghiêng tối đa ~45°, vẫn thấy mặt) | "vào trong" | "ra ngoài" (chỉ khi truyện có lý do). Không quay lưng.
    • clip (TÙY CHỌN): tư thế / việc họ làm suốt cảnh (khoanh tay, ngồi, nhìn xa, ôm gối…) — id trong DANH SÁCH CLIP${creative ? ' hoặc id trong "customActions"' : ''}; không có thì bỏ.
    Cả cảnh ghi "spacing": "vừa" (mặc định) | "xa" (xa cách, cãi nhau, đối đầu) | "sát" (CHỈ khi ôm, thì thầm, ghì nhau…). Mặc định đừng đứng sát nhau: tránh đè nhau và tránh lọt vào khung hình của người đang được quay cận. Người không dính đến cú quay cận thì đứng cách xa theo chiều ngang. Cùng địa điểm giữ nguyên chỗ đứng giữa các cảnh; chỉ đổi khi truyện có lý do (bước vào, bỏ đi, tiến lại gần).
 10) GIỌNG: mỗi vai trong "cast" có "voice" = đúng một trong "nữ", "nam", "bé gái", "bé trai", "bà", "ông", theo tuổi và giới của VAI trong truyện.
