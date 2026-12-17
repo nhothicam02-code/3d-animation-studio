@@ -195,7 +195,7 @@ export function filterClips(anims, q) {
 }
 
 /* ---------- PROMPT ----------
-   Bố cục: VAI TRÒ → Ý TƯỞNG → LUẬT CHUNG → 1 Chuyển thể · 2 Phân vai · 3 Dàn cảnh & clip · 4 Camera · 5 Biểu cảm · 6 Nền / hiệu ứng / âm thanh
+   Bố cục: VAI TRÒ → Ý TƯỞNG → LUẬT CHUNG → 1 Chuyển thể (+1b nhịp thoại · 1c logic dựng truyện) · 2 Phân vai · 3 Dàn cảnh & clip · 4 Camera · 5 Biểu cảm · 6 Nền / hiệu ứng / âm thanh
            → (chế độ phim) cấu trúc phim → MẪU JSON → DANH SÁCH tài nguyên thư viện.
    AI chỉ CHỌN tài nguyên có sẵn trong thư viện; KHÔNG tự tạo hành động / clip / biểu cảm mới. */
 
@@ -223,6 +223,26 @@ const ADAPT_RULE = `1) CHUYỂN THỂ — bạn là BIÊN KỊCH chuyển thể 
   • BỔ SUNG PHẦN KHUẤT: truyện nói kết quả mà thiếu quá trình thì sáng tạo quá trình — cuộc trò chuyện dẫn tới quyết định, lý do ẩn sau hành động, suy nghĩ nhân vật, chuyện xảy ra ngoài khung hình, phản ứng người xung quanh. Chi tiết thêm phải khớp nhân vật, bối cảnh, không mâu thuẫn và không đổi kết cục truyện gốc; mọi diễn biến phải có nguyên nhân – kết quả rõ ràng.
   • MẬT ĐỘ THOẠI: mỗi cảnh có 2–4 câu thoại / lời kể trở lên (cảnh nhiều thông tin thì nhiều hơn); mỗi câu mang thông tin, cảm xúc hoặc đẩy mâu thuẫn (khoảng 8–25 từ, kể chuyện được dài hơn); mỗi nhân vật nói giọng riêng. Cảnh ≥ 8 giây không có lời nào là KHÔNG ĐẠT. Khoảng lặng chỉ ≤ 2–3 giây ở khoảnh khắc cảm xúc then chốt, gắn với nét mặt / hành động có nghĩa; cấm cảnh chỉ lia máy qua lại mà không ai nói và không có chuyện gì xảy ra.
   • KIỂM TRA NHƯ NGƯỜI CHƯA ĐỌC TRUYỆN: mỗi cảnh trả lời được ai đang ở đâu, muốn gì, vừa xảy ra chuyện gì, vì sao cảnh này nằm ở đây — ghi câu trả lời vào "note".
+`;
+
+/* 1b · LOGIC KỊCH BẢN — rút từ lời thoại một tập phim hoạt hình gia đình hài ấm áp (~190 lượt thoại, trung bình ~14 từ / lượt).
+   Phụ đề mẫu là phụ đề tự động nên chỉ lấy CẤU TRÚC và NHỊP, không lấy tên, tình tiết hay nhân vật. */
+const DIALOGUE_STYLE = `1b) NHỊP THOẠI & GIỌNG NHÂN VẬT (kiểu phim hoạt hình gia đình hài ấm áp):
+  • Lượt thoại ngắn, qua lại nhanh: trung bình ~14 từ; phần lớn 7–30 từ; chỉ khoảng 1/5 là câu rất ngắn (≤ 6 từ). Không ai độc thoại quá ~30 từ trừ người kể; người kia đáp ngay.
+  • Mở lượt bằng tiếng phản ứng ngắn khi hợp cảm xúc (\"Hả?\", \"Hử?\", \"Trời ơi\", \"Ừm\") rồi mới vào ý; gọi nhau bằng xưng hô thân mật ở đầu câu (ba ơi, mẹ ơi, ông xã, bà xã, tên riêng).
+  • Thông tin cho người xem được đưa qua CÂU HỎI NGÂY THƠ hoặc cãi cọ nhỏ (\"X là cái gì vậy?\" → \"Bạn không biết X hả?\"), không qua đoạn giải thích dài.
+  • Phân vai bằng giọng: trẻ con thẳng thừng, hay nhận xét và châm ngòi; người mẹ / người thực tế nói ngắn, mỉa nhẹ, đáp lạnh (\"Có ai nói gì đâu chứ\"); người hay làm lố nói nhiều, giải thích, xin lỗi; vai phụ (bạn bè, bác sĩ, bản tin) chỉ mang thông tin hoặc một phép so sánh.
+`;
+
+/* Chỉ dùng ở chế độ PHIM HOÀN CHỈNH. Ý TƯỞNG của người dùng luôn được ưu tiên: dùng các mẫu dưới đây để DỰNG, không để thay cốt truyện. */
+const STORY_LOGIC = `1c) LOGIC DỰNG TRUYỆN (kiểu tập phim gia đình hài ấm áp) — áp dụng cho cấu trúc, KHÔNG sao chép tình tiết / nhân vật của phim mẫu; Ý TƯỞNG của người dùng luôn ưu tiên:
+  • MỞ ĐẦU: một tình huống phóng đại, gọn, có thể kể theo một khung thể loại khác (bản tin, quảng cáo…), kết bằng một câu hạ nhịp; sau đó cầu nối đời thường (một vết băng trên tay, một câu hỏi của bạn) đưa sang chuyện chính.
+  • ĐỘNG CƠ NHỎ, RỦI RO GẦN GŨI: một người MUỐN một điều cụ thể (đi chơi, mua gì đó) → người kia từ chối vì bận / ngại → người muốn dùng \"đòn bẩy\" hài (đe sẽ tiết lộ bí mật nhỏ) → người kia nhượng bộ.
+  • GAG CHẠY: một chi tiết hài được nhắc ít nhất 3 lần — gieo (làm đòn bẩy), lặp lại (làm giải thưởng / mồi nhử lúc căng thẳng), rồi nhắc lại lúc cảm động với nghĩa khác. Ghi vào \"foreshadow\" / \"payoff\".
+  • VÒNG LẶP \"CỐ QUÁ → HỎNG → BỊ MẮNG → XIN LỖI\": một nhân vật cố gây ấn tượng (bắt chước người khác, làm lãng mạn, tỏ ra giỏi) → thất bại hài hình thể do chính mình (nhầm đồ, vấp, đồ vật hỏng) → người kia đáp ngắn, lạnh → trẻ con / người ngoài bình luận → lặp 3–4 lần, mỗi lần to hơn một nấc, rồi một cảnh xin lỗi làm nhịp lắng xuống.
+  • SỰ CỐ BẤT NGỜ GIỮA CHUYẾN ĐI (kẹt, dừng, lạc…) đẩy nhân vật vào tình huống không thể diễn tiếp; họ phản ứng bằng cách LỐ HƠN thường lệ (đề xuất trò chơi, đùa dai) — đó là dấu hiệu gài cho cú đảo nghĩa.
+  • ĐẢO NGHĨA CÓ GÀI: hành vi lố / quá vui lúc đầu hóa ra che giấu một nỗi sợ hoặc điều khó nói vì thương người thân (không dùng \"chỉ là giấc mơ\"); gài ít nhất 2 dấu hiệu từ trước, rồi để một sự kiện (ngất, bị hỏi dồn, bác sĩ nói) làm lộ ra, người kia nhìn lại và hiểu.
+  • KẾT ẤM, KHÔNG GIẢNG ĐẠO: người kia phản ứng bằng một câu mắng yêu (\"Anh đúng là đồ ngốc\") và một cử chỉ nhỏ đã được gài từ đầu (nắm tay); một nhân vật phụ / trẻ con khép cảnh bằng câu thoại duyên hoặc hài. Thông điệp nằm ở hành động, không ở lời kể.
 `;
 
 /* 2 · PHÂN VAI */
@@ -310,7 +330,7 @@ ${first}
 - "ref" là nhãn ngắn do bạn đặt (A, B, C…) nối nhân vật với hành động, camera, thoại, biểu cảm trong CÙNG một cảnh.
 - Thời gian (start, dur) tính bằng giây, bắt đầu từ 0 trong từng cảnh.
 
-${ADAPT_RULE + CAST_RULE}${STAGE_RULE}${CAMERA_RULE}${hasEx ? EXPR_RULE + '\n' : ''}${WORLD_RULE(lang)}${sfx ? SOUND_RULE : ''}${shots.length && shots.length < 3 ? '\n   • CỠ CẢNH NGƯỜI DÙNG CHỌN (ưu tiên hơn mọi luật trên): "shot" CHỈ được là ' + shots.join(' hoặc ') + '.' : ''}
+${ADAPT_RULE + DIALOGUE_STYLE + (film ? STORY_LOGIC : '') + CAST_RULE}${STAGE_RULE}${CAMERA_RULE}${hasEx ? EXPR_RULE + '\n' : ''}${WORLD_RULE(lang)}${sfx ? SOUND_RULE : ''}${shots.length && shots.length < 3 ? '\n   • CỠ CẢNH NGƯỜI DÙNG CHỌN (ưu tiên hơn mọi luật trên): "shot" CHỈ được là ' + shots.join(' hoặc ') + '.' : ''}
 ${PEAK_RULE}
 
 TỰ KIỂM TRA TRƯỚC KHI TRẢ LỜI: (1) mọi sự kiện của Ý TƯỞNG đều đã có trong phim? (2) mỗi cảnh có thoại / lời kể, không có cảnh câm lia máy? (3) camera đúng người nói, đầu cảnh / đổi địa điểm có khối wide, đoạn thoại dài có cắt close và khung phản ứng? (4) cao trào đủ 4 nhịp? (5) mọi id đều lấy đúng từ DANH SÁCH? Thiếu mục nào thì sửa rồi mới trả.
