@@ -2,7 +2,7 @@
  "id": "ncapsd873",
  "name": "tớ thích cậu nhưng cậu không thích tớ",
  "created": 1797601756287,
- "updated": 1797607153432,
+ "updated": 1797619446851,
  "scenes": [
   {
    "id": "r2dp40874",
@@ -88,7 +88,7 @@
        "fxi": 1,
        "tin": 0,
        "tout": 0,
-       "dur": 1.57
+       "dur": 1.5667
       },
       {
        "id": "2zk8m0r46",
@@ -231,7 +231,7 @@
    ],
    "lights": [
     {
-     "id": "0eynxfkbd",
+     "id": "mvaop2pzs",
      "name": "Điểm 1",
      "lt": "point",
      "on": true,
@@ -249,7 +249,7 @@
      "y": 3
     },
     {
-     "id": "257t9fws3",
+     "id": "oqzmrspzs",
      "name": "Bán cầu 1",
      "lt": "hemi",
      "on": true,
@@ -263,12 +263,12 @@
      "rz": 0,
      "distance": 0,
      "decay": 2,
-     "intensity": 0.8,
+     "intensity": 2,
      "color2": "#666070",
      "y": 3
     },
     {
-     "id": "8ciczkak4",
+     "id": "djzbcwpzs",
      "name": "Môi trường 1",
      "lt": "amb",
      "on": true,
@@ -334,21 +334,21 @@
        "id": "77b9udcsl",
        "clip": "dung-tho-tay-tha",
        "start": 0,
-       "dur": 3.93334,
+       "dur": 3.9333,
        "loop": true
       },
       {
        "id": "lj0a4hcsl",
        "clip": "noi-chuyen-soi-noi",
        "start": 2.2,
-       "dur": 1.7333333333333334,
+       "dur": 1.7333,
        "loop": true
       },
       {
        "id": "cdjni8csl",
        "clip": "nhun-nguoi-va-tho-mxod2ses",
-       "start": 0.26667,
-       "dur": 2.299996666666667,
+       "start": 0.26666666666666666,
+       "dur": 2.3,
        "loop": false
       }
      ],
@@ -391,12 +391,12 @@
        "fxi": 1,
        "tin": 0,
        "tout": 0,
-       "dur": 0.03667
+       "dur": 0.03333333333333333
       },
       {
        "id": "23ewlqcsl",
        "type": "cam",
-       "start": 0.06667,
+       "start": 0.06666666666666667,
        "follow": 0,
        "fsm": 0.4,
        "target": "sjaioocsl",
@@ -424,12 +424,12 @@
        "fxi": 1,
        "tin": 0,
        "tout": 0,
-       "dur": 0.73
+       "dur": 0.7333
       },
       {
        "id": "vgbt4ccsl",
        "type": "cam",
-       "start": 0.83334,
+       "start": 0.8333333333333334,
        "follow": 0,
        "fsm": 0.4,
        "target": "sjaioocsl",
@@ -457,7 +457,7 @@
        "fxi": 1,
        "tin": 0,
        "tout": 0,
-       "dur": 0.7333266666666667
+       "dur": 0.7333
       },
       {
        "id": "6uajmsg2m",
@@ -490,12 +490,12 @@
        "fxi": 1,
        "tin": 0,
        "tout": 0,
-       "dur": 1.0000066666666665
+       "dur": 1
       },
       {
        "id": "5syficcsl",
        "type": "cam",
-       "start": 2.56667,
+       "start": 2.566666666666667,
        "follow": 0,
        "fsm": 0.4,
        "target": "sjaioocsl",
@@ -523,7 +523,7 @@
        "fxi": 1,
        "tin": 0,
        "tout": 0,
-       "dur": 1.3666666666666671
+       "dur": 1.3667
       }
      ]
     },
@@ -533,7 +533,7 @@
       {
        "id": "e1fyrxcsl",
        "type": "expr",
-       "start": 0.06667,
+       "start": 0.06666666666666667,
        "ch": "sjaioocsl",
        "expr": "ex-mxe4ty23528",
        "amt": 1,
@@ -541,7 +541,7 @@
        "rest": 0,
        "mamp": 0.5,
        "blink": false,
-       "dur": 3.87,
+       "dur": 3.8667,
        "tblink": false
       }
      ]
@@ -581,7 +581,7 @@
        "type": "aud",
        "start": 0,
        "vol": 0.02,
-       "dur": 3.93334,
+       "dur": 3.9333,
        "url": "",
        "media": "lib:silent-partner-spring-in-my-step-mxqay1addap",
        "name": "Silent Partner   Spring In My Step",
@@ -592,7 +592,7 @@
    ],
    "lights": [
     {
-     "id": "2b4c51csl",
+     "id": "hy059hpzs",
      "name": "Điểm 1",
      "lt": "point",
      "on": true,
@@ -610,7 +610,7 @@
      "y": 3
     },
     {
-     "id": "si8xlvcsl",
+     "id": "t1moxvpzs",
      "name": "Bán cầu 1",
      "lt": "hemi",
      "on": true,
@@ -624,12 +624,12 @@
      "rz": 0,
      "distance": 0,
      "decay": 2,
-     "intensity": 0.8,
+     "intensity": 2,
      "color2": "#666070",
      "y": 3
     },
     {
-     "id": "v0tj29csl",
+     "id": "rv3i00pzs",
      "name": "Môi trường 1",
      "lt": "amb",
      "on": true,
@@ -660,6 +660,7590 @@
     "isCam": true
    },
    "bgm": "lib:lop-hoc-anime-ngap-nang-ban-mai-mx916isyan6"
+  },
+  {
+   "id": "g2n2elqax",
+   "name": "Cảnh 1 (phần 2) (phần 2) (bản sao)",
+   "duration": 2.033333333333333,
+   "bg": "#171923",
+   "cam": null,
+   "chars": [
+    {
+     "id": "un098rsx2",
+     "file": "Nu_sinh_Nhat.character.json",
+     "name": "Nana",
+     "custom": {
+      "id": "nana-mxt71osk",
+      "dataPath": "characters/custom/nana-mxt71osk.json",
+      "name": "Nana"
+     },
+     "x": 0,
+     "z": 0,
+     "rot": -163.4,
+     "scale": 1,
+     "opacity": 1,
+     "y": 0,
+     "rx": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "clips": [
+      {
+       "id": "ne7l8neeb",
+       "clip": "noi-chuyen-nhe-nhang",
+       "start": 0,
+       "dur": 1.9,
+       "loop": true,
+       "off": 1.0666666666666667
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "tracks": [
+    {
+     "id": "6flbbescw",
+     "items": [
+      {
+       "id": "e4w7dhscw",
+       "type": "cam",
+       "start": 0,
+       "follow": 1,
+       "fsm": 0.4,
+       "target": "un098rsx2",
+       "shot": "free",
+       "fp": [
+        -0.55313,
+        1.69326,
+        -1.47856
+       ],
+       "fa": [
+        0,
+        1.62444,
+        -0.06435
+       ],
+       "ffov": 35,
+       "yaw": 0,
+       "hgt": 0,
+       "pit": 0,
+       "rol": 0,
+       "pin": 0,
+       "fov": 35,
+       "mv": "none",
+       "mva": 1,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "dur": 1.9
+      }
+     ]
+    },
+    {
+     "id": "bkds9v03x",
+     "items": [
+      {
+       "id": "bwk97403x",
+       "type": "tts",
+       "start": 0,
+       "text": "Dỡn hả bà",
+       "lang": "vi",
+       "voice": "",
+       "ch": "un098rsx2",
+       "rate": 1.2,
+       "pitch": 1,
+       "vol": 1,
+       "dur": 1.9,
+       "media": "bjfaq5pnb",
+       "off": 0,
+       "baked": {
+        "rate": 1.2,
+        "pitch": 1,
+        "eng": "edge",
+        "text": "Dỡn hả bà",
+        "voice": "edge:vi-VN-HoaiMyNeural"
+       }
+      }
+     ]
+    },
+    {
+     "id": "bvujb6lmm",
+     "items": [
+      {
+       "id": "xxuymwlml",
+       "type": "expr",
+       "start": 0,
+       "ch": "un098rsx2",
+       "expr": "ex-mxe4u7uojlm",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2.0333
+      }
+     ]
+    },
+    {
+     "id": "vh24ejwka",
+     "items": [
+      {
+       "id": "fdpn0bwka",
+       "type": "aud",
+       "start": 0,
+       "vol": 0.02,
+       "dur": 2.0333,
+       "url": "",
+       "media": "lib:silent-partner-spring-in-my-step-mxqay1addap",
+       "name": "Silent Partner   Spring In My Step"
+      }
+     ]
+    }
+   ],
+   "lights": [
+    {
+     "id": "e6auq5pzs",
+     "name": "Điểm 1",
+     "lt": "point",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": -1.2,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 4,
+     "decay": 2,
+     "intensity": 14,
+     "y": 3
+    },
+    {
+     "id": "7r42vkpzs",
+     "name": "Bán cầu 1",
+     "lt": "hemi",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": 0,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 3.35,
+     "color2": "#666070",
+     "y": 3
+    },
+    {
+     "id": "shhixhpzs",
+     "name": "Môi trường 1",
+     "lt": "amb",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": 0,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 0.8,
+     "y": 3
+    }
+   ],
+   "bgt": "pano",
+   "bg2": "#5b3fa8",
+   "bga": 135,
+   "bgfit": "cover",
+   "bgz": 100,
+   "bgx": 0,
+   "bgy": 0,
+   "camk": {
+    "id": "tnkw2g8d3",
+    "name": "Camera",
+    "isCam": true
+   },
+   "bgm": "lib:lop-hoc-anime-ngap-nang-ban-mai-mx916isyan6"
+  },
+  {
+   "id": "c3lf6m4in",
+   "name": "Cảnh 1 (phần 2) (phần 2) (bản sao) (phần 2)",
+   "duration": 2.7,
+   "bg": "#171923",
+   "cam": null,
+   "chars": [
+    {
+     "id": "g8ad2p4in",
+     "file": "Nu_sinh_Nhat.character.json",
+     "name": "Maria",
+     "custom": {
+      "id": "maria-mxsqqhqo",
+      "dataPath": "characters/custom/maria-mxsqqhqo.json",
+      "name": "Maria"
+     },
+     "x": 0,
+     "z": 0,
+     "rot": 0,
+     "scale": 1,
+     "opacity": 1,
+     "y": 0,
+     "rx": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "clips": [
+      {
+       "id": "oa6jeb4in",
+       "clip": "nghe-gat-dau",
+       "start": 0,
+       "dur": 2.6667,
+       "loop": true
+      },
+      {
+       "id": "4m2l0zyoz",
+       "clip": "lac-au-mxh0pgyb",
+       "start": 0,
+       "dur": 0.6,
+       "loop": false
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "tracks": [
+    {
+     "id": "gdw1ig4io",
+     "items": [
+      {
+       "id": "eq2eku4io",
+       "type": "cam",
+       "start": 0,
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "g8ad2p4in",
+       "shot": "free",
+       "fp": [
+        -0.92033,
+        1.96464,
+        0.509
+       ],
+       "fa": [
+        -0.03367,
+        1.70031,
+        -0.04778
+       ],
+       "ffov": 35,
+       "yaw": 0,
+       "hgt": 0,
+       "pit": 0,
+       "rol": 0,
+       "pin": 0,
+       "fov": 35,
+       "mv": "none",
+       "mva": 0.2,
+       "fxk": "none",
+       "fxi": 0.45,
+       "tin": 0,
+       "tout": 0,
+       "dur": 0.6667
+      },
+      {
+       "id": "h9k79aoux",
+       "type": "cam",
+       "start": 0.6666666666666666,
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "g8ad2p4in",
+       "shot": "free",
+       "fp": [
+        -0.03368,
+        1.67223,
+        1.03169
+       ],
+       "fa": [
+        -0.03367,
+        1.70031,
+        -0.04778
+       ],
+       "ffov": 35,
+       "yaw": 0,
+       "hgt": 0,
+       "pit": 0,
+       "rol": 0,
+       "pin": 0,
+       "fov": 35,
+       "mv": "push",
+       "mva": 0.2,
+       "fxk": "none",
+       "fxi": 0.45,
+       "tin": 0,
+       "tout": 0,
+       "dur": 2.0333
+      }
+     ]
+    },
+    {
+     "id": "ho58sf4v4",
+     "items": [
+      {
+       "id": "w8na554v4",
+       "type": "expr",
+       "start": 0,
+       "ch": "g8ad2p4in",
+       "expr": "ex-mxe4um5tk1q",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 0.5
+      },
+      {
+       "id": "acz7w3uys",
+       "type": "expr",
+       "start": 0.4666666666666667,
+       "ch": "g8ad2p4in",
+       "expr": "ex-mxe4u2sp5qf",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 1.1
+      },
+      {
+       "id": "vekc7ijsq",
+       "type": "expr",
+       "start": 1.5666666666666667,
+       "ch": "g8ad2p4in",
+       "expr": "ex-mxe4ty23528",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 1.1
+      }
+     ]
+    },
+    {
+     "id": "q05a5ffpf",
+     "items": [
+      {
+       "id": "48jgbtlge",
+       "type": "tts",
+       "start": 0,
+       "text": "Hổng có, tui đang nghiêm túc á bà",
+       "lang": "vi",
+       "voice": "",
+       "ch": "g8ad2p4in",
+       "rate": 1.35,
+       "pitch": 1,
+       "vol": 1,
+       "dur": 2.3333333333333335,
+       "media": "wpf77ycvi",
+       "off": 0,
+       "baked": {
+        "rate": 1.35,
+        "pitch": 1,
+        "eng": "edge",
+        "text": "Hổng có, tui đang nghiêm túc á bà",
+        "voice": "edge:vi-VN-HoaiMyNeural"
+       }
+      }
+     ]
+    },
+    {
+     "id": "s7l1jf71n",
+     "items": [
+      {
+       "id": "twxqb471n",
+       "type": "aud",
+       "start": 0,
+       "vol": 0.02,
+       "dur": 2.67,
+       "url": "",
+       "media": "lib:silent-partner-spring-in-my-step-mxqay1addap",
+       "name": "Silent Partner   Spring In My Step",
+       "off": 2
+      }
+     ]
+    }
+   ],
+   "lights": [
+    {
+     "id": "6rvpqd4in",
+     "name": "Điểm 1",
+     "lt": "point",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": -1.2,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 4,
+     "decay": 2,
+     "intensity": 14,
+     "y": 3
+    },
+    {
+     "id": "o6hl7v4in",
+     "name": "Bán cầu 1",
+     "lt": "hemi",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": 0,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 2,
+     "color2": "#666070",
+     "y": 3
+    },
+    {
+     "id": "4ti0ey4in",
+     "name": "Môi trường 1",
+     "lt": "amb",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": 0,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 0.8,
+     "y": 3
+    }
+   ],
+   "bgt": "pano",
+   "bg2": "#5b3fa8",
+   "bga": 135,
+   "bgfit": "cover",
+   "bgz": 100,
+   "bgx": 0,
+   "bgy": 0,
+   "camk": {
+    "id": "tnkw2g8d3",
+    "name": "Camera",
+    "isCam": true
+   },
+   "bgm": "lib:lop-hoc-anime-ngap-nang-ban-mai-mx916isyan6"
+  },
+  {
+   "id": "kgati5ux1",
+   "name": "Tin vui của Maria (phần 2)",
+   "duration": 3.533333333333333,
+   "bg": "#171923",
+   "cam": null,
+   "chars": [
+    {
+     "id": "z8duvqux1",
+     "file": "Nu_sinh_Nhat.character.json",
+     "name": "Maria",
+     "custom": {
+      "id": "maria-mxsqqhqo",
+      "dataPath": "characters/custom/maria-mxsqqhqo.json",
+      "name": "Maria"
+     },
+     "x": -1.7,
+     "z": 0.8,
+     "y": 0,
+     "rot": 45,
+     "scale": 1,
+     "opacity": 1,
+     "rx": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "clips": [
+      {
+       "id": "v5vnqeux1",
+       "clip": "noi-chuyen-soi-noi",
+       "start": 0.13333333333333333,
+       "dur": 3.3667,
+       "loop": false
+      },
+      {
+       "id": "pnccmbux1",
+       "clip": "dung-tho-tay-tha",
+       "start": 2.933333333333333,
+       "dur": 0.5667,
+       "loop": true
+      }
+     ],
+     "kf": {
+      "rot": [
+       {
+        "id": "666pdtux2",
+        "t": 0,
+        "v": [
+         0,
+         45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "hrkwjv425",
+        "t": 0.23854,
+        "v": [
+         0,
+         45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "g29hmd425",
+        "t": 1.0802,
+        "v": [
+         -1.2,
+         45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "6dei7c425",
+        "t": 2.65831,
+        "v": [
+         -0.96,
+         45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "yjm1j2425",
+        "t": 3.49997,
+        "v": [
+         0,
+         45,
+         0
+        ],
+        "e": "ease"
+       }
+      ]
+     }
+    },
+    {
+     "id": "7fmkl5ux1",
+     "file": "Nu_sinh_Nhat.character.json",
+     "name": "Nana",
+     "custom": {
+      "id": "nana-mxt71osk",
+      "dataPath": "characters/custom/nana-mxt71osk.json",
+      "name": "Nana"
+     },
+     "x": 1.7,
+     "z": 0,
+     "y": 0,
+     "rot": -45,
+     "scale": 1,
+     "opacity": 1,
+     "rx": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "clips": [
+      {
+       "id": "o8z2jlux2",
+       "clip": "dung-tho-don-trong-tam",
+       "start": 0,
+       "dur": 3.4,
+       "loop": true
+      }
+     ],
+     "kf": {
+      "rot": [
+       {
+        "id": "9vr1oxux2",
+        "t": 0,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       }
+      ],
+      "pos": [
+       {
+        "id": "f71f0bux2",
+        "t": 0,
+        "v": [
+         1.7,
+         0,
+         0
+        ],
+        "e": "ease"
+       }
+      ]
+     }
+    }
+   ],
+   "props": [],
+   "lights": [
+    {
+     "id": "go6r9yux2",
+     "name": "Điểm 1",
+     "lt": "point",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": -1.2,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 4,
+     "decay": 2,
+     "intensity": 14,
+     "y": 3
+    },
+    {
+     "id": "nb337aux2",
+     "name": "Bán cầu 1",
+     "lt": "hemi",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": 0,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 0.1,
+     "color2": "#666070",
+     "y": 3
+    },
+    {
+     "id": "sjfolpux2",
+     "name": "Môi trường 1",
+     "lt": "amb",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": 0,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 0.8,
+     "y": 3
+    }
+   ],
+   "tracks": [
+    {
+     "id": "krmhqwux2",
+     "items": [
+      {
+       "id": "kz6k9vux2",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "z8duvqux1",
+       "shot": "medium",
+       "fp": null,
+       "fa": null,
+       "ffov": 35,
+       "yaw": 0,
+       "hgt": 0,
+       "pit": 0,
+       "rol": 0,
+       "pin": 0,
+       "fov": 35,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 0,
+       "dur": 0.1333,
+       "hide": [
+        "nqs8c5421"
+       ]
+      },
+      {
+       "id": "mdu4gmux2",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "z8duvqux1",
+       "shot": "close",
+       "fp": null,
+       "fa": null,
+       "ffov": 35,
+       "yaw": 0,
+       "hgt": 0,
+       "pit": 0,
+       "rol": 0,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 0.13333333333333333,
+       "dur": 0.6,
+       "hide": [
+        "nqs8c5421"
+       ]
+      },
+      {
+       "id": "4qjqmz289",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "z8duvqux1",
+       "shot": "free",
+       "fp": [
+        -1.70865,
+        1.82534,
+        2.01155
+       ],
+       "fa": [
+        -1.7652,
+        1.76649,
+        0.77582
+       ],
+       "ffov": 30,
+       "yaw": 0,
+       "hgt": 0,
+       "pit": 0,
+       "rol": 0,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 0.7333333333333333,
+       "dur": 2.7667,
+       "hide": [
+        "nqs8c5421"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "fbwekaux2",
+     "items": [
+      {
+       "id": "huf322ux2",
+       "type": "tts",
+       "text": "Nana ơi, tớ tìm được nơi tu tiên trên núi rồi!",
+       "lang": "vi",
+       "ch": "z8duvqux1",
+       "voice": "edge:vi-VN-HoaiMyNeural",
+       "pitch": 1,
+       "rate": 1.15,
+       "vol": 1,
+       "start": 0.13333333333333333,
+       "dur": 3.3666666666666667,
+       "media": "8meji9nol",
+       "off": 0,
+       "baked": {
+        "rate": 1.15,
+        "pitch": 1,
+        "eng": "edge",
+        "text": "Nana ơi, tớ tìm được nơi tu tiên trên núi rồi!",
+        "voice": "edge:vi-VN-HoaiMyNeural"
+       }
+      }
+     ]
+    },
+    {
+     "id": "lgkxz5ux2",
+     "items": [
+      {
+       "id": "a3uj9iux2",
+       "type": "expr",
+       "ch": "z8duvqux1",
+       "expr": "ex-mxe4u7uojlm",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "start": 0.13333333333333333,
+       "dur": 3.3667
+      }
+     ]
+    },
+    {
+     "id": "91pqznux2",
+     "items": [
+      {
+       "id": "9hopz9ux2",
+       "type": "aud",
+       "media": "stk-amb-birds",
+       "name": "Chim hót (môi trường)",
+       "vol": 0.12,
+       "start": 0,
+       "dur": 3.5,
+       "off": 5.73333,
+       "url": "",
+       "loop": true
+      }
+     ]
+    },
+    {
+     "id": "jghhukux2",
+     "items": [
+      {
+       "id": "puxsnrux2",
+       "type": "aud",
+       "media": "stk-swish",
+       "name": "Vút nhỏ (cử chỉ)",
+       "vol": 0.28,
+       "start": 0.13333333333333333,
+       "dur": 0.35,
+       "off": 0,
+       "url": ""
+      }
+     ]
+    },
+    {
+     "id": "b7m2taux2",
+     "items": [
+      {
+       "id": "kcnz78ux2",
+       "type": "aud",
+       "media": "stk-ding",
+       "name": "Ting vui",
+       "vol": 0.38,
+       "start": 0.2,
+       "dur": 1.1,
+       "off": 0,
+       "url": ""
+      }
+     ]
+    }
+   ],
+   "bgt": "pano",
+   "bgm": "lib:san-hien-quan-ca-phe-giua-dong-que-360-mxr8hiklzmk",
+   "bgfit": "cover",
+   "env": {
+    "preset": "sky",
+    "plock": true,
+    "pzoom": 0.75
+   },
+   "note": "Nana đồng ý đi tu tiên cùng Maria dù còn nghi ngờ | Dàn cảnh: Maria là tâm điểm, đứng bên trái gần máy vì đang khoe tin vui; Nana đứng bên phải xa hơn, nghi ngờ nhìn tờ rơi.",
+   "bg2": "#5b3fa8",
+   "bga": 135,
+   "bgz": 100,
+   "bgx": 0,
+   "bgy": 0,
+   "camk": {
+    "id": "zc9hrv7s5",
+    "name": "Camera",
+    "isCam": true
+   }
+  },
+  {
+   "id": "k9s9ih87b",
+   "name": "Tin vui của Maria (phần 2) (phần 2) (phần 2)",
+   "duration": 4.233333333333333,
+   "bg": "#171923",
+   "cam": null,
+   "chars": [
+    {
+     "id": "w96u9d87b",
+     "file": "Nu_sinh_Nhat.character.json",
+     "name": "Maria",
+     "custom": {
+      "id": "maria-mxsqqhqo",
+      "dataPath": "characters/custom/maria-mxsqqhqo.json",
+      "name": "Maria"
+     },
+     "x": -1.7,
+     "z": 0.8,
+     "y": 0,
+     "rot": 45,
+     "scale": 1,
+     "opacity": 1,
+     "rx": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "clips": [
+      {
+       "id": "6oeo2987b",
+       "clip": "dung-tho-tay-tha",
+       "start": 0,
+       "dur": 4.0667,
+       "loop": true
+      }
+     ],
+     "kf": {
+      "rot": [
+       {
+        "id": "1lju6t87b",
+        "t": 0,
+        "v": [
+         0,
+         45,
+         0
+        ],
+        "e": "ease"
+       }
+      ]
+     }
+    },
+    {
+     "id": "4a55rk87b",
+     "file": "Nu_sinh_Nhat.character.json",
+     "name": "Nana",
+     "custom": {
+      "id": "nana-mxt71osk",
+      "dataPath": "characters/custom/nana-mxt71osk.json",
+      "name": "Nana"
+     },
+     "x": 1.7,
+     "z": 0,
+     "y": 0,
+     "rot": -42.12,
+     "scale": 1,
+     "opacity": 1,
+     "rx": -0.96,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "clips": [
+      {
+       "id": "7qcurj87b",
+       "clip": "nhun-nguoi-va-tho-mxod2ses",
+       "start": 0,
+       "dur": 3.2667,
+       "loop": false
+      },
+      {
+       "id": "co3mzi87b",
+       "clip": "dung-tho-don-trong-tam",
+       "start": 3.1666666666666665,
+       "dur": 1.0333,
+       "loop": true
+      }
+     ],
+     "kf": {
+      "rot": [
+       {
+        "id": "pbbnxq87b",
+        "t": 0,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "fhprs2425",
+        "t": 0.075,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "xv4ock425",
+        "t": 1.21688,
+        "v": [
+         -1.2,
+         -41.4,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "qybekl425",
+        "t": 3.05816,
+        "v": [
+         -0.96,
+         -42.12,
+         0
+        ],
+        "e": "ease"
+       }
+      ],
+      "pos": [
+       {
+        "id": "luacsc87b",
+        "t": 0,
+        "v": [
+         1.7,
+         0,
+         0
+        ],
+        "e": "ease"
+       }
+      ]
+     }
+    }
+   ],
+   "props": [],
+   "lights": [
+    {
+     "id": "n7l9t787b",
+     "name": "Điểm 1",
+     "lt": "point",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": -1.2,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 4,
+     "decay": 2,
+     "intensity": 14,
+     "y": 3
+    },
+    {
+     "id": "cjiop487b",
+     "name": "Bán cầu 1",
+     "lt": "hemi",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": 0,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 2.2,
+     "color2": "#666070",
+     "y": 3
+    },
+    {
+     "id": "qpufiz87b",
+     "name": "Môi trường 1",
+     "lt": "amb",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": 0,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 0.8,
+     "y": 3
+    }
+   ],
+   "tracks": [
+    {
+     "id": "w9o5ml87b",
+     "items": [
+      {
+       "id": "5uo9qz87b",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "4a55rk87b",
+       "shot": "free",
+       "fp": [
+        1.38356,
+        2.06582,
+        1.56692
+       ],
+       "fa": [
+        1.74201,
+        1.73295,
+        -0.01835
+       ],
+       "ffov": 30,
+       "yaw": -52,
+       "hgt": 0,
+       "pit": 0,
+       "rol": 0,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 0,
+       "dur": 1.6333,
+       "hide": [
+        "ha31nt421"
+       ]
+      },
+      {
+       "id": "n4b2zb7y9",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "4a55rk87b",
+       "shot": "free",
+       "fp": [
+        0.53556,
+        1.69485,
+        1.03685
+       ],
+       "fa": [
+        1.74201,
+        1.73295,
+        -0.01835
+       ],
+       "ffov": 30,
+       "yaw": -52,
+       "hgt": 0,
+       "pit": 0,
+       "rol": 0,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 1.6333333333333333,
+       "dur": 2.5667,
+       "hide": [
+        "ha31nt421"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dw5fma87b",
+     "items": [
+      {
+       "id": "tbzi7w87b",
+       "type": "tts",
+       "text": "Tu tiên á? Maria, cậu nói thật hay đùa vậy?",
+       "lang": "vi",
+       "ch": "4a55rk87b",
+       "voice": "edge:vi-VN-HoaiMyNeural",
+       "pitch": 1.12,
+       "rate": 1.15,
+       "vol": 1,
+       "start": 0,
+       "dur": 4.2,
+       "media": "2iftyuogr",
+       "off": 0.06667,
+       "baked": {
+        "rate": 1.15,
+        "pitch": 1.12,
+        "eng": "edge",
+        "text": "Tu tiên á? Maria, cậu nói thật hay đùa vậy?",
+        "voice": "edge:vi-VN-HoaiMyNeural"
+       }
+      }
+     ]
+    },
+    {
+     "id": "2mt0oz87b",
+     "items": [
+      {
+       "id": "na0f8d87b",
+       "type": "expr",
+       "ch": "4a55rk87b",
+       "expr": "ex-mxe4tsyrgpq",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "start": 0,
+       "dur": 0.6333
+      },
+      {
+       "id": "jc5cu4rvl",
+       "type": "expr",
+       "ch": "4a55rk87b",
+       "expr": "ex-mxe4ty23528",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "start": 0.6333333333333333,
+       "dur": 1
+      },
+      {
+       "id": "giq8fu3zm",
+       "type": "expr",
+       "ch": "4a55rk87b",
+       "expr": "ex-mxe4ty23528",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "start": 1.6333333333333333,
+       "dur": 2.5667
+      }
+     ]
+    },
+    {
+     "id": "nwowem87b",
+     "items": [
+      {
+       "id": "fv980g87b",
+       "type": "aud",
+       "media": "stk-amb-birds",
+       "name": "Chim hót (môi trường)",
+       "vol": 0.12,
+       "start": 0,
+       "dur": 4.2,
+       "off": 9.53333,
+       "url": "",
+       "loop": true
+      }
+     ]
+    },
+    {
+     "id": "3nuy9y87b",
+     "items": [
+      {
+       "id": "kurank87b",
+       "type": "aud",
+       "media": "stk-swish",
+       "name": "Vút nhỏ (cử chỉ)",
+       "vol": 0.28,
+       "start": 0,
+       "dur": 0.2833,
+       "off": 0.06667,
+       "url": ""
+      }
+     ]
+    },
+    {
+     "id": "55wssi87b",
+     "items": [
+      {
+       "id": "ur357n87b",
+       "type": "aud",
+       "media": "stk-doubt",
+       "name": "Hmm nghi ngờ",
+       "vol": 0.38,
+       "start": 0,
+       "dur": 1.1,
+       "off": 0,
+       "url": ""
+      }
+     ]
+    }
+   ],
+   "bgt": "pano",
+   "bgm": "lib:san-hien-quan-ca-phe-giua-dong-que-360-mxr8hiklzmk",
+   "bgfit": "cover",
+   "env": {
+    "preset": "sky",
+    "plock": true,
+    "pzoom": 0.75
+   },
+   "note": "Nana đồng ý đi tu tiên cùng Maria dù còn nghi ngờ | Dàn cảnh: Maria là tâm điểm, đứng bên trái gần máy vì đang khoe tin vui; Nana đứng bên phải xa hơn, nghi ngờ nhìn tờ rơi.",
+   "bg2": "#5b3fa8",
+   "bga": 135,
+   "bgz": 100,
+   "bgx": 0,
+   "bgy": 0,
+   "camk": {
+    "id": "zc9hrv7s5",
+    "name": "Camera",
+    "isCam": true
+   }
+  },
+  {
+   "id": "8wyylc76w",
+   "name": "Tin vui của Maria (phần 2) (phần 2) (phần 2) (phần 2) (phần 2)",
+   "duration": 4.633333333333334,
+   "bg": "#171923",
+   "cam": null,
+   "chars": [
+    {
+     "id": "745pqp76w",
+     "file": "Nu_sinh_Nhat.character.json",
+     "name": "Maria",
+     "custom": {
+      "id": "maria-mxsqqhqo",
+      "dataPath": "characters/custom/maria-mxsqqhqo.json",
+      "name": "Maria"
+     },
+     "x": -1.7,
+     "z": 0.8,
+     "y": 0,
+     "rot": 45,
+     "scale": 1,
+     "opacity": 1,
+     "rx": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "clips": [
+      {
+       "id": "jc1rhi76w",
+       "clip": "gen-oy5wwr41v",
+       "start": 0,
+       "dur": 2.4,
+       "loop": false
+      },
+      {
+       "id": "mqxm7mrfn",
+       "clip": "nhun-nguoi-va-tho-mxod2ses",
+       "start": 2.4,
+       "dur": 2.2333,
+       "loop": false,
+       "off": 2.3666666666666667
+      },
+      {
+       "id": "xwebeh76w",
+       "clip": "dung-tho-tay-tha",
+       "start": 3.2,
+       "dur": 1.4333,
+       "loop": true
+      }
+     ],
+     "kf": {
+      "rot": [
+       {
+        "id": "ysdesa76w",
+        "t": 0,
+        "v": [
+         0,
+         45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "t3xl4k425",
+        "t": 0.45384,
+        "v": [
+         0,
+         45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "yhcsnv425",
+        "t": 0.81939,
+        "v": [
+         -8,
+         45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "ssinyj425",
+        "t": 2.15975,
+        "v": [
+         -8,
+         45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "rsu7z1425",
+        "t": 2.52531,
+        "v": [
+         0,
+         45,
+         0
+        ],
+        "e": "ease"
+       }
+      ]
+     }
+    },
+    {
+     "id": "g9iifx76w",
+     "file": "Nu_sinh_Nhat.character.json",
+     "name": "Nana",
+     "custom": {
+      "id": "nana-mxt71osk",
+      "dataPath": "characters/custom/nana-mxt71osk.json",
+      "name": "Nana"
+     },
+     "x": 1.7,
+     "z": 0,
+     "y": 0,
+     "rot": -45,
+     "scale": 1,
+     "opacity": 1,
+     "rx": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "clips": [
+      {
+       "id": "qijqyj76w",
+       "clip": "dung-tho-don-trong-tam",
+       "start": 0,
+       "dur": 4.5,
+       "loop": true
+      }
+     ],
+     "kf": {
+      "rot": [
+       {
+        "id": "7aw3ht76w",
+        "t": 0,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       }
+      ],
+      "pos": [
+       {
+        "id": "vwlw1m76w",
+        "t": 0,
+        "v": [
+         1.7,
+         0,
+         0
+        ],
+        "e": "ease"
+       }
+      ]
+     }
+    }
+   ],
+   "props": [],
+   "lights": [
+    {
+     "id": "oguiy276w",
+     "name": "Điểm 1",
+     "lt": "point",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": -1.2,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 4,
+     "decay": 2,
+     "intensity": 14,
+     "y": 3
+    },
+    {
+     "id": "6i70rh76w",
+     "name": "Bán cầu 1",
+     "lt": "hemi",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": 0,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 0,
+     "color2": "#666070",
+     "y": 3
+    },
+    {
+     "id": "fh7l7m76w",
+     "name": "Môi trường 1",
+     "lt": "amb",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": 0,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 1.55,
+     "y": 3
+    }
+   ],
+   "tracks": [
+    {
+     "id": "y9ymbq76w",
+     "items": [
+      {
+       "id": "w055l676w",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "745pqp76w",
+       "shot": "free",
+       "fp": [
+        -0.65143,
+        1.68354,
+        1.79353
+       ],
+       "fa": [
+        -1.76608,
+        1.65462,
+        0.67239
+       ],
+       "ffov": 35,
+       "yaw": 0,
+       "hgt": 0.1,
+       "pit": 26,
+       "rol": 0,
+       "pin": 0,
+       "fov": 35,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 0,
+       "dur": 0.8,
+       "hide": []
+      },
+      {
+       "id": "5pquwbxup",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "745pqp76w",
+       "shot": "free",
+       "fp": [
+        -2.31996,
+        1.73999,
+        2.15097
+       ],
+       "fa": [
+        -1.76608,
+        1.65462,
+        0.67239
+       ],
+       "ffov": 35,
+       "yaw": 0,
+       "hgt": 0.1,
+       "pit": 26,
+       "rol": 0,
+       "pin": 0,
+       "fov": 35,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 0.8,
+       "dur": 1.4333,
+       "hide": []
+      },
+      {
+       "id": "q14mx7n19",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "745pqp76w",
+       "shot": "free",
+       "fp": [
+        -1.04421,
+        1.97223,
+        1.42426
+       ],
+       "fa": [
+        -1.83481,
+        1.79826,
+        0.70106
+       ],
+       "ffov": 35,
+       "yaw": 0,
+       "hgt": 0.1,
+       "pit": 26,
+       "rol": 0,
+       "pin": 0,
+       "fov": 35,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 2.2333333333333334,
+       "dur": 2.4,
+       "hide": []
+      }
+     ]
+    },
+    {
+     "id": "n66aor76w",
+     "items": [
+      {
+       "id": "2k6o9376w",
+       "type": "tts",
+       "text": "Thật mà! Đây là tờ rơi, sư phụ hứa ba tháng thành tiên.",
+       "lang": "vi",
+       "ch": "745pqp76w",
+       "voice": "edge:vi-VN-HoaiMyNeural",
+       "pitch": 1,
+       "rate": 1.15,
+       "vol": 1,
+       "start": 0,
+       "dur": 4.633333333333334,
+       "media": "qj45dzp9y",
+       "off": 0.03333,
+       "baked": {
+        "rate": 1.15,
+        "pitch": 1,
+        "eng": "edge",
+        "text": "Thật mà! Đây là tờ rơi, sư phụ hứa ba tháng thành tiên.",
+        "voice": "edge:vi-VN-HoaiMyNeural"
+       }
+      }
+     ]
+    },
+    {
+     "id": "gi9s9t76w",
+     "items": [
+      {
+       "id": "7yittx76w",
+       "type": "expr",
+       "ch": "745pqp76w",
+       "expr": "ex-mxe4u2sp5qf",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "start": 0,
+       "dur": 2.2333
+      },
+      {
+       "id": "v1cdou0ie",
+       "type": "expr",
+       "ch": "745pqp76w",
+       "expr": "ex-mxe4u7uojlm",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "start": 2.2333333333333334,
+       "dur": 2.4
+      }
+     ]
+    },
+    {
+     "id": "ld6znv76w",
+     "items": [
+      {
+       "id": "wdnfw676w",
+       "type": "aud",
+       "media": "stk-amb-birds",
+       "name": "Chim hót (môi trường)",
+       "vol": 0.12,
+       "start": 0,
+       "dur": 4.6333,
+       "off": 13.96666,
+       "url": "",
+       "loop": true
+      }
+     ]
+    },
+    {
+     "id": "roub2x76w",
+     "items": [
+      {
+       "id": "732mrc76w",
+       "type": "aud",
+       "media": "stk-swish",
+       "name": "Vút nhỏ (cử chỉ)",
+       "vol": 0.28,
+       "start": 0,
+       "dur": 0.3167,
+       "off": 0.03333,
+       "url": ""
+      }
+     ]
+    },
+    {
+     "id": "93qv3s76w",
+     "items": [
+      {
+       "id": "pe1b3c76w",
+       "type": "aud",
+       "media": "stk-smug",
+       "name": "Tự mãn",
+       "vol": 0.38,
+       "start": 0.03333333333333333,
+       "dur": 1.1,
+       "off": 0,
+       "url": ""
+      }
+     ]
+    }
+   ],
+   "bgt": "pano",
+   "bgm": "lib:san-hien-quan-ca-phe-giua-dong-que-360-mxr8hiklzmk",
+   "bgfit": "cover",
+   "env": {
+    "preset": "sky",
+    "plock": true,
+    "pzoom": 0.75
+   },
+   "note": "Nana đồng ý đi tu tiên cùng Maria dù còn nghi ngờ | Dàn cảnh: Maria là tâm điểm, đứng bên trái gần máy vì đang khoe tin vui; Nana đứng bên phải xa hơn, nghi ngờ nhìn tờ rơi.",
+   "bg2": "#5b3fa8",
+   "bga": 135,
+   "bgz": 100,
+   "bgx": 0,
+   "bgy": 0,
+   "camk": {
+    "id": "zc9hrv7s5",
+    "name": "Camera",
+    "isCam": true
+   }
+  },
+  {
+   "id": "ortyjpfdm",
+   "name": "Tin vui của Maria (phần 2) (phần 2) (phần 2) (phần 2) (phần 2) (phần 2) (phần 2)",
+   "duration": 3.8,
+   "bg": "#171923",
+   "cam": null,
+   "chars": [
+    {
+     "id": "j9n74afdm",
+     "file": "Nu_sinh_Nhat.character.json",
+     "name": "Maria",
+     "custom": {
+      "id": "maria-mxsqqhqo",
+      "dataPath": "characters/custom/maria-mxsqqhqo.json",
+      "name": "Maria"
+     },
+     "x": -1.7,
+     "z": 0.8,
+     "y": 0,
+     "rot": 45,
+     "scale": 1,
+     "opacity": 1,
+     "rx": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "clips": [
+      {
+       "id": "956uuafdm",
+       "clip": "nhun-nguoi-va-tho-mxod2ses",
+       "start": 0,
+       "dur": 0.6,
+       "loop": false,
+       "off": 2.3666666666666667
+      },
+      {
+       "id": "q9rndmfdm",
+       "clip": "dung-tho-tay-tha",
+       "start": 0,
+       "dur": 3.4333,
+       "loop": true
+      }
+     ],
+     "kf": {
+      "rot": [
+       {
+        "id": "ykjw17fdm",
+        "t": 0,
+        "v": [
+         0,
+         45,
+         0
+        ],
+        "e": "ease"
+       }
+      ]
+     }
+    },
+    {
+     "id": "vi856rfdm",
+     "file": "Nu_sinh_Nhat.character.json",
+     "name": "Nana",
+     "custom": {
+      "id": "nana-mxt71osk",
+      "dataPath": "characters/custom/nana-mxt71osk.json",
+      "name": "Nana"
+     },
+     "x": 1.7,
+     "z": 0,
+     "y": 0,
+     "rot": -45,
+     "scale": 1,
+     "opacity": 1,
+     "rx": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "clips": [
+      {
+       "id": "msjtc7fdm",
+       "clip": "lac-au-mxh0pgyb",
+       "start": 0,
+       "dur": 1.7333,
+       "loop": false
+      },
+      {
+       "id": "h0fxkefdm",
+       "clip": "dung-tho-don-trong-tam",
+       "start": 1.9666666666666666,
+       "dur": 1.8,
+       "loop": true
+      }
+     ],
+     "kf": {
+      "rot": [
+       {
+        "id": "dg8ffnfdm",
+        "t": 0,
+        "v": [
+         0,
+         -45.0301,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "a2evah425",
+        "t": 0.70881,
+        "v": [
+         0,
+         -48,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "haeqm8425",
+        "t": 2.78014,
+        "v": [
+         0,
+         -47.4,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "j1h2gy425",
+        "t": 3.53334,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       }
+      ],
+      "pos": [
+       {
+        "id": "igg9aqfdm",
+        "t": 0,
+        "v": [
+         1.7,
+         0,
+         0
+        ],
+        "e": "ease"
+       }
+      ]
+     }
+    }
+   ],
+   "props": [],
+   "lights": [
+    {
+     "id": "s51yxzfdm",
+     "name": "Điểm 1",
+     "lt": "point",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": -1.2,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 4,
+     "decay": 2,
+     "intensity": 14,
+     "y": 3
+    },
+    {
+     "id": "peo47wfdm",
+     "name": "Bán cầu 1",
+     "lt": "hemi",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": 0,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 0,
+     "color2": "#666070",
+     "y": 3
+    },
+    {
+     "id": "3pr22tfdm",
+     "name": "Môi trường 1",
+     "lt": "amb",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": 0,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 1.55,
+     "y": 3
+    },
+    {
+     "id": "84g8uxn0l",
+     "name": "Bán cầu 2",
+     "lt": "hemi",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": 1.2,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 3.1,
+     "color2": "#666070",
+     "y": 3
+    }
+   ],
+   "tracks": [
+    {
+     "id": "gsctn9fdm",
+     "items": [
+      {
+       "id": "hcj3dhfdm",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "vi856rfdm",
+       "shot": "free",
+       "fp": [
+        0.17453,
+        1.67879,
+        0.39726
+       ],
+       "fa": [
+        1.74202,
+        1.73295,
+        -0.01833
+       ],
+       "ffov": 30,
+       "yaw": 0,
+       "hgt": 0.1,
+       "pit": 26,
+       "rol": 0,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 0,
+       "dur": 1.4333,
+       "hide": [
+        "ha31nt421"
+       ]
+      },
+      {
+       "id": "y4q9hr3yv",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "vi856rfdm",
+       "shot": "free",
+       "fp": [
+        1.30969,
+        2.11835,
+        1.49733
+       ],
+       "fa": [
+        1.74202,
+        1.73295,
+        -0.01833
+       ],
+       "ffov": 30,
+       "yaw": 0,
+       "hgt": 0.1,
+       "pit": 26,
+       "rol": 0,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 1.4333333333333333,
+       "dur": 2.3333,
+       "hide": [
+        "ha31nt421"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "86muq9fdm",
+     "items": [
+      {
+       "id": "s475hkfdm",
+       "type": "tts",
+       "text": "Ba tháng thành tiên nghe hay quá, nhưng tớ vẫn hơi nghi.",
+       "lang": "vi",
+       "ch": "vi856rfdm",
+       "voice": "edge:vi-VN-HoaiMyNeural",
+       "pitch": 1.12,
+       "rate": 1.15,
+       "vol": 1,
+       "start": 0,
+       "dur": 3.533333333333333,
+       "media": "bj2x12q02",
+       "off": 0.13333,
+       "baked": {
+        "rate": 1.15,
+        "pitch": 1.12,
+        "eng": "edge",
+        "text": "Ba tháng thành tiên nghe hay quá, nhưng tớ vẫn hơi nghi.",
+        "voice": "edge:vi-VN-HoaiMyNeural"
+       }
+      }
+     ]
+    },
+    {
+     "id": "ruc78lfdm",
+     "items": [
+      {
+       "id": "fzz6vifdm",
+       "type": "expr",
+       "ch": "vi856rfdm",
+       "expr": "ex-mxe4tsyrgpq",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "start": 0,
+       "dur": 3.7
+      }
+     ]
+    },
+    {
+     "id": "kh3u0cfdm",
+     "items": [
+      {
+       "id": "w6uof1fdm",
+       "type": "aud",
+       "media": "stk-amb-birds",
+       "name": "Chim hót (môi trường)",
+       "vol": 0.12,
+       "start": 0,
+       "dur": 3.7667,
+       "off": 18.96666,
+       "url": "",
+       "loop": true
+      }
+     ]
+    },
+    {
+     "id": "4lg5xrfdm",
+     "items": [
+      {
+       "id": "6tcvfbfdm",
+       "type": "aud",
+       "media": "stk-swish",
+       "name": "Vút nhỏ (cử chỉ)",
+       "vol": 0.28,
+       "start": 0,
+       "dur": 0.2167,
+       "off": 0.13333,
+       "url": ""
+      }
+     ]
+    }
+   ],
+   "bgt": "pano",
+   "bgm": "lib:san-hien-quan-ca-phe-giua-dong-que-360-mxr8hiklzmk",
+   "bgfit": "cover",
+   "env": {
+    "preset": "sky",
+    "plock": true,
+    "pzoom": 0.75
+   },
+   "note": "Nana đồng ý đi tu tiên cùng Maria dù còn nghi ngờ | Dàn cảnh: Maria là tâm điểm, đứng bên trái gần máy vì đang khoe tin vui; Nana đứng bên phải xa hơn, nghi ngờ nhìn tờ rơi.",
+   "bg2": "#5b3fa8",
+   "bga": 135,
+   "bgz": 100,
+   "bgx": 0,
+   "bgy": 0,
+   "camk": {
+    "id": "zc9hrv7s5",
+    "name": "Camera",
+    "isCam": true
+   }
+  },
+  {
+   "id": "nxkfk2u4q",
+   "name": "Tin vui của Maria (phần 2) (phần 2) (phần 2) (phần 2) (phần 2) (phần 2) (phần 2) (phần 2)",
+   "duration": 3.8,
+   "bg": "#171923",
+   "cam": null,
+   "chars": [
+    {
+     "id": "0t0dg2u4q",
+     "file": "Nu_sinh_Nhat.character.json",
+     "name": "Maria",
+     "custom": {
+      "id": "maria-mxsqqhqo",
+      "dataPath": "characters/custom/maria-mxsqqhqo.json",
+      "name": "Maria"
+     },
+     "x": -1.7,
+     "z": 0.8,
+     "y": 0,
+     "rot": 47.16,
+     "scale": 1,
+     "opacity": 1,
+     "rx": 0.48,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "clips": [
+      {
+       "id": "2e1xz9u4q",
+       "clip": "gen-55k1kh40x",
+       "start": 0.03333333333333333,
+       "dur": 2.7667,
+       "loop": false
+      },
+      {
+       "id": "4ebuwfu4q",
+       "clip": "dung-tho-tay-tha",
+       "start": 3.066666666666667,
+       "dur": 0.7333,
+       "loop": true
+      }
+     ],
+     "kf": {
+      "rot": [
+       {
+        "id": "ft6114u4q",
+        "t": -0.00001,
+        "v": [
+         0,
+         45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "vbhcaf425",
+        "t": 0.13944,
+        "v": [
+         0,
+         45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "vf6z5j425",
+        "t": 0.98827,
+        "v": [
+         0.6,
+         47.7,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "nl0ded425",
+        "t": 2.95118,
+        "v": [
+         0.48,
+         47.16,
+         0
+        ],
+        "e": "ease"
+       }
+      ]
+     }
+    },
+    {
+     "id": "kvhjdqu4q",
+     "file": "Nu_sinh_Nhat.character.json",
+     "name": "Nana",
+     "custom": {
+      "id": "nana-mxt71osk",
+      "dataPath": "characters/custom/nana-mxt71osk.json",
+      "name": "Nana"
+     },
+     "x": 1.7,
+     "z": 0,
+     "y": 0,
+     "rot": -45,
+     "scale": 1,
+     "opacity": 1,
+     "rx": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "clips": [
+      {
+       "id": "c8ekl5u4q",
+       "clip": "dung-tho-don-trong-tam",
+       "start": 0,
+       "dur": 3.7,
+       "loop": true
+      }
+     ],
+     "kf": {
+      "rot": [
+       {
+        "id": "nfu2a3u4q",
+        "t": -0.00001,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       }
+      ],
+      "pos": [
+       {
+        "id": "5n3odpu4q",
+        "t": -0.00001,
+        "v": [
+         1.7,
+         0,
+         0
+        ],
+        "e": "ease"
+       }
+      ]
+     }
+    }
+   ],
+   "props": [],
+   "lights": [
+    {
+     "id": "rt1vh5u4q",
+     "name": "Điểm 1",
+     "lt": "point",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": -1.2,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 4,
+     "decay": 2,
+     "intensity": 14,
+     "y": 3
+    },
+    {
+     "id": "a8jf7fu4q",
+     "name": "Bán cầu 1",
+     "lt": "hemi",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": 0,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 0,
+     "color2": "#666070",
+     "y": 3
+    },
+    {
+     "id": "0jvuoku4q",
+     "name": "Môi trường 1",
+     "lt": "amb",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": 0,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 1.55,
+     "y": 3
+    }
+   ],
+   "tracks": [
+    {
+     "id": "3fu5gzu4q",
+     "items": [
+      {
+       "id": "5hfthku4q",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "kvhjdqu4q",
+       "shot": "free",
+       "fp": [
+        1.30969,
+        2.11835,
+        1.49733
+       ],
+       "fa": [
+        1.74202,
+        1.73295,
+        -0.01833
+       ],
+       "ffov": 30,
+       "yaw": 0,
+       "hgt": 0.1,
+       "pit": 26,
+       "rol": 0,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 0,
+       "dur": 0.03333333333333333,
+       "hide": [
+        "ha31nt421"
+       ]
+      },
+      {
+       "id": "stz57ru4q",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "0t0dg2u4q",
+       "shot": "close",
+       "fp": null,
+       "fa": null,
+       "ffov": 35,
+       "yaw": 0,
+       "hgt": 0,
+       "pit": 0,
+       "rol": 0,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 0.03333333333333333,
+       "dur": 0.4667,
+       "hide": [
+        "nqs8c5421"
+       ]
+      },
+      {
+       "id": "mr2eg2g31",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "0t0dg2u4q",
+       "shot": "free",
+       "fp": [
+        -0.63124,
+        1.74548,
+        0.92128
+       ],
+       "fa": [
+        -1.70507,
+        1.82242,
+        0.83431
+       ],
+       "ffov": 30,
+       "yaw": 0,
+       "hgt": 0,
+       "pit": 0,
+       "rol": 0,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 0.5,
+       "dur": 0.9667,
+       "hide": [
+        "nqs8c5421"
+       ]
+      },
+      {
+       "id": "ilz04k0j3",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "0t0dg2u4q",
+       "shot": "free",
+       "fp": [
+        -0.20577,
+        1.42138,
+        2.09391
+       ],
+       "fa": [
+        -1.70507,
+        1.82242,
+        0.83431
+       ],
+       "ffov": 30,
+       "yaw": 0,
+       "hgt": 0,
+       "pit": 0,
+       "rol": 0,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 1.4666666666666666,
+       "dur": 2.3333,
+       "hide": [
+        "nqs8c5421"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "8tbe5su4q",
+     "items": [
+      {
+       "id": "xdrl6cu4q",
+       "type": "tts",
+       "text": "Đi cùng tớ đi Nana, tớ đóng học phí cho cả hai rồi!",
+       "lang": "vi",
+       "ch": "0t0dg2u4q",
+       "voice": "edge:vi-VN-HoaiMyNeural",
+       "pitch": 1,
+       "rate": 1.15,
+       "vol": 1,
+       "start": 0.03333333333333333,
+       "dur": 3.7666666666666666,
+       "media": "v0jmfkqqo",
+       "off": 0,
+       "baked": {
+        "rate": 1.15,
+        "pitch": 1,
+        "eng": "edge",
+        "text": "Đi cùng tớ đi Nana, tớ đóng học phí cho cả hai rồi!",
+        "voice": "edge:vi-VN-HoaiMyNeural"
+       }
+      }
+     ]
+    },
+    {
+     "id": "2bmr6su4q",
+     "items": [
+      {
+       "id": "65eqryu4q",
+       "type": "expr",
+       "ch": "0t0dg2u4q",
+       "expr": "ex-mxe4ucfr4en",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "start": 0.03333333333333333,
+       "dur": 3.7667
+      }
+     ]
+    },
+    {
+     "id": "6a4y88u4q",
+     "items": [
+      {
+       "id": "17avl2u4q",
+       "type": "aud",
+       "media": "stk-amb-birds",
+       "name": "Chim hót (môi trường)",
+       "vol": 0.12,
+       "start": 0,
+       "dur": 3.8,
+       "off": 22.59999,
+       "url": "",
+       "loop": true
+      }
+     ]
+    },
+    {
+     "id": "h6g9bhu4q",
+     "items": [
+      {
+       "id": "45xx7nu4q",
+       "type": "aud",
+       "media": "stk-swish",
+       "name": "Vút nhỏ (cử chỉ)",
+       "vol": 0.28,
+       "start": 0.03333333333333333,
+       "dur": 0.35,
+       "off": 0,
+       "url": ""
+      }
+     ]
+    }
+   ],
+   "bgt": "pano",
+   "bgm": "lib:san-hien-quan-ca-phe-giua-dong-que-360-mxr8hiklzmk",
+   "bgfit": "cover",
+   "env": {
+    "preset": "sky",
+    "plock": true,
+    "pzoom": 0.75
+   },
+   "note": "Nana đồng ý đi tu tiên cùng Maria dù còn nghi ngờ | Dàn cảnh: Maria là tâm điểm, đứng bên trái gần máy vì đang khoe tin vui; Nana đứng bên phải xa hơn, nghi ngờ nhìn tờ rơi.",
+   "bg2": "#5b3fa8",
+   "bga": 135,
+   "bgz": 100,
+   "bgx": 0,
+   "bgy": 0,
+   "camk": {
+    "id": "zc9hrv7s5",
+    "name": "Camera",
+    "isCam": true
+   }
+  },
+  {
+   "id": "ag27dhxlp",
+   "name": "Tin vui của Maria (phần 2) (phần 2) (phần 2) (phần 2) (phần 2) (phần 2) (phần 2) (phần 2) (phần 2) (phần 2)",
+   "duration": 4.233333333333333,
+   "bg": "#171923",
+   "cam": null,
+   "chars": [
+    {
+     "id": "edafl9xlp",
+     "file": "Nu_sinh_Nhat.character.json",
+     "name": "Maria",
+     "custom": {
+      "id": "maria-mxsqqhqo",
+      "dataPath": "characters/custom/maria-mxsqqhqo.json",
+      "name": "Maria"
+     },
+     "x": -1.7,
+     "z": 0.8,
+     "y": 0,
+     "rot": 45,
+     "scale": 1,
+     "opacity": 1,
+     "rx": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "clips": [
+      {
+       "id": "he5j2ixlp",
+       "clip": "dung-tho-tay-tha",
+       "start": 0,
+       "dur": 3.9667,
+       "loop": true
+      }
+     ],
+     "kf": {
+      "rot": [
+       {
+        "id": "g0uz8qxlp",
+        "t": 0,
+        "v": [
+         0,
+         45,
+         0
+        ],
+        "e": "ease"
+       }
+      ]
+     }
+    },
+    {
+     "id": "evm8l2xlp",
+     "file": "Nu_sinh_Nhat.character.json",
+     "name": "Nana",
+     "custom": {
+      "id": "nana-mxt71osk",
+      "dataPath": "characters/custom/nana-mxt71osk.json",
+      "name": "Nana"
+     },
+     "x": 2,
+     "z": 0,
+     "y": 0,
+     "rot": -45,
+     "scale": 1,
+     "opacity": 1,
+     "rx": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "clips": [
+      {
+       "id": "sjhs0ixlp",
+       "clip": "gen-qfrn9l41d",
+       "start": 0,
+       "dur": 2.7333,
+       "loop": false
+      },
+      {
+       "id": "o21rttxlp",
+       "clip": "dung-tho-don-trong-tam",
+       "start": 3.033333333333333,
+       "dur": 1.1667,
+       "loop": true
+      }
+     ],
+     "kf": {
+      "rot": [
+       {
+        "id": "twy1mhxlp",
+        "t": 0,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "4zzap2425",
+        "t": 0.0597,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "jfeurw425",
+        "t": 0.25088,
+        "v": [
+         -12,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "9779bs425",
+        "t": 1.07935,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       }
+      ],
+      "pos": [
+       {
+        "id": "kta6v8xlp",
+        "t": 0,
+        "v": [
+         1.7,
+         0,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "is2biw425",
+        "t": 0.0597,
+        "v": [
+         1.7,
+         0,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "nfv2q3425",
+        "t": 0.23814,
+        "v": [
+         1.85,
+         0.22,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "n6hh6k425",
+        "t": 0.44207,
+        "v": [
+         2,
+         0,
+         0
+        ],
+        "e": "ease"
+       }
+      ]
+     }
+    }
+   ],
+   "props": [],
+   "lights": [
+    {
+     "id": "e7z4sdxlp",
+     "name": "Điểm 1",
+     "lt": "point",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": -1.2,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 4,
+     "decay": 2,
+     "intensity": 14,
+     "y": 3
+    },
+    {
+     "id": "8983e9xlp",
+     "name": "Bán cầu 1",
+     "lt": "hemi",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": 0,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 2.5,
+     "color2": "#666070",
+     "y": 3
+    },
+    {
+     "id": "awyckjxlp",
+     "name": "Môi trường 1",
+     "lt": "amb",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": 0,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 1.55,
+     "y": 3
+    }
+   ],
+   "tracks": [
+    {
+     "id": "rwpdayxlp",
+     "items": [
+      {
+       "id": "83f0gaxlp",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "evm8l2xlp",
+       "shot": "close",
+       "fp": null,
+       "fa": null,
+       "ffov": 35,
+       "yaw": 16,
+       "hgt": 0,
+       "pit": 0,
+       "rol": 10,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.8,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 0,
+       "dur": 0.4667,
+       "hide": [
+        "ha31nt421"
+       ]
+      },
+      {
+       "id": "3jrot8wot",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "evm8l2xlp",
+       "shot": "free",
+       "fp": [
+        0.79222,
+        1.77105,
+        0.47391
+       ],
+       "fa": [
+        2.23918,
+        1.73295,
+        -0.21552
+       ],
+       "ffov": 30,
+       "yaw": 16,
+       "hgt": 0,
+       "pit": 0,
+       "rol": 10,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.8,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 0.4666666666666667,
+       "dur": 1.1333,
+       "hide": [
+        "ha31nt421"
+       ]
+      },
+      {
+       "id": "a50jmnepw",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "evm8l2xlp",
+       "shot": "free",
+       "fp": [
+        0.69677,
+        2.11297,
+        1.24523
+       ],
+       "fa": [
+        2.16752,
+        1.57434,
+        -0.27256
+       ],
+       "ffov": 30,
+       "yaw": 16,
+       "hgt": 0,
+       "pit": 0,
+       "rol": 10,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.8,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 1.6,
+       "dur": 1.2667,
+       "hide": [
+        "ha31nt421"
+       ]
+      },
+      {
+       "id": "sc35ad9cz",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "evm8l2xlp",
+       "shot": "free",
+       "fp": [
+        1.23474,
+        1.62376,
+        0.71062
+       ],
+       "fa": [
+        2.24982,
+        1.75649,
+        -0.24188
+       ],
+       "ffov": 30,
+       "yaw": 16,
+       "hgt": 0,
+       "pit": 0,
+       "rol": 10,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.8,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 2.8666666666666667,
+       "dur": 1.3333,
+       "hide": [
+        "ha31nt421"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "nhrgg3xlp",
+     "items": [
+      {
+       "id": "n6v75fxlp",
+       "type": "tts",
+       "text": "Cậu đóng luôn học phí rồi hả? Thôi được, tớ đi!",
+       "lang": "vi",
+       "ch": "evm8l2xlp",
+       "voice": "edge:vi-VN-HoaiMyNeural",
+       "pitch": 1.12,
+       "rate": 1.15,
+       "vol": 1,
+       "start": 0,
+       "dur": 4.1,
+       "media": "vw2jiqrj3",
+       "off": 0.06666,
+       "baked": {
+        "rate": 1.15,
+        "pitch": 1.12,
+        "eng": "edge",
+        "text": "Cậu đóng luôn học phí rồi hả? Thôi được, tớ đi!",
+        "voice": "edge:vi-VN-HoaiMyNeural"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q25n9kxlp",
+     "items": [
+      {
+       "id": "7h0zwcxlp",
+       "type": "expr",
+       "ch": "evm8l2xlp",
+       "expr": "ex-mxe4u7uojlm",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "start": 0,
+       "dur": 2.4
+      },
+      {
+       "id": "gga4j9uqv",
+       "type": "expr",
+       "ch": "evm8l2xlp",
+       "expr": "ex-mxe4um5tk1q",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "start": 2.4,
+       "dur": 1.8
+      }
+     ]
+    },
+    {
+     "id": "wxro1cxlp",
+     "items": [
+      {
+       "id": "gzr09nxlp",
+       "type": "aud",
+       "media": "stk-amb-birds",
+       "name": "Chim hót (môi trường)",
+       "vol": 0.12,
+       "start": 0,
+       "dur": 4.2,
+       "off": 26.73332,
+       "url": "",
+       "loop": true
+      }
+     ]
+    },
+    {
+     "id": "eywb92xlp",
+     "items": [
+      {
+       "id": "q0wm80xlp",
+       "type": "aud",
+       "media": "stk-surprise",
+       "name": "Ồ! ngạc nhiên",
+       "vol": 0.46,
+       "start": 0,
+       "dur": 0.8333,
+       "off": 0.06666,
+       "url": ""
+      }
+     ]
+    },
+    {
+     "id": "ei3q1wxlp",
+     "items": [
+      {
+       "id": "vfyipnxlp",
+       "type": "aud",
+       "media": "stk-swish",
+       "name": "Vút nhỏ (cử chỉ)",
+       "vol": 0.28,
+       "start": 0,
+       "dur": 0.2833,
+       "off": 0.06666,
+       "url": ""
+      }
+     ]
+    }
+   ],
+   "bgt": "pano",
+   "bgm": "lib:san-hien-quan-ca-phe-giua-dong-que-360-mxr8hiklzmk",
+   "bgfit": "cover",
+   "env": {
+    "preset": "sky",
+    "plock": true,
+    "pzoom": 0.75
+   },
+   "note": "Nana đồng ý đi tu tiên cùng Maria dù còn nghi ngờ | Dàn cảnh: Maria là tâm điểm, đứng bên trái gần máy vì đang khoe tin vui; Nana đứng bên phải xa hơn, nghi ngờ nhìn tờ rơi.",
+   "bg2": "#5b3fa8",
+   "bga": 135,
+   "bgz": 100,
+   "bgx": 0,
+   "bgy": 0,
+   "camk": {
+    "id": "zc9hrv7s5",
+    "name": "Camera",
+    "isCam": true
+   }
+  },
+  {
+   "id": "wf6pbjsku",
+   "name": "Chọn gốc thông (phần 2)",
+   "duration": 3.93333,
+   "bg": "#171923",
+   "cam": null,
+   "chars": [
+    {
+     "id": "oa7wghsku",
+     "file": "Nu_sinh_Nhat.character.json",
+     "name": "Nana",
+     "custom": {
+      "id": "nana-mxt71osk",
+      "dataPath": "characters/custom/nana-mxt71osk.json",
+      "name": "Nana"
+     },
+     "x": 1.7,
+     "z": 0.8,
+     "y": 0,
+     "rot": -45,
+     "scale": 1,
+     "opacity": 1,
+     "rx": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "clips": [
+      {
+       "id": "tz9ty4sku",
+       "clip": "gen-vxbxbe41p",
+       "start": 0,
+       "dur": 3.6333,
+       "loop": false
+      }
+     ],
+     "kf": {
+      "rot": [
+       {
+        "id": "68q9tvsku",
+        "t": 0,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "0a0s80427",
+        "t": 0.11315,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "d4xgwr427",
+        "t": 1.01835,
+        "v": [
+         3,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "acjg0s427",
+        "t": 2.79482,
+        "v": [
+         2.4,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "cabntt427",
+        "t": 3.70003,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       }
+      ]
+     }
+    },
+    {
+     "id": "r6uby0sku",
+     "file": "Nu_sinh_Nhat.character.json",
+     "name": "Maria",
+     "custom": {
+      "id": "maria-mxsqqhqo",
+      "dataPath": "characters/custom/maria-mxsqqhqo.json",
+      "name": "Maria"
+     },
+     "x": -1.7,
+     "z": 0,
+     "y": 0,
+     "rot": 45,
+     "scale": 1,
+     "opacity": 1,
+     "rx": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "clips": [
+      {
+       "id": "627pmysku",
+       "clip": "dung-tho-tay-tha",
+       "start": 0,
+       "dur": 3.6,
+       "loop": true
+      }
+     ],
+     "kf": {
+      "rot": [
+       {
+        "id": "ww30ftsku",
+        "t": 0,
+        "v": [
+         0,
+         45,
+         0
+        ],
+        "e": "ease"
+       }
+      ]
+     }
+    }
+   ],
+   "props": [],
+   "lights": [
+    {
+     "id": "frfzifsku",
+     "name": "Điểm 1",
+     "lt": "point",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": -1.2,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 4,
+     "decay": 2,
+     "intensity": 14,
+     "y": 3
+    },
+    {
+     "id": "kzzvmxsku",
+     "name": "Bán cầu 1",
+     "lt": "hemi",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": 0,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 4.15,
+     "color2": "#666070",
+     "y": 3
+    },
+    {
+     "id": "yi9igcsku",
+     "name": "Môi trường 1",
+     "lt": "amb",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": 0,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 0.8,
+     "y": 3
+    }
+   ],
+   "tracks": [
+    {
+     "id": "r1prh2sku",
+     "items": [
+      {
+       "id": "sdv48nsku",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "oa7wghsku",
+       "shot": "medium",
+       "fp": null,
+       "fa": null,
+       "ffov": 35,
+       "yaw": 0,
+       "hgt": 0,
+       "pit": 0,
+       "rol": 0,
+       "pin": 0,
+       "fov": 35,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 0,
+       "dur": 0.03333333333333333,
+       "hide": [
+        "t4trwl426"
+       ]
+      },
+      {
+       "id": "vkm6sxsku",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "oa7wghsku",
+       "shot": "free",
+       "fp": [
+        0.61152,
+        1.52279,
+        1.8989
+       ],
+       "fa": [
+        1.74201,
+        1.73295,
+        0.78165
+       ],
+       "ffov": 30,
+       "yaw": -24,
+       "hgt": 0,
+       "pit": 2,
+       "rol": 0,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 0,
+       "dur": 0.6666666666666666,
+       "hide": [
+        "t4trwl426"
+       ]
+      },
+      {
+       "id": "ubtgabs6h",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "oa7wghsku",
+       "shot": "free",
+       "fp": [
+        0.32821,
+        1.39678,
+        0.05363
+       ],
+       "fa": [
+        1.60382,
+        1.64465,
+        0.99267
+       ],
+       "ffov": 30,
+       "yaw": -24,
+       "hgt": 0,
+       "pit": 2,
+       "rol": 0,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 0.6666666666666666,
+       "dur": 3.26667,
+       "hide": [
+        "t4trwl426"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "yg7rilsku",
+     "items": [
+      {
+       "id": "7o8nlzsku",
+       "type": "tts",
+       "text": "Maria ơi, tớ mệt quá, chỗ tu tiên còn xa không?",
+       "lang": "vi",
+       "ch": "oa7wghsku",
+       "voice": "edge:vi-VN-HoaiMyNeural",
+       "pitch": 1.12,
+       "rate": 1.15,
+       "vol": 1,
+       "start": 0,
+       "dur": 3.7,
+       "media": "y8ghtet6r",
+       "off": 0,
+       "baked": {
+        "rate": 1.15,
+        "pitch": 1.12,
+        "eng": "edge",
+        "text": "Maria ơi, tớ mệt quá, chỗ tu tiên còn xa không?",
+        "voice": "edge:vi-VN-HoaiMyNeural"
+       }
+      }
+     ]
+    },
+    {
+     "id": "ng11xvsku",
+     "items": [
+      {
+       "id": "42r1kwsku",
+       "type": "expr",
+       "ch": "oa7wghsku",
+       "expr": "ex-mxe4vzba32x",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "start": 0,
+       "dur": 3.8667
+      }
+     ]
+    },
+    {
+     "id": "7s0fwosku",
+     "items": [
+      {
+       "id": "72zuklsku",
+       "type": "aud",
+       "media": "stk-swish",
+       "name": "Vút nhỏ (cử chỉ)",
+       "vol": 0.28,
+       "start": 0,
+       "dur": 0.35,
+       "off": 0,
+       "url": ""
+      }
+     ]
+    },
+    {
+     "id": "aqs4n4sku",
+     "items": [
+      {
+       "id": "zw4i0bsku",
+       "type": "aud",
+       "media": "stk-sad",
+       "name": "Buồn",
+       "vol": 0.38,
+       "start": 0.06666666666666667,
+       "dur": 1.7,
+       "off": 0,
+       "url": ""
+      }
+     ]
+    }
+   ],
+   "bgt": "pano",
+   "bgm": "lib:con-duong-lang-giua-ruong-lua-xanh-mxn9ub9b1dp",
+   "bgfit": "cover",
+   "env": {
+    "preset": "sky",
+    "plock": true,
+    "pzoom": 0.75
+   },
+   "note": "Hai người chọn gốc thông làm động phủ để tu tiên | Dàn cảnh: Nana mệt và hay than nên là tâm điểm, đứng bên phải gần máy; Maria bên trái xa hơn, hào hứng chỉ tay lên núi.",
+   "bg2": "#5b3fa8",
+   "bga": 135,
+   "bgz": 100,
+   "bgx": 0,
+   "bgy": 0,
+   "camk": {
+    "id": "hluku7n2t",
+    "name": "Camera",
+    "isCam": true
+   }
+  },
+  {
+   "id": "v5jjimeqr",
+   "name": "Chọn gốc thông (phần 2) (phần 2)",
+   "duration": 5.13333,
+   "bg": "#171923",
+   "cam": null,
+   "chars": [
+    {
+     "id": "9mov3meqr",
+     "file": "Nu_sinh_Nhat.character.json",
+     "name": "Nana",
+     "custom": {
+      "id": "nana-mxt71osk",
+      "dataPath": "characters/custom/nana-mxt71osk.json",
+      "name": "Nana"
+     },
+     "x": 1.7,
+     "z": 0.8,
+     "y": 0,
+     "rot": -45,
+     "scale": 1,
+     "opacity": 1,
+     "rx": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "clips": [
+      {
+       "id": "x7z8lweqr",
+       "clip": "dung-tho-don-trong-tam",
+       "start": 0.06667,
+       "dur": 4.7333,
+       "loop": true
+      }
+     ],
+     "kf": {
+      "rot": [
+       {
+        "id": "z24kf4eqr",
+        "t": 0,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       }
+      ]
+     }
+    },
+    {
+     "id": "7zcc0keqr",
+     "file": "Nu_sinh_Nhat.character.json",
+     "name": "Maria",
+     "custom": {
+      "id": "maria-mxsqqhqo",
+      "dataPath": "characters/custom/maria-mxsqqhqo.json",
+      "name": "Maria"
+     },
+     "x": -1.7,
+     "z": 0,
+     "y": 0,
+     "rot": 45,
+     "scale": 1,
+     "opacity": 1,
+     "rx": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "clips": [
+      {
+       "id": "hdksdmrmn",
+       "clip": "nghe-gat-dau",
+       "start": 0,
+       "dur": 5.13333,
+       "loop": false,
+       "off": 0.7000033333333333
+      },
+      {
+       "id": "agcrijeqr",
+       "clip": "dung-tho-tay-tha",
+       "start": 3.73333,
+       "dur": 1.4,
+       "loop": true
+      }
+     ],
+     "kf": {
+      "rot": [
+       {
+        "id": "xt9o79eqr",
+        "t": 0,
+        "v": [
+         0,
+         45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "n3b3zb427",
+        "t": 0.16365,
+        "v": [
+         0,
+         45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "s34i8z427",
+        "t": 1.2062,
+        "v": [
+         -1.2,
+         45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "j2lw96427",
+        "t": 3.89077,
+        "v": [
+         -0.96,
+         45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "ilvzbl427",
+        "t": 4.93333,
+        "v": [
+         0,
+         45,
+         0
+        ],
+        "e": "ease"
+       }
+      ]
+     }
+    }
+   ],
+   "props": [],
+   "lights": [
+    {
+     "id": "u5imnreqr",
+     "name": "Điểm 1",
+     "lt": "point",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": -1.2,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 4,
+     "decay": 2,
+     "intensity": 14,
+     "y": 3
+    },
+    {
+     "id": "7z2kkdeqr",
+     "name": "Bán cầu 1",
+     "lt": "hemi",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": 0,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 1.25,
+     "color2": "#666070",
+     "y": 3
+    },
+    {
+     "id": "t0wnjweqr",
+     "name": "Môi trường 1",
+     "lt": "amb",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": 0,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 0.8,
+     "y": 3
+    }
+   ],
+   "tracks": [
+    {
+     "id": "cnavnheqr",
+     "items": [
+      {
+       "id": "jbjmbseqr",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "9mov3meqr",
+       "shot": "free",
+       "fp": [
+        0.32821,
+        1.39678,
+        0.05363
+       ],
+       "fa": [
+        1.60382,
+        1.64465,
+        0.99267
+       ],
+       "ffov": 30,
+       "yaw": -24,
+       "hgt": 0,
+       "pit": 2,
+       "rol": 0,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 0,
+       "dur": 0.03337,
+       "hide": [
+        "t4trwl426"
+       ]
+      },
+      {
+       "id": "eune0qeqr",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "7zcc0keqr",
+       "shot": "close",
+       "fp": null,
+       "fa": null,
+       "ffov": 35,
+       "yaw": 0,
+       "hgt": 0,
+       "pit": 0,
+       "rol": 0,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 0.03333,
+       "dur": 1.5333366666666666,
+       "hide": [
+        "s42nob426"
+       ]
+      },
+      {
+       "id": "lhm5pn840",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "7zcc0keqr",
+       "shot": "free",
+       "fp": [
+        -1.17934,
+        1.58162,
+        0.88838
+       ],
+       "fa": [
+        -1.7423,
+        1.71391,
+        -0.06596
+       ],
+       "ffov": 30,
+       "yaw": 0,
+       "hgt": 0,
+       "pit": 0,
+       "rol": 0,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 1.5666666666666667,
+       "dur": 3.56667,
+       "hide": [
+        "s42nob426"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "di88ygeqr",
+     "items": [
+      {
+       "id": "rur70reqr",
+       "type": "tts",
+       "text": "Sắp tới rồi, Nana! Tờ rơi ghi chỗ này linh khí đầy đủ.",
+       "lang": "vi",
+       "ch": "7zcc0keqr",
+       "voice": "edge:vi-VN-HoaiMyNeural",
+       "pitch": 1,
+       "rate": 1.15,
+       "vol": 1,
+       "start": 0.03333,
+       "dur": 4.9,
+       "media": "uht07bty7",
+       "off": 0,
+       "baked": {
+        "rate": 1.15,
+        "pitch": 1,
+        "eng": "edge",
+        "text": "Sắp tới rồi, Nana! Tờ rơi ghi chỗ này linh khí đầy đủ.",
+        "voice": "edge:vi-VN-HoaiMyNeural"
+       }
+      }
+     ]
+    },
+    {
+     "id": "j8b3neeqr",
+     "items": [
+      {
+       "id": "9ih504eqr",
+       "type": "expr",
+       "ch": "7zcc0keqr",
+       "expr": "ex-mxe4u7uojlm",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "start": 0.03333333333333333,
+       "dur": 3.466666666666667
+      },
+      {
+       "id": "c4mt8bst7",
+       "type": "expr",
+       "ch": "7zcc0keqr",
+       "expr": "ex-mxe4u2sp5qf",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "start": 3.5,
+       "dur": 1.6000333333333332
+      }
+     ]
+    },
+    {
+     "id": "empijweqr",
+     "items": [
+      {
+       "id": "lsgz43eqr",
+       "type": "aud",
+       "media": "stk-swish",
+       "name": "Vút nhỏ (cử chỉ)",
+       "vol": 0.28,
+       "start": 0.03333,
+       "dur": 0.35,
+       "off": 0,
+       "url": ""
+      }
+     ]
+    },
+    {
+     "id": "09z4mreqr",
+     "items": [
+      {
+       "id": "r8x0ryeqr",
+       "type": "aud",
+       "media": "stk-ding",
+       "name": "Ting vui",
+       "vol": 0.38,
+       "start": 0.1,
+       "dur": 1.1,
+       "off": 0,
+       "url": ""
+      }
+     ]
+    }
+   ],
+   "bgt": "pano",
+   "bgm": "lib:con-duong-lang-giua-ruong-lua-xanh-mxn9ub9b1dp",
+   "bgfit": "cover",
+   "env": {
+    "preset": "sky",
+    "plock": true,
+    "pzoom": 0.75
+   },
+   "note": "Hai người chọn gốc thông làm động phủ để tu tiên | Dàn cảnh: Nana mệt và hay than nên là tâm điểm, đứng bên phải gần máy; Maria bên trái xa hơn, hào hứng chỉ tay lên núi.",
+   "bg2": "#5b3fa8",
+   "bga": 135,
+   "bgz": 100,
+   "bgx": 0,
+   "bgy": 0,
+   "camk": {
+    "id": "hluku7n2t",
+    "name": "Camera",
+    "isCam": true
+   }
+  },
+  {
+   "id": "egkq0x766",
+   "name": "Chọn gốc thông (phần 2) (phần 2) (phần 2)",
+   "duration": 4.53333,
+   "bg": "#171923",
+   "cam": null,
+   "chars": [
+    {
+     "id": "6dii4r766",
+     "file": "Nu_sinh_Nhat.character.json",
+     "name": "Nana",
+     "custom": {
+      "id": "nana-mxt71osk",
+      "dataPath": "characters/custom/nana-mxt71osk.json",
+      "name": "Nana"
+     },
+     "x": 1.7,
+     "z": 0.8,
+     "y": 0,
+     "rot": -45,
+     "scale": 1,
+     "opacity": 1,
+     "rx": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "clips": [
+      {
+       "id": "5vuz8w766",
+       "clip": "lac-au-mxh0pgyb",
+       "start": 0.06667,
+       "dur": 2.4667,
+       "loop": false
+      },
+      {
+       "id": "mmjz2i766",
+       "clip": "dung-tho-don-trong-tam",
+       "start": 2.83334,
+       "dur": 1.69999,
+       "loop": true
+      }
+     ],
+     "kf": {
+      "rot": [
+       {
+        "id": "j2664h766",
+        "t": 0,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "yqs1re427",
+        "t": 0.18983,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "29w6gx427",
+        "t": 1.17517,
+        "v": [
+         0,
+         -48,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "wx9smp427",
+        "t": 3.28133,
+        "v": [
+         0,
+         -47.4,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "o5z6ga427",
+        "t": 4.26667,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       }
+      ]
+     }
+    },
+    {
+     "id": "benkvv766",
+     "file": "Nu_sinh_Nhat.character.json",
+     "name": "Maria",
+     "custom": {
+      "id": "maria-mxsqqhqo",
+      "dataPath": "characters/custom/maria-mxsqqhqo.json",
+      "name": "Maria"
+     },
+     "x": -1.7,
+     "z": 0,
+     "y": 0,
+     "rot": 45,
+     "scale": 1,
+     "opacity": 1,
+     "rx": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "clips": [
+      {
+       "id": "84u87l766",
+       "clip": "nghe-gat-dau",
+       "start": 0,
+       "dur": 0.16666,
+       "loop": false,
+       "off": 0.7000033333333333
+      },
+      {
+       "id": "t8r1c9766",
+       "clip": "dung-tho-tay-tha",
+       "start": 0,
+       "dur": 4.1333,
+       "loop": true
+      }
+     ],
+     "kf": {
+      "rot": [
+       {
+        "id": "50l2ae766",
+        "t": 0,
+        "v": [
+         0,
+         45,
+         0
+        ],
+        "e": "ease"
+       }
+      ]
+     }
+    }
+   ],
+   "props": [],
+   "lights": [
+    {
+     "id": "jnwt3y766",
+     "name": "Điểm 1",
+     "lt": "point",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": -1.2,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 4,
+     "decay": 2,
+     "intensity": 14,
+     "y": 3
+    },
+    {
+     "id": "0tb2ir766",
+     "name": "Bán cầu 1",
+     "lt": "hemi",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": 0,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 3.5,
+     "color2": "#666070",
+     "y": 3
+    },
+    {
+     "id": "6un4sr766",
+     "name": "Môi trường 1",
+     "lt": "amb",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": 0,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 0.8,
+     "y": 3
+    }
+   ],
+   "tracks": [
+    {
+     "id": "9cml0k766",
+     "items": [
+      {
+       "id": "slpd9d766",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "benkvv766",
+       "shot": "free",
+       "fp": [
+        -1.17934,
+        1.58162,
+        0.88838
+       ],
+       "fa": [
+        -1.7423,
+        1.71391,
+        -0.06596
+       ],
+       "ffov": 30,
+       "yaw": 0,
+       "hgt": 0,
+       "pit": 0,
+       "rol": 0,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 0,
+       "dur": 0.0667,
+       "hide": [
+        "s42nob426"
+       ]
+      },
+      {
+       "id": "516zrb766",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "6dii4r766",
+       "shot": "free",
+       "fp": [
+        1.77741,
+        1.60893,
+        2.57485
+       ],
+       "fa": [
+        1.74201,
+        1.73295,
+        0.78165
+       ],
+       "ffov": 30,
+       "yaw": 0,
+       "hgt": 0.1,
+       "pit": 26,
+       "rol": 0,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 0.06667,
+       "dur": 1.8666633333333333,
+       "hide": [
+        "t4trwl426"
+       ]
+      },
+      {
+       "id": "e8fc8pa7q",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "6dii4r766",
+       "shot": "free",
+       "fp": [
+        0.3067,
+        1.90765,
+        1.85009
+       ],
+       "fa": [
+        1.74201,
+        1.73295,
+        0.78165
+       ],
+       "ffov": 30,
+       "yaw": 0,
+       "hgt": 0.1,
+       "pit": 26,
+       "rol": 0,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 1.9333333333333333,
+       "dur": 2.6,
+       "hide": [
+        "t4trwl426"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "j8b3rn766",
+     "items": [
+      {
+       "id": "lte7zh766",
+       "type": "tts",
+       "text": "Linh khí đâu mà thấy? Tớ chỉ thấy cỏ với đá thôi.",
+       "lang": "vi",
+       "ch": "6dii4r766",
+       "voice": "edge:vi-VN-HoaiMyNeural",
+       "pitch": 1.12,
+       "rate": 1.15,
+       "vol": 1,
+       "start": 0.06667,
+       "dur": 4.2,
+       "media": "ez0htvupu",
+       "off": 0,
+       "baked": {
+        "rate": 1.15,
+        "pitch": 1.12,
+        "eng": "edge",
+        "text": "Linh khí đâu mà thấy? Tớ chỉ thấy cỏ với đá thôi.",
+        "voice": "edge:vi-VN-HoaiMyNeural"
+       }
+      }
+     ]
+    },
+    {
+     "id": "1flyfy766",
+     "items": [
+      {
+       "id": "zmacj7766",
+       "type": "expr",
+       "ch": "6dii4r766",
+       "expr": "ex-mxe4tsyrgpq",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "start": 0.06667,
+       "dur": 1.8666633333333333
+      },
+      {
+       "id": "ljwmc0p8u",
+       "type": "expr",
+       "ch": "6dii4r766",
+       "expr": "ex-mxe4tsyrgpq",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "start": 1.9333333333333333,
+       "dur": 2.5000366666666665
+      }
+     ]
+    },
+    {
+     "id": "p7hj4t766",
+     "items": [
+      {
+       "id": "2m38io766",
+       "type": "aud",
+       "media": "stk-swish",
+       "name": "Vút nhỏ (cử chỉ)",
+       "vol": 0.28,
+       "start": 0.06667,
+       "dur": 0.35,
+       "off": 0,
+       "url": ""
+      }
+     ]
+    },
+    {
+     "id": "mymga4766",
+     "items": [
+      {
+       "id": "oevytm766",
+       "type": "aud",
+       "media": "stk-doubt",
+       "name": "Hmm nghi ngờ",
+       "vol": 0.38,
+       "start": 0.13334,
+       "dur": 1.1,
+       "off": 0,
+       "url": ""
+      }
+     ]
+    }
+   ],
+   "bgt": "pano",
+   "bgm": "lib:con-duong-lang-giua-ruong-lua-xanh-mxn9ub9b1dp",
+   "bgfit": "cover",
+   "env": {
+    "preset": "sky",
+    "plock": true,
+    "pzoom": 0.75
+   },
+   "note": "Hai người chọn gốc thông làm động phủ để tu tiên | Dàn cảnh: Nana mệt và hay than nên là tâm điểm, đứng bên phải gần máy; Maria bên trái xa hơn, hào hứng chỉ tay lên núi.",
+   "bg2": "#5b3fa8",
+   "bga": 135,
+   "bgz": 100,
+   "bgx": 0,
+   "bgy": 0,
+   "camk": {
+    "id": "hluku7n2t",
+    "name": "Camera",
+    "isCam": true
+   }
+  },
+  {
+   "id": "bolwzmebn",
+   "name": "Chọn gốc thông (phần 2) (phần 2) (phần 2) (phần 2)",
+   "duration": 13.56334,
+   "bg": "#171923",
+   "cam": null,
+   "chars": [
+    {
+     "id": "res2kbebn",
+     "file": "Nu_sinh_Nhat.character.json",
+     "name": "Nana",
+     "custom": {
+      "id": "nana-mxt71osk",
+      "dataPath": "characters/custom/nana-mxt71osk.json",
+      "name": "Nana"
+     },
+     "x": 1.7,
+     "z": 0.8,
+     "y": 0,
+     "rot": -45,
+     "scale": 1,
+     "opacity": 1,
+     "rx": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "clips": [
+      {
+       "id": "dqt5tvebn",
+       "clip": "dung-tho-don-trong-tam",
+       "start": 0,
+       "dur": 3.86671,
+       "loop": true
+      },
+      {
+       "id": "xdtdknebn",
+       "clip": "nhay-len-vui-suong-mxnbxj54",
+       "start": 4.23334,
+       "dur": 2.7,
+       "loop": false
+      },
+      {
+       "id": "svl430ebn",
+       "clip": "dung-tho-don-trong-tam",
+       "start": 7.26667,
+       "dur": 4.1333,
+       "loop": true
+      },
+      {
+       "id": "3kk576ebn",
+       "clip": "xoay-vong-vui-ve-mxhc3hj0",
+       "start": 11.70001,
+       "dur": 1.5,
+       "loop": false
+      }
+     ],
+     "kf": {
+      "rot": [
+       {
+        "id": "4bepm1ebn",
+        "t": 0,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "vdxvn4427",
+        "t": 4.31817,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "u0goph427",
+        "t": 4.99682,
+        "v": [
+         1.2,
+         -47.4,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "u6zjom427",
+        "t": 6.38806,
+        "v": [
+         0.96,
+         -46.92,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "tpnyo2427",
+        "t": 7.06671,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "khkv90427",
+        "t": 11.78334,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "tg8ubt427",
+        "t": 12.34334,
+        "v": [
+         -1.2,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "bqyw4x427",
+        "t": 12.62334,
+        "v": [
+         -0.96,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "p5yrkt427",
+        "t": 13.18334,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s5y1zvebn",
+     "file": "Nu_sinh_Nhat.character.json",
+     "name": "Maria",
+     "custom": {
+      "id": "maria-mxsqqhqo",
+      "dataPath": "characters/custom/maria-mxsqqhqo.json",
+      "name": "Maria"
+     },
+     "x": -1.7,
+     "z": 0,
+     "y": 0,
+     "rot": 45,
+     "scale": 1,
+     "opacity": 1,
+     "rx": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "clips": [
+      {
+       "id": "x90lm3ebn",
+       "clip": "gen-o0p49841j",
+       "start": 0.00001,
+       "dur": 3.0667,
+       "loop": false
+      },
+      {
+       "id": "1c4xjpebn",
+       "clip": "dung-tho-tay-tha",
+       "start": 3.30001,
+       "dur": 3.6667,
+       "loop": true
+      },
+      {
+       "id": "mhirx5ebn",
+       "clip": "gen-icfca4417",
+       "start": 7.33334,
+       "dur": 2.8333,
+       "loop": false
+      },
+      {
+       "id": "o1adsnebn",
+       "clip": "dung-tho-tay-tha",
+       "start": 10.46667,
+       "dur": 3.1,
+       "loop": true
+      }
+     ],
+     "kf": {
+      "rot": [
+       {
+        "id": "r63znhebn",
+        "t": 0,
+        "v": [
+         0,
+         45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "obb0ig427",
+        "t": 0.10171,
+        "v": [
+         0,
+         45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "gkerkw427",
+        "t": 0.9154,
+        "v": [
+         -1.5,
+         42.6,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "0o8jgz427",
+        "t": 3.15302,
+        "v": [
+         -1.2,
+         43.08,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "lyuk15427",
+        "t": 3.9667,
+        "v": [
+         0,
+         45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "kekjdo427",
+        "t": 7.45165,
+        "v": [
+         0,
+         45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "b6h0o0427",
+        "t": 8.39812,
+        "v": [
+         1.2,
+         42.6,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "fjx121427",
+        "t": 10.58686,
+        "v": [
+         0.96,
+         43.08,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "7ddksk427",
+        "t": 11.53334,
+        "v": [
+         0,
+         45,
+         0
+        ],
+        "e": "ease"
+       }
+      ]
+     }
+    }
+   ],
+   "props": [],
+   "lights": [
+    {
+     "id": "40b3ysebn",
+     "name": "Điểm 1",
+     "lt": "point",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": -1.2,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 4,
+     "decay": 2,
+     "intensity": 14,
+     "y": 3
+    },
+    {
+     "id": "u8k7v2ebn",
+     "name": "Bán cầu 1",
+     "lt": "hemi",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": 0,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 3.5,
+     "color2": "#666070",
+     "y": 3
+    },
+    {
+     "id": "v02rxkebn",
+     "name": "Môi trường 1",
+     "lt": "amb",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": 0,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 0.8,
+     "y": 3
+    }
+   ],
+   "tracks": [
+    {
+     "id": "aqey2yebn",
+     "items": [
+      {
+       "id": "vd6z1aebn",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "res2kbebn",
+       "shot": "free",
+       "fp": [
+        0.3067,
+        1.90765,
+        1.85009
+       ],
+       "fa": [
+        1.74201,
+        1.73295,
+        0.78165
+       ],
+       "ffov": 30,
+       "yaw": 0,
+       "hgt": 0.1,
+       "pit": 26,
+       "rol": 0,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 0,
+       "dur": 0.00004,
+       "hide": [
+        "t4trwl426"
+       ]
+      },
+      {
+       "id": "1l4aheebn",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "s5y1zvebn",
+       "shot": "close",
+       "fp": null,
+       "fa": null,
+       "ffov": 35,
+       "yaw": 0,
+       "hgt": 0.1,
+       "pit": 26,
+       "rol": 0,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 0.00001,
+       "dur": 4.2333,
+       "hide": [
+        "s42nob426"
+       ]
+      },
+      {
+       "id": "hb9jpoebn",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "res2kbebn",
+       "shot": "close",
+       "fp": null,
+       "fa": null,
+       "ffov": 35,
+       "yaw": 0,
+       "hgt": 0,
+       "pit": 0,
+       "rol": 0,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 4.23334,
+       "dur": 3.1,
+       "hide": [
+        "t4trwl426"
+       ]
+      },
+      {
+       "id": "gag2w9ebn",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "s5y1zvebn",
+       "shot": "close",
+       "fp": null,
+       "fa": null,
+       "ffov": 35,
+       "yaw": -16,
+       "hgt": 0,
+       "pit": 0,
+       "rol": -10,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.8,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 7.33334,
+       "dur": 4.3667,
+       "hide": [
+        "s42nob426"
+       ]
+      },
+      {
+       "id": "os2vjeebn",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "res2kbebn",
+       "shot": "close",
+       "fp": null,
+       "fa": null,
+       "ffov": 35,
+       "yaw": 24,
+       "hgt": 0,
+       "pit": 2,
+       "rol": 0,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 11.70001,
+       "dur": 1.8667,
+       "hide": [
+        "t4trwl426"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "idopj9ebn",
+     "items": [
+      {
+       "id": "wrrlk1ebn",
+       "type": "tts",
+       "text": "Cậu nhìn kỹ đi, cây thông này to, linh khí chắc dồi dào.",
+       "lang": "vi",
+       "ch": "s5y1zvebn",
+       "voice": "edge:vi-VN-HoaiMyNeural",
+       "pitch": 1,
+       "rate": 1.15,
+       "vol": 1,
+       "start": 0.00001,
+       "dur": 3.966666666666667,
+       "media": "0r0o70vfe",
+       "off": 0,
+       "baked": {
+        "rate": 1.15,
+        "pitch": 1,
+        "eng": "edge",
+        "text": "Cậu nhìn kỹ đi, cây thông này to, linh khí chắc dồi dào.",
+        "voice": "edge:vi-VN-HoaiMyNeural"
+       }
+      },
+      {
+       "id": "wgve2oebn",
+       "type": "tts",
+       "text": "Vậy mình ngồi thiền ngay dưới gốc thông này nhé?",
+       "lang": "vi",
+       "ch": "res2kbebn",
+       "voice": "edge:vi-VN-HoaiMyNeural",
+       "pitch": 1.12,
+       "rate": 1.15,
+       "vol": 1,
+       "start": 4.23334,
+       "dur": 2.8333333333333335,
+       "media": "xh59n3w4j",
+       "off": 0,
+       "baked": {
+        "rate": 1.15,
+        "pitch": 1.12,
+        "eng": "edge",
+        "text": "Vậy mình ngồi thiền ngay dưới gốc thông này nhé?",
+        "voice": "edge:vi-VN-HoaiMyNeural"
+       }
+      },
+      {
+       "id": "aa07qtebn",
+       "type": "tts",
+       "text": "Chốt luôn! Từ giờ đây là động phủ của hai đứa mình!",
+       "lang": "vi",
+       "ch": "s5y1zvebn",
+       "voice": "edge:vi-VN-HoaiMyNeural",
+       "pitch": 1,
+       "rate": 1.15,
+       "vol": 1,
+       "start": 7.33334,
+       "dur": 4.2,
+       "media": "f5lw8hwwn",
+       "off": 0,
+       "baked": {
+        "rate": 1.15,
+        "pitch": 1,
+        "eng": "edge",
+        "text": "Chốt luôn! Từ giờ đây là động phủ của hai đứa mình!",
+        "voice": "edge:vi-VN-HoaiMyNeural"
+       }
+      }
+     ]
+    },
+    {
+     "id": "vjxtv3ebn",
+     "items": [
+      {
+       "id": "nvj1a8ebn",
+       "type": "expr",
+       "ch": "res2kbebn",
+       "expr": "ex-mxe4u2sp5qf",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "start": 4.23334,
+       "dur": 3
+      },
+      {
+       "id": "64a2rrebn",
+       "type": "expr",
+       "ch": "res2kbebn",
+       "expr": "ex-mxe4u2sp5qf",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "start": 11.70001,
+       "dur": 1.5667
+      }
+     ]
+    },
+    {
+     "id": "tmg56xebn",
+     "items": [
+      {
+       "id": "lbhiafebn",
+       "type": "expr",
+       "ch": "s5y1zvebn",
+       "expr": "ex-mxe4uhhpp13",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "start": 0.00001,
+       "dur": 4.1333
+      },
+      {
+       "id": "ci8dmwebn",
+       "type": "expr",
+       "ch": "s5y1zvebn",
+       "expr": "ex-mxe4ty23528",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "start": 7.33334,
+       "dur": 4.3
+      }
+     ]
+    },
+    {
+     "id": "aro1l0ebn",
+     "items": [
+      {
+       "id": "ntddr8ebn",
+       "type": "aud",
+       "media": "stk-swish",
+       "name": "Vút nhỏ (cử chỉ)",
+       "vol": 0.28,
+       "start": 0.00001,
+       "dur": 0.35,
+       "off": 0,
+       "url": ""
+      },
+      {
+       "id": "z0fw2yebn",
+       "type": "aud",
+       "media": "stk-swish",
+       "name": "Vút nhỏ (cử chỉ)",
+       "vol": 0.28,
+       "start": 4.23334,
+       "dur": 0.35,
+       "off": 0,
+       "url": ""
+      },
+      {
+       "id": "vi4w6nebn",
+       "type": "aud",
+       "media": "stk-ding",
+       "name": "Ting vui",
+       "vol": 0.46,
+       "start": 7.33334,
+       "dur": 1.1,
+       "off": 0,
+       "url": ""
+      },
+      {
+       "id": "lt9n8bebn",
+       "type": "aud",
+       "media": "stk-swish",
+       "name": "Vút nhỏ (cử chỉ)",
+       "vol": 0.28,
+       "start": 11.70001,
+       "dur": 0.35,
+       "off": 0,
+       "url": ""
+      }
+     ]
+    },
+    {
+     "id": "j9od7iebn",
+     "items": [
+      {
+       "id": "0x7phcebn",
+       "type": "aud",
+       "media": "stk-swish",
+       "name": "Vút nhỏ (cử chỉ)",
+       "vol": 0.28,
+       "start": 7.33334,
+       "dur": 0.35,
+       "off": 0,
+       "url": ""
+      },
+      {
+       "id": "syhehmebn",
+       "type": "aud",
+       "media": "stk-ding",
+       "name": "Ting vui",
+       "vol": 0.38,
+       "start": 11.73334,
+       "dur": 1.1,
+       "off": 0,
+       "url": ""
+      }
+     ]
+    }
+   ],
+   "bgt": "pano",
+   "bgm": "lib:con-duong-lang-giua-ruong-lua-xanh-mxn9ub9b1dp",
+   "bgfit": "cover",
+   "env": {
+    "preset": "sky",
+    "plock": true,
+    "pzoom": 0.75
+   },
+   "note": "Hai người chọn gốc thông làm động phủ để tu tiên | Dàn cảnh: Nana mệt và hay than nên là tâm điểm, đứng bên phải gần máy; Maria bên trái xa hơn, hào hứng chỉ tay lên núi.",
+   "bg2": "#5b3fa8",
+   "bga": 135,
+   "bgz": 100,
+   "bgx": 0,
+   "bgy": 0,
+   "camk": {
+    "id": "hluku7n2t",
+    "name": "Camera",
+    "isCam": true
+   }
+  },
+  {
+   "id": "h1mmf5427",
+   "name": "Số điện thoại không tồn tại",
+   "duration": 32.166666666666664,
+   "bg": "#171923",
+   "cam": null,
+   "chars": [
+    {
+     "id": "9ryk9b427",
+     "file": "Nu_sinh_Nhat.character.json",
+     "name": "Nana",
+     "custom": {
+      "id": "nana-mxt71osk",
+      "dataPath": "characters/custom/nana-mxt71osk.json",
+      "name": "Nana"
+     },
+     "x": 1.7,
+     "z": 0.8,
+     "y": 0,
+     "rot": -45,
+     "scale": 1,
+     "opacity": 1,
+     "rx": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "clips": [
+      {
+       "id": "jcgoar428",
+       "clip": "dung-tho-don-trong-tam",
+       "start": 0,
+       "dur": 4.9,
+       "loop": true
+      },
+      {
+       "id": "jbv4vj428",
+       "clip": "gen-vxbxbe41p",
+       "start": 5.266666666666667,
+       "dur": 4.3,
+       "loop": false
+      },
+      {
+       "id": "rgevyd428",
+       "clip": "dung-tho-don-trong-tam",
+       "start": 9.9,
+       "dur": 3.9,
+       "loop": true
+      },
+      {
+       "id": "snqwzn428",
+       "clip": "gen-o0p49841j",
+       "start": 14.166666666666666,
+       "dur": 3.3333,
+       "loop": false
+      },
+      {
+       "id": "ucwggn428",
+       "clip": "dung-tho-don-trong-tam",
+       "start": 17.766666666666666,
+       "dur": 4.5,
+       "loop": true
+      },
+      {
+       "id": "9njgjz428",
+       "clip": "lac-au-mxh0pgyb",
+       "start": 22.666666666666668,
+       "dur": 2.3333,
+       "loop": false
+      },
+      {
+       "id": "8jixg2428",
+       "clip": "dung-tho-don-trong-tam",
+       "start": 25.3,
+       "dur": 4.7,
+       "loop": true
+      },
+      {
+       "id": "q3apon428",
+       "clip": "gen-qfrn9l41d",
+       "start": 30.266666666666666,
+       "dur": 1.6333,
+       "loop": false
+      }
+     ],
+     "kf": {
+      "rot": [
+       {
+        "id": "mle1s0428",
+        "t": 5.40077,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "91zvh8428",
+        "t": 6.47354,
+        "v": [
+         3,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "idfxfi428",
+        "t": 8.86048,
+        "v": [
+         2.4,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "ffhpe4428",
+        "t": 9.93327,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "k2qos9428",
+        "t": 14.27778,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "5eqpnv428",
+        "t": 15.16667,
+        "v": [
+         0,
+         -48,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "3uojit428",
+        "t": 16.91111,
+        "v": [
+         0,
+         -47.4,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "z1p92w428",
+        "t": 17.8,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "lmzbkf428",
+        "t": 22.78343,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "zqr937428",
+        "t": 23.71758,
+        "v": [
+         -1.2,
+         -41.4,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "vlm2ry428",
+        "t": 25.63259,
+        "v": [
+         -0.96,
+         -42.12,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "vm8rle428",
+        "t": 26.56673,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "jfzyar428",
+        "t": 30.35,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "5wkzw1428",
+        "t": 30.91,
+        "v": [
+         -2.7,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "24xqrd428",
+        "t": 31.19,
+        "v": [
+         -2.16,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "njtxv2428",
+        "t": 31.75,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       }
+      ]
+     }
+    },
+    {
+     "id": "zjpsrk427",
+     "file": "Nu_sinh_Nhat.character.json",
+     "name": "Maria",
+     "custom": {
+      "id": "maria-mxsqqhqo",
+      "dataPath": "characters/custom/maria-mxsqqhqo.json",
+      "name": "Maria"
+     },
+     "x": -1.7,
+     "z": 0,
+     "y": 0,
+     "rot": 45,
+     "scale": 1,
+     "opacity": 1,
+     "rx": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "clips": [
+      {
+       "id": "vkfsmh428",
+       "clip": "dung-tho-tay-tha",
+       "start": 0,
+       "dur": 9.8,
+       "loop": true
+      },
+      {
+       "id": "pkrrg4428",
+       "clip": "agree-gesture-mxdgumpi",
+       "start": 10.166666666666666,
+       "dur": 3.7333,
+       "loop": false
+      },
+      {
+       "id": "4munmt428",
+       "clip": "dung-tho-tay-tha",
+       "start": 14.266666666666667,
+       "dur": 3.4333,
+       "loop": true
+      },
+      {
+       "id": "1dslf7428",
+       "clip": "gen-qfrn9l41d",
+       "start": 18.066666666666666,
+       "dur": 2.9,
+       "loop": false
+      },
+      {
+       "id": "l9wpra428",
+       "clip": "dung-tho-tay-tha",
+       "start": 21.3,
+       "dur": 5.1333,
+       "loop": true
+      },
+      {
+       "id": "ls7lsk428",
+       "clip": "gen-vxbxbe41p",
+       "start": 26.833333333333332,
+       "dur": 2.7333,
+       "loop": false
+      },
+      {
+       "id": "x7m3rq428",
+       "clip": "dung-tho-tay-tha",
+       "start": 29.766666666666666,
+       "dur": 2.3667,
+       "loop": true
+      }
+     ],
+     "kf": {
+      "rot": [
+       {
+        "id": "vywagc428",
+        "t": 10.26596,
+        "v": [
+         0,
+         45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "53zwv3428",
+        "t": 11.06028,
+        "v": [
+         1.5,
+         45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "0dp92h428",
+        "t": 13.10567,
+        "v": [
+         1.2,
+         45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "affqgg428",
+        "t": 13.9,
+        "v": [
+         0,
+         45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "vfdrru428",
+        "t": 18.19918,
+        "v": [
+         0,
+         45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "tkhkw4428",
+        "t": 19.25933,
+        "v": [
+         -2.1,
+         47.4,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "y5phwx428",
+        "t": 21.33986,
+        "v": [
+         -1.68,
+         46.92,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "mmd96z428",
+        "t": 22.4,
+        "v": [
+         0,
+         45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "jjlbj2428",
+        "t": 26.91862,
+        "v": [
+         0,
+         45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "qbh0j6428",
+        "t": 27.60096,
+        "v": [
+         2.1,
+         49.2,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "j3n27i428",
+        "t": 29.41767,
+        "v": [
+         1.68,
+         48.36,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "vemokt428",
+        "t": 30.1,
+        "v": [
+         0,
+         45,
+         0
+        ],
+        "e": "ease"
+       }
+      ]
+     }
+    }
+   ],
+   "props": [],
+   "lights": [
+    {
+     "id": "jfdd7dpzs",
+     "name": "Điểm 1",
+     "lt": "point",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": -1.2,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 4,
+     "decay": 2,
+     "intensity": 14,
+     "y": 3
+    },
+    {
+     "id": "0kwidrpzs",
+     "name": "Bán cầu 1",
+     "lt": "hemi",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": 0,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 2,
+     "color2": "#666070",
+     "y": 3
+    },
+    {
+     "id": "17v7ampzs",
+     "name": "Môi trường 1",
+     "lt": "amb",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": 0,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 0.8,
+     "y": 3
+    }
+   ],
+   "tracks": [
+    {
+     "id": "cxxven428",
+     "items": [
+      {
+       "id": "t2s68n428",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "9ryk9b427",
+       "shot": "medium",
+       "fp": null,
+       "fa": null,
+       "ffov": 35,
+       "yaw": 0,
+       "hgt": 0,
+       "pit": 0,
+       "rol": 0,
+       "pin": 0,
+       "fov": 35,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 0,
+       "dur": 5.2667,
+       "hide": [
+        "zjpsrk427"
+       ]
+      },
+      {
+       "id": "5pweu6428",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "9ryk9b427",
+       "shot": "close",
+       "fp": null,
+       "fa": null,
+       "ffov": 35,
+       "yaw": -24,
+       "hgt": 0,
+       "pit": 2,
+       "rol": 0,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 5.266666666666667,
+       "dur": 4.9,
+       "hide": [
+        "zjpsrk427"
+       ]
+      },
+      {
+       "id": "0tyn4p428",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "zjpsrk427",
+       "shot": "close",
+       "fp": null,
+       "fa": null,
+       "ffov": 35,
+       "yaw": 52,
+       "hgt": 0,
+       "pit": 0,
+       "rol": 0,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 10.166666666666666,
+       "dur": 4,
+       "hide": [
+        "9ryk9b427"
+       ]
+      },
+      {
+       "id": "7r6zew428",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "9ryk9b427",
+       "shot": "close",
+       "fp": null,
+       "fa": null,
+       "ffov": 35,
+       "yaw": 0,
+       "hgt": 0.1,
+       "pit": 26,
+       "rol": 0,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 14.166666666666666,
+       "dur": 3.9,
+       "hide": [
+        "zjpsrk427"
+       ]
+      },
+      {
+       "id": "ykkqaf428",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "zjpsrk427",
+       "shot": "close",
+       "fp": null,
+       "fa": null,
+       "ffov": 35,
+       "yaw": 0,
+       "hgt": 0.1,
+       "pit": 26,
+       "rol": 0,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 18.066666666666666,
+       "dur": 4.6,
+       "hide": [
+        "9ryk9b427"
+       ]
+      },
+      {
+       "id": "578huq428",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "9ryk9b427",
+       "shot": "close",
+       "fp": null,
+       "fa": null,
+       "ffov": 35,
+       "yaw": 0,
+       "hgt": 0,
+       "pit": 0,
+       "rol": 0,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 22.666666666666668,
+       "dur": 4.1667,
+       "hide": [
+        "zjpsrk427"
+       ]
+      },
+      {
+       "id": "goqr21428",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "zjpsrk427",
+       "shot": "close",
+       "fp": null,
+       "fa": null,
+       "ffov": 35,
+       "yaw": 0,
+       "hgt": 0.1,
+       "pit": 26,
+       "rol": 0,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.8,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 26.833333333333332,
+       "dur": 3.4333,
+       "hide": [
+        "9ryk9b427"
+       ]
+      },
+      {
+       "id": "hs3rs4428",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "9ryk9b427",
+       "shot": "close",
+       "fp": null,
+       "fa": null,
+       "ffov": 35,
+       "yaw": 0,
+       "hgt": 0,
+       "pit": 0,
+       "rol": 0,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 30.266666666666666,
+       "dur": 1.8667,
+       "hide": [
+        "zjpsrk427"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cq2psu428",
+     "items": [
+      {
+       "id": "s4ue0y428",
+       "type": "tts",
+       "text": "Ba ngày trôi qua, sư phụ vẫn chưa xuất hiện.",
+       "lang": "vi",
+       "ch": "",
+       "voice": "",
+       "rate": 1,
+       "pitch": 1,
+       "vol": 1,
+       "start": 1.4,
+       "dur": 3.6,
+       "media": "7pl16zxld",
+       "off": 0,
+       "baked": {
+        "rate": 1,
+        "pitch": 1,
+        "eng": "edge",
+        "text": "Ba ngày trôi qua, sư phụ vẫn chưa xuất hiện.",
+        "voice": "edge:vi-VN-HoaiMyNeural"
+       }
+      },
+      {
+       "id": "g10dsi428",
+       "type": "tts",
+       "text": "Maria, ba ngày rồi mà sư phụ chưa tới. Tớ đói lắm.",
+       "lang": "vi",
+       "ch": "9ryk9b427",
+       "voice": "edge:vi-VN-HoaiMyNeural",
+       "pitch": 1.12,
+       "rate": 1.15,
+       "vol": 1,
+       "start": 5.266666666666667,
+       "dur": 4.666666666666667,
+       "media": "bf4uq0ycp",
+       "off": 0,
+       "baked": {
+        "rate": 1.15,
+        "pitch": 1.12,
+        "eng": "edge",
+        "text": "Maria, ba ngày rồi mà sư phụ chưa tới. Tớ đói lắm.",
+        "voice": "edge:vi-VN-HoaiMyNeural"
+       }
+      },
+      {
+       "id": "11y7at428",
+       "type": "tts",
+       "text": "Chắc sư phụ đang bế quan, mình ráng chờ thêm nhé Nana.",
+       "lang": "vi",
+       "ch": "zjpsrk427",
+       "voice": "edge:vi-VN-HoaiMyNeural",
+       "pitch": 1,
+       "rate": 1.15,
+       "vol": 1,
+       "start": 10.166666666666666,
+       "dur": 3.7333333333333334,
+       "media": "9y3ehjz2h",
+       "off": 0,
+       "baked": {
+        "rate": 1.15,
+        "pitch": 1,
+        "eng": "edge",
+        "text": "Chắc sư phụ đang bế quan, mình ráng chờ thêm nhé Nana.",
+        "voice": "edge:vi-VN-HoaiMyNeural"
+       }
+      },
+      {
+       "id": "q31375428",
+       "type": "tts",
+       "text": "Cậu gọi số trên tờ rơi thử xem, tớ muốn hỏi rõ.",
+       "lang": "vi",
+       "ch": "9ryk9b427",
+       "voice": "edge:vi-VN-HoaiMyNeural",
+       "pitch": 1.12,
+       "rate": 1.15,
+       "vol": 1,
+       "start": 14.166666666666666,
+       "dur": 3.6333333333333333,
+       "media": "mevy5vzrn",
+       "off": 0,
+       "baked": {
+        "rate": 1.15,
+        "pitch": 1.12,
+        "eng": "edge",
+        "text": "Cậu gọi số trên tờ rơi thử xem, tớ muốn hỏi rõ.",
+        "voice": "edge:vi-VN-HoaiMyNeural"
+       }
+      },
+      {
+       "id": "l0kgig428",
+       "type": "tts",
+       "text": "Để tớ gọi... Lạ thật, số này báo không tồn tại.",
+       "lang": "vi",
+       "ch": "zjpsrk427",
+       "voice": "edge:vi-VN-HoaiMyNeural",
+       "pitch": 1,
+       "rate": 1.15,
+       "vol": 1,
+       "start": 18.066666666666666,
+       "dur": 4.333333333333333,
+       "media": "tzmrwm0jv",
+       "off": 0,
+       "baked": {
+        "rate": 1.15,
+        "pitch": 1,
+        "eng": "edge",
+        "text": "Để tớ gọi... Lạ thật, số này báo không tồn tại.",
+        "voice": "edge:vi-VN-HoaiMyNeural"
+       }
+      },
+      {
+       "id": "xziib6428",
+       "type": "tts",
+       "text": "Không tồn tại? Cậu đã chuyển học phí cho ai vậy?",
+       "lang": "vi",
+       "ch": "9ryk9b427",
+       "voice": "edge:vi-VN-HoaiMyNeural",
+       "pitch": 1.12,
+       "rate": 1.15,
+       "vol": 1,
+       "start": 22.666666666666668,
+       "dur": 3.9,
+       "media": "l5lsan1db",
+       "off": 0,
+       "baked": {
+        "rate": 1.15,
+        "pitch": 1.12,
+        "eng": "edge",
+        "text": "Không tồn tại? Cậu đã chuyển học phí cho ai vậy?",
+        "voice": "edge:vi-VN-HoaiMyNeural"
+       }
+      },
+      {
+       "id": "vgzwu0428",
+       "type": "tts",
+       "text": "Tớ chuyển hết tiền tiết kiệm vào tài khoản trên tờ rơi.",
+       "lang": "vi",
+       "ch": "zjpsrk427",
+       "voice": "edge:vi-VN-HoaiMyNeural",
+       "pitch": 1,
+       "rate": 1.15,
+       "vol": 1,
+       "start": 26.833333333333332,
+       "dur": 3.2666666666666666,
+       "media": "xjwr9p23q",
+       "off": 0,
+       "baked": {
+        "rate": 1.15,
+        "pitch": 1,
+        "eng": "edge",
+        "text": "Tớ chuyển hết tiền tiết kiệm vào tài khoản trên tờ rơi.",
+        "voice": "edge:vi-VN-HoaiMyNeural"
+       }
+      }
+     ]
+    },
+    {
+     "id": "s0pjeb428",
+     "items": [
+      {
+       "id": "zesa5v428",
+       "type": "expr",
+       "ch": "9ryk9b427",
+       "expr": "ex-mxe4vzba32x",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "start": 5.266666666666667,
+       "dur": 4.8
+      },
+      {
+       "id": "n7iqar428",
+       "type": "expr",
+       "ch": "9ryk9b427",
+       "expr": "ex-mxe4tsyrgpq",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "start": 14.166666666666666,
+       "dur": 3.8
+      },
+      {
+       "id": "h1apmp428",
+       "type": "expr",
+       "ch": "9ryk9b427",
+       "expr": "ex-mxe4tsyrgpq",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "start": 22.666666666666668,
+       "dur": 4.0667
+      },
+      {
+       "id": "15d9s4428",
+       "type": "expr",
+       "ch": "9ryk9b427",
+       "expr": "ex-mxe4tsyrgpq",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "start": 30.266666666666666,
+       "dur": 1.5667
+      }
+     ]
+    },
+    {
+     "id": "t6mmly428",
+     "items": [
+      {
+       "id": "h61s7p428",
+       "type": "expr",
+       "ch": "zjpsrk427",
+       "expr": "ex-mxe4tsyrgpq",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "start": 10.166666666666666,
+       "dur": 3.9
+      },
+      {
+       "id": "y8smun428",
+       "type": "expr",
+       "ch": "zjpsrk427",
+       "expr": "ex-mxe4um5tk1q",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "start": 18.066666666666666,
+       "dur": 4.5
+      },
+      {
+       "id": "cjd3sg428",
+       "type": "expr",
+       "ch": "zjpsrk427",
+       "expr": "ex-mxe4um5tk1q",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "start": 26.833333333333332,
+       "dur": 3.3667
+      }
+     ]
+    },
+    {
+     "id": "j5xgop428",
+     "items": [
+      {
+       "id": "86ey20428",
+       "type": "aud",
+       "media": "stk-whoosh",
+       "name": "Vút chuyển cảnh",
+       "vol": 0.4,
+       "start": 0,
+       "dur": 0.8,
+       "off": 0,
+       "url": ""
+      },
+      {
+       "id": "apxozy428",
+       "type": "aud",
+       "media": "stk-swish",
+       "name": "Vút nhỏ (cử chỉ)",
+       "vol": 0.28,
+       "start": 5.266666666666667,
+       "dur": 0.35,
+       "off": 0,
+       "url": ""
+      },
+      {
+       "id": "wwbiko428",
+       "type": "aud",
+       "media": "stk-swish",
+       "name": "Vút nhỏ (cử chỉ)",
+       "vol": 0.28,
+       "start": 10.166666666666666,
+       "dur": 0.35,
+       "off": 0,
+       "url": ""
+      },
+      {
+       "id": "0ixkc6428",
+       "type": "aud",
+       "media": "stk-swish",
+       "name": "Vút nhỏ (cử chỉ)",
+       "vol": 0.28,
+       "start": 14.166666666666666,
+       "dur": 0.35,
+       "off": 0,
+       "url": ""
+      },
+      {
+       "id": "p98o4l428",
+       "type": "aud",
+       "media": "stk-swish",
+       "name": "Vút nhỏ (cử chỉ)",
+       "vol": 0.28,
+       "start": 18.066666666666666,
+       "dur": 0.35,
+       "off": 0,
+       "url": ""
+      },
+      {
+       "id": "mm1z66428",
+       "type": "aud",
+       "media": "stk-swish",
+       "name": "Vút nhỏ (cử chỉ)",
+       "vol": 0.28,
+       "start": 22.666666666666668,
+       "dur": 0.35,
+       "off": 0,
+       "url": ""
+      },
+      {
+       "id": "f8i2e1428",
+       "type": "aud",
+       "media": "stk-shy",
+       "name": "Tim đập (xấu hổ)",
+       "vol": 0.46,
+       "start": 26.833333333333332,
+       "dur": 1,
+       "off": 0,
+       "url": ""
+      },
+      {
+       "id": "awl3zd428",
+       "type": "aud",
+       "media": "stk-swish",
+       "name": "Vút nhỏ (cử chỉ)",
+       "vol": 0.28,
+       "start": 30.266666666666666,
+       "dur": 0.35,
+       "off": 0,
+       "url": ""
+      }
+     ]
+    },
+    {
+     "id": "b94ube428",
+     "items": [
+      {
+       "id": "ssrlew428",
+       "type": "aud",
+       "media": "stk-caption",
+       "name": "Hiện chú thích",
+       "vol": 0.3,
+       "start": 0.26666666666666666,
+       "dur": 0.7,
+       "off": 0,
+       "url": ""
+      },
+      {
+       "id": "uo96j3428",
+       "type": "aud",
+       "media": "stk-sad",
+       "name": "Buồn",
+       "vol": 0.38,
+       "start": 5.333333333333333,
+       "dur": 1.7,
+       "off": 0,
+       "url": ""
+      },
+      {
+       "id": "yz0027428",
+       "type": "aud",
+       "media": "stk-doubt",
+       "name": "Hmm nghi ngờ",
+       "vol": 0.38,
+       "start": 14.233333333333333,
+       "dur": 1.1,
+       "off": 0,
+       "url": ""
+      },
+      {
+       "id": "zkdleo428",
+       "type": "aud",
+       "media": "stk-surprise",
+       "name": "Ồ! ngạc nhiên",
+       "vol": 0.38,
+       "start": 18.133333333333333,
+       "dur": 0.9,
+       "off": 0,
+       "url": ""
+      },
+      {
+       "id": "klzgaa428",
+       "type": "aud",
+       "media": "stk-swish",
+       "name": "Vút nhỏ (cử chỉ)",
+       "vol": 0.28,
+       "start": 26.833333333333332,
+       "dur": 0.35,
+       "off": 0,
+       "url": ""
+      },
+      {
+       "id": "tie58q428",
+       "type": "aud",
+       "media": "stk-surprise",
+       "name": "Ồ! ngạc nhiên",
+       "vol": 0.38,
+       "start": 30.3,
+       "dur": 0.9,
+       "off": 0,
+       "url": ""
+      }
+     ]
+    }
+   ],
+   "bgt": "pano",
+   "bgm": "lib:con-duong-lang-giua-ruong-lua-xanh-mxn9ub9b1dp",
+   "bgfit": "cover",
+   "env": {
+    "preset": "sky",
+    "plock": true,
+    "pzoom": 0.75
+   },
+   "note": "Số trên tờ rơi không tồn tại và Maria thú nhận đã chuyển hết tiền | Dàn cảnh: Nana là người đòi sự thật nên đứng phải gần máy; Maria đứng trái xa hơn, dần co rúm lại vì xấu hổ khi bị hỏi.",
+   "bg2": "#5b3fa8",
+   "bga": 135,
+   "bgz": 100,
+   "bgx": 0,
+   "bgy": 0,
+   "camk": {
+    "id": "jt7iueeca",
+    "name": "Camera",
+    "isCam": true
+   }
+  },
+  {
+   "id": "3ar0sn428",
+   "name": "Bị lừa rồi",
+   "duration": 27.666666666666668,
+   "bg": "#171923",
+   "cam": null,
+   "chars": [
+    {
+     "id": "i7le56428",
+     "file": "Nu_sinh_Nhat.character.json",
+     "name": "Nana",
+     "custom": {
+      "id": "nana-mxt71osk",
+      "dataPath": "characters/custom/nana-mxt71osk.json",
+      "name": "Nana"
+     },
+     "x": 1.7,
+     "z": 0.8,
+     "y": 0,
+     "rot": -45,
+     "scale": 1,
+     "opacity": 1,
+     "rx": 1.4453,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "clips": [
+      {
+       "id": "fknqco429",
+       "clip": "dung-tho-don-trong-tam",
+       "start": 0,
+       "dur": 1.1667,
+       "loop": true
+      },
+      {
+       "id": "gmbyjn429",
+       "clip": "gen-o0p49841j",
+       "start": 1.4,
+       "dur": 3.6333,
+       "loop": false
+      },
+      {
+       "id": "zpfh8a429",
+       "clip": "dung-tho-don-trong-tam",
+       "start": 5.333333333333333,
+       "dur": 6.1,
+       "loop": true
+      },
+      {
+       "id": "t8ncfx429",
+       "clip": "tuc-gian-giam-chan-ngang-au-nhin-thang-mxh3cz7p",
+       "start": 11.666666666666666,
+       "dur": 3.2667,
+       "loop": false
+      },
+      {
+       "id": "exardd429",
+       "clip": "dung-tho-don-trong-tam",
+       "start": 15.233333333333333,
+       "dur": 1.8,
+       "loop": true
+      },
+      {
+       "id": "dsxf6p429",
+       "clip": "agree-gesture-mxdgumpi",
+       "start": 17.266666666666666,
+       "dur": 3.5667,
+       "loop": false
+      },
+      {
+       "id": "1uy7xv429",
+       "clip": "dung-tho-don-trong-tam",
+       "start": 21.2,
+       "dur": 4.2667,
+       "loop": true
+      },
+      {
+       "id": "lz55pl429",
+       "clip": "nhay-len-vui-suong-mxnbxj54",
+       "start": 25.733333333333334,
+       "dur": 1.5,
+       "loop": false
+      }
+     ],
+     "kf": {
+      "rot": [
+       {
+        "id": "mm5wq2429",
+        "t": 1.51813,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "ae3gem429",
+        "t": 2.46318,
+        "v": [
+         1.5,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "umt6fs429",
+        "t": 3.82168,
+        "v": [
+         1.2,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "eflfe3429",
+        "t": 4.76673,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "pczaym429",
+        "t": 11.78381,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "f8vv7k429",
+        "t": 12.72096,
+        "v": [
+         2.1,
+         -42.3,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "vl2zbp429",
+        "t": 14.39612,
+        "v": [
+         1.68,
+         -42.84,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "0dkc14429",
+        "t": 15.33327,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "lx4pz1429",
+        "t": 17.35651,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "9kjeua429",
+        "t": 18.07521,
+        "v": [
+         0.9,
+         -47.7,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "1rdztk429",
+        "t": 20.11455,
+        "v": [
+         0.72,
+         -47.16,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "tf8r7o429",
+        "t": 20.83327,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "xsw35r429",
+        "t": 25.85,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "1ofgip429",
+        "t": 26.41,
+        "v": [
+         -1.2,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "5rdocg429",
+        "t": 26.69,
+        "v": [
+         -0.96,
+         -45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "5v8jrl429",
+        "t": 27.25,
+        "v": [
+         0,
+         -45,
+         0
+        ],
+        "e": "ease"
+       }
+      ]
+     }
+    },
+    {
+     "id": "cfk53u428",
+     "file": "Nu_sinh_Nhat.character.json",
+     "name": "Maria",
+     "custom": {
+      "id": "maria-mxsqqhqo",
+      "dataPath": "characters/custom/maria-mxsqqhqo.json",
+      "name": "Maria"
+     },
+     "x": -1.7,
+     "z": 0,
+     "y": 0,
+     "rot": 45,
+     "scale": 1,
+     "opacity": 1,
+     "rx": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "clips": [
+      {
+       "id": "70w3cd429",
+       "clip": "dung-tho-tay-tha",
+       "start": 0,
+       "dur": 4.6333,
+       "loop": true
+      },
+      {
+       "id": "yllx96429",
+       "clip": "gen-oy5wwr41v",
+       "start": 5.033333333333333,
+       "dur": 2.8667,
+       "loop": false
+      },
+      {
+       "id": "bnrmwm429",
+       "clip": "dung-tho-tay-tha",
+       "start": 8.2,
+       "dur": 1.7,
+       "loop": true
+      },
+      {
+       "id": "1rxuht429",
+       "clip": "gen-qfrn9l41d",
+       "start": 10.166666666666666,
+       "dur": 1.6667,
+       "loop": false
+      },
+      {
+       "id": "0ezkrg429",
+       "clip": "dung-tho-tay-tha",
+       "start": 12.133333333333333,
+       "dur": 3.0667,
+       "loop": true
+      },
+      {
+       "id": "t7friu429",
+       "clip": "gen-vxbxbe41p",
+       "start": 15.466666666666667,
+       "dur": 1.9333,
+       "loop": false
+      },
+      {
+       "id": "kkce9e429",
+       "clip": "dung-tho-tay-tha",
+       "start": 17.633333333333333,
+       "dur": 3.1,
+       "loop": true
+      },
+      {
+       "id": "qlvmlo429",
+       "clip": "gen-vxbxbe41p",
+       "start": 21.066666666666666,
+       "dur": 4.1,
+       "loop": false
+      },
+      {
+       "id": "bhm4qw429",
+       "clip": "dung-tho-tay-tha",
+       "start": 25.466666666666665,
+       "dur": 2.1667,
+       "loop": true
+      }
+     ],
+     "kf": {
+      "rot": [
+       {
+        "id": "h9tw88429",
+        "t": 5.51295,
+        "v": [
+         0,
+         45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "onh1eq429",
+        "t": 5.87265,
+        "v": [
+         -8,
+         45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "m9u5la429",
+        "t": 7.19158,
+        "v": [
+         -8,
+         45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "0oitrc429",
+        "t": 7.55128,
+        "v": [
+         0,
+         45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "s9c6kt429",
+        "t": 10.28075,
+        "v": [
+         0,
+         45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "duu3ot429",
+        "t": 10.83511,
+        "v": [
+         -2.7,
+         45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "2e6cnj429",
+        "t": 11.1123,
+        "v": [
+         -2.16,
+         45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "22xill429",
+        "t": 11.66667,
+        "v": [
+         0,
+         45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "1f8l5l429",
+        "t": 15.58114,
+        "v": [
+         0,
+         45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "0fmxq0429",
+        "t": 16.25535,
+        "v": [
+         2.4,
+         41.4,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "s535e7429",
+        "t": 16.59246,
+        "v": [
+         1.92,
+         42.12,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "2huevx429",
+        "t": 17.26667,
+        "v": [
+         0,
+         45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "l5516g429",
+        "t": 21.19437,
+        "v": [
+         0,
+         45,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "7ieyps429",
+        "t": 22.21596,
+        "v": [
+         2.1,
+         49.2,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "md6yxy429",
+        "t": 24.5784,
+        "v": [
+         1.68,
+         48.36,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "7rpq4i429",
+        "t": 25.6,
+        "v": [
+         0,
+         45,
+         0
+        ],
+        "e": "ease"
+       }
+      ]
+     }
+    }
+   ],
+   "props": [],
+   "lights": [
+    {
+     "id": "4iql05pzs",
+     "name": "Điểm 1",
+     "lt": "point",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": -1.2,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 4,
+     "decay": 2,
+     "intensity": 14,
+     "y": 3
+    },
+    {
+     "id": "gxx7ywpzs",
+     "name": "Bán cầu 1",
+     "lt": "hemi",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": 0,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 2,
+     "color2": "#666070",
+     "y": 3
+    },
+    {
+     "id": "z0odmnpzs",
+     "name": "Môi trường 1",
+     "lt": "amb",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": 0,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 0.8,
+     "y": 3
+    }
+   ],
+   "tracks": [
+    {
+     "id": "1v81w7429",
+     "items": [
+      {
+       "id": "ot0fwz429",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "i7le56428",
+       "shot": "close",
+       "fp": null,
+       "fa": null,
+       "ffov": 35,
+       "yaw": -52,
+       "hgt": 0,
+       "pit": 0,
+       "rol": 0,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 0,
+       "dur": 5.0333,
+       "hide": [
+        "cfk53u428"
+       ]
+      },
+      {
+       "id": "ux6qhm429",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "cfk53u428",
+       "shot": "medium",
+       "fp": null,
+       "fa": null,
+       "ffov": 35,
+       "yaw": 52,
+       "hgt": 0,
+       "pit": 0,
+       "rol": 0,
+       "pin": 0,
+       "fov": 35,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 5.033333333333333,
+       "dur": 5.1333,
+       "hide": [
+        "i7le56428"
+       ]
+      },
+      {
+       "id": "sk9gjx429",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "cfk53u428",
+       "shot": "close",
+       "fp": null,
+       "fa": null,
+       "ffov": 35,
+       "yaw": 52,
+       "hgt": 0,
+       "pit": 0,
+       "rol": 0,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 10.166666666666666,
+       "dur": 1.5,
+       "hide": [
+        "i7le56428"
+       ]
+      },
+      {
+       "id": "dm48m7429",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "i7le56428",
+       "shot": "close",
+       "fp": null,
+       "fa": null,
+       "ffov": 35,
+       "yaw": 0,
+       "hgt": 0.1,
+       "pit": 26,
+       "rol": 0,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.8,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 11.666666666666666,
+       "dur": 3.8,
+       "hide": [
+        "cfk53u428"
+       ]
+      },
+      {
+       "id": "9rkue7429",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "cfk53u428",
+       "shot": "close",
+       "fp": null,
+       "fa": null,
+       "ffov": 35,
+       "yaw": 18,
+       "hgt": 0.1,
+       "pit": 20,
+       "rol": 7,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 15.466666666666667,
+       "dur": 1.8,
+       "hide": [
+        "i7le56428"
+       ]
+      },
+      {
+       "id": "voj7e4429",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "i7le56428",
+       "shot": "close",
+       "fp": null,
+       "fa": null,
+       "ffov": 35,
+       "yaw": 0,
+       "hgt": 0,
+       "pit": 0,
+       "rol": 0,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 17.266666666666666,
+       "dur": 3.8,
+       "hide": [
+        "cfk53u428"
+       ]
+      },
+      {
+       "id": "ycerwd429",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "cfk53u428",
+       "shot": "close",
+       "fp": null,
+       "fa": null,
+       "ffov": 35,
+       "yaw": 0,
+       "hgt": 0.1,
+       "pit": 26,
+       "rol": 0,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 21.066666666666666,
+       "dur": 4.6667,
+       "hide": [
+        "i7le56428"
+       ]
+      },
+      {
+       "id": "yh65du429",
+       "type": "cam",
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "i7le56428",
+       "shot": "close",
+       "fp": null,
+       "fa": null,
+       "ffov": 35,
+       "yaw": 24,
+       "hgt": 0,
+       "pit": 2,
+       "rol": 0,
+       "pin": 0,
+       "fov": 30,
+       "mv": "none",
+       "mva": 0.45,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "start": 25.733333333333334,
+       "dur": 1.9,
+       "hide": [
+        "cfk53u428"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "oex6vu429",
+     "items": [
+      {
+       "id": "v6pviz429",
+       "type": "tts",
+       "text": "Maria, cậu đọc kỹ lại tờ rơi giúp tớ nhé.",
+       "lang": "vi",
+       "ch": "i7le56428",
+       "voice": "edge:vi-VN-HoaiMyNeural",
+       "pitch": 1.12,
+       "rate": 1.15,
+       "vol": 1,
+       "start": 1.4,
+       "dur": 3.3666666666666667,
+       "media": "jhja3u2vr",
+       "off": 0,
+       "baked": {
+        "rate": 1.15,
+        "pitch": 1.12,
+        "eng": "edge",
+        "text": "Maria, cậu đọc kỹ lại tờ rơi giúp tớ nhé.",
+        "voice": "edge:vi-VN-HoaiMyNeural"
+       }
+      },
+      {
+       "id": "bk3oml429",
+       "type": "tts",
+       "text": "Đọc rồi mà... Ơ, không có tên sư phụ, cũng không có địa chỉ!",
+       "lang": "vi",
+       "ch": "cfk53u428",
+       "voice": "edge:vi-VN-HoaiMyNeural",
+       "pitch": 1,
+       "rate": 1.15,
+       "vol": 1,
+       "start": 5.033333333333333,
+       "dur": 5,
+       "media": "hnf3tp3p1",
+       "off": 0,
+       "baked": {
+        "rate": 1.15,
+        "pitch": 1,
+        "eng": "edge",
+        "text": "Đọc rồi mà... Ơ, không có tên sư phụ, cũng không có địa chỉ!",
+        "voice": "edge:vi-VN-HoaiMyNeural"
+       }
+      },
+      {
+       "id": "dvt7eq429",
+       "type": "tts",
+       "text": "Vậy là cậu bị lừa mất hết tiền rồi, Maria ơi!",
+       "lang": "vi",
+       "ch": "i7le56428",
+       "voice": "edge:vi-VN-HoaiMyNeural",
+       "pitch": 1.12,
+       "rate": 1.15,
+       "vol": 1,
+       "start": 11.666666666666666,
+       "dur": 3.6666666666666665,
+       "media": "pnnra24ew",
+       "off": 0,
+       "baked": {
+        "rate": 1.15,
+        "pitch": 1.12,
+        "eng": "edge",
+        "text": "Vậy là cậu bị lừa mất hết tiền rồi, Maria ơi!",
+        "voice": "edge:vi-VN-HoaiMyNeural"
+       }
+      },
+      {
+       "id": "25u9se429",
+       "type": "tts",
+       "text": "Thôi đừng buồn, mình xuống núi báo công an cùng nhau nhé.",
+       "lang": "vi",
+       "ch": "i7le56428",
+       "voice": "edge:vi-VN-HoaiMyNeural",
+       "pitch": 1.12,
+       "rate": 1.15,
+       "vol": 1,
+       "start": 17.266666666666666,
+       "dur": 3.566666666666667,
+       "media": "9vg8sz550",
+       "off": 0,
+       "baked": {
+        "rate": 1.15,
+        "pitch": 1.12,
+        "eng": "edge",
+        "text": "Thôi đừng buồn, mình xuống núi báo công an cùng nhau nhé.",
+        "voice": "edge:vi-VN-HoaiMyNeural"
+       }
+      },
+      {
+       "id": "p0u0vv429",
+       "type": "tts",
+       "text": "Cảm ơn Nana. Lần sau tớ sẽ đọc kỹ trước khi tin ai.",
+       "lang": "vi",
+       "ch": "cfk53u428",
+       "voice": "edge:vi-VN-HoaiMyNeural",
+       "pitch": 1,
+       "rate": 1.15,
+       "vol": 1,
+       "start": 21.066666666666666,
+       "dur": 4.533333333333333,
+       "media": "uzonum5x3",
+       "off": 0,
+       "baked": {
+        "rate": 1.15,
+        "pitch": 1,
+        "eng": "edge",
+        "text": "Cảm ơn Nana. Lần sau tớ sẽ đọc kỹ trước khi tin ai.",
+        "voice": "edge:vi-VN-HoaiMyNeural"
+       }
+      }
+     ]
+    },
+    {
+     "id": "gpw7ik429",
+     "items": [
+      {
+       "id": "0qrhtf429",
+       "type": "expr",
+       "ch": "i7le56428",
+       "expr": "ex-mxe4tsyrgpq",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "start": 1.4,
+       "dur": 3.5333
+      },
+      {
+       "id": "h14zok429",
+       "type": "expr",
+       "ch": "i7le56428",
+       "expr": "ex-mxe4uhhpp13",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "start": 11.666666666666666,
+       "dur": 3.7667
+      },
+      {
+       "id": "kemy34429",
+       "type": "expr",
+       "ch": "i7le56428",
+       "expr": "ex-mxe4u2sp5qf",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "start": 17.266666666666666,
+       "dur": 3.7
+      },
+      {
+       "id": "hbsaop429",
+       "type": "expr",
+       "ch": "i7le56428",
+       "expr": "ex-mxe4u2sp5qf",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "start": 25.733333333333334,
+       "dur": 1.6
+      }
+     ]
+    },
+    {
+     "id": "imur4q429",
+     "items": [
+      {
+       "id": "nfei7g429",
+       "type": "expr",
+       "ch": "cfk53u428",
+       "expr": "ex-mxe4um5tk1q",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "start": 5.033333333333333,
+       "dur": 5.1
+      },
+      {
+       "id": "8ibngk429",
+       "type": "expr",
+       "ch": "cfk53u428",
+       "expr": "ex-mxe4um5tk1q",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "start": 10.166666666666666,
+       "dur": 1.6
+      },
+      {
+       "id": "qrshl4429",
+       "type": "expr",
+       "ch": "cfk53u428",
+       "expr": "ex-mxe4vzba32x",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "start": 15.466666666666667,
+       "dur": 1.8667
+      },
+      {
+       "id": "r6lspf429",
+       "type": "expr",
+       "ch": "cfk53u428",
+       "expr": "ex-mxe4um5tk1q",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "start": 21.066666666666666,
+       "dur": 4.6333
+      }
+     ]
+    },
+    {
+     "id": "g608qc429",
+     "items": [
+      {
+       "id": "cevvkk429",
+       "type": "aud",
+       "media": "stk-whoosh",
+       "name": "Vút chuyển cảnh",
+       "vol": 0.4,
+       "start": 0,
+       "dur": 0.8,
+       "off": 0,
+       "url": ""
+      },
+      {
+       "id": "k4v0l1429",
+       "type": "aud",
+       "media": "stk-swish",
+       "name": "Vút nhỏ (cử chỉ)",
+       "vol": 0.28,
+       "start": 1.4,
+       "dur": 0.35,
+       "off": 0,
+       "url": ""
+      },
+      {
+       "id": "y8lejb429",
+       "type": "aud",
+       "media": "stk-swish",
+       "name": "Vút nhỏ (cử chỉ)",
+       "vol": 0.28,
+       "start": 5.033333333333333,
+       "dur": 0.35,
+       "off": 0,
+       "url": ""
+      },
+      {
+       "id": "dx2h2b429",
+       "type": "aud",
+       "media": "stk-swish",
+       "name": "Vút nhỏ (cử chỉ)",
+       "vol": 0.28,
+       "start": 10.166666666666666,
+       "dur": 0.35,
+       "off": 0,
+       "url": ""
+      },
+      {
+       "id": "03n6hw429",
+       "type": "aud",
+       "media": "stk-anger",
+       "name": "Bùm giận",
+       "vol": 0.46,
+       "start": 11.666666666666666,
+       "dur": 1,
+       "off": 0,
+       "url": ""
+      },
+      {
+       "id": "dcqoxa429",
+       "type": "aud",
+       "media": "stk-swish",
+       "name": "Vút nhỏ (cử chỉ)",
+       "vol": 0.28,
+       "start": 15.466666666666667,
+       "dur": 0.35,
+       "off": 0,
+       "url": ""
+      },
+      {
+       "id": "n2drj6429",
+       "type": "aud",
+       "media": "stk-swish",
+       "name": "Vút nhỏ (cử chỉ)",
+       "vol": 0.28,
+       "start": 17.266666666666666,
+       "dur": 0.35,
+       "off": 0,
+       "url": ""
+      },
+      {
+       "id": "7ewhgn429",
+       "type": "aud",
+       "media": "stk-swish",
+       "name": "Vút nhỏ (cử chỉ)",
+       "vol": 0.28,
+       "start": 21.066666666666666,
+       "dur": 0.35,
+       "off": 0,
+       "url": ""
+      },
+      {
+       "id": "9pphu4429",
+       "type": "aud",
+       "media": "stk-swish",
+       "name": "Vút nhỏ (cử chỉ)",
+       "vol": 0.28,
+       "start": 25.733333333333334,
+       "dur": 0.35,
+       "off": 0,
+       "url": ""
+      }
+     ]
+    },
+    {
+     "id": "wj8jy3429",
+     "items": [
+      {
+       "id": "c938jw429",
+       "type": "aud",
+       "media": "stk-caption",
+       "name": "Hiện chú thích",
+       "vol": 0.3,
+       "start": 0.26666666666666666,
+       "dur": 0.7,
+       "off": 0,
+       "url": ""
+      },
+      {
+       "id": "bgh18x429",
+       "type": "aud",
+       "media": "stk-surprise",
+       "name": "Ồ! ngạc nhiên",
+       "vol": 0.38,
+       "start": 5.1,
+       "dur": 0.9,
+       "off": 0,
+       "url": ""
+      },
+      {
+       "id": "7dfiy2429",
+       "type": "aud",
+       "media": "stk-surprise",
+       "name": "Ồ! ngạc nhiên",
+       "vol": 0.38,
+       "start": 10.233333333333333,
+       "dur": 0.9,
+       "off": 0,
+       "url": ""
+      },
+      {
+       "id": "0cz7j2429",
+       "type": "aud",
+       "media": "stk-swish",
+       "name": "Vút nhỏ (cử chỉ)",
+       "vol": 0.28,
+       "start": 11.666666666666666,
+       "dur": 0.35,
+       "off": 0,
+       "url": ""
+      },
+      {
+       "id": "2bqzxz429",
+       "type": "aud",
+       "media": "stk-sad",
+       "name": "Buồn",
+       "vol": 0.38,
+       "start": 15.533333333333333,
+       "dur": 1.7,
+       "off": 0,
+       "url": ""
+      },
+      {
+       "id": "orbbje429",
+       "type": "aud",
+       "media": "stk-ding",
+       "name": "Ting vui",
+       "vol": 0.38,
+       "start": 25.8,
+       "dur": 1.1,
+       "off": 0,
+       "url": ""
+      }
+     ]
+    }
+   ],
+   "bgt": "pano",
+   "bgm": "lib:con-duong-lang-giua-ruong-lua-xanh-mxn9ub9b1dp",
+   "bgfit": "cover",
+   "env": {
+    "preset": "sky",
+    "plock": true,
+    "pzoom": 0.75
+   },
+   "note": "Hai người nhận ra mình bị lừa và quyết định xuống núi báo công an | Dàn cảnh: Nana là tâm điểm đứng phải gần máy khi vạch trần sự thật; Maria đứng trái xa hơn, cúi đầu vì xấu hổ và tủi thân.",
+   "bg2": "#5b3fa8",
+   "bga": 135,
+   "bgz": 100,
+   "bgx": 0,
+   "bgy": 0,
+   "camk": {
+    "id": "vxgig553n",
+    "name": "Camera",
+    "isCam": true
+   }
   }
  ],
  "fmt": {
@@ -669,7 +8253,724 @@
   "w": 1920,
   "h": 1080
  },
- "genClips": {},
+ "genClips": {
+  "gen-55k1kh40x": {
+   "id": "gen-55k1kh40x",
+   "name": "Chỉ tay lên núi hào hứng",
+   "dur": 2.6,
+   "loop": false,
+   "ground": true,
+   "lockLegs": true,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {},
+     "root": {}
+    },
+    {
+     "t": 0.3,
+     "pose": {
+      "spine2": {
+       "bend": -3
+      },
+      "rSho": {
+       "up": 3
+      },
+      "rArm": {
+       "elev": 60,
+       "az": 20
+      },
+      "rFore": {
+       "bend": 20
+      }
+     },
+     "ease": "smooth",
+     "root": {}
+    },
+    {
+     "t": 0.75,
+     "pose": {
+      "rArm": {
+       "elev": 90,
+       "az": 0
+      },
+      "rFore": {
+       "bend": 5
+      },
+      "head": {
+       "bend": -4,
+       "side": 3
+      },
+      "spine1": {
+       "bend": -3
+      }
+     },
+     "ease": "out",
+     "root": {}
+    },
+    {
+     "t": 1,
+     "pose": {
+      "rArm": {
+       "elev": 96,
+       "az": 0
+      }
+     },
+     "ease": "back",
+     "root": {}
+    },
+    {
+     "t": 1.9,
+     "pose": {
+      "spine2": {
+       "bend": -4
+      },
+      "rSho": {
+       "up": 1
+      }
+     },
+     "ease": "smooth",
+     "root": {}
+    },
+    {
+     "t": 2.6,
+     "pose": {
+      "rArm": {
+       "elev": 8,
+       "az": 90
+      },
+      "rFore": {
+       "bend": 12
+      },
+      "head": {
+       "bend": 0,
+       "side": 0
+      },
+      "spine1": {
+       "bend": 0
+      },
+      "spine2": {
+       "bend": 0
+      },
+      "rSho": {
+       "up": 0
+      }
+     },
+     "ease": "smooth",
+     "root": {}
+    }
+   ]
+  },
+  "gen-icfca4417": {
+   "id": "gen-icfca4417",
+   "name": "Nhún nhảy hào hứng",
+   "dur": 2.4,
+   "loop": false,
+   "ground": true,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {},
+     "root": {}
+    },
+    {
+     "t": 0.3,
+     "pose": {
+      "hips": {
+       "bend": 8
+      },
+      "lUp": {
+       "elev": 40
+      },
+      "rUp": {
+       "elev": 38
+      },
+      "lLeg": {
+       "bend": 60
+      },
+      "rLeg": {
+       "bend": 58
+      },
+      "lArm": {
+       "elev": 20,
+       "az": 110
+      },
+      "rArm": {
+       "elev": 22,
+       "az": 110
+      }
+     },
+     "ease": "smooth",
+     "root": {}
+    },
+    {
+     "t": 0.65,
+     "pose": {
+      "hips": {
+       "bend": 0
+      },
+      "lUp": {
+       "elev": 5
+      },
+      "rUp": {
+       "elev": 5
+      },
+      "lLeg": {
+       "bend": 5
+      },
+      "rLeg": {
+       "bend": 5
+      },
+      "lArm": {
+       "elev": 120,
+       "az": 90
+      },
+      "rArm": {
+       "elev": 125,
+       "az": 92
+      },
+      "head": {
+       "bend": -4
+      },
+      "spine2": {
+       "bend": -4
+      }
+     },
+     "ease": "out",
+     "root": {}
+    },
+    {
+     "t": 1,
+     "pose": {
+      "hips": {
+       "bend": 6
+      },
+      "lUp": {
+       "elev": 22
+      },
+      "rUp": {
+       "elev": 20
+      },
+      "lLeg": {
+       "bend": 35
+      },
+      "rLeg": {
+       "bend": 33
+      }
+     },
+     "ease": "in",
+     "root": {}
+    },
+    {
+     "t": 1.3,
+     "pose": {
+      "hips": {
+       "bend": 0
+      },
+      "lUp": {
+       "elev": 3
+      },
+      "rUp": {
+       "elev": 3
+      },
+      "lLeg": {
+       "bend": 3
+      },
+      "rLeg": {
+       "bend": 4
+      },
+      "lArm": {
+       "elev": 60,
+       "az": 90
+      },
+      "rArm": {
+       "elev": 65,
+       "az": 92
+      },
+      "head": {
+       "bend": 2
+      },
+      "spine2": {
+       "bend": 2
+      }
+     },
+     "ease": "back",
+     "root": {}
+    },
+    {
+     "t": 2.4,
+     "pose": {
+      "lArm": {
+       "elev": 8,
+       "az": 90
+      },
+      "rArm": {
+       "elev": 8,
+       "az": 90
+      },
+      "lFore": {
+       "bend": 12
+      },
+      "rFore": {
+       "bend": 12
+      },
+      "head": {
+       "bend": 0
+      },
+      "spine2": {
+       "bend": 0
+      },
+      "lUp": {
+       "elev": 0
+      },
+      "rUp": {
+       "elev": 0
+      },
+      "lLeg": {
+       "bend": 0
+      },
+      "rLeg": {
+       "bend": 0
+      }
+     },
+     "ease": "smooth",
+     "root": {}
+    }
+   ]
+  },
+  "gen-qfrn9l41d": {
+   "id": "gen-qfrn9l41d",
+   "name": "Giật mình lùi lại",
+   "dur": 2.2,
+   "loop": false,
+   "ground": true,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {},
+     "root": {}
+    },
+    {
+     "t": 0.15,
+     "pose": {
+      "spine2": {
+       "bend": -8
+      },
+      "head": {
+       "bend": -8
+      },
+      "lSho": {
+       "up": 6
+      },
+      "rSho": {
+       "up": 6
+      },
+      "lArm": {
+       "elev": 45,
+       "az": 60
+      },
+      "rArm": {
+       "elev": 50,
+       "az": 60
+      },
+      "lFore": {
+       "bend": 80
+      },
+      "rFore": {
+       "bend": 85
+      }
+     },
+     "ease": "out",
+     "root": {}
+    },
+    {
+     "t": 0.45,
+     "pose": {
+      "hips": {
+       "bend": -3
+      }
+     },
+     "ease": "back",
+     "root": {}
+    },
+    {
+     "t": 1.4,
+     "pose": {
+      "lSho": {
+       "up": 3
+      },
+      "rSho": {
+       "up": 3
+      },
+      "spine2": {
+       "bend": -5
+      }
+     },
+     "ease": "smooth",
+     "root": {}
+    },
+    {
+     "t": 2.2,
+     "pose": {
+      "spine2": {
+       "bend": 0
+      },
+      "head": {
+       "bend": 0
+      },
+      "hips": {
+       "bend": 0
+      },
+      "lSho": {
+       "up": 0
+      },
+      "rSho": {
+       "up": 0
+      },
+      "lArm": {
+       "elev": 8,
+       "az": 90
+      },
+      "rArm": {
+       "elev": 8,
+       "az": 90
+      },
+      "lFore": {
+       "bend": 12
+      },
+      "rFore": {
+       "bend": 12
+      }
+     },
+     "ease": "smooth",
+     "root": {}
+    }
+   ]
+  },
+  "gen-o0p49841j": {
+   "id": "gen-o0p49841j",
+   "name": "Chống nạnh nghi ngờ",
+   "dur": 3,
+   "loop": false,
+   "ground": true,
+   "lockLegs": true,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {},
+     "root": {}
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "head": {
+       "bend": 3,
+       "side": 8,
+       "twist": 4
+      },
+      "hips": {
+       "side": 3
+      },
+      "lArm": {
+       "elev": 45,
+       "az": 90,
+       "twist": -60
+      },
+      "lFore": {
+       "bend": 90
+      }
+     },
+     "ease": "smooth",
+     "root": {}
+    },
+    {
+     "t": 1,
+     "pose": {
+      "rArm": {
+       "elev": 45,
+       "az": 90,
+       "twist": -60
+      },
+      "rFore": {
+       "bend": 90
+      }
+     },
+     "ease": "back",
+     "root": {}
+    },
+    {
+     "t": 1.8,
+     "pose": {
+      "spine2": {
+       "bend": 1.5
+      },
+      "rSho": {
+       "up": 2
+      },
+      "lSho": {
+       "up": 2
+      }
+     },
+     "ease": "smooth",
+     "root": {}
+    },
+    {
+     "t": 2.4,
+     "pose": {
+      "spine2": {
+       "bend": -0.5
+      },
+      "head": {
+       "bend": 3,
+       "side": 6,
+       "twist": 2
+      }
+     },
+     "ease": "smooth",
+     "root": {}
+    },
+    {
+     "t": 3,
+     "pose": {
+      "head": {
+       "bend": 0,
+       "side": 0,
+       "twist": 0
+      },
+      "hips": {
+       "side": 0
+      },
+      "spine2": {
+       "bend": 0
+      },
+      "lSho": {
+       "up": 0
+      },
+      "rSho": {
+       "up": 0
+      },
+      "lArm": {
+       "elev": 8,
+       "az": 90,
+       "twist": 0
+      },
+      "rArm": {
+       "elev": 8,
+       "az": 90,
+       "twist": 0
+      },
+      "lFore": {
+       "bend": 12
+      },
+      "rFore": {
+       "bend": 12
+      }
+     },
+     "ease": "smooth",
+     "root": {}
+    }
+   ]
+  },
+  "gen-vxbxbe41p": {
+   "id": "gen-vxbxbe41p",
+   "name": "Cúi đầu tủi thân",
+   "dur": 3.2,
+   "loop": false,
+   "ground": true,
+   "lockLegs": true,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {},
+     "root": {}
+    },
+    {
+     "t": 0.6,
+     "pose": {
+      "head": {
+       "bend": 28,
+       "side": 4
+      },
+      "neck": {
+       "bend": 6
+      }
+     },
+     "ease": "smooth",
+     "root": {}
+    },
+    {
+     "t": 1,
+     "pose": {
+      "spine1": {
+       "bend": 12
+      },
+      "lSho": {
+       "up": -10
+      },
+      "rSho": {
+       "up": -10
+      }
+     },
+     "ease": "smooth",
+     "root": {}
+    },
+    {
+     "t": 1.5,
+     "pose": {
+      "lArm": {
+       "elev": 10,
+       "az": 85
+      },
+      "rArm": {
+       "elev": 12,
+       "az": 88
+      },
+      "lFore": {
+       "bend": 20
+      },
+      "rFore": {
+       "bend": 25
+      }
+     },
+     "ease": "back",
+     "root": {}
+    },
+    {
+     "t": 2.4,
+     "pose": {
+      "spine2": {
+       "bend": 4
+      },
+      "head": {
+       "bend": 30,
+       "side": -3
+      }
+     },
+     "ease": "smooth",
+     "root": {}
+    },
+    {
+     "t": 3.2,
+     "pose": {
+      "head": {
+       "bend": 26,
+       "side": 0
+      },
+      "spine2": {
+       "bend": 3
+      }
+     },
+     "ease": "smooth",
+     "root": {}
+    }
+   ]
+  },
+  "gen-oy5wwr41v": {
+   "id": "gen-oy5wwr41v",
+   "name": "Giơ tờ rơi lên khoe",
+   "dur": 2.4,
+   "loop": false,
+   "ground": true,
+   "lockLegs": true,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {},
+     "root": {}
+    },
+    {
+     "t": 0.3,
+     "pose": {
+      "rArm": {
+       "elev": 60,
+       "az": 40
+      },
+      "rFore": {
+       "bend": 30
+      },
+      "rSho": {
+       "up": 2
+      }
+     },
+     "ease": "smooth",
+     "root": {}
+    },
+    {
+     "t": 0.7,
+     "pose": {
+      "rArm": {
+       "elev": 100,
+       "az": 20,
+       "twist": 30
+      },
+      "rFore": {
+       "bend": 60
+      },
+      "head": {
+       "side": 5
+      },
+      "spine2": {
+       "bend": -3
+      }
+     },
+     "ease": "out",
+     "root": {}
+    },
+    {
+     "t": 0.95,
+     "pose": {
+      "rArm": {
+       "elev": 104,
+       "az": 20,
+       "twist": 30
+      }
+     },
+     "ease": "back",
+     "root": {}
+    },
+    {
+     "t": 1.8,
+     "pose": {
+      "rHand": {
+       "bend": 10
+      },
+      "rSho": {
+       "up": 1
+      }
+     },
+     "ease": "smooth",
+     "root": {}
+    },
+    {
+     "t": 2.4,
+     "pose": {
+      "rArm": {
+       "elev": 8,
+       "az": 90,
+       "twist": 0
+      },
+      "rFore": {
+       "bend": 12
+      },
+      "rHand": {
+       "bend": 0
+      },
+      "rSho": {
+       "up": 0
+      },
+      "head": {
+       "side": 0
+      },
+      "spine2": {
+       "bend": 0
+      }
+     },
+     "ease": "smooth",
+     "root": {}
+    }
+   ]
+  }
+ },
  "smooth": true,
  "autoTrim": true,
  "film": {
