@@ -3,7 +3,7 @@
    Hệ trục thế giới: Y hướng lên. Mặt nhân vật hướng theo một trong 4 trục ngang (facing): '+z' | '-z' | '+x' | '-x'.
 
    Ba kiểu trải:
-   - planar   : chiếu phẳng từ phía trước (khuyên dùng cho ảnh mặt vẽ sẵn mắt / mũi / miệng); đỉnh quay lưng được kéo về một điểm da phẳng của ảnh
+   - planar   : chiếu phẳng từ phía trước (khuyên dùng cho ảnh mặt vẽ sẵn mắt / mũi / miệng); đỉnh quay lưng được đẩy ra viền da phẳng của ảnh
                 nên ảnh mặt KHÔNG bị in lại ở sau gáy.
    - cylinder : quấn quanh đầu theo hình trụ (góc phủ `cover`), hai bên / sau lấy mép ảnh.
    - sphere   : quấn theo hình cầu (góc phủ ngang `cover`, dọc `coverV`).
@@ -16,8 +16,8 @@ export const DEFAULTS = {
   scale: 1, sx: 1, sy: 1, ox: 0, oy: 0, rot: 0, flipX: false, flipY: false,
   cover: 110, coverV: 100,        // độ phủ ngang / dọc (độ) của kiểu cylinder / sphere
   clamp: true, back: true,        // kẹp UV vào 0–1; kéo mặt sau (planar) về điểm da phẳng
-  skinUV: [0.03, 0.03],           // điểm da phẳng của ảnh (u, v)
-  fadeFrom: 0.2, fadeTo: -0.15,   // n·f ≥ fadeFrom: giữ UV chiếu; n·f ≤ fadeTo: về hẳn skinUV
+  skinUV: [0.03, 0.03],           // (không còn dùng, giữ để tương thích)
+  fadeFrom: 0.2, fadeTo: -0.15,   // n·f ≥ fadeFrom: giữ UV chiếu; n·f ≤ fadeTo: ra hẳn mép ảnh
   margin: 0.002
 };
 
@@ -78,7 +78,7 @@ export function projectMesh(pos, nrm, fit, params) {
   const sx = k / (p.sx || 1), sy = k / (p.sy || 1);
   const cov = rad(p.cover) || 1, covV = rad(p.coverV) || 1;
   const phc = Math.atan2(fit.cy - fit.hy, fit.rad);
-  const [su, sv] = p.skinUV || DEFAULTS.skinUV, m = p.margin;
+  const m = p.margin;
   const span = (p.fadeFrom - p.fadeTo) || 1;
   for (let i = 0; i < n; i++) {
     const X = pos[3 * i], Y = pos[3 * i + 1], Z = pos[3 * i + 2];
@@ -98,7 +98,12 @@ export function projectMesh(pos, nrm, fit, params) {
       const d = nrm[3 * i] * f[0] + nrm[3 * i + 1] * f[1] + nrm[3 * i + 2] * f[2];
       let t = clamp((p.fadeFrom - d) / span, 0, 1);
       t = t * t * (3 - 2 * t);
-      if (t > 0) { U += (su - U) * t; V += (sv - V) * t; }
+      if (t > 0) {   // đẩy THẲNG RA MÉP ảnh theo hướng từ tâm (không kéo về một góc): đường đi chỉ qua vùng viền da phẳng nên không quét ngang lông mày / mi
+        let dx = U - 0.5, dy = V - 0.5; const L = Math.max(Math.abs(dx), Math.abs(dy));
+        if (L < 1e-3) { dx = 0; dy = 1; }   // trùng tâm (đỉnh sau gáy chiếu đúng giữa) → ra mép dưới
+        const s = (0.5 - m) / Math.max(Math.abs(dx), Math.abs(dy));
+        U += (0.5 + dx * s - U) * t; V += (0.5 + dy * s - V) * t;
+      }
     }
     if (p.clamp) { U = clamp(U, m, 1 - m); V = clamp(V, m, 1 - m); }
     out[2 * i] = U; out[2 * i + 1] = V;
