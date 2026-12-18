@@ -75,3 +75,20 @@ assert.deepEqual(cleanShape({arms: {y: 1.25, x: 1, z: 1.0001}}), {arms: {y: 1.25
 console.log('body-shape: tất cả kiểm thử đạt');
 // Tay thả xuống (A-pose): bàn tay nằm dưới ngực nhưng vẫn dời CỨNG theo khi ngực dài ra
 { const m = makeMesh([{p: [0.5, 0.9, 0], bone: 'lHand'}, {p: [0.5, 0.8, 0], bone: 'lHand'}]); applyBodyShape(model([m]), rig, {chest: {y: 1.5}}); const a = m.geometry.attributes.position.array; near(a[1], 1.0); near(a[4], 0.9); near(a[1] - a[4], 0.1); }
+
+// 13) Đồ GẮN CỨNG vào xương (mũ trên head): co giãn / dời theo tỉ lệ vùng đầu & cổ
+{
+  const mkFit = () => ({position: {x: 0, y: 0, z: 0, set(a, b, c) { this.x = a; this.y = b; this.z = c; }}, quaternion: {set() {}}, scale: {x: 1, y: 1, z: 1, set(a, b, c) { this.x = a; this.y = b; this.z = c; }},
+    matrix: {m: null, set(...a) { this.m = a; }, decompose(p, q, s) { const m = this.m; p.x = m[3]; p.y = m[7]; p.z = m[11]; s.x = Math.hypot(m[0], m[4], m[8]); s.y = Math.hypot(m[1], m[5], m[9]); s.z = Math.hypot(m[2], m[6], m[10]); }}, updateMatrix() {}});
+  const fit = mkFit(), hat = {name: 'holder_x', parent: bones.head, userData: {rigid: {c: [0, 1.75, 0], fit}, followBody: true}};
+  applyBodyShape(model([hat]), rig, {head: {k: 1.5}});
+  near(fit.scale.x, 1.5, 1e-3); near(fit.scale.y, 1.5, 1e-3); near(fit.scale.z, 1.5, 1e-3);   // mũ to 150% như đầu
+  near(fit.position.y, (1.75 - 1.6) * 0.5, 1e-3);                                              // tâm mũ dời lên theo đầu to hơn
+  const fit2 = mkFit(), hat2 = {name: 'holder_y', parent: bones.head, userData: {rigid: {c: [0, 1.75, 0], fit: fit2}, followBody: false}};
+  applyBodyShape(model([hat2]), rig, {head: {k: 1.5}});
+  near(fit2.scale.x, 1, 1e-6); near(fit2.position.y, 0, 1e-6);                                  // tắt theo thân → đứng nguyên
+  const fit3 = mkFit(), hat3 = {name: 'holder_z', parent: bones.head, userData: {rigid: {c: [0, 1.75, 0], fit: fit3}, followBody: true}};
+  applyBodyShape(model([hat3]), rig, {neck: {y: 1.5}});                                          // cổ dài 150% (0.1 → +0.05)
+  near(fit3.position.y, 0.05, 1e-3);                                                              // mũ dời theo đầu
+}
+console.log('rigid ok');
