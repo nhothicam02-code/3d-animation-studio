@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3DiS — Tạo xương tự động</title>
+<style>
+:root{color-scheme:dark;--bg:#101116;--pn:#191b24;--ln:#303442;--tx:#f4f5f8;--mu:#9da3b4;--ac:#9a83ff;--ok:#66d6a3;--bad:#ff7b7b}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--tx);font:14px system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#14151c;border-bottom:1px solid var(--ln)}
+header a{color:var(--mu);text-decoration:none;margin-left:12px}b span{color:var(--ac)}
+main{flex:1;min-height:0;display:flex}#v{flex:1;min-width:0;position:relative}#v canvas{display:block}
+aside{width:340px;overflow:auto;background:var(--pn);border-left:1px solid var(--ln);padding:10px 14px 24px}
+h3{margin:16px 0 6px;font-size:13px;color:var(--ac)}h3:first-child{margin-top:4px}
+label{display:grid;grid-template-columns:96px 1fr 44px;gap:6px;align-items:center;color:var(--mu);font-size:12px;margin:4px 0}
+label.c{display:flex;gap:6px}label output{text-align:right;color:var(--tx)}
+input[type=range]{width:100%;accent-color:var(--ac)}input[type=file],input[type=text],select{width:100%;color:var(--tx);background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:7px}
+button{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;margin:4px 4px 0 0}
+button.pri{background:var(--ac);border-color:var(--ac);color:#12101f;font-weight:700}button:disabled{opacity:.45}
+#st{margin-top:12px;padding:8px;border-radius:8px;background:var(--bg);color:var(--mu);font-size:12px;white-space:pre-wrap}#st.bad{color:var(--bad)}#st.ok{color:var(--ok)}
+@media(max-width:760px){main{flex-direction:column}#v{flex:none;height:46vh}aside{width:auto;border-left:0;border-top:1px solid var(--ln)}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script></head><body>
+<header><b><span>3DiS</span> / TẠO XƯƠNG TỰ ĐỘNG</b><span><a href="./library.html">← Thư viện</a><a href="./custom.html">✦ Custom</a></span></header>
+<main><div id="v"></div><aside>
+<h3>1 · Cơ thể T-pose (không đầu, chưa có xương)</h3>
+<input type="file" id="fb" accept=".glb,.gltf,.fbx,.obj,.dae">
+<h3>2 · Mô hình đầu</h3>
+<input type="file" id="fh" accept=".glb,.gltf,.fbx,.obj,.dae">
+<div id="hsl"></div><button id="fit">Khớp bề rộng theo cổ</button><button id="hreset">Đặt lại đầu</button>
+<h3>3 · Xương</h3>
+<label>Hướng mặt<select id="fz" style="grid-column:2/4"><option value="0">Tự đoán</option><option value="1">+Z</option><option value="-1">−Z</option></select></label>
+<div id="rsl"></div>
+<button class="pri" id="go">🦴 Tạo xương &amp; skin</button><label class="c"><input type="checkbox" id="sk" checked> Hiện xương</label>
+<h3>Thử dáng (kiểm tra skin)</h3><div id="psl"></div><button id="preset">Về T-pose</button>
+<h3>4 · Lưu</h3>
+<input type="text" id="nm" placeholder="Tên nhân vật" value="nhan-vat-moi">
+<label style="grid-template-columns:96px 1fr">Kiểu lưu<select id="vr"><option value="both">Cả hai (có đầu + không đầu)</option><option value="head">Chỉ có đầu</option><option value="nohead">Chỉ không đầu</option></select></label>
+<button id="dl" disabled>⬇ Tải GLB</button><button id="up" class="pri" disabled>☁ Lưu vào thư viện nhân vật</button>
+<div id="st">Bắt đầu bằng việc chọn file cơ thể T-pose.</div>
+</aside></main>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import * as K from './js/character-kit.js';
+import * as P from './js/character-pack.js';
+import {ORDER, PAR, analyze, computeWeights} from './js/auto-rig.js';
+const $ = id => document.getElementById(id), tick = () => new Promise(r => setTimeout(r, 30));
+const say = (t, k = '') => { $('st').textContent = t; $('st').className = k; };
+
+/* ---------- khung xem ---------- */
+const vp = $('v'), renderer = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.outputColorSpace = THREE.SRGBColorSpace; vp.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x1a1c24);
+const cam = new THREE.PerspectiveCamera(35, 1, .01, 200), ctl = new OrbitControls(cam, renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x555566, 1.7)); const dl = new THREE.DirectionalLight(0xffffff, 1.6); dl.position.set(2, 4, 3); scene.add(dl);
+const grid = new THREE.GridHelper(4, 20, 0x444a5c, 0x2a2e3b); scene.add(grid);
+const stage = new THREE.Group(); scene.add(stage);
+const resize = () => { const w = vp.clientWidth, h = vp.clientHeight; renderer.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+addEventListener('resize', resize); resize();
+(function loop() { requestAnimationFrame(loop); ctl.update(); renderer.render(scene, cam); })();
+function frame(box) { const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3()), d = Math.max(s.y, s.x * .8) * 1.9 + .1; ctl.target.copy(c); cam.position.set(c.x, c.y + s.y * .05, c.z + d); grid.position.y = box.min.y; }
+
+/* ---------- đọc model → hình học "nướng" ở toạ độ thế giới ---------- */
+function bake(obj) {
+  obj.updateMatrixWorld(true); const parts = []; let k = 0;
+  obj.traverse(o => {
+    if (!o.isMesh || !o.geometry.attributes.position) return;
+    const g = o.geometry.clone(); g.applyMatrix4(o.matrixWorld); g.morphAttributes = {};
+    for (const a of ['skinIndex', 'skinWeight', 'tangent']) g.deleteAttribute(a);
+    const n = g.attributes.position.count;
+    if (!g.index) g.setIndex(new THREE.BufferAttribute(Uint32Array.from({length: n}, (_, i) => i), 1));
+    if (!g.attributes.normal) g.computeVertexNormals();
+    const m = Array.isArray(o.material) ? o.material[0] : o.material;
+    parts.push({name: o.name || 'mesh' + (++k), geo: g, mat: m.clone()});
+  });
+  if (!parts.length) throw Error('File không có mesh nào.');
+  return parts;
+}
+async function readFile(f) { return bake(await K.parseModel(K.extOf(f.name), await f.arrayBuffer())); }
+const allPos = parts => { const n = parts.reduce((a, p) => a + p.geo.attributes.position.count, 0), out = new Float32Array(n * 3); let o = 0; for (const p of parts) { out.set(p.geo.attributes.position.array.subarray(0, p.geo.attributes.position.count * 3), o); o += p.geo.attributes.position.count * 3; } return out; };
+
+/* ---------- trạng thái + thanh trượt ---------- */
+const S = {body: null, head: null, rig: null, A: null};
+const HS = [['hs', 'Cỡ đầu', .2, 3, .01, 1], ['hx', 'Đầu ←→', -.15, .15, .001, 0], ['hy', 'Đầu ↑↓', -.1, .1, .001, -.01], ['hz', 'Đầu trước/sau', -.15, .15, .001, 0], ['hr', 'Xoay đầu °', -180, 180, 1, 0]];
+const RS = [['crotch', 'Đáy chậu %', -10, 10, .5, 0], ['sh', 'Vai %', -6, 6, .5, 0], ['elb', 'Khuỷu tay', .35, .65, .01, .5]];
+const PS = [['parm', 'Hạ tay °', 0, 80, 1, 0], ['pleg', 'Nhấc chân trái °', 0, 70, 1, 0], ['pbend', 'Cúi người °', 0, 60, 1, 0], ['phead', 'Quay đầu °', -60, 60, 1, 0]];
+const V = {};
+function sliders(el, list, onInput, onChange) {
+  for (const [id, lb, mi, ma, st, v] of list) {
+    const l = document.createElement('label'); l.innerHTML = lb + '<input type="range" min="' + mi + '" max="' + ma + '" step="' + st + '" value="' + v + '"><output>' + v + '</output>'; el.appendChild(l);
+    const r = l.children[0], o = l.children[1]; V[id] = () => +r.value; r.dataset.def = v;
+    r.oninput = () => { o.textContent = r.value; onInput && onInput(id); }; r.onchange = () => onChange && onChange(id);
+    V[id].set = x => { r.value = x; o.textContent = r.value; };
+  }
+}
+sliders($('hsl'), HS, () => placeHead(), () => S.rig && doRig());
+sliders($('rsl'), RS, null, () => S.rig && doRig());
+sliders($('psl'), PS, () => pose());
+
+/* ---------- hiển thị tĩnh: cơ thể + đầu ---------- */
+let bodyG = null, headG = null;
+function showStatic() {
+  stage.clear(); S.rig = null; $('dl').disabled = $('up').disabled = true;
+  bodyG = new THREE.Group(); for (const p of S.body.parts) bodyG.add(new THREE.Mesh(p.geo, p.mat)); stage.add(bodyG);
+  headG = null;
+  if (S.head) { headG = new THREE.Group(); for (const p of S.head.parts) headG.add(new THREE.Mesh(p.geo, p.mat)); stage.add(headG); placeHead(); }
+}
+const hbase = () => S.head ? .15 * S.A0.meta.H / S.head.h : 1;
+function placeHead() {
+  if (!headG) return; const {nt, H} = S.A0.meta;
+  headG.scale.setScalar(hbase() * V.hs()); headG.rotation.set(0, V.hr() * Math.PI / 180, 0);
+  headG.position.set(nt.x + V.hx() * H, nt.y + V.hy() * H, nt.z + V.hz() * H); headG.updateMatrix();
+}
+$('hreset').onclick = () => { for (const [id, , , , , v] of HS) V[id].set(v); placeHead(); S.rig && doRig(); };
+$('fit').onclick = () => { if (!S.head) return say('Chưa nhập đầu.', 'bad'); const base = hbase(); V.hs.set(Math.min(3, Math.max(.2, S.A0.meta.nt.w / (S.head.bw * base)).toFixed(2))); placeHead(); S.rig && doRig(); };
+
+$('fb').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    say('Đang đọc cơ thể…'); const parts = await readFile(f), pos = allPos(parts);
+    S.body = {parts, pos}; S.A0 = analyze(pos, {}); $('nm').value = P.packSlug(f.name.replace(/\.[^.]+$/, '')) || 'nhan-vat-moi';
+    showStatic(); frame(new THREE.Box3().setFromObject(bodyG));
+    const m = S.A0.meta; say('✓ Đã nạp cơ thể: ' + (pos.length / 3) + ' đỉnh. Đoán: mặt quay ' + (m.fz > 0 ? '+Z' : '−Z') + ', đáy chậu ở ' + Math.round((m.crotch - m.y0) / m.H * 100) + '% chiều cao.\nBước tiếp: nhập đầu (hoặc bấm Tạo xương luôn).', 'ok');
+  } catch (err) { say('Lỗi: ' + err.message, 'bad'); }
+};
+$('fh').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return; if (!S.body) return say('Hãy nhập cơ thể trước.', 'bad');
+  try {
+    say('Đang đọc đầu…'); const parts = await readFile(f), box = new THREE.Box3();
+    for (const p of parts) { p.geo.computeBoundingBox(); box.union(p.geo.boundingBox); }
+    const c = box.getCenter(new THREE.Vector3()), h = box.max.y - box.min.y; let b0 = 1e9, b1 = -1e9;
+    for (const p of parts) { p.geo.translate(-c.x, -box.min.y, -c.z); const a = p.geo.attributes.position; for (let i = 0; i < a.count; i++) if (a.getY(i) < .1 * h) { const x = a.getX(i); if (x < b0) b0 = x; if (x > b1) b1 = x; } }
+    S.head = {parts, h, bw: Math.max(b1 - b0, .01 * h)};
+    for (const [id, , , , , v] of HS) V[id].set(v); showStatic(); say('✓ Đã nạp đầu. Chỉnh cỡ/vị trí rồi bấm “Tạo xương”. Nếu đầu quay ngược, kéo “Xoay đầu” = 180°.', 'ok');
+  } catch (err) { say('Lỗi: ' + err.message, 'bad'); }
+};
+
+/* ---------- tạo xương + skin ---------- */
+const opts = () => ({fz: +$('fz').value, crotch: V.crotch(), sh: V.sh(), elb: V.elb(),
+  headTop: headG ? headG.position.y + S.head.h * headG.scale.y : 0});
+async function doRig() {
+  if (!S.body) return say('Chưa nhập cơ thể.', 'bad');
+  try {
+    $('go').disabled = true; say('Đang phân tích & tính skin weight…'); await tick();
+    const A = analyze(S.body.pos, opts()), t0 = performance.now(), H = A.meta.H, J = A.J;
+    if (headG) headG.updateMatrix();
+    const bodyW = computeWeights(S.body.parts.map(p => ({pos: p.geo.attributes.position.array, index: p.geo.index.array})), A);
+    // xương
+    const by = {}, bones = ORDER.map(nm => { const b = new THREE.Bone(); b.name = 'mixamorig' + nm; by[nm] = b; return b; });
+    for (const nm of ORDER) { const p = PAR[nm], j = J[nm]; if (p) { by[p].add(by[nm]); by[nm].position.set(j.x - J[p].x, j.y - J[p].y, j.z - J[p].z); } else by[nm].position.set(j.x, j.y, j.z); }
+    const g = new THREE.Group(); g.name = P.packSlug($('nm').value) || 'nhan-vat'; g.add(by.Hips);
+    const meshes = [], hi = ORDER.indexOf('Head');
+    S.body.parts.forEach((p, i) => {
+      const geo = p.geo.clone(); geo.setAttribute('skinIndex', new THREE.BufferAttribute(bodyW[i].skinIndex, 4)); geo.setAttribute('skinWeight', new THREE.BufferAttribute(bodyW[i].skinWeight, 4));
+      const m = new THREE.SkinnedMesh(geo, p.mat.clone()); m.name = p.name; m.frustumCulled = false; meshes.push(m);
+    });
+    if (S.head) S.head.parts.forEach(p => {   // đầu: cứng 100% vào xương Head
+      const geo = p.geo.clone().applyMatrix4(headG.matrix), n = geo.attributes.position.count, si = new Uint16Array(n * 4), sw = new Float32Array(n * 4);
+      for (let i = 0; i < n; i++) { si[i * 4] = hi; sw[i * 4] = 1; }
+      geo.setAttribute('skinIndex', new THREE.BufferAttribute(si, 4)); geo.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4));
+      const m = new THREE.SkinnedMesh(geo, p.mat.clone()); m.name = 'Head_' + p.name; m.frustumCulled = false; meshes.push(m);
+    });
+    meshes.forEach(m => g.add(m)); g.updateMatrixWorld(true);
+    const sk = new THREE.Skeleton(bones); meshes.forEach(m => m.bind(sk, new THREE.Matrix4()));
+    stage.clear(); stage.add(g); const helper = new THREE.SkeletonHelper(g); helper.material.depthTest = false; helper.renderOrder = 9; helper.visible = $('sk').checked; stage.add(helper);
+    S.rig = {g, by, helper, A, bones, heads: meshes.slice(S.body.parts.length)}; S.A = A; pose(); $('dl').disabled = $('up').disabled = false;
+    say('✓ Xong (' + Math.round(performance.now() - t0) + ' ms): ' + ORDER.length + ' xương Mixamo, ' + meshes.length + ' mesh' + (S.head ? ' (đầu gắn cứng vào xương Head)' : ' (chưa có đầu)') + '.\nKéo “Thử dáng” để kiểm tra; lệch thì chỉnh Đáy chậu/Vai/Khuỷu rồi thả thanh trượt để tạo lại.', 'ok');
+  } catch (err) { console.error(err); say('Lỗi tạo xương: ' + err.message, 'bad'); } finally { $('go').disabled = false; }
+}
+$('go').onclick = doRig; $('sk').onchange = () => { if (S.rig) S.rig.helper.visible = $('sk').checked; };
+
+/* ---------- thử dáng ---------- */
+function pose() {
+  if (!S.rig) return; const {by, A} = S.rig, fz = A.meta.fz, cx = A.meta.cx;
+  for (const b of S.rig.bones) b.rotation.set(0, 0, 0);
+  const arm = V.parm() * Math.PI / 180;
+  for (const s of ['Left', 'Right']) { const sg = Math.sign(A.J[s + 'Arm'].x - cx); by[s + 'Arm'].rotation.z = -sg * arm; }
+  const lg = V.pleg() * Math.PI / 180; by.LeftUpLeg.rotation.x = -fz * lg; by.LeftLeg.rotation.x = fz * lg * 1.2;
+  by.Spine.rotation.x = by.Spine1.rotation.x = fz * V.pbend() * Math.PI / 360; by.Head.rotation.y = V.phead() * Math.PI / 180;
+}
+$('preset').onclick = () => { for (const [id, , , , , v] of PS) V[id].set(v); pose(); };
+
+/* ---------- lưu ---------- */
+function restPose() { $('preset').onclick(); }
+/* kiểu lưu: [hậu tố tên, bỏ mesh đầu?]. Không đầu = cùng bộ xương (vẫn có xương Head), chỉ bỏ mesh đầu */
+const variants = () => { const v = $('vr').value; if (!S.head) return [['', false]]; return v === 'head' ? [['', false]] : v === 'nohead' ? [['-khong-dau', true]] : [['', false], ['-khong-dau', true]]; };
+async function withVariant(suffix, hide, fn) {
+  const r = S.rig, base = r.g.name; if (hide) r.heads.forEach(m => r.g.remove(m)); r.g.name = P.packSlug($('nm').value + suffix);
+  try { return await fn(r.g.name); } finally { if (hide) r.heads.forEach(m => r.g.add(m)); r.g.name = base; }
+}
+$('dl').onclick = async () => {
+  try {
+    restPose(); const {GLTFExporter} = await import('three/addons/exporters/GLTFExporter.js'), done = [];
+    for (const [suf, hide] of variants()) await withVariant(suf, hide, async name => {
+      say('Đang xuất ' + name + '.glb…');
+      const buf = await new Promise((r, j) => new GLTFExporter().parse(S.rig.g, r, j, {binary: true, maxTextureSize: 2048}));
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([buf], {type: 'model/gltf-binary'})); a.download = name + '.glb'; a.click();
+      done.push(name + '.glb (' + (buf.byteLength / 1048576).toFixed(1) + ' MB)');
+    });
+    say('✓ Đã tải: ' + done.join(', ') + '.', 'ok');
+  } catch (err) { say('Lỗi xuất: ' + err.message, 'bad'); }
+};
+$('up').onclick = async () => {
+  if (!K.auth().token) return say('Chưa có GitHub token — nhập ở Thư viện → ⚙ Cài đặt (index.html).', 'bad');
+  try {
+    restPose(); $('up').disabled = true; const done = [];
+    for (const [suf, hide] of variants()) await withVariant(suf, hide, async nm => {
+      const mname = nm + '.character.json', pack = await P.splitCharacter(S.rig.g, {name: nm, source: 'rig.html', onProgress: say});
+      let n = 0; for (const f of pack.files) { say('[' + nm + '] đang tải ' + (++n) + '/' + pack.files.length + ': ' + f.path.split('/').pop()); await K.ghPutBytes('characters/' + f.path, f.bytes, 'Add character part ' + f.path); }
+      say('[' + nm + '] đang lưu xương & danh sách mesh…'); await K.ghPutText('characters/' + mname, JSON.stringify(pack.manifest, null, 1), 'Add character ' + mname);
+      renderer.render(scene, cam); const tp = 'library/thumbnails/characters/' + K.slug(nm) + '.jpg';
+      await K.ghPutDataUrl(tp, renderer.domElement.toDataURL('image/jpeg', .82), 'Add character thumbnail ' + mname);
+      const m = (await K.readJSON('library/manifest.json', {})) || {}; m.characters = m.characters || {};
+      m.characters[mname] = {...(m.characters[mname] || {}), thumbnail: './' + tp, updatedAt: new Date().toISOString()};
+      await K.ghPutText('library/manifest.json', JSON.stringify(m, null, 2), 'Update character manifest (1)');
+      done.push(nm + ' (' + pack.manifest.meshes.length + ' mesh)');
+    });
+    say('✓ Đã lưu lên GitHub: ' + done.join(' + ') + '. Mở ở Custom / Studio / Motion Lab là thấy trong danh sách nhân vật.', 'ok');
+  } catch (err) { console.error(err); say('Lỗi lưu: ' + err.message, 'bad'); } finally { $('up').disabled = false; }
+};
+</script></body></html>
