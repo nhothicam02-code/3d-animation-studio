@@ -29,6 +29,10 @@ button.pri{background:var(--ac);border-color:var(--ac);color:#12101f;font-weight
 <h3>3 · Xương</h3>
 <label>Hướng mặt<select id="fz" style="grid-column:2/4"><option value="0">Tự đoán</option><option value="1">+Z</option><option value="-1">−Z</option></select></label>
 <div id="rsl"></div>
+<label class="c"><input type="checkbox" id="dt" checked> Hiện điểm xương — kéo chấm tròn để chỉnh tay</label>
+<label class="c"><input type="checkbox" id="mir" checked> Đối xứng trái ↔ phải khi kéo</label>
+<label style="grid-template-columns:96px 1fr">Mặt phẳng kéo<select id="dp"><option value="cam">Theo màn hình</option><option value="xy">Mặt trước (X-Y)</option><option value="zy">Mặt bên (Z-Y)</option><option value="xz">Mặt ngang (X-Z)</option></select></label>
+<button id="dreset">Đặt lại điểm xương</button>
 <button class="pri" id="go">🦴 Tạo xương &amp; skin</button><label class="c"><input type="checkbox" id="sk" checked> Hiện xương</label>
 <h3>Thử dáng (kiểm tra skin)</h3><div id="psl"></div><button id="preset">Về T-pose</button>
 <h3>4 · Lưu</h3>
@@ -79,7 +83,7 @@ async function readFile(f) { return bake(await K.parseModel(K.extOf(f.name), awa
 const allPos = parts => { const n = parts.reduce((a, p) => a + p.geo.attributes.position.count, 0), out = new Float32Array(n * 3); let o = 0; for (const p of parts) { out.set(p.geo.attributes.position.array.subarray(0, p.geo.attributes.position.count * 3), o); o += p.geo.attributes.position.count * 3; } return out; };
 
 /* ---------- trạng thái + thanh trượt ---------- */
-const S = {body: null, head: null, rig: null, A: null};
+const S = {body: null, head: null, rig: null, A: null, manual: {}};
 const HS = [['hs', 'Cỡ đầu', .2, 3, .01, 1], ['hx', 'Đầu ←→', -.15, .15, .001, 0], ['hy', 'Đầu ↑↓', -.1, .1, .001, -.01], ['hz', 'Đầu trước/sau', -.15, .15, .001, 0], ['hr', 'Xoay đầu °', -180, 180, 1, 0]];
 const RS = [['crotch', 'Đáy chậu %', -10, 10, .5, 0], ['sh', 'Vai %', -6, 6, .5, 0], ['elb', 'Khuỷu tay', .35, .65, .01, .5]];
 const PS = [['parm', 'Hạ tay °', 0, 80, 1, 0], ['pleg', 'Nhấc chân trái °', 0, 70, 1, 0], ['pbend', 'Cúi người °', 0, 60, 1, 0], ['phead', 'Quay đầu °', -60, 60, 1, 0]];
@@ -93,7 +97,7 @@ function sliders(el, list, onInput, onChange) {
   }
 }
 sliders($('hsl'), HS, () => placeHead(), () => S.rig && doRig());
-sliders($('rsl'), RS, null, () => S.rig && doRig());
+sliders($('rsl'), RS, null, () => refresh());
 sliders($('psl'), PS, () => pose());
 
 /* ---------- hiển thị tĩnh: cơ thể + đầu ---------- */
@@ -118,7 +122,7 @@ $('fb').onchange = async e => {
   try {
     say('Đang đọc cơ thể…'); const parts = await readFile(f), pos = allPos(parts);
     S.body = {parts, pos}; S.A0 = analyze(pos, {}); $('nm').value = P.packSlug(f.name.replace(/\.[^.]+$/, '')) || 'nhan-vat-moi';
-    showStatic(); frame(new THREE.Box3().setFromObject(bodyG));
+    showStatic(); frame(new THREE.Box3().setFromObject(bodyG)); S.manual = {}; showDots();
     const m = S.A0.meta; say('✓ Đã nạp cơ thể: ' + (pos.length / 3) + ' đỉnh. Đoán: mặt quay ' + (m.fz > 0 ? '+Z' : '−Z') + ', đáy chậu ở ' + Math.round((m.crotch - m.y0) / m.H * 100) + '% chiều cao.\nBước tiếp: nhập đầu (hoặc bấm Tạo xương luôn).', 'ok');
   } catch (err) { say('Lỗi: ' + err.message, 'bad'); }
 };
@@ -134,6 +138,45 @@ $('fh').onchange = async e => {
   } catch (err) { say('Lỗi: ' + err.message, 'bad'); }
 };
 
+/* ---------- điểm xương: chấm tròn kéo thủ công ---------- */
+const mk = new THREE.Group(); scene.add(mk); const dots = new Map(); let lines = null, dragN = null; const dragPl = new THREE.Plane();
+const mirrorOf = n => n.startsWith('Left') ? 'Right' + n.slice(4) : n.startsWith('Right') ? 'Left' + n.slice(5) : null;
+function computeJ() { const A = analyze(S.body.pos, opts()); for (const [k, v] of Object.entries(S.manual)) A.J[k] = {...v}; S.A = A; return A; }
+function showDots(A = computeJ()) {
+  const r = .014 * A.meta.H;
+  for (const [n, p] of Object.entries(A.J)) {
+    let d = dots.get(n);
+    if (!d) { d = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), new THREE.MeshBasicMaterial({color: n.startsWith('Left') ? 0x4da3ff : n.startsWith('Right') ? 0xff6b6b : 0xffd54d, depthTest: false, transparent: true, opacity: .95})); d.renderOrder = 11; d.userData.n = n; mk.add(d); dots.set(n, d); }
+    d.scale.setScalar(r); d.position.set(p.x, p.y, p.z);
+  }
+  updLines(); mk.visible = $('dt').checked;
+}
+function updLines() {
+  const J = S.A.J, pts = [];
+  for (const n of Object.keys(J)) { const p = n.endsWith('HandEnd') ? n.replace('End', '') : PAR[n]; if (p && J[p]) pts.push(J[p].x, J[p].y, J[p].z, J[n].x, J[n].y, J[n].z); }
+  if (!lines) { lines = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({color: 0xffffff, depthTest: false, transparent: true, opacity: .55})); lines.renderOrder = 10; lines.frustumCulled = false; mk.add(lines); }
+  lines.geometry.dispose(); lines.geometry = new THREE.BufferGeometry(); lines.geometry.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+}
+const refresh = () => { if (!S.body) return; S.rig ? doRig() : showDots(); };
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+const setRay = e => { const r = renderer.domElement.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, cam); };
+vp.addEventListener('pointerdown', e => {      // bắt ở pha capture của khung chứa để chặn OrbitControls khi trúng chấm
+  if (!mk.visible || !S.body) return; setRay(e);
+  const hit = ray.intersectObjects([...dots.values()], false)[0]; if (!hit) return;
+  dragN = hit.object.userData.n; ctl.enabled = false; if (S.rig) restPose();
+  const pl = $('dp').value, nrm = pl === 'xy' ? new THREE.Vector3(0, 0, 1) : pl === 'zy' ? new THREE.Vector3(1, 0, 0) : pl === 'xz' ? new THREE.Vector3(0, 1, 0) : cam.getWorldDirection(new THREE.Vector3());
+  dragPl.setFromNormalAndCoplanarPoint(nrm, hit.object.position); say('Đang kéo: ' + dragN); e.stopPropagation();
+}, true);
+addEventListener('pointermove', e => {
+  if (!dragN) return; setRay(e); const v = new THREE.Vector3(); if (!ray.ray.intersectPlane(dragPl, v)) return;
+  const set = (n, x, y, z) => { S.manual[n] = {x, y, z}; S.A.J[n] = {x, y, z}; dots.get(n).position.set(x, y, z); };
+  set(dragN, v.x, v.y, v.z); const m = $('mir').checked && mirrorOf(dragN); if (m && dots.has(m)) set(m, 2 * S.A.meta.cx - v.x, v.y, v.z); updLines();
+});
+addEventListener('pointerup', () => { if (!dragN) return; dragN = null; ctl.enabled = true; S.rig ? doRig() : say('✓ Đã đặt điểm xương. Bấm “Tạo xương & skin” khi ưng ý.', 'ok'); });
+$('dt').onchange = () => { mk.visible = $('dt').checked; };
+$('dreset').onclick = () => { S.manual = {}; refresh(); say('Đã đặt lại các điểm xương về vị trí tự động.', 'ok'); };
+$('fz').onchange = () => refresh();
+
 /* ---------- tạo xương + skin ---------- */
 const opts = () => ({fz: +$('fz').value, crotch: V.crotch(), sh: V.sh(), elb: V.elb(),
   headTop: headG ? headG.position.y + S.head.h * headG.scale.y : 0});
@@ -141,8 +184,8 @@ async function doRig() {
   if (!S.body) return say('Chưa nhập cơ thể.', 'bad');
   try {
     $('go').disabled = true; say('Đang phân tích & tính skin weight…'); await tick();
-    const A = analyze(S.body.pos, opts()), t0 = performance.now(), H = A.meta.H, J = A.J;
-    if (headG) headG.updateMatrix();
+    const A = computeJ(), t0 = performance.now(), H = A.meta.H, J = A.J;
+    if (headG) headG.updateMatrix(); showDots(A);
     const bodyW = computeWeights(S.body.parts.map(p => ({pos: p.geo.attributes.position.array, index: p.geo.index.array})), A);
     // xương
     const by = {}, bones = ORDER.map(nm => { const b = new THREE.Bone(); b.name = 'mixamorig' + nm; by[nm] = b; return b; });
