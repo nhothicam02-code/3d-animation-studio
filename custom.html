@@ -17,6 +17,13 @@ aside{background:var(--panel);overflow:auto;padding:14px}aside.left{border-right
 h2{font-size:13px;margin:16px 0 9px;letter-spacing:.3px;text-transform:uppercase;color:#c9cdda}h2:first-child{margin-top:0}
 .row{display:flex;gap:7px;align-items:center}.row>*{flex:1}.row>button{flex:none}.field{margin-bottom:10px}
 .center{display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0}
+.gz{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px;align-items:flex-end;max-width:62%;z-index:3}
+.gz .gr{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.gz button,.gzv button{padding:7px 10px;font-size:12px;min-height:34px;background:#171923e6;border:1px solid var(--line);border-radius:9px;color:inherit}
+.gz button.on{background:var(--accent);border-color:var(--accent);color:#171322}.gz button.lock.on{background:#c0483f;border-color:#c0483f;color:#fff}
+.gz label.gf{display:flex;gap:6px;align-items:center;margin:0;padding:7px 10px;min-height:34px;background:#171923e6;border:1px solid var(--line);border-radius:9px;font-size:12px;color:inherit;cursor:pointer}.gz label.gf input{width:auto;margin:0}.gz label.gf.on{border-color:var(--accent)}
+.gz .gh{font-size:11px;color:var(--gold);background:#171923e6;border-radius:8px;padding:4px 8px;text-align:right}.gz .gh:empty{display:none}
+.gzv{position:absolute;left:8px;top:52px;display:flex;flex-direction:column;gap:5px;z-index:3}.gzv button{text-align:left;padding:6px 9px;min-height:30px;font-size:11px}.gzv b{font-size:10px;color:var(--muted);padding-left:2px}
+@media(max-width:1000px){.gzv{flex-direction:row;flex-wrap:wrap;top:auto;bottom:60px;left:8px;right:8px}.gzv b{width:100%}}
 #stage{position:relative;background:radial-gradient(ellipse at 50% 42%,#2b2d3b,#171923 62%,#101119);overflow:hidden;min-height:300px}#viewport{position:absolute;inset:0}canvas{display:block;width:100%;height:100%}
 .tag{position:absolute;left:12px;top:12px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#171923cc;font-size:11px;max-width:60%}
 .spinbar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:10px;align-items:center;padding:9px 12px;background:#171923e6;border:1px solid var(--line);border-radius:11px}
@@ -104,6 +111,15 @@ details.pc[open]>summary{border-bottom:1px solid var(--line)}
 
 <section class="center">
  <div id="stage"><video id="bgVideo" muted loop playsinline></video><div id="viewport"></div><div class="tag" id="stageTag">Đang khởi tạo…</div>
+  <div class="gz" id="gz">
+   <div class="gr"><button data-gm="translate" class="on" title="Di chuyển (kéo mũi tên / mặt phẳng)">↔ Dời</button><button data-gm="rotate" title="Xoay (kéo vòng)">⟳ Xoay</button><button data-gm="scale" title="Phóng to / thu nhỏ (kéo ô vuông)">⤢ Phóng</button></div>
+   <label class="gf" id="gzFocusL" title="Bật: chỉ làm việc với món đang chọn — bấm vào viewport không chọn món khác. Tắt: chọn món khác như bình thường."><input type="checkbox" id="gzFocus"> 🎯 Chỉ làm việc với món này</label>
+   <button class="lock" id="gzLock" title="Khoá tất cả: bấm / kéo trên viewport không chọn hay dời nhầm món nào (vẫn xoay camera được)">🔓 Khoá tất cả: MỞ</button>
+   <div class="gh" id="gzHint"></div>
+  </div>
+  <div class="gzv" id="gzv"><b>Góc nhìn theo trục</b>
+   <button data-gv="+z">Z+ Trước</button><button data-gv="-z">Z− Sau</button><button data-gv="+x">X+ Cạnh</button><button data-gv="-x">X− Cạnh</button><button data-gv="+y">Y+ Trên</button><button data-gv="-y">Y− Dưới</button>
+  </div>
   <div class="spinbar"><label for="spin">Xoay 360°</label><input type="range" id="spin" min="0" max="360" step="0.1" value="0"><input class="num" type="number" id="spinNum" min="0" max="360" step="0.1" value="0"><label><input type="checkbox" id="auto"> Tự xoay</label><label><input type="checkbox" id="showBody" checked> Thân</label><button id="camReset" title="Đưa camera về chính diện">⌖</button></div></div>
  <div class="animbar"><b>Xem trước hoạt ảnh</b><select id="clipSel"><option value="">— T-pose (đứng yên) —</option></select><button id="playBtn" class="primary">▶ Phát</button><button id="pauseBtn">Ⅱ</button><button id="stopBtn">■ Dừng</button><label><input type="checkbox" id="loop" checked> Lặp</label><select class="sp" id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><span id="animStatus" class="muted"></span></div>
  <div class="animbar" title="Tư thế nhân vật đứng khi Studio không có clip hành động. Chọn clip ở trên, bấm Phát rồi Ⅱ tạm dừng ở khung muốn giữ."><b>Tư thế mặc định (Studio)</b><button id="idlePose">📌 Lấy khung đang xem</button><button id="idleLoop">🔁 Lặp clip đang chọn</button><button id="idleClr">✕ Bỏ</button><span id="idleStatus" class="muted"></span></div>
@@ -135,7 +151,7 @@ details.pc[open]>summary{border-bottom:1px solid var(--line)}
  </div>
  </div>
 <div id="skinPanel" class="hide">
-<div class="note hide" id="headSkinNote" style="margin:0 0 8px;color:var(--gold,#e8c36a)">🗣️ Đang chọn đồ “Đầu”: skin + biểu cảm bên dưới được ghép lên đồ này như mặt thân gốc (mesh của đồ cần có UV). Skin và biểu cảm dùng chung cho cả nhân vật.</div>
+<div class="note hide" id="headSkinNote" style="margin:0 0 8px;color:var(--gold,#e8c36a)">🗣️ Đang chọn đồ “Đầu”: skin + biểu cảm bên dưới được ghép lên đồ này như mặt thân gốc (mesh của đồ cần có UV). Skin và biểu cảm dùng chung cho cả nhân vật. Nếu skin đang tô lên cả thân, đặt “Áp lên material” = “Không phủ lên thân (chỉ đồ Đầu)”.</div>
  <h2>Skin <small id="skinCount"></small> <button id="skinReload" class="quiet" style="float:right;padding:3px 8px;font-size:11px;text-transform:none" title="Tải lại danh sách skin từ kho">↻ Tải lại</button></h2>
  <div class="field"><label>Skin (ảnh trong Kho › Skin &amp; biểu cảm)</label><select id="skinSel"></select></div>
  <div class="field" id="skinMatRow"><label>Áp lên material</label><select id="skinMat"></select></div>
@@ -207,6 +223,7 @@ details.pc[open]>summary{border-bottom:1px solid var(--line)}
 import * as THREE from 'three';
 import * as M from './js/model-loader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {TransformControls} from 'three/addons/controls/TransformControls.js';
 import {mapClip} from './js/retarget.js';
 import * as K from './js/character-kit.js?v=head1';
 import * as SK from './js/skin-kit.js?v=head1';
@@ -244,13 +261,17 @@ function setupScene() {
   controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true; controls.target.set(0, 0.9, 0);
   resetCamera();
+  setupGizmo();
   const resize = () => { const w = el.clientWidth || 1, h = el.clientHeight || 1; camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h, false); };
   new ResizeObserver(resize).observe(el); resize();
   // chọn đồ bằng cách bấm vào hình
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); let down = null;
   renderer.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
   renderer.domElement.addEventListener('pointerup', e => {
+    if (G.touched) { G.touched = false; down = null; return; }   // vừa bấm vào gizmo → không phải bấm chọn món
     if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 4) return;
+    if (G.lock) return;                                            // 🔒 khoá tất cả: không chọn / không dời nhầm
+    if (G.focus && !isBodySel() && curSel().p) return;             // 🎯 chỉ làm việc với món đang chọn
     const r = renderer.domElement.getBoundingClientRect();
     ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ndc, camera);
@@ -269,9 +290,79 @@ function setupScene() {
     followCheck();       // đồ bật "co giãn theo cơ thể" hoặc có tỉ lệ xương riêng vừa gắn / dời / xoay → áp lại
     K.stepPhysics(dt);   // vật lý vải (chạy cả khi tạm dừng để vải lắng xuống)
     controls.update();
+    gizmoSync();
     if (selBox.visible) selBox.update();
     renderer.render(scene, camera);
   })();
+}
+/* ---------------- Gizmo (di chuyển / xoay / phóng ngay trên viewport — dùng được bằng cảm ứng) + khoá + góc nhìn theo trục ---------------- */
+const G = {mode: 'translate', focus: false, lock: false, drag: null, touched: false, hint: ''};
+let tc, gz;
+function setupGizmo() {
+  tc = new TransformControls(camera, renderer.domElement);
+  tc.setSpace('local'); tc.setSize(1.1);
+  gz = new THREE.Object3D(); spinG.add(gz);   // vật thay thế: nằm trong khung toạ độ pose gốc của nhân vật (cùng hệ với piece.pos / rot)
+  tc.attach(gz); tc.visible = false; tc.enabled = false; scene.add(tc);
+  tc.addEventListener('dragging-changed', e => { controls.enabled = !e.value; if (e.value) gizmoStart(); else gizmoEnd(); });
+  tc.addEventListener('mouseDown', () => { G.touched = true; });
+  tc.addEventListener('objectChange', gizmoChange);
+  document.querySelectorAll('[data-gm]').forEach(b => b.onclick = () => { G.mode = b.dataset.gm; document.querySelectorAll('[data-gm]').forEach(x => x.classList.toggle('on', x === b)); });
+  $('gzFocus').onchange = e => { G.focus = e.target.checked; $('gzFocusL').classList.toggle('on', G.focus); };
+  $('gzLock').onclick = () => { G.lock = !G.lock; const b = $('gzLock'); b.classList.toggle('on', G.lock); b.textContent = G.lock ? '🔒 Khoá tất cả: ĐÃ KHOÁ' : '🔓 Khoá tất cả: MỞ'; };
+  document.querySelectorAll('[data-gv]').forEach(b => b.onclick = () => setView(b.dataset.gv));
+}
+const VIEW_DIR = {'+z': [0, 0, 1], '-z': [0, 0, -1], '+x': [1, 0, 0], '-x': [-1, 0, 0], '+y': [0, 1, 0], '-y': [0, -1, 0]};
+function setView(k) {
+  const d = VIEW_DIR[k]; if (!d) return;
+  const dist = Math.max(1.2, camera.position.distanceTo(controls.target)), v = new THREE.Vector3(...d);
+  if (d[1]) v.z += 0.001;   // nhìn thẳng trên / dưới: lệch rất nhẹ để camera không bị suy biến
+  camera.position.copy(controls.target).addScaledVector(v.normalize(), dist); camera.up.set(0, 1, 0); controls.update();
+}
+/** Điểm gốc của gizmo (khung toạ độ pose gốc): đồ skin = tâm bao ở pose gốc + pos; đồ gắn cứng = tâm đồ ở pose gốc (+ co giãn theo thân) + pos. */
+function gizmoAnchor(p, out) {
+  const rt = p._rt, pos = p.pos || [0, 0, 0];
+  if (!rt) return null;
+  if (rt.skinned) { if (!rt.pivot) return null; return out.copy(rt.pivot).add(_gv.set(pos[0], pos[1], pos[2])); }
+  const b = S.rig && S.rig.bone(p.bone), info = b && S.rig.rest.get(b); if (!info) return null;
+  out.copy(info.pos).add(rt.center.position);
+  if (rt.fit) { out.add(rt.fit.position); return out.add(_gv.set(pos[0] * rt.fit.scale.x, pos[1] * rt.fit.scale.y, pos[2] * rt.fit.scale.z)); }
+  return out.add(_gv.set(pos[0], pos[1], pos[2]));
+}
+const _gv = new THREE.Vector3(), _ga = new THREE.Vector3();
+function gizmoSync() {
+  if (!tc) return;
+  if (G.drag) return;
+  const {p} = curSel(), body = isBodySel();
+  let hint = '', show = false;
+  if (G.lock) hint = '🔒 Đang khoá — bấm “Khoá tất cả” để mở';
+  else if (body || !p || !p._rt) hint = body ? '' : 'Chọn một món đồ để hiện gizmo';
+  else if (S.action) hint = 'Đang có clip hoạt ảnh — bấm ■ Dừng (T-pose) để dùng gizmo';
+  else show = !!gizmoAnchor(p, _ga);
+  tc.visible = tc.enabled = show;
+  if (hint !== G.hint) { G.hint = hint; $('gzHint').textContent = hint; }
+  if (!show) return;
+  tc.setMode(G.mode);
+  gz.position.copy(_ga);
+  if (G.mode === 'rotate') gz.rotation.set(p.rot[0] * D2R, p.rot[1] * D2R, p.rot[2] * D2R); else gz.rotation.set(0, 0, 0);
+  gz.scale.set(1, 1, 1);
+}
+function gizmoStart() { const {p} = curSel(); if (!p || !p._rt) { G.drag = null; return; } G.drag = {pos0: [...p.pos], s0: p.scale, a0: gz.position.clone()}; }
+function gizmoEnd() { G.drag = null; if (gz) gz.scale.set(1, 1, 1); }
+const r4 = v => Math.round(v * 10000) / 10000;
+function gizmoChange() {
+  const {g, p} = curSel(), d = G.drag; if (!g || !p || !p._rt || !d) return;
+  const rt = p._rt;
+  if (G.mode === 'translate') {
+    const fs = !rt.skinned && rt.fit ? [rt.fit.scale.x, rt.fit.scale.y, rt.fit.scale.z] : [1, 1, 1];
+    p.pos = [0, 1, 2].map(i => r4(d.pos0[i] + (gz.position.getComponent(i) - d.a0.getComponent(i)) / (fs[i] || 1)));
+  } else if (G.mode === 'rotate') {
+    p.rot = [gz.rotation.x, gz.rotation.y, gz.rotation.z].map(v => Math.round(v / D2R * 100) / 100);
+  } else {
+    const c = [gz.scale.x, gz.scale.y, gz.scale.z]; let f = 1; for (const v of c) if (Math.abs(v - 1) > Math.abs(f - 1)) f = v;   // tay cầm nào đang kéo thì lấy hệ số của nó (ô giữa = đều cả 3 trục)
+    p.scale = Math.max(0.001, +(d.s0 * f).toFixed(5));
+  }
+  K.applyPiece(g, p); dirty(); updateSelBox();
+  $('px').value = p.pos[0]; $('py').value = p.pos[1]; $('pz').value = p.pos[2]; $('rx').value = p.rot[0]; $('ry').value = p.rot[1]; $('rz').value = p.rot[2]; $('sc').value = +p.scale.toFixed(4);
 }
 function resetCamera() { camera.position.set(0, 1.15, 4.4); controls.target.set(0, 0.9, 0); controls.update(); }
 function syncSpin() { $('spin').value = S.spin; $('spinNum').value = S.spin.toFixed(1); }
@@ -375,6 +466,8 @@ function syncHeadRt() {
     const names = []; S.model.traverse(o => { if (o.isMesh && isBodyMesh(o) && o.name && K.HEAD_MESH_RE.test(o.name) && !names.includes(o.name)) names.push(o.name); });
     hs.forEach(g => { g.headHideDone = true; });
     if (names.length) { names.forEach(n => S.hiddenMeshes.add(n)); setBodyVisible($('showBody').checked); renderParts(); }
+    // thân gốc đã mất đầu nên chỉ còn material thân: skin (ảnh mặt) phủ lên đó sẽ tô bậy cả cơ thể → chuyển sang "chỉ đồ Đầu"
+    if (S.skin.id && S.skin.mat !== SK.NO_BASE) { S.skin.mat = SK.NO_BASE; skinUI(); applySkin(); applyToneNow(); dirty(); }
   }
   if (S.skinRt) { try { if (S.skinRt.setHeads(K.headMeshes(S.groups))) { runApply(); applyToneNow(); } } catch (e) { console.warn('Biểu cảm cho đầu:', e); } }
   headDiag(hs);
@@ -912,7 +1005,7 @@ function applySkin() {
 }
 $('skinSel').onchange = e => {
   S.skin.id = e.target.value; S.skinPrev = ''; delete S.skin.finish; delete S.skin.exprUv;   // thông số riêng thuộc về skin cũ → skin mới bắt đầu từ mặc định
-  if (S.skin.id && !S.skin.mat) S.skin.mat = SK.guessMaterial(S.mats);
+  if (S.skin.id && !S.skin.mat) S.skin.mat = S.groups.some(g => g.slot === 'head') ? SK.NO_BASE : SK.guessMaterial(S.mats);   // có đồ “Đầu”: skin chỉ chạy trên đầu, không phủ lên thân
   skinUI(); applySkin(); applyToneNow(); dirty();
 };
 $('skinMat').onchange = e => { S.skin.mat = e.target.value; applySkin(); applyToneNow(); dirty(); };
