@@ -67,7 +67,7 @@ import {mapClip, norm} from './js/retarget.js?v=1';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {clone as skClone} from 'three/addons/utils/SkeletonUtils.js';
 import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
-import * as K from './js/character-kit.js?v=phys14';
+import * as K from './js/character-kit.js?v=head1';
 import * as FX from './js/fx-kit.js?v=toon1';
 import * as SKIT from './js/script-kit.js?v=ai19';
 import * as LKIT from './js/lang-kit.js?v=9';
@@ -75,7 +75,7 @@ import * as STK from './js/story-kit.js?v=act10'; import * as FMUS from './js/fi
 import * as AT from './js/attach-kit.js?v=7';
 import * as AK from './js/action-kit.js?v=ak6';
 import * as CMK from './js/clip-maker.js?v=cm12';
-import * as SK from './js/skin-kit.js?v=uv3';
+import * as SK from './js/skin-kit.js?v=head1';
 import * as BS from './js/body-shape.js?v=shape2';
 import * as ENVK from './js/env-kit.js?v=toon2';
 const $=id=>document.getElementById(id),KEY='3dis.projects',LW=130,esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -245,6 +245,7 @@ async function dressCustom(o,ch,mats,my){
  try{SK.applyTone(o,doc.tone)}catch(e){warn.push('Màu da: '+e.message)}   // màu da đã lưu ở Custom: áp trước skin và trước khi gắn đồ (chỉ thấy material thân gốc)
  try{SK.applyFinish(o,doc.finish,doc.skin)}catch(e){warn.push('Độ bóng / tương phản: '+e.message)}   // độ bóng + tương phản đã lưu ở Custom (cũng chỉ thấy material thân gốc)
  if(doc.skin&&doc.skin.id){try{res.skin=SK.createSkinRuntime(o,doc.skin,await ldTimed('danh sách skin',getSkins))}catch(e){warn.push('Skin: '+e.message)}}   // trước khi gắn đồ: chỉ thấy material model gốc
+ if(Array.isArray(doc.hiddenMeshes)&&doc.hiddenMeshes.length){const hs=new Set(doc.hiddenMeshes);o.traverse(n=>{if(n.isMesh&&n.name&&hs.has(n.name)&&!n.userData.pieceUid)n.visible=false})}   // phần thân gốc đã ẩn ở Custom (vd đầu gốc khi có đồ “Đầu”) — trước khi gắn đồ nên chỉ chạm mesh thân
  for(const g of groups)for(const p of g.pieces||[]){
   p.pos=p.pos||[0,0,0];p.rot=p.rot||[0,0,0];p.scale=p.scale||1;
   if(p.file){
@@ -255,6 +256,7 @@ async function dressCustom(o,ch,mats,my){
   const rt=K.mountPiece(g,p,rig);
   if(!rt){warn.push((g.name||'đồ')+' › '+(p.label||p.part)+': không gắn được vào xương');continue}
   rt.content.traverse(n=>{if(n.isMesh&&n.material)mats.push(...[].concat(n.material))})}   // để chỉnh độ mờ cả đồ
+  if(res.skin&&groups.some(g=>g.slot==='head')){try{res.skin.setHeads(K.headMeshes(groups))}catch(e){warn.push('Biểu cảm cho đầu: '+e.message)}}   // đồ “Đầu” đã gắn xong → biểu cảm / nháy mắt / nhép miệng chạy trên đầu thay thế như trên mặt thân gốc
   if(groups.some(g=>g.followBody||(g.shape&&!BS.isShapeEmpty(g.shape)))){try{BS.applyBodyShape(o,rig,doc.body||{})}catch(e){warn.push('Co giãn đồ theo cơ thể: '+e.message)}}   // đồ bật "co giãn theo cơ thể" đã gắn xong → biến dạng giống thân
  {const on=groups.filter(g=>g.phys&&g.phys.on),rows=[];
   for(const g of on){const i=K.physInfo(g),n=i.grid+i.strand+i.bones,nm=g.name||g.slot||'đồ';rows.push({bo:nm,slot:g.slot,luoi_vai:i.grid,chuoi_toc_duoi:i.strand,xuong_rieng:i.bones,khong_mo_phong:i.none,dung_yen:i.compact});

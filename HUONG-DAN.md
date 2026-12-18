@@ -502,3 +502,14 @@ Tích “Nền” giờ chép luôn thông số ảnh 360° của cảnh nguồn
 
 ## 📎 Dính đồ vật / nhân vật vào nhân vật (Studio)
 Đặt đường đỏ tại lúc muốn dính → chọn đồ vật (hoặc nhân vật được dính vào) → bấm **📎 Dính** trên thanh timeline. Ở tab Thuộc tính chọn vật đem dính, nhân vật, chỗ dính, cỡ, độ lệch và góc xoay. Kéo / kéo dãn / Split khối để đổi thời gian; hết khối thì vật về chỗ cũ. File: js/attach-kit.js (MỚI), studio.html.
+
+## Danh mục Đầu: thay đầu thân gốc, biểu cảm như khuôn mặt
+Danh mục **Đầu** (`head`, 🗣️) nằm đầu danh sách đồ (Kho tài nguyên và Custom). Dùng khi thân gốc **không có đầu** hoặc muốn đổi sang đầu khác.
+- **Gắn**: mặc định vào xương `head`. Đầu có skin cùng bộ xương thì chạy theo xương như áo / quần; đầu không skin thì gắn cứng vào xương đầu (chỉnh Vị trí / Xoay / Tỉ lệ ở bảng bên phải).
+- **Biểu cảm**: chọn skin ở Custom → mesh của đồ “Đầu” nhận đúng texture ghép của skin (ảnh nền + biểu cảm + nháy mắt + nhép miệng, kể cả khi Studio chạy clip biểu cảm / giọng đọc). **UV của đầu phải cùng khung UV với ảnh skin** (giống khuôn mặt thân gốc). Ưu tiên mesh có tên / material chứa face, head, skin, mặt, đầu; không có thì mọi mesh có UV.
+- **Thân không đầu**: ở “Áp lên material” chọn **Không phủ lên thân (chỉ đồ “Đầu”)** → biểu cảm chỉ chạy trên đầu, không đè lên texture thân. Thân không có material nào thì tự chọn như vậy.
+- **Ẩn đầu gốc**: lần đầu thêm đồ “Đầu”, mesh thân gốc tên giống head / face / eye / mouth / teeth… tự bị ẩn (tóc giữ lại). Chỉnh lại ở “Phần cơ thể”. Studio giờ áp luôn danh sách phần đã ẩn này.
+- Không là collider của tóc / đuôi (như mũ, mặt nạ).
+- Chưa có: màu da (“Màu da”) không tự áp lên đầu thay thế; chỉnh bằng màu / độ bóng riêng của món.
+
+File thay đổi: js/character-kit.js, js/skin-kit.js, js/body-collider.js, custom.html, studio.html, skins.html (đổi số phiên bản import).

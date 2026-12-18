@@ -203,8 +203,8 @@ import * as THREE from 'three';
 import * as M from './js/model-loader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mapClip} from './js/retarget.js';
-import * as K from './js/character-kit.js?v=fin6';
-import * as SK from './js/skin-kit.js?v=uv3';
+import * as K from './js/character-kit.js?v=head1';
+import * as SK from './js/skin-kit.js?v=head1';
 import * as BS from './js/body-shape.js?v=shape2';
 
 const $ = id => document.getElementById(id);
@@ -361,7 +361,18 @@ function bodyRow() {
   return '<div class="grp' + (isBodySel() ? ' sel' : '') + '"><div class="grow" data-g="' + BODY + '"><span>🧍</span><b title="Cơ thể gốc">Cơ thể gốc' + (S.base ? ' · ' + esc(M.stripExt(S.base)) : '') + '</b>' +
     '<button data-act="bvis" title="Ẩn/hiện thân">' + ($('showBody').checked ? '👁' : '🚫') + '</button></div></div>';
 }
+/** Đồ danh mục “Đầu”: nhận biểu cảm của skin như mặt thân gốc; lần đầu thêm thì tự ẩn mesh đầu / mặt của thân gốc (nếu có — thân không đầu thì không có gì để ẩn). */
+function syncHeadRt() {
+  const hs = S.groups.filter(g => g.slot === 'head');
+  if (S.model && hs.some(g => !g.headHideDone)) {
+    const names = []; S.model.traverse(o => { if (o.isMesh && isBodyMesh(o) && o.name && K.HEAD_MESH_RE.test(o.name) && !names.includes(o.name)) names.push(o.name); });
+    hs.forEach(g => { g.headHideDone = true; });
+    if (names.length) { names.forEach(n => S.hiddenMeshes.add(n)); setBodyVisible($('showBody').checked); renderParts(); }
+  }
+  if (S.skinRt) { try { if (S.skinRt.setHeads(K.headMeshes(S.groups))) { runApply(); applyToneNow(); } } catch (e) { console.warn('Biểu cảm cho đầu:', e); } }
+}
 function renderOutfit() {
+  syncHeadRt();
   const empty = '<div class="empty">Chưa có món đồ nào. Chọn mục bên trái rồi bấm một mẫu để thêm.</div>';
   if (!S.groups.length) { $('outfit').innerHTML = bodyRow() + empty; return; }
   $('outfit').innerHTML = bodyRow() + S.groups.map(g => {
@@ -846,8 +857,8 @@ function skinUI() {
   $('skinSel').innerHTML = '<option value="">— Mặc định (texture gốc của model) —</option>' + S.skins.map(x => '<option value="' + esc(x.id) + '">' + esc(x.name) + ' · ' + x.expressions.length + ' biểu cảm</option>').join('') +
     (S.skin.id && !sk ? '<option value="' + esc(S.skin.id) + '">⚠ Skin đã bị xóa</option>' : '');
   $('skinSel').value = S.skin.id;
-  $('skinMat').innerHTML = S.mats.map(m => '<option value="' + esc(m.key) + '">' + esc(m.name) + (m.hasMap ? ' · có texture' : '') + '</option>').join('');
-  if (S.skin.id && !S.mats.some(m => m.key === S.skin.mat)) S.skin.mat = SK.guessMaterial(S.mats);
+  $('skinMat').innerHTML = '<option value="' + SK.NO_BASE + '">Không phủ lên thân (chỉ đồ “Đầu”)</option>' + S.mats.map(m => '<option value="' + esc(m.key) + '">' + esc(m.name) + (m.hasMap ? ' · có texture' : '') + '</option>').join('');
+  if (S.skin.id && S.skin.mat !== SK.NO_BASE && !S.mats.some(m => m.key === S.skin.mat)) S.skin.mat = SK.guessMaterial(S.mats);
   $('skinMat').value = S.skin.mat;
   $('skinPrev').innerHTML = '<option value="">— Chỉ skin nền —</option>' + (sk ? sk.expressions.map(e => '<option value="' + esc(e.id) + '">' + esc(e.name) + '</option>').join('') : '');
   $('skinPrev').value = sk && sk.expressions.some(e => e.id === S.skinPrev) ? S.skinPrev : '';
@@ -872,6 +883,7 @@ function applySkin() {
     const sk = S.skins.find(x => x.id === S.skin.id);
     if (sk && sk.base) {
       try { S.skinRt = SK.createSkinRuntime(S.model, S.skin, S.skins); } catch (e) { console.warn(e); }
+      if (S.skinRt) { try { S.skinRt.setHeads(K.headMeshes(S.groups)); } catch (e) { console.warn('Biểu cảm cho đầu:', e); } }
       runApply();
     }
   }
