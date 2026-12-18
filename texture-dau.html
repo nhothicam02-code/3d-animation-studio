@@ -47,7 +47,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 380px}
  <aside id="panel">
   <div class="card"><h2><i>1</i> Mô hình đầu</h2>
    <div class="row"><button id="bModel">📂 Chọn file mô hình</button></div>
-   <label style="margin-top:8px">…hoặc lấy từ Kho (danh mục “Đầu”)</label>
+   <label style="margin-top:8px">…hoặc lấy đầu gốc từ Kho (danh mục “Đầu”)</label>
    <select id="libHead"><option value="">— đang tải danh sách —</option></select>
    <div id="meshWrap" class="hide"><label style="margin-top:8px">Mesh được trải UV (bỏ tick tóc, mắt rời… nếu không muốn đổi)</label><div id="meshes"></div></div>
    <div class="st" id="stModel">Chưa có mô hình.</div></div>
@@ -67,7 +67,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 380px}
    <div id="sliders"></div>
    <label class="chk"><input type="checkbox" id="fX"> Lật ngang ảnh</label>
    <label class="chk"><input type="checkbox" id="fY"> Lật dọc ảnh</label>
-   <label class="chk"><input type="checkbox" id="kBack" checked> Sau gáy lấy màu da (không in lại mặt)</label>
+   <label class="chk"><input type="checkbox" id="kBack" checked> Sau gáy / hai bên lấy màu da (không in lại mặt)</label>
    <label class="chk"><input type="checkbox" id="kClamp" checked> Giữ UV trong khung ảnh 0–1</label>
    <div class="row" style="margin-top:6px"><button id="bReset">↺ Đặt lại thông số</button><button id="bOrig">Về UV &amp; vật liệu gốc</button></div>
    <label style="margin-top:12px">Bản đồ UV (viền xanh = khung ảnh)</label><canvas id="uvCv" width="512" height="512"></canvas></div>
@@ -87,7 +87,7 @@ import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 import * as K from './js/character-kit.js';
 import * as M from './js/model-loader.js';
 import * as SK from './js/skin-kit.js?v=head1';
-import * as HU from './js/head-uv.js?v=hu1';
+import * as HU from './js/head-uv.js?v=hu2';
 
 const $ = id => document.getElementById(id);
 const say = (id, msg, type = '') => { const e = $(id); e.textContent = msg; e.className = 'st ' + type; };
@@ -337,7 +337,7 @@ $('libSkin').onchange = async e => {
 (async () => {   // danh sách “Đầu” trong Kho
   const sel = $('libHead'); K.auth().token && ($('gitState').className = 'pill', $('gitState').textContent = 'GitHub đã kết nối');
   try {
-    const d = await K.readJSON(INDEX, {items: []}), list = ((d && d.items) || []).filter(x => x.category === 'head' && x.kind === 'model');
+    const d = await K.readJSON(INDEX, {items: []}), list = ((d && d.items) || []).filter(x => x.category === 'head' && x.kind === 'model' && x.source !== 'texture-dau');   // bỏ đầu đã gắn texture từ chính trang này (trùng mesh với đầu gốc)
     sel.innerHTML = '<option value="">' + (list.length ? '— chọn một mô hình đầu —' : '— Kho chưa có item “Đầu” —') + '</option>' + list.map(x => '<option value="' + esc(x.path) + '" data-ext="' + esc(x.ext) + '" data-name="' + esc(x.name) + '">' + esc(x.name) + '</option>').join('');
   } catch (e) { sel.innerHTML = '<option value="">— không đọc được Kho —</option>'; }
 })();
@@ -385,7 +385,7 @@ $('bLib').onclick = async () => {
     await K.ghPutBytes(path, new Uint8Array(await blob.arrayBuffer()), 'Add library item ' + name);
     await K.ghPutDataUrl(tp, th, 'Add library thumbnail ' + name);
     const latest = (await K.readJSON(INDEX, {version: 1, items: []})) || {};
-    const item = {id, name, category: 'head', kind: 'model', ext: 'glb', size: blob.size, path, thumbPath: tp, thumbnail: './' + tp, createdAt: new Date().toISOString()};
+    const item = {id, name, category: 'head', kind: 'model', source: 'texture-dau', ext: 'glb', size: blob.size, path, thumbPath: tp, thumbnail: './' + tp, createdAt: new Date().toISOString()};
     await K.ghPutText(INDEX, JSON.stringify({version: 1, items: [item, ...(latest.items || [])]}, null, 2), 'Update library index (1 item)');
     say('stOut', '✓ Đã lưu “' + name + '” vào Kho → danh mục Đầu.', 'good');
   } catch (e) { say('stOut', '✗ ' + (e.message || e), 'bad'); }
