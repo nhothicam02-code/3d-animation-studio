@@ -513,3 +513,14 @@ Danh mục **Đầu** (`head`, 🗣️) nằm đầu danh sách đồ (Kho tài 
 - Chưa có: màu da (“Màu da”) không tự áp lên đầu thay thế; chỉnh bằng màu / độ bóng riêng của món.
 
 File thay đổi: js/character-kit.js, js/skin-kit.js, js/body-collider.js, custom.html, studio.html, skins.html (đổi số phiên bản import).
+
+## Trang Texture đầu (texture-dau.html): ảnh khuôn mặt → tự trải UV
+Mở từ Kho tài nguyên / Skin & biểu cảm / Custom. Mục tiêu: có một mô hình đầu + một ảnh khuôn mặt (mắt, mày, mũi, miệng vẽ sẵn trên nền da) → UV tự tính để ảnh nằm đúng lên mặt, xuất GLB có texture nhúng.
+1. **Mô hình đầu**: chọn file (.glb .gltf .fbx .obj …), kéo thả vào khung 3D, hoặc lấy từ Kho (danh mục “Đầu”). Mesh tên giống mặt / đầu / da được tick sẵn, tóc không tick; chỉnh trong danh sách mesh.
+2. **Ảnh khuôn mặt**: ảnh vuông, viền ngoài là màu da phẳng (trang tự chọn góc phẳng nhất để tô sau gáy / hai bên). Ảnh quá 2048 px được thu nhỏ.
+3. **Cách trải**: *Phẳng* (chiếu từ trước, khuyên dùng; sau gáy lấy màu da, không in lại mặt), *Trụ*, *Cầu* (quấn quanh đầu, chỉnh góc phủ). Hướng mặt tự dò theo mesh mắt / miệng, sai thì chọn lại (+Z, −Z, +X, −X; trục đứng là Y). Chỉnh Phóng / Giãn / Dịch / Xoay / Lật cho mắt vào đúng chỗ, thấy ngay trên mô hình và bản đồ UV. Vùng mặt được lấy tự động từ phần đỉnh hướng ra trước của các mesh đã tick.
+4. **Xuất / lưu**: Tải GLB; Lưu vào Kho (library/assets/head/…); Lưu ảnh làm skin (library/skins/…, rồi thêm biểu cảm ở Skin & biểu cảm). UV theo chuẩn glTF (v từ trên xuống, ảnh trên cùng = v 0) nên khớp với ảnh skin / biểu cảm cùng khung.
+- Lưu ý: xuất GLB gồm cả xương và animation của file gốc; mesh không tick giữ nguyên UV và vật liệu cũ. Mô hình cần ít nhất một mesh có đỉnh; UV cũ của mesh được tick bị thay.
+- Kiểm thử phần toán: `node tests/head-uv.test.mjs`.
+
+File thay đổi: texture-dau.html (MỚI), js/head-uv.js (MỚI), tests/head-uv.test.mjs (MỚI), library.html, skins.html, custom.html (thêm link).
