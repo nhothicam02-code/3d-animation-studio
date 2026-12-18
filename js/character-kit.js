@@ -614,10 +614,12 @@ export function mountPiece(group, piece, rig, parent) {
   const center = new THREE.Group();
   center.position.copy(built.worldCenter).sub(info.pos);
   const offset = new THREE.Group();
-  holder.add(center); center.add(offset); offset.add(built.content);
+  const fit = new THREE.Group(); fit.name = 'fit_' + piece.uid;   // body-shape.js đặt co giãn theo thân vào nhóm này (không đụng tới center / offset của người dùng)
+  holder.add(center); center.add(fit); fit.add(offset); offset.add(built.content);
+  holder.userData.rigid = {c: built.worldCenter.toArray(), fit};
   bone.add(holder);
   built.content.traverse(o => { if (o.isMesh) { o.userData.pieceUid = piece.uid; o.userData.pieceSlot = group.slot; o.frustumCulled = false; } });
-  piece._rt = {holder, center, offset, content: built.content, mats: built.mats, tint: built.tint || [], group, rig};
+  piece._rt = {holder, center, fit, offset, content: built.content, mats: built.mats, tint: built.tint || [], group, rig};
   applyPiece(group, piece);
   return piece._rt;
 }
@@ -644,6 +646,9 @@ export function applyPiece(group, piece) {
     rt.offset.position.set(...piece.pos);
     rt.offset.rotation.set(piece.rot[0] * D2R, piece.rot[1] * D2R, piece.rot[2] * D2R);
     rt.offset.scale.setScalar(piece.scale);
+    // Đồ gắn cứng vào xương: mặc định co giãn theo tỉ lệ cơ thể (đầu to → mũ / kính to theo…). Bỏ tick thì chỉ theo shape RIÊNG (nếu có).
+    const fb = group.followBody !== false, own = !fb && group.shape && typeof group.shape === 'object' ? group.shape : null;
+    rt.holder.userData.followBody = fb; rt.holder.userData.ownShape = own;
   }
   rt.holder.visible = group.visible !== false && piece.visible !== false;
   if (rt.mats.length) { rt.mats[0].color.set(group.color); rt.mats[1].color.set(group.color2 || group.color); }

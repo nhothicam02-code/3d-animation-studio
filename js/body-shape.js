@@ -7,7 +7,7 @@
      muốn "ngực to bị lòi ra khỏi áo" thì thu nhỏ vùng ngực của thân, áo vẫn giữ nguyên.
    - Đồ mặc là SkinnedMesh đã bind vào xương nhân vật (áo, quần, váy…) mà có userData.followBody = true (character-kit đặt theo
      group.followBody, tick "Co giãn theo cơ thể" ở trang Custom) thì bị biến dạng GIỐNG HỆT thân: tay to → tay áo to, ngực nhỏ → ngực áo nhỏ.
-     Đồ gắn cứng vào 1 xương (không skin) không co giãn được.
+     Đồ gắn cứng vào 1 xương (không skin) được co giãn / dời theo vùng xương nó gắn vào (mặc định bật; tắt bằng bỏ tick “Co giãn theo cơ thể gốc”).
    - Đồ skin KHÔNG bật followBody mà có userData.ownShape (character-kit đặt theo group.shape) thì chỉ bị biến dạng theo shape RIÊNG của món đó:
      thân gốc và các đồ khác không đổi ("chỉ co giãn xương ở item đó").
    - Gọi lại lúc nào cũng được: mỗi lần gọi đều khôi phục đỉnh gốc rồi áp lại từ đầu (idempotent). Đồ tắt followBody được trả về nguyên bản.
@@ -170,6 +170,59 @@ function stateOf(m) {
   return st;
 }
 
+/** Biến dạng MỘT điểm (toạ độ thế giới lúc dựng rig) theo danh sách units và trọng số xương acc — cùng công thức với vòng lặp đỉnh bên dưới, bỏ phần pháp tuyến. */
+function warpPoint(units, acc, p0) {
+  const p = p0.slice();
+  for (const u of units) {
+    if (u.str) continue;
+    let w = 0; for (const [k, c] of u.kc) w += c * acc[k];
+    if (w <= 1e-4) continue;
+    w = Math.min(1, w); if (u.mask) w *= u.mask(p);
+    if (w <= 1e-4) continue;
+    const piv = typeof u.piv === 'function' ? u.piv(p) : u.piv, d = [p[0] - piv[0], p[1] - piv[1], p[2] - piv[2]];
+    const [e0, e1, e2] = u.e;
+    let s0, s1, s2;
+    if (u.limb) {
+      const t = (d[0] * e0[0] + d[1] * e0[1] + d[2] * e0[2]) / u.len, ev = u.env;
+      w *= sm(ev[0], ev[1], t) * (1 - sm(ev[2], ev[3], t));
+      if (w <= 1e-4) continue;
+      s0 = 1; s1 = 1 + w * (u.s1 - 1); s2 = 1 + w * (u.s2 - 1);
+    } else { s0 = 1 + w * (u.s[0] - 1); s1 = 1 + w * (u.s[1] - 1); s2 = 1 + w * (u.s[2] - 1); }
+    const d0 = d[0] * e0[0] + d[1] * e0[1] + d[2] * e0[2], d1 = d[0] * e1[0] + d[1] * e1[1] + d[2] * e1[2], d2 = d[0] * e2[0] + d[1] * e2[1] + d[2] * e2[2];
+    for (let q = 0; q < 3; q++) p[q] += (s0 - 1) * d0 * e0[q] + (s1 - 1) * d1 * e1[q] + (s2 - 1) * d2 * e2[q];
+  }
+  for (const u of units) {
+    if (!u.str) continue;
+    let wk = 0, wd = 0; for (const [k, c] of u.kc) wk += c * acc[k]; for (const k of u.ds) wd += acc[k];
+    if (wk + wd <= 1e-4) continue;
+    const ax = u.axis, t = ((p0[0] - u.a[0]) * ax[0] + (p0[1] - u.a[1]) * ax[1] + (p0[2] - u.a[2]) * ax[2]) / u.len, tc = Math.min(1, Math.max(0, t));
+    const dl = (u.L - 1) * u.len * (wk * tc + wd);
+    if (dl) { p[0] += dl * ax[0]; p[1] += dl * ax[1]; p[2] += dl * ax[2]; }
+  }
+  return p;
+}
+const FIT_H = 0.05;   // bước lấy vi phân (mét) để suy ra phép co giãn cục bộ tại tâm món đồ
+/** Đồ GẮN CỨNG vào xương (mũ, kính, giày, phụ kiện…) không có đỉnh skin nên không bị biến dạng như thân. Thay vào đó, lấy phép biến dạng của thân tại TÂM món đồ
+ *  (vị trí mới + ma trận co giãn cục bộ) rồi đặt vào nhóm `fit` của đồ → đồ to / nhỏ / dời đúng theo vùng xương nó gắn vào. */
+function fitRigid(h, units, acc, keyOf) {
+  const rg = h.userData.rigid, fit = rg && rg.fit; if (!fit) return;
+  const reset = () => { fit.position.set(0, 0, 0); fit.quaternion.set(0, 0, 0, 1); fit.scale.set(1, 1, 1); fit.updateMatrix(); };
+  const k = h.parent ? keyOf(h.parent) : -1;
+  if (!units || !units.length || k < 0) { reset(); return; }
+  acc.fill(0); acc[k] = 1;
+  const c = rg.c, D = warpPoint(units, acc, c), cols = [];
+  for (let i = 0; i < 3; i++) {
+    const a = c.slice(), b = c.slice(); a[i] += FIT_H; b[i] -= FIT_H;
+    const pa = warpPoint(units, acc, a), pb = warpPoint(units, acc, b);
+    cols.push([0, 1, 2].map(q => (pa[q] - pb[q]) / (2 * FIT_H)));
+  }
+  // toạ độ trong không gian `center` (gốc = tâm đồ): x' = (D(c) − c) + L·x
+  fit.matrix.set(cols[0][0], cols[1][0], cols[2][0], D[0] - c[0], cols[0][1], cols[1][1], cols[2][1], D[1] - c[1], cols[0][2], cols[1][2], cols[2][2], D[2] - c[2], 0, 0, 0, 1);
+  fit.matrix.decompose(fit.position, fit.quaternion, fit.scale);
+  for (const q of ['x', 'y', 'z']) if (!(fit.scale[q] > 0.01)) fit.scale[q] = 0.01;
+  fit.updateMatrix();
+}
+
 /**
  * Áp tỉ lệ cơ thể lên mọi mesh thân của `model`. Gọi lần đầu ngay sau buildRig (model chưa bị dời/co giãn thêm so với lúc dựng rig),
  * các lần sau gọi lại thoải mái. Trả về {meshes, regions} (số mesh đã xử lý, id các vùng đã áp).
@@ -292,7 +345,17 @@ export function applyBodyShape(model, rig, shape, opts = {}) {
     P.needsUpdate = true; if (N) N.needsUpdate = true;
     geo.boundingBox = null; geo.boundingSphere = null;
   });
-  return {meshes, items, regions: [...usedIds]};
+  // đồ gắn cứng vào xương: theo thân (mặc định) hoặc theo shape riêng của món
+  let rigid = 0;
+  model.traverse(h => {
+    if (!h.userData || !h.userData.rigid || !/^holder_/.test(h.name || '')) return;
+    const ud = h.userData;
+    let units = null;
+    if (ud.followBody !== false) units = bodyUnits;
+    else if (ud.ownShape && !isShapeEmpty(ud.ownShape)) { units = unitsFor(ud.ownShape); for (const u of units) usedIds.add(u.id); }
+    fitRigid(h, units, acc, keyOf); rigid++;
+  });
+  return {meshes, items, rigid, regions: [...usedIds]};
 }
 
 /* ============================================================
