@@ -9,11 +9,16 @@ export const PAR = (() => {
   });
   return p;
 })();
+export const FNAMES = ['Thumb', 'Index', 'Middle', 'Ring', 'Pinky'];
+export const FINGER_BONES = ['Left', 'Right'].flatMap(s => FNAMES.flatMap(f => [1, 2, 3, 4].map(i => s + 'Hand' + f + i)));
+for (const b of FINGER_BONES) { const m = /^(Left|Right)Hand([A-Za-z]+)(\d)$/.exec(b); PAR[b] = +m[3] === 1 ? m[1] + 'Hand' : m[1] + 'Hand' + m[2] + (m[3] - 1); }
 export const ORDER = ['Hips', 'Spine', 'Spine1', 'Spine2', 'Neck', 'Head', 'HeadTop_End',
   ...['Left', 'Right'].flatMap(s => [s + 'Shoulder', s + 'Arm', s + 'ForeArm', s + 'Hand', s + 'UpLeg', s + 'Leg', s + 'Foot', s + 'ToeBase', s + 'Toe_End'])];
 
 /** pos: Float32Array xyz của TOÀN BỘ đỉnh cơ thể.
- *  o: {fz:0|1|-1 (0=tự đoán), crotch:% chỉnh đáy chậu, sh:% chỉnh vai, elb:0.35..0.65, headTop:Y đỉnh đầu (nếu đã gắn đầu)} */
+ *  o: {fingers:có xương ngón?, fz:0|1|-1 (0=tự đoán), crotch:% chỉnh đáy chậu, sh:% chỉnh vai, elb:0.35..0.65, headTop:Y đỉnh đầu (nếu đã gắn đầu)} */
+export const boneOrder = (fingers = true) => fingers ? [...ORDER, ...FINGER_BONES] : ORDER;
+
 export function analyze(pos, o = {}) {
   const n = pos.length / 3, X = i => pos[3 * i], Y = i => pos[3 * i + 1], Z = i => pos[3 * i + 2];
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
@@ -55,6 +60,22 @@ export function analyze(pos, o = {}) {
     J[s + 'UpLeg'] = P3(lx, hy, lz); J[s + 'Leg'] = P3(lx, (hy + ky) / 2, lz); J[s + 'Foot'] = P3(lx, ky, lz);
     J[s + 'ToeBase'] = P3(lx, y0 + .025 * H, lz + fz * .62 * fl); J[s + 'Toe_End'] = P3(lx, y0 + .015 * H, lz + fz * fl);
   }
+  if (o.fingers) {   // ngón tay: 4 ngón dàn đều theo bề rộng bàn tay (từ ngón út → ngón trỏ), ngón cái chếch ra trước
+    const hl = half - wr, zoneX = wr + .6 * hl; let zlo = 1e9, zhi = -1e9, ys = 0, c = 0;
+    for (let i = 0; i < n; i++) if (Math.abs(X(i) - cx) > zoneX) { const z = Z(i); if (z < zlo) zlo = z; if (z > zhi) zhi = z; ys += Y(i); c++; }
+    if (c < 10) { zlo = az - .3 * hl; zhi = az + .3 * hl; ys = ay; c = 1; }
+    const fy = ys / c, wd = Math.max(zhi - zlo, .02 * H), kx = wr + .42 * hl, FS = {Pinky: [.78, 0], Ring: [.93, 1], Middle: [1, 2], Index: [.92, 3]};
+    for (const sg of [1, -1]) {
+      const s = sName(sg);
+      for (const [f, [sc, k]] of Object.entries(FS)) {
+        const zf = fz > 0 ? zlo + wd * (.12 + .253 * k) : zhi - wd * (.12 + .253 * k), L = (half - kx) * sc;
+        [0, .45, .75, 1].forEach((u, m) => { J[s + 'Hand' + f + (m + 1)] = P3(cx + sg * (kx + L * u), fy, zf); });
+      }
+      let p = [cx + sg * (wr + .1 * hl), fy, (fz > 0 ? zhi : zlo) - fz * .12 * wd]; const d = [.65 * sg, 0, .76 * fz];
+      J[s + 'HandThumb1'] = P3(...p);
+      [.28, .2, .17].forEach((len, m) => { p = [p[0] + d[0] * len * hl, p[1], p[2] + d[2] * len * hl]; J[s + 'HandThumb' + (m + 2)] = P3(...p); });
+    }
+  }
   const zAt = y => avg(i => Math.abs(Y(i) - y) < .015 * H && Math.abs(X(i) - cx) < .15 * H, Z) ?? zc;
   const hipsY = crotch + .07 * H, nb = Math.min(ay + .02 * H, y1 - .04 * H);
   J.Hips = P3(cx, hipsY, zAt(hipsY));
@@ -68,19 +89,20 @@ export function analyze(pos, o = {}) {
   const top = i => Y(i) > y1 - .02 * H; let t0 = 1e9, t1 = -1e9;
   for (let i = 0; i < n; i++) if (top(i)) { if (X(i) < t0) t0 = X(i); if (X(i) > t1) t1 = X(i); }
   const nt = {x: avg(top, X) ?? cx, y: y1, z: avg(top, Z) ?? zc, w: Math.max(t1 - t0, .02 * H)};
-  return {J, meta: {H, cx, y0, y1, crotch, fz, armStart, ay, half, nt, sName}};
+  return {J, meta: {fingers: !!o.fingers, wr, H, cx, y0, y1, crotch, fz, armStart, ay, half, nt, sName}};
 }
 
 /** parts: [{pos:Float32Array, index:ArrayLike<number>}] → [{skinIndex:Uint16Array(4n), skinWeight:Float32Array(4n)}]
  *  Trọng số theo khoảng cách tới đoạn xương, giới hạn theo vùng (chân/tay/thân) để không nhiễm chéo, rồi làm mượt theo lưới. */
 export function computeWeights(parts, A, {smooth = 6, lambda = .6} = {}) {
-  const {J, meta: M} = A, H = M.H, NBN = ORDER.length, bid = new Map(ORDER.map((n, i) => [n, i]));
+  const {J, meta: M} = A, H = M.H, ORDER = boneOrder(M.fingers), NBN = ORDER.length, bid = new Map(ORDER.map((n, i) => [n, i]));
   const SEG = [['Hips', 'Hips', 'Spine'], ['Spine', 'Spine', 'Spine1'], ['Spine1', 'Spine1', 'Spine2'], ['Spine2', 'Spine2', 'Neck'], ['Neck', 'Neck', 'Head'], ['Head', 'Head', 'HeadTop_End']];
-  for (const s of ['Left', 'Right']) SEG.push([s + 'Shoulder', s + 'Shoulder', s + 'Arm'], [s + 'Arm', s + 'Arm', s + 'ForeArm'], [s + 'ForeArm', s + 'ForeArm', s + 'Hand'], [s + 'Hand', s + 'Hand', s + 'HandEnd'],
+  for (const s of ['Left', 'Right']) SEG.push([s + 'Shoulder', s + 'Shoulder', s + 'Arm'], [s + 'Arm', s + 'Arm', s + 'ForeArm'], [s + 'ForeArm', s + 'ForeArm', s + 'Hand'], [s + 'Hand', s + 'Hand', M.fingers ? s + 'HandMiddle1' : s + 'HandEnd'],
     [s + 'UpLeg', s + 'UpLeg', s + 'Leg'], [s + 'Leg', s + 'Leg', s + 'Foot'], [s + 'Foot', s + 'Foot', s + 'ToeBase'], [s + 'ToeBase', s + 'ToeBase', s + 'Toe_End']);
+  if (M.fingers) for (const s of ['Left', 'Right']) for (const f of FNAMES) for (let i = 1; i <= 3; i++) SEG.push([s + 'Hand' + f + i, s + 'Hand' + f + i, s + 'Hand' + f + (i + 1)]);
   const si = nm => SEG.findIndex(s => s[0] === nm), set = names => names.map(si);
   const TORSO = set(['Hips', 'Spine', 'Spine1', 'Spine2', 'Neck', 'Head']), HIP = set(['Hips', 'Spine']), LEG = {}, ARM = {};
-  for (const s of ['Left', 'Right']) { LEG[s] = set(['UpLeg', 'Leg', 'Foot', 'ToeBase'].map(x => s + x)); ARM[s] = set(['Shoulder', 'Arm', 'ForeArm', 'Hand'].map(x => s + x)); }
+  for (const s of ['Left', 'Right']) { LEG[s] = set(['UpLeg', 'Leg', 'Foot', 'ToeBase'].map(x => s + x)); ARM[s] = set(['Shoulder', 'Arm', 'ForeArm', 'Hand'].map(x => s + x)); if (M.fingers) ARM[s] = ARM[s].concat(set(FINGER_BONES.filter(b => b.startsWith(s) && !b.endsWith('4')))); }
   const segBone = SEG.map(s => bid.get(s[0])), A_ = SEG.map(s => J[s[1]]), B_ = SEG.map(s => J[s[2]]);
   const dseg = (x, y, z, k) => {
     const a = A_[k], b = B_[k], bx = b.x - a.x, by = b.y - a.y, bz = b.z - a.z;
@@ -103,8 +125,9 @@ export function computeWeights(parts, A, {smooth = 6, lambda = .6} = {}) {
     if (y < M.crotch + .1 * H) st = y < M.crotch - .02 * H ? LEG[s] : LEG[s].concat(HIP);
     else if (a > M.armStart + .05 * H) st = ARM[s];
     else { st = TORSO; if (a > M.armStart * .85 && y > M.ay - .16 * H) st = st.concat(ARM[s]); }
+    const ee = M.fingers && a > M.wr ? .004 * H : e;   // vùng bàn tay: ngón sát nhau nên cho vùng chuyển rất hẹp
     let dm = 1e9; const d = st.map(k => { const v = dseg(x, y, z, k); if (v < dm) dm = v; return v; });
-    let sum = 0; st.forEach((k, i) => { const r = (dm + e) / (d[i] + e), r2 = r * r, w = r2 * r2 * r2; W[u * NBN + segBone[k]] = w; sum += w; });
+    let sum = 0; st.forEach((k, i) => { const r = (dm + ee) / (d[i] + ee), r2 = r * r, w = r2 * r2 * r2; W[u * NBN + segBone[k]] = w; sum += w; });
     for (let j = 0; j < NBN; j++) W[u * NBN + j] /= sum;
   }
   // làm mượt trọng số dọc theo cạnh lưới
