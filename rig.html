@@ -29,6 +29,8 @@ button.pri{background:var(--ac);border-color:var(--ac);color:#12101f;font-weight
 <h3>3 · Xương</h3>
 <label>Hướng mặt<select id="fz" style="grid-column:2/4"><option value="0">Tự đoán</option><option value="1">+Z</option><option value="-1">−Z</option></select></label>
 <div id="rsl"></div>
+<label class="c"><input type="checkbox" id="fg" checked> Có xương ngón tay (tắt nếu bàn tay dạng găng/nắm)</label>
+<label class="c"><input type="checkbox" id="fd"> Hiện chấm ngón tay để chỉnh</label>
 <label class="c"><input type="checkbox" id="dt" checked> Hiện điểm xương — kéo chấm tròn để chỉnh tay</label>
 <label class="c"><input type="checkbox" id="mir" checked> Đối xứng trái ↔ phải khi kéo</label>
 <label style="grid-template-columns:96px 1fr">Mặt phẳng kéo<select id="dp"><option value="cam">Theo màn hình</option><option value="xy">Mặt trước (X-Y)</option><option value="zy">Mặt bên (Z-Y)</option><option value="xz">Mặt ngang (X-Z)</option></select></label>
@@ -46,7 +48,7 @@ import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import * as K from './js/character-kit.js';
 import * as P from './js/character-pack.js';
-import {ORDER, PAR, analyze, computeWeights} from './js/auto-rig.js';
+import {boneOrder, PAR, analyze, computeWeights} from './js/auto-rig.js';
 const $ = id => document.getElementById(id), tick = () => new Promise(r => setTimeout(r, 30));
 const say = (t, k = '') => { $('st').textContent = t; $('st').className = k; };
 
@@ -86,7 +88,7 @@ const allPos = parts => { const n = parts.reduce((a, p) => a + p.geo.attributes.
 const S = {body: null, head: null, rig: null, A: null, manual: {}};
 const HS = [['hs', 'Cỡ đầu', .2, 3, .01, 1], ['hx', 'Đầu ←→', -.15, .15, .001, 0], ['hy', 'Đầu ↑↓', -.1, .1, .001, -.01], ['hz', 'Đầu trước/sau', -.15, .15, .001, 0], ['hr', 'Xoay đầu °', -180, 180, 1, 0]];
 const RS = [['crotch', 'Đáy chậu %', -10, 10, .5, 0], ['sh', 'Vai %', -6, 6, .5, 0], ['elb', 'Khuỷu tay', .35, .65, .01, .5]];
-const PS = [['parm', 'Hạ tay °', 0, 80, 1, 0], ['pleg', 'Nhấc chân trái °', 0, 70, 1, 0], ['pbend', 'Cúi người °', 0, 60, 1, 0], ['phead', 'Quay đầu °', -60, 60, 1, 0]];
+const PS = [['parm', 'Hạ tay °', 0, 80, 1, 0], ['pleg', 'Nhấc chân trái °', 0, 70, 1, 0], ['pbend', 'Cúi người °', 0, 60, 1, 0], ['phead', 'Quay đầu °', -60, 60, 1, 0], ['pfist', 'Nắm tay °', 0, 90, 1, 0]];
 const V = {};
 function sliders(el, list, onInput, onChange) {
   for (const [id, lb, mi, ma, st, v] of list) {
@@ -140,20 +142,22 @@ $('fh').onchange = async e => {
 
 /* ---------- điểm xương: chấm tròn kéo thủ công ---------- */
 const mk = new THREE.Group(); scene.add(mk); const dots = new Map(); let lines = null, dragN = null; const dragPl = new THREE.Plane();
+const isFg = n => /Hand(Thumb|Index|Middle|Ring|Pinky)\d/.test(n);
 const mirrorOf = n => n.startsWith('Left') ? 'Right' + n.slice(4) : n.startsWith('Right') ? 'Left' + n.slice(5) : null;
-function computeJ() { const A = analyze(S.body.pos, opts()); for (const [k, v] of Object.entries(S.manual)) A.J[k] = {...v}; S.A = A; return A; }
+function computeJ() { const A = analyze(S.body.pos, opts()); for (const [k, v] of Object.entries(S.manual)) if (A.J[k]) A.J[k] = {...v}; S.A = A; return A; }
 function showDots(A = computeJ()) {
   const r = .014 * A.meta.H;
   for (const [n, p] of Object.entries(A.J)) {
     let d = dots.get(n);
     if (!d) { d = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), new THREE.MeshBasicMaterial({color: n.startsWith('Left') ? 0x4da3ff : n.startsWith('Right') ? 0xff6b6b : 0xffd54d, depthTest: false, transparent: true, opacity: .95})); d.renderOrder = 11; d.userData.n = n; mk.add(d); dots.set(n, d); }
-    d.scale.setScalar(r); d.position.set(p.x, p.y, p.z);
+    d.scale.setScalar(isFg(n) ? r * .45 : r); d.position.set(p.x, p.y, p.z);
   }
+  for (const [n, d] of dots) d.visible = n in A.J && (!isFg(n) || $('fd').checked);
   updLines(); mk.visible = $('dt').checked;
 }
 function updLines() {
   const J = S.A.J, pts = [];
-  for (const n of Object.keys(J)) { const p = n.endsWith('HandEnd') ? n.replace('End', '') : PAR[n]; if (p && J[p]) pts.push(J[p].x, J[p].y, J[p].z, J[n].x, J[n].y, J[n].z); }
+  for (const n of Object.keys(J)) { const p = n.endsWith('HandEnd') ? n.replace('End', '') : PAR[n]; if (p && J[p] && dots.get(n)?.visible && dots.get(p)?.visible) pts.push(J[p].x, J[p].y, J[p].z, J[n].x, J[n].y, J[n].z); }
   if (!lines) { lines = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({color: 0xffffff, depthTest: false, transparent: true, opacity: .55})); lines.renderOrder = 10; lines.frustumCulled = false; mk.add(lines); }
   lines.geometry.dispose(); lines.geometry = new THREE.BufferGeometry(); lines.geometry.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
 }
@@ -162,7 +166,7 @@ const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
 const setRay = e => { const r = renderer.domElement.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, cam); };
 vp.addEventListener('pointerdown', e => {      // bắt ở pha capture của khung chứa để chặn OrbitControls khi trúng chấm
   if (!mk.visible || !S.body) return; setRay(e);
-  const hit = ray.intersectObjects([...dots.values()], false)[0]; if (!hit) return;
+  const hit = ray.intersectObjects([...dots.values()].filter(d => d.visible), false)[0]; if (!hit) return;
   dragN = hit.object.userData.n; ctl.enabled = false; if (S.rig) restPose();
   const pl = $('dp').value, nrm = pl === 'xy' ? new THREE.Vector3(0, 0, 1) : pl === 'zy' ? new THREE.Vector3(1, 0, 0) : pl === 'xz' ? new THREE.Vector3(0, 1, 0) : cam.getWorldDirection(new THREE.Vector3());
   dragPl.setFromNormalAndCoplanarPoint(nrm, hit.object.position); say('Đang kéo: ' + dragN); e.stopPropagation();
@@ -173,19 +177,20 @@ addEventListener('pointermove', e => {
   set(dragN, v.x, v.y, v.z); const m = $('mir').checked && mirrorOf(dragN); if (m && dots.has(m)) set(m, 2 * S.A.meta.cx - v.x, v.y, v.z); updLines();
 });
 addEventListener('pointerup', () => { if (!dragN) return; dragN = null; ctl.enabled = true; S.rig ? doRig() : say('✓ Đã đặt điểm xương. Bấm “Tạo xương & skin” khi ưng ý.', 'ok'); });
+$('fg').onchange = $('fd').onchange = () => refresh();
 $('dt').onchange = () => { mk.visible = $('dt').checked; };
 $('dreset').onclick = () => { S.manual = {}; refresh(); say('Đã đặt lại các điểm xương về vị trí tự động.', 'ok'); };
 $('fz').onchange = () => refresh();
 
 /* ---------- tạo xương + skin ---------- */
-const opts = () => ({fz: +$('fz').value, crotch: V.crotch(), sh: V.sh(), elb: V.elb(),
+const opts = () => ({fingers: $('fg').checked, fz: +$('fz').value, crotch: V.crotch(), sh: V.sh(), elb: V.elb(),
   headTop: headG ? headG.position.y + S.head.h * headG.scale.y : 0});
 async function doRig() {
   if (!S.body) return say('Chưa nhập cơ thể.', 'bad');
   try {
     $('go').disabled = true; say('Đang phân tích & tính skin weight…'); await tick();
     const A = computeJ(), t0 = performance.now(), H = A.meta.H, J = A.J;
-    if (headG) headG.updateMatrix(); showDots(A);
+    const ORDER = boneOrder(A.meta.fingers); if (headG) headG.updateMatrix(); showDots(A);
     const bodyW = computeWeights(S.body.parts.map(p => ({pos: p.geo.attributes.position.array, index: p.geo.index.array})), A);
     // xương
     const by = {}, bones = ORDER.map(nm => { const b = new THREE.Bone(); b.name = 'mixamorig' + nm; by[nm] = b; return b; });
@@ -217,6 +222,8 @@ function pose() {
   for (const b of S.rig.bones) b.rotation.set(0, 0, 0);
   const arm = V.parm() * Math.PI / 180;
   for (const s of ['Left', 'Right']) { const sg = Math.sign(A.J[s + 'Arm'].x - cx); by[s + 'Arm'].rotation.z = -sg * arm; }
+  const fist = V.pfist() * Math.PI / 180;
+  for (const s of ['Left', 'Right']) { const sg = Math.sign(A.J[s + 'Arm'].x - cx); for (const f of ['Index', 'Middle', 'Ring', 'Pinky', 'Thumb']) for (let i = 1; i <= 3; i++) { const b = by[s + 'Hand' + f + i]; if (b) b.rotation.z = -sg * fist * (f === 'Thumb' ? .5 : .9); } }
   const lg = V.pleg() * Math.PI / 180; by.LeftUpLeg.rotation.x = -fz * lg; by.LeftLeg.rotation.x = fz * lg * 1.2;
   by.Spine.rotation.x = by.Spine1.rotation.x = fz * V.pbend() * Math.PI / 360; by.Head.rotation.y = V.phead() * Math.PI / 180;
 }
