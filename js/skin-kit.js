@@ -8,6 +8,7 @@ import {IOR0, defaultFinish, cleanFinish, defaultItemFinish, cleanItemFinish, ap
 
 export const SKINS_PATH = 'library/skins.json';
 export const PRESET_EXPRS = ['Bình thường', 'Vui', 'Buồn', 'Giận', 'Ngạc nhiên', 'Cười lớn', 'Khóc', 'Nhắm mắt'];
+export const NO_BASE = '-';   // skin.mat = '-': biểu cảm chỉ chạy trên đồ danh mục “Đầu”, không phủ lên thân gốc
 export const MAX_TEX = 2048;   // cạnh tối đa của texture ghép (ảnh lớn hơn được thu nhỏ để nhẹ GPU)
 
 /* ---------------- Nhép miệng ----------------
@@ -221,13 +222,22 @@ export function uvMatrix(c, flipY, out) {
   return (out || new THREE.Matrix3()).multiplyMatrices(F, P).multiply(F);
 }
 
+/** Mesh của đồ “Đầu” nhận biểu cảm: phải có UV; ưu tiên mesh tên / material giống mặt-đầu-da, không có thì lấy hết (mắt, răng rời cũng cùng khung UV). */
+export function pickHeadMeshes(objs) {
+  const ok = (objs || []).filter(o => o && o.isMesh && o.geometry && o.geometry.attributes && o.geometry.attributes.uv);
+  const face = /face|head|skin|mặt|mat\b|đầu|dau\b|da\b/i;
+  const f = ok.filter(o => face.test(o.name || '') || [].concat(o.material).some(m => m && face.test(m.name || '')));
+  return f.length ? f : ok;
+}
+
 /* ---------------- Bộ ghép texture ---------------- */
 /** cfg = {id: id skin, mat: key material}. Trả null nếu không có skin / material. */
 export function createSkinRuntime(model, cfg, skins) {
   const skin = cfg && skins.find(s => s.id === cfg.id);
   if (!skin) return null;
   const all = listMaterials(model);
-  const target = all.find(e => e.key === cfg.mat) || all.find(e => e.key === guessMaterial(all));
+  // cfg.mat === NO_BASE ("-") hoặc thân không có material nào (thân không đầu): không phủ biểu cảm lên thân, chỉ lên đồ "Đầu" (setHeads)
+  const target = cfg.mat === NO_BASE ? {key: NO_BASE, mats: []} : (all.find(e => e.key === cfg.mat) || all.find(e => e.key === guessMaterial(all)) || (all.length ? null : {key: NO_BASE, mats: []}));
   if (!target) return null;
   const orig = target.mats.map(m => ({m, map: m.map}));
   const first = orig.find(o => o.map);
@@ -246,7 +256,28 @@ export function createSkinRuntime(model, cfg, skins) {
   const meshList = listMeshes(model), ov = new Map();   // ov: tên mesh → {tex, wrap, objs:[{o, orig}]}
   let mcfg = cleanMeshes(cfg && cfg.meshes) || {}, xcfg = cleanExprUv(cfg && cfg.exprUv) || {}, curExpr = '', legacyOn = false;
   const perMesh = () => Object.values(mcfg).some(c => c.on);
-  const touch = () => { tex.needsUpdate = true; for (const v of ov.values()) v.tex.needsUpdate = true; };   // canvas vừa vẽ lại → mọi texture dùng chung canvas phải nạp lại
+  // ---- đồ "Đầu" (thay đầu thân gốc): mesh của đồ nhận cùng texture ghép như khuôn mặt thân gốc, UV giữ nguyên (cùng khung UV với ảnh skin) ----
+  let headObjs = [], headSig = '';
+  const headRestore = [], headTex = [];
+  const dropHeads = () => { while (headRestore.length) headRestore.pop()(); for (const t of headTex) t.dispose(); headTex.length = 0; };
+  const syncHeads = () => {
+    dropHeads();
+    if (!applied || !headObjs.length) return;
+    for (const o of headObjs) {
+      const orig = o.material, arr = [].concat(orig);
+      const made = arr.map(m => {
+        if (!m) return m;
+        const t = new THREE.CanvasTexture(cv);
+        t.colorSpace = THREE.SRGBColorSpace; t.flipY = m.map ? m.map.flipY : tex.flipY; t.anisotropy = 4;
+        if (m.map) { t.wrapS = m.map.wrapS; t.wrapT = m.map.wrapT; }
+        headTex.push(t);
+        if (m._tintClone) { const was = m.map; m.map = t; m.needsUpdate = true; headRestore.push(() => { m.map = was; m.needsUpdate = true; }); return m; }   // bản riêng của đồ (màu / độ bóng vẫn chỉnh được)
+        const n = m.clone(); n.userData = m.userData; n.map = t; n.needsUpdate = true; headRestore.push(() => n.dispose()); return n;
+      });
+      if (made.some((m, i) => m !== arr[i])) { o.material = Array.isArray(orig) ? made : made[0]; headRestore.push(() => { o.material = orig; }); }
+    }
+  };
+  const touch = () => { tex.needsUpdate = true; for (const v of ov.values()) v.tex.needsUpdate = true; for (const t of headTex) t.needsUpdate = true; };   // canvas vừa vẽ lại → mọi texture dùng chung canvas phải nạp lại
   const wrapOf = c => c.wrap === 'repeat' ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping;
   const dropOv = v => {
     for (const {o, orig} of v.objs) { for (const m of [].concat(o.material)) if (m && !([].concat(orig)).includes(m)) m.dispose(); o.material = orig; }
@@ -278,9 +309,10 @@ export function createSkinRuntime(model, cfg, skins) {
   const use = () => {
     if (applied) return; applied = true;
     if (!perMesh()) { legacyOn = true; for (const o of orig) { o.m.map = tex; o.m.needsUpdate = true; } }
-    syncMeshes();
+    syncMeshes(); syncHeads();
   };
   const unuse = () => {
+    dropHeads();
     if (legacyOn) { for (const o of orig) { o.m.map = o.map; o.m.needsUpdate = true; } legacyOn = false; }
     for (const v of ov.values()) dropOv(v);
     ov.clear(); applied = false;
@@ -343,6 +375,15 @@ export function createSkinRuntime(model, cfg, skins) {
     get flipY() { return tex.flipY; },
     meshes: meshList,
     get perMesh() { return perMesh(); },
+    /** Đồ danh mục “Đầu” đang gắn (mesh lá): biểu cảm / nháy mắt / nhép miệng chạy trên chúng như trên mặt thân gốc. Gọi lại mỗi khi đồ đổi; danh sách y hệt thì bỏ qua. */
+    setHeads(objs) {
+      const list = pickHeadMeshes(objs), sig = list.map(o => o.uuid).join('|');
+      if (sig === headSig) return false;
+      headSig = sig; headObjs = list; syncHeads();
+      if (applied && list.length) touch();
+      return true;
+    },
+    get hasHead() { return headObjs.length > 0; },
     /** Đổi cấu hình mesh khi đang chạy. Trả true nếu vừa đổi chế độ (phủ cả material ↔ theo mesh): gọi lại apply() để áp ngay. */
     setMeshes(m, x) {
       const was = perMesh(); mcfg = cleanMeshes(m) || {}; if (x !== undefined) xcfg = cleanExprUv(x) || {};

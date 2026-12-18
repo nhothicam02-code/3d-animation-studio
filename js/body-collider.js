@@ -23,7 +23,7 @@ const LEG_ONLY = true;          // true = VẢI trang phục chỉ va chạm v�
 const PELVIS_TOO = true;        // true = tính cả xương hông (mông / xương chậu) vào vùng chân, để váy không bị lún vào mông và không có mép cắt cụt ở đùi trên
 const LEG_NAME = /up_?per_?leg|thigh|calf|shin|knee|leg|foot|toe/i;   // dự phòng theo tên xương nếu không suy được từ xương hông → bàn chân
 const SKIP_HAND_OFF = false;   // true = vải lại va chạm với cả bàn tay (hành vi cũ)
-const OUTFIT_SKIP_SLOT = /^(hair|tail|hat|mask|ear)$/;   // tóc / đuôi là thứ đang va chạm; mũ, mặt nạ, hoa tai nằm ở đầu — không dùng làm collider
+const OUTFIT_SKIP_SLOT = /^(head|hair|tail|hat|mask|ear)$/;   // tóc / đuôi là thứ đang va chạm; đầu, mũ, mặt nạ, hoa tai nằm ở đầu — không dùng làm collider
 const isPieceMesh = m => { for (let o = m; o; o = o.parent) if ((o.userData && o.userData.pieceUid) || /^holder_/.test(o.name || '')) return true; return false; };
 
 /** Lưới băm không gian: ô vuông cạnh = bán kính tìm kiếm nên chỉ cần xét 27 ô quanh điểm hỏi. */

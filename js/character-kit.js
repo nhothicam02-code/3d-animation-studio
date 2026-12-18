@@ -235,7 +235,7 @@ export function boneOptions(rig) {
    (X = ngang, Y = lên, Z = phía trước). Hình khối tự co theo độ dài xương.
    ============================================================ */
 export const SLOTS = [
-  {id: 'hat', label: 'Mũ', icon: '🎩'}, {id: 'hair', label: 'Tóc', icon: '💇'}, {id: 'mask', label: 'Mặt nạ', icon: '🎭'}, {id: 'scarf', label: 'Khăn choàng', icon: '🧣'}, {id: 'jacket', label: 'Áo khoác', icon: '🧥'},
+  {id: 'head', label: 'Đầu', icon: '🗣️'}, {id: 'hat', label: 'Mũ', icon: '🎩'}, {id: 'hair', label: 'Tóc', icon: '💇'}, {id: 'mask', label: 'Mặt nạ', icon: '🎭'}, {id: 'scarf', label: 'Khăn choàng', icon: '🧣'}, {id: 'jacket', label: 'Áo khoác', icon: '🧥'},
   {id: 'sleeves', label: 'Tay áo', icon: '💪'}, {id: 'gloves', label: 'Bao tay (đôi)', icon: '🧤'}, {id: 'gloveL', label: 'Bao tay trái', icon: '🧤'}, {id: 'gloveR', label: 'Bao tay phải', icon: '🧤'}, {id: 'outer', label: 'Áo ngoài', icon: '👕'},
   {id: 'under', label: 'Áo lót', icon: '🎽'}, {id: 'brief', label: 'Quần lót', icon: '🩲'}, {id: 'shorts', label: 'Quần ngắn', icon: '🩳'},
   {id: 'pants', label: 'Quần dài', icon: '👖'}, {id: 'skirt', label: 'Váy', icon: '👗'}, {id: 'socks', label: 'Vớ', icon: '🧦'},
@@ -243,7 +243,7 @@ export const SLOTS = [
   {id: 'acc', label: 'Phụ kiện', icon: '👓'}, {id: 'ear', label: 'Hoa tai', icon: '💎'}
 ];
 /** Xương gắn mặc định cho từng danh mục (dùng chung cho Custom, Studio…). */
-export const DEFAULT_BONE = {hat: 'head', scarf: 'neck', jacket: 'spine2', outer: 'spine2', under: 'spine2', sleeves: 'lArm', gloves: 'lHand', gloveL: 'lHand', gloveR: 'rHand', hair: 'head', mask: 'head', brief: 'hips', shorts: 'hips', pants: 'hips', skirt: 'hips', socks: 'lFoot', shoes: 'lFoot', belt: 'hips', tail: 'hips', acc: 'head', ear: 'head'};
+export const DEFAULT_BONE = {head: 'head', hat: 'head', scarf: 'neck', jacket: 'spine2', outer: 'spine2', under: 'spine2', sleeves: 'lArm', gloves: 'lHand', gloveL: 'lHand', gloveR: 'rHand', hair: 'head', mask: 'head', brief: 'hips', shorts: 'hips', pants: 'hips', skirt: 'hips', socks: 'lFoot', shoes: 'lFoot', belt: 'hips', tail: 'hips', acc: 'head', ear: 'head'};
 
 const P = (part, label, bone, prims, side) => ({part, label, bone, prims, side});
 const LR = fn => [fn('l', 'trái'), fn('r', 'phải')];
@@ -654,6 +654,14 @@ export function applyPiece(group, piece) {
   applyItemFinish(rt.content, group.finish);   // độ bóng / kim loại / IOR / độ đục RIÊNG của món (group.finish; rỗng = như gốc)
   syncPhysics(group, piece);   // vật lý vải theo group.phys (bật/tắt/đổi thông số)
 }
+/** Mesh của mọi món danh mục “Đầu” đang gắn (cho skin-kit: biểu cảm chạy trên đầu thay thế). */
+export function headMeshes(groups) {
+  const out = [];
+  for (const g of groups || []) if (g.slot === 'head') for (const p of g.pieces || []) if (p._rt && p._rt.content) p._rt.content.traverse(o => { if (o.isMesh) out.push(o); });
+  return out;
+}
+/** Tên mesh của thân gốc nhiều khả năng là đầu / mặt (để ẩn khi có đồ “Đầu” thay thế). Tóc không nằm trong danh sách. */
+export const HEAD_MESH_RE = /^(?!.*(hair|tóc|toc)).*(head|face|đầu|dau\b|mặt|mat\b|eye|mắt|mouth|miệng|teeth|răng|tongue|lưỡi|brow|mày|lash|nose|mũi)/i;
 export function newPiece(part, label, bone) {
   return {uid: 'p' + Math.random().toString(36).slice(2, 9), part, label, bone, pos: [0, 0, 0], rot: [0, 0, 0], scale: 1, visible: true};
 }
