@@ -55,6 +55,8 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 380px}
   <div class="card"><h2><i>2</i> Ảnh khuôn mặt</h2>
    <img id="imgPrev" alt="">
    <div class="row"><button id="bImage">🖼 Chọn ảnh</button></div>
+   <label style="margin-top:8px">…hoặc dùng ảnh của skin có sẵn (nền hoặc một biểu cảm)</label>
+   <select id="libSkin"><option value="">— đang tải danh sách skin —</option></select>
    <div class="st" id="stImage">Chưa có ảnh — đang dùng lưới ô vuông để xem UV.</div></div>
 
   <div class="card"><h2><i>3</i> Cách trải UV</h2>
@@ -213,15 +215,19 @@ $('cWire').onchange = () => { for (const it of S.items) if (it.mats) for (const 
 
 /* ---------------- Ảnh ---------------- */
 async function loadImageFile(file) {
+  try { await loadBitmap(await createImageBitmap(file), file.name, file.name.replace(/\.[^.]+$/, '')); }
+  catch (e) { say('stImage', '✗ Không đọc được ảnh: ' + (e.message || e), 'bad'); }
+}
+async function loadBitmap(bmp, label, baseName) {
   try {
-    const bmp = await createImageBitmap(file), k = Math.min(1, MAX_TEX / Math.max(bmp.width, bmp.height));
+    const k = Math.min(1, MAX_TEX / Math.max(bmp.width, bmp.height));
     const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(bmp.width * k)); c.height = Math.max(1, Math.round(bmp.height * k));
     c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
-    S.imgName = file.name.replace(/\.[^.]+$/, '');
+    S.imgName = baseName;
     S.params.skinUV = pickSkinUV(c);
     setCanvas(c, false);
     const img = $('imgPrev'); img.src = c.toDataURL('image/png'); img.style.display = 'block';
-    say('stImage', '✓ ' + file.name + ' (' + c.width + '×' + c.height + (k < 1 ? ', đã thu nhỏ cho nhẹ' : '') + ').' + (Math.abs(c.width - c.height) > c.width * 0.05 ? ' Ảnh không vuông: nên dùng ảnh vuông (UV của skin & biểu cảm dùng khung vuông).' : ''), 'good');
+    say('stImage', '✓ ' + label + ' (' + c.width + '×' + c.height + (k < 1 ? ', đã thu nhỏ cho nhẹ' : '') + ').' + (Math.abs(c.width - c.height) > c.width * 0.05 ? ' Ảnh không vuông: nên dùng ảnh vuông (UV của skin & biểu cảm dùng khung vuông).' : ''), 'good');
     if (!$('name').value || $('name').value === 'Đầu mới') $('name').value = S.modelName || S.imgName || 'Đầu mới';
     recompute();
   } catch (e) { say('stImage', '✗ Không đọc được ảnh: ' + (e.message || e), 'bad'); }
@@ -311,6 +317,23 @@ for (const ev of ['dragleave', 'drop']) view.addEventListener(ev, e => { e.preve
 view.addEventListener('drop', async e => {
   for (const f of [...e.dataTransfer.files]) { if (/^image\//.test(f.type) || /\.(png|jpe?g|webp|gif|bmp)$/i.test(f.name)) await loadImageFile(f); else if (M.isItemFile(f.name)) await loadModelFile(f); }
 });
+(async () => {   // skin có sẵn: nền + từng biểu cảm
+  const sel = $('libSkin');
+  try {
+    const skins = await SK.loadSkins(), opts = [];
+    for (const sk of skins) {
+      if (sk.base) opts.push('<option value="' + esc(sk.base) + '" data-n="' + esc(sk.name + ' — nền') + '">' + esc(sk.name) + ' — nền</option>');
+      for (const ex of sk.expressions || []) if (ex.file) opts.push('<option value="' + esc(ex.file) + '" data-n="' + esc(sk.name + ' › ' + ex.name) + '">' + esc(sk.name) + ' › ' + esc(ex.name) + '</option>');
+    }
+    sel.innerHTML = '<option value="">' + (opts.length ? '— chọn ảnh từ skin —' : '— chưa có skin nào —') + '</option>' + opts.join('');
+  } catch (e) { sel.innerHTML = '<option value="">— không đọc được skin —</option>'; }
+})();
+$('libSkin').onchange = async e => {
+  const o = e.target.selectedOptions[0]; if (!o || !o.value) return;
+  say('stImage', 'Đang tải ' + o.dataset.n + '…');
+  try { await loadBitmap(await SK.loadImage(o.value), o.dataset.n, o.dataset.n.replace(/\s*[—›].*$/, '')); }
+  catch (er) { say('stImage', '✗ ' + (er.message || er), 'bad'); }
+};
 (async () => {   // danh sách “Đầu” trong Kho
   const sel = $('libHead'); K.auth().token && ($('gitState').className = 'pill', $('gitState').textContent = 'GitHub đã kết nối');
   try {
