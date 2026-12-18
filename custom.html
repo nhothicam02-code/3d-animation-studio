@@ -133,6 +133,9 @@ details.pc[open]>summary{border-bottom:1px solid var(--line)}
   <div class="row"><button id="finReset" style="flex:1">↺ Về bóng / tương phản gốc</button></div>
   <div class="note">Độ bóng: &gt; 0 bóng hơn (giảm roughness), &lt; 0 lì hơn. Kim loại: &lt; 0 giảm về không kim loại, &gt; 0 tăng (tối đa 1; model gốc đã là 1 thì chỉ giảm được). IOR: 1.50 = như gốc; tăng thì phản xạ bề mặt mạnh hơn (1.0 = gần như không phản xạ, 2.33 = tối đa của three.js), chỉ thấy rõ với vật liệu không kim loại. Độ đục: 100% = như gốc, giảm dần là trong suốt dần (0% = biến mất). Tương phản: &gt; 0 sáng–tối rõ hơn, &lt; 0 nhạt hơn. 0 = như model gốc. Lưu cùng nhân vật, Studio dùng lại đúng thông số này. Độ bóng thấy rõ nhất khi cảnh có đèn / môi trường phản chiếu.</div>
  </div>
+ </div>
+<div id="skinPanel" class="hide">
+<div class="note hide" id="headSkinNote" style="margin:0 0 8px;color:var(--gold,#e8c36a)">🗣️ Đang chọn đồ “Đầu”: skin + biểu cảm bên dưới được ghép lên đồ này như mặt thân gốc (mesh của đồ cần có UV). Skin và biểu cảm dùng chung cho cả nhân vật.</div>
  <h2>Skin <small id="skinCount"></small> <button id="skinReload" class="quiet" style="float:right;padding:3px 8px;font-size:11px;text-transform:none" title="Tải lại danh sách skin từ kho">↻ Tải lại</button></h2>
  <div class="field"><label>Skin (ảnh trong Kho › Skin &amp; biểu cảm)</label><select id="skinSel"></select></div>
  <div class="field" id="skinMatRow"><label>Áp lên material</label><select id="skinMat"></select></div>
@@ -157,6 +160,8 @@ details.pc[open]>summary{border-bottom:1px solid var(--line)}
  </div>
 </details>
  <div class="row"><a href="./skins.html" target="_blank" style="font-size:12px">🎨 Quản lý skin &amp; biểu cảm →</a> · <a href="./texture-dau.html" target="_blank" style="font-size:12px">🗣️ Texture đầu (tự trải UV) →</a></div>
+ </div>
+<div id="bodyEditor2" class="hide">
  <details id="bodyDet" class="field" open><summary style="cursor:pointer;font-weight:700;font-size:13px;margin:6px 0 8px">🧬 Tỉ lệ cơ thể <small id="bodyCount" style="color:var(--muted,#9aa0b4);font-weight:400"></small></summary><div id="bodyBox"></div></details>
  <details class="field" id="partsBox" style="display:none"><summary style="cursor:pointer;color:var(--muted,#9aa0b4)">Phần cơ thể · ẩn phần bị áo/quần che <span id="partsCount"></span></summary><div id="partsList" style="display:grid;gap:4px;margin-top:8px;max-height:200px;overflow:auto"></div></details>
  </div>
@@ -307,7 +312,9 @@ function applyBody() {
 let followSig = '';
 function followCheck() {
   let s = '';
-  for (const g of S.groups) if (g.followBody || (g.shape && !BS.isShapeEmpty(g.shape))) for (const p of g.pieces) { const rt = p._rt; if (rt && rt.skinned) s += rt.holder.uuid + ':' + p.pos + '|' + p.rot + '|' + p.scale + ';'; }
+  for (const g of S.groups) for (const p of g.pieces) { const rt = p._rt; if (!rt) continue;
+    if (rt.skinned) { if (g.followBody || (g.shape && !BS.isShapeEmpty(g.shape))) s += rt.holder.uuid + ':' + p.pos + '|' + p.rot + '|' + p.scale + ';'; }
+    else s += rt.holder.uuid + ':' + (g.followBody !== false) + (g.followBody === false && g.shape ? JSON.stringify(g.shape) : '') + ';'; }   // đồ gắn cứng: chỉ cần áp lại khi vừa gắn / đổi cờ theo thân
   if (s !== followSig) { followSig = s; applyBody(); }
 }
 function bodyBadge() { const n = Object.keys(BS.cleanShape(S.body)).length; $('bodyCount').textContent = n ? '· đã chỉnh ' + n + ' vùng' : ''; }
@@ -370,6 +377,17 @@ function syncHeadRt() {
     if (names.length) { names.forEach(n => S.hiddenMeshes.add(n)); setBodyVisible($('showBody').checked); renderParts(); }
   }
   if (S.skinRt) { try { if (S.skinRt.setHeads(K.headMeshes(S.groups))) { runApply(); applyToneNow(); } } catch (e) { console.warn('Biểu cảm cho đầu:', e); } }
+  headDiag(hs);
+}
+/** Báo lý do khi đồ “Đầu” không nhận được skin / biểu cảm (mỗi lý do báo một lần cho tới khi đổi). */
+let headDiagSig = '';
+function headDiag(hs) {
+  if (!hs.length) { headDiagSig = ''; return; }
+  const all = K.headMeshes(S.groups), withUv = SK.pickHeadMeshes(all);
+  const why = !S.skin.id ? 'chưa chọn skin (mục Skin của Cơ thể gốc)' : !S.skinRt ? 'skin đang chọn chưa có ảnh nền hoặc không nạp được' :
+    !all.length ? 'đồ “Đầu” chưa có mesh nào' : !withUv.length ? 'mesh của đồ “Đầu” không có UV nên không ghép được ảnh skin' : '';
+  const sig = hs.map(g => g.id).join(',') + '|' + why; if (sig === headDiagSig) return; headDiagSig = sig;
+  if (why) setTimeout(() => say($('importStatus'), '⚠ Đồ “Đầu” chưa hiện skin / biểu cảm: ' + why + '.', 'bad'), 0);   // hoãn để không bị dòng “Đã thêm…” ghi đè
 }
 function renderOutfit() {
   syncHeadRt();
@@ -417,7 +435,9 @@ function mountFinishPanel(host, tagEl, get, set, onChange) {
 let itemFin = null;
 function fillEditor() {
   const {g, p} = curSel(), bodySel = isBodySel();
-  $('bodyEditor').classList.toggle('hide', !bodySel); $('itemEditor').classList.toggle('hide', bodySel);
+  $('bodyEditor').classList.toggle('hide', !bodySel); $('bodyEditor2').classList.toggle('hide', !bodySel); $('itemEditor').classList.toggle('hide', bodySel);
+  const headSel = !bodySel && !!g && g.slot === 'head';   // đồ “Đầu” nhận skin + biểu cảm như mặt thân gốc → hiện luôn mục Skin
+  $('skinPanel').classList.toggle('hide', !(bodySel || headSel)); $('headSkinNote').classList.toggle('hide', !headSel);
   if (bodySel) { disposeOwn(); fillBodyEditor(); return; }
   $('editor').classList.toggle('off', !p);
   if (!p) { $('edLabel').value = ''; disposeOwn(); return; }
@@ -430,10 +450,11 @@ function fillEditor() {
   const imported = !!p.file; $('col2').disabled = imported; $('blend').disabled = $('blendMode').disabled = !imported;
   $('blend').value = Math.round((g.blend || 0) * 100); $('blendVal').textContent = $('blend').value + '%'; $('blendMode').value = g.blendMode || 'mix';
   $('vP').checked = p.visible !== false; $('vG').checked = g.visible !== false;
-  const canFollow = g.pieces.some(q => q._rt && q._rt.skinned);   // chỉ đồ skin bám xương nhân vật mới co giãn theo cơ thể được
-  $('followBody').checked = !!g.followBody && canFollow; $('followBody').disabled = !canFollow;
-  $('followNote').textContent = !canFollow ? 'Đồ này gắn cứng vào 1 xương (không có skin trùng xương với nhân vật) nên không co giãn theo cơ thể được.' :
-    g.followBody ? 'Đang tick: đồ biến dạng đúng như thân gốc theo mục “Tỉ lệ cơ thể” của Cơ thể gốc (tay to → tay áo to, ngực nhỏ → ngực áo nhỏ…).' :
+  const hasSkin = g.pieces.some(q => q._rt && q._rt.skinned), canFollow = g.pieces.some(q => q._rt);   // đồ skin biến dạng đỉnh; đồ gắn cứng co giãn / dời theo vùng xương nó gắn
+  const follows = hasSkin ? !!g.followBody : g.followBody !== false;   // đồ gắn cứng: mặc định theo thân
+  $('followBody').checked = follows && canFollow; $('followBody').disabled = !canFollow;
+  $('followNote').textContent = !canFollow ? 'Chưa có đồ nào được gắn.' :
+    follows ? 'Đang tick: đồ biến dạng đúng như thân gốc theo mục “Tỉ lệ cơ thể” của Cơ thể gốc (tay to → tay áo to, ngực nhỏ → ngực áo nhỏ…).' :
     'Bỏ tick: đồ không theo thân gốc, chỉ co giãn các xương / vùng bạn chỉnh riêng ở bảng bên dưới; thân và đồ khác không đổi.';
   mountOwn(g, canFollow);
   fillPhys(g);
@@ -445,7 +466,7 @@ let ownUi = null;
 function disposeOwn() { if (ownUi) { ownUi.destroy(); ownUi = null; } $('ownShapeBox').classList.add('hide'); }
 function mountOwn(g, canFollow) {
   disposeOwn();
-  if (!canFollow || g.followBody || !S.rig) return;
+  if (!canFollow || (g.pieces.some(q => q._rt && q._rt.skinned) ? g.followBody : g.followBody !== false) || !S.rig) return;
   g.shape = g.shape || {};
   g.pieces.forEach(q => K.applyPiece(g, q));   // gắn cờ ownShape lên mesh của đồ (nếu không, kéo thanh không có tác dụng vì mesh chưa biết shape riêng)
   const badge = () => { const n = Object.keys(BS.cleanShape(g.shape)).length; $('ownCount').textContent = n ? '· đã chỉnh ' + n + ' vùng' : ''; };
