@@ -40,6 +40,7 @@ button.pri{background:var(--ac);border-color:var(--ac);color:#12101f;font-weight
 <h3>4 · Lưu</h3>
 <input type="text" id="nm" placeholder="Tên nhân vật" value="nhan-vat-moi">
 <label style="grid-template-columns:96px 1fr">Kiểu lưu<select id="vr"><option value="both">Cả hai (có đầu + không đầu)</option><option value="head">Chỉ có đầu</option><option value="nohead">Chỉ không đầu</option></select></label>
+<label class="c"><input type="checkbox" id="hd" checked> Lưu thêm <b>đầu riêng</b> thành đồ danh mục “Đầu” (để đổi skin / biểu cảm ở Custom)</label>
 <button id="dl" disabled>⬇ Tải GLB</button><button id="up" class="pri" disabled>☁ Lưu vào thư viện nhân vật</button>
 <div id="st">Bắt đầu bằng việc chọn file cơ thể T-pose.</div>
 </aside></main>
@@ -210,7 +211,7 @@ async function doRig() {
     meshes.forEach(m => g.add(m)); g.updateMatrixWorld(true);
     const sk = new THREE.Skeleton(bones); meshes.forEach(m => m.bind(sk, new THREE.Matrix4()));
     stage.clear(); stage.add(g); const helper = new THREE.SkeletonHelper(g); helper.material.depthTest = false; helper.renderOrder = 9; helper.visible = $('sk').checked; stage.add(helper);
-    S.rig = {g, by, helper, A, bones, heads: meshes.slice(S.body.parts.length)}; S.A = A; pose(); $('dl').disabled = $('up').disabled = false;
+    S.rig = {g, by, helper, A, bones, heads: meshes.slice(S.body.parts.length), bodyMeshes: meshes.slice(0, S.body.parts.length)}; S.A = A; pose(); $('dl').disabled = $('up').disabled = false;
     say('✓ Xong (' + Math.round(performance.now() - t0) + ' ms): ' + ORDER.length + ' xương Mixamo, ' + meshes.length + ' mesh' + (S.head ? ' (đầu gắn cứng vào xương Head)' : ' (chưa có đầu)') + '.\nKéo “Thử dáng” để kiểm tra; lệch thì chỉnh Đáy chậu/Vai/Khuỷu rồi thả thanh trượt để tạo lại.', 'ok');
   } catch (err) { console.error(err); say('Lỗi tạo xương: ' + err.message, 'bad'); } finally { $('go').disabled = false; }
 }
@@ -237,6 +238,12 @@ async function withVariant(suffix, hide, fn) {
   const r = S.rig, base = r.g.name; if (hide) r.heads.forEach(m => r.g.remove(m)); r.g.name = P.packSlug($('nm').value + suffix);
   try { return await fn(r.g.name); } finally { if (hide) r.heads.forEach(m => r.g.add(m)); r.g.name = base; }
 }
+/* Đầu riêng: cùng bộ xương, chỉ giữ mesh đầu (bind 100% xương Head) → thành đồ "Đầu" dạng skin: tự nằm đúng chỗ, theo xương, nhận skin + biểu cảm ở Custom */
+async function withHeadOnly(fn) {
+  const r = S.rig, base = r.g.name, name = P.packSlug($('nm').value) + '-dau'; r.bodyMeshes.forEach(m => r.g.remove(m)); r.g.name = name;
+  try { return await fn(name); } finally { r.bodyMeshes.forEach(m => r.g.add(m)); r.g.name = base; }
+}
+const exportGLB = async () => { const {GLTFExporter} = await import('three/addons/exporters/GLTFExporter.js'); return new Promise((r, j) => new GLTFExporter().parse(S.rig.g, r, j, {binary: true, maxTextureSize: 2048})); };
 $('dl').onclick = async () => {
   try {
     restPose(); const {GLTFExporter} = await import('three/addons/exporters/GLTFExporter.js'), done = [];
@@ -244,6 +251,10 @@ $('dl').onclick = async () => {
       say('Đang xuất ' + name + '.glb…');
       const buf = await new Promise((r, j) => new GLTFExporter().parse(S.rig.g, r, j, {binary: true, maxTextureSize: 2048}));
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([buf], {type: 'model/gltf-binary'})); a.download = name + '.glb'; a.click();
+      done.push(name + '.glb (' + (buf.byteLength / 1048576).toFixed(1) + ' MB)');
+    });
+    if (S.head && $('hd').checked) await withHeadOnly(async name => {
+      const buf = await exportGLB(), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([buf], {type: 'model/gltf-binary'})); a.download = name + '.glb'; a.click();
       done.push(name + '.glb (' + (buf.byteLength / 1048576).toFixed(1) + ' MB)');
     });
     say('✓ Đã tải: ' + done.join(', ') + '.', 'ok');
@@ -263,6 +274,17 @@ $('up').onclick = async () => {
       m.characters[mname] = {...(m.characters[mname] || {}), thumbnail: './' + tp, updatedAt: new Date().toISOString()};
       await K.ghPutText('library/manifest.json', JSON.stringify(m, null, 2), 'Update character manifest (1)');
       done.push(nm + ' (' + pack.manifest.meshes.length + ' mesh)');
+    });
+    if (S.head && $('hd').checked) await withHeadOnly(async name => {
+      say('[' + name + '] đang xuất đầu riêng…'); const buf = await exportGLB();
+      if (buf.byteLength > 90 * 1048576) throw Error('đầu nặng ' + (buf.byteLength / 1048576).toFixed(0) + ' MB (> 90 MB) — hãy giảm texture/polygon');
+      const id = K.slug(name), path = 'library/assets/head/' + id + '.glb', tp = 'library/thumbnails/assets/' + id + '.jpg';
+      say('[' + name + '] đang tải đầu lên GitHub…'); await K.ghPutBytes(path, new Uint8Array(buf), 'Add library item ' + name);
+      renderer.render(scene, cam); await K.ghPutDataUrl(tp, renderer.domElement.toDataURL('image/jpeg', .82), 'Add library thumbnail ' + name);
+      const idx = (await K.readJSON('library/assets.json', {version: 1, items: []})) || {version: 1, items: []};
+      const it = {id, name, category: 'head', kind: 'model', ext: 'glb', size: buf.byteLength, path, thumbPath: tp, thumbnail: './' + tp, createdAt: new Date().toISOString()};
+      await K.ghPutText('library/assets.json', JSON.stringify({version: 1, items: [it, ...(idx.items || []).filter(x => x.id !== id)]}, null, 2), 'Update library index (1 item)');
+      done.push(name + ' (đồ danh mục Đầu)');
     });
     say('✓ Đã lưu lên GitHub: ' + done.join(' + ') + '. Mở ở Custom / Studio / Motion Lab là thấy trong danh sách nhân vật.', 'ok');
   } catch (err) { console.error(err); say('Lỗi lưu: ' + err.message, 'bad'); } finally { $('up').disabled = false; }
