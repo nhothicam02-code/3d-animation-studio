@@ -2,8 +2,8 @@
   "format": "3DiS-Character-1.0",
   "id": "ni-mxuu2eze",
   "name": "Ni",
-  "base": "20261219111027_751b7b15_3.character.json",
-  "updatedAt": "2026-12-19T19:51:53.813Z",
+  "base": "20261219092518_57162845_2.character.json",
+  "updatedAt": "2026-12-19T20:15:03.498Z",
   "items": [
     {
       "id": "gcy095ul",
@@ -22,16 +22,16 @@
           "label": "Đầu mắt lốc xoáy",
           "bone": "head",
           "pos": [
-            0.0097,
-            0.1623,
-            -0.0485
+            0.0046,
+            0.1347,
+            0.0297
           ],
           "rot": [
-            -180,
-            4.58,
-            -180
+            3.02,
+            -2.05,
+            0.67
           ],
-          "scale": 0.37329,
+          "scale": 0.31572,
           "visible": true,
           "file": {
             "name": "Đầu mắt lốc xoáy.glb",
@@ -60,16 +60,16 @@
           "label": "Untitled 6",
           "bone": "head",
           "pos": [
-            0.0156,
-            0.1898,
-            -0.0386
+            0.0057,
+            0.1725,
+            0.0191
           ],
           "rot": [
-            -180,
-            7.52,
-            -180
+            5.44,
+            -6.93,
+            -0.13
           ],
-          "scale": 2.1816,
+          "scale": 1.93701,
           "visible": true,
           "file": {
             "name": "Untitled 6.glb",
@@ -98,7 +98,36 @@
   "finish": null,
   "skin": {
     "id": "skin-mxe4cujz4ia",
-    "mat": "-"
+    "mat": "-",
+    "finish": null,
+    "meshes": {
+      "Mesh_0": {
+        "on": false,
+        "x": 0,
+        "y": 0,
+        "sx": 1,
+        "sy": 1,
+        "rot": 0,
+        "fx": false,
+        "fy": false,
+        "wrap": "clamp"
+      }
+    },
+    "exprUv": {
+      "ex-mxe4ty23528": {
+        "Mesh_0": {
+          "on": true,
+          "x": -0.032,
+          "y": -0.191,
+          "sx": 1,
+          "sy": 1,
+          "rot": 0,
+          "fx": false,
+          "fy": false,
+          "wrap": "clamp"
+        }
+      }
+    }
   },
   "hiddenMeshes": []
 }
