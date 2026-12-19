@@ -77,7 +77,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 380px}
    <div class="st" id="stDel">Chưa chọn mảnh nào.</div></div>
 
   <div class="card"><h2><i>5</i> Xuất / lưu</h2>
-   <label class="chk"><input type="checkbox" id="cCenter" checked> Đưa mỗi nhân vật về gốc (chân chạm đất, giữa tâm)</label>
+   <label class="chk"><input type="checkbox" id="cCenter" checked> Đặt lại pivot: đưa mỗi nhân vật về gốc (chân chạm đất, giữa tâm)</label>
    <label style="margin-top:6px">Texture tối đa mỗi file</label>
    <select id="tex"><option value="1024">1024 px (nhẹ)</option><option value="2048" selected>2048 px</option><option value="4096">4096 px (nét)</option></select>
    <div class="row" style="margin-top:8px"><button id="bZip" class="primary">⬇ Tải tất cả (.zip)</button><button id="bChars" title="Chỉ dùng được khi mô hình có xương">☁ Lưu vào Nhân vật gốc (GitHub)</button></div>
@@ -271,7 +271,20 @@ function buildGroup(g, recenter) {
     o.geometry = subsetGeometry(S.meshes[i].orig, want.get(i));
   });
   const w = new THREE.Group(); w.name = g.name; w.add(clone);
-  if (recenter) w.position.set(-(g.min[0] + g.max[0]) / 2, -g.min[1], -(g.min[2] + g.max[2]) / 2);   // trục dọc luôn là Y (glTF)
+  if (recenter) {
+    const t = [-(g.min[0] + g.max[0]) / 2, -g.min[1], -(g.min[2] + g.max[2]) / 2];   // trục dọc luôn là Y (glTF)
+    if (!S.hasBones) {
+      // Không có xương: “nướng” vị trí vào đỉnh và đặt mesh thẳng dưới node gốc → pivot (gốc toạ độ) của mô hình nằm đúng giữa chân nhân vật
+      w.updateMatrixWorld(true);
+      const flat = new THREE.Group(); flat.name = g.name;
+      for (const o of cm.filter(o => o.parent)) {
+        o.geometry.applyMatrix4(o.matrixWorld); o.geometry.translate(t[0], t[1], t[2]);
+        o.removeFromParent(); o.position.set(0, 0, 0); o.quaternion.identity(); o.scale.set(1, 1, 1); o.updateMatrix(); flat.add(o);
+      }
+      return flat;
+    }
+    w.position.set(t[0], t[1], t[2]);   // có xương: dời node cha (không nướng được vì đỉnh còn phụ thuộc xương)
+  }
   return w;
 }
 function disposeWrap(w) { w.traverse(o => { if (o.geometry && o.geometry.userData && o.geometry.userData.sub) o.geometry.dispose(); }); }
