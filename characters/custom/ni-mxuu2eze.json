@@ -1,0 +1,104 @@
+{
+  "format": "3DiS-Character-1.0",
+  "id": "ni-mxuu2eze",
+  "name": "Ni",
+  "base": "20261219111027_751b7b15_3.character.json",
+  "updatedAt": "2026-12-19T19:51:53.813Z",
+  "items": [
+    {
+      "id": "gcy095ul",
+      "slot": "head",
+      "preset": "import",
+      "name": "Đầu mắt lốc xoáy",
+      "color": "#ffffff",
+      "color2": "#ffffff",
+      "blend": 1,
+      "blendMode": "mix",
+      "visible": true,
+      "pieces": [
+        {
+          "uid": "p3e5tc37",
+          "part": "file",
+          "label": "Đầu mắt lốc xoáy",
+          "bone": "head",
+          "pos": [
+            0.0097,
+            0.1623,
+            -0.0485
+          ],
+          "rot": [
+            -180,
+            4.58,
+            -180
+          ],
+          "scale": 0.37329,
+          "visible": true,
+          "file": {
+            "name": "Đầu mắt lốc xoáy.glb",
+            "ext": "glb",
+            "path": "library/assets/head/dau-mat-loc-xoay-mxsom7jt8so.glb",
+            "lib": "dau-mat-loc-xoay-mxsom7jt8so"
+          }
+        }
+      ],
+      "headHideDone": true
+    },
+    {
+      "id": "gp8g7x09",
+      "slot": "hair",
+      "preset": "import",
+      "name": "Untitled 6",
+      "color": "#915f5f",
+      "color2": "#ffffff",
+      "blend": 1,
+      "blendMode": "mix",
+      "visible": true,
+      "pieces": [
+        {
+          "uid": "pvuh4kur",
+          "part": "file",
+          "label": "Untitled 6",
+          "bone": "head",
+          "pos": [
+            0.0156,
+            0.1898,
+            -0.0386
+          ],
+          "rot": [
+            -180,
+            7.52,
+            -180
+          ],
+          "scale": 2.1816,
+          "visible": true,
+          "file": {
+            "name": "Untitled 6.glb",
+            "ext": "glb",
+            "path": "library/assets/hair/untitled-6-mxuptujybcs.glb",
+            "lib": "untitled-6-mxuptujybcs"
+          }
+        }
+      ],
+      "phys": {
+        "on": false,
+        "stiff": 1,
+        "weight": 1,
+        "drag": 0.48,
+        "reach": 0.5,
+        "collide": false,
+        "sway": 0.06,
+        "flip": true,
+        "rootFree": 1,
+        "bounce": 0
+      }
+    }
+  ],
+  "body": {},
+  "tone": null,
+  "finish": null,
+  "skin": {
+    "id": "skin-mxe4cujz4ia",
+    "mat": "-"
+  },
+  "hiddenMeshes": []
+}
