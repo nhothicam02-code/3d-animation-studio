@@ -105,7 +105,7 @@ export function analyze(pos, o = {}) {
 
 /** parts: [{pos:Float32Array, index:ArrayLike<number>}] → [{skinIndex:Uint16Array(4n), skinWeight:Float32Array(4n)}]
  *  Trọng số theo khoảng cách tới đoạn xương, giới hạn theo vùng (chân/tay/thân) để không nhiễm chéo, rồi làm mượt theo lưới. */
-export function computeWeights(parts, A, {smooth = 6, lambda = .6, spatial = 3, radius = .02, kneeSoft = 0, kneePow = 6} = {}) {
+export function computeWeights(parts, A, {smooth = 6, lambda = .6, spatial = 3, radius = .02, kneeSoft = 0, kneePow = 6, loosePull = .6} = {}) {
   const {J, meta: M} = A, H = M.H, ORDER = boneOrder(M.fingers), NBN = ORDER.length, bid = new Map(ORDER.map((n, i) => [n, i]));
   const SEG = [['Hips', 'Hips', 'Spine'], ['Spine', 'Spine', 'Spine1'], ['Spine1', 'Spine1', 'Spine2'], ['Spine2', 'Spine2', 'Neck'], ['Neck', 'Neck', 'Head'], ['Head', 'Head', 'HeadTop_End']];
   for (const s of ['Left', 'Right']) SEG.push([s + 'Shoulder', s + 'Shoulder', s + 'Arm'], [s + 'Arm', s + 'Arm', s + 'ForeArm'], [s + 'ForeArm', s + 'ForeArm', s + 'Hand'], [s + 'Hand', s + 'Hand', M.fingers ? s + 'HandMiddle1' : s + 'HandEnd'],
@@ -115,7 +115,7 @@ export function computeWeights(parts, A, {smooth = 6, lambda = .6, spatial = 3, 
   const TORSO = set(['Hips', 'Spine', 'Spine1', 'Spine2', 'Neck', 'Head']), HIP = set(['Hips', 'Spine']), LEG = {}, ARM = {};
   for (const s of ['Left', 'Right']) { LEG[s] = set(['UpLeg', 'Leg', 'Foot', 'ToeBase'].map(x => s + x)); ARM[s] = set(['Shoulder', 'Arm', 'ForeArm', 'Hand'].map(x => s + x)); if (M.fingers) ARM[s] = ARM[s].concat(set(FINGER_BONES.filter(b => b.startsWith(s) && !b.endsWith('4')))); }
   const LIMB = new Set(); for (const s of ['Left', 'Right']) for (const b of ['UpLeg', 'Leg', 'Arm', 'ForeArm']) LIMB.add(si(s + b));
-  const soft_e = kneeSoft * H, soft_p = kneePow;
+  const soft_e = kneeSoft * H, soft_p = kneePow, LEGS = new Set([...LEG.Left, ...LEG.Right]);
   const segBone = SEG.map(s => bid.get(s[0])), A_ = SEG.map(s => J[s[1]]), B_ = SEG.map(s => J[s[2]]);
   const dseg = (x, y, z, k) => {
     const a = A_[k], b = B_[k], bx = b.x - a.x, by = b.y - a.y, bz = b.z - a.z;
@@ -137,24 +137,35 @@ export function computeWeights(parts, A, {smooth = 6, lambda = .6, spatial = 3, 
   const armX = half2('LeftArm', 'RightArm'), handX = half2('LeftHand', 'RightHand'), armY = (J.LeftArm.y + J.RightArm.y) / 2;
   for (let u = 0; u < nU; u++) {
     const x = U[3 * u], y = U[3 * u + 1], z = U[3 * u + 2], dx = x - M.cx, a = Math.abs(dx), s = M.sName(dx >= 0 ? 1 : -1);
-    let st;
+    let st, ls = 0, band = false;      // ls ∈ [0,1]: mức "vải rộng" (váy, áo dài loe) — chuyển DẦN, không bật/tắt đột ngột
+    const ramp = (v, lo, hi) => v <= lo ? 0 : v >= hi ? 1 : (v - lo) / (hi - lo);
     if (y < M.crotch + .1 * H) {
-      // đồ rộng (váy, ống quần loe) nằm xa trục chân → chịu ảnh hưởng của CẢ HAI chân + hông, không chia cứng trái/phải (tránh váy đứt đôi / đứng yên khi nhấc chân)
-      let dOwn = 1e9; for (const k of LEG[s]) dOwn = Math.min(dOwn, dseg(x, y, z, k));
-      if (dOwn > .07 * H) st = LEG.Left.concat(LEG.Right, HIP);
-      else st = y < M.crotch - .02 * H ? LEG[s] : LEG[s].concat(HIP);
+      st = y < M.crotch - .02 * H ? LEG[s] : LEG[s].concat(HIP); band = true;
+      // đồ rộng (váy, ống quần loe) nằm xa trục chân → chịu ảnh hưởng của CẢ HAI chân + hông, không chia cứng trái/phải
+      let dOwn = 1e9; for (const k of LEG[s]) dOwn = Math.min(dOwn, dseg(x, y, z, k)); ls = ramp(dOwn, .04 * H, .10 * H);
+    } else if (a > armX + .05 * H) st = ARM[s];
+    else {
+      st = TORSO; if (a > armX * .85 && y > armY - .16 * H) st = st.concat(ARM[s]);
+      // váy / áo dài loe: gấu nằm CAO hơn đáy chậu nhưng vẫn xa trục thân → cũng nhận weight từ hai chân (eo vẫn bám thân)
+      if (y < M.crotch + .34 * H && !st.some(k => ARM[s].includes(k))) {
+        let dAx = 1e9; for (const k of TORSO) dAx = Math.min(dAx, dseg(x, y, z, k));
+        ls = ramp(dAx, .06 * H, .14 * H) * (1 - ramp(y, M.crotch + .24 * H, M.crotch + .34 * H));
+      }
     }
-    else if (a > armX + .05 * H) st = ARM[s];
-    else { st = TORSO; if (a > armX * .85 && y > armY - .16 * H) st = st.concat(ARM[s]); }
     if (a > .5 * armX) {      // đỉnh gần trục tay (vai→khuỷu→cổ tay) hơn thân/chân thì thuộc tay: đúng cả khi tay chéo hoặc điểm vai bị kéo
       let da = 1e9, dr = 1e9; for (const k of ARM[s]) da = Math.min(da, dseg(x, y, z, k)); for (const k of TORSO.concat(LEG[s])) dr = Math.min(dr, dseg(x, y, z, k));
-      if (da < .7 * dr) st = ARM[s];
+      if (da < .7 * dr) { st = ARM[s]; ls = 0; }
     }
     const ee = M.fingers && a > handX ? .004 * H : e;   // vùng bàn tay: ngón sát nhau nên cho vùng chuyển rất hẹp
-    let dm = 1e9; const d = st.map(k => { const v = dseg(x, y, z, k); if (v < dm) dm = v; return v; });
-    // đỉnh nằm gần đoạn đùi/cẳng chân/bắp tay/cẳng tay: vùng chuyển rộng + mềm hơn (khớp gập không bị bóp như kẹo gói)
+    const ext = ls > 0 ? (band ? LEG.Left.concat(LEG.Right, HIP) : LEG.Left.concat(LEG.Right)).filter(k => !st.includes(k)) : [], base = st.length;
+    if (ext.length) st = st.concat(ext);
+    let dm = 1e9; const d = st.map((k, i) => {
+      let v = dseg(x, y, z, k);
+      if (ls > 0) { if (i >= base) v += (1 - ls) * (1 - ls) * .5 * H; if (LEGS.has(k)) v *= 1 - ls * (1 - loosePull); }   // chân/hông chỉ "vào cuộc" dần theo ls; vải rộng bị kéo gần chân hơn
+      if (v < dm) dm = v; return v;
+    });
     let kn = -1; d.forEach((v, i) => { if (v === dm) kn = st[i]; });
-    const soft = LIMB.has(kn), e2 = soft ? Math.max(ee, soft_e) : ee, pw = soft ? soft_p : 6;
+    const soft = LIMB.has(kn), e2 = ls > 0 ? ee + ls * (.04 * H - ee) : soft ? Math.max(ee, soft_e) : ee, pw = ls > 0 ? 6 - 3 * ls : soft ? soft_p : 6;   // vải rộng: vùng chuyển rộng + mềm để váy cong theo chân thay vì gãy
     let sum = 0; st.forEach((k, i) => { const r = (dm + e2) / (d[i] + e2), w = Math.pow(r, pw); W[u * NBN + segBone[k]] = w; sum += w; });
     for (let j = 0; j < NBN; j++) W[u * NBN + j] /= sum;
   }
