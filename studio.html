@@ -46,8 +46,8 @@ dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);bo
 .mn{position:relative}#aiMn{position:absolute;left:0;right:0;top:100%;z-index:30;margin-top:2px;background:var(--panel);border:1px solid var(--ac);border-radius:8px;max-height:220px;overflow:auto;box-shadow:0 8px 24px #0008;display:none}#aiMn.on{display:block}#aiMn button{display:flex;width:100%;gap:6px;align-items:center;text-align:left;border:0;border-radius:0;background:none;font-weight:500;padding:6px 9px}#aiMn button.on,#aiMn button:hover{background:var(--p2);color:var(--ac)}#aiMn small{color:var(--muted);margin-left:auto;font-size:10px}.aic{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;align-items:center}.aic span{display:inline-flex;gap:4px;align-items:center;background:var(--p2);border:1px solid var(--ac);color:var(--ac);border-radius:999px;padding:1px 4px 1px 9px;font-size:12px}.aic span button{border:0;background:none;padding:0 5px;color:var(--muted);font-size:12px}.aic span button:hover{color:var(--red)}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script></head><body>
-<header><div class="brand"><span>3DiS</span> / FILM STUDIO</div><nav><a href="./index.html">Thư viện</a><a href="./library.html">Kho tài nguyên</a><button id="bRefresh" title="Tải lại danh sách nhân vật, nhân vật Custom, clip và nguồn media từ GitHub mà không cần mở lại trang">↻ Làm mới thư viện</button><button id="bGh" class="pri" title="Lưu dự án (JSON) vào thư mục projects/ trên GitHub — dùng token trong Cài đặt của trang Thư viện">☁ Lưu lên GitHub</button><button id="bRest" title="Bỏ chỉnh sửa chưa lưu, quay về bản đang lưu trên GitHub">↩ Bản git</button></nav></header>
-<section id="vList"><div class="bar"><h1>Dự án phim 3D</h1><div class="r"><button id="bLoad" title="Tải lại danh sách dự án từ GitHub">↻ Tải từ GitHub</button><button id="bNew">+ Dự án mới</button><button id="bImp">Nhập JSON</button><input type="file" id="fImp" accept=".json" hidden></div></div><div class="meta" id="syncSt" style="margin:-6px 0 12px;white-space:pre-wrap"></div><div class="cards" id="list"></div></section>
+<header><div class="brand"><span>3DiS</span> / FILM STUDIO</div><nav><a href="./index.html">Thư viện</a><a href="./library.html">Kho tài nguyên</a><button id="bRefresh" title="Tải lại danh sách nhân vật, nhân vật Custom, clip và nguồn media từ GitHub mà không cần mở lại trang">↻ Làm mới thư viện</button><button id="bGh" class="pri" title="Lưu dự án (JSON) vào thư mục projects/ của kho dữ liệu (thư mục / trình duyệt / GitHub — chọn ở Thư viện → ⚙ Kho dữ liệu)">☁ Lưu dự án</button><button id="bRest" title="Bỏ chỉnh sửa chưa lưu, quay về bản đã lưu trong kho">↩ Bản đã lưu</button></nav></header>
+<section id="vList"><div class="bar"><h1>Dự án phim 3D</h1><div class="r"><button id="bLoad" title="Tải lại danh sách dự án từ kho dữ liệu">↻ Tải từ kho</button><button id="bNew">+ Dự án mới</button><button id="bImp">Nhập JSON</button><input type="file" id="fImp" accept=".json" hidden></div></div><div class="meta" id="syncSt" style="margin:-6px 0 12px;white-space:pre-wrap"></div><div class="cards" id="list"></div></section>
 <section id="vEd" hidden><div id="ed">
 <div id="stage"><div id="gt"><button data-g="move" title="Di chuyển (G)">✥</button><button data-g="rot" title="Xoay (R)">⟳</button><button data-g="scl" title="Scale (S)">⤢</button></div><div id="vg"><canvas id="vgc" width="220" height="220" title="Bấm vào trục để nhìn từ hướng đó"></canvas><div id="vgb"><button data-vv="+z" title="Nhìn từ phía trước (Numpad 1)">Front</button><button data-vv="+x" title="Nhìn từ bên phải (Numpad 3)">Side</button><button data-vv="+y" title="Nhìn từ trên xuống (Numpad 7)">Top</button><button data-vv="reset" title="Về góc camera của cảnh (đã lưu hoặc tự động)">↺ Reset</button></div></div><div id="frame"><div id="bgl"></div><div id="vp"></div><div id="ovl"></div><div id="cbox" hidden><i class="rh"></i></div><div id="flab"></div></div><button id="bSaveView" class="pri" hidden style="position:absolute;right:8px;bottom:8px;z-index:20">💾 Lưu góc vào clip</button><div id="say"></div></div>
 <aside><div class="r" style="margin-bottom:8px"><a href="#" id="back" style="flex:none">← Dự án</a><b id="pn" style="overflow:hidden;white-space:nowrap;text-overflow:ellipsis"></b></div><div class="tabs" id="tabs"></div><div id="panel"></div></aside>
@@ -67,7 +67,8 @@ import {mapClip, norm} from './js/retarget.js?v=1';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {clone as skClone} from 'three/addons/utils/SkeletonUtils.js';
 import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
-import * as K from './js/character-kit.js?v=head1';
+import * as K from './js/character-kit.js?v=st1';
+window.__K=K;
 import * as FX from './js/fx-kit.js?v=toon1';
 import * as SKIT from './js/script-kit.js?v=ai19';
 import * as LKIT from './js/lang-kit.js?v=9';
@@ -112,13 +113,15 @@ const offOf=it=>{const o=+it.off||0;if(o<=0)return 0;const m=it.media&&media.fin
 function regSynth(){for(const[K_,list]of[[LKIT,LKIT.SOUNDS],[STK,STK.SOUNDS]])for(const d of list){if(media.some(m=>m.id===d.id))continue;media.push({id:d.id,name:d.name,type:'aud',lib:1,synth:1,cat:d.cat,dur:d.dur,mod:0,thumb:''});murl[d.id]=URL.createObjectURL(new Blob([K_.synthWav(d.id)],{type:'audio/wav'}))}}
 const LRAW=()=>'https://raw.githubusercontent.com/'+(localStorage.getItem('3dis.github.repo')||'nhothicam02-code/3d-animation-studio')+'/main/';
 async function loadLib(force){let idx=null,base='./';const ep=q=>q.split('/').map(encodeURIComponent).join('/');
- for(const b of force?[LRAW(),'./']:['./',LRAW()]){try{const r=await fetch(b+'library/assets.json?v='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&Array.isArray(j.items)){idx=j;base=b;break}}}catch{}}
+ let LOC=false;const U=async q=>LOC?await K.urlFor(q):base+ep(q);
+ if(!K.GH()){try{const j=await K.readJSON('library/assets.json',null);if(j&&Array.isArray(j.items)){idx=j;LOC=true}}catch{}}
+ for(const b of idx?[]:(force?[LRAW(),'./']:['./',LRAW()])){try{const r=await fetch(b+'library/assets.json?v='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&Array.isArray(j.items)){idx=j;base=b;break}}}catch{}}
  if(!idx)return -1;envLib=[];
  for(let i=media.length-1;i>=0;i--)if(media[i].lib&&!media[i].synth){delete murl[media[i].id];media.splice(i,1)}
  const T={image:'img',video:'vid',audio:'aud'};let n=0;
- for(const x of idx.items){if(x.kind==='model'&&x.path&&/^env-/.test(x.category||'')){const tp0=x.thumbPath||String(x.thumbnail||'').replace(/^\.\//,'');envLib.push({id:x.id,name:x.name,cat:x.category,path:x.path,ext:String(x.ext||x.path.split('.').pop()).toLowerCase(),thumb:tp0?base+ep(tp0):''});continue}const ty=T[x.kind];if(!ty||!x.path)continue;const id='lib:'+x.id;if(media.some(m=>m.id===id))continue;
+ for(const x of idx.items){if(x.kind==='model'&&x.path&&/^env-/.test(x.category||'')){const tp0=x.thumbPath||String(x.thumbnail||'').replace(/^\.\//,'');envLib.push({id:x.id,name:x.name,cat:x.category,path:x.path,ext:String(x.ext||x.path.split('.').pop()).toLowerCase(),thumb:tp0?await U(tp0):''});continue}const ty=T[x.kind];if(!ty||!x.path)continue;const id='lib:'+x.id;if(media.some(m=>m.id===id))continue;
   const tp=x.thumbPath||String(x.thumbnail||'').replace(/^\.\//,'');
-  media.push({id,name:x.name,type:ty,lib:1,cat:x.category,dur:x.duration||0,mod:Date.parse(x.updatedAt||x.createdAt)||0,thumb:tp?base+ep(tp):''});murl[id]=base+ep(x.path);n++}
+  media.push({id,name:x.name,type:ty,lib:1,cat:x.category,dur:x.duration||0,mod:Date.parse(x.updatedAt||x.createdAt)||0,thumb:tp?await U(tp):''});murl[id]=await U(x.path);n++}
  return n}
 const LIBCAT=[['','Tất cả'],['bgimage','Ảnh nền'],['bgvideo','Video nền'],['bgmusic','Nhạc nền'],['sfx','Âm thanh hiệu ứng']],LS={src:{c:'',q:'',p:0},audio:{c:'',q:'',p:0},bg:{c:'',q:'',p:0},env:{c:'',q:'',p:0},flr:{c:'',q:'',p:0}},LPAGE=6;
 const lfold=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').toLowerCase();
@@ -159,9 +162,9 @@ const shaSave=()=>{try{localStorage.setItem(SHAK,JSON.stringify(SHA))}catch{}};
 const UPK='3dis.proj.upd';let UPD={};try{UPD=JSON.parse(localStorage.getItem(UPK))||{}}catch{}
 const updSave=()=>{try{localStorage.setItem(UPK,JSON.stringify(UPD))}catch{}};
 const gitSt=p=>!SHA[p.id]?'draft':UPD[p.id]==null?'git':(p.updated||0)>UPD[p.id]?'mod':'ok',
- GT={draft:['Nháp','#f59e0b','Chưa lưu lên GitHub — chỉ nằm trong trình duyệt này'],mod:['Đã sửa','#eab308','Có thay đổi chưa lưu lên GitHub'],ok:['Đã lưu git','#22c55e','Giống bản trên GitHub'],git:['Trên git','#22c55e','Có trên GitHub (chưa rõ đã sửa sau lần lưu cuối chưa)']},
+ GT={draft:['Nháp','#f59e0b','Chưa lưu vào kho — chỉ nằm trong trình duyệt này'],mod:['Đã sửa','#eab308','Có thay đổi chưa lưu vào kho'],ok:['Đã lưu git','#22c55e','Giống bản trong kho'],git:['Trên git','#22c55e','Có trong kho (chưa rõ đã sửa sau lần lưu cuối chưa)']},
  gitTag=p=>{const g=GT[gitSt(p)];return '<span class="gt" style="color:'+g[1]+'" title="'+g[2]+'">'+g[0]+'</span>'};
-const gcfg=()=>({token:localStorage.getItem('3dis.github.token')||'',repo:localStorage.getItem('3dis.github.repo')||'nhothicam02-code/3d-animation-studio'});
+const gcfg=()=>({token:K.GH()?(localStorage.getItem('3dis.github.token')||''):'local',repo:localStorage.getItem('3dis.github.repo')||'nhothicam02-code/3d-animation-studio'});
 const b64=t=>{const b=new TextEncoder().encode(t);let o='';for(let i=0;i<b.length;i+=8192)o+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(o)};
 const gmsg=(m,bad)=>{const e=$('syncSt');if(e){e.textContent=m;e.style.color=bad?'var(--red)':''}if(P)say(m)};
 async function ghApi(path,o={}){const{token,repo}=gcfg();if(!token)throw Error('Chưa có GitHub token — nhập ở trang Thư viện → ⚙ Cài đặt.');
@@ -169,49 +172,60 @@ async function ghApi(path,o={}){const{token,repo}=gcfg();if(!token)throw Error('
  if(r.status===404&&o.ok404)return null;
  if(!r.ok){let m='';try{m=(await r.json()).message}catch{}throw Error('GitHub '+r.status+(m?': '+m:''))}
  return o.raw?r.text():r.json()}
+/* ---- Dự án: kho cục bộ (thư mục/trình duyệt) hoặc GitHub ---- */
+const WH=()=>K.GH()?'GitHub':'kho dữ liệu',fsha=f=>f.sha||(f.size+':'+(f.mtime||0));
+async function pList(){if(K.GH()){const l=await ghApi(PDIR,{ok404:true});return Array.isArray(l)?l:[]}return (await K.listDir(PDIR)).map(f=>({...f,sha:fsha(f)}))}
+async function pRead(name){if(K.GH())return JSON.parse(await ghApi(PDIR+'/'+name,{raw:true}));return JSON.parse(new TextDecoder().decode(await K.fetchRepoBytes(PDIR+'/'+name)))}
+async function pStat(id){if(K.GH())return ghApi(PDIR+'/'+id+'.json',{ok404:true});const f=(await K.listDir(PDIR)).find(x=>x.name===id+'.json');return f?{sha:fsha(f)}:null}
+async function pWrite(p){const path=PDIR+'/'+p.id+'.json';
+ if(!K.GH()){await K.ghPutText(path,JSON.stringify(p,null,1));return (await pStat(p.id)).sha}
+ const cur=await ghApi(path,{ok404:true});
+ return (await ghApi(path,{method:'PUT',body:{message:'Lưu dự án: '+p.name,content:b64(JSON.stringify(p,null,1)),branch:'main',...(cur&&cur.sha?{sha:cur.sha}:{})}})).content.sha}
+async function pDel(id){const path=PDIR+'/'+id+'.json';
+ if(!K.GH()){await K.ghDelete(path);return}
+ const cur=await ghApi(path,{ok404:true});if(cur&&cur.sha)await ghApi(path,{method:'DELETE',body:{message:'Xóa dự án '+id,sha:cur.sha,branch:'main'}})}
 async function saveToGit(list){
  const b=$('bGh');b.disabled=true;let n=0;
  try{for(const p of list){
-   gmsg('Đang lưu “'+p.name+'” lên GitHub…');
-   const path=PDIR+'/'+p.id+'.json',cur=await ghApi(path,{ok404:true}),up=p.updated||0;
-   const res=await ghApi(path,{method:'PUT',body:{message:'Lưu dự án: '+p.name,content:b64(JSON.stringify(p,null,1)),branch:'main',...(cur&&cur.sha?{sha:cur.sha}:{})}});
-   SHA[p.id]=res.content.sha;UPD[p.id]=up;n++}
-  shaSave();updSave();if(!P)renderList();gmsg('✓ Đã lưu '+n+' dự án vào thư mục '+PDIR+'/ trên GitHub ('+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})+').')}
+   gmsg('Đang lưu “'+p.name+'” vào '+WH()+'…');
+   const up=p.updated||0;
+   SHA[p.id]=await pWrite(p);UPD[p.id]=up;n++}
+  shaSave();updSave();if(!P)renderList();gmsg('✓ Đã lưu '+n+' dự án vào thư mục '+PDIR+'/ ('+WH()+', '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})+').')}
  catch(e){gmsg('Lưu chưa xong ('+n+'/'+list.length+'): '+e.message,1)}
  finally{b.disabled=false}}
-/* Mở trang danh sách: đọc projects/*.json trên GitHub và hiện lên danh sách (bản mới hơn thắng) */
+/* Mở trang danh sách: đọc projects/*.json trong kho và hiện lên danh sách (bản mới hơn thắng) */
 async function loadFromGit(quiet){
- if(!gcfg().token){if(!quiet)gmsg('Chưa có GitHub token — nhập ở trang Thư viện → ⚙ Cài đặt.',1);return}
+ if(!gcfg().token){if(!quiet)gmsg('Chưa có GitHub token — nhập ở trang Thư viện → ⚙ Kho dữ liệu.',1);return}
  const b=$('bLoad');if(b)b.disabled=true;
- try{gmsg('Đang tải danh sách dự án từ GitHub…');
-  const list=await ghApi(PDIR,{ok404:true}),files=(Array.isArray(list)?list:[]).filter(f=>f.type==='file'&&/^\w+\.json$/.test(f.name));let n=0;
+ try{gmsg('Đang tải danh sách dự án từ '+WH()+'…');
+  const files=(await pList()).filter(f=>f.type==='file'&&/^\w+\.json$/.test(f.name));let n=0;
   await Promise.all(files.map(async f=>{const id=f.name.slice(0,-5),i=projects.findIndex(x=>x.id===id);
    if(i>=0&&SHA[id]===f.sha)return;                       // đã có đúng bản này
    if(P&&P.id===id)return;                                // đang mở: không ghi đè
-   const rp=JSON.parse(await ghApi(PDIR+'/'+f.name,{raw:true}));if(!rp||!Array.isArray(rp.scenes))return;
+   const rp=await pRead(f.name);if(!rp||!Array.isArray(rp.scenes))return;
    rp.id=id;SHA[id]=f.sha;UPD[id]=rp.updated||0;
    if(i>=0&&(projects[i].updated||0)>(rp.updated||0))return;  // máy này mới hơn → giữ
    ensure(rp);if(i>=0)projects[i]=rp;else projects.push(rp);n++}));
   shaSave();updSave();try{localStorage.setItem(KEY,JSON.stringify(projects))}catch{}
   if(!P)renderList();
-  gmsg('Danh sách GitHub: '+files.length+' dự án'+(n?' · đã tải '+n+' mới/cập nhật':'')+'.')}
- catch(e){gmsg('Không tải được từ GitHub: '+e.message,1)}
+  gmsg('Danh sách '+WH()+': '+files.length+' dự án'+(n?' · đã tải '+n+' mới/cập nhật':'')+'.')}
+ catch(e){gmsg('Không tải được từ '+WH()+': '+e.message,1)}
  finally{if(b)b.disabled=false}}
-async function delFromGit(id){try{if(!gcfg().token)return;const path=PDIR+'/'+id+'.json',cur=await ghApi(path,{ok404:true});if(cur&&cur.sha)await ghApi(path,{method:'DELETE',body:{message:'Xóa dự án '+id,sha:cur.sha,branch:'main'}});delete SHA[id];delete UPD[id];shaSave();updSave();gmsg('Đã xóa dự án cả trên GitHub.')}catch(e){gmsg('Đã xóa ở máy này, nhưng chưa xóa được trên GitHub: '+e.message,1)}}
-/* Khôi phục: thay bản trong máy bằng bản đang lưu trên GitHub (bỏ mọi chỉnh sửa chưa lưu) */
+async function delFromGit(id){try{if(!gcfg().token)return;await pDel(id);delete SHA[id];delete UPD[id];shaSave();updSave();gmsg('Đã xóa dự án cả trong '+WH()+'.')}catch(e){gmsg('Đã xóa ở máy này, nhưng chưa xóa được trong '+WH()+': '+e.message,1)}}
+/* Khôi phục: thay bản đang mở bằng bản đã lưu trong kho (bỏ mọi chỉnh sửa chưa lưu) */
 async function restoreFromGit(id){
  const p=projects.find(x=>x.id===id);if(!p)return;
- if(!gcfg().token)return gmsg('Chưa có GitHub token — nhập ở trang Thư viện → ⚙ Cài đặt.',1);
- try{gmsg('Đang kiểm tra bản trên GitHub…');
-  const f=await ghApi(PDIR+'/'+id+'.json',{ok404:true});
-  if(!f||!f.sha)return gmsg('“'+p.name+'” chưa có trên GitHub (đang là nháp) — không có bản để khôi phục.',1);
-  if(!confirm('Khôi phục “'+p.name+'” về bản đang lưu trên GitHub?\nMọi chỉnh sửa chưa lưu lên GitHub sẽ bị thay bằng bản git.'+(P&&P.id===id?' (đang mở nên vẫn Ctrl+Z để quay lại được)':'')))return gmsg('');
-  const rp=JSON.parse(await ghApi(PDIR+'/'+id+'.json',{raw:true}));
-  if(!rp||!Array.isArray(rp.scenes))throw Error('File trên GitHub không đúng định dạng');
-  rp.id=id;ensure(rp);SHA[id]=f.sha;UPD[id]=rp.updated||0;shaSave();updSave();
+ if(!gcfg().token)return gmsg('Chưa có GitHub token — nhập ở trang Thư viện → ⚙ Kho dữ liệu.',1);
+ try{gmsg('Đang kiểm tra bản trong '+WH()+'…');
+  const f=await pStat(id);
+  if(!f||!f.sha)return gmsg('“'+p.name+'” chưa có trong '+WH()+' (đang là nháp) — không có bản để khôi phục.',1);
+  if(!confirm('Khôi phục “'+p.name+'” về bản đã lưu trong '+WH()+'?\nMọi chỉnh sửa chưa lưu sẽ bị thay bằng bản đã lưu.'+(P&&P.id===id?' (đang mở nên vẫn Ctrl+Z để quay lại được)':'')))return gmsg('');
+  const rp=await pRead(id+'.json');
+  if(!rp||!Array.isArray(rp.scenes))throw Error('File đã lưu không đúng định dạng');
+  rp.id=id;ensure(rp);SHA[id]=fsha(f);UPD[id]=rp.updated||0;shaSave();updSave();
   if(P&&P.id===id){pause();const s0=si;for(const k in P)delete P[k];Object.assign(P,rp);si=Math.min(s0,P.scenes.length-1);sel=null;persist();commit();layout();renderAll();await loadScene()}
   else{projects[projects.indexOf(p)]=rp;persist();if(!P)renderList()}
-  gmsg('✓ Đã khôi phục “'+rp.name+'” về bản trên GitHub.')}
+  gmsg('✓ Đã khôi phục “'+rp.name+'” về bản đã lưu.')}
  catch(e){gmsg('Không khôi phục được: '+e.message,1)}}
 $('bGh').onclick=()=>saveToGit(P?[P]:projects.slice());
 $('bRest').onclick=()=>{if(P)restoreFromGit(P.id)};
@@ -1603,7 +1617,7 @@ async function aiAct(act){
    await aiBuild(AI.json)}
  }catch(e){aiMsg('Lỗi: '+e.message)}finally{AI.busy=false}}
 function customCard(c){const th=String(c.thumbnail||'').replace(/^\.\//,''),ep=th.split('/').map(encodeURIComponent).join('/'),tip=esc(c.name+' · '+(c.items||0)+' món đồ · gốc: '+(c.base||''));
- return '<button class="cd" data-addc="'+esc(c.id)+'" title="'+tip+'">'+(th?'<img alt="" src="./'+esc(ep)+'" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=\''+esc(LRAW()+ep)+'\'}else this.style.visibility=\'hidden\'">':'<div class="ic">✦</div>')+'<b>✦ '+esc(c.name)+'</b></button>'}
+ return '<button class="cd" data-addc="'+esc(c.id)+'" title="'+tip+'">'+(th?'<img alt="" src="./'+esc(ep)+'" onerror="if(!this.dataset.f){this.dataset.f=1;__K.urlFor(decodeURIComponent(\''+esc(ep)+'\')).then(u=>{this.src=u})}else this.style.visibility=\'hidden\'">':'<div class="ic">✦</div>')+'<b>✦ '+esc(c.name)+'</b></button>'}
 function renderAll(){renderStrip();renderTabs();renderPanel();renderTL();$('pn').textContent=P.name}
 /* Thanh chọn cảnh tự trượt tới cảnh đang mở / đang phát (chỉ khi đổi cảnh, để không giành thanh cuộn khi đang kéo tay) */
 var SCSEEN='';
@@ -2370,5 +2384,6 @@ async function refreshLib(){
  finally{b.disabled=false;b.textContent='↻ Làm mới thư viện'}}
 $('bRefresh').onclick=refreshLib;
 (async()=>{try{if(!sessionStorage.getItem('3dis.sess')){sessionStorage.setItem('3dis.sess','1');await idb('readwrite',st=>st.clear())}}catch{}const allRec=(await idb('readonly',s=>s.getAll()))||[];lmodels=allRec.filter(m=>m.type==='mdl');media=allRec.filter(m=>m.type!=='mdl');media.forEach(m=>murl[m.id]=URL.createObjectURL(m.blob));regSynth();
- for(const u of['./library/manifest.json','https://raw.githubusercontent.com/nhothicam02-code/3d-animation-studio/main/library/manifest.json']){try{const r=await fetch(u+'?v='+Date.now());if(r.ok){manifest=await r.json();manifest.animations=manifest.animations||[];manifest.characters=manifest.characters||{};break}}catch{}}try{const sr=await fetch('./library/sample-animations.json?v='+Date.now());if(sr.ok){const sa=await sr.json();for(const e of sa)if(!manifest.animations.some(x=>x.id===e.id))manifest.animations.push(e)}}catch{}try{const ci=await K.readJSON('characters/custom/index.json',null);if(ci&&Array.isArray(ci.characters))custom=sortCustom(ci.characters)}catch{}await loadLib();route();loadFromGit(true)})();
+ if(!K.GH()){try{const mj=await K.readJSON('library/manifest.json',null);if(mj){manifest=mj;manifest.animations=manifest.animations||[];manifest.characters=manifest.characters||{}}}catch{}}
+ for(const u of K.GH()?['./library/manifest.json','https://raw.githubusercontent.com/nhothicam02-code/3d-animation-studio/main/library/manifest.json']:[]){try{const r=await fetch(u+'?v='+Date.now());if(r.ok){manifest=await r.json();manifest.animations=manifest.animations||[];manifest.characters=manifest.characters||{};break}}catch{}}try{const sr=await fetch('./library/sample-animations.json?v='+Date.now());if(sr.ok){const sa=await sr.json();for(const e of sa)if(!manifest.animations.some(x=>x.id===e.id))manifest.animations.push(e)}}catch{}try{const ci=await K.readJSON('characters/custom/index.json',null);if(ci&&Array.isArray(ci.characters))custom=sortCustom(ci.characters)}catch{}await loadLib();route();loadFromGit(true)})();
 </script></body></html>

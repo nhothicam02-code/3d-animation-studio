@@ -1,3 +1,20 @@
+# Dùng không cần git (kho dữ liệu cục bộ)
+
+Mở **Thư viện → ⚙ Kho dữ liệu** và chọn nơi lưu nhân vật, thư viện, dự án:
+
+| Chế độ | Dữ liệu nằm ở | Dùng được trên |
+| --- | --- | --- |
+| 📁 Thư mục trên máy | một thư mục bạn chọn (chính thư mục dự án có `library/`, `characters/`, `projects/` cũng được) | Chrome/Edge máy tính, Chrome Android |
+| 🌐 Trong trình duyệt | IndexedDB của trình duyệt | mọi nơi, kể cả iPhone/Safari |
+| ☁ GitHub | repo như trước (cần token) | mọi nơi |
+
+- **Chuyển máy**: ở chế độ thư mục thì chép thư mục; ở chế độ trình duyệt dùng **⬇ Xuất ZIP** rồi **⬆ Nhập ZIP** ở máy kia.
+- **Đưa dữ liệu cũ từ GitHub về**: tải “Download ZIP” của repo, rồi **Nhập ZIP** (tự bỏ thư mục gốc `repo-main/` và các file mã nguồn).
+- Mở lại trình duyệt, Chrome có thể quên quyền thư mục: bấm nút **🔓 Cấp quyền** hiện ở đáy trang.
+- Trang là ES module nên **không mở được bằng cách bấm đúp `index.html` (file://)**. Hãy chạy `chay-windows.bat` / `chay-mac-linux.command` (cần Python), hoặc đưa cả thư mục lên bất kỳ chỗ host tĩnh nào (GitHub Pages, Netlify, ...) rồi mở link đó trên điện thoại.
+
+---
+
 # Nhân vật tách mesh + đồ skin ôm cơ thể
 
 Chép đè các file này vào repo (giữ nguyên đường dẫn):

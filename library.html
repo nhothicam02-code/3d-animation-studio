@@ -95,7 +95,7 @@ canvas.aiprev{width:100%;height:auto;border-radius:10px;border:1px solid var(--l
 import * as THREE from 'three';
 import * as M from './js/model-loader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import * as K from './js/character-kit.js';
+import * as K from './js/character-kit.js?v=st1';
 import * as P from './js/character-pack.js';
 import * as AI from './js/ai-image-kit.js';
 
@@ -462,7 +462,7 @@ function renderObjThumb(obj, mime) {
 async function loadObjFor(it) {
   if (it.kind === 'model') return parseModel(it.ext, await getBytes(it));
   const f = it.ref.file;
-  try { return await M.loadModelUrl('./characters/' + encodeURIComponent(f), f); }
+  try { return await M.loadModelUrl(K.GH() ? './characters/' + encodeURIComponent(f) : await K.urlFor('characters/' + f), f); }
   catch (e) { return M.loadModelUrl(K.repoRaw('characters/' + f), f); }
 }
 function newThumbPath(it) {
@@ -859,7 +859,7 @@ if (new URLSearchParams(location.search).get('ai')) setTimeout(() => openAI(new 
 /* ---------------- Khởi động ---------------- */
 (async function init() {
   fillUpCat();
-  const a = K.auth(); $('gitState').textContent = a.token ? 'GitHub kết nối' : 'GitHub chưa kết nối'; $('gitState').className = 'pill' + (a.token ? '' : ' off');
+  const a = K.auth(); $('gitState').textContent = !K.GH() ? (K.storeMode() === 'folder' ? 'Kho: thư mục' : 'Kho: trình duyệt') : (a.token ? 'GitHub kết nối' : 'GitHub chưa kết nối'); $('gitState').className = 'pill' + (a.token ? '' : ' off');
   render();
   try { const idx = await K.readJSON(INDEX, {version: 1, items: []}); S.items = Array.isArray(idx?.items) ? idx.items : []; } catch (e) { console.warn(e); }
   render();
