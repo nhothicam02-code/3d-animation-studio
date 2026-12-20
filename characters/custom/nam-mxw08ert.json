@@ -1,0 +1,174 @@
+{
+  "format": "3DiS-Character-1.0",
+  "id": "nam-mxw08ert",
+  "name": "Nam",
+  "base": "20261219092518_57162845_2.character.json",
+  "updatedAt": "2026-12-20T15:32:17.348Z",
+  "items": [
+    {
+      "id": "gcy095ul",
+      "slot": "head",
+      "preset": "import",
+      "name": "Đầu mắt lốc xoáy",
+      "color": "#ffffff",
+      "color2": "#ffffff",
+      "blend": 1,
+      "blendMode": "mix",
+      "visible": true,
+      "pieces": [
+        {
+          "uid": "p3e5tc37",
+          "part": "file",
+          "label": "Đầu mắt lốc xoáy",
+          "bone": "head",
+          "pos": [
+            0.0046,
+            0.1347,
+            0.0297
+          ],
+          "rot": [
+            3.02,
+            -2.05,
+            0.67
+          ],
+          "scale": 0.31572,
+          "visible": true,
+          "file": {
+            "name": "Đầu mắt lốc xoáy.glb",
+            "ext": "glb",
+            "path": "library/assets/head/dau-mat-loc-xoay-mxsom7jt8so.glb",
+            "lib": "dau-mat-loc-xoay-mxsom7jt8so"
+          }
+        }
+      ],
+      "headHideDone": true
+    },
+    {
+      "id": "gz00doty",
+      "slot": "sleeves",
+      "preset": "sleeve-cuff",
+      "name": "Bó cổ tay",
+      "color": "#fde2dd",
+      "color2": "#636e72",
+      "visible": true,
+      "pieces": [
+        {
+          "uid": "p5774ifs",
+          "part": "cuffl",
+          "label": "Bó tay trái",
+          "bone": "neck",
+          "pos": [
+            -0.6512,
+            0.1767,
+            0.0242
+          ],
+          "rot": [
+            -1.52,
+            -17.43,
+            -75.33
+          ],
+          "scale": 1.09413,
+          "visible": true
+        },
+        {
+          "uid": "pnfu30cv",
+          "part": "cuffr",
+          "label": "Bó tay phải",
+          "bone": "rFore",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "scale": 1,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "gsui9gy1",
+      "slot": "hair",
+      "preset": "import",
+      "name": "Untitled 5",
+      "color": "#37587b",
+      "color2": "#ffffff",
+      "blend": 0.89,
+      "blendMode": "mix",
+      "visible": true,
+      "pieces": [
+        {
+          "uid": "p0c2qkc1",
+          "part": "file",
+          "label": "Untitled 5",
+          "bone": "head",
+          "pos": [
+            -0.0015,
+            0.1691,
+            0.028
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "scale": 2.05863,
+          "visible": true,
+          "file": {
+            "name": "Untitled 5.glb",
+            "ext": "glb",
+            "path": "library/assets/hair/untitled-5-mxupto9tiwg.glb",
+            "lib": "untitled-5-mxupto9tiwg"
+          }
+        }
+      ],
+      "finish": {
+        "gloss": 0.06,
+        "metal": -0.02,
+        "alpha": 1,
+        "ior": 1.41
+      }
+    }
+  ],
+  "body": {},
+  "tone": null,
+  "finish": null,
+  "skin": {
+    "id": "skin-mxe4cujz4ia",
+    "mat": "-",
+    "finish": null,
+    "meshes": {
+      "Mesh_0": {
+        "on": false,
+        "x": 0,
+        "y": 0,
+        "sx": 1,
+        "sy": 1,
+        "rot": 0,
+        "fx": false,
+        "fy": false,
+        "wrap": "clamp"
+      }
+    },
+    "exprUv": {
+      "ex-mxe4ty23528": {
+        "Mesh_0": {
+          "on": true,
+          "x": -0.032,
+          "y": -0.191,
+          "sx": 1,
+          "sy": 1,
+          "rot": 0,
+          "fx": false,
+          "fy": false,
+          "wrap": "clamp"
+        }
+      }
+    }
+  },
+  "hiddenMeshes": []
+}
