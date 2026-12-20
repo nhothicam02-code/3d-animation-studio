@@ -12,6 +12,11 @@
 #cmOv .hint{color:var(--muted);font-size:11px}#cmOv .chk{display:flex;gap:8px;align-items:center;color:var(--text);font-size:12px}#cmOv .chk input{width:auto}
 #cmOv button,#cmOv select{padding:6px 9px;font-size:12px}#cmOv input{padding:6px 8px}#cmOv input[type=range]{padding:0}#cmOv label{margin:10px 0 4px;font-size:11px}
 @media(max-width:850px){#cmOv{grid-template-columns:1fr;grid-template-rows:38vh auto 290px}}
+#cmPick{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:9px;max-height:250px;overflow:auto;padding:3px;margin-bottom:10px}
+.cm-item{display:block;padding:0;text-align:left;border:2px solid var(--line);border-radius:11px;overflow:hidden;background:var(--panel2);min-width:0}.cm-item:hover{border-color:#6b5fb8}.cm-item.on{border-color:var(--accent);box-shadow:0 0 0 3px #9a83ff40}
+.cm-th{display:flex;align-items:center;justify-content:center;height:92px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#353347,#20222c 65%,#181a22)}.cm-th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cm-fb{font-size:30px;opacity:.7}
+.cm-badge{position:absolute;right:4px;top:4px;background:#11131bcc;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:9px;font-style:normal;font-weight:700;color:var(--accent)}
+.cm-nm{display:block;padding:6px 8px;font-size:11px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head><body>
@@ -47,7 +52,7 @@
  <div class="row"><button class="primary" id="saveSettings">Lưu và kiểm tra kết nối</button><button class="danger" id="clearToken">Xóa token khỏi trình duyệt</button></div><div id="settingsStatus" class="status">Token chưa được kiểm tra.</div>
  </div></div>
 <div class="modal" id="importModal"><div class="dialog"><div class="dialoghead"><div><h2>＋ Thêm animation clip</h2><small>Import file FBX/GLB/glTF/DAE có sẵn Animation Clips</small></div><button class="quiet" data-close="importModal">✕</button></div>
- <div class="panel"><div class="field"><label>Chọn file có animation (.fbx, .glb, .gltf, .dae, hoặc .json từ addon Blender)</label><input id="fbxInput" type="file" accept=".fbx,.glb,.gltf,.dae,.json,application/json,application/octet-stream,model/gltf-binary"></div><div class="field hide" id="jsonModelField"><label>Nhân vật xem trước (cho clip JSON từ Blender)</label><select id="jsonModel"></select></div><div class="field" style="margin-top:12px"><label>…hoặc tự tạo clip từ đầu (chỉnh từng xương, đặt key trên timeline)</label><div class="row"><select id="cmChar" style="flex:1"></select><button class="primary" id="cmNew" style="flex:none">✋ Tạo clip thủ công</button></div></div><div class="setting-note">FBX chỉ được đọc trong trình duyệt để trích xuất clip. Mặc định chỉ lưu dữ liệu chuyển động JSON và thumbnail, không tải lại toàn bộ FBX nguồn lên Git.</div><div id="importStatus" class="status">Chưa chọn file.</div><div class="progress"><span id="importProgress"></span></div></div>
+ <div class="panel"><div class="field"><label>Chọn file có animation (.fbx, .glb, .gltf, .dae, hoặc .json từ addon Blender)</label><input id="fbxInput" type="file" accept=".fbx,.glb,.gltf,.dae,.json,application/json,application/octet-stream,model/gltf-binary"></div><div class="field hide" id="jsonModelField"><label>Nhân vật xem trước (cho clip JSON từ Blender)</label><select id="jsonModel"></select></div><div class="field" style="margin-top:12px"><label>…hoặc tự tạo clip từ đầu (chỉnh từng xương, đặt key trên timeline)</label><div id="cmPick"></div><div class="row"><span class="muted" id="cmPicked" style="flex:1;min-width:0;font-size:12px"></span><button class="primary" id="cmNew" style="flex:none">✋ Tạo clip thủ công</button></div></div><div class="setting-note">FBX chỉ được đọc trong trình duyệt để trích xuất clip. Mặc định chỉ lưu dữ liệu chuyển động JSON và thumbnail, không tải lại toàn bộ FBX nguồn lên Git.</div><div id="importStatus" class="status">Chưa chọn file.</div><div class="progress"><span id="importProgress"></span></div></div>
  <div id="clipSetup" class="hide">
   <div class="preview-layout">
    <div><div class="stage" id="previewStage"><div class="overlay">XEM TRƯỚC CLIP</div></div><div class="row" style="margin-top:9px"><button id="previewPlay" class="primary">▶ Phát</button><button id="previewPause">Ⅱ Tạm dừng</button><button id="previewRestart">↺ Từ đầu</button><span class="muted" id="previewTime">0.00 s</span></div><input id="previewScrub" type="range" min="0" max="1" step=".01" value="0"></div>
@@ -66,6 +71,8 @@ import * as K from './js/character-kit.js';
 import {mapClip} from './js/retarget.js';
 import * as AK from './js/action-kit.js?v=ak6';
 import * as CMK from './js/clip-maker.js?v=cm11';
+import * as SK from './js/skin-kit.js?v=head1';
+import * as BS from './js/body-shape.js?v=shape2';
 const $=id=>document.getElementById(id),REPO_KEY='3dis.github.repo',TOKEN_KEY='3dis.github.token',PAGE_SIZE=12;
 let repo=localStorage.getItem(REPO_KEY)||'nhothicam02-code/3d-animation-studio',token=localStorage.getItem(TOKEN_KEY)||'',models=[],customs=[],manifest={version:1,characters:{},animations:[]},page={characters:1,animations:1};
 let preview={renderer:null,scene:null,camera:null,controls:null,model:null,mixer:null,action:null,clock:new THREE.Clock(),clip:null,raf:0,playing:false,duration:1};
@@ -104,6 +111,7 @@ function draw(){const q=$('characterSearch').value.toLowerCase();const flt=$('ch
  $('homeCharacters').innerHTML=[...customs.slice(0,3).map(renderCustomCard),...models.map(renderCharacterCard)].slice(0,3).join('')||'<div class="empty">Chưa tìm thấy model nhân vật trong repo.</div>';$('homeAnimations').innerHTML=clips.slice(0,3).map(renderAnimationCard).join('')||'<div class="empty">Chưa có clip. Bấm “Thêm clip” để import FBX.</div>';
  const projects=readStudioProjects().sort((a,b)=>(b.updated||0)-(a.updated||0));$('countProjects').textContent=projects.length;$('homeProjects').innerHTML=projects.length?projects.slice(0,4).map(renderProjectMini).join(''):'<div class="empty">Chưa có dự án nào. Bấm “Mở Studio” để tạo dự án phim đầu tiên.</div>';$('countCharacters').textContent=models.length+customs.length;$('countClips').textContent=manifest.animations.length;$('storageState').textContent=token?'GitHub đã kết nối':'Chưa kết nối';$('gitState').textContent=token?'GitHub kết nối':'GitHub chưa kết nối';
  document.querySelectorAll('img[data-th]').forEach(i=>{K.setSrc(i,i.dataset.th,()=>i.remove());i.removeAttribute('data-th')});
+ if($('importModal').classList.contains('open'))fillCmChars();
 }
 document.addEventListener('click',async e=>{const p=e.target.closest('[data-page]');if(p){page[p.dataset.page]+=Number(p.dataset.dir);draw();return}const c=e.target.closest('[data-preview-model]');if(c){await previewCharacter(c.dataset.previewModel);return}const cc=e.target.closest('[data-open-custom-char]');if(cc){location.href='./custom.html?char='+encodeURIComponent(cc.dataset.openCustomChar);return}const cu=e.target.closest('[data-open-custom]');if(cu){location.href='./custom.html?model='+encodeURIComponent(cu.dataset.openCustom);return}const l=e.target.closest('[data-open-lab]');if(l){location.href='./apply.html?model='+encodeURIComponent(l.dataset.openLab);return}const d=e.target.closest('[data-detail-animation]');if(d){showAnimationDetail(d.dataset.detailAnimation);return}const del=e.target.closest('[data-delete-animation]');if(del){await deleteAnimation(del.dataset.deleteAnimation);return}});
 $('characterSearch').oninput=()=>{page.characters=1;draw()};$('characterFilter').onchange=()=>{page.characters=1;draw()};$('animationSearch').oninput=()=>{page.animations=1;draw()};$('categoryFilter').onchange=()=>{page.animations=1;draw()};
@@ -201,17 +209,49 @@ async function init(){await loadModels();await loadCustoms();await loadManifest(
 
 /* ---------- ✋ Tạo clip thủ công (js/clip-maker.js): khung 3D riêng + trình chỉnh xương / timeline; lưu bằng cùng đường lưu clip lên GitHub ---------- */
 const CMV={obj:null,mixer:null,action:null,renderer:null,scene:null,camera:null,controls:null,ro:null,raf:0,t:0,playing:false,def:null,dirty:false,open:false,pid:'',charName:'',clock:new THREE.Clock()};
-function fillCmChars(){const s=$('cmChar');if(!s||s.options.length||!models.length)return;s.innerHTML=models.map(m=>'<option value="'+esc(m.name)+'">'+esc(m.name)+'</option>').join('')}
+/* ---- Chọn nhân vật để tạo clip: lưới thumbnail gồm nhân vật Custom + model gốc ---- */
+let CMSEL='';
+function cmItems(){return[...customs.map(c=>({key:'c:'+c.id,kind:'custom',name:c.name||'Custom',c})),...models.map(m=>({key:'b:'+m.name,kind:'base',name:M.stripExt(m.name)||m.name,m}))]}
+function cmSelected(){return cmItems().find(x=>x.key===CMSEL)||null}
+function cmMark(){document.querySelectorAll('#cmPick [data-cm-key]').forEach(b=>b.classList.toggle('on',b.dataset.cmKey===CMSEL));const cur=cmSelected();$('cmPicked').textContent=cur?'Đã chọn: '+cur.name+(cur.kind==='custom'?' (Custom)':''):'';$('cmNew').disabled=!cur}
+function fillCmChars(){const box=$('cmPick');if(!box)return;const items=cmItems();if(!items.some(x=>x.key===CMSEL))CMSEL=items[0]?items[0].key:'';
+ box.innerHTML=items.length?items.map(x=>{let img='';if(x.kind==='custom'){const th=String(x.c.thumbnail||'').replace(/^\.\//,'');if(th)img='<img alt="" data-th="'+esc(th)+'">'}else{const t=characterThumb(x.m.name);if(t)img='<img alt="" src="'+esc(t)+'">'}
+  return '<button type="button" class="cm-item" data-cm-key="'+esc(x.key)+'" title="'+esc(x.name)+(x.kind==='custom'?' · '+(x.c.items||0)+' món đồ':'')+'"><span class="cm-th"><span class="cm-fb">'+(x.kind==='custom'?'✦':'🧍')+'</span>'+img+(x.kind==='custom'?'<i class="cm-badge">CUSTOM</i>':'')+'</span><span class="cm-nm">'+esc(x.name)+'</span></button>'}).join(''):'<div class="empty">Chưa có nhân vật nào trong thư viện.</div>';
+ box.querySelectorAll('img[data-th]').forEach(i=>{K.setSrc(i,i.dataset.th,()=>i.remove());i.removeAttribute('data-th')});cmMark()}
+$('cmPick').onclick=e=>{const b=e.target.closest('[data-cm-key]');if(!b)return;CMSEL=b.dataset.cmKey;cmMark()};
 function cmDispose(){cancelAnimationFrame(CMV.raf);if(CMV.ro){CMV.ro.disconnect();CMV.ro=null}if(CMV.controls)CMV.controls.dispose();if(CMV.renderer){CMV.renderer.dispose();CMV.renderer.domElement.remove()}Object.assign(CMV,{obj:null,mixer:null,action:null,renderer:null,scene:null,camera:null,controls:null,playing:false,def:null,dirty:false})}
-async function cmMountStage(name){
- const stage=$('cmStage'),obj=await M.loadModelUrl('./characters/'+encodeURIComponent(name),name);
+/** Dựng nhân vật Custom cho khung xem trước: model gốc + tỉ lệ cơ thể + màu da + phần ẩn + đồ đã mặc (bản rút gọn của dressCustom ở Studio; không chạy vật lý vải). */
+async function cmDressCustom(o,c){
+ const warn=[],doc=await K.readJSON(c.dataPath);if(!doc||!Array.isArray(doc.items))throw Error('không đọc được dữ liệu '+c.dataPath);
+ const root=K.normalizeModel(o,1.8);o.traverse(n=>{if(n.isSkinnedMesh)n.frustumCulled=false});
+ const rig=K.buildRig(o),groups=JSON.parse(JSON.stringify(doc.items)),pairObj={};
+ BS.bindBodyFrame(o,rig);{const sh=doc.body;if(sh&&!BS.isShapeEmpty(sh)){try{BS.applyBodyShape(o,rig,sh)}catch(e){warn.push('tỉ lệ cơ thể')}}}
+ try{SK.applyTone(o,doc.tone)}catch(e){warn.push('màu da')}
+ try{SK.applyFinish(o,doc.finish,doc.skin)}catch(e){warn.push('độ bóng')}
+ if(Array.isArray(doc.hiddenMeshes)&&doc.hiddenMeshes.length){const hs=new Set(doc.hiddenMeshes);o.traverse(n=>{if(n.isMesh&&n.name&&hs.has(n.name)&&!n.userData.pieceUid)n.visible=false})}
+ for(const g of groups)for(const p of g.pieces||[]){
+  p.pos=p.pos||[0,0,0];p.rot=p.rot||[0,0,0];p.scale=p.scale||1;
+  if(p.file){
+   if(!p.file.path){warn.push((p.label||'đồ'));continue}
+   try{const bytes=()=>K.fetchRepoBytes(p.file.path),parse=b=>M.parseModel(p.file.ext,b);
+    if(p.split){const k=p.file.path;pairObj[k]=pairObj[k]||bytes().then(parse).then(m=>K.fitImported(m).obj);p._obj=await pairObj[k]}else p._obj=K.fitImported(await parse(await bytes())).obj}catch(e){warn.push(p.label||p.file.path);continue}}
+  if(!K.mountPiece(g,p,rig))warn.push((g.name||'đồ')+' › '+(p.label||p.part))}
+ if(!BS.isShapeEmpty(doc.body||{})||groups.some(g=>g.followBody||(g.shape&&!BS.isShapeEmpty(g.shape)))){try{BS.applyBodyShape(o,rig,doc.body||{})}catch(e){warn.push('co giãn đồ theo cơ thể')}}
+ return{root,warn}}
+async function cmLoadChar(sel){
+ if(sel.kind!=='custom'){const o=await M.loadModelUrl('./characters/'+encodeURIComponent(sel.m.name),sel.m.name);return{o,root:o,warn:[]}}
+ const base=sel.c.base,url='./characters/'+encodeURIComponent(base);let o=await M.loadModelUrl(url,base);
+ try{const d=await cmDressCustom(o,sel.c);return{o,root:d.root,warn:d.warn}}
+ catch(e){console.warn('[clip-maker] không dựng được đồ Custom, dùng model gốc:',e);o=await M.loadModelUrl(url,base);return{o,root:o,warn:['không dựng được đồ ('+e.message+') — đang hiện model gốc']}}}
+async function cmMountStage(sel){
+ const stage=$('cmStage'),L=await cmLoadChar(sel),obj=L.o,root=L.root;CMV.warn=L.warn;
  const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;stage.appendChild(renderer.domElement);
  const scene=new THREE.Scene();scene.background=new THREE.Color(0x242633);scene.add(new THREE.HemisphereLight(0xffffff,0x777080,2));const dl=new THREE.DirectionalLight(0xffffff,2);dl.position.set(3,5,5);scene.add(dl);
  const w=Math.max(stage.clientWidth,1),h=Math.max(stage.clientHeight,1);renderer.setSize(w,h);
- const camera=new THREE.PerspectiveCamera(35,w/h,.01,10000),box=new THREE.Box3().setFromObject(obj),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
- obj.position.sub(center);const radius=Math.max(size.length()*.5,.1),dist=Math.max(radius/Math.sin(THREE.MathUtils.degToRad(camera.fov*.5))*1.25,.5);
+ const camera=new THREE.PerspectiveCamera(35,w/h,.01,10000),box=new THREE.Box3().setFromObject(root),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
+ root.position.sub(center);const radius=Math.max(size.length()*.5,.1),dist=Math.max(radius/Math.sin(THREE.MathUtils.degToRad(camera.fov*.5))*1.25,.5);
  camera.position.set(0,Math.max(size.y*.06,.05),dist);camera.lookAt(0,0,0);camera.near=Math.max(dist/1000,.001);camera.far=Math.max(dist*100,100);camera.updateProjectionMatrix();
- const grid=new THREE.GridHelper(Math.max(size.y*2,2),20,0x5a5f78,0x3a3e52);grid.position.y=-size.y/2;scene.add(grid);scene.add(obj);
+ const grid=new THREE.GridHelper(Math.max(size.y*2,2),20,0x5a5f78,0x3a3e52);grid.position.y=-size.y/2;scene.add(grid);scene.add(root);
  const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,0,0);controls.enableDamping=true;
  Object.assign(CMV,{obj,renderer,scene,camera,controls,mixer:new THREE.AnimationMixer(obj),action:null,t:0,playing:false});
  CMV.ro=new ResizeObserver(()=>{const w=Math.max(stage.clientWidth,1),h=Math.max(stage.clientHeight,1);renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()});CMV.ro.observe(stage);
@@ -246,25 +286,26 @@ const CMX=CMK.mount({panel:$('cmP'),tl:$('cmT'),cats:['Custom','Action','Emotion
  preview:{open(def){CMV.def=def;CMV.t=0;CMV.playing=false;CMV.dirty=true},update(def){CMV.def=def;CMV.dirty=true},seek(t){CMV.playing=false;CMV.t=t},play(){CMV.playing=true},pause(){CMV.playing=false},
   time:()=>CMV.t,playing:()=>CMV.playing,alive:()=>CMV.open,close(){CMV.open=false;cmDispose()}},
  save:cmSave,addToProject:()=>'',onOpen(){},onClose(){$('cmOv').classList.remove('open')}});
-$('cmNew').onclick=async()=>{fillCmChars();const name=$('cmChar').value;
- if(!name)return notify($('importStatus'),'Chưa có nhân vật nào trong thư viện để dựng khung xem trước.','bad');
- closeModal('importModal');CMV.pid='';CMV.charName=name;CMV.open=true;$('cmOv').classList.add('open');$('cmStageTag').textContent='Đang tải '+name+'…';
+$('cmNew').onclick=async()=>{fillCmChars();const sel=cmSelected();
+ if(!sel)return notify($('importStatus'),'Chưa có nhân vật nào trong thư viện để dựng khung xem trước.','bad');
+ const name=sel.kind==='base'?sel.m.name:sel.name;
+ closeModal('importModal');CMV.pid='';CMV.charName=name;CMV.open=true;$('cmOv').classList.add('open');$('cmStageTag').textContent='Đang tải '+sel.name+'…';
  await new Promise(r=>requestAnimationFrame(r));
- try{await cmMountStage(name)}catch(e){CMV.open=false;cmDispose();$('cmOv').classList.remove('open');openModal('importModal');return notify($('importStatus'),'Không tải được nhân vật: '+e.message,'bad')}
- $('cmStageTag').textContent=name+' · kéo chuột để xoay camera';CMX.open()};
+ try{await cmMountStage(sel)}catch(e){CMV.open=false;cmDispose();$('cmOv').classList.remove('open');openModal('importModal');return notify($('importStatus'),'Không tải được nhân vật: '+e.message,'bad')}
+ $('cmStageTag').textContent=sel.name+' · kéo chuột để xoay camera'+(CMV.warn&&CMV.warn.length?' · ⚠ thiếu: '+CMV.warn.join(', '):'');CMX.open()};
 /* ✏️ Sửa clip đã lưu: đọc khối "action" (các key) trong file clip rồi mở lại bộ tạo clip; lưu sẽ ghi đè đúng clip này. */
 async function cmEdit(id){
  const a=manifest.animations.find(x=>x.id===id);if(!a)return;fillCmChars();
  let data;try{data=await readPublic(a.dataPath)}catch(e){try{data=await readRepoJSON(a.dataPath)}catch(e2){return alert('Không tải được clip: '+e2.message)}}
  const def=data&&data.action;
  if(!def||!Array.isArray(def.keys)||!def.keys.length)return alert('Clip “'+a.name+'” không có dữ liệu key (nhập từ file FBX / GLB / Blender) nên chưa sửa từng xương được. Chỉ clip tạo bằng “Tạo clip thủ công” hoặc AI mới sửa lại được.');
- const m=String(a.source||'').split(' — ').pop(),name=models.some(x=>x.name===m)?m:(($('cmChar')&&$('cmChar').value)||(models[0]&&models[0].name));
- if(!name)return alert('Chưa có nhân vật nào trong thư viện để dựng khung xem trước.');
+ const m=String(a.source||'').split(' — ').pop(),all=cmItems(),sel=all.find(x=>x.kind==='base'?x.m.name===m:x.name===m)||cmSelected()||all[0];
+ if(!sel)return alert('Chưa có nhân vật nào trong thư viện để dựng khung xem trước.');const name=sel.kind==='base'?sel.m.name:sel.name;
  closeModal('detailModal');closeModal('importModal');
  CMV.pid=a.id;CMV.charName=name;CMV.open=true;$('cmOv').classList.add('open');$('cmStageTag').textContent='Đang tải '+name+'…';
  await new Promise(r=>requestAnimationFrame(r));
- try{await cmMountStage(name)}catch(e){CMV.open=false;cmDispose();$('cmOv').classList.remove('open');return alert('Không tải được nhân vật: '+e.message)}
- $('cmStageTag').textContent=name+' · đang sửa “'+a.name+'” · kéo chuột để xoay camera';
+ try{await cmMountStage(sel)}catch(e){CMV.open=false;cmDispose();$('cmOv').classList.remove('open');return alert('Không tải được nhân vật: '+e.message)}
+ $('cmStageTag').textContent=sel.name+' · đang sửa “'+a.name+'” · kéo chuột để xoay camera';
  CMX.open(def,{cat:a.category,edit:true})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-edit-animation]');if(b){e.preventDefault();cmEdit(b.dataset.editAnimation)}});
 init();
