@@ -551,3 +551,7 @@ File thay đổi: texture-dau.html (MỚI), js/head-uv.js (MỚI), tests/head-uv
 - Chấm xương được chọn theo khoảng cách gần nhất trên màn hình (30 px khi chạm) nên ít chọn nhầm chấm đùi thay vì bàn tay.
 - Kiểm thử: `node tests/ik.test.mjs`, `node tests/gizmo-solve.test.mjs`.
 File thay đổi: js/action-kit.js (`solveIK`, `scaleBoneParams`, `damp`; đổi `?v=ak8`), js/clip-maker.js (`gizSetMany`, `lockOpt`; đổi `?v=cm14`), studio.html, index.html (chỉ đổi số phiên bản), tests/ik.test.mjs (MỚI).
+
+## Sửa: trang Animation › Tạo clip thủ công không hiện nhân vật Custom
+- `cmRebuild` (index.html) gọi `mapClip` khi nhân vật còn nằm trong khung bọc đã co / xoay của `normalizeModel`, nên chiều cao hông tính theo toạ độ thế giới bị sai và nhân vật bị đặt sát sàn (biến mất). Giờ đưa khung bọc về scale 1, không xoay, vị trí 0 trong lúc `mapClip` rồi trả lại — giống `getClip` ở Studio.
+File thay đổi: index.html.

@@ -251,13 +251,17 @@ async function cmMountStage(sel){
  camera.position.set(0,Math.max(size.y*.06,.05),dist);camera.lookAt(0,0,0);camera.near=Math.max(dist/1000,.001);camera.far=Math.max(dist*100,100);camera.updateProjectionMatrix();
  const grid=new THREE.GridHelper(Math.max(size.y*2,2),20,0x5a5f78,0x3a3e52);grid.position.y=-size.y/2;scene.add(grid);scene.add(root);
  const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,0,0);controls.enableDamping=true;
- Object.assign(CMV,{obj,renderer,scene,camera,controls,mixer:new THREE.AnimationMixer(obj),action:null,t:0,playing:false});
+ Object.assign(CMV,{obj,root,renderer,scene,camera,controls,mixer:new THREE.AnimationMixer(obj),action:null,t:0,playing:false});
  CMV.ro=new ResizeObserver(()=>{const w=Math.max(stage.clientWidth,1),h=Math.max(stage.clientHeight,1);renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()});CMV.ro.observe(stage);
  CMV.clock.start();cmLoop()}
 /** Dựng lại clip từ def: AK.buildClip (tên xương Mixamo) → retarget lên nhân vật đang xem. */
 function cmRebuild(){if(!CMV.obj||!CMV.def)return;
  try{const json=AK.buildClip(CMV.def);CMV.mixer.stopAllAction();CMV.obj.traverse(o=>{if(o.isSkinnedMesh&&o.skeleton)o.skeleton.pose()});CMV.obj.updateMatrixWorld(true);
-  const m=mapClip(THREE.AnimationClip.parse(json),CMV.obj);if(!m.clip.tracks.length){CMV.action=null;return}
+  /* mapClip đo chiều cao hông theo toạ độ THẾ GIỚI: nhân vật Custom nằm trong khung bọc đã co / xoay (normalizeModel) nên phải đưa khung về scale 1, không xoay, rồi trả lại (giống getClip trong Studio) — nếu không hông bị đặt sát sàn và nhân vật biến mất */
+   const rt=CMV.root&&CMV.root!==CMV.obj?CMV.root:null,s0=rt&&rt.scale.clone(),q0=rt&&rt.quaternion.clone(),p0=rt&&rt.position.clone();
+   if(rt){rt.scale.setScalar(1);rt.quaternion.identity();rt.position.set(0,0,0);rt.updateMatrixWorld(true)}
+   let m;try{m=mapClip(THREE.AnimationClip.parse(json),CMV.obj)}finally{if(rt){rt.scale.copy(s0);rt.quaternion.copy(q0);rt.position.copy(p0);rt.updateMatrixWorld(true)}}
+   if(!m.clip.tracks.length){CMV.action=null;return}
   CMV.action=CMV.mixer.clipAction(m.clip);CMV.action.play();CMV.action.paused=true}
  catch(e){console.warn('[clip-maker]',e)}}
 function cmFrame(){if(CMV.dirty){CMV.dirty=false;cmRebuild()}if(CMV.action){CMV.action.paused=true;CMV.action.time=Math.min(CMV.t,CMV.action.getClip().duration);CMV.mixer.update(0)}}
