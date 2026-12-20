@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
 import {applyItemFinish, cleanItemFinish} from './finish-kit.js?v=fin6';
 import {norm} from './retarget.js';
 import {CHAR_EXTS, extRegex} from './model-loader.js';
@@ -591,11 +592,11 @@ function skinParts(rt) {
 function applySkinOffset(rt, piece) {
   const list = skinParts(rt), pos = piece.pos || [0, 0, 0], rot = piece.rot || [0, 0, 0];
   const k = Number.isFinite(piece.scale) && piece.scale > 0 ? piece.scale : 1;
-  const none = !pos[0] && !pos[1] && !pos[2] && !rot[0] && !rot[1] && !rot[2] && Math.abs(k - 1) < 1e-9;
+  const sk = pieceSk(piece), none = !pos[0] && !pos[1] && !pos[2] && !rot[0] && !rot[1] && !rot[2] && Math.abs(k - 1) < 1e-9 && !sk;
   if (!none) {
     _skQ.setFromEuler(_skE.set(rot[0] * D2R, rot[1] * D2R, rot[2] * D2R));
     _skP.set(pos[0], pos[1], pos[2]).add(rt.pivot);
-    _skA.compose(_skP, _skQ, _skS.setScalar(k));
+    _skA.compose(_skP, _skQ, sk ? _skS.set(k * sk[0], k * sk[1], k * sk[2]) : _skS.setScalar(k));
     _skA.multiply(_skB.makeTranslation(-rt.pivot.x, -rt.pivot.y, -rt.pivot.z));
   }
   for (const {mesh, base} of list) {
@@ -690,6 +691,44 @@ export function unmountPiece(piece) {
   rt.mats.forEach(m => m.dispose());
   piece._rt = null;
 }
+/** Tỉ lệ theo từng trục (nhân thêm lên piece.scale): piece.sk = [x, y, z]. Không có / cả ba bằng 1 = co giãn đều như cũ. */
+export function pieceSk(piece) {
+  const a = piece && piece.sk;
+  if (!Array.isArray(a) || a.length < 3) return null;
+  const v = [0, 1, 2].map(i => (Number.isFinite(+a[i]) && +a[i] > 0 ? +a[i] : 1));
+  return Math.abs(v[0] - 1) < 1e-9 && Math.abs(v[1] - 1) < 1e-9 && Math.abs(v[2] - 1) < 1e-9 ? null : v;
+}
+/** Làm mượt (smooth shading) RIÊNG từng món: group.smooth = 'on' | 'off' | (trống = theo cài đặt chung của Studio), group.smoothA = góc gập (độ).
+ *  Mesh đã chỉnh riêng được đánh dấu userData.itemSm để Studio không ghi đè bằng cài đặt chung. */
+function smoothBase(n) {
+  const u = n.userData; if (u.g0) return u.g0;
+  let g = n.geometry; const b = u.bsBase;   // body-shape đã nhân bản + biến dạng geometry → lấy lại đỉnh nguyên bản
+  if (b && g.attributes.position && g.attributes.position.array.length === b.pos0.length) {
+    g = g.clone(); g.attributes.position.array.set(b.pos0);
+    if (b.nor0 && g.attributes.normal) g.attributes.normal.array.set(b.nor0);
+  }
+  return (u.g0 = g);
+}
+export function applyItemSmooth(content, group) {
+  if (!content) return;
+  const mode = group && (group.smooth === 'on' || group.smooth === 'off') ? group.smooth : '';
+  const ang = Math.max(1, Math.min(180, +(group && group.smoothA) || 80)) * Math.PI / 180, key = mode ? mode + ':' + ang.toFixed(4) : '';
+  content.traverse(n => {
+    if (!n.isMesh || !n.geometry) return;
+    const u = n.userData; if ((u.itemSm || '') === key) return;
+    const base = smoothBase(n), old = n.geometry;
+    let geo = base;
+    if (mode === 'on') { try { geo = toCreasedNormals(base, ang); } catch (e) { geo = base; } }
+    n.geometry = geo;
+    if (old !== geo && old !== base && old !== u.g0) { try { old.dispose(); } catch (e) {} }
+    u.itemSm = key;
+    for (const m of [].concat(n.material || [])) {
+      if (m.userData.fs0 === undefined) m.userData.fs0 = !!m.flatShading;
+      const f = mode === 'on' ? false : m.userData.fs0;
+      if (m.flatShading !== f) { m.flatShading = f; m.needsUpdate = true; }
+    }
+  });
+}
 export function applyPiece(group, piece) {
   const rt = piece._rt;
   if (!rt) return;
@@ -702,7 +741,7 @@ export function applyPiece(group, piece) {
   } else {
     rt.offset.position.set(...piece.pos);
     rt.offset.rotation.set(piece.rot[0] * D2R, piece.rot[1] * D2R, piece.rot[2] * D2R);
-    rt.offset.scale.setScalar(piece.scale);
+    { const sk = pieceSk(piece); if (sk) rt.offset.scale.set(piece.scale * sk[0], piece.scale * sk[1], piece.scale * sk[2]); else rt.offset.scale.setScalar(piece.scale); }
     // Đồ gắn cứng vào xương: mặc định co giãn theo tỉ lệ cơ thể (đầu to → mũ / kính to theo…). Bỏ tick thì chỉ theo shape RIÊNG (nếu có).
     const fb = group.followBody !== false, own = !fb && group.shape && typeof group.shape === 'object' ? group.shape : null;
     rt.holder.userData.followBody = fb; rt.holder.userData.ownShape = own;
@@ -713,6 +752,7 @@ export function applyPiece(group, piece) {
     const t = new THREE.Color(group.color || '#ffffff'), b = Math.min(Math.max(group.blend || 0, 0), 1), mul = group.blendMode === 'multiply';
     for (const m of rt.tint) { m.color.copy(m._base); if (b > 0) m.color.lerp(mul ? m._base.clone().multiply(t) : t, b); }
   }
+  applyItemSmooth(rt.content, group);
   applyItemFinish(rt.content, group.finish);   // độ bóng / kim loại / IOR / độ đục RIÊNG của món (group.finish; rỗng = như gốc)
   syncPhysics(group, piece);   // vật lý vải theo group.phys (bật/tắt/đổi thông số)
 }

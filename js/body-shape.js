@@ -161,11 +161,13 @@ function restoreMesh(m) {
 }
 function stateOf(m) {
   let st = STATE.get(m);
+  if (st && m.geometry !== st.geo) { STATE.delete(m); st = null; }   // geometry vừa bị thay (làm mượt riêng món…) → nhân bản lại từ geometry mới
   if (!st) {
     const geo = m.geometry.clone();   // geometry có thể đang dùng chung giữa các bản clone nhân vật → luôn sửa trên bản riêng
     m.geometry = geo;
     st = {geo, pos0: Float32Array.from(geo.attributes.position.array), nor0: geo.attributes.normal ? Float32Array.from(geo.attributes.normal.array) : null};
     STATE.set(m, st);
+    m.userData.bsBase = {pos0: st.pos0, nor0: st.nor0};   // đỉnh nguyên bản (chưa biến dạng) cho character-kit dựng lại geometry
   }
   return st;
 }
