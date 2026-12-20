@@ -54,7 +54,7 @@ canvas.aiprev{width:100%;height:auto;border-radius:10px;border:1px solid var(--l
 <main>
  <aside id="cats"></aside>
  <section>
-  <div class="top"><h1 id="catTitle"></h1><input type="search" id="q" placeholder="Tìm theo tên…" autocomplete="off"><select id="sort"><option value="new">Mới nhất</option><option value="name">Tên A–Z</option></select><span class="muted" id="count"></span></div>
+  <div class="top"><h1 id="catTitle"></h1><input type="search" id="q" placeholder="Tìm theo tên…" autocomplete="off"><select id="sort"><option value="new">Mới nhất</option><option value="name">Tên A–Z</option></select><span class="muted" id="count"></span><button type="button" id="rtOpen" title="Dựng lại thumbnail cho nhiều item 3D cùng lúc">🔄 Tạo lại thumbnail</button></div>
   <div class="grid" id="grid"></div><div class="pager" id="pager"></div>
  </section>
 </main>
@@ -80,6 +80,14 @@ canvas.aiprev{width:100%;height:auto;border-radius:10px;border:1px solid var(--l
    <div class="status" id="aiAttach"></div><details class="notes" id="aiNotes"></details></div>
  </div>
  <h3>③ Nhận ảnh AI vừa tạo → kiểm tra → đưa vào kho</h3><div id="aiStep3"></div>
+</div></div>
+<div class="modal" id="rtModal"><div class="dialog">
+ <div class="dh"><h2>🔄 Tạo lại thumbnail 3D</h2><button class="quiet" data-close="rtModal" id="rtX">✕</button></div>
+ <div class="muted" style="line-height:1.5">Dựng lại ảnh đại diện từ chính file 3D trên GitHub rồi ghi đè thumbnail cũ. Áp dụng cho item 3D (trang phục, bối cảnh) và nhân vật gốc. Nhân vật Custom thì đổi ảnh ở ✏️ Chỉnh sửa hoặc trang Custom.</div>
+ <div class="row"><div class="f"><label>Phạm vi</label><select id="rtScope"></select></div></div>
+ <label class="chk"><input type="checkbox" id="rtMissing"> Chỉ item chưa có thumbnail (hoặc ảnh bị lỗi)</label>
+ <div class="status" id="rtStatus">Chưa chạy.</div><div class="up" id="rtList" style="max-height:220px;overflow:auto"></div>
+ <div class="row" style="justify-content:flex-end"><button id="rtStop" class="hide">Dừng</button><button data-close="rtModal" id="rtClose">Đóng</button><button class="primary" id="rtGo">🔄 Bắt đầu</button></div>
 </div></div>
 <div class="modal" id="detail"><div class="dialog"><div class="dh"><h2 id="dTitle"></h2><button class="quiet" id="dClose">✕</button></div><div id="dBody"></div></div></div>
 
@@ -113,7 +121,7 @@ const ENV = [
 const CHAR_CAT = {id: 'character', label: 'Nhân vật (characters/)', icon: '🧍', kind: 'character', accept: M.acceptOf(M.CHAR_EXTS)};
 const PROJ_CAT = {id: 'project', label: 'Dự án phim (projects/)', icon: '🎞️', kind: 'project'};
 const CATS = [...MEDIA, ...ENV, ...WEAR], catOf = id => id === CHAR_CAT.id ? CHAR_CAT : id === PROJ_CAT.id ? PROJ_CAT : CATS.find(c => c.id === id);
-const S = {items: [], chars: [], projs: [], cat: new URLSearchParams(location.search).get('cat') || '', q: '', sort: 'new', page: 1, fresh: new Map(), pending: [], pendingChars: [], newChars: []};
+const S = {broken: new Set(), items: [], chars: [], projs: [], cat: new URLSearchParams(location.search).get('cat') || '', q: '', sort: 'new', page: 1, fresh: new Map(), pending: [], pendingChars: [], newChars: []};
 const allItems = () => S.items.concat(S.chars, S.projs);
 if (S.cat && !catOf(S.cat)) S.cat = '';
 
@@ -149,7 +157,7 @@ function render() {
   for (const img of $('grid').querySelectorAll('img[data-th]')) {
     const fr = S.fresh.get(img.dataset.id);
     if (!img.dataset.th && !fr) { img.remove(); continue; }
-    if (fr) img.src = fr.thumb; else if (/^data:/.test(img.dataset.th)) img.src = img.dataset.th; else K.setSrc(img, img.dataset.th, () => img.remove());
+    if (fr) img.src = fr.thumb; else if (/^data:/.test(img.dataset.th)) img.src = img.dataset.th; else K.setSrc(img, img.dataset.th, () => { S.broken.add(img.dataset.id); img.remove(); });
   }
   const set = [...new Set([1, pages, S.page - 1, S.page, S.page + 1])].filter(p => p >= 1 && p <= pages).sort((x, y) => x - y);
   let html = '', last = 0;
@@ -174,7 +182,7 @@ $('dClose').onclick = closeDetail;
 $('detail').addEventListener('click', e => { if (e.target === $('detail')) closeDetail(); });
 async function getBytes(it) {
   const fr = S.fresh.get(it.id);
-  return fr ? (await fetch(fr.blob)).arrayBuffer() : K.fetchRepoBytes(it.path);
+  return fr && fr.blob ? (await fetch(fr.blob)).arrayBuffer() : K.fetchRepoBytes(it.path);
 }
 const parseModel = (ext, buf) => M.parseModel(ext, buf);
 function frame(obj, cam) {
@@ -195,7 +203,8 @@ async function mount3D(stage, it, my) {
   lights(sc); sc.add(obj); frame(obj, cam);
   const ctl = new OrbitControls(cam, r.domElement); ctl.enableDamping = true; ctl.autoRotate = true; ctl.autoRotateSpeed = 2;
   let raf = 0; (function tick() { raf = requestAnimationFrame(tick); ctl.update(); r.render(sc, cam); })();
-  return {stop() { cancelAnimationFrame(raf); ctl.dispose(); obj.traverse(o => { if (o.geometry) o.geometry.dispose(); }); r.dispose(); }};
+  return {capture(mime) { r.render(sc, cam); const c = mkCanvas(), x = c.getContext('2d'); x.fillStyle = '#242633'; x.fillRect(0, 0, TW, TH); cover(x, r.domElement, r.domElement.width, r.domElement.height); return c.toDataURL(mime || 'image/png', .9); },
+    stop() { cancelAnimationFrame(raf); ctl.dispose(); obj.traverse(o => { if (o.geometry) o.geometry.dispose(); }); r.dispose(); }};
 }
 async function openDetail(id) {
   const it = allItems().find(x => x.id === id); if (!it) return;
@@ -207,11 +216,12 @@ async function openDetail(id) {
   const media = {image: '<img id="dMedia" class="dmedia" alt="">', video: '<video id="dMedia" class="dmedia" controls playsinline loop></video>',
     audio: '<img id="dThumb" class="dmedia" style="max-height:200px" alt=""><audio id="dMedia" controls style="width:100%"></audio>', model: '<div class="stage3d" id="dStage"></div>'}[it.kind] || '';
   $('dBody').innerHTML = media + '<div class="meta">' + esc(c.icon + ' ' + c.label) + ' · ' + esc(it.ext.toUpperCase()) + ' · ' + fmtSize(it.size || 0) + (it.duration ? ' · ' + Number(it.duration).toFixed(1) + 's' : '') + ' · ' + new Date(it.createdAt || Date.now()).toLocaleDateString('vi-VN') + '</div><div class="meta">' + esc(it.path) + '</div>' +
-    '<div class="row"><a href="' + esc(K.repoRaw(it.path)) + '" target="_blank" rel="noopener"><button type="button">Mở file gốc ↗</button></a>' + (it.kind === 'model' && !c.env ? '<a href="./custom.html"><button type="button">✦ Dùng trong Custom</button></a>' : '') + '<button class="danger quiet" id="dDel" style="margin-left:auto" title="Chỉ ẩn khỏi danh sách, file trên GitHub vẫn còn">Gỡ khỏi thư viện</button><button class="danger" id="dPurge">🗑 Xóa vĩnh viễn</button></div><div class="status hide" id="dStatus"></div>';
+    '<div class="row"><a href="' + esc(K.repoRaw(it.path)) + '" target="_blank" rel="noopener"><button type="button">Mở file gốc ↗</button></a>' + (it.kind === 'model' && !c.env ? '<a href="./custom.html"><button type="button">✦ Dùng trong Custom</button></a>' : '') + (it.kind === 'model' ? '<button type="button" id="dSnap" title="Xoay mô hình tới góc đẹp rồi bấm để lưu làm thumbnail">📸 Chụp góc đang xem</button><button type="button" id="dRe" title="Dựng lại thumbnail theo góc mặc định">🔄 Tạo lại tự động</button>' : '') + '<button class="danger quiet" id="dDel" style="margin-left:auto" title="Chỉ ẩn khỏi danh sách, file trên GitHub vẫn còn">Gỡ khỏi thư viện</button><button class="danger" id="dPurge">🗑 Xóa vĩnh viễn</button></div><div class="status hide" id="dStatus"></div>';
   $('detail').classList.add('open');
   $('dDel').onclick = () => removeItem(id);
   $('dPurge').onclick = () => purgeItem(id);
-  const m = $('dMedia'); if (m) { if (fr) m.src = fr.blob; else K.setSrc(m, it.path, () => {}); }
+  if ($('dRe')) { $('dRe').onclick = () => detailRethumb(it, false); $('dSnap').onclick = () => detailRethumb(it, true); }
+  const m = $('dMedia'); if (m) { if (fr && fr.blob) m.src = fr.blob; else K.setSrc(m, it.path, () => {}); }
   const t = $('dThumb'); if (t) { if (fr) t.src = fr.thumb; else K.setSrc(t, thumbPath(it), () => t.remove()); }
   if (it.kind === 'model') {
     try { viewer = await mount3D($('dStage'), it, my); }
@@ -226,10 +236,11 @@ function openCharDetail(it) {
     '<div class="meta">🧍 Nhân vật · ' + (custom ? 'Custom · ' + r.items + ' món đồ (tóc, mũ, trang phục…)' : 'Model gốc') + (it.createdAt ? ' · ' + new Date(it.createdAt).toLocaleDateString('vi-VN') : '') + '</div>' +
     '<div class="meta">Nhân vật gốc: ' + esc(base) + '</div>' +
     '<div class="row"><a href="./custom.html?' + (custom ? 'char=' + q(r.id) : 'model=' + q(r.file)) + '"><button type="button" class="primary">✦ ' + (custom ? 'Mở để chỉnh trong Custom' : 'Custom nhân vật này') + '</button></a>' +
-    '<a href="./apply.html?model=' + q(base) + '"><button type="button">▶ Xem animation</button></a><a href="./studio.html"><button type="button">🎬 Dùng trong Studio</button></a><button type="button" id="dEdit" style="margin-left:auto" title="Đổi tên, đổi ảnh đại diện">✏️ Chỉnh sửa</button><button class="danger" id="dPurge">🗑 Xóa vĩnh viễn</button></div><div id="dEditBox"></div><div class="status hide" id="dStatus"></div>';
+    '<a href="./apply.html?model=' + q(base) + '"><button type="button">▶ Xem animation</button></a><a href="./studio.html"><button type="button">🎬 Dùng trong Studio</button></a><button type="button" id="dEdit" style="margin-left:auto" title="Đổi tên, đổi ảnh đại diện">✏️ Chỉnh sửa</button>' + (custom ? '' : '<button type="button" id="dRe" title="Dựng lại thumbnail từ model">🔄 Tạo lại thumbnail</button>') + '<button class="danger" id="dPurge">🗑 Xóa vĩnh viễn</button></div><div id="dEditBox"></div><div class="status hide" id="dStatus"></div>';
   $('detail').classList.add('open');
   $('dPurge').onclick = () => purgeChar(it);
   $('dEdit').onclick = () => editChar(it);
+  if ($('dRe')) $('dRe').onclick = () => detailRethumb(it, false);
   const t = $('dThumb'), tp = thumbPath(it), fr = S.fresh.get(it.id);
   if (fr && fr.thumb) t.src = fr.thumb; else if (!tp) t.remove(); else if (/^data:/.test(tp)) t.src = tp; else K.setSrc(t, tp, () => t.remove());
 }
@@ -439,6 +450,98 @@ async function thumbModel(file) {
   const data = tr.domElement.toDataURL('image/png'); obj.traverse(o => { if (o.geometry) o.geometry.dispose(); });
   return {data};
 }
+/* ---------------- Tạo lại thumbnail (1 item / hàng loạt) ---------------- */
+const is3D = x => x.kind === 'model' || (x.kind === 'character' && x.ref && x.ref.type === 'base');
+function renderObjThumb(obj, mime) {
+  if (!tr) { tr = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); tr.setPixelRatio(1); tr.setSize(TW, TH, false); tr.outputColorSpace = THREE.SRGBColorSpace; }
+  const sc = new THREE.Scene(); sc.background = new THREE.Color(0x242633); lights(sc); sc.add(obj);
+  const cam = new THREE.PerspectiveCamera(35, TW / TH, .01, 1000); frame(obj, cam); tr.render(sc, cam);
+  const data = tr.domElement.toDataURL(mime, .9); obj.traverse(o => { if (o.geometry) o.geometry.dispose(); });
+  return data;
+}
+async function loadObjFor(it) {
+  if (it.kind === 'model') return parseModel(it.ext, await getBytes(it));
+  const f = it.ref.file;
+  try { return await M.loadModelUrl('./characters/' + encodeURIComponent(f), f); }
+  catch (e) { return M.loadModelUrl(K.repoRaw('characters/' + f), f); }
+}
+function newThumbPath(it) {
+  const tp = thumbPath(it);
+  if (tp && !/^data:/.test(tp)) return tp;
+  return it.kind === 'character' ? 'library/thumbnails/characters/' + K.slug(M.stripExt(it.ref.file)) + '.png' : 'library/thumbnails/assets/' + String(it.id).replace(/[^\w.-]+/g, '-') + '.png';
+}
+/** Ghi thumbnail mới lên GitHub (ghi đè đúng đường dẫn cũ). Trả về đường dẫn; `refs` gom lại những item cần cập nhật chỉ mục. */
+async function putThumb(it, makeData, refs) {
+  const tp = newThumbPath(it), data = makeData(/\.jpe?g$/i.test(tp) ? 'image/jpeg' : 'image/png');
+  await K.ghPutDataUrl(tp, data, 'Regenerate thumbnail ' + it.name);
+  S.fresh.set(it.id, {...(S.fresh.get(it.id) || {}), thumb: data});
+  if (tp !== thumbPath(it)) { it.thumbPath = tp; it.thumbnail = './' + tp; refs.push(it); }
+  return tp;
+}
+/** Chỉ ghi lại chỉ mục khi item trước đó chưa có đường dẫn thumbnail. */
+async function saveThumbRefs(refs) {
+  const mi = refs.filter(x => x.kind === 'model'), ch = refs.filter(x => x.kind === 'character');
+  if (mi.length) {
+    const latest = (await K.readJSON(INDEX, {version: 1, items: []})) || {}, by = new Map(mi.map(x => [x.id, x]));
+    const items = (latest.items || []).map(x => by.has(x.id) ? {...x, thumbPath: by.get(x.id).thumbPath, thumbnail: by.get(x.id).thumbnail} : x);
+    await K.ghPutText(INDEX, JSON.stringify({...latest, version: latest.version || 1, items}, null, 2), 'Update thumbnail paths (' + mi.length + ' item)');
+  }
+  if (ch.length) {
+    const m = (await K.readJSON('library/manifest.json', {version: 1, characters: {}})) || {version: 1, characters: {}}; m.characters = m.characters || {};
+    for (const x of ch) m.characters[x.ref.file] = {...(m.characters[x.ref.file] || {}), thumbnail: x.thumbnail, updatedAt: new Date().toISOString()};
+    await K.ghPutText('library/manifest.json', JSON.stringify(m, null, 2), 'Update character thumbnail paths');
+  }
+}
+async function detailRethumb(it, snap) {
+  if (!K.auth().token) { alert('Cần GitHub token (trang Thư viện → ⚙ Cài đặt).'); return; }
+  if (snap && !viewer) { alert('Mô hình chưa dựng xong, đợi một chút rồi chụp lại.'); return; }
+  const st = $('dStatus'), btns = [...$('dBody').querySelectorAll('button')], refs = [];
+  btns.forEach(b => { b.disabled = true; }); st.classList.remove('hide');
+  try {
+    let make;
+    if (snap) { make = viewer.capture.bind(viewer); }
+    else { say(st, 'Đang dựng mô hình…'); const obj = await loadObjFor(it); make = mime => renderObjThumb(obj, mime); }
+    say(st, 'Đang lưu thumbnail lên GitHub…');
+    await putThumb(it, make, refs); await saveThumbRefs(refs);
+    const t = $('dThumb'), fr = S.fresh.get(it.id); if (t && fr) t.src = fr.thumb;
+    say(st, '✓ Đã cập nhật thumbnail. (GitHub Pages có thể mất vài phút để hiện ảnh mới ở máy khác.)', 'good'); render();
+  } catch (e) { say(st, 'Chưa cập nhật được: ' + e.message, 'bad'); }
+  btns.forEach(b => { b.disabled = false; });
+}
+let rtStop = false, rtBusy = false;
+function rtTargets() {
+  const scope = $('rtScope').value, miss = $('rtMissing').checked;
+  return allItems().filter(x => is3D(x) && (scope === '*' || x.category === scope) && (!miss || !thumbPath(x) || /^data:/.test(thumbPath(x)) || S.broken.has(x.id)));
+}
+function rtRefresh() { if (rtBusy) return; const n = rtTargets().length; $('rtGo').disabled = !n; $('rtGo').textContent = '🔄 Bắt đầu (' + n + ' item)'; }
+$('rtOpen').onclick = () => {
+  const cats = [...new Set(allItems().filter(is3D).map(x => x.category))].map(id => ({id, n: allItems().filter(x => is3D(x) && x.category === id).length, c: catOf(id)}));
+  $('rtScope').innerHTML = '<option value="*">Toàn bộ item 3D (' + allItems().filter(is3D).length + ')</option>' + cats.map(o => '<option value="' + esc(o.id) + '">' + esc((o.c ? o.c.icon + ' ' + o.c.label : o.id) + ' (' + o.n + ')') + '</option>').join('');
+  if (S.cat && cats.some(o => o.id === S.cat)) $('rtScope').value = S.cat;
+  $('rtList').innerHTML = ''; say($('rtStatus'), 'Chưa chạy.'); rtRefresh(); $('rtModal').classList.add('open');
+};
+$('rtScope').onchange = $('rtMissing').onchange = rtRefresh;
+$('rtStop').onclick = () => { rtStop = true; $('rtStop').disabled = true; };
+$('rtGo').onclick = async () => {
+  if (!K.auth().token) { say($('rtStatus'), 'Chưa có GitHub token. Nhập ở trang Thư viện → ⚙ Cài đặt.', 'bad'); return; }
+  const list = rtTargets(); if (!list.length) return;
+  if (!confirm('Tạo lại thumbnail cho ' + list.length + ' item và ghi đè ảnh cũ trên GitHub?')) return;
+  rtBusy = true; rtStop = false;
+  ['rtGo', 'rtClose', 'rtX', 'rtScope', 'rtMissing'].forEach(i => { $(i).disabled = true; }); $('rtStop').classList.remove('hide'); $('rtStop').disabled = false;
+  $('rtList').innerHTML = ''; const refs = [], rows = list.map(x => { const d = document.createElement('div'); d.innerHTML = '<span>' + esc(x.name) + '</span><span>Đang chờ…</span>'; $('rtList').appendChild(d); return d.lastChild; });
+  let ok = 0, fail = 0, done = 0, idxErr = '';
+  for (let i = 0; i < list.length; i++) {
+    if (rtStop) { for (let j = i; j < list.length; j++) rows[j].textContent = 'Đã dừng'; break; }
+    const it = list[i]; say($('rtStatus'), 'Đang xử lý ' + (i + 1) + '/' + list.length + ': ' + it.name);
+    try { rows[i].textContent = 'Đang dựng…'; const obj = await loadObjFor(it); rows[i].textContent = 'Đang lưu…'; await putThumb(it, mime => renderObjThumb(obj, mime), refs); rows[i].textContent = '✓ Xong'; ok++; }
+    catch (e) { rows[i].textContent = '✗ ' + e.message; fail++; }
+    done++; if (done % 6 === 0) render();
+  }
+  try { if (refs.length) { say($('rtStatus'), 'Đang cập nhật chỉ mục…'); await saveThumbRefs(refs); } }
+  catch (e) { idxErr = e.message; }
+  rtBusy = false; ['rtGo', 'rtClose', 'rtX', 'rtScope', 'rtMissing'].forEach(i => { $(i).disabled = false; }); $('rtStop').classList.add('hide'); render(); rtRefresh();
+  say($('rtStatus'), (rtStop ? 'Đã dừng: ' : 'Hoàn tất: ') + ok + ' thành công' + (fail ? ', ' + fail + ' lỗi (xem danh sách)' : '') + '.' + (idxErr ? ' Ảnh đã ghi nhưng chưa cập nhật được chỉ mục: ' + idxErr : ''), fail || idxErr ? 'bad' : 'good');
+};
 async function makeThumb(c, file) {
   try { return await ({image: thumbImage, video: thumbVideo, audio: thumbAudio, model: thumbModel, character: thumbModel}[c.kind])(file); }
   catch (e) { console.warn('Thumbnail dự phòng:', e); return iconThumb(c.icon); }
