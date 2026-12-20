@@ -495,3 +495,61 @@ CÔNG THỨC DIỄN XUẤT MẪU (đã dò bằng khung xương, dùng làm đi�
 MẪU \"customActions\" (đặt cùng cấp với \"scenes\"):
 ${ACTION_SCHEMA}`;
 }
+
+/* ---------- Gizmo xoay xương trong cảnh: phép xoay → tham số khớp ---------- */
+/** Phép xoay d của khớp k theo tham số p (p chỉ cần các tham số của khớp đó; thiếu thì lấy mặc định). */
+export const jointRotation = (k, p = {}) => jointD(k, fullPose({ [k]: p })[k]);
+/** Xoay tích lũy của cha và của chính khớp (hệ T-pose Mixamo) tại một tư thế: A[k] = A[cha] · d[k]. */
+export function boneFrame(pose, k) {
+  const { A } = skeleton(pose), par = REST[k][0];
+  return { par: par ? A[par] : [0, 0, 0, 1], acc: A[k] };
+}
+/** d mới của khớp k khi người dùng xoay xương đó một phép xoay R (quaternion [x,y,z,w], trong hệ T-pose Mixamo) từ tư thế pose. */
+export function rotatedJoint(pose, k, R) {
+  const f = boneFrame(pose, k), d = jointRotation(k, fullPose(pose)[k]);
+  return qn(qm(qi(f.par), qm(R, qm(f.par, d))));
+}
+const rotvec = q => {
+  if (q[3] < 0) q = q.map(v => -v);
+  const s = Math.hypot(q[0], q[1], q[2]); if (s < 1e-9) return [0, 0, 0];
+  const a = 2 * Math.atan2(s, q[3]); return [q[0] / s * a, q[1] / s * a, q[2] / s * a];
+};
+function solveLin(A, b) {   // Gauss có chọn trụ, ma trận nhỏ (≤ 3×3)
+  const n = b.length, M = A.map((r, i) => [...r, b[i]]);
+  for (let c = 0; c < n; c++) {
+    let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+    [M[c], M[p]] = [M[p], M[c]]; const d = M[c][c] || 1e-12;
+    for (let j = c; j <= n; j++) M[c][j] /= d;
+    for (let r = 0; r < n; r++) if (r !== c) { const f = M[r][c]; for (let j = c; j <= n; j++) M[r][j] -= f * M[c][j]; }
+  }
+  return M.map(r => r[n]);
+}
+/** Tìm tham số (độ) của khớp k sao cho phép xoay jointRotation(k, p) gần nhất với dT (bình phương tối thiểu, Gauss–Newton, kẹp theo khoảng cho phép).
+ *  Xuất phát từ p0 nên chuyển động liền mạch khi kéo gizmo. Trả về { tên tham số: độ }. */
+export function solveJoint(k, dT, p0 = {}) {
+  const names = Object.keys(PARAMS[k]), err = p => rotvec(qm(qi(jointD(k, p)), dT)), H = .25;
+  const start = {}; for (const n of names) start[n] = clamp(num(p0[n], PARAMS[k][n][2]), PARAMS[k][n][0], PARAMS[k][n][1]);
+  const gn = from => {
+    const P = { ...from };
+    for (let it = 0; it < 24; it++) {
+      const r = err(P); if (Math.hypot(...r) < 1e-5) break;
+      const J = names.map(nm => err({ ...P, [nm]: P[nm] + H }).map((v, i) => (v - r[i]) / H));   // J[j][i] = ∂r_i/∂p_j (rad / độ)
+      const A = names.map((_, a) => names.map((_, b) => J[a].reduce((s, v, i) => s + v * J[b][i], 0) + (a === b ? 1e-7 : 0)));
+      const dx = solveLin(A, J.map(Ja => -Ja.reduce((s, v, i) => s + v * r[i], 0)));
+      let mv = 0;
+      names.forEach((nm, j) => { const nv = clamp(P[nm] + clamp(dx[j], -30, 30), PARAMS[k][nm][0], PARAMS[k][nm][1]); mv = Math.max(mv, Math.abs(nv - P[nm])); P[nm] = nv; });
+      if (mv < 1e-3) break;
+    }
+    return { P, e: Math.hypot(...err(P)) };
+  };
+  let best = gn(start);
+  if (best.e > 1e-3) {   // kẹt cực tiểu cục bộ (thường ở cánh tay khi nhảy xa): thử thêm vài điểm xuất phát, lấy nghiệm khớp mà gần giá trị hiện tại nhất
+    const dist = P => names.reduce((s, n) => s + (P[n] - start[n]) ** 2, 0), seeds = [{}];
+    for (const n of names) { const [lo, hi] = PARAMS[k][n]; for (const sd of seeds.splice(0)) for (const f of [.2, .5, .8]) seeds.push({ ...sd, [n]: lo + (hi - lo) * f }); }
+    for (const sd of seeds) {
+      const c = gn(sd);
+      if (c.e <= 1e-3 ? (best.e > 1e-3 || dist(c.P) < dist(best.P)) : c.e < best.e - 1e-6 && best.e > 1e-3) best = c;
+    }
+  }
+  return best.P;
+}

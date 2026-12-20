@@ -3,7 +3,7 @@
    nên clip dựng bằng AK.buildClip, retarget sang mọi nhân vật và lưu như clip AI.
    Phần thuần (không đụng DOM) ở trên để kiểm thử bằng node: tests/clip-maker.test.mjs.
    Phần giao diện: mount(ctx) ở cuối file — studio.html truyền vào ctx (xem chú thích ở mount). */
-import * as AK from './action-kit.js?v=ak6';
+import * as AK from './action-kit.js?v=ak7';
 
 const r5 = v => Math.round(v * 1e5) / 1e5;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -496,5 +496,23 @@ ${ctx.noProject ? '' : `<button class="pri" data-a="proj" style="width:100%;marg
     if (!force && S.dirty && !S.saved && !confirm('Thoát và bỏ các chỉnh sửa chưa lưu / chưa thêm vào dự án?')) return;
     cancelAnimationFrame(raf); S = null; drag = null; ctx.preview.close(); panel.hidden = tl.hidden = true; panel.innerHTML = tl.innerHTML = ''; ctx.onClose && ctx.onClose();
   }
-  return { open, close, isOpen: () => !!S };
+  /* ----- API cho gizmo xương ngay trong khung cảnh (studio): chọn xương, đọc tư thế tại đường đỏ, ghi key khi kéo vòng xoay ----- */
+  const poseNow = () => { const P = {}; for (const b of AK.BONES) { P[b] = {}; for (const p of Object.keys(paramsOf(b))) P[b][p] = valueOf(S.def, S.t, b, p); } return P; };
+  return {
+    open, close, isOpen: () => !!S,
+    bone: () => (S ? S.bone : null),
+    select: b => { if (S && b && b !== S.bone && paramsOf(b) && Object.keys(paramsOf(b)).length) setBone(b); },
+    time: () => (S ? S.t : 0),
+    poseAt: () => (S ? poseNow() : null),
+    gizBegin: label => { if (S) snap((label || 'giz') + ':' + Date.now()); },
+    gizSet(bone, vals) {
+      if (!S) return false;
+      for (const [p, v] of Object.entries(vals)) if (!setParam(S.def, S.t, bone, p, v)) { say('Đã đủ ' + AK.MAX_KEYS + ' key — xóa bớt key rồi chỉnh tiếp.'); return false; }
+      S.key = keyAt(S.def, S.t); dirty(); refreshValues(); return true;
+    },
+    gizEnd() { if (S) { drawTL(); markBones(); refreshValues(); } },
+    /** Dựng clip hoàn chỉnh từ bản đang chỉnh (để tạo clip tạm ở tab Clip). Trả { def, warnings } hoặc ném lỗi. */
+    build() { if (!S) throw Error('Chưa mở trình tạo clip.'); const f = finalize(S.def, S.def.name); S.saved = true; S.dirty = false; return f; },
+    dur: () => (S ? S.def.dur : 0),
+  };
 }
