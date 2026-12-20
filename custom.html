@@ -114,6 +114,7 @@ details.pc[open]>summary{border-bottom:1px solid var(--line)}
   <div class="gz" id="gz">
    <div class="gr"><button data-gm="translate" class="on" title="Di chuyển (kéo mũi tên / mặt phẳng)">↔ Dời</button><button data-gm="rotate" title="Xoay (kéo vòng)">⟳ Xoay</button><button data-gm="scale" title="Phóng to / thu nhỏ (kéo ô vuông)">⤢ Phóng</button></div>
    <label class="gf" id="gzFocusL" title="Bật: chỉ làm việc với món đang chọn — bấm vào viewport không chọn món khác. Tắt: chọn món khác như bình thường."><input type="checkbox" id="gzFocus"> 🎯 Chỉ làm việc với món này</label>
+   <button id="gzSL" class="on" title="Khoá tỉ lệ (chỉ ở chế độ Phóng): BẬT = kéo tay cầm nào cũng phóng đều cả 3 chiều · TẮT = kéo chiều nào chỉ chiều đó đổi (ô giữa vẫn phóng đều)">🔗 Khoá tỉ lệ: BẬT</button>
    <button class="lock" id="gzLock" title="Khoá tất cả: bấm / kéo trên viewport không chọn hay dời nhầm món nào (vẫn xoay camera được)">🔓 Khoá tất cả: MỞ</button>
    <div class="gh" id="gzHint"></div>
   </div>
@@ -191,6 +192,10 @@ details.pc[open]>summary{border-bottom:1px solid var(--line)}
   <label style="margin-top:10px">Xoay — độ, số thập phân được (quanh tâm mảnh)</label>
   <div class="grid3"><div><div class="axis">X</div><input type="number" id="rx" step="0.5" value="0"></div><div><div class="axis">Y</div><input type="number" id="ry" step="0.5" value="0"></div><div><div class="axis">Z</div><input type="number" id="rz" step="0.5" value="0"></div></div>
   <div class="row" style="margin-top:10px"><div><label>Tỉ lệ</label><input type="number" id="sc" step="0.01" min="0.01" value="1"></div><div><label>Màu chính</label><input type="color" id="col1"></div><div><label>Màu phụ</label><input type="color" id="col2"></div></div>
+  <label style="margin-top:10px">Tỉ lệ theo từng trục (nhân thêm lên “Tỉ lệ”; 1 = không đổi)</label>
+  <div class="grid3"><div><div class="axis">X</div><input type="number" id="skx" step="0.01" min="0.01" value="1"></div><div><div class="axis">Y</div><input type="number" id="sky" step="0.01" min="0.01" value="1"></div><div><div class="axis">Z</div><input type="number" id="skz" step="0.01" min="0.01" value="1"></div></div>
+  <div class="row" style="margin-top:10px"><div style="flex:2"><label>🧊 Làm mượt (smooth) riêng món này</label><select id="smMode"><option value="">Theo cài đặt chung (Studio)</option><option value="on">Bật</option><option value="off">Tắt (giữ cạnh cứng)</option></select></div><div><label>Góc <span id="smAV">80</span>°</label><input type="range" id="smA" min="1" max="180" step="1" value="80"></div></div>
+  <div class="note">Làm mượt áp cho cả bộ đang chọn, lưu cùng nhân vật; Studio dùng lại đúng thiết lập này. Góc lớn = mượt hơn, góc nhỏ = giữ cạnh gập.</div>
   <div class="row" style="margin-top:10px"><div style="flex:2"><label>Blend màu (đồ thư viện / nhập) <span id="blendVal">0%</span></label><input type="range" id="blend" min="0" max="100" step="1" value="0"></div><div><label>Kiểu</label><select id="blendMode"><option value="mix">Pha trộn</option><option value="multiply">Nhân màu</option></select></div></div>
   <details class="field" style="margin-top:10px"><summary style="cursor:pointer;font-weight:700;font-size:13px">✨ Độ bóng · kim loại · IOR · độ đục <small id="itemFinTag" style="color:var(--muted,#9aa0b4);font-weight:400"></small></summary><div id="itemFinHost" style="margin-top:8px"></div><div class="note">Riêng món / bộ đang chọn (áp dụng cả bộ). Về mặc định = như model gốc. Lưu cùng nhân vật, Studio dùng lại đúng thông số này.</div></details>
   <div class="row" style="margin-top:10px"><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="vP" checked> Hiện mảnh</label><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="vG" checked> Hiện cả bộ</label></div>
@@ -225,9 +230,9 @@ import * as M from './js/model-loader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {TransformControls} from 'three/addons/controls/TransformControls.js';
 import {mapClip} from './js/retarget.js';
-import * as K from './js/character-kit.js?v=st1';
+import * as K from './js/character-kit.js?v=st2';
 import * as SK from './js/skin-kit.js?v=head1';
-import * as BS from './js/body-shape.js?v=shape2';
+import * as BS from './js/body-shape.js?v=shape3';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -296,7 +301,7 @@ function setupScene() {
   })();
 }
 /* ---------------- Gizmo (di chuyển / xoay / phóng ngay trên viewport — dùng được bằng cảm ứng) + khoá + góc nhìn theo trục ---------------- */
-const G = {mode: 'translate', focus: false, lock: false, drag: null, touched: false, hint: ''};
+const G = {mode: 'translate', focus: false, lock: false, sLock: true, drag: null, touched: false, hint: ''};
 let tc, gz;
 function setupGizmo() {
   tc = new TransformControls(camera, renderer.domElement);
@@ -308,6 +313,7 @@ function setupGizmo() {
   tc.addEventListener('objectChange', gizmoChange);
   document.querySelectorAll('[data-gm]').forEach(b => b.onclick = () => { G.mode = b.dataset.gm; document.querySelectorAll('[data-gm]').forEach(x => x.classList.toggle('on', x === b)); });
   $('gzFocus').onchange = e => { G.focus = e.target.checked; $('gzFocusL').classList.toggle('on', G.focus); };
+  $('gzSL').onclick = () => { G.sLock = !G.sLock; const b = $('gzSL'); b.classList.toggle('on', G.sLock); b.textContent = G.sLock ? '🔗 Khoá tỉ lệ: BẬT' : '⛓ Khoá tỉ lệ: TẮT (kéo chiều nào, chiều đó đổi)'; };
   $('gzLock').onclick = () => { G.lock = !G.lock; const b = $('gzLock'); b.classList.toggle('on', G.lock); b.textContent = G.lock ? '🔒 Khoá tất cả: ĐÃ KHOÁ' : '🔓 Khoá tất cả: MỞ'; };
   document.querySelectorAll('[data-gv]').forEach(b => b.onclick = () => setView(b.dataset.gv));
 }
@@ -328,7 +334,7 @@ function gizmoAnchor(p, out) {
   if (rt.fit) { out.add(rt.fit.position); return out.add(_gv.set(pos[0] * rt.fit.scale.x, pos[1] * rt.fit.scale.y, pos[2] * rt.fit.scale.z)); }
   return out.add(_gv.set(pos[0], pos[1], pos[2]));
 }
-const _gv = new THREE.Vector3(), _ga = new THREE.Vector3();
+const _gv = new THREE.Vector3(), _ga = new THREE.Vector3(), _gq = new THREE.Quaternion(), _gq2 = new THREE.Quaternion();
 function gizmoSync() {
   if (!tc) return;
   if (G.drag) return;
@@ -343,10 +349,12 @@ function gizmoSync() {
   if (!show) return;
   tc.setMode(G.mode);
   gz.position.copy(_ga);
-  if (G.mode === 'rotate') gz.rotation.set(p.rot[0] * D2R, p.rot[1] * D2R, p.rot[2] * D2R); else gz.rotation.set(0, 0, 0);
+  if (G.mode === 'rotate' || (G.mode === 'scale' && !G.sLock && (p._rt.skinned || !p._rt.offset))) gz.rotation.set(p.rot[0] * D2R, p.rot[1] * D2R, p.rot[2] * D2R);
+  else if (G.mode === 'scale' && !G.sLock) { p._rt.offset.getWorldQuaternion(_gq); spinG.getWorldQuaternion(_gq2).invert(); gz.quaternion.copy(_gq2.multiply(_gq)); }   // tay cầm trùng đúng trục của món (kể cả khi xương có xoay gốc)
+  else gz.rotation.set(0, 0, 0);
   gz.scale.set(1, 1, 1);
 }
-function gizmoStart() { const {p} = curSel(); if (!p || !p._rt) { G.drag = null; return; } G.drag = {pos0: [...p.pos], s0: p.scale, a0: gz.position.clone()}; }
+function gizmoStart() { const {p} = curSel(); if (!p || !p._rt) { G.drag = null; return; } G.drag = {pos0: [...p.pos], s0: p.scale, sk0: K.pieceSk(p) || [1, 1, 1], a0: gz.position.clone()}; }
 function gizmoEnd() { G.drag = null; if (gz) gz.scale.set(1, 1, 1); }
 const r4 = v => Math.round(v * 10000) / 10000;
 function gizmoChange() {
@@ -358,11 +366,17 @@ function gizmoChange() {
   } else if (G.mode === 'rotate') {
     p.rot = [gz.rotation.x, gz.rotation.y, gz.rotation.z].map(v => Math.round(v / D2R * 100) / 100);
   } else {
-    const c = [gz.scale.x, gz.scale.y, gz.scale.z]; let f = 1; for (const v of c) if (Math.abs(v - 1) > Math.abs(f - 1)) f = v;   // tay cầm nào đang kéo thì lấy hệ số của nó (ô giữa = đều cả 3 trục)
-    p.scale = Math.max(0.001, +(d.s0 * f).toFixed(5));
+    const c = [gz.scale.x, gz.scale.y, gz.scale.z];
+    if (G.sLock) {   // khoá tỉ lệ: tay cầm nào đang kéo thì lấy hệ số của nó, phóng đều cả 3 chiều (ô giữa = đều cả 3 trục)
+      let f = 1; for (const v of c) if (Math.abs(v - 1) > Math.abs(f - 1)) f = v;
+      p.scale = Math.max(0.001, +(d.s0 * f).toFixed(5));
+    } else {         // mở khoá: chỉ chiều đang kéo đổi (nhân vào piece.sk, giữ nguyên tỉ lệ chung)
+      const sk = d.sk0.map((v, i) => Math.max(0.001, +(v * c[i]).toFixed(5)));
+      if (sk.every(v => Math.abs(v - 1) < 1e-6)) delete p.sk; else p.sk = sk;
+    }
   }
   K.applyPiece(g, p); dirty(); updateSelBox();
-  $('px').value = p.pos[0]; $('py').value = p.pos[1]; $('pz').value = p.pos[2]; $('rx').value = p.rot[0]; $('ry').value = p.rot[1]; $('rz').value = p.rot[2]; $('sc').value = +p.scale.toFixed(4);
+  $('px').value = p.pos[0]; $('py').value = p.pos[1]; $('pz').value = p.pos[2]; $('rx').value = p.rot[0]; $('ry').value = p.rot[1]; $('rz').value = p.rot[2]; $('sc').value = +p.scale.toFixed(4); fillSk(p);
 }
 function resetCamera() { camera.position.set(0, 1.15, 4.4); controls.target.set(0, 0.9, 0); controls.update(); }
 function syncSpin() { $('spin').value = S.spin; $('spinNum').value = S.spin.toFixed(1); }
@@ -404,7 +418,7 @@ let followSig = '';
 function followCheck() {
   let s = '';
   for (const g of S.groups) for (const p of g.pieces) { const rt = p._rt; if (!rt) continue;
-    if (rt.skinned) { if (g.followBody || (g.shape && !BS.isShapeEmpty(g.shape))) s += rt.holder.uuid + ':' + p.pos + '|' + p.rot + '|' + p.scale + ';'; }
+    if (rt.skinned) { if (g.followBody || (g.shape && !BS.isShapeEmpty(g.shape))) s += rt.holder.uuid + ':' + p.pos + '|' + p.rot + '|' + p.scale + '|' + (p.sk || '') + ';'; }
     else s += rt.holder.uuid + ':' + (g.followBody !== false) + (g.followBody === false && g.shape ? JSON.stringify(g.shape) : '') + ';'; }   // đồ gắn cứng: chỉ cần áp lại khi vừa gắn / đổi cờ theo thân
   if (s !== followSig) { followSig = s; applyBody(); }
 }
@@ -538,7 +552,8 @@ function fillEditor() {
   $('edBone').value = p.bone; $('edBone').disabled = !!(p._rt && p._rt.skinned);   // đồ skin bám cả bộ xương, không gắn vào 1 xương
   ['px', 'py', 'pz'].forEach((id, i) => $(id).value = +p.pos[i].toFixed(4));
   ['rx', 'ry', 'rz'].forEach((id, i) => $(id).value = +p.rot[i].toFixed(3));
-  $('sc').value = +p.scale.toFixed(4);
+  $('sc').value = +p.scale.toFixed(4); fillSk(p);
+  $('smMode').value = g.smooth === 'on' || g.smooth === 'off' ? g.smooth : ''; $('smA').value = g.smoothA || 80; $('smAV').textContent = $('smA').value; $('smA').disabled = g.smooth !== 'on';
   $('col1').value = g.color || '#888888'; $('col2').value = g.color2 || g.color || '#888888';
   const imported = !!p.file; $('col2').disabled = imported; $('blend').disabled = $('blendMode').disabled = !imported;
   $('blend').value = Math.round((g.blend || 0) * 100); $('blendVal').textContent = $('blend').value + '%'; $('blendMode').value = g.blendMode || 'mix';
@@ -658,6 +673,10 @@ function bindNum(id, apply) { $(id).oninput = e => { const {g, p} = curSel(); co
 ['px', 'py', 'pz'].forEach((id, i) => bindNum(id, (p, v) => p.pos[i] = v));
 ['rx', 'ry', 'rz'].forEach((id, i) => bindNum(id, (p, v) => p.rot[i] = v));
 bindNum('sc', (p, v) => p.scale = Math.max(v, 0.001));
+function fillSk(p) { const sk = K.pieceSk(p) || [1, 1, 1]; ['skx', 'sky', 'skz'].forEach((id, i) => { const el = $(id); if (el && document.activeElement !== el) el.value = +sk[i].toFixed(4); }); }
+['skx', 'sky', 'skz'].forEach((id, i) => bindNum(id, (p, v) => { const sk = (K.pieceSk(p) || [1, 1, 1]).slice(); sk[i] = Math.max(v, 0.001); if (sk.every(x => Math.abs(x - 1) < 1e-6)) delete p.sk; else p.sk = sk; updateSelBox(); }));
+function setSmooth() { const {g} = curSel(); if (!g) return; const m = $('smMode').value; if (m) g.smooth = m; else delete g.smooth; g.smoothA = +$('smA').value || 80; $('smAV').textContent = g.smoothA; $('smA').disabled = m !== 'on'; g.pieces.forEach(q => K.applyPiece(g, q)); applyBody(); dirty(); }
+$('smMode').onchange = setSmooth; $('smA').oninput = setSmooth;
 $('col1').oninput = e => { const {g} = curSel(); if (!g) return; g.color = e.target.value; if (g.preset === 'import' && !(g.blend > 0)) { g.blend = 0.6; $('blend').value = 60; $('blendVal').textContent = '60%'; } g.pieces.forEach(p => K.applyPiece(g, p)); dirty(); };
 $('col2').oninput = e => { const {g} = curSel(); if (!g) return; g.color2 = e.target.value; g.pieces.forEach(p => K.applyPiece(g, p)); dirty(); };
 $('blend').oninput = e => { const {g} = curSel(); if (!g) return; g.blend = (+e.target.value) / 100; $('blendVal').textContent = e.target.value + '%'; g.pieces.forEach(p => K.applyPiece(g, p)); dirty(); };
@@ -666,7 +685,7 @@ $('blendMode').onchange = e => { const {g} = curSel(); if (!g) return; g.blendMo
 $('vP').onchange = e => { const {g, p} = curSel(); if (!p) return; p.visible = e.target.checked; K.applyPiece(g, p); dirty(); };
 $('vG').onchange = e => { const {g} = curSel(); if (!g) return; g.visible = e.target.checked; g.pieces.forEach(p => K.applyPiece(g, p)); dirty(); renderOutfit(); };
 $('edBone').onchange = e => { const {g, p} = curSel(); if (!p) return; p.bone = e.target.value; K.mountPiece(g, p, S.rig); dirty(); renderOutfit(); updateSelBox(); };
-$('resetP').onclick = () => { const {g, p} = curSel(); if (!p) return; p.pos = [0, 0, 0]; p.rot = [0, 0, 0]; p.scale = (p._rt && p._rt.skinned) ? 1 : (p._autoScale || (p._obj && p._obj.userData && p._obj.userData.autoScale) || 1); K.applyPiece(g, p); dirty(); fillEditor(); updateSelBox(); };
+$('resetP').onclick = () => { const {g, p} = curSel(); if (!p) return; delete p.sk; p.pos = [0, 0, 0]; p.rot = [0, 0, 0]; p.scale = (p._rt && p._rt.skinned) ? 1 : (p._autoScale || (p._obj && p._obj.userData && p._obj.userData.autoScale) || 1); K.applyPiece(g, p); dirty(); fillEditor(); updateSelBox(); };
 $('delP').onclick = () => { const {g, p} = curSel(); if (!p) return; K.unmountPiece(p); g.pieces = g.pieces.filter(x => x !== p); if (!g.pieces.length) deleteGroup(g.id); else { select(g.id); dirty(); } };
 $('delG').onclick = () => { const {g} = curSel(); if (g) deleteGroup(g.id); };
 

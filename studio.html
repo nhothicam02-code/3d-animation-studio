@@ -66,7 +66,7 @@ import {mapClip, norm} from './js/retarget.js?v=1';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {clone as skClone} from 'three/addons/utils/SkeletonUtils.js';
 import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
-import * as K from './js/character-kit.js?v=st1';
+import * as K from './js/character-kit.js?v=st2';
 window.__K=K;
 import * as FX from './js/fx-kit.js?v=toon1';
 import * as SKIT from './js/script-kit.js?v=ai19';
@@ -75,7 +75,7 @@ import * as STK from './js/story-kit.js?v=act10'; import * as FMUS from './js/fi
 import * as AT from './js/attach-kit.js?v=7';
 import * as AK from './js/action-kit.js?v=ak8';
 import * as SK from './js/skin-kit.js?v=head1';
-import * as BS from './js/body-shape.js?v=shape2';
+import * as BS from './js/body-shape.js?v=shape3';
 import * as ENVK from './js/env-kit.js?v=cine1';
 import * as CINEK from './js/cine-kit.js?v=cine1';
 const $=id=>document.getElementById(id),KEY='3dis.projects',LW=130,esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -282,7 +282,7 @@ async function dressCustom(o,ch,mats,my){
 function bodyBox(o){o.updateMatrixWorld(true);o.traverse(n=>{if(n.isSkinnedMesh&&n.skeleton&&typeof n.computeBoundingBox==='function'){n.skeleton.update();n.boundingBox=null;n.computeBoundingBox()}});return new THREE.Box3().setFromObject(o)}
 /* ---------- Smooth shading: làm mượt bề mặt low-poly (tính lại normal theo góc gập) ---------- */
 function smoothObj(root){if(!root||!P)return;const on=!!P.smooth,ang=Math.max(1,Math.min(180,+P.smoothA||80))*Math.PI/180;
- root.traverse(n=>{if(!n.isMesh||!n.geometry)return;const u=n.userData;
+ root.traverse(n=>{if(!n.isMesh||!n.geometry)return;const u=n.userData;if(u.itemSm)return;   /* món đã chỉnh smooth riêng trong Custom → không ghi đè */
   if(!u.g0)u.g0=n.geometry;
   if(on){if(!u.g1||u.a1!==ang){try{u.g1=toCreasedNormals(u.g0,ang);u.a1=ang}catch(e){u.g1=null}}n.geometry=u.g1||u.g0}else n.geometry=u.g0;
   for(const m of[].concat(n.material||[])){if(m.userData.fs0===undefined)m.userData.fs0=!!m.flatShading;const f=on?false:m.userData.fs0;if(m.flatShading!==f){m.flatShading=f;m.needsUpdate=true}}})}
