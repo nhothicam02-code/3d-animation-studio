@@ -203,7 +203,9 @@ $('saveClip').onclick=async()=>{
 async function showAnimationDetail(id){const a=manifest.animations.find(x=>x.id===id);if(!a)return;$('detailTitle').textContent=a.name;$('detailBody').innerHTML='<div class="row"><img data-th="'+esc(String(a.thumbnailPath||a.thumbnail||'').replace(/^\.\//,''))+'" style="width:190px;height:130px;object-fit:cover;border-radius:10px;background:#292b37"><div><b>'+esc(a.category)+'</b><div class="meta">'+Number(a.duration).toFixed(2)+'s · '+(a.loop?'Loop':'One-shot')+' · '+a.tracks+' tracks</div><div class="meta">Nguồn: '+esc(a.source)+'</div></div></div><div class="status">Clip được lưu thành Three.js AnimationClip JSON. Có thể thử retarget sang model khác; track không tìm được xương tương ứng sẽ được bỏ qua.</div><div class="field"><label>Chọn nhân vật để áp dụng thử</label><select id="applyModelSelect">'+models.map(m=>'<option value="'+esc(m.name)+'">'+esc(m.name)+'</option>').join('')+'</select></div><div class="row"><button data-edit-animation="'+esc(a.id)+'">✏️ Sửa clip</button><button id="downloadClip">Tải JSON</button><button class="primary" id="applyClip">▶ Áp dụng lên nhân vật</button></div>';openModal('detailModal');$('detailBody').querySelectorAll('img[data-th]').forEach(i=>{if(i.dataset.th)K.setSrc(i,i.dataset.th,()=>i.remove());i.removeAttribute('data-th')});$('downloadClip').onclick=async()=>{const r=await fetch('https://raw.githubusercontent.com/'+repo+'/main/'+a.dataPath);if(!r.ok)return;const blob=await r.blob(),url=URL.createObjectURL(blob),el=document.createElement('a');el.href=url;el.download=slug(a.name)+'.json';el.click();URL.revokeObjectURL(url)};$('applyClip').onclick=()=>{location.href='./apply.html?model='+encodeURIComponent($('applyModelSelect').value)+'&clip='+encodeURIComponent(a.id)}}
 async function deleteAnimation(id){const a=manifest.animations.find(x=>x.id===id);if(!a)return;if(!token){alert('Cần GitHub token (⚙ Cài đặt) để xóa file trên GitHub.');return}if(!confirm('Xóa VĨNH VIỄN clip “'+a.name+'”?\n\nFile JSON và thumbnail trên GitHub sẽ bị xóa (vẫn khôi phục được từ lịch sử commit).'))return;try{const th=a.thumbnailPath||String(a.thumbnail||'').replace(/^\.\//,'');if(a.dataPath)await K.ghDelete(a.dataPath,'Delete animation '+a.name);if(th)await K.ghDelete(th,'Delete animation thumbnail '+a.name);manifest.animations=manifest.animations.filter(x=>x.id!==id);await saveText('library/manifest.json',JSON.stringify(manifest,null,2),'Remove animation from library');draw()}catch(e){alert('Chưa xóa xong: '+e.message+' — bấm Xóa lại để tiếp tục.')}}
 async function autoCharacterThumbs(){let dirty=false;for(const m of models){let entry=manifest.characters[m.name]||{};if(entry.thumbnail&&!entry.thumbnail.startsWith('data:'))continue;const key='3dis.character.thumb.'+slug(m.name);let data=entry.thumbnail&&entry.thumbnail.startsWith('data:')?entry.thumbnail:localStorage.getItem(key);if(!data){try{const obj=await M.loadModelUrl(m.url,m.name);const sc=new THREE.Scene();sc.background=new THREE.Color(0x242633);sc.add(new THREE.HemisphereLight(0xffffff,0x777080,2));const light=new THREE.DirectionalLight(0xffffff,2);light.position.set(3,5,5);sc.add(light);sc.add(obj);const box=new THREE.Box3().setFromObject(obj),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());obj.position.sub(center);const cam=new THREE.PerspectiveCamera(35,256/180,.01,1000);cam.position.set(0,Math.max(size.y*.08,.1),Math.max(size.length()*1.9,2));cam.lookAt(0,0,0);const rr=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});rr.setSize(256,180);rr.outputColorSpace=THREE.SRGBColorSpace;rr.render(sc,cam);data=rr.domElement.toDataURL('image/png');rr.dispose()}catch(err){console.warn('Không tạo được thumbnail cho '+m.name,err);continue}}if(token){try{const path='library/thumbnails/characters/'+slug(m.name)+'.png';await saveDataUrl(path,data,'Auto-generate character thumbnail');manifest.characters[m.name]={...entry,model:m.name,thumbnail:'./'+path,updatedAt:new Date().toISOString()};dirty=true}catch(err){localStorage.setItem(key,data);manifest.characters[m.name]={...entry,model:m.name,thumbnail:data};dirty=true}}else{localStorage.setItem(key,data);manifest.characters[m.name]={...entry,model:m.name,thumbnail:data};dirty=true}draw()}if(dirty&&token){try{await saveText('library/manifest.json',JSON.stringify(manifest,null,2),'Save generated character thumbnails')}catch(err){console.warn('Chưa lưu được metadata thumbnail',err)}}}
-async function init(){await loadModels();await loadCustoms();await loadManifest();await autoCharacterThumbs();draw();if(!K.GH())$('gitState').textContent=K.storeMode()==='folder'?'Kho: thư mục':'Kho: trình duyệt';else if(token){try{const r=await fetch('https://api.github.com/repos/'+repo,{headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error();$('gitState').textContent='GitHub kết nối';}catch(e){$('gitState').textContent='Token cần kiểm tra'}}}
+const CMQ=new URLSearchParams(location.search).get('cm')==='studio';let CMGO=false;
+const cmStartFromStudio=()=>{if(!CMQ||CMGO)return;CMGO=true;cmFromStudio().catch(e=>{alert('Không mở được trang tạo clip: '+e.message);const o=document.getElementById('cmLoad');if(o)o.remove()})};
+async function init(){await loadModels();await loadCustoms();cmStartFromStudio();await loadManifest();await autoCharacterThumbs();draw();if(!K.GH())$('gitState').textContent=K.storeMode()==='folder'?'Kho: thư mục':'Kho: trình duyệt';else if(token){try{const r=await fetch('https://api.github.com/repos/'+repo,{headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error();$('gitState').textContent='GitHub kết nối';}catch(e){$('gitState').textContent='Token cần kiểm tra'}}}
 
 /* ---------- ✋ Tạo clip thủ công (js/clip-maker.js): khung 3D riêng + trình chỉnh xương / timeline; lưu bằng cùng đường lưu clip lên GitHub ---------- */
 const CMV={obj:null,mixer:null,action:null,renderer:null,scene:null,camera:null,controls:null,ro:null,raf:0,t:0,playing:false,def:null,dirty:false,open:false,pid:'',charName:'',clock:new THREE.Clock()};
@@ -217,7 +219,7 @@ function fillCmChars(){const box=$('cmPick');if(!box)return;const items=cmItems(
   return '<button type="button" class="cm-item" data-cm-key="'+esc(x.key)+'" title="'+esc(x.name)+(x.kind==='custom'?' · '+(x.c.items||0)+' món đồ':'')+'"><span class="cm-th"><span class="cm-fb">'+(x.kind==='custom'?'✦':'🧍')+'</span>'+img+(x.kind==='custom'?'<i class="cm-badge">CUSTOM</i>':'')+'</span><span class="cm-nm">'+esc(x.name)+'</span></button>'}).join(''):'<div class="empty">Chưa có nhân vật nào trong thư viện.</div>';
  box.querySelectorAll('img[data-th]').forEach(i=>{K.setSrc(i,i.dataset.th,()=>i.remove());i.removeAttribute('data-th')});cmMark()}
 $('cmPick').onclick=e=>{const b=e.target.closest('[data-cm-key]');if(!b)return;CMSEL=b.dataset.cmKey;cmMark()};
-function cmDispose(){cancelAnimationFrame(CMV.raf);if(CMV.ro){CMV.ro.disconnect();CMV.ro=null}if(CMV.controls)CMV.controls.dispose();if(CMV.renderer){CMV.renderer.dispose();CMV.renderer.domElement.remove()}Object.assign(CMV,{obj:null,mixer:null,action:null,renderer:null,scene:null,camera:null,controls:null,playing:false,def:null,dirty:false})}
+function cmDispose(){lvReset();cancelAnimationFrame(CMV.raf);if(CMV.ro){CMV.ro.disconnect();CMV.ro=null}if(CMV.controls)CMV.controls.dispose();if(CMV.renderer){CMV.renderer.dispose();CMV.renderer.domElement.remove()}Object.assign(CMV,{obj:null,mixer:null,action:null,renderer:null,scene:null,camera:null,controls:null,playing:false,def:null,dirty:false})}
 /** Dựng nhân vật Custom cho khung xem trước: model gốc + tỉ lệ cơ thể + màu da + phần ẩn + đồ đã mặc (bản rút gọn của dressCustom ở Studio; không chạy vật lý vải). */
 async function cmDressCustom(o,c){
  const warn=[],doc=await K.readJSON(c.dataPath);if(!doc||!Array.isArray(doc.items))throw Error('không đọc được dữ liệu '+c.dataPath);
@@ -253,7 +255,7 @@ async function cmMountStage(sel){
  const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,0,0);controls.enableDamping=true;
  Object.assign(CMV,{obj,root,renderer,scene,camera,controls,mixer:new THREE.AnimationMixer(obj),action:null,t:0,playing:false});
  CMV.ro=new ResizeObserver(()=>{const w=Math.max(stage.clientWidth,1),h=Math.max(stage.clientHeight,1);renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()});CMV.ro.observe(stage);
- CMV.clock.start();cmLoop()}
+ CMV.clock.start();lvInit();cmLoop()}
 /** Dựng lại clip từ def: AK.buildClip (tên xương Mixamo) → retarget lên nhân vật đang xem. */
 function cmRebuild(){if(!CMV.obj||!CMV.def)return;
  try{const json=AK.buildClip(CMV.def);CMV.mixer.stopAllAction();CMV.obj.traverse(o=>{if(o.isSkinnedMesh&&o.skeleton)o.skeleton.pose()});CMV.obj.updateMatrixWorld(true);
@@ -267,7 +269,104 @@ function cmRebuild(){if(!CMV.obj||!CMV.def)return;
 function cmFrame(){if(CMV.dirty){CMV.dirty=false;cmRebuild()}if(CMV.action){CMV.action.paused=true;CMV.action.time=Math.min(CMV.t,CMV.action.getClip().duration);CMV.mixer.update(0)}}
 function cmLoop(){CMV.raf=requestAnimationFrame(cmLoop);const dt=Math.min(CMV.clock.getDelta(),.06);
  if(CMV.playing&&CMV.def){const d=CMV.def.dur;CMV.t+=dt;if(CMV.def.loop)CMV.t%=d;else if(CMV.t>d+.7)CMV.t=0}   // clip không lặp: nghỉ 0,7 giây ở dáng cuối rồi phát lại
- cmFrame();CMV.controls.update();CMV.renderer.render(CMV.scene,CMV.camera)}
+ cmFrame();lvUpdate();CMV.controls.update();CMV.renderer.render(CMV.scene,CMV.camera)}
+
+/* ---------- 🎯 Gizmo xương + IK kéo thả trong khung 3D: bấm chấm xương → kéo vòng xoay / mũi tên IK / ô biên độ → key tự đặt tại đường đỏ ---------- */
+const LV={ready:false,g:null,rg:null,mg:null,sg:null,mk:{},node:null,drag:null,msg:'',fine:false,gz:true,tool:'move'};
+const LV_COL=[0xff4d5e,0x6fdc5a,0x4d8dff],LV_AXV=[new THREE.Vector3(1,0,0),new THREE.Vector3(0,1,0),new THREE.Vector3(0,0,1)],lvRay=new THREE.Raycaster(),_lq=new THREE.Quaternion();
+const lvNdc=e=>{const b=CMV.renderer.domElement.getBoundingClientRect();lvRay.setFromCamera(new THREE.Vector2((e.clientX-b.left)/b.width*2-1,-((e.clientY-b.top)/b.height)*2+1),CMV.camera)};
+function lvAxS(e,P0,d){lvNdc(e);const O=lvRay.ray.origin,D=lvRay.ray.direction,w=P0.clone().sub(O),b=d.dot(D),den=1-b*b;return den<1e-4?null:(b*D.dot(w)-d.dot(w))/den}
+function lvAxA(e,P0,d){lvNdc(e);const h=lvRay.ray.intersectPlane(new THREE.Plane().setFromNormalAndCoplanarPoint(d,P0),new THREE.Vector3());if(!h)return null;h.sub(P0);const u=Math.abs(d.y)>.9?new THREE.Vector3(1,0,0):new THREE.Vector3(0,1,0);u.addScaledVector(d,-u.dot(d)).normalize();return Math.atan2(h.dot(d.clone().cross(u)),h.dot(u))*180/Math.PI}
+const lvPlaneHit=(e,P0,n)=>{lvNdc(e);return lvRay.ray.intersectPlane(new THREE.Plane().setFromNormalAndCoplanarPoint(n,P0),new THREE.Vector3())};
+function lvBarEl(){
+ let b=document.getElementById('lvBar');if(b)return b;
+ const st=document.createElement('style');st.textContent='#lvBar{position:absolute;left:8px;top:34px;z-index:3;max-width:calc(100% - 16px);background:#11131bee;border:1px solid var(--line);border-radius:10px;padding:6px 8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px}#lvBar button{padding:6px 10px;font-size:12px}#lvBar button.on{background:var(--accent);border-color:var(--accent);color:#171322}#lvBar .lvc{display:flex;align-items:center;gap:4px;margin:0;color:var(--text);font-size:12px}#lvBar input[type=checkbox]{width:auto}#lvBar .lvh{width:100%;color:var(--muted);font-size:11px;line-height:1.35}#lvBn{color:var(--accent);font-weight:600}';document.head.appendChild(st);
+ b=document.createElement('div');b.id='lvBar';
+ b.innerHTML='<button data-lt="rot" title="Gizmo xoay xương">⟳ Xoay</button><button data-lt="move" title="IK: kéo thả bàn tay / bàn chân / đầu tới điểm muốn">✥ IK kéo thả</button><button data-lt="scl" title="Tăng / giảm biên độ chuyển động của xương">⤢ Biên độ</button><label class="lvc" title="Kéo chậm hơn ~3 lần để chỉnh tinh"><input type="checkbox" id="lvFine">Tinh</label><label class="lvc"><input type="checkbox" id="lvGz" checked>Chấm xương</label><span id="lvBn"></span><div class="lvh" id="lvHint"></div>';
+ $('cmStage').appendChild(b);
+ b.addEventListener('click',e=>{const t=e.target.closest('[data-lt]');if(t){LV.tool=t.dataset.lt;lvMarkTool()}});
+ b.addEventListener('pointerdown',e=>e.stopPropagation());
+ $('lvFine').onchange=e=>{LV.fine=e.target.checked};$('lvGz').onchange=e=>{LV.gz=e.target.checked};
+ return b}
+const lvMarkTool=()=>document.querySelectorAll('#lvBar [data-lt]').forEach(x=>x.classList.toggle('on',x.dataset.lt===LV.tool));
+function lvInit(){
+ if(LV.ready||!CMV.scene)return;LV.ready=true;LV.mk={};LV.node=null;LV.drag=null;
+ const sc=CMV.scene;LV.g=new THREE.Group();LV.g.visible=false;sc.add(LV.g);
+ LV.rg=new THREE.Group();LV.rg.visible=false;
+ for(let i=0;i<3;i++){const rg=new THREE.Mesh(new THREE.TorusGeometry(1,.055,8,72),new THREE.MeshBasicMaterial({color:LV_COL[i],depthTest:false,transparent:true,opacity:.95}));rg.userData.ax=i;rg.renderOrder=1001;if(i===0)rg.rotation.y=Math.PI/2;if(i===1)rg.rotation.x=Math.PI/2;LV.rg.add(rg)}
+ sc.add(LV.rg);
+ {const mat=i=>new THREE.MeshBasicMaterial({color:i<3?LV_COL[i]:0xffffff,depthTest:false,transparent:true,opacity:.95}),tag=(m,ax)=>{m.userData.ax=ax;m.renderOrder=1001;return m},ori=(o,i)=>{if(i===0)o.rotation.z=-Math.PI/2;if(i===2)o.rotation.x=Math.PI/2;return o};
+  LV.mg=new THREE.Group();LV.mg.visible=false;
+  for(let i=0;i<3;i++){const g=new THREE.Group(),sh=tag(new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,1,8),mat(i)),i),cn=tag(new THREE.Mesh(new THREE.ConeGeometry(.13,.34,12),mat(i)),i);sh.position.y=.5;cn.position.y=1.17;g.add(sh,cn);LV.mg.add(ori(g,i))}
+  LV.mg.add(tag(new THREE.Mesh(new THREE.SphereGeometry(.17,12,10),mat(3)),3));sc.add(LV.mg);
+  LV.sg=new THREE.Group();LV.sg.visible=false;
+  for(let i=0;i<3;i++){const g=new THREE.Group(),sh=tag(new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,1.1,8),mat(i)),i),bx=tag(new THREE.Mesh(new THREE.BoxGeometry(.2,.2,.2),mat(i)),i);sh.position.y=.55;bx.position.y=1.25;g.add(sh,bx);LV.sg.add(ori(g,i))}
+  sc.add(LV.sg)}
+ const el=CMV.renderer.domElement;el.style.touchAction='none';
+ el.addEventListener('pointerdown',lvDown,true);   // pha capture: đứng trước OrbitControls để bấm trúng chấm / vòng xoay thì không xoay camera
+ lvBarEl().hidden=false;lvMarkTool()}
+function lvReset(){LV.ready=false;LV.drag=null;LV.mk={};LV.node=null;removeEventListener('pointermove',lvMove);const b=document.getElementById('lvBar');if(b)b.hidden=true}
+function lvBuild(){
+ LV.node=CMV.obj;while(LV.g.children.length)LV.g.remove(LV.g.children[0]);LV.mk={};
+ const by=K.buildRig(CMV.obj).byKey;
+ for(const k of AK.BONES){const b=by[k];if(!b)continue;const m=new THREE.Mesh(new THREE.SphereGeometry(1,14,10),new THREE.MeshBasicMaterial({color:/^l[A-Z]/.test(k)?0x4da3ff:/^r[A-Z]/.test(k)?0xff6b6b:0xffd54d,depthTest:false,transparent:true,opacity:.92}));
+  m.renderOrder=1000;m.userData.bone=k;m.userData.node=b;m.userData.c0=m.material.color.getHex();LV.g.add(m);LV.mk[k]=m}}
+function lvUpdate(){
+ if(!LV.ready||!CMV.obj)return;
+ const show=CMX.isOpen()&&LV.gz&&!CMV.playing;
+ LV.g.visible=show;if(!show){LV.rg.visible=false;LV.mg.visible=false;LV.sg.visible=false;return}
+ if(LV.node!==CMV.obj)lvBuild();
+ const cam=CMV.camera,k=CMX.bone(),tool=LV.tool;
+ for(const key in LV.mk){const m=LV.mk[key];m.userData.node.getWorldPosition(m.position);const sz=Math.max(.01,cam.position.distanceTo(m.position)*.012);m.scale.setScalar(key===k?sz*1.7:sz);m.material.color.setHex(key===k?0xffffff:m.userData.c0)}
+ const mk=k&&LV.mk[k],mvOk=k&&(k==='hips'||!!AK.ikChain(k));
+ LV.rg.visible=!!mk&&tool==='rot';LV.mg.visible=!!mk&&tool==='move'&&mvOk;LV.sg.visible=!!mk&&tool==='scl';
+ if(mk){const gr=tool==='move'?LV.mg:tool==='scl'?LV.sg:LV.rg;if(gr.visible){gr.position.copy(mk.position);gr.quaternion.copy((CMV.root||CMV.obj).getWorldQuaternion(_lq));gr.scale.setScalar(Math.max(.05,cam.position.distanceTo(mk.position)*.09));gr.updateMatrixWorld(true)}}
+ const bn=document.getElementById('lvBn');if(bn){const tx=LV.msg||(k?'Xương: '+CMK.boneLabel(k):'Bấm một chấm xương trong khung');if(bn.textContent!==tx)bn.textContent=tx}
+ const hn=document.getElementById('lvHint');if(hn){const tx=tool==='move'?(k&&!mvOk?'Xương này không có IK — chọn Tay / Cẳng tay / Bàn tay, Chân, Đầu, Cổ, Ngực hoặc Hông (dời cả người), hoặc bấm ⟳ Xoay.':'✥ IK: kéo mũi tên (đỏ X · xanh Y · lam Z) hoặc chấm trắng để kéo bàn tay / bàn chân / đầu tới điểm muốn — các khớp phía trên tự gập theo. Hông = dời cả người.'):tool==='scl'?'⤢ Kéo ô vuông ra xa = xương này chuyển động mạnh hơn, vào gần = nhẹ hơn.':'⟳ Kéo vòng (đỏ X · xanh Y · lam Z; giữ Shift = bước 15°). Bật “Tinh” để kéo chậm hơn.';if(hn.textContent!==tx)hn.textContent=tx}}
+/** Chọn chấm xương gần ngón tay / con trỏ nhất trong bán kính ~18 px (30 px khi chạm): chấm bé và chồng nhau ở hông nên bấm bằng tia 3D rất dễ nhầm. */
+function lvPickMk(e){lvNdc(e);const cam=CMV.camera,b=CMV.renderer.domElement.getBoundingClientRect(),O=lvRay.ray.origin,D=lvRay.ray.direction,pxA=2*Math.tan((cam.fov||50)*Math.PI/360)/Math.max(1,b.height),rad=(e.pointerType==='touch'?30:18)*pxA;let best=null,bd=1e9;
+ for(const k in LV.mk){const w=LV.mk[k].position.clone().sub(O),t=w.dot(D);if(t<=0)continue;const q=w.addScaledVector(D,-t).length()/t-(k===CMX.bone()?4*pxA:0);if(q<rad&&q<bd){bd=q;best=k}}return best}
+function lvDown(e){
+ if(e.button||!LV.ready||!CMX.isOpen()||!LV.g||!LV.g.visible)return;lvNdc(e);
+ const gr=LV.tool==='move'?LV.mg:LV.tool==='scl'?LV.sg:LV.rg;
+ if(gr.visible){const h=lvRay.intersectObjects(gr.children,true)[0];if(h){lvStart(e,h.object.userData.ax,h);e.stopPropagation();e.preventDefault();return}}
+ const bk=lvPickMk(e);if(bk){CMX.select(bk);e.stopPropagation();e.preventDefault()}}
+function lvStart(e,ax,hit){
+ const k=CMX.bone(),mk=LV.mk[k],tool=LV.tool;if(!mk)return;
+ const pose=CMX.poseAt();if(!pose)return;
+ const cam=CMV.camera,Qg=(CMV.root||CMV.obj).getWorldQuaternion(new THREE.Quaternion()),P0=mk.position.clone(),d=ax<3?LV_AXV[ax].clone().applyQuaternion(Qg):null,v={k,tool,ax,pose,p0:{...pose[k]},opt:CMX.lockOpt(),P0,Qg,d,last:null,from:null,th:0};
+ if(tool==='rot'){
+  const view=cam.position.clone().sub(P0).normalize();v.face=Math.abs(view.dot(d))>.35;
+  if(v.face){v.a=lvAxA(e,P0,d);if(v.a===null)return}
+  else{const rel=hit.point.clone().sub(P0);rel.addScaledVector(d,-rel.dot(d));v.R0=Math.max(.01,rel.length());v.rel0=rel;v.nv=view;v.hv=lvPlaneHit(e,P0,view);if(!v.hv)return}}
+ else if(tool==='move'){
+  if(k!=='hips'&&!AK.ikChain(k))return;
+  const sk=AK.skeleton(pose,v.opt).pos,hd=LV.mk.head,hp=LV.mk.hips;
+  v.sc=hd&&hp?hp.position.distanceTo(hd.position)/Math.max(.01,Math.hypot(sk.head[0]-sk.hips[0],sk.head[1]-sk.hips[1],sk.head[2]-sk.hips[2])):1;if(!(v.sc>0))v.sc=1;
+  v.eff0=sk[k];v.root0={x:0,z:0,lift:0,...(pose.root||{})};
+  if(ax<3){v.s0=lvAxS(e,P0,d);if(v.s0===null)return}else{v.pn=cam.getWorldDirection(new THREE.Vector3());v.h0=lvPlaneHit(e,P0,v.pn);if(!v.h0)return}}
+ else{if(ax>2)return;v.s0=lvAxS(e,P0,d);if(v.s0===null)return;const L=LV.sg.scale.x*1.25;if(Math.abs(v.s0)<L*.3)v.s0=L*(v.s0<0?-1:1)}
+ LV.drag=v;CMX.gizBegin((tool==='move'?'kéo IK ':tool==='scl'?'biên độ ':'xoay ')+k);
+ CMV.controls.enabled=false;
+ addEventListener('pointermove',lvMove);addEventListener('pointerup',lvUp,{once:true});addEventListener('pointercancel',lvUp,{once:true})}
+function lvMove(e){
+ const v=LV.drag;if(!v)return;
+ if(v.tool==='rot'){
+  let dth;
+  if(v.face){const a=lvAxA(e,v.P0,v.d);if(a===null)return;dth=((a-v.a+540)%360)-180;v.a=a}
+  else{const h=lvPlaneHit(e,v.P0,v.nv);if(!h)return;const rc=v.rel0.clone().applyAxisAngle(v.d,v.th*Math.PI/180),t=v.d.clone().cross(rc).normalize(),tp=t.addScaledVector(v.nv,-v.nv.dot(t));dth=h.clone().sub(v.hv).dot(tp)/(v.R0*Math.max(tp.lengthSq(),.25))*180/Math.PI;v.hv=h}
+  v.th+=Math.max(-40,Math.min(40,dth))*(LV.fine?.33:1);
+  const th=e.shiftKey?Math.round(v.th/15)*15:v.th,h=th*Math.PI/360,s=Math.sin(h),R=[v.ax===0?s:0,v.ax===1?s:0,v.ax===2?s:0,Math.cos(h)];
+  v.last=AK.solveJoint(v.k,AK.rotatedJoint(v.pose,v.k,R,v.opt),v.last||v.p0,{damp:2e-6});CMX.gizSet(v.k,v.last);return}
+ if(v.tool==='move'){
+  let dW;
+  if(v.ax<3){const s=lvAxS(e,v.P0,v.d);if(s===null)return;dW=v.d.clone().multiplyScalar(s-v.s0)}else{const h=lvPlaneHit(e,v.P0,v.pn);if(!h)return;dW=h.sub(v.h0)}
+  if(LV.fine)dW.multiplyScalar(.33);
+  const dm=dW.applyQuaternion(v.Qg.clone().invert()).multiplyScalar(1/v.sc);
+  if(v.k==='hips'){CMX.gizSetMany({root:{x:v.root0.x+dm.x,z:v.root0.z+dm.z,lift:Math.max(0,v.root0.lift+dm.y)}});return}
+  const sol=AK.solveIK(v.pose,v.k,[v.eff0[0]+dm.x,v.eff0[1]+dm.y,v.eff0[2]+dm.z],v.opt,v.from);if(sol){v.from=sol;CMX.gizSetMany(sol)}return}
+ const s=lvAxS(e,v.P0,v.d);if(s===null)return;const f=Math.max(0,Math.min(3,s/v.s0));LV.msg='Biên độ ×'+f.toFixed(2);CMX.gizSet(v.k,AK.scaleBoneParams(v.k,v.p0,f))}
+function lvUp(){removeEventListener('pointermove',lvMove);if(!LV.drag)return;LV.drag=null;LV.msg='';if(CMV.controls)CMV.controls.enabled=true;CMX.gizEnd()}
 async function cmSave(def,o){
  if(!token)return{ok:false,msg:'Hãy kết nối GitHub trong ⚙ Cài đặt (trên trang Thư viện) rồi bấm lưu lại.'};
  const stamp=Date.now(),id=CMV.pid||(CMV.pid=slug(o.name)+'-'+stamp.toString(36)),d2={...def,id,name:o.name},clip=AK.buildClip(d2);
@@ -284,10 +383,12 @@ async function cmSave(def,o){
  await saveText('library/manifest.json',JSON.stringify(next,null,2),'Register animation clip '+o.name);
  manifest=await verifyRepoJSON('library/manifest.json',v=>Array.isArray(v.animations)&&v.animations.some(a=>a.id===id));draw();
  return{ok:true,msg:'✓ Đã lưu và xác minh clip “'+o.name+'” trên GitHub. Có thể chỉnh tiếp rồi bấm lưu lại để cập nhật đúng clip này.'}}
-const CMX=CMK.mount({panel:$('cmP'),tl:$('cmT'),cats:['Custom','Action','Emotion','Idle','Locomotion'],noProject:true,say:()=>{},
+let HO=null;   // đang làm clip cho Studio (studio.cm.out)
+const CMCTX={panel:$('cmP'),tl:$('cmT'),cats:['Custom','Action','Emotion','Idle','Locomotion'],noProject:true,say:()=>{},
  preview:{open(def){CMV.def=def;CMV.t=0;CMV.playing=false;CMV.dirty=true},update(def){CMV.def=def;CMV.dirty=true},seek(t){CMV.playing=false;CMV.t=t},play(){CMV.playing=true},pause(){CMV.playing=false},
   time:()=>CMV.t,playing:()=>CMV.playing,alive:()=>CMV.open,close(){CMV.open=false;cmDispose()}},
- save:cmSave,addToProject:()=>'',onOpen(){},onClose(){$('cmOv').classList.remove('open')}});
+ save:cmSave,addToProject:def=>cmToStudio(def),onOpen(){},onClose(){$('cmOv').classList.remove('open');if(HO&&!HO.done)cmBackToStudio()}};
+const CMX=CMK.mount(CMCTX);
 $('cmNew').onclick=async()=>{fillCmChars();const sel=cmSelected();
  if(!sel)return notify($('importStatus'),'Chưa có nhân vật nào trong thư viện để dựng khung xem trước.','bad');
  const name=sel.kind==='base'?sel.m.name:sel.name;
@@ -309,6 +410,26 @@ async function cmEdit(id){
  try{await cmMountStage(sel)}catch(e){CMV.open=false;cmDispose();$('cmOv').classList.remove('open');return alert('Không tải được nhân vật: '+e.message)}
  $('cmStageTag').textContent=sel.name+' · đang sửa “'+a.name+'” · kéo chuột để xoay camera';
  CMX.open(def,{cat:a.category,edit:true})}
+/* ---------- ↩ Làm clip cho Studio: Studio chuyển sang đây (?cm=studio), mở sẵn khung lớn với đúng nhân vật; bấm “Xong” → ghi kết quả rồi quay lại Studio ---------- */
+const cmBackToStudio=()=>{try{localStorage.removeItem('studio.cm.out')}catch{}location.href=HO.back};
+function cmToStudio(def){
+ if(!HO)return '';HO.done=true;
+ try{localStorage.setItem('studio.cm.in',JSON.stringify({v:1,pid:HO.pid,sid:HO.sid,t:HO.t,chId:HO.chId,itemId:HO.itemId,cid:HO.cid,mode:HO.mode,def,at:Date.now()}));localStorage.removeItem('studio.cm.out')}
+ catch(e){HO.done=false;return 'Không chuyển được clip về Studio: '+e.message+'. '}
+ setTimeout(()=>{location.href=HO.back},500);return '✓ Xong — đang quay lại Studio để đặt clip lên timeline… '}
+async function cmFromStudio(){
+ const _ld=()=>{const e=document.getElementById('cmLoad');if(e)e.remove()};
+ let o=null;try{o=JSON.parse(localStorage.getItem('studio.cm.out')||'null')}catch{}
+ if(!o||!o.back){_ld();alert('Không nhận được thông tin từ Studio (trình duyệt có thể đang chặn lưu trữ). Hãy thử bấm lại nút Thêm clip trong Studio.');return}HO=o;CMCTX.noProject=false;CMCTX.projLabel=()=>'↩ Xong — đưa vào Studio & timeline';
+ fillCmChars();const all=cmItems(),sel=all.find(x=>x.key===o.charKey)||all.find(x=>x.name===o.charName)||all.find(x=>x.kind==='base'&&x.m.name===o.charName);
+ if(!sel){alert('Không tìm thấy nhân vật “'+(o.charName||'')+'” trong thư viện để dựng khung xem trước. Quay lại Studio.');return cmBackToStudio()}
+ CMSEL=sel.key;const name=sel.kind==='base'?sel.m.name:sel.name;
+ closeModal('importModal');CMV.pid='';CMV.charName=name;CMV.open=true;$('cmOv').classList.add('open');$('cmStageTag').textContent='Đang tải '+sel.name+'…';
+ await new Promise(r=>requestAnimationFrame(r));
+ try{await cmMountStage(sel)}catch(e){CMV.open=false;cmDispose();$('cmOv').classList.remove('open');alert('Không tải được nhân vật: '+e.message+'. Quay lại Studio.');return cmBackToStudio()}
+ $('cmStageTag').textContent=sel.name+(o.def?' · đang sửa clip':' · clip mới')+' · kéo chuột để xoay camera';
+ CMX.open(o.def||undefined,o.def?{edit:true}:{});_ld()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-edit-animation]');if(b){e.preventDefault();cmEdit(b.dataset.editAnimation)}});
-init();
+if(CMQ){const ld=document.createElement('div');ld.id='cmLoad';ld.style.cssText='position:fixed;inset:0;z-index:400;background:#11131b;color:#e8e8f0;display:flex;align-items:center;justify-content:center;font:600 15px system-ui';ld.textContent='✋ Đang mở trang tạo clip…';document.body.appendChild(ld)}
+init().catch(e=>console.warn('[init]',e)).then(cmStartFromStudio);
 </script></body></html>
