@@ -21,7 +21,7 @@ button.pri{background:var(--ac);border-color:var(--ac);color:#12101f;font-weight
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script></head><body>
 <header><b><span>3DiS</span> / TẠO XƯƠNG TỰ ĐỘNG</b><span><a href="./library.html">← Thư viện</a><a href="./custom.html">✦ Custom</a></span></header>
 <main><div id="v"></div><aside>
-<h3>1 · Cơ thể T-pose (không đầu, chưa có xương)</h3>
+<h3 id="h1t">1 · Cơ thể T-pose (không đầu, chưa có xương)</h3>
 <input type="file" id="fb" accept=".glb,.gltf,.fbx,.obj,.dae">
 <h3>2 · Mô hình đầu</h3>
 <input type="file" id="fh" accept=".glb,.gltf,.fbx,.obj,.dae">
@@ -37,6 +37,10 @@ button.pri{background:var(--ac);border-color:var(--ac);color:#12101f;font-weight
 <button id="dreset">Đặt lại điểm xương</button>
 <button class="pri" id="go">🦴 Tạo xương &amp; skin</button><label class="c"><input type="checkbox" id="sk" checked> Hiện xương</label>
 <h3>Thử dáng (kiểm tra skin)</h3><div id="psl"></div><button id="preset">Về T-pose</button>
+<h3>Skin weight</h3>
+<label class="c"><input type="checkbox" id="wv"> Hiện skin weight (xanh = 0 → đỏ = 1)</label>
+<label style="grid-template-columns:96px 1fr">Xương<select id="wb"><option value="*">Xương trội nhất mỗi đỉnh</option></select></label>
+<div style="color:var(--mu);font-size:12px;line-height:1.5">Bấm vào chấm xương khi đang hiện skin weight để xem trọng số của xương đó. Kéo “Thử dáng” để thấy vùng nào bị kéo theo. Skin weight được <b>tính tự động</b> từ vị trí xương nên kéo chấm là weight đổi theo.</div>
 <h3>4 · Lưu</h3>
 <input type="text" id="nm" placeholder="Tên nhân vật" value="nhan-vat-moi">
 <label style="grid-template-columns:96px 1fr">Kiểu lưu<select id="vr"><option value="both">Cả hai (có đầu + không đầu)</option><option value="head">Chỉ có đầu</option><option value="nohead">Chỉ không đầu</option></select></label>
@@ -109,6 +113,7 @@ function showStatic() {
   stage.clear(); S.rig = null; $('dl').disabled = $('up').disabled = true;
   bodyG = new THREE.Group(); for (const p of S.body.parts) bodyG.add(new THREE.Mesh(p.geo, p.mat)); stage.add(bodyG);
   headG = null;
+  if (S.keep && S.keep.length) { const kg = new THREE.Group(); for (const p of S.keep) kg.add(new THREE.Mesh(p.geo, p.mat)); stage.add(kg); }
   if (S.head) { headG = new THREE.Group(); for (const p of S.head.parts) headG.add(new THREE.Mesh(p.geo, p.mat)); stage.add(headG); placeHead(); }
 }
 const hbase = () => S.head ? .15 * S.A0.meta.H / S.head.h : 1;
@@ -124,7 +129,7 @@ $('fb').onchange = async e => {
   const f = e.target.files[0]; if (!f) return;
   try {
     say('Đang đọc cơ thể…'); const parts = await readFile(f), pos = allPos(parts);
-    S.body = {parts, pos}; S.A0 = analyze(pos, {}); $('nm').value = P.packSlug(f.name.replace(/\.[^.]+$/, '')) || 'nhan-vat-moi';
+    S.body = {parts, pos}; S.keep = null; S.A0 = analyze(pos, {}); $('nm').value = P.packSlug(f.name.replace(/\.[^.]+$/, '')) || 'nhan-vat-moi';
     showStatic(); frame(new THREE.Box3().setFromObject(bodyG)); S.manual = {}; showDots();
     const m = S.A0.meta; say('✓ Đã nạp cơ thể: ' + (pos.length / 3) + ' đỉnh. Đoán: mặt quay ' + (m.fz > 0 ? '+Z' : '−Z') + ', đáy chậu ở ' + Math.round((m.crotch - m.y0) / m.H * 100) + '% chiều cao.\nBước tiếp: nhập đầu (hoặc bấm Tạo xương luôn).', 'ok');
   } catch (err) { say('Lỗi: ' + err.message, 'bad'); }
@@ -169,6 +174,7 @@ vp.addEventListener('pointerdown', e => {      // bắt ở pha capture của kh
   if (!mk.visible || !S.body) return; setRay(e);
   const hit = ray.intersectObjects([...dots.values()].filter(d => d.visible), false)[0]; if (!hit) return;
   dragN = hit.object.userData.n; ctl.enabled = false; if (S.rig) restPose();
+  if ($('wv').checked && [...$('wb').options].some(o => o.value === dragN)) { $('wb').value = dragN; applyWV(); }
   const pl = $('dp').value, nrm = pl === 'xy' ? new THREE.Vector3(0, 0, 1) : pl === 'zy' ? new THREE.Vector3(1, 0, 0) : pl === 'xz' ? new THREE.Vector3(0, 1, 0) : cam.getWorldDirection(new THREE.Vector3());
   dragPl.setFromNormalAndCoplanarPoint(nrm, hit.object.position); say('Đang kéo: ' + dragN); e.stopPropagation();
 }, true);
@@ -208,11 +214,17 @@ async function doRig() {
       geo.setAttribute('skinIndex', new THREE.BufferAttribute(si, 4)); geo.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4));
       const m = new THREE.SkinnedMesh(geo, p.mat.clone()); m.name = 'Head_' + p.name; m.frustumCulled = false; meshes.push(m);
     });
+    if (S.keep) S.keep.forEach(p => {   // nhân vật nạp sẵn: giữ nguyên mesh đầu riêng, gắn cứng vào xương Head
+      const geo = p.geo.clone(), n = geo.attributes.position.count, si = new Uint16Array(n * 4), sw = new Float32Array(n * 4);
+      for (let i = 0; i < n; i++) { si[i * 4] = hi; sw[i * 4] = 1; }
+      geo.setAttribute('skinIndex', new THREE.BufferAttribute(si, 4)); geo.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4));
+      const m = new THREE.SkinnedMesh(geo, p.mat.clone()); m.name = p.name; m.frustumCulled = false; meshes.push(m);
+    });
     meshes.forEach(m => g.add(m)); g.updateMatrixWorld(true);
     const sk = new THREE.Skeleton(bones); meshes.forEach(m => m.bind(sk, new THREE.Matrix4()));
     stage.clear(); stage.add(g); const helper = new THREE.SkeletonHelper(g); helper.material.depthTest = false; helper.renderOrder = 9; helper.visible = $('sk').checked; stage.add(helper);
-    S.rig = {g, by, helper, A, bones, heads: meshes.slice(S.body.parts.length), bodyMeshes: meshes.slice(0, S.body.parts.length)}; S.A = A; pose(); $('dl').disabled = $('up').disabled = false;
-    say('✓ Xong (' + Math.round(performance.now() - t0) + ' ms): ' + ORDER.length + ' xương Mixamo, ' + meshes.length + ' mesh' + (S.head ? ' (đầu gắn cứng vào xương Head)' : ' (chưa có đầu)') + '.\nKéo “Thử dáng” để kiểm tra; lệch thì chỉnh Đáy chậu/Vai/Khuỷu rồi thả thanh trượt để tạo lại.', 'ok');
+    S.rig = {g, by, helper, A, bones, heads: meshes.slice(S.body.parts.length), bodyMeshes: meshes.slice(0, S.body.parts.length), all: meshes}; S.A = A; pose(); fillWb(ORDER); applyWV(); $('dl').disabled = $('up').disabled = false;
+    say('✓ Xong (' + Math.round(performance.now() - t0) + ' ms): ' + ORDER.length + ' xương Mixamo, ' + meshes.length + ' mesh' + (S.head || S.keep ? ' (đầu gắn cứng vào xương Head)' : ' (chưa có đầu)') + '.\nKéo “Thử dáng” để kiểm tra; lệch thì chỉnh Đáy chậu/Vai/Khuỷu rồi thả thanh trượt để tạo lại.', 'ok');
   } catch (err) { console.error(err); say('Lỗi tạo xương: ' + err.message, 'bad'); } finally { $('go').disabled = false; }
 }
 $('go').onclick = doRig; $('sk').onchange = () => { if (S.rig) S.rig.helper.visible = $('sk').checked; };
@@ -289,4 +301,48 @@ $('up').onclick = async () => {
     say('✓ Đã lưu lên GitHub: ' + done.join(' + ') + '. Mở ở Custom / Studio / Motion Lab là thấy trong danh sách nhân vật.', 'ok');
   } catch (err) { console.error(err); say('Lỗi lưu: ' + err.message, 'bad'); } finally { $('up').disabled = false; }
 };
+
+/* ---------- hiện skin weight: tô màu đỉnh theo trọng số của 1 xương (hoặc xương trội nhất) ---------- */
+function fillWb(order) {
+  const cur = $('wb').value; $('wb').innerHTML = '<option value="*">Xương trội nhất mỗi đỉnh</option>' + order.map(n => '<option value="' + n + '">' + n + '</option>').join('');
+  if ([...$('wb').options].some(o => o.value === cur)) $('wb').value = cur;
+}
+const WVMAT = new THREE.MeshLambertMaterial({vertexColors: true}), _c = new THREE.Color();
+function weightColors(m, bi) {
+  const g = m.geometry, si = g.attributes.skinIndex, sw = g.attributes.skinWeight, n = si.count, col = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    if (bi < 0) { let k = 0, best = -1; for (let j = 0; j < 4; j++) if (sw.getComponent(i, j) > best) { best = sw.getComponent(i, j); k = si.getComponent(i, j); } _c.setHSL((k * .618) % 1, .75, .35 + .2 * Math.min(1, best)); }
+    else { let w = 0; for (let j = 0; j < 4; j++) if (si.getComponent(i, j) === bi) w += sw.getComponent(i, j); _c.setHSL((1 - Math.min(1, w)) * .66, 1, w > .001 ? .5 : .28); }
+    col[i * 3] = _c.r; col[i * 3 + 1] = _c.g; col[i * 3 + 2] = _c.b;
+  }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+}
+function applyWV() {
+  if (!S.rig) return; const on = $('wv').checked, v = $('wb').value, bi = v === '*' ? -1 : S.rig.bones.findIndex(b => b.name === 'mixamorig' + v);
+  for (const m of S.rig.all) {
+    if (!m.userData.m0) m.userData.m0 = m.material;
+    if (on) { weightColors(m, bi); m.material = WVMAT; } else m.material = m.userData.m0;
+  }
+}
+$('wv').onchange = $('wb').onchange = applyWV;
+
+/* ---------- mở nhân vật gốc có sẵn để chỉnh xương: ?model=<tên file trong characters/> ---------- */
+async function loadExisting(name) {
+  try {
+    say('Đang tải nhân vật ' + name + '…'); $('h1t').textContent = '1 · Đang chỉnh xương: ' + name;
+    const obj = await K.loadModelUrl('./characters/' + encodeURIComponent(name), name); obj.updateMatrixWorld(true);
+    const all = bake(obj), keep = all.filter(p => /^Head_/.test(p.name)), body = all.filter(p => !/^Head_/.test(p.name));
+    if (!body.length) throw Error('Nhân vật không có mesh thân.');
+    const names = new Set(boneOrder(true)), J = {};
+    obj.traverse(o => { if (!o.isBone) return; const nm = o.name.replace(/^mixamorig[:_]?/i, ''); if (names.has(nm) && !J[nm]) { const p = new THREE.Vector3().setFromMatrixPosition(o.matrixWorld); J[nm] = {x: p.x, y: p.y, z: p.z}; } });
+    const nj = Object.keys(J).length, hasFg = !!J.LeftHandIndex1;
+    S.body = {parts: body, pos: allPos(all)}; S.keep = keep.length ? keep : null; S.head = null; S.A0 = analyze(S.body.pos, {});
+    $('fg').checked = hasFg; S.manual = nj >= 15 ? J : {};
+    $('nm').value = P.packSlug(name.replace(/\.character\.json$/i, '').replace(/\.[^.]+$/, '')) || 'nhan-vat';
+    showStatic(); frame(new THREE.Box3().setFromObject(stage)); showDots(); $('go').disabled = false;
+    await doRig();
+    say('✓ Đã nạp ' + name + ': ' + body.length + ' mesh thân' + (keep.length ? ' + ' + keep.length + ' mesh đầu' : '') + ', ' + nj + ' xương' + (nj < 15 ? ' (không nhận ra bộ xương Mixamo → dùng xương tự đoán)' : ' (lấy vị trí xương hiện tại)') + '.\nKéo chấm xương để chỉnh, bật “Hiện skin weight” để kiểm tra.\n⚠ Skin weight cũ được thay bằng weight tự tính từ vị trí xương. Lưu với CÙNG tên sẽ ghi đè nhân vật này (mọi nhân vật Custom dùng nó sẽ đổi theo); đổi tên ở mục 4 nếu muốn lưu bản mới.', 'ok');
+  } catch (err) { console.error(err); say('Không mở được nhân vật: ' + err.message, 'bad'); }
+}
+{ const qm = new URLSearchParams(location.search).get('model'); if (qm) loadExisting(qm); }
 </script></body></html>
