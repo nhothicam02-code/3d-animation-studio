@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import * as S from './store.js?v=st1';
 import {PACK_RE, loadPackFromBuffer, fixMetalMaterials} from './character-pack.js';
 
 /* ============================================================
@@ -71,9 +72,18 @@ export async function parseModel(ext, buf, base = '') {
 export const parseFile = async file => parseModel(extOf(file.name), await file.arrayBuffer());
 
 /** Tải model từ URL; `name` (mặc định = url) quyết định định dạng. */
+/** Đường dẫn tương đối (./characters/x.fbx) hoặc link raw.githubusercontent → đường dẫn trong kho dữ liệu. */
+function storePathOf(url) {
+  let u = String(url).split('?')[0];
+  const m = u.match(/^https:\/\/raw\.githubusercontent\.com\/[^/]+\/[^/]+\/[^/]+\/(.+)$/);
+  if (m) u = m[1]; else if (u.startsWith('./')) u = u.slice(2); else return null;
+  try { return decodeURIComponent(u); } catch (e) { return null; }
+}
 export async function loadModelUrl(url, name) {
   const ext = extOf(name || url.split('?')[0]);
-  const r = await fetch(url);
+  let src = url;
+  if (S.isLocal()) { const sp = storePathOf(url); if (sp) { const b = await S.urlFor(sp).catch(() => null); if (b) src = b; } }
+  const r = await fetch(src);
   if (!r.ok) throw Error('Không tải được ' + (name || url) + ' (HTTP ' + r.status + ')');
   return parseModel(ext, await r.arrayBuffer(), url.slice(0, url.lastIndexOf('/') + 1));
 }

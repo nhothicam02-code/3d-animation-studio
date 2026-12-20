@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import * as S from './store.js?v=st1';
 
 /* ============================================================
    Gói nhân vật (character pack)
@@ -108,6 +109,9 @@ function repoRawBase() {
 }
 async function fetchFirst(rel, bases, as) {
   let last;
+  if (S.isLocal()) {   // kho thư mục / trình duyệt: ưu tiên file đã lưu
+    try { const b = await S.readBytes('characters/' + rel); if (b) return as === 'json' ? JSON.parse(new TextDecoder().decode(b)) : b; } catch (e) { last = e; }
+  }
   for (const b of bases) {
     try {
       const r = await fetch(b + rel.split('/').map(encodeURIComponent).join('/') + (b.startsWith('http') ? '' : '?v=' + Date.now()), {cache: 'no-store'});

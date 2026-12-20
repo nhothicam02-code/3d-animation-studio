@@ -4,6 +4,7 @@ import {norm} from './retarget.js';
 import {CHAR_EXTS, extRegex} from './model-loader.js';
 import {PACK_RE, bindSkinnedItem} from './character-pack.js';
 import {splitPair} from './pair-split.js';
+import * as S from './store.js?v=st1';
 import {syncPhysics, disposePhysics} from './cloth-physics.js?v=phys16';
 export {stepPhysics, snapPhysics, physInfo, resetPhysics, PHYS_DEFAULT, PHYS_STRAND_DEFAULT, physDefaults, resolveMode} from './cloth-physics.js?v=phys16';
 export {splitPair};
@@ -15,15 +16,15 @@ export const CHAR_RE = extRegex(CHAR_EXTS);
    ============================================================ */
 export const TOKEN_KEY = '3dis.github.token', REPO_KEY = '3dis.github.repo';
 export const DEFAULT_REPO = 'nhothicam02-code/3d-animation-studio';
-export const auth = () => ({
+const ghAuth = () => ({
   token: localStorage.getItem(TOKEN_KEY) || '',
   repo: localStorage.getItem(REPO_KEY) || DEFAULT_REPO
 });
 const encPath = p => p.split('/').map(encodeURIComponent).join('/');
 
 async function gh(path, {method = 'GET', body, raw = false} = {}) {
-  const {token, repo} = auth();
-  if (!token) throw Error('Chưa có GitHub token. Hãy nhập ở trang Cài đặt (index.html).');
+  const {token, repo} = ghAuth();
+  if (!token) throw Error('Chưa có GitHub token. Hãy nhập ở trang Cài đặt (index.html) hoặc chuyển sang kho Thư mục / Trình duyệt.');
   const res = await fetch('https://api.github.com/repos/' + repo + '/contents/' + encPath(path) + (method === 'GET' ? '?ref=main' : ''), {
     method, cache: 'no-store',
     headers: {
@@ -50,28 +51,28 @@ async function currentSha(path) {
   try { return (await gh(path)).sha; }
   catch (e) { if (/not found/i.test(e.message)) return undefined; throw e; }
 }
-export async function ghPutText(path, text, message) {
+async function _ghPutText(path, text, message) {
   const sha = await currentSha(path);
   return gh(path, {method: 'PUT', body: {message, content: textToB64(text), branch: 'main', ...(sha ? {sha} : {})}});
 }
-export async function ghPutBytes(path, bytes, message) {
+async function _ghPutBytes(path, bytes, message) {
   const sha = await currentSha(path);
   return gh(path, {method: 'PUT', body: {message, content: bytesToB64(bytes), branch: 'main', ...(sha ? {sha} : {})}});
 }
-export async function ghPutDataUrl(path, dataUrl, message) {
+async function _ghPutDataUrl(path, dataUrl, message) {
   const sha = await currentSha(path);
   return gh(path, {method: 'PUT', body: {message, content: dataUrl.split(',')[1], branch: 'main', ...(sha ? {sha} : {})}});
 }
 /** Xóa một file trên GitHub. File không tồn tại → bỏ qua (trả false) nên bấm xóa lại để tiếp tục là an toàn. */
-export async function ghDelete(path, message) {
+async function _ghDelete(path, message) {
   const sha = await currentSha(path);
   if (!sha) return false;
   await gh(path, {method: 'DELETE', body: {message: message || 'Delete ' + path, sha, branch: 'main'}});
   return true;
 }
 /** Liệt kê thư mục (không đệ quy) — dùng được cả khi chưa có token (repo public). */
-export async function listDir(dir) {
-  const {repo, token} = auth();
+async function _ghListDir(dir) {
+  const {repo, token} = ghAuth();
   try {
     const r = await fetch('https://api.github.com/repos/' + repo + '/contents/' + encPath(dir) + '?ref=main', {cache: 'no-store', headers: token ? {Authorization: 'Bearer ' + token} : undefined});
     if (r.ok) { const a = await r.json(); return Array.isArray(a) ? a : []; }
@@ -79,29 +80,29 @@ export async function listDir(dir) {
   return [];
 }
 /** Mọi file bên trong một thư mục (đệ quy). */
-export async function ghListTree(dir) {
+async function _ghListTree(dir) {
   let list;
   try { list = await gh(dir); } catch (e) { if (/not found/i.test(e.message)) return []; throw e; }
   if (!Array.isArray(list)) return [];
   const out = [];
-  for (const x of list) { if (x.type === 'dir') out.push(...await ghListTree(x.path)); else if (x.type === 'file') out.push(x.path); }
+  for (const x of list) { if (x.type === 'dir') out.push(...await _ghListTree(x.path)); else if (x.type === 'file') out.push(x.path); }
   return out;
 }
 /** GitHub không có “xóa thư mục”: xóa lần lượt từng file trong thư mục. */
-export async function ghDeleteTree(dir, message, onProgress) {
-  const files = await ghListTree(dir); let n = 0;
-  for (const p of files) { if (onProgress) onProgress(++n, files.length, p); await ghDelete(p, message); }
+async function _ghDeleteTree(dir, message, onProgress) {
+  const files = await _ghListTree(dir); let n = 0;
+  for (const p of files) { if (onProgress) onProgress(++n, files.length, p); await _ghDelete(p, message); }
   return files.length;
 }
 /** Xóa danh sách file (bỏ đường dẫn rỗng / trùng). */
-export async function ghDeleteMany(paths, message, onProgress) {
+async function _ghDeleteMany(paths, message, onProgress) {
   const list = [...new Set(paths.filter(Boolean))]; let n = 0;
-  for (const p of list) { if (onProgress) onProgress(++n, list.length, p); await ghDelete(p, message); }
+  for (const p of list) { if (onProgress) onProgress(++n, list.length, p); await _ghDelete(p, message); }
   return list.length;
 }
 /** Đọc JSON mới nhất: ưu tiên API (khi có token, không bị cache), sau đó raw.githubusercontent, cuối cùng file tương đối. */
-export async function readJSON(path, fallback = null) {
-  const {token, repo} = auth();
+async function _ghReadJSON(path, fallback = null) {
+  const {token, repo} = ghAuth();
   if (token) {
     try { const r = await gh(path, {raw: true}); return await r.json(); } catch (e) { /* thử nguồn khác */ }
   }
@@ -110,30 +111,86 @@ export async function readJSON(path, fallback = null) {
   }
   return fallback;
 }
-export async function listModels() {
-  const {repo} = auth();
+async function _ghListModels() {
+  const {repo} = ghAuth();
   try {
-    const {token} = auth();
+    const {token} = ghAuth();
     const r = await fetch('https://api.github.com/repos/' + repo + '/contents/characters?ref=main', token ? {headers: {Authorization: 'Bearer ' + token}} : undefined);
     if (r.ok) return (await r.json()).filter(x => x.type === 'file' && (CHAR_RE.test(x.name) || PACK_RE.test(x.name))).map(x => x.name);
   } catch (e) { /* dùng manifest */ }
-  const m = await readJSON('library/manifest.json', {characters: {}});
+  const m = await _ghReadJSON('library/manifest.json', {characters: {}});
   return Object.keys(m.characters || {});
 }
-export const repoRaw = path => 'https://raw.githubusercontent.com/' + auth().repo + '/main/' + encPath(path);
+const _ghRepoRaw = path => 'https://raw.githubusercontent.com/' + ghAuth().repo + '/main/' + encPath(path);
 /** Gán src cho img/video/audio: thử file tương đối (GitHub Pages) → raw.githubusercontent → gọi fail(). */
-export function setSrc(el, path, fail) {
+function _ghSetSrc(el, path, fail) {
   let step = 0;
-  el.onerror = () => { if (step++ === 0) el.src = repoRaw(path); else { el.onerror = null; if (fail) fail(); } };
+  el.onerror = () => { if (step++ === 0) el.src = _ghRepoRaw(path); else { el.onerror = null; if (fail) fail(); } };
   el.src = './' + encPath(path);
 }
 /** Tải byte của một file trong repo (tương đối → raw → API có token). */
-export async function fetchRepoBytes(path) {
-  for (const u of ['./' + encPath(path), repoRaw(path)]) {
+async function _ghFetchBytes(path) {
+  for (const u of ['./' + encPath(path), _ghRepoRaw(path)]) {
     try { const r = await fetch(u + '?v=' + Date.now(), {cache: 'no-store'}); if (r.ok) return await r.arrayBuffer(); } catch (e) { /* thử nguồn khác */ }
   }
-  if (auth().token) { const r = await gh(path, {raw: true}); return await r.arrayBuffer(); }
+  if (ghAuth().token) { const r = await gh(path, {raw: true}); return await r.arrayBuffer(); }
   throw Error('Không tải được ' + path + ' (GitHub Pages có thể chưa cập nhật, hãy thử lại sau ít phút)');
+}
+/* ============================================================
+   Điều phối kho dữ liệu: 'folder' | 'browser' (js/store.js) hoặc 'github' (các hàm _gh… ở trên).
+   Tên export giữ nguyên nên các trang không phải sửa gì.
+   ============================================================ */
+export const storeMode = S.mode;
+export const GH = () => S.mode() === 'github';
+/** Ở chế độ thư mục/trình duyệt trả token giả 'local' để các chỗ kiểm tra “đã có token chưa” vẫn cho qua. */
+export const auth = () => GH() ? ghAuth() : {token: 'local', repo: ghAuth().repo, local: true};
+export const ghPutText = (path, text, message) => GH() ? _ghPutText(path, text, message) : S.writeText(path, text);
+export const ghPutBytes = (path, bytes, message) => GH() ? _ghPutBytes(path, bytes, message) : S.writeBytes(path, bytes);
+export const ghPutDataUrl = (path, dataUrl, message) => GH() ? _ghPutDataUrl(path, dataUrl, message) : S.writeDataUrl(path, dataUrl);
+export const ghDelete = (path, message) => GH() ? _ghDelete(path, message) : S.remove(path);
+export const listDir = dir => GH() ? _ghListDir(dir) : S.list(dir).catch(() => []);
+export const ghListTree = dir => GH() ? _ghListTree(dir) : S.listTree(dir);
+export async function ghDeleteTree(dir, message, onProgress) {
+  if (GH()) return _ghDeleteTree(dir, message, onProgress);
+  const files = await S.listTree(dir); let n = 0;
+  for (const p of files) { if (onProgress) onProgress(++n, files.length, p); await S.remove(p); }
+  return files.length;
+}
+export async function ghDeleteMany(paths, message, onProgress) {
+  if (GH()) return _ghDeleteMany(paths, message, onProgress);
+  const list = [...new Set(paths.filter(Boolean))]; let n = 0;
+  for (const p of list) { if (onProgress) onProgress(++n, list.length, p); await S.remove(p); }
+  return list.length;
+}
+/** Đọc JSON: kho → file tương đối cạnh trang (khi chạy từ máy chủ tĩnh) → mặc định. */
+export async function readJSON(path, fallback = null) {
+  if (GH()) return _ghReadJSON(path, fallback);
+  const v = await S.readJSON(path, undefined); if (v !== undefined) return v;
+  try { const r = await fetch('./' + encPath(path) + '?v=' + Date.now(), {cache: 'no-store'}); if (r.ok) return await r.json(); } catch (e) { /* tiếp */ }
+  return fallback;
+}
+export async function listModels() {
+  if (GH()) return _ghListModels();
+  const names = (await S.list('characters').catch(() => [])).filter(x => x.type === 'file' && (CHAR_RE.test(x.name) || PACK_RE.test(x.name))).map(x => x.name);
+  if (names.length) return names;
+  const m = await readJSON('library/manifest.json', {characters: {}});
+  return Object.keys(m.characters || {});
+}
+/** URL dùng được ngay cho <img>/loader: blob từ kho, hoặc đường dẫn tương đối. (Ở chế độ GitHub: link raw.) */
+export async function urlFor(path) {
+  if (GH()) return _ghRepoRaw(path);
+  return (await S.urlFor(path)) || './' + encPath(path);
+}
+export const repoRaw = path => GH() ? _ghRepoRaw(path) : './' + encPath(path);
+export function setSrc(el, path, fail) {
+  if (GH()) return _ghSetSrc(el, path, fail);
+  urlFor(path).then(u => { el.onerror = () => { el.onerror = null; if (fail) fail(); }; el.src = u; });
+}
+export async function fetchRepoBytes(path) {
+  if (GH()) return _ghFetchBytes(path);
+  const b = await S.readBytes(path); if (b) return b;
+  try { const r = await fetch('./' + encPath(path) + '?v=' + Date.now(), {cache: 'no-store'}); if (r.ok) return await r.arrayBuffer(); } catch (e) { /* báo lỗi bên dưới */ }
+  throw Error('Không tìm thấy ' + path + ' trong kho dữ liệu hiện tại.');
 }
 export const slug = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'item';
 
