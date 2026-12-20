@@ -541,3 +541,19 @@ Mở từ Kho tài nguyên / Skin & biểu cảm / Custom. Mục tiêu: có mộ
 - Kiểm thử phần toán: `node tests/head-uv.test.mjs`.
 
 File thay đổi: texture-dau.html (MỚI), js/head-uv.js (MỚI), tests/head-uv.test.mjs (MỚI), library.html, skins.html, custom.html (thêm link).
+
+---
+
+# Clip hiện trường: IK, xoay mượt, thu phóng, chọn chấm theo màn hình
+
+Ba nút ✥ ⟳ ⤢ (góc phải khung cảnh, phím G / R / S) giờ điều khiển gizmo xương khi đang tạo clip hiện trường:
+
+- **✥ IK**: kéo mũi tên (một trục của nhân vật) hoặc chấm trắng (tự do trên mặt phẳng hướng về camera). Bàn tay, bàn chân, đầu, cổ, ngực, khuỷu, gối: điểm đó đi tới chỗ kéo, các khớp phía trên tự gập theo (js/ik-kit.js, giảm bình phương tối thiểu có giảm chấn). Chọn **Hông**: dời cả người (dịch chuyển gốc x / z / nhấc lên). Ngoài tầm với thì tay / chân duỗi thẳng về phía đích và thanh trên cùng báo “ngoài tầm với”.
+- **⟳ Xoay**: góc kéo được cộng dồn từng bước nhỏ (tối đa 12° mỗi sự kiện), vòng nhìn nghiêng thì kéo theo tiếp tuyến của vòng. Giải khớp luôn xuất phát từ nghiệm trước và ưu tiên nghiệm đổi ít nhất (js/action-kit.js `solveJoint`), nên tay / chân buông thẳng không còn nhảy az / twist.
+- **⤢ Thu phóng**: nhân biên độ của xương đang chọn (độ lệch so với dáng mặc định). Kéo ô vuông ra xa thì mạnh hơn, kéo vào gần thì nhẹ hơn.
+- **Tinh** (trên thanh công cụ): kéo chậm khoảng 3 lần cho cả ba công cụ.
+- **Chọn chấm xương**: lấy chấm gần ngón tay nhất trên màn hình (bán kính 16 px bằng chuột, 30 px khi chạm) thay cho tia 3D.
+
+Kiểm thử không cần trình duyệt: `node tests/ik-kit.test.mjs`, `node tests/gizmo-solve.test.mjs`.
+File thay đổi: js/ik-kit.js (MỚI), js/action-kit.js (đổi `?v=ak8`), js/clip-maker.js (đổi `?v=cm14`), studio.html, index.html (chỉ đổi số phiên bản), tests/ik-kit.test.mjs (MỚI), tests/gizmo-solve.test.mjs.
+
