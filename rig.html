@@ -49,6 +49,8 @@ button.pri{background:var(--ac);border-color:var(--ac);color:#12101f;font-weight
 <label style="grid-template-columns:96px 1fr">Kiểu lưu<select id="vr"><option value="both">Cả hai (có đầu + không đầu)</option><option value="head">Chỉ có đầu</option><option value="nohead">Chỉ không đầu</option></select></label>
 <label class="c"><input type="checkbox" id="hd" checked> Lưu thêm <b>đầu riêng</b> thành đồ danh mục “Đầu” (để đổi skin / biểu cảm ở Custom)</label>
 <button id="dl" disabled>⬇ Tải GLB</button><button id="up" class="pri" disabled>☁ Lưu vào thư viện nhân vật</button>
+<div id="bkBox" hidden style="margin-top:8px;border-top:1px solid var(--line,#333);padding-top:8px"><div style="color:var(--mu);font-size:12px;line-height:1.5;margin-bottom:6px">🎬 Bạn đang chỉnh xương từ trang tạo clip. Lưu <b>cùng tên</b> “<span id="bkNm"></span>” sẽ ghi đè nhân vật gốc (mọi nhân vật Custom dùng nó cũng đổi theo). Skin weight cũ được thay bằng weight tự tính. Clip không bị hỏng vì clip lưu theo góc xoay của từng xương.</div>
+<button id="upBack" class="pri" disabled>💾 Lưu &amp; quay lại clip</button> <button id="bkOnly">↩ Quay lại clip (không lưu)</button></div>
 <div id="st">Bắt đầu bằng việc chọn file cơ thể T-pose.</div>
 </aside></main>
 <script type="module">
@@ -281,7 +283,7 @@ $('up').onclick = async () => {
   try {
     restPose(); $('up').disabled = true; const done = [];
     for (const [suf, hide] of variants()) await withVariant(suf, hide, async nm => {
-      const mname = nm + '.character.json', pack = await P.splitCharacter(S.rig.g, {name: nm, source: 'rig.html', onProgress: say});
+      const mname = nm + '.character.json'; if (!S.firstM) S.firstM = mname; const pack = await P.splitCharacter(S.rig.g, {name: nm, source: 'rig.html', onProgress: say});
       let n = 0; for (const f of pack.files) { say('[' + nm + '] đang tải ' + (++n) + '/' + pack.files.length + ': ' + f.path.split('/').pop()); await K.ghPutBytes('characters/' + f.path, f.bytes, 'Add character part ' + f.path); }
       say('[' + nm + '] đang lưu xương & danh sách mesh…'); await K.ghPutText('characters/' + mname, JSON.stringify(pack.manifest, null, 1), 'Add character ' + mname);
       renderer.render(scene, cam); const tp = 'library/thumbnails/characters/' + K.slug(nm) + '.jpg';
@@ -303,8 +305,22 @@ $('up').onclick = async () => {
       done.push(name + ' (đồ danh mục Đầu)');
     });
     say('✓ Đã lưu lên GitHub: ' + done.join(' + ') + '. Mở ở Custom / Studio / Motion Lab là thấy trong danh sách nhân vật.', 'ok');
-  } catch (err) { console.error(err); say('Lỗi lưu: ' + err.message, 'bad'); } finally { $('up').disabled = false; }
+    if (BACK && RETURN_AFTER) { say('✓ Đã lưu — đang quay lại trang clip…', 'ok'); const u = new URL(BACK, location.href); u.searchParams.set('v', Date.now()); u.searchParams.set('rigsaved', S.firstM || ''); setTimeout(() => { location.href = u.href; }, 600); return; }
+  } catch (err) { console.error(err); say('Lỗi lưu: ' + err.message, 'bad'); } finally { $('up').disabled = false; RETURN_AFTER = false; S.firstM = null; }
 };
+/* ---------- quay lại trang tạo clip (index.html?cm=rig) sau khi chỉnh xương ---------- */
+const BACK = new URLSearchParams(location.search).get('back') || ''; let RETURN_AFTER = false;
+if (BACK) {
+  $('bkBox').hidden = false; $('bkNm').textContent = new URLSearchParams(location.search).get('model') || '';
+  const sync = () => { $('upBack').disabled = $('up').disabled; };
+  new MutationObserver(sync).observe($('up'), {attributes: true, attributeFilter: ['disabled']}); sync();
+  $('upBack').onclick = () => {
+    const orig = (new URLSearchParams(location.search).get('model') || '').replace(/\.character\.json$/i, '');
+    if ($('nm').value.trim() !== orig && !confirm('Tên lưu “' + $('nm').value + '” khác nhân vật gốc “' + orig + '”. Sẽ tạo nhân vật mới và clip dùng nhân vật mới này. Tiếp tục?')) return;
+    RETURN_AFTER = true; $('up').click();
+  };
+  $('bkOnly').onclick = () => { if (confirm('Quay lại clip mà không lưu chỉnh sửa xương?')) location.href = BACK; };
+}
 
 /* ---------- hiện skin weight: tô màu đỉnh theo trọng số của 1 xương (hoặc xương trội nhất) ---------- */
 function fillWb(order) {

@@ -203,8 +203,8 @@ $('saveClip').onclick=async()=>{
 async function showAnimationDetail(id){const a=manifest.animations.find(x=>x.id===id);if(!a)return;$('detailTitle').textContent=a.name;$('detailBody').innerHTML='<div class="row"><img data-th="'+esc(String(a.thumbnailPath||a.thumbnail||'').replace(/^\.\//,''))+'" style="width:190px;height:130px;object-fit:cover;border-radius:10px;background:#292b37"><div><b>'+esc(a.category)+'</b><div class="meta">'+Number(a.duration).toFixed(2)+'s · '+(a.loop?'Loop':'One-shot')+' · '+a.tracks+' tracks</div><div class="meta">Nguồn: '+esc(a.source)+'</div></div></div><div class="status">Clip được lưu thành Three.js AnimationClip JSON. Có thể thử retarget sang model khác; track không tìm được xương tương ứng sẽ được bỏ qua.</div><div class="field"><label>Chọn nhân vật để áp dụng thử</label><select id="applyModelSelect">'+models.map(m=>'<option value="'+esc(m.name)+'">'+esc(m.name)+'</option>').join('')+'</select></div><div class="row"><button data-edit-animation="'+esc(a.id)+'">✏️ Sửa clip</button><button id="downloadClip">Tải JSON</button><button class="primary" id="applyClip">▶ Áp dụng lên nhân vật</button></div>';openModal('detailModal');$('detailBody').querySelectorAll('img[data-th]').forEach(i=>{if(i.dataset.th)K.setSrc(i,i.dataset.th,()=>i.remove());i.removeAttribute('data-th')});$('downloadClip').onclick=async()=>{const r=await fetch('https://raw.githubusercontent.com/'+repo+'/main/'+a.dataPath);if(!r.ok)return;const blob=await r.blob(),url=URL.createObjectURL(blob),el=document.createElement('a');el.href=url;el.download=slug(a.name)+'.json';el.click();URL.revokeObjectURL(url)};$('applyClip').onclick=()=>{location.href='./apply.html?model='+encodeURIComponent($('applyModelSelect').value)+'&clip='+encodeURIComponent(a.id)}}
 async function deleteAnimation(id){const a=manifest.animations.find(x=>x.id===id);if(!a)return;if(!token){alert('Cần GitHub token (⚙ Cài đặt) để xóa file trên GitHub.');return}if(!confirm('Xóa VĨNH VIỄN clip “'+a.name+'”?\n\nFile JSON và thumbnail trên GitHub sẽ bị xóa (vẫn khôi phục được từ lịch sử commit).'))return;try{const th=a.thumbnailPath||String(a.thumbnail||'').replace(/^\.\//,'');if(a.dataPath)await K.ghDelete(a.dataPath,'Delete animation '+a.name);if(th)await K.ghDelete(th,'Delete animation thumbnail '+a.name);manifest.animations=manifest.animations.filter(x=>x.id!==id);await saveText('library/manifest.json',JSON.stringify(manifest,null,2),'Remove animation from library');draw()}catch(e){alert('Chưa xóa xong: '+e.message+' — bấm Xóa lại để tiếp tục.')}}
 async function autoCharacterThumbs(){let dirty=false;for(const m of models){let entry=manifest.characters[m.name]||{};if(entry.thumbnail&&!entry.thumbnail.startsWith('data:'))continue;const key='3dis.character.thumb.'+slug(m.name);let data=entry.thumbnail&&entry.thumbnail.startsWith('data:')?entry.thumbnail:localStorage.getItem(key);if(!data){try{const obj=await M.loadModelUrl(m.url,m.name);const sc=new THREE.Scene();sc.background=new THREE.Color(0x242633);sc.add(new THREE.HemisphereLight(0xffffff,0x777080,2));const light=new THREE.DirectionalLight(0xffffff,2);light.position.set(3,5,5);sc.add(light);sc.add(obj);const box=new THREE.Box3().setFromObject(obj),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());obj.position.sub(center);const cam=new THREE.PerspectiveCamera(35,256/180,.01,1000);cam.position.set(0,Math.max(size.y*.08,.1),Math.max(size.length()*1.9,2));cam.lookAt(0,0,0);const rr=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});rr.setSize(256,180);rr.outputColorSpace=THREE.SRGBColorSpace;rr.render(sc,cam);data=rr.domElement.toDataURL('image/png');rr.dispose()}catch(err){console.warn('Không tạo được thumbnail cho '+m.name,err);continue}}if(token){try{const path='library/thumbnails/characters/'+slug(m.name)+'.png';await saveDataUrl(path,data,'Auto-generate character thumbnail');manifest.characters[m.name]={...entry,model:m.name,thumbnail:'./'+path,updatedAt:new Date().toISOString()};dirty=true}catch(err){localStorage.setItem(key,data);manifest.characters[m.name]={...entry,model:m.name,thumbnail:data};dirty=true}}else{localStorage.setItem(key,data);manifest.characters[m.name]={...entry,model:m.name,thumbnail:data};dirty=true}draw()}if(dirty&&token){try{await saveText('library/manifest.json',JSON.stringify(manifest,null,2),'Save generated character thumbnails')}catch(err){console.warn('Chưa lưu được metadata thumbnail',err)}}}
-const CMQ=new URLSearchParams(location.search).get('cm')==='studio';let CMGO=false;
-const cmStartFromStudio=()=>{if(!CMQ||CMGO)return;CMGO=true;cmFromStudio().catch(e=>{alert('Không mở được trang tạo clip: '+e.message);const o=document.getElementById('cmLoad');if(o)o.remove()})};
+const CMQP=new URLSearchParams(location.search).get('cm'),CMQ=CMQP==='studio'||CMQP==='rig',CMRIG=CMQP==='rig';let CMGO=false;
+const cmStartFromStudio=()=>{if(!CMQ||CMGO)return;CMGO=true;(CMRIG?cmFromRig():cmFromStudio()).catch(e=>{alert('Không mở được trang tạo clip: '+e.message);const o=document.getElementById('cmLoad');if(o)o.remove()})};
 async function init(){await loadModels();await loadCustoms();cmStartFromStudio();await loadManifest();await autoCharacterThumbs();draw();if(!K.GH())$('gitState').textContent=K.storeMode()==='folder'?'Kho: thư mục':'Kho: trình duyệt';else if(token){try{const r=await fetch('https://api.github.com/repos/'+repo,{headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error();$('gitState').textContent='GitHub kết nối';}catch(e){$('gitState').textContent='Token cần kiểm tra'}}}
 
 /* ---------- ✋ Tạo clip thủ công (js/clip-maker.js): khung 3D riêng + trình chỉnh xương / timeline; lưu bằng cùng đường lưu clip lên GitHub ---------- */
@@ -238,9 +238,10 @@ async function cmDressCustom(o,c){
   if(!K.mountPiece(g,p,rig))warn.push((g.name||'đồ')+' › '+(p.label||p.part))}
  if(!BS.isShapeEmpty(doc.body||{})||groups.some(g=>g.followBody||(g.shape&&!BS.isShapeEmpty(g.shape)))){try{BS.applyBodyShape(o,rig,doc.body||{})}catch(e){warn.push('co giãn đồ theo cơ thể')}}
  return{root,warn}}
+let CMOVR={},CMBUSTV='';const CMBUST=()=>CMBUSTV?'?v='+CMBUSTV:'';   // sau khi chỉnh xương: né cache trình duyệt
 async function cmLoadChar(sel){
- if(sel.kind!=='custom'){const o=await M.loadModelUrl('./characters/'+encodeURIComponent(sel.m.name),sel.m.name);return{o,root:o,warn:[]}}
- const base=sel.c.base,url='./characters/'+encodeURIComponent(base);let o=await M.loadModelUrl(url,base);
+ if(sel.kind!=='custom'){const bn=CMOVR[sel.m.name]||sel.m.name,o=await M.loadModelUrl('./characters/'+encodeURIComponent(bn)+CMBUST(),bn);return{o,root:o,warn:[]}}
+ const base0=sel.c.base,base=CMOVR[base0]||base0,url='./characters/'+encodeURIComponent(base)+CMBUST();let o=await M.loadModelUrl(url,base);
  try{const d=await cmDressCustom(o,sel.c);return{o,root:d.root,warn:d.warn}}
  catch(e){console.warn('[clip-maker] không dựng được đồ Custom, dùng model gốc:',e);o=await M.loadModelUrl(url,base);return{o,root:o,warn:['không dựng được đồ ('+e.message+') — đang hiện model gốc']}}}
 async function cmMountStage(sel){
@@ -255,7 +256,7 @@ async function cmMountStage(sel){
  const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,0,0);controls.enableDamping=true;
  Object.assign(CMV,{obj,root,renderer,scene,camera,controls,mixer:new THREE.AnimationMixer(obj),action:null,t:0,playing:false});
  CMV.ro=new ResizeObserver(()=>{const w=Math.max(stage.clientWidth,1),h=Math.max(stage.clientHeight,1);renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()});CMV.ro.observe(stage);
- CMV.clock.start();lvInit();cmLoop()}
+ CMV.clock.start();lvInit();cmRigBtn();cmLoop()}
 /** Dựng lại clip từ def: AK.buildClip (tên xương Mixamo) → retarget lên nhân vật đang xem. */
 function cmRebuild(){if(!CMV.obj||!CMV.def)return;
  try{const json=AK.buildClip(CMV.def);CMV.mixer.stopAllAction();CMV.obj.traverse(o=>{if(o.isSkinnedMesh&&o.skeleton)o.skeleton.pose()});CMV.obj.updateMatrixWorld(true);
@@ -428,6 +429,38 @@ async function cmEdit(id){
  try{await cmMountStage(sel)}catch(e){CMV.open=false;cmDispose();$('cmOv').classList.remove('open');return alert('Không tải được nhân vật: '+e.message)}
  $('cmStageTag').textContent=sel.name+' · đang sửa “'+a.name+'” · kéo chuột để xoay camera';
  CMX.open(def,{cat:a.category,edit:true})}
+/* ---------- 🦴 Chỉnh xương nhân vật đang xem (rig.html) rồi quay lại đúng clip này ---------- */
+function cmRigBtn(){let b=document.getElementById('cmRigBtn');if(b)return b;
+ b=document.createElement('button');b.id='cmRigBtn';b.textContent='🦴 Chỉnh xương nhân vật này';b.title='Sang trang chỉnh xương / skin weight, chỉnh xong quay lại đúng clip này';
+ b.style.cssText='position:absolute;right:8px;top:8px;z-index:3;padding:6px 10px;border-radius:8px;border:1px solid #fff4;background:#11131bee;color:#fff;font:600 12px system-ui;cursor:pointer';
+ b.onclick=cmGoRig;$('cmStage').appendChild(b);return b}
+function cmGoRig(){
+ const sel=cmItems().find(x=>x.key===CMSEL)||cmSelected();if(!sel)return alert('Chưa xác định nhân vật.');
+ const model=sel.kind==='custom'?sel.c.base:sel.m.name,mm=CMOVR[model]||model;
+ if(!confirm('Sang trang chỉnh xương cho “'+mm+'”?\nClip đang làm sẽ được giữ lại và mở lại khi bạn quay về.\n⚠ Lưu cùng tên sẽ ghi đè nhân vật gốc (mọi Custom dùng nó cũng đổi).'))return;
+ let def=null;try{def=CMX.build().def}catch(e){if(!confirm('Clip hiện chưa hợp lệ ('+e.message+'). Vẫn sang chỉnh xương (bỏ phần clip đang làm)?'))return}
+ const pa=CMV.pid&&manifest&&manifest.animations?manifest.animations.find(x=>x.id===CMV.pid):null;
+ try{localStorage.setItem('cm.rig.out',JSON.stringify({v:1,charKey:CMSEL,charName:CMV.charName,pid:CMV.pid,cat:pa&&pa.category,def,bone:CMX.bone(),ovr:CMOVR,HO,at:Date.now()}))}
+ catch(e){return alert('Không lưu được trạng thái clip (trình duyệt chặn lưu trữ): '+e.message)}
+ location.href='./rig.html?model='+encodeURIComponent(mm)+'&back='+encodeURIComponent('index.html?cm=rig')}
+async function cmFromRig(){
+ const _ld=()=>{const e=document.getElementById('cmLoad');if(e)e.remove()};
+ let o=null;try{o=JSON.parse(localStorage.getItem('cm.rig.out')||'null')}catch{}
+ if(!o){_ld();return alert('Không tìm thấy trạng thái clip trước khi chỉnh xương. Mở lại “Tạo clip thủ công”.')}
+ const q=new URLSearchParams(location.search),saved=q.get('rigsaved');CMBUSTV=q.get('v')||String(Date.now());CMOVR=o.ovr||{};
+ fillCmChars();const all=cmItems(),sel=all.find(x=>x.key===o.charKey)||all.find(x=>x.name===o.charName)||all.find(x=>x.kind==='base'&&x.m.name===o.charName);
+ if(!sel){_ld();return alert('Không tìm thấy nhân vật “'+(o.charName||'')+'” trong thư viện.')}
+ const orig=sel.kind==='custom'?sel.c.base:sel.m.name,cur=CMOVR[orig]||orig;
+ if(saved&&saved!==cur){CMOVR[orig]=saved}   // đã lưu dưới tên mới → dùng bản mới cho phiên này
+ if(o.HO&&o.HO.back){HO=o.HO;CMCTX.noProject=false;CMCTX.projLabel=()=>'↩ Xong — đưa vào Studio & timeline'}
+ CMSEL=sel.key;const name=sel.kind==='base'?sel.m.name:sel.name;
+ closeModal('importModal');CMV.pid=o.pid||'';CMV.charName=name;CMV.open=true;$('cmOv').classList.add('open');$('cmStageTag').textContent='Đang tải lại '+sel.name+'…';
+ await new Promise(r=>requestAnimationFrame(r));
+ try{await cmMountStage(sel)}catch(e){CMV.open=false;cmDispose();$('cmOv').classList.remove('open');_ld();return alert('Không tải được nhân vật sau khi chỉnh xương: '+e.message)}
+ $('cmStageTag').textContent=sel.name+' · ✓ đã nạp lại xương mới · kéo chuột để xoay camera'+(CMV.warn&&CMV.warn.length?' · ⚠ thiếu: '+CMV.warn.join(', '):'');
+ CMX.open(o.def||undefined,o.def?{cat:o.cat,edit:true}:{});if(o.bone){try{CMX.select(o.bone)}catch{}}
+ try{localStorage.removeItem('cm.rig.out')}catch{}
+ _ld()}
 /* ---------- ↩ Làm clip cho Studio: Studio chuyển sang đây (?cm=studio), mở sẵn khung lớn với đúng nhân vật; bấm “Xong” → ghi kết quả rồi quay lại Studio ---------- */
 const cmBackToStudio=()=>{try{localStorage.removeItem('studio.cm.out')}catch{}location.href=HO.back};
 function cmToStudio(def){
