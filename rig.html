@@ -36,7 +36,10 @@ button.pri{background:var(--ac);border-color:var(--ac);color:#12101f;font-weight
 <label style="grid-template-columns:96px 1fr">Mặt phẳng kéo<select id="dp"><option value="cam">Theo màn hình</option><option value="xy">Mặt trước (X-Y)</option><option value="zy">Mặt bên (Z-Y)</option><option value="xz">Mặt ngang (X-Z)</option></select></label>
 <button id="dreset">Đặt lại điểm xương</button>
 <button class="pri" id="go">🦴 Tạo xương &amp; skin</button><label class="c"><input type="checkbox" id="sk" checked> Hiện xương</label>
-<h3>Thử dáng (kiểm tra skin)</h3><div id="psl"></div><button id="preset">Về T-pose</button>
+<h3>Thử dáng (kiểm tra skin)</h3>
+<label class="c"><input type="checkbox" id="ik"> Kéo tay / chân bằng <b>IK</b> (chấm xanh lá ở cổ tay, cổ chân)</label>
+<div style="color:var(--mu);font-size:12px;line-height:1.5;margin:2px 0 6px">Bật IK rồi kéo chấm xanh: cả tay/chân tự gập khuỷu, đầu gối theo. Dùng “Đối xứng” ở trên để kéo cả hai bên. Thanh trượt bên dưới sẽ đặt lại dáng.</div>
+<div id="psl"></div><button id="preset">Về T-pose</button>
 <h3>Skin weight</h3>
 <label class="c"><input type="checkbox" id="wv"> Hiện skin weight (xanh = 0 → đỏ = 1)</label>
 <label style="grid-template-columns:96px 1fr">Xương<select id="wb"><option value="*">Xương trội nhất mỗi đỉnh</option></select></label>
@@ -159,7 +162,7 @@ function showDots(A = computeJ()) {
     d.scale.setScalar(isFg(n) ? r * .45 : r); d.position.set(p.x, p.y, p.z);
   }
   for (const [n, d] of dots) d.visible = n in A.J && (!isFg(n) || $('fd').checked);
-  updLines(); mk.visible = $('dt').checked;
+  updLines(); mk.visible = $('dt').checked && !$('ik').checked;
 }
 function updLines() {
   const J = S.A.J, pts = [];
@@ -185,7 +188,7 @@ addEventListener('pointermove', e => {
 });
 addEventListener('pointerup', () => { if (!dragN) return; dragN = null; ctl.enabled = true; S.rig ? doRig() : say('✓ Đã đặt điểm xương. Bấm “Tạo xương & skin” khi ưng ý.', 'ok'); });
 $('fg').onchange = $('fd').onchange = () => refresh();
-$('dt').onchange = () => { mk.visible = $('dt').checked; };
+$('dt').onchange = () => { mk.visible = $('dt').checked && !$('ik').checked; };
 $('dreset').onclick = () => { S.manual = {}; refresh(); say('Đã đặt lại các điểm xương về vị trí tự động.', 'ok'); };
 $('fz').onchange = () => refresh();
 
@@ -223,7 +226,7 @@ async function doRig() {
     meshes.forEach(m => g.add(m)); g.updateMatrixWorld(true);
     const sk = new THREE.Skeleton(bones); meshes.forEach(m => m.bind(sk, new THREE.Matrix4()));
     stage.clear(); stage.add(g); const helper = new THREE.SkeletonHelper(g); helper.material.depthTest = false; helper.renderOrder = 9; helper.visible = $('sk').checked; stage.add(helper);
-    S.rig = {g, by, helper, A, bones, heads: meshes.slice(S.body.parts.length), bodyMeshes: meshes.slice(0, S.body.parts.length), all: meshes}; S.A = A; pose(); fillWb(ORDER); applyWV(); $('dl').disabled = $('up').disabled = false;
+    S.rig = {g, by, helper, A, bones, heads: meshes.slice(S.body.parts.length), bodyMeshes: meshes.slice(0, S.body.parts.length), all: meshes}; S.A = A; pose(); fillWb(ORDER); applyWV(); ikBuild(); $('dl').disabled = $('up').disabled = false;
     say('✓ Xong (' + Math.round(performance.now() - t0) + ' ms): ' + ORDER.length + ' xương Mixamo, ' + meshes.length + ' mesh' + (S.head || S.keep ? ' (đầu gắn cứng vào xương Head)' : ' (chưa có đầu)') + '.\nKéo “Thử dáng” để kiểm tra; lệch thì chỉnh Đáy chậu/Vai/Khuỷu rồi thả thanh trượt để tạo lại.', 'ok');
   } catch (err) { console.error(err); say('Lỗi tạo xương: ' + err.message, 'bad'); } finally { $('go').disabled = false; }
 }
@@ -239,6 +242,7 @@ function pose() {
   for (const s of ['Left', 'Right']) { const sg = Math.sign(A.J[s + 'Arm'].x - cx); for (const f of ['Index', 'Middle', 'Ring', 'Pinky', 'Thumb']) for (let i = 1; i <= 3; i++) { const b = by[s + 'Hand' + f + i]; if (b) b.rotation.z = -sg * fist * (f === 'Thumb' ? .5 : .9); } }
   const lg = V.pleg() * Math.PI / 180; by.LeftUpLeg.rotation.x = -fz * lg; by.LeftLeg.rotation.x = fz * lg * 1.2;
   by.Spine.rotation.x = by.Spine1.rotation.x = fz * V.pbend() * Math.PI / 360; by.Head.rotation.y = V.phead() * Math.PI / 180;
+  ikSync();
 }
 $('preset').onclick = () => { for (const [id, , , , , v] of PS) V[id].set(v); pose(); };
 
@@ -325,6 +329,50 @@ function applyWV() {
   }
 }
 $('wv').onchange = $('wb').onchange = applyWV;
+
+/* ---------- IK 2 xương cho tay / chân: kéo chấm xanh ở cổ tay, cổ chân ---------- */
+const IK = {g: new THREE.Group(), h: {}, drag: null, pl: new THREE.Plane()}; scene.add(IK.g); IK.g.visible = false;
+const CHAINS = {LeftHand: ['LeftArm', 'LeftForeArm', 'LeftHand', 'arm'], RightHand: ['RightArm', 'RightForeArm', 'RightHand', 'arm'], LeftFoot: ['LeftUpLeg', 'LeftLeg', 'LeftFoot', 'leg'], RightFoot: ['RightUpLeg', 'RightLeg', 'RightFoot', 'leg']};
+function ikBuild() {
+  IK.g.clear(); IK.h = {};
+  if (S.rig) for (const k of Object.keys(CHAINS)) { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), new THREE.MeshBasicMaterial({color: 0x5dffb0, depthTest: false, transparent: true, opacity: .92})); m.renderOrder = 12; m.userData.k = k; IK.g.add(m); IK.h[k] = m; }
+  IK.g.visible = $('ik').checked && !!S.rig; ikSync();
+}
+function ikSync() {
+  if (!S.rig) return; S.rig.g.updateMatrixWorld(true); const r = .022 * S.rig.A.meta.H;
+  for (const k in IK.h) { const b = S.rig.by[CHAINS[k][2]]; IK.h[k].visible = !!b; if (b) { b.getWorldPosition(IK.h[k].position); IK.h[k].scale.setScalar(r); } }
+}
+function rotWorld(b, q) {   // xoay xương b một góc q (quaternion hệ thế giới)
+  const pw = b.parent.getWorldQuaternion(new THREE.Quaternion()), bw = pw.clone().multiply(b.quaternion);
+  b.quaternion.copy(pw.invert().multiply(q.clone().multiply(bw))); b.updateMatrixWorld(true);
+}
+/** IK giải tích 2 xương (vai→khuỷu→cổ tay, đùi→gối→cổ chân); khuỷu gập ra sau, gối gập ra trước. */
+function solve2(k, T) {
+  const [na, nb, nc, kind] = CHAINS[k], by = S.rig.by, a = by[na], b = by[nb], c = by[nc]; if (!a || !b || !c) return;
+  const g = S.rig.g, V = THREE.Vector3; g.updateMatrixWorld(true);
+  const A = a.getWorldPosition(new V()), B = b.getWorldPosition(new V()), C = c.getWorldPosition(new V()), l1 = A.distanceTo(B), l2 = B.distanceTo(C);
+  const at = T.clone().sub(A); let d = at.length(); if (d < 1e-6) return; const u = at.divideScalar(d);
+  d = Math.min(Math.max(d, Math.abs(l1 - l2) + 1e-4), l1 + l2 - 1e-4);
+  const fz = S.rig.A.meta.fz, pole = kind === 'arm' ? new V(0, -.35, -fz) : new V(0, 0, fz);
+  let n = pole.sub(u.clone().multiplyScalar(pole.dot(u))); if (n.lengthSq() < 1e-8) n = new V(0, 0, fz); n.normalize();
+  const aa = (l1 * l1 - l2 * l2 + d * d) / (2 * d), h = Math.sqrt(Math.max(l1 * l1 - aa * aa, 0));
+  const B2 = A.clone().addScaledVector(u, aa).addScaledVector(n, h);
+  rotWorld(a, new THREE.Quaternion().setFromUnitVectors(B.clone().sub(A).normalize(), B2.clone().sub(A).normalize()));
+  g.updateMatrixWorld(true); b.getWorldPosition(B); c.getWorldPosition(C);
+  rotWorld(b, new THREE.Quaternion().setFromUnitVectors(C.clone().sub(B).normalize(), A.clone().addScaledVector(u, d).sub(B).normalize()));
+}
+$('ik').onchange = () => { IK.g.visible = $('ik').checked && !!S.rig; mk.visible = $('dt').checked && !$('ik').checked; ikSync(); if ($('ik').checked && !S.rig) say('Bật IK sau khi đã tạo xương (bấm “Tạo xương & skin”).', 'bad'); };
+vp.addEventListener('pointerdown', e => {
+  if (!IK.g.visible || !S.rig) return; setRay(e);
+  const hit = ray.intersectObjects(Object.values(IK.h).filter(h => h.visible), false)[0]; if (!hit) return;
+  IK.drag = hit.object.userData.k; ctl.enabled = false; IK.pl.setFromNormalAndCoplanarPoint(cam.getWorldDirection(new THREE.Vector3()), hit.object.position); say('IK: đang kéo ' + IK.drag); e.stopPropagation();
+}, true);
+addEventListener('pointermove', e => {
+  if (!IK.drag) return; setRay(e); const v = new THREE.Vector3(); if (!ray.ray.intersectPlane(IK.pl, v)) return;
+  solve2(IK.drag, v); const m = $('mir').checked && mirrorOf(IK.drag);
+  if (m && IK.h[m]) solve2(m, new THREE.Vector3(2 * S.rig.A.meta.cx - v.x, v.y, v.z)); ikSync();
+});
+addEventListener('pointerup', () => { if (!IK.drag) return; IK.drag = null; ctl.enabled = true; say('✓ Xong. Bật “Hiện skin weight” hoặc xoay camera để kiểm tra chỗ gập.', 'ok'); });
 
 /* ---------- mở nhân vật gốc có sẵn để chỉnh xương: ?model=<tên file trong characters/> ---------- */
 async function loadExisting(name) {
