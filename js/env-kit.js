@@ -646,9 +646,12 @@ export function createEnvEngine(scene, camera, renderer) {
     o.p.catch(() => {}); cache.set(url, o); return o.p;
   };
   const readyTex = url => { if (!url) return null; load(url); const o = cache.get(url); return o && o.tex || null; };
+  let grade = null;
   const restoreLights = () => { if (!L.h) return; L.h.color.copy(L.hc); L.h.groundColor.copy(L.hg); L.h.intensity = L.hi; L.d.color.copy(L.dc); L.d.intensity = L.di; L.d.position.copy(L.dp); };
 
   const api = {
+    /** Gắn bộ ánh sáng điện ảnh (cine-kit.js): vẽ cảnh vào RT HDR rồi chấm màu phim khi đang bật. */
+    setGrade(g) { grade = g || null; },
     setLights(h, d) { L.h = h; L.d = d; L.hc = h.color.clone(); L.hg = h.groundColor.clone(); L.hi = h.intensity; L.dc = d.color.clone(); L.di = d.intensity; L.dp = d.position.clone(); },
     preload(url) { return url ? load(url) : Promise.resolve(); },
     refresh() { dirty = true; },
@@ -754,13 +757,15 @@ export function createEnvEngine(scene, camera, renderer) {
       PA.uOffY.value = (panoH > 0 || !S.po) ? 0 : Math.max(-1.5, Math.min(1.5, S.po / (dD * Math.tan((cam.fov || 35) * DEG / 2))));
       r.getDrawingBufferSize(v2); FU.uAsp.value = v2.x / Math.max(1, v2.y);
       if (S.vid && vtex.el && vtex.el.currentTime !== S.vidT) { S.vidT = vtex.el.currentTime; S.vid.needsUpdate = true; }
-      if (!S.post) r.render(sc, cam);
+      const G = grade && grade.active() ? grade : null, out = G ? G.begin(r, v2, cam) : null;   // out = RT HDR của ánh sáng điện ảnh (null = vẽ thẳng ra màn hình như cũ)
+      if (!S.post) { if (out) r.setRenderTarget(out); r.render(sc, cam); }
       else {
         if (!rt) rt = new THREE.WebGLRenderTarget(v2.x, v2.y, {type: THREE.HalfFloatType, samples: 4});
         else if (rt.width !== v2.x || rt.height !== v2.y) rt.setSize(v2.x, v2.y);
-        r.setRenderTarget(rt); r.render(sc, cam); r.setRenderTarget(null);
+        r.setRenderTarget(rt); r.render(sc, cam); r.setRenderTarget(out);
         PU.tMap.value = rt.texture; PU.uRes.value.copy(v2); r.render(postScene, postCam);
       }
+      if (G) G.finish(r, cam); else if (out === null) r.setRenderTarget(null);
       if (fxe && fxe.overlay) fxe.overlay(r);
     },
     dispose() {
