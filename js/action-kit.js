@@ -527,7 +527,7 @@ function solveLin(A, b) {   // Gauss có chọn trụ, ma trận nhỏ (≤ 3×3
 /** Tìm tham số (độ) của khớp k sao cho phép xoay jointRotation(k, p) gần nhất với dT (bình phương tối thiểu, Gauss–Newton, kẹp theo khoảng cho phép).
  *  Xuất phát từ p0 nên chuyển động liền mạch khi kéo gizmo. Trả về { tên tham số: độ }. */
 export function solveJoint(k, dT, p0 = {}) {
-  const names = Object.keys(PARAMS[k]), err = p => rotvec(qm(qi(jointD(k, p)), dT)), H = .25;
+  const names = Object.keys(PARAMS[k]), err = p => rotvec(qm(qi(jointD(k, p)), dT)), H = .25, MU = 2e-7;
   const start = {}; for (const n of names) start[n] = clamp(num(p0[n], PARAMS[k][n][2]), PARAMS[k][n][0], PARAMS[k][n][1]);
   const gn = from => {
     const P = { ...from };
@@ -535,7 +535,8 @@ export function solveJoint(k, dT, p0 = {}) {
       const r = err(P); if (Math.hypot(...r) < 1e-5) break;
       const J = names.map(nm => err({ ...P, [nm]: P[nm] + H }).map((v, i) => (v - r[i]) / H));   // J[j][i] = ∂r_i/∂p_j (rad / độ)
       const A = names.map((_, a) => names.map((_, b) => J[a].reduce((s, v, i) => s + v * J[b][i], 0) + (a === b ? 1e-7 : 0)));
-      const dx = solveLin(A, J.map(Ja => -Ja.reduce((s, v, i) => s + v * r[i], 0)));
+      for (let a = 0; a < names.length; a++) A[a][a] += MU;   // ưu tiên nghiệm gần giá trị xuất phát: khi tay / chân buông thẳng (elev≈0) az và twist cùng quay quanh một trục, vô số nghiệm khớp → chọn nghiệm đổi ít nhất thay vì nhảy tới biên
+      const dx = solveLin(A, J.map((Ja, j) => -Ja.reduce((s, v, i) => s + v * r[i], 0) - MU * (P[names[j]] - start[names[j]])));
       let mv = 0;
       names.forEach((nm, j) => { const nv = clamp(P[nm] + clamp(dx[j], -30, 30), PARAMS[k][nm][0], PARAMS[k][nm][1]); mv = Math.max(mv, Math.abs(nv - P[nm])); P[nm] = nv; });
       if (mv < 1e-3) break;

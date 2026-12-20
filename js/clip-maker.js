@@ -3,7 +3,7 @@
    nên clip dựng bằng AK.buildClip, retarget sang mọi nhân vật và lưu như clip AI.
    Phần thuần (không đụng DOM) ở trên để kiểm thử bằng node: tests/clip-maker.test.mjs.
    Phần giao diện: mount(ctx) ở cuối file — studio.html truyền vào ctx (xem chú thích ở mount). */
-import * as AK from './action-kit.js?v=ak7';
+import * as AK from './action-kit.js?v=ak8';
 
 const r5 = v => Math.round(v * 1e5) / 1e5;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -510,6 +510,14 @@ ${ctx.noProject ? '' : `<button class="pri" data-a="proj" style="width:100%;marg
       for (const [p, v] of Object.entries(vals)) if (!setParam(S.def, S.t, bone, p, v)) { say('Đã đủ ' + AK.MAX_KEYS + ' key — xóa bớt key rồi chỉnh tiếp.'); return false; }
       S.key = keyAt(S.def, S.t); dirty(); refreshValues(); return true;
     },
+    /** Ghi nhiều khớp một lần (IK): vals = { khớp: { tham số: độ } } → mỗi khớp có key tại đường đỏ, chỉ cập nhật bản xem thử một lần. */
+    gizSetMany(vals) {
+      if (!S) return false;
+      for (const [b, ps] of Object.entries(vals)) for (const [p, v] of Object.entries(ps)) if (!setParam(S.def, S.t, b, p, v)) { say('Đã đủ ' + AK.MAX_KEYS + ' key — xóa bớt key rồi chỉnh tiếp.'); return false; }
+      S.key = keyAt(S.def, S.t); dirty(); refreshValues(); return true;
+    },
+    /** Dịch chuyển gốc (x, z, lift) và ngữ cảnh FK tại đường đỏ cho IK: { root, opt, ground }. */
+    ikCtx: () => (S ? { root: Object.fromEntries(Object.keys(ROOT_RANGE).map(n => [n, valueOf(S.def, S.t, 'root', n)])), opt: { ...S.def, lockW: AK.lockWeight(S.def, S.t) }, ground: S.def.ground !== false } : null),
     gizEnd() { if (S) { drawTL(); markBones(); refreshValues(); } },
     /** Dựng clip hoàn chỉnh từ bản đang chỉnh (để tạo clip tạm ở tab Clip). Trả { def, warnings } hoặc ném lỗi. */
     build() { if (!S) throw Error('Chưa mở trình tạo clip.'); const f = finalize(S.def, S.def.name); S.saved = true; S.dirty = false; return f; },
