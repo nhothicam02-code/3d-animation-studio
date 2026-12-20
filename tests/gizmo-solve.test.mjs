@@ -31,4 +31,9 @@ assert.ok(worst > 0.9999, 'giải ngược khớp kém chính xác: |dot| nhỏ 
     assert.ok(Math.abs(s.elev - prev) < 8, 'nhảy giá trị ở ' + a + '°: ' + prev + ' → ' + s.elev); prev = s.elev; p = s;
   }
 }
+// 5) Điểm kỳ dị (đùi buông thẳng, elev≈3): kéo quanh trục dọc 5° chỉ đổi az / twist vài độ (trước khi thêm ràng buộc “đổi ít nhất”: az 58°, twist −45°)
+{
+  const pose = {}, p0 = AK.fullPose(pose).lUp, s = AK.solveJoint('lUp', AK.rotatedJoint(pose, 'lUp', qr(0, 1, 0, 5)), p0);
+  assert.ok(Math.abs(s.az - p0.az) < 8 && Math.abs(s.twist - p0.twist) < 8, 'az / twist nhảy: ' + JSON.stringify(s));
+}
 console.log('gizmo-solve: OK (độ khớp tệ nhất ' + worst.toFixed(6) + ')');
