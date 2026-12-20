@@ -307,7 +307,7 @@ ${ctx.noProject ? '' : `<button class="pri" data-a="proj" style="width:100%;marg
     tl.innerHTML = `<div id="cmtb">
 <button data-a="undo" title="Hoàn tác">↶</button><button data-a="redo" title="Làm lại">↷</button>
 <button data-a="home" title="Về đầu">⏮</button><button class="pri" data-a="play" id="cmplay">${ctx.preview.playing() ? '⏸ Dừng' : '▶ Chạy thử'}</button><span class="tm" id="cmtm"></span>
-<button data-a="addkey" class="pri" title="Đặt key tại đường đỏ cho XƯƠNG ĐANG CHỌN (giữ nguyên số đo hiện tại); xương khác không bị thêm key">◆ Thêm key xương</button><button data-a="addall" title="Đặt key tại đường đỏ cho TẤT CẢ xương (chụp tư thế hiện tại, hình không đổi)">◆ Key cả người</button><button data-a="dupkey" title="Nhân đôi key đang chọn sang đường đỏ">⧉ Nhân đôi</button><button data-a="delbone" class="del" title="Xóa key của XƯƠNG ĐANG CHỌN tại đường đỏ; xương khác giữ nguyên">🗑 Xóa key xương</button><button data-a="delkey" class="del" title="Xóa key đang chọn cùng số đo của mọi xương trong key đó">🗑 Xóa cả key</button>
+<label class="chk" title="Bật: mỗi lần kéo gizmo / thanh trượt tự ghi key tại đường đỏ. Tắt: chỉnh tư thế thoải mái, bấm ◆ Ghi key mới giữ lại" style="margin:0"><input type="checkbox" data-a="auto"${S.auto ? ' checked' : ''}> Auto key</label>${S.auto ? '' : '<button data-a="commit" class="pri" title="Ghi tư thế đang chỉnh thành key tại đường đỏ">◆ Ghi key</button>'}<span id="cmpend" style="color:#ffb347;font-size:11px">${S.base ? '● chưa ghi key' : ''}</span>\n<button data-a="addkey" class="pri" title="Đặt key tại đường đỏ cho XƯƠNG ĐANG CHỌN (giữ nguyên số đo hiện tại); xương khác không bị thêm key">◆ Thêm key xương</button><button data-a="addall" title="Đặt key tại đường đỏ cho TẤT CẢ xương (chụp tư thế hiện tại, hình không đổi)">◆ Key cả người</button><button data-a="dupkey" title="Nhân đôi key đang chọn sang đường đỏ">⧉ Nhân đôi</button><button data-a="delbone" class="del" title="Xóa key của XƯƠNG ĐANG CHỌN tại đường đỏ; xương khác giữ nguyên">🗑 Xóa key xương</button><button data-a="delkey" class="del" title="Xóa key đang chọn cùng số đo của mọi xương trong key đó">🗑 Xóa cả key</button>
 <select data-a="ease" title="Kiểu nội suy từ key này sang key kế">${Object.entries(EASE_VI).map(([k, v]) => `<option value="${k}"${(S.key && S.key.ease || 'flow') === k ? ' selected' : ''}>${v}</option>`).join('')}</select><select data-a="klock" title="Khóa chân tại key đang chọn"><option value="">Chân: theo clip</option><option value="1"${S.key && S.key.lock === true ? ' selected' : ''}>Chân: khóa</option><option value="0"${S.key && S.key.lock === false ? ' selected' : ''}>Chân: mở</option></select>
 <button data-a="prevkey">◀ Key</button><button data-a="nextkey">Key ▶</button>
 <span style="color:var(--muted);font-size:11px">Zoom</span><input type="range" data-a="zoom" min="40" max="400" step="10" value="${S.pps}"></div>
@@ -325,18 +325,26 @@ ${ctx.noProject ? '' : `<button class="pri" data-a="proj" style="width:100%;marg
 
   /* ----- Hành động ----- */
   function seek(t, keepPlay) {
+    const lost = revertPose();
     S.t = seekT(t); if (!keepPlay) { ctx.preview.pause(); ctx.preview.seek(S.t); }
     S.key = keyAt(S.def, S.t); updatePlayhead(); refreshValues();
     for (const el of tl.querySelectorAll('.cmk')) el.classList.toggle('sel', S.def.keys[+el.dataset.k] === S.key);
     const sel = tl.querySelector('select[data-a=ease]'); if (sel) sel.value = (S.key && S.key.ease) || 'flow';
     const kl = tl.querySelector('select[data-a=klock]'); if (kl) kl.value = S.key && typeof S.key.lock === 'boolean' ? (S.key.lock ? '1' : '0') : '';
     const pb = tl.querySelector('#cmplay'); if (pb) pb.textContent = '▶ Chạy thử';
+    if (lost) { drawTL(); markBones(); say('Đã bỏ tư thế chưa ghi key (Auto key đang tắt) — bấm “◆ Ghi key” trước khi dời đường đỏ để giữ lại.'); }
   }
-  const snap = c => S.hist.push(S.def, c);
+  /* Auto key BẬT (mặc định): mỗi lần chỉnh (thanh trượt / gizmo / IK) ghi key ngay tại đường đỏ.
+     TẮT: chỉnh chỉ là tư thế TẠM (S.base giữ bản def trước khi chỉnh) — bấm “◆ Ghi key” mới giữ lại; dời đường đỏ / chạy thử / hoàn tác thì bỏ tư thế tạm. */
+  const commitPose = () => { if (S && S.base) { S.hist.push(S.base); S.base = null; markPend(); return true; } return false; };
+  const revertPose = () => { if (!S || !S.base) return false; S.def = S.base; S.base = null; S.key = keyAt(S.def, S.t); dirty(); markPend(); return true; };
+  const markPend = () => { const e = tl.querySelector('#cmpend'); if (e) e.textContent = S && S.base ? '● chưa ghi key' : ''; };
+  const snap = c => { commitPose(); S.hist.push(S.def, c); };
+  const snapEdit = c => { if (S.auto) snap(c); else if (!S.base) { S.base = JSON.parse(JSON.stringify(S.def)); markPend(); } };
   function setBone(b) { S.bone = b; drawPanel(); drawTL(); }
   function slide(el, commit) {
     const b = el.dataset.b, p = el.dataset.p; let v = +el.value; if (!Number.isFinite(v) || el.value === '') return;
-    snap(b + '.' + p);
+    snapEdit(b + '.' + p);
     const n0 = S.def.keys.length, k = setParam(S.def, S.t, b, p, v);
     if (!k) { say('Đã đủ ' + AK.MAX_KEYS + ' key — xóa bớt key rồi chỉnh tiếp.'); return; }
     S.key = k; dirty();
@@ -354,9 +362,14 @@ ${ctx.noProject ? '' : `<button class="pri" data-a="proj" style="width:100%;marg
     const d = S.def;
     switch (a) {
       case 'close': return close();
-      case 'undo': case 'redo': { const x = a === 'undo' ? S.hist.undo(d) : S.hist.redo(d); if (!x) return say('Không còn gì để ' + (a === 'undo' ? 'hoàn tác' : 'làm lại') + '.'); S.def = x; S.key = null; dirty(); S.t = seekT(S.t); drawPanel(); drawTL(); ctx.preview.seek(S.t); return seek(S.t); }
+      case 'undo': case 'redo': { if (revertPose()) { drawTL(); markBones(); refreshValues(); return say('Đã bỏ tư thế chưa ghi key.'); } const x = a === 'undo' ? S.hist.undo(d) : S.hist.redo(d); if (!x) return say('Không còn gì để ' + (a === 'undo' ? 'hoàn tác' : 'làm lại') + '.'); S.def = x; S.key = null; dirty(); S.t = seekT(S.t); drawPanel(); drawTL(); ctx.preview.seek(S.t); return seek(S.t); }
+      case 'commit': {
+        if (!S.base) return say('Chưa có chỉnh sửa nào để ghi key.');
+        commitPose(); S.key = keyAt(S.def, S.t); drawTL(); markBones(); return say('◆ Đã ghi key tại ' + S.t.toFixed(2) + 's.');
+      }
       case 'home': return seek(0);
       case 'play': {
+        if (!ctx.preview.playing() && revertPose()) { drawTL(); markBones(); refreshValues(); say('Đã bỏ tư thế chưa ghi key để chạy thử.'); }
         if (ctx.preview.playing()) { ctx.preview.pause(); S.t = seekT(ctx.preview.time()); ctx.preview.seek(S.t); seek(S.t); return; }
         ctx.preview.seek(S.t); ctx.preview.play(); const pb = tl.querySelector('#cmplay'); if (pb) pb.textContent = '⏸ Dừng'; return;
       }
@@ -385,8 +398,8 @@ ${ctx.noProject ? '' : `<button class="pri" data-a="proj" style="width:100%;marg
       case 'delkey': { if (!S.key) return say('Chọn một key (bấm ◆) trước.'); snap(); if (!deleteKey(d, S.key)) return say('Clip cần ít nhất 1 key.'); S.key = null; dirty(); drawTL(); markBones(); refreshValues(); return; }
       case 'prevkey': { const k = [...d.keys].reverse().find(k => k.t < S.t - EPS); return k && (S.key = k, seek(k.t)); }
       case 'nextkey': { const k = d.keys.find(k => k.t > S.t + EPS); return k && (S.key = k, seek(k.t)); }
-      case 'reset': snap(); if (!resetBone(d, S.t, S.bone)) return; dirty(); drawTL(); refreshValues(); markBones(); return;
-      case 'mirror': snap(); if (!mirrorBone(d, S.t, S.bone)) return say('Xương này không có bên đối xứng.'); dirty(); drawTL(); markBones(); return say('⇋ Đã chép số đo sang ' + boneLabel(partner(S.bone)) + ' tại ' + S.t.toFixed(2) + 's.');
+      case 'reset': snapEdit(); if (!resetBone(d, S.t, S.bone)) return; dirty(); drawTL(); refreshValues(); markBones(); return;
+      case 'mirror': snapEdit(); if (!mirrorBone(d, S.t, S.bone)) return say('Xương này không có bên đối xứng.'); dirty(); drawTL(); markBones(); return say('⇋ Đã chép số đo sang ' + boneLabel(partner(S.bone)) + ' tại ' + S.t.toFixed(2) + 's.');
       case 'aicopy': return aiCopy();
       case 'aiapply': return aiApply();
       case 'proj': return finish(false);
@@ -405,6 +418,7 @@ ${ctx.noProject ? '' : `<button class="pri" data-a="proj" style="width:100%;marg
     aiMsg(ok ? '✓ Đã sao chép prompt (' + text.length.toLocaleString('vi-VN') + ' ký tự). Dán vào Claude / ChatGPT / Gemini / Dola…, rồi dán JSON trả về vào ô số 2 và bấm “Áp dụng & chạy thử”.' : 'Trình duyệt không cho sao chép tự động — hãy chọn hết ô prompt bên dưới rồi copy thủ công.');
   }
   function aiApply() {
+    commitPose();
     if (!S.ai.json.trim()) return aiMsg('Hãy dán JSON AI trả về vào ô số 2.');
     let r; try { r = parseAI(S.ai.json, { lockLegs: !!S.def.lockLegs }); } catch (e) { return aiMsg('Lỗi: ' + e.message); }
     const notes = aiNotes(r.def, r.warnings, S.ai.desc);
@@ -413,6 +427,7 @@ ${ctx.noProject ? '' : `<button class="pri" data-a="proj" style="width:100%;marg
     aiMsg('✓ Đã áp dụng clip “' + r.def.name + '” (' + r.def.dur.toFixed(1) + 's, ' + r.def.keys.length + ' key) — đang chạy thử. Muốn sửa: bấm Dừng, chọn xương và chỉnh tiếp; hoàn tác bằng ↶.' + (notes.length ? '\n⚠ ' + notes.join('\n⚠ ') : ''));
   }
   async function finish(toGit) {
+    commitPose();
     if (S.busy) return;
     let fin; try { fin = finalize(S.def, S.def.name); } catch (e) { return say('Chưa dựng được clip: ' + e.message); }
     const w = fin.warnings.length ? '\n⚠ ' + fin.warnings.join('\n⚠ ') : '';
@@ -448,6 +463,7 @@ ${ctx.noProject ? '' : `<button class="pri" data-a="proj" style="width:100%;marg
   tl.addEventListener('click', e => { if (!S) return; const a = e.target.closest('[data-a]'); if (a && a.tagName === 'BUTTON' && !a.disabled) act(a.dataset.a, a); });
   tl.addEventListener('change', e => {
     if (!S) return; const el = e.target;
+    if (el.dataset.a === 'auto') { S.auto = el.checked; if (S.auto && commitPose()) say('◆ Auto key bật — đã ghi tư thế đang chỉnh thành key.'); else say(S.auto ? 'Auto key bật: mỗi lần chỉnh tự ghi key.' : 'Auto key tắt: chỉnh xong bấm “◆ Ghi key” để giữ tư thế; dời đường đỏ sẽ bỏ tư thế chưa ghi.'); drawTL(); return; }
     if (el.dataset.a === 'klock') { if (!S.key) return say('Chọn một key (bấm ◆) rồi đổi khóa chân.'); snap(); if (el.value === '') delete S.key.lock; else S.key.lock = el.value === '1'; dirty(); drawTL(); }
     if (el.dataset.a === 'ease') { if (!S.key) return say('Chọn một key (bấm ◆) rồi đổi kiểu nội suy.'); snap(); if (el.value === 'flow') delete S.key.ease; else S.key.ease = el.value; dirty(); drawTL(); }
   });
@@ -481,7 +497,7 @@ ${ctx.noProject ? '' : `<button class="pri" data-a="proj" style="width:100%;marg
   }
 
   function open(def, opts = {}) {
-    S = { def: def ? JSON.parse(JSON.stringify(def)) : newDef(), t: 0, bone: 'lArm', key: null, hist: new History(), cat: ctx.cats[0], ai: { desc: '', json: '', withCur: false, open: false, msg: '', prompt: '' }, pps: 120, dirty: false, saved: false, busy: false };
+    S = { def: def ? JSON.parse(JSON.stringify(def)) : newDef(), t: 0, bone: 'lArm', key: null, hist: new History(), cat: ctx.cats[0], ai: { desc: '', json: '', withCur: false, open: false, msg: '', prompt: '' }, pps: 120, dirty: false, saved: false, busy: false, auto: true, base: null };
     if (opts.cat) { if (!ctx.cats.includes(opts.cat)) ctx.cats.push(opts.cat); S.cat = opts.cat; }   // sửa clip đã lưu: giữ danh mục cũ
     if (opts.edit) S.ai.withCur = true;                                                              // nhờ AI sửa tiếp → mặc định gửi kèm clip hiện tại
     if (!S.def.keys || !S.def.keys.length) S.def.keys = [{ t: 0, pose: {}, root: {} }];
@@ -504,7 +520,7 @@ ${ctx.noProject ? '' : `<button class="pri" data-a="proj" style="width:100%;marg
     select: b => { if (S && b && b !== S.bone && paramsOf(b) && Object.keys(paramsOf(b)).length) setBone(b); },
     time: () => (S ? S.t : 0),
     poseAt: () => (S ? poseNow() : null),
-    gizBegin: label => { if (S) snap((label || 'giz') + ':' + Date.now()); },
+    gizBegin: label => { if (S) snapEdit((label || 'giz') + ':' + Date.now()); },
     gizSet(bone, vals) {
       if (!S) return false;
       for (const [p, v] of Object.entries(vals)) if (!setParam(S.def, S.t, bone, p, v)) { say('Đã đủ ' + AK.MAX_KEYS + ' key — xóa bớt key rồi chỉnh tiếp.'); return false; }
@@ -520,7 +536,7 @@ ${ctx.noProject ? '' : `<button class="pri" data-a="proj" style="width:100%;marg
     lockOpt: () => (S ? { lockW: AK.lockWeight(S.def, S.t) } : null),
     gizEnd() { if (S) { drawTL(); markBones(); refreshValues(); } },
     /** Dựng clip hoàn chỉnh từ bản đang chỉnh (để tạo clip tạm ở tab Clip). Trả { def, warnings } hoặc ném lỗi. */
-    build() { if (!S) throw Error('Chưa mở trình tạo clip.'); const f = finalize(S.def, S.def.name); S.saved = true; S.dirty = false; return f; },
+    build() { if (!S) throw Error('Chưa mở trình tạo clip.'); commitPose(); const f = finalize(S.def, S.def.name); S.saved = true; S.dirty = false; return f; },
     dur: () => (S ? S.def.dur : 0),
   };
 }
