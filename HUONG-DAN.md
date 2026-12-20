@@ -542,18 +542,12 @@ Mở từ Kho tài nguyên / Skin & biểu cảm / Custom. Mục tiêu: có mộ
 
 File thay đổi: texture-dau.html (MỚI), js/head-uv.js (MỚI), tests/head-uv.test.mjs (MỚI), library.html, skins.html, custom.html (thêm link).
 
----
-
-# Clip hiện trường: IK, xoay mượt, thu phóng, chọn chấm theo màn hình
-
-Ba nút ✥ ⟳ ⤢ (góc phải khung cảnh, phím G / R / S) giờ điều khiển gizmo xương khi đang tạo clip hiện trường:
-
-- **✥ IK**: kéo mũi tên (một trục của nhân vật) hoặc chấm trắng (tự do trên mặt phẳng hướng về camera). Bàn tay, bàn chân, đầu, cổ, ngực, khuỷu, gối: điểm đó đi tới chỗ kéo, các khớp phía trên tự gập theo (js/ik-kit.js, giảm bình phương tối thiểu có giảm chấn). Chọn **Hông**: dời cả người (dịch chuyển gốc x / z / nhấc lên). Ngoài tầm với thì tay / chân duỗi thẳng về phía đích và thanh trên cùng báo “ngoài tầm với”.
-- **⟳ Xoay**: góc kéo được cộng dồn từng bước nhỏ (tối đa 12° mỗi sự kiện), vòng nhìn nghiêng thì kéo theo tiếp tuyến của vòng. Giải khớp luôn xuất phát từ nghiệm trước và ưu tiên nghiệm đổi ít nhất (js/action-kit.js `solveJoint`), nên tay / chân buông thẳng không còn nhảy az / twist.
-- **⤢ Thu phóng**: nhân biên độ của xương đang chọn (độ lệch so với dáng mặc định). Kéo ô vuông ra xa thì mạnh hơn, kéo vào gần thì nhẹ hơn.
-- **Tinh** (trên thanh công cụ): kéo chậm khoảng 3 lần cho cả ba công cụ.
-- **Chọn chấm xương**: lấy chấm gần ngón tay nhất trên màn hình (bán kính 16 px bằng chuột, 30 px khi chạm) thay cho tia 3D.
-
-Kiểm thử không cần trình duyệt: `node tests/ik-kit.test.mjs`, `node tests/gizmo-solve.test.mjs`.
-File thay đổi: js/ik-kit.js (MỚI), js/action-kit.js (đổi `?v=ak8`), js/clip-maker.js (đổi `?v=cm14`), studio.html, index.html (chỉ đổi số phiên bản), tests/ik-kit.test.mjs (MỚI), tests/gizmo-solve.test.mjs.
-
+## Clip hiện trường: gizmo xương có IK, xoay ổn định, thu phóng biên độ
+- Ba nút ✥ ⟳ ⤢ ở góc phải giờ điều khiển gizmo xương khi đang tạo clip hiện trường:
+  - **✥ Di chuyển (IK)**: kéo mũi tên (đỏ X · xanh Y · lam Z) hoặc chấm trắng để kéo bàn tay / bàn chân / khuỷu / gối / đầu / cổ / ngực tới điểm muốn, các khớp phía trên tự gập theo (có giới hạn khớp, tính cả khóa chân). Chọn **Hông** để dời cả người.
+  - **⟳ Xoay**: kéo vòng; góc cộng dồn từng bước nhỏ nên không nhảy khi vòng nhìn nghiêng; có giảm chấn gần điểm kỳ dị (tay / chân buông thẳng). Giữ Shift = bước 15°.
+  - **⤢ Biên độ**: kéo ô vuông ra xa = chuyển động của xương đang chọn mạnh hơn, vào gần = nhẹ hơn, về tâm = trả về tư thế gốc.
+- Ô **Tinh** trên thanh công cụ: kéo chậm khoảng 3 lần.
+- Chấm xương được chọn theo khoảng cách gần nhất trên màn hình (30 px khi chạm) nên ít chọn nhầm chấm đùi thay vì bàn tay.
+- Kiểm thử: `node tests/ik.test.mjs`, `node tests/gizmo-solve.test.mjs`.
+File thay đổi: js/action-kit.js (`solveIK`, `scaleBoneParams`, `damp`; đổi `?v=ak8`), js/clip-maker.js (`gizSetMany`, `lockOpt`; đổi `?v=cm14`), studio.html, index.html (chỉ đổi số phiên bản), tests/ik.test.mjs (MỚI).

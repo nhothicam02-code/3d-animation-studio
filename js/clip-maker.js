@@ -497,7 +497,7 @@ ${ctx.noProject ? '' : `<button class="pri" data-a="proj" style="width:100%;marg
     cancelAnimationFrame(raf); S = null; drag = null; ctx.preview.close(); panel.hidden = tl.hidden = true; panel.innerHTML = tl.innerHTML = ''; ctx.onClose && ctx.onClose();
   }
   /* ----- API cho gizmo xương ngay trong khung cảnh (studio): chọn xương, đọc tư thế tại đường đỏ, ghi key khi kéo vòng xoay ----- */
-  const poseNow = () => { const P = {}; for (const b of AK.BONES) { P[b] = {}; for (const p of Object.keys(paramsOf(b))) P[b][p] = valueOf(S.def, S.t, b, p); } return P; };
+  const poseNow = () => { const P = {}; for (const b of AK.BONES) { P[b] = {}; for (const p of Object.keys(paramsOf(b))) P[b][p] = valueOf(S.def, S.t, b, p); } P.root = {}; for (const p of Object.keys(ROOT_RANGE)) P.root[p] = valueOf(S.def, S.t, 'root', p); return P; };
   return {
     open, close, isOpen: () => !!S,
     bone: () => (S ? S.bone : null),
@@ -510,14 +510,14 @@ ${ctx.noProject ? '' : `<button class="pri" data-a="proj" style="width:100%;marg
       for (const [p, v] of Object.entries(vals)) if (!setParam(S.def, S.t, bone, p, v)) { say('Đã đủ ' + AK.MAX_KEYS + ' key — xóa bớt key rồi chỉnh tiếp.'); return false; }
       S.key = keyAt(S.def, S.t); dirty(); refreshValues(); return true;
     },
-    /** Ghi nhiều khớp một lần (IK): vals = { khớp: { tham số: độ } } → mỗi khớp có key tại đường đỏ, chỉ cập nhật bản xem thử một lần. */
-    gizSetMany(vals) {
+    /** Ghi nhiều xương một lần (IK: cả chuỗi khớp; hoặc 'root' = dịch chuyển cả người) — chỉ dựng lại bản xem trước một lần. */
+    gizSetMany(map) {
       if (!S) return false;
-      for (const [b, ps] of Object.entries(vals)) for (const [p, v] of Object.entries(ps)) if (!setParam(S.def, S.t, b, p, v)) { say('Đã đủ ' + AK.MAX_KEYS + ' key — xóa bớt key rồi chỉnh tiếp.'); return false; }
+      for (const [b, vals] of Object.entries(map)) for (const [p, v] of Object.entries(vals)) if (!setParam(S.def, S.t, b, p, v)) { say('Đã đủ ' + AK.MAX_KEYS + ' key — xóa bớt key rồi chỉnh tiếp.'); return false; }
       S.key = keyAt(S.def, S.t); dirty(); refreshValues(); return true;
     },
-    /** Dịch chuyển gốc (x, z, lift) và ngữ cảnh FK tại đường đỏ cho IK: { root, opt, ground }. */
-    ikCtx: () => (S ? { root: Object.fromEntries(Object.keys(ROOT_RANGE).map(n => [n, valueOf(S.def, S.t, 'root', n)])), opt: { ...S.def, lockW: AK.lockWeight(S.def, S.t) }, ground: S.def.ground !== false } : null),
+    /** Độ khóa chân tại đường đỏ, để gizmo tính khung xương đúng như lúc xem thử. */
+    lockOpt: () => (S ? { lockW: AK.lockWeight(S.def, S.t) } : null),
     gizEnd() { if (S) { drawTL(); markBones(); refreshValues(); } },
     /** Dựng clip hoàn chỉnh từ bản đang chỉnh (để tạo clip tạm ở tab Clip). Trả { def, warnings } hoặc ném lỗi. */
     build() { if (!S) throw Error('Chưa mở trình tạo clip.'); const f = finalize(S.def, S.def.name); S.saved = true; S.dirty = false; return f; },

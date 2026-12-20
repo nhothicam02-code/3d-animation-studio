@@ -500,13 +500,13 @@ ${ACTION_SCHEMA}`;
 /** Phép xoay d của khớp k theo tham số p (p chỉ cần các tham số của khớp đó; thiếu thì lấy mặc định). */
 export const jointRotation = (k, p = {}) => jointD(k, fullPose({ [k]: p })[k]);
 /** Xoay tích lũy của cha và của chính khớp (hệ T-pose Mixamo) tại một tư thế: A[k] = A[cha] · d[k]. */
-export function boneFrame(pose, k) {
-  const { A } = skeleton(pose), par = REST[k][0];
+export function boneFrame(pose, k, opt) {
+  const { A } = skeleton(pose, opt), par = REST[k][0];
   return { par: par ? A[par] : [0, 0, 0, 1], acc: A[k] };
 }
 /** d mới của khớp k khi người dùng xoay xương đó một phép xoay R (quaternion [x,y,z,w], trong hệ T-pose Mixamo) từ tư thế pose. */
-export function rotatedJoint(pose, k, R) {
-  const f = boneFrame(pose, k), d = jointRotation(k, fullPose(pose)[k]);
+export function rotatedJoint(pose, k, R, opt) {
+  const f = boneFrame(pose, k, opt), d = jointRotation(k, fullPose(pose)[k]);
   return qn(qm(qi(f.par), qm(R, qm(f.par, d))));
 }
 const rotvec = q => {
@@ -526,17 +526,17 @@ function solveLin(A, b) {   // Gauss có chọn trụ, ma trận nhỏ (≤ 3×3
 }
 /** Tìm tham số (độ) của khớp k sao cho phép xoay jointRotation(k, p) gần nhất với dT (bình phương tối thiểu, Gauss–Newton, kẹp theo khoảng cho phép).
  *  Xuất phát từ p0 nên chuyển động liền mạch khi kéo gizmo. Trả về { tên tham số: độ }. */
-export function solveJoint(k, dT, p0 = {}) {
-  const names = Object.keys(PARAMS[k]), err = p => rotvec(qm(qi(jointD(k, p)), dT)), H = .25, MU = 2e-7;
+export function solveJoint(k, dT, p0 = {}, o = {}) {
+  const damp = o.damp || 0;   // > 0: phạt đổi tham số (độ²) → gần điểm kỳ dị (tay / chân buông thẳng) không vọt az / twist chỉ vì kéo vòng vài độ; chấp nhận lệch nhỏ
+  const names = Object.keys(PARAMS[k]), err = p => rotvec(qm(qi(jointD(k, p)), dT)), H = .25;
   const start = {}; for (const n of names) start[n] = clamp(num(p0[n], PARAMS[k][n][2]), PARAMS[k][n][0], PARAMS[k][n][1]);
   const gn = from => {
     const P = { ...from };
     for (let it = 0; it < 24; it++) {
       const r = err(P); if (Math.hypot(...r) < 1e-5) break;
       const J = names.map(nm => err({ ...P, [nm]: P[nm] + H }).map((v, i) => (v - r[i]) / H));   // J[j][i] = ∂r_i/∂p_j (rad / độ)
-      const A = names.map((_, a) => names.map((_, b) => J[a].reduce((s, v, i) => s + v * J[b][i], 0) + (a === b ? 1e-7 : 0)));
-      for (let a = 0; a < names.length; a++) A[a][a] += MU;   // ưu tiên nghiệm gần giá trị xuất phát: khi tay / chân buông thẳng (elev≈0) az và twist cùng quay quanh một trục, vô số nghiệm khớp → chọn nghiệm đổi ít nhất thay vì nhảy tới biên
-      const dx = solveLin(A, J.map((Ja, j) => -Ja.reduce((s, v, i) => s + v * r[i], 0) - MU * (P[names[j]] - start[names[j]])));
+      const A = names.map((_, a) => names.map((_, b) => J[a].reduce((s, v, i) => s + v * J[b][i], 0) + (a === b ? 1e-7 + damp : 0)));
+      const dx = solveLin(A, J.map((Ja, j) => -Ja.reduce((s, v, i) => s + v * r[i], 0) - damp * (P[names[j]] - start[names[j]])));
       let mv = 0;
       names.forEach((nm, j) => { const nv = clamp(P[nm] + clamp(dx[j], -30, 30), PARAMS[k][nm][0], PARAMS[k][nm][1]); mv = Math.max(mv, Math.abs(nv - P[nm])); P[nm] = nv; });
       if (mv < 1e-3) break;
@@ -544,7 +544,7 @@ export function solveJoint(k, dT, p0 = {}) {
     return { P, e: Math.hypot(...err(P)) };
   };
   let best = gn(start);
-  if (best.e > 1e-3) {   // kẹt cực tiểu cục bộ (thường ở cánh tay khi nhảy xa): thử thêm vài điểm xuất phát, lấy nghiệm khớp mà gần giá trị hiện tại nhất
+  if (best.e > 1e-3 && !damp) {   // kẹt cực tiểu cục bộ (thường ở cánh tay khi nhảy xa): thử thêm vài điểm xuất phát, lấy nghiệm khớp mà gần giá trị hiện tại nhất
     const dist = P => names.reduce((s, n) => s + (P[n] - start[n]) ** 2, 0), seeds = [{}];
     for (const n of names) { const [lo, hi] = PARAMS[k][n]; for (const sd of seeds.splice(0)) for (const f of [.2, .5, .8]) seeds.push({ ...sd, [n]: lo + (hi - lo) * f }); }
     for (const sd of seeds) {
@@ -553,4 +553,100 @@ export function solveJoint(k, dT, p0 = {}) {
     }
   }
   return best.P;
+}
+
+/* ---------- IK cho gizmo "Di chuyển": kéo khớp cuối chuỗi (cổ tay, mắt cá, khuỷu, đầu…) tới một điểm, tự giải góc các khớp phía trên ---------- */
+/** Chuỗi khớp được phép xoay khi kéo khớp k (k = xương có chấm bấm). null = không hỗ trợ IK (hông dùng dịch chuyển cả người). */
+export const IK_CHAINS = {
+  lHand: ['lSho', 'lArm', 'lFore'], lFore: ['lSho', 'lArm'], lArm: ['lSho'],
+  rHand: ['rSho', 'rArm', 'rFore'], rFore: ['rSho', 'rArm'], rArm: ['rSho'],
+  lFoot: ['lUp', 'lLeg'], lLeg: ['lUp'], rFoot: ['rUp', 'rLeg'], rLeg: ['rUp'],
+  head: ['spine', 'spine1', 'spine2', 'neck'], neck: ['spine', 'spine1', 'spine2'], spine2: ['spine', 'spine1'], spine1: ['spine'],
+};
+export const ikChain = k => IK_CHAINS[k] || null;
+const IK_W = { lSho: 3, rSho: 3, spine: 2.5, spine1: 2.5, spine2: 2, neck: 1.5 };   // khớp càng "cứng" càng ít được dùng
+/** Vị trí khớp k (m, hệ nhân vật, hông 1.0427 khi đứng) tại tư thế pose. */
+export function jointPos(pose, k, opt) { return skeleton(pose, opt).pos[k]; }
+const qArc = (u, v) => { const c = u[0] * v[0] + u[1] * v[1] + u[2] * v[2]; if (c < -.999999) { const ax = Math.abs(u[0]) < .9 ? [1, 0, 0] : [0, 1, 0], w = [u[1] * ax[2] - u[2] * ax[1], u[2] * ax[0] - u[0] * ax[2], u[0] * ax[1] - u[1] * ax[0]], l = Math.hypot(...w); return [w[0] / l, w[1] / l, w[2] / l, 0]; }
+  return qn([u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0], 1 + c]); };
+const vsub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], vlen = a => Math.hypot(a[0], a[1], a[2]), vun = a => { const l = vlen(a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+const LIMB = { lArm: ['lFore', 'lHand'], rArm: ['rFore', 'rHand'], lUp: ['lLeg', 'lFoot'], rUp: ['rLeg', 'rFoot'] };
+/** Điểm xuất phát "ngắm": xoay xương đầu chi (cánh tay / đùi) hướng thẳng tới đích rồi gập khuỷu / gối theo định lý cos — tránh kẹt ở điểm kỳ dị (tay buông thẳng). */
+function aimStart(base, chain, k, target, opt) {
+  const limb = chain.find(b => LIMB[b]); if (!limb) return null;
+  const [mid, end] = LIMB[limb], P = skeleton(base, opt).pos, out = {}; for (const b of chain) out[b] = { ...base[b] };
+  const L1 = vlen(vsub(P[mid], P[limb])), L2 = vlen(vsub(P[end], P[mid])), D = vlen(vsub(target, P[limb]));
+  const reach = k === end ? clamp(D, Math.abs(L1 - L2) + .02, L1 + L2 - .005) : k === mid ? L1 : D;
+  const u = vun(vsub(P[mid], P[limb])), v = vun(vsub(target, P[limb]));
+  out[limb] = solveJoint(limb, rotatedJoint(base, limb, qArc(u, v), opt), base[limb]);
+  if (k === end && chain.includes(mid)) {
+    const cosE = clamp((L1 * L1 + L2 * L2 - reach * reach) / (2 * L1 * L2), -1, 1), bend = 180 - Math.acos(cosE) / DEG, r = PARAMS[mid].bend;
+    out[mid] = { ...out[mid], bend: clamp(bend, r[0], r[1]) };
+  }
+  return out;
+}
+/**
+ * IK giảm chấn (Levenberg–Marquardt): tìm tham số các khớp trong chuỗi để khớp k tới `target` ([x,y,z], hệ nhân vật), kẹp theo khoảng cho phép.
+ * Neo vào tư thế gốc `pose` (phạt thay đổi) nên khuỷu / gối không xoắn bậy; xuất phát từ `from` (nghiệm bước trước) nên chuyển động liền mạch khi kéo,
+ * và thử thêm điểm xuất phát "ngắm" khi lần giải đó chưa tới đích (tay buông thẳng là điểm kỳ dị của góc elev / az).
+ * Trả { bone: { param: độ } } cho các khớp trong chuỗi (chỉ khớp có đổi khi chưa có `from`), hoặc null nếu k không có IK.
+ */
+export function solveIK(pose, k, target, opt, from) {
+  const chain = ikChain(k); if (!chain) return null;
+  const base = fullPose(pose), cur = fullPose(from || pose);
+  const names = []; for (const b of chain) for (const n of Object.keys(PARAMS[b])) names.push([b, n]);
+  const MU = 4e-4, H = .3;                        // MU: phạt lệch khỏi tư thế gốc (m² mỗi rad²) · H: bước đạo hàm (độ)
+  const build = V => { const P = {}; for (const b of BONES) P[b] = chain.includes(b) ? V[b] : base[b]; return P; };
+  const pos = V => jointPos(build(V), k, opt), cost = V => {
+    const pp = pos(V); let c = (pp[0] - target[0]) ** 2 + (pp[1] - target[1]) ** 2 + (pp[2] - target[2]) ** 2;
+    for (const [b, n] of names) c += MU * (IK_W[b] || 1) * ((V[b][n] - base[b][n]) * DEG) ** 2; return c;
+  };
+  const run = start => {
+    let V = {}; for (const b of chain) V[b] = { ...start[b] };
+    for (const [b, n] of names) { const r = PARAMS[b][n]; V[b][n] = clamp(V[b][n], r[0], r[1]); }
+    let lam = 1e-3, c0 = cost(V);
+    for (let it = 0; it < 40; it++) {
+      const p0 = pos(V), e = vsub(p0, target); if (vlen(e) < 1e-4) break;
+      const J = names.map(([b, n]) => { const p1 = pos({ ...V, [b]: { ...V[b], [n]: V[b][n] + H } }); return [(p1[0] - p0[0]) / (H * DEG), (p1[1] - p0[1]) / (H * DEG), (p1[2] - p0[2]) / (H * DEG)]; });   // m / rad
+      const A = names.map(([b1], a) => names.map((_, c) => J[a].reduce((s2, v, i) => s2 + v * J[c][i], 0) + (a === c ? MU * (IK_W[b1] || 1) + lam : 0)));
+      const g = names.map(([b, n], a) => -(J[a].reduce((s2, v, i) => s2 + v * e[i], 0) + MU * (IK_W[b] || 1) * (V[b][n] - base[b][n]) * DEG));
+      let dx = solveLinN(A, g), ok = false;
+      for (let pass = 0; pass < 2; pass++) {   // tập hoạt động: tham số đang chạm giới hạn mà bước muốn đi ra ngoài → khóa lại, giải lại phần còn lại
+        const fixed = names.map(([b, n], j) => { const r = PARAMS[b][n], v = V[b][n]; return (v <= r[0] + 1e-9 && dx[j] < 0) || (v >= r[1] - 1e-9 && dx[j] > 0); });
+        if (!fixed.some(Boolean)) break;
+        const fr = names.map((_, j) => j).filter(j => !fixed[j]); dx = names.map(() => 0); if (!fr.length) break;
+        const sub = solveLinN(fr.map(a => fr.map(c => A[a][c])), fr.map(a => g[a])); fr.forEach((j, q) => { dx[j] = sub[q]; });
+      }
+      for (let tr = 0; tr < 6 && !ok; tr++) {
+        const W = {}; for (const b of chain) W[b] = { ...V[b] };
+        names.forEach(([b, n], j) => { const r = PARAMS[b][n]; W[b][n] = clamp(V[b][n] + clamp(dx[j] / DEG, -25, 25), r[0], r[1]); });
+        const c1 = cost(W); if (c1 < c0 - 1e-12) { V = W; c0 = c1; lam = Math.max(1e-6, lam * .5); ok = true; } else lam *= 4;
+      }
+      if (!ok) break;
+    }
+    const pe = pos(V); return { V, c: c0, err: vlen(vsub(pe, target)) };
+  };
+  let best = run(cur);
+  if (best.err > 4e-3) {
+    const seeds = [aimStart(base, chain, k, target, opt), from ? aimStart(cur, chain, k, target, opt) : null];
+    for (const sd of seeds) if (sd) { const c = run(sd); if (c.c < best.c) best = c; }
+  }
+  const out = {};
+  for (const b of chain) { const d = {}; let ch = false; for (const n of Object.keys(PARAMS[b])) { d[n] = r5(best.V[b][n]); if (Math.abs(best.V[b][n] - base[b][n]) > 1e-4) ch = true; } if (ch || from) out[b] = d; }
+  return out;
+}
+function solveLinN(A, b) {   // Gauss có chọn trụ cho ma trận vuông bất kỳ (≤ 12×12)
+  const n = b.length, M = A.map((r, i) => [...r, b[i]]);
+  for (let c = 0; c < n; c++) {
+    let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+    [M[c], M[p]] = [M[p], M[c]]; const d = M[c][c] || 1e-12;
+    for (let j = c; j <= n; j++) M[c][j] /= d;
+    for (let r = 0; r < n; r++) if (r !== c) { const f = M[r][c]; if (f) for (let j = c; j <= n; j++) M[r][j] -= f * M[c][j]; }
+  }
+  return M.map(r => r[n]);
+}
+/** Thu phóng biên độ: nhân độ lệch khỏi tư thế mặc định của khớp k với hệ số f (0 = về mặc định, 1 = giữ nguyên, >1 = mạnh hơn), kẹp theo khoảng cho phép. */
+export function scaleBoneParams(k, vals, f) {
+  const out = {}; for (const [n, r] of Object.entries(PARAMS[k] || {})) { const v = num(vals && vals[n], r[2]); out[n] = r5(clamp(r[2] + (v - r[2]) * f, r[0], r[1])); }
+  return out;
 }

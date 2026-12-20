@@ -76,7 +76,6 @@ import * as STK from './js/story-kit.js?v=act10'; import * as FMUS from './js/fi
 import * as AT from './js/attach-kit.js?v=7';
 import * as AK from './js/action-kit.js?v=ak8';
 import * as CMK from './js/clip-maker.js?v=cm14';
-import * as IKK from './js/ik-kit.js?v=ik1';
 import * as SK from './js/skin-kit.js?v=head1';
 import * as BS from './js/body-shape.js?v=shape2';
 import * as ENVK from './js/env-kit.js?v=toon2';
@@ -85,7 +84,7 @@ const uid=()=>Math.random().toString(36).slice(2,8)+Date.now().toString(36).slic
 const FONTS=['Be Vietnam Pro','Roboto','Montserrat','Playfair Display','Pacifico','Lobster','Dancing Script','Oswald','Arial','Georgia','Courier New','Impact'],V2=['txt','dlg','img','vid'],ICON={att:'📎',mot:'✨',clip:'🎞',txt:'T',dlg:'💬',img:'🖼',vid:'🎬',aud:'🎵',tts:'🗣',expr:'😀',bg:'■',fx:'',cam:'🎥'};
 let projects=[];try{projects=JSON.parse(localStorage.getItem(KEY)||'[]')}catch{}
 let DRAFT=null,CPV=null;const DRAFT_ID='__draft';
-const LV={on:false,gz:true,ready:false,g:null,rg:null,mk:{},chId:'',node:null,drag:null,vid:null,t0:0};   // 🎯 Tạo clip hiện trường (gizmo xương trong khung cảnh)
+const LV={on:false,gz:true,ready:false,g:null,rg:null,mg:null,sg:null,fine:false,msg:'',mk:{},chId:'',node:null,drag:null,vid:null,t0:0};   // 🎯 Tạo clip hiện trường (gizmo xương trong khung cảnh)
 let P=null,si=0,sel=null,tab='src',pps=60,t=0,playing=false,allMode=false,busy=false,manifest={characters:{},animations:[]},cq='',media=[];const murl={},spoken={};let envLib=[],lmodels=[],lysel=null,swapId=null,pswapId=null;
 function LVSTRIP(k,v){return Array.isArray(v)&&v.some(x=>x&&x.tmp===1)?v.filter(x=>!(x&&x.tmp===1)):v}   // khối clip tạm khi phát thử như video không bao giờ được lưu vào dự án
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(projects,LVSTRIP))}catch(e){say('Không lưu được: '+e.message)}},touch=()=>{P.updated=Date.now();persist();commit()};let tmr;const touchSoon=()=>{P.updated=Date.now();clearTimeout(tmr);tmr=setTimeout(()=>{persist();commit()},300)};
@@ -746,119 +745,90 @@ function lvInit(){
  LV.rg=new THREE.Group();LV.rg.visible=false;
  for(let i=0;i<3;i++){const rg=new THREE.Mesh(new THREE.TorusGeometry(1,.055,8,72),new THREE.MeshBasicMaterial({color:COL[i],depthTest:false,transparent:true,opacity:.95}));rg.userData.ax=i;rg.renderOrder=1001;if(i===0)rg.rotation.y=Math.PI/2;if(i===1)rg.rotation.x=Math.PI/2;LV.rg.add(rg)}
  tscene.add(LV.rg);
- LV.mv=new THREE.Group();LV.mv.visible=false;   // ✥ mũi tên IK theo trục X / Y / Z của nhân vật
- for(let i=0;i<3;i++){const M=()=>new THREE.MeshBasicMaterial({color:COL[i],depthTest:false,transparent:true,opacity:.95}),a=new THREE.Group();a.userData.ax=i;a.add(new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,1,8).translate(0,.5,0),M()),new THREE.Mesh(new THREE.ConeGeometry(.11,.3,12).translate(0,1.15,0),M()));if(i===0)a.rotation.z=-Math.PI/2;if(i===2)a.rotation.x=Math.PI/2;a.traverse(o=>{if(o.isMesh)o.renderOrder=1001});LV.mv.add(a)}
- tscene.add(LV.mv);
- LV.sq=new THREE.Mesh(new THREE.BoxGeometry(.2,.2,.2),new THREE.MeshBasicMaterial({color:0xffb84d,depthTest:false,transparent:true,opacity:.95}));LV.sq.renderOrder=1001;LV.sq.visible=false;tscene.add(LV.sq);   // ⤢ ô vuông thu phóng biên độ
- LV.sl=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]),new THREE.LineBasicMaterial({color:0xffb84d,depthTest:false,transparent:true,opacity:.7}));LV.sl.renderOrder=1000;LV.sl.visible=false;LV.sl.frustumCulled=false;tscene.add(LV.sl);
+ {const mat=i=>new THREE.MeshBasicMaterial({color:i<3?COL[i]:0xffffff,depthTest:false,transparent:true,opacity:.95}),tag=(m,ax)=>{m.userData.ax=ax;m.renderOrder=1001;return m},ori=(o,i)=>{if(i===0)o.rotation.z=-Math.PI/2;if(i===2)o.rotation.x=Math.PI/2;return o};
+  LV.mg=new THREE.Group();LV.mg.visible=false;   // ✥ Di chuyển (IK): 3 mũi tên theo trục nhân vật + chấm trắng kéo theo mặt phẳng màn hình
+  for(let i=0;i<3;i++){const g=new THREE.Group(),sh=tag(new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,1,8),mat(i)),i),cn=tag(new THREE.Mesh(new THREE.ConeGeometry(.13,.34,12),mat(i)),i);sh.position.y=.5;cn.position.y=1.17;g.add(sh,cn);LV.mg.add(ori(g,i))}
+  LV.mg.add(tag(new THREE.Mesh(new THREE.SphereGeometry(.17,12,10),mat(3)),3));tscene.add(LV.mg);
+  LV.sg=new THREE.Group();LV.sg.visible=false;   // ⤢ Thu phóng biên độ của xương: kéo ô vuông ra xa = mạnh hơn, kéo vào gần = nhẹ hơn
+  for(let i=0;i<3;i++){const g=new THREE.Group(),sh=tag(new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,1.1,8),mat(i)),i),bx=tag(new THREE.Mesh(new THREE.BoxGeometry(.2,.2,.2),mat(i)),i);sh.position.y=.55;bx.position.y=1.25;g.add(sh,bx);LV.sg.add(ori(g,i))}
+  tscene.add(LV.sg)}
  renderer.domElement.addEventListener('pointerdown',lvDown,true);   // pha capture: đứng trước OrbitControls để bấm trúng chấm / vòng xoay thì không xoay camera
  renderer.domElement.addEventListener('pointerdown',e=>{if(LV.on&&CM.isOpen())e.stopPropagation()});   // pha nổi bọt (sau OrbitControls): bấm trong khung không chọn nhầm nhân vật / đồ khác → không thoát trình chỉnh
  if(!document.getElementById('lvCss')){const st=document.createElement('style');st.id='lvCss';st.textContent='#lvBar{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:30;max-width:calc(100% - 16px);background:#11131bee;border:1px solid var(--line);border-radius:10px;padding:6px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;justify-content:center}#lvBar .lvc{display:flex;align-items:center;gap:4px;margin:0;color:var(--text);font-size:12px}#lvBar input[type=number]{width:62px;padding:4px 6px}#lvBar button{padding:5px 9px;font-size:12px}#lvBar .pri{background:var(--ac);border-color:var(--ac);color:#171322}#lvBar .lvh{width:100%;text-align:center;color:var(--muted);font-size:11px}';document.head.appendChild(st)}
 }
 function lvBarEl(){
  let b=$('lvBar');if(b)return b;b=document.createElement('div');b.id='lvBar';b.hidden=true;
- b.innerHTML='<b>🎯 Clip hiện trường</b><span id="lvBn" style="color:var(--ac)">Bấm một chấm xương trong khung</span><label class="lvc"><input type="checkbox" id="lvGz" checked>Gizmo</label><label class="lvc" title="Kéo chậm khoảng 3 lần để chỉnh tinh (xoay, IK, thu phóng)"><input type="checkbox" id="lvFine">Tinh</label><label class="lvc">Bắt đầu tại <input type="number" id="lvT0" min="0" step=".1">s</label><button id="lvPlay" title="Chèn clip nháp vào timeline tạm tại thời điểm này rồi chạy cả cảnh như video (nhân vật khác, âm thanh, camera…)">▶ Phát như video</button><button id="lvMake" class="pri" title="Tạo clip tạm trong tab Clip để thêm vào timeline">🎬 Tạo clip</button><div class="lvh" id="lvH"></div>';
+ b.innerHTML='<b>🎯 Clip hiện trường</b><span id="lvBn" style="color:var(--ac)">Bấm một chấm xương trong khung</span><label class="lvc"><input type="checkbox" id="lvGz" checked>Gizmo</label><label class="lvc" title="Kéo chậm hơn ~3 lần để chỉnh tinh"><input type="checkbox" id="lvFine">Tinh</label><label class="lvc">Bắt đầu tại <input type="number" id="lvT0" min="0" step=".1">s</label><button id="lvPlay" title="Chèn clip nháp vào timeline tạm tại thời điểm này rồi chạy cả cảnh như video (nhân vật khác, âm thanh, camera…)">▶ Phát như video</button><button id="lvMake" class="pri" title="Tạo clip tạm trong tab Clip để thêm vào timeline">🎬 Tạo clip</button><div class="lvh" id="lvHint"></div>';
  $('stage').appendChild(b);
  $('lvGz').onchange=e=>{LV.gz=e.target.checked};$('lvFine').onchange=e=>{LV.fine=e.target.checked};$('lvPlay').onclick=()=>LV.vid?lvVideoEnd():lvVideoStart();$('lvMake').onclick=lvMake;
  return b}
-function lvOpen(){lvInit();LV.chId='';LV.drag=null;if(!LV.on)return;lvBarEl().hidden=false;$('lvT0').value=r2(LV.t0||0);$('lvGz').checked=LV.gz;$('lvFine').checked=!!LV.fine;LV.hk='';$('lvPlay').textContent='▶ Phát như video'}
-function lvClose(){lvVideoEnd(true);LV.on=false;LV.drag=null;const b=$('lvBar');if(b)b.hidden=true;if(LV.g){LV.g.visible=false;LV.rg.visible=false;LV.mv.visible=false;LV.sq.visible=false;LV.sl.visible=false}}
+function lvOpen(){lvInit();LV.chId='';LV.drag=null;if(!LV.on)return;lvBarEl().hidden=false;$('lvT0').value=r2(LV.t0||0);$('lvGz').checked=LV.gz;$('lvPlay').textContent='▶ Phát như video'}
+function lvClose(){lvVideoEnd(true);LV.on=false;LV.drag=null;const b=$('lvBar');if(b)b.hidden=true;if(LV.g){LV.g.visible=false;LV.rg.visible=false;LV.mg.visible=false;LV.sg.visible=false}}
 function lvBuild(ch,r){
  LV.chId=ch.id;LV.node=r.g;while(LV.g.children.length)LV.g.remove(LV.g.children[0]);LV.mk={};
  const by=K.buildRig(r.o).byKey;
  for(const k of AK.BONES){const b=by[k];if(!b)continue;const m=new THREE.Mesh(new THREE.SphereGeometry(1,14,10),new THREE.MeshBasicMaterial({color:/^l[A-Z]/.test(k)?0x4da3ff:/^r[A-Z]/.test(k)?0xff6b6b:0xffd54d,depthTest:false,transparent:true,opacity:.92}));
   m.renderOrder=1000;m.userData.bone=k;m.userData.node=b;m.userData.c0=m.material.color.getHex();LV.g.add(m);LV.mk[k]=m}}
-const _lq=new THREE.Quaternion(),_lr=new THREE.Vector3(),_lV=new THREE.Vector3();
-/* Chiếu điểm 3D ra pixel màn hình (toạ độ client). fn nhận pr(p) với p là Vector3 hoặc [x,y,z]. */
-function lvProj(fn){const co=fxCamOn();camera.updateMatrixWorld();const b=renderer.domElement.getBoundingClientRect();try{return fn(p=>{if(Array.isArray(p))_lV.set(p[0],p[1],p[2]);else _lV.copy(p);_lV.project(camera);return[b.left+(_lV.x*.5+.5)*b.width,b.top+(-_lV.y*.5+.5)*b.height]})}finally{fxCamOff(co)}}
-const LVH={rot:'Kéo vòng xoay (đỏ X · xanh Y · lam Z). Shift = bước 15°. Bật “Tinh” để kéo chậm ~3 lần.',
- ik:'IK: kéo mũi tên (theo một trục) hoặc chấm trắng (tự do) — bàn tay, bàn chân, đầu, cổ, ngực… kéo thẳng tới đó, các khớp phía trên tự gập theo.',
- hips:'Kéo mũi tên hoặc chấm trắng: dời cả người (Hông).',
- noik:'Xương này không có IK — chọn bàn tay, bàn chân, đầu, cổ, ngực, khuỷu, gối (hoặc Hông để dời cả người), hoặc bấm ⟳ để xoay.',
- scl:'Kéo ô vuông ra xa = biên độ của xương này mạnh hơn, kéo vào gần = nhẹ hơn (so với dáng mặc định).',
- none:'Bấm một chấm xương trong khung. Công cụ ✥ IK · ⟳ xoay · ⤢ thu phóng ở góc phải.'};
+const _lq=new THREE.Quaternion();
 function lvUpdate(){
  if(!LV.ready)return;
  const ch=LV.on&&CM.isOpen()?chOf():null,r=ch&&R[ch.id];
  if(LV.vid&&(!playing||t>=LV.vid.end))lvVideoEnd();
  const show=!!r&&LV.gz&&!playing&&!LV.vid&&!EXP;
- LV.g.visible=show;if(!show){LV.rg.visible=LV.mv.visible=LV.sq.visible=LV.sl.visible=false;return}
+ LV.g.visible=show;if(!show){LV.rg.visible=false;LV.mg.visible=false;LV.sg.visible=false;return}
  gzG.visible=false;
  if(LV.chId!==ch.id||LV.node!==r.g)lvBuild(ch,r);
  const k=CM.bone();
  for(const key in LV.mk){const m=LV.mk[key];m.userData.node.getWorldPosition(m.position);const sz=Math.max(.01,camera.position.distanceTo(m.position)*.012);m.scale.setScalar(key===k?sz*1.7:sz);m.material.color.setHex(key===k?0xffffff:m.userData.c0)}
- const mk=k&&LV.mk[k],hasMv=!!mk&&(k==='hips'||IKK.canIK(k));
- LV.rg.visible=!!mk&&tool==='rot';LV.mv.visible=hasMv&&tool==='move';LV.sq.visible=LV.sl.visible=!!mk&&tool==='scl';
- if(mk){const Qg=r.g.getWorldQuaternion(_lq),sc=Math.max(.05,camera.position.distanceTo(mk.position)*.09);
-  for(const g of [LV.rg,LV.mv])if(g.visible){g.position.copy(mk.position);g.quaternion.copy(Qg);g.scale.setScalar(sc);g.updateMatrixWorld(true)}
-  if(LV.sq.visible){_lr.setFromMatrixColumn(camera.matrixWorld,0);LV.sq.position.copy(mk.position).addScaledVector(_lr,sc*.8);LV.sq.scale.setScalar(sc*.9);LV.sq.updateMatrixWorld(true);const pa=LV.sl.geometry.attributes.position;pa.setXYZ(0,mk.position.x,mk.position.y,mk.position.z);pa.setXYZ(1,LV.sq.position.x,LV.sq.position.y,LV.sq.position.z);pa.needsUpdate=true}}
- const dg=LV.drag;if(dg&&dg.m==='ik'&&dg.settle&&dg.dl){dg.sn=(dg.sn||0)+1;if(dg.sn>40)dg.settle=false;else lvIKApply(dg)}   // chưa tới đích (nhảy xa / kéo nhanh): mỗi khung hình giải tiếp
- const bn=$('lvBn');if(bn){const tx=(k?'Xương: '+CMK.boneLabel(k):'Bấm một chấm xương trong khung')+(LV.info?' · '+LV.info:'');if(bn.textContent!==tx)bn.textContent=tx}
- const hk=!k?'none':tool==='rot'?'rot':tool==='scl'?'scl':k==='hips'?'hips':IKK.canIK(k)?'ik':'noik',hh=$('lvH');if(hh&&LV.hk!==hk){LV.hk=hk;hh.textContent=LVH[hk]}}
-/* Chọn chấm xương theo KHOẢNG CÁCH TRÊN MÀN HÌNH tới ngón tay / con trỏ (không dùng tia 3D: chấm tay và chấm đùi chồng nhau ở vùng hông, tia 3D chọn chấm gần camera nhất nên dễ chọn nhầm).
-   tight = chỉ chấm KHÁC chấm đang chọn và rất gần (ưu tiên hơn vòng / mũi tên đang phủ lên nó). Hai chấm cách nhau < 3 px thì lấy chấm gần camera hơn. */
-function lvPickBone(e,tight){
- const rad=e.pointerType==='touch'?30:16,cur=CM.bone();
- return lvProj(pr=>{const c=[];for(const k in LV.mk){const m=LV.mk[k],s=pr(m.position),d=Math.hypot(s[0]-e.clientX,s[1]-e.clientY),lim=tight?(k===cur?-1:rad*.5):rad;if(d<=lim)c.push({k,d,z:camera.position.distanceTo(m.position)})}
-  if(!c.length)return null;c.sort((a,b)=>a.d-b.d);return c.filter(x=>x.d<c[0].d+3).sort((a,b)=>a.z-b.z)[0].k})}
+ const mk=k&&LV.mk[k],mvOk=k&&(k==='hips'||!!AK.ikChain(k));
+ LV.rg.visible=!!mk&&tool==='rot';LV.mg.visible=!!mk&&tool==='move'&&mvOk;LV.sg.visible=!!mk&&tool==='scl';
+ if(mk){const gr=tool==='move'?LV.mg:tool==='scl'?LV.sg:LV.rg;if(gr.visible){gr.position.copy(mk.position);gr.quaternion.copy(r.g.getWorldQuaternion(_lq));gr.scale.setScalar(Math.max(.05,camera.position.distanceTo(mk.position)*.09));gr.updateMatrixWorld(true)}}
+ const bn=$('lvBn');if(bn){const tx=LV.msg||(k?'Xương: '+CMK.boneLabel(k):'Bấm một chấm xương trong khung');if(bn.textContent!==tx)bn.textContent=tx}
+ const hn=$('lvHint');if(hn){const tx=tool==='move'?(k&&!mvOk?'Xương này không có IK — chọn Tay / Cẳng tay / Bàn tay, Chân, Đầu, Cổ, Ngực hoặc Hông (dịch chuyển cả người), hoặc bấm ⟳ để xoay.':'✥ IK: kéo mũi tên (đỏ X · xanh Y · lam Z) hoặc chấm trắng để kéo thẳng bàn tay / bàn chân / đầu tới điểm muốn — các khớp phía trên tự gập theo. Hông = dời cả người.'):tool==='scl'?'⤢ Biên độ: kéo ô vuông ra xa = chuyển động của xương này mạnh hơn, kéo vào gần = nhẹ hơn, về tâm = trả về tư thế gốc.':'⟳ Xoay: kéo vòng (đỏ X · xanh Y · lam Z; giữ Shift = bước 15°). Chọn ô "Tinh" để kéo chậm hơn.';if(hn.textContent!==tx)hn.textContent=tx}}
+/** Chọn chấm xương gần ngón tay / con trỏ nhất trong bán kính ~18 px (30 px khi chạm) — chấm bé và chồng lên nhau ở hông nên bấm trúng bằng tia 3D rất dễ nhầm sang chân. */
+function lvPickMk(e){ndc(e);const b=renderer.domElement.getBoundingClientRect(),O=ray.ray.origin,D=ray.ray.direction,pxA=2*Math.tan((camera.fov||50)*Math.PI/360)/Math.max(1,b.height),rad=(e.pointerType==='touch'?30:18)*pxA;let best=null,bd=1e9;
+ for(const k in LV.mk){const w=LV.mk[k].position.clone().sub(O),t=w.dot(D);if(t<=0)continue;const q=w.addScaledVector(D,-t).length()/t-(k===CM.bone()?4*pxA:0);if(q<rad&&q<bd){bd=q;best=k}}return best}
+const lvPlaneHit=(e,P0,n)=>{ndc(e);return ray.ray.intersectPlane(new THREE.Plane().setFromNormalAndCoplanarPoint(n,P0),new THREE.Vector3())};
 function lvDown(e){
- if(e.button||!LV.on||!CM.isOpen()||!LV.g||!LV.g.visible)return;
- const stop=()=>{e.stopPropagation();e.preventDefault()},cur=CM.bone(),mk=cur&&LV.mk[cur],rad=e.pointerType==='touch'?30:16;
- const tk=lvPickBone(e,true);if(tk){CM.select(tk);return stop()}
- if(mk&&tool==='rot'&&LV.rg.visible){ndc(e);const h=ray.intersectObjects(LV.rg.children,false)[0];if(h){lvStartRot(e,h.object.userData.ax,h.point);return stop()}}
- if(mk&&tool==='move'&&LV.mv.visible){
-  const ch=chOf(),r=ch&&R[ch.id];
-  if(r){const Qg=r.g.getWorldQuaternion(new THREE.Quaternion()),sc=Math.max(.05,camera.position.distanceTo(mk.position)*.09),
-   best=lvProj(pr=>{const A=pr(mk.position),px=e.clientX,py=e.clientY;let bd=1e9,bx=-1;
-    for(let i=0;i<3;i++){const B=pr(mk.position.clone().addScaledVector(AXV[i].clone().applyQuaternion(Qg),sc*1.3)),vx=B[0]-A[0],vy=B[1]-A[1],L2=vx*vx+vy*vy||1,u=Math.max(0,Math.min(1,((px-A[0])*vx+(py-A[1])*vy)/L2)),d=Math.hypot(px-(A[0]+u*vx),py-(A[1]+u*vy));if(d<bd){bd=d;bx=i}}
-    const dc=Math.hypot(px-A[0],py-A[1]);return dc<=rad*.8?{ax:-1}:bd<=rad*.6?{ax:bx}:null});
-   if(best){lvStartIK(e,best.ax);return stop()}}}
- if(mk&&tool==='scl'&&LV.sq.visible){const s=lvProj(pr=>pr(LV.sq.position));if(Math.hypot(s[0]-e.clientX,s[1]-e.clientY)<=rad*1.1){lvStartScl(e);return stop()}}
- const wk=lvPickBone(e,false);if(wk){CM.select(wk);return stop()}}
-function lvListen(){addEventListener('pointermove',lvMove);addEventListener('pointerup',lvUp,{once:true});addEventListener('pointercancel',lvUp,{once:true})}
-/* ⟳ Xoay: góc cộng dồn từng bước nhỏ, tối đa 12° mỗi sự kiện (js/ik-kit.js RingDrag); vòng nhìn nghiêng thì kéo theo tiếp tuyến. Mỗi lần giải khớp xuất phát từ nghiệm trước nên az / twist không nhảy. */
-function lvStartRot(e,ax,hit){
+ if(e.button||!LV.on||!CM.isOpen()||!LV.g||!LV.g.visible)return;ndc(e);
+ const gr=tool==='move'?LV.mg:tool==='scl'?LV.sg:LV.rg;
+ if(gr.visible){const h=ray.intersectObjects(gr.children,true)[0];if(h){lvStart(e,h.object.userData.ax,h);e.stopPropagation();e.preventDefault();return}}
+ const bk=lvPickMk(e);if(bk){CM.select(bk);e.stopPropagation();e.preventDefault()}}
+function lvStart(e,ax,hit){
  const ch=chOf(),r=ch&&R[ch.id],k=CM.bone(),mk=LV.mk[k];if(!r||!mk)return;
- const Qg=r.g.getWorldQuaternion(new THREE.Quaternion()),d=AXV[ax].clone().applyQuaternion(Qg),pose=CM.poseAt();if(!pose)return;
- const rd=new IKK.RingDrag({proj:null,P0:mk.position.toArray(),d:d.toArray(),grab:hit.toArray(),cam:camera.position.toArray(),ptr:[e.clientX,e.clientY]});
- LV.drag={m:'rot',k,ax,rd,pose,cur:{...pose[k]}};CM.gizBegin('xoay '+k);lvListen()}
-/* ✥ IK: kéo điểm cuối (hoặc dời cả người nếu là Hông). Độ dời trên màn hình → hệ nhân vật → mét của action-kit (chia cho tỉ lệ người thật / người chuẩn). */
-function lvStartIK(e,ax){
- const ch=chOf(),r=ch&&R[ch.id],k=CM.bone(),mk=LV.mk[k];if(!r||!mk)return;
- const ctx=CM.ikCtx(),pose=CM.poseAt();if(!ctx||!pose)return;
- const Qg=r.g.getWorldQuaternion(new THREE.Quaternion()),P0=mk.position.clone(),v={m:'ik',k,ax,P0,Qi:Qg.clone().invert(),pose,root:ctx.root,opt:ctx.opt,ground:ctx.ground,dl:null};
- if(ax>=0){v.d=AXV[ax].clone().applyQuaternion(Qg);v.s0=axS(e,P0,v.d);if(v.s0===null)return}
- else{v.pl=new THREE.Plane().setFromNormalAndCoplanarPoint(camera.getWorldDirection(new THREE.Vector3()).negate(),P0);ndc(e);v.W0=ray.ray.intersectPlane(v.pl,new THREE.Vector3());if(!v.W0)return}
- const sk=AK.skeleton(pose,ctx.opt).pos,ad=Math.hypot(sk.head[0]-sk.hips[0],sk.head[1]-sk.hips[1],sk.head[2]-sk.hips[2]),hm=LV.mk.hips,hd=LV.mk.head;
- v.kk=hm&&hd&&ad>.05?Math.max(.05,hm.position.distanceTo(hd.position)/ad):1;
- v.E0=IKK.effector(pose,k,ctx.root,ctx.opt,ctx.ground);
- LV.drag=v;CM.gizBegin('kéo '+k);lvListen()}
-function lvIKApply(v){
- const dl=v.dl;if(!dl)return;
- if(v.k==='hips'){CM.gizSet('root',{x:v.root.x+dl.x,z:v.root.z+dl.z,lift:Math.max(0,v.root.lift+dl.y)});return}
- const s=IKK.solveIK(v.pose,v.k,[v.E0[0]+dl.x,v.E0[1]+dl.y,v.E0[2]+dl.z],{root:v.root,opt:v.opt,ground:v.ground});if(!s)return;
- for(const j in s.values)Object.assign(v.pose[j],s.values[j]);CM.gizSetMany(s.values);v.settle=!s.reached;
- LV.info=s.reached?'':'ngoài tầm với '+Math.round(s.err*100)+' cm'}
-/* ⤢ Thu phóng: biên độ của xương = dáng mặc định + (số đo lúc bấm − mặc định) × hệ số; hệ số = khoảng cách con trỏ tới chấm xương / khoảng cách lúc bấm. */
-function lvStartScl(e){
- const k=CM.bone(),mk=LV.mk[k],pose=CM.poseAt();if(!mk||!pose)return;
- const c=lvProj(pr=>pr(mk.position));
- LV.drag={m:'scl',k,c,d0:Math.max(20,Math.hypot(e.clientX-c[0],e.clientY-c[1])),p0:{...pose[k]}};CM.gizBegin('thu phóng '+k);lvListen()}
+ const pose=CM.poseAt();if(!pose)return;
+ const Qg=r.g.getWorldQuaternion(new THREE.Quaternion()),P0=mk.position.clone(),d=ax<3?AXV[ax].clone().applyQuaternion(Qg):null,v={k,tool,ax,pose,p0:{...pose[k]},opt:CM.lockOpt(),P0,Qg,d,last:null,from:null,th:0};
+ if(tool==='rot'){   // vòng nhìn khá thẳng: góc con trỏ quanh tâm vòng · vòng nằm gần song song tia nhìn (nhìn nghiêng): giao tia với mặt phẳng vòng văng rất xa → kéo theo tiếp tuyến trong mặt phẳng song song màn hình
+  const view=camera.position.clone().sub(P0).normalize();v.face=Math.abs(view.dot(d))>.35;
+  if(v.face){v.a=axA(e,P0,d);if(v.a===null)return}
+  else{const rel=hit.point.clone().sub(P0);rel.addScaledVector(d,-rel.dot(d));v.R0=Math.max(.01,rel.length());v.rel0=rel;v.nv=view;v.hv=lvPlaneHit(e,P0,view);if(!v.hv)return}}
+ else if(tool==='move'){
+  if(k!=='hips'&&!AK.ikChain(k))return;
+  const sk=AK.skeleton(pose,v.opt).pos,hd=LV.mk.head,hp=LV.mk.hips;
+  v.sc=hd&&hp?hp.position.distanceTo(hd.position)/Math.max(.01,Math.hypot(sk.head[0]-sk.hips[0],sk.head[1]-sk.hips[1],sk.head[2]-sk.hips[2])):1;if(!(v.sc>0))v.sc=1;   // mét nhân vật → đơn vị thế giới
+  v.eff0=sk[k];v.root0={x:0,z:0,lift:0,...(pose.root||{})};
+  if(ax<3){v.s0=axS(e,P0,d);if(v.s0===null)return}else{v.pn=camera.getWorldDirection(new THREE.Vector3());v.h0=lvPlaneHit(e,P0,v.pn);if(!v.h0)return}}
+ else{if(ax>2)return;v.s0=axS(e,P0,d);if(v.s0===null)return;const L=LV.sg.scale.x*1.25;if(Math.abs(v.s0)<L*.3)v.s0=L*(v.s0<0?-1:1)}
+ LV.drag=v;CM.gizBegin((tool==='move'?'kéo IK ':tool==='scl'?'biên độ ':'xoay ')+k);
+ addEventListener('pointermove',lvMove);addEventListener('pointerup',lvUp,{once:true});addEventListener('pointercancel',lvUp,{once:true})}
 function lvMove(e){
  const v=LV.drag;if(!v)return;
- if(v.m==='rot'){
-  let th=lvProj(pr=>{v.rd.proj=pr;return v.rd.move([e.clientX,e.clientY],LV.fine)});if(e.shiftKey)th=Math.round(th/15)*15;
-  const h=th*Math.PI/360,s=Math.sin(h),R=[v.ax===0?s:0,v.ax===1?s:0,v.ax===2?s:0,Math.cos(h)],sol=AK.solveJoint(v.k,AK.rotatedJoint(v.pose,v.k,R),v.cur);
-  v.cur=sol;CM.gizSet(v.k,sol);LV.info=(Math.round(th*10)/10)+'°'}
- else if(v.m==='ik'){
-  let dW;if(v.ax>=0){const s=axS(e,v.P0,v.d);if(s===null)return;dW=v.d.clone().multiplyScalar(s-v.s0)}
-  else{ndc(e);const h=ray.ray.intersectPlane(v.pl,new THREE.Vector3());if(!h)return;dW=h.sub(v.W0)}
-  v.dl=dW.applyQuaternion(v.Qi).divideScalar(v.kk*(LV.fine?3:1));v.sn=0;v.settle=false;LV.info='';lvIKApply(v)}
- else if(v.m==='scl'){
-  const f=IKK.scaleFactor(Math.hypot(e.clientX-v.c[0],e.clientY-v.c[1]),v.d0,LV.fine);CM.gizSet(v.k,IKK.scaleAmp(v.k,v.p0,f));LV.info='biên độ ×'+f.toFixed(2)}}
-function lvUp(){removeEventListener('pointermove',lvMove);const v=LV.drag;if(!v)return;
- if(v.m==='ik'&&v.settle)for(let i=0;i<8&&v.settle;i++)lvIKApply(v);   // nhả chuột khi chưa tới đích: giải nốt
- LV.drag=null;LV.info='';CM.gizEnd()}
+ if(v.tool==='rot'){
+  let dth;
+  if(v.face){const a=axA(e,v.P0,v.d);if(a===null)return;dth=((a-v.a+540)%360)-180;v.a=a}
+  else{const h=lvPlaneHit(e,v.P0,v.nv);if(!h)return;const rc=v.rel0.clone().applyAxisAngle(v.d,v.th*Math.PI/180),t=v.d.clone().cross(rc).normalize(),tp=t.addScaledVector(v.nv,-v.nv.dot(t));dth=h.clone().sub(v.hv).dot(tp)/(v.R0*Math.max(tp.lengthSq(),.25))*180/Math.PI;v.hv=h}
+  v.th+=Math.max(-40,Math.min(40,dth))*(LV.fine?.33:1);   // cộng dồn từng bước nhỏ: không nhảy khi qua ±180° và không bị vọt khi con trỏ lệch xa
+  const th=e.shiftKey?Math.round(v.th/15)*15:v.th,h=th*Math.PI/360,s=Math.sin(h),R=[v.ax===0?s:0,v.ax===1?s:0,v.ax===2?s:0,Math.cos(h)];
+  v.last=AK.solveJoint(v.k,AK.rotatedJoint(v.pose,v.k,R,v.opt),v.last||v.p0,{damp:2e-6});CM.gizSet(v.k,v.last);return}
+ if(v.tool==='move'){
+  let dW;
+  if(v.ax<3){const s=axS(e,v.P0,v.d);if(s===null)return;dW=v.d.clone().multiplyScalar(s-v.s0)}else{const h=lvPlaneHit(e,v.P0,v.pn);if(!h)return;dW=h.sub(v.h0)}
+  if(LV.fine)dW.multiplyScalar(.33);
+  const dm=dW.applyQuaternion(v.Qg.clone().invert()).multiplyScalar(1/v.sc);
+  if(v.k==='hips'){CM.gizSetMany({root:{x:v.root0.x+dm.x,z:v.root0.z+dm.z,lift:Math.max(0,v.root0.lift+dm.y)}});return}
+  const sol=AK.solveIK(v.pose,v.k,[v.eff0[0]+dm.x,v.eff0[1]+dm.y,v.eff0[2]+dm.z],v.opt,v.from);if(sol){v.from=sol;CM.gizSetMany(sol)}return}
+ const s=axS(e,v.P0,v.d);if(s===null)return;const f=Math.max(0,Math.min(3,s/v.s0));LV.msg='Biên độ ×'+f.toFixed(2);CM.gizSet(v.k,AK.scaleBoneParams(v.k,v.p0,f))}
+function lvUp(){removeEventListener('pointermove',lvMove);if(!LV.drag)return;LV.drag=null;LV.msg='';CM.gizEnd()}
 /** ▶ Phát như video: chèn clip nháp (khối TẠM, không lưu vào dự án) lên timeline của nhân vật tại “Bắt đầu tại”, chạy cả cảnh, dừng ở cuối clip. */
 function lvVideoStart(){
  const ch=chOf();if(!ch||!DRAFT||LV.vid||!CM.isOpen())return;
