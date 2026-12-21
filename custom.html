@@ -230,9 +230,9 @@ import * as M from './js/model-loader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {TransformControls} from 'three/addons/controls/TransformControls.js';
 import {mapClip} from './js/retarget.js';
-import * as K from './js/character-kit.js?v=st2';
+import * as K from './js/character-kit.js?v=st3';
 import * as SK from './js/skin-kit.js?v=head1';
-import * as BS from './js/body-shape.js?v=shape3';
+import * as BS from './js/body-shape.js?v=shape4';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -283,6 +283,7 @@ function setupScene() {
     const meshes = [];
     for (const g of S.groups) for (const p of g.pieces) if (p._rt && p._rt.holder.visible) p._rt.content.traverse(o => { if (o.isMesh) meshes.push(o); });
     if (S.model) S.model.traverse(o => { if (o.isMesh && o.visible && isBodyMesh(o)) meshes.push(o); });   // bấm vào thân → chọn "Cơ thể gốc"
+    for (const o of meshes) if (o.isSkinnedMesh && o.skeleton) { o.skeleton.update(); o.boundingSphere = null; o.boundingBox = null; }   // three r160 giữ vùng bao của đồ skin mãi từ lần bấm đầu → sau khi dời / phóng / phát clip thì bấm trượt; tính lại theo pose hiện tại
     const hit = ray.intersectObjects(meshes, false)[0];
     if (hit) { const uid = hit.object.userData.pieceUid; if (!uid) { select(BODY); pickMesh(hit.object); } else for (const g of S.groups) { const p = g.pieces.find(x => x.uid === uid); if (p) { select(g.id, p.uid); break; } } }
   });
