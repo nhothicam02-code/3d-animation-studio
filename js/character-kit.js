@@ -729,6 +729,24 @@ export function applyItemSmooth(content, group) {
     }
   });
 }
+/** Blend "Giữ vùng sáng": nhuộm màu nhưng pixel gần trắng (bóng vẽ trắng) được giữ nguyên. */
+function patchKeep(m) {
+  if (m.userData.keepU) return m.userData.keepU;
+  const u = m.userData.keepU = {uTint: {value: new THREE.Color()}, uAmt: {value: 0}, uKeep: {value: 0}};
+  m.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, u);
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', '#include <common>\nuniform vec3 uTint; uniform float uAmt; uniform float uKeep;')
+      .replace('#include <map_fragment>', `#include <map_fragment>
+        float wh = min(diffuseColor.r, min(diffuseColor.g, diffuseColor.b));
+        float prot = uKeep > 0.0 ? smoothstep(uKeep - 0.12, uKeep, wh) : 0.0;
+        vec3 tinted = diffuseColor.rgb * mix(vec3(1.0), uTint, uAmt);
+        diffuseColor.rgb = mix(tinted, diffuseColor.rgb, prot);`);
+  };
+  m.customProgramCacheKey = () => 'keepblend';
+  m.needsUpdate = true;
+  return u;
+}
 export function applyPiece(group, piece) {
   const rt = piece._rt;
   if (!rt) return;
@@ -749,8 +767,13 @@ export function applyPiece(group, piece) {
   rt.holder.visible = group.visible !== false && piece.visible !== false;
   if (rt.mats.length) { rt.mats[0].color.set(group.color); rt.mats[1].color.set(group.color2 || group.color); }
   if (rt.tint && rt.tint.length) { // đồ nhập/thư viện: pha màu với màu gốc của mô hình
-    const t = new THREE.Color(group.color || '#ffffff'), b = Math.min(Math.max(group.blend || 0, 0), 1), mul = group.blendMode === 'multiply';
-    for (const m of rt.tint) { m.color.copy(m._base); if (b > 0) m.color.lerp(mul ? m._base.clone().multiply(t) : t, b); }
+    const t = new THREE.Color(group.color || '#ffffff'), b = Math.min(Math.max(group.blend || 0, 0), 1), mul = group.blendMode === 'multiply', keep = group.blendMode === 'keep';
+    const kv = Math.pow(Math.min(Math.max(group.blendKeep ?? 0.9, 0), 1), 2.2); // slider sRGB → linear
+    for (const m of rt.tint) {
+      m.color.copy(m._base);
+      if (keep) { const u = patchKeep(m); u.uTint.value.copy(t); u.uAmt.value = b; u.uKeep.value = kv; }
+      else { if (m.userData.keepU) m.userData.keepU.uAmt.value = 0; if (b > 0) m.color.lerp(mul ? m._base.clone().multiply(t) : t, b); }
+    }
   }
   applyItemSmooth(rt.content, group);
   applyItemFinish(rt.content, group.finish);   // độ bóng / kim loại / IOR / độ đục RIÊNG của món (group.finish; rỗng = như gốc)
