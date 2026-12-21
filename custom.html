@@ -19,7 +19,7 @@ h2{font-size:13px;margin:16px 0 9px;letter-spacing:.3px;text-transform:uppercase
 .center{display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0}
 .gz{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px;align-items:flex-end;max-width:62%;z-index:3}
 .gz .gr{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.gz button,.gzv button{padding:7px 10px;font-size:12px;min-height:34px;background:#171923e6;border:1px solid var(--line);border-radius:9px;color:inherit}
-.gz button.on{background:var(--accent);border-color:var(--accent);color:#171322}.gz button.lock.on{background:#c0483f;border-color:#c0483f;color:#fff}
+.grow button.smtick{font-size:11px;padding:3px 7px;white-space:nowrap}.grow button.smtick.on{background:var(--accent);border-color:var(--accent);color:#171322}.gz button.on{background:var(--accent);border-color:var(--accent);color:#171322}.gz button.lock.on{background:#c0483f;border-color:#c0483f;color:#fff}
 .gz label.gf{display:flex;gap:6px;align-items:center;margin:0;padding:7px 10px;min-height:34px;background:#171923e6;border:1px solid var(--line);border-radius:9px;font-size:12px;color:inherit;cursor:pointer}.gz label.gf input{width:auto;margin:0}.gz label.gf.on{border-color:var(--accent)}
 .gz .gh{font-size:11px;color:var(--gold);background:#171923e6;border-radius:8px;padding:4px 8px;text-align:right}.gz .gh:empty{display:none}
 .gzv{position:absolute;left:8px;top:52px;display:flex;flex-direction:column;gap:5px;z-index:3}.gzv button{text-align:left;padding:6px 9px;min-height:30px;font-size:11px}.gzv b{font-size:10px;color:var(--muted);padding-left:2px}
@@ -503,7 +503,7 @@ function renderOutfit() {
   $('outfit').innerHTML = bodyRow() + S.groups.map(g => {
     const slot = K.SLOTS.find(s => s.id === g.slot);
     return '<div class="grp' + (S.sel?.g === g.id ? ' sel' : '') + '"><div class="grow" data-g="' + g.id + '"><span>' + (slot ? slot.icon : '•') + '</span><b title="' + esc(g.name) + '">' + esc(g.name) + '</b>' +
-      '<button data-act="vis" data-g="' + g.id + '" title="Ẩn/hiện">' + (g.visible === false ? '🚫' : '👁') + '</button><button data-act="del" data-g="' + g.id + '" class="danger" title="Xóa">🗑</button></div>' +
+      '<button data-act="smooth" data-g="' + g.id + '" class="smtick' + (g.smooth === 'on' ? ' on' : '') + '" title="Làm mượt (smooth shading) món này — tick = bật, bỏ tick = theo cài đặt chung của Studio. Chỉnh góc / ép tắt ở bảng bên phải.">' + (g.smooth === 'on' ? '☑' : '☐') + ' smooth</button><button data-act="vis" data-g="' + g.id + '" title="Ẩn/hiện">' + (g.visible === false ? '🚫' : '👁') + '</button><button data-act="del" data-g="' + g.id + '" class="danger" title="Xóa">🗑</button></div>' +
       g.pieces.map(p => '<div class="prow' + (S.sel?.p === p.uid ? ' sel' : '') + '" data-g="' + g.id + '" data-p="' + p.uid + '"><span>' + esc(p.label) + '</span>' + (p._rt ? '' : '<span class="warn" title="Không tìm thấy xương/hình để gắn">⚠</span>') + '</div>').join('') + '</div>';
   }).join('');
 }
@@ -511,6 +511,7 @@ $('outfit').onclick = e => {
   const b = e.target.closest('[data-act]');
   if (b && b.dataset.act === 'bvis') { $('showBody').checked = !$('showBody').checked; setBodyVisible($('showBody').checked); renderOutfit(); return; }
   if (b) { const g = S.groups.find(x => x.id === b.dataset.g); if (!g) return;
+    if (b.dataset.act === 'smooth') { if (g.smooth === 'on') delete g.smooth; else g.smooth = 'on'; g.pieces.forEach(q => K.applyPiece(g, q)); applyBody(); dirty(); renderOutfit(); fillEditor(); return; }
     if (b.dataset.act === 'vis') { g.visible = g.visible === false; g.pieces.forEach(p => K.applyPiece(g, p)); dirty(); renderOutfit(); fillEditor(); }
     else deleteGroup(g.id);
     return; }
