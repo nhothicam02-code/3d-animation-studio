@@ -3,7 +3,7 @@
   "id": "ni-mxuu2eze",
   "name": "Ni",
   "base": "20261219092518_57162845_2.character.json",
-  "updatedAt": "2026-12-19T20:15:03.498Z",
+  "updatedAt": "2026-12-21T01:54:47.315Z",
   "items": [
     {
       "id": "gcy095ul",
@@ -41,56 +41,45 @@
           }
         }
       ],
-      "headHideDone": true
+      "headHideDone": true,
+      "smooth": "on"
     },
     {
-      "id": "gp8g7x09",
+      "id": "gbvietw0",
       "slot": "hair",
       "preset": "import",
-      "name": "Untitled 6",
-      "color": "#915f5f",
+      "name": "Tóc dài",
+      "color": "#5e80ad",
       "color2": "#ffffff",
-      "blend": 1,
+      "blend": 0.6,
       "blendMode": "mix",
       "visible": true,
       "pieces": [
         {
-          "uid": "pvuh4kur",
+          "uid": "prwlr7xi",
           "part": "file",
-          "label": "Untitled 6",
+          "label": "Tóc dài",
           "bone": "head",
           "pos": [
-            0.0057,
-            0.1725,
-            0.0191
+            0.0135,
+            0.0595,
+            0
           ],
           "rot": [
-            5.44,
-            -6.93,
-            -0.13
+            0,
+            0,
+            0
           ],
-          "scale": 1.93701,
+          "scale": 0.5248,
           "visible": true,
           "file": {
-            "name": "Untitled 6.glb",
-            "ext": "glb",
-            "path": "library/assets/hair/untitled-6-mxuptujybcs.glb",
-            "lib": "untitled-6-mxuptujybcs"
+            "name": "Tóc dài.fbx",
+            "ext": "fbx",
+            "path": "library/assets/hair/20261221090340-b49eeeca-mxwm0uls7p2.fbx",
+            "lib": "20261221090340-b49eeeca-mxwm0uls7p2"
           }
         }
-      ],
-      "phys": {
-        "on": false,
-        "stiff": 1,
-        "weight": 1,
-        "drag": 0.48,
-        "reach": 0.5,
-        "collide": false,
-        "sway": 0.06,
-        "flip": true,
-        "rootFree": 1,
-        "bounce": 0
-      }
+      ]
     }
   ],
   "body": {},
