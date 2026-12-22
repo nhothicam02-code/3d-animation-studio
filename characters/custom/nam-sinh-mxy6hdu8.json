@@ -3,7 +3,7 @@
   "id": "nam-sinh-mxy6hdu8",
   "name": "Nam sinh",
   "base": "20261219092518_57162845_1.character.json",
-  "updatedAt": "2026-12-22T05:42:45.344Z",
+  "updatedAt": "2026-12-22T16:26:43.500Z",
   "items": [
     {
       "id": "gddxydcr",
@@ -40,8 +40,8 @@
           },
           "head": {
             "facing": "+z",
-            "fsize": 1.14,
-            "fpos": -0.10000000000000006,
+            "fsize": 1.21,
+            "fpos": -0.39000000000000024,
             "on": [
               0
             ],
@@ -66,7 +66,7 @@
             "drag": [
               []
             ],
-            "image": "library/skins/skin-mxe4cujz4ia/ex-mxe4tsyrgpq-mxe4tsyr.png"
+            "image": "library/skins/skin-mxe4cujz4ia/ex-mxywc3d6ygi-mxywc3d6.png"
           }
         }
       ],
@@ -77,9 +77,9 @@
       "slot": "hair",
       "preset": "import",
       "name": "Untitled 5",
-      "color": "#37c4b9",
+      "color": "#22293f",
       "color2": "#ffffff",
-      "blend": 0.6,
+      "blend": 0.88,
       "blendMode": "mix",
       "visible": true,
       "pieces": [
@@ -112,7 +112,13 @@
             1
           ]
         }
-      ]
+      ],
+      "finish": {
+        "gloss": -0.02,
+        "metal": -0.02,
+        "alpha": 1,
+        "ior": 1.42
+      }
     }
   ],
   "body": {},
@@ -122,7 +128,8 @@
   "skin": {
     "id": "skin-mxe4cujz4ia",
     "mat": "-",
-    "expr": "ex-mxe4um5tk1q"
+    "finish": null,
+    "expr": "ex-mxywc3d6ygi"
   },
   "hiddenMeshes": []
 }
