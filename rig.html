@@ -21,6 +21,7 @@ button.pri{background:var(--ac);border-color:var(--ac);color:#12101f;font-weight
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script></head><body>
 <header><b><span>3DiS</span> / TẠO XƯƠNG TỰ ĐỘNG</b><span><a href="./library.html">← Thư viện</a><a href="./custom.html">✦ Custom</a></span></header>
 <main><div id="v"></div><aside>
+<div id="qBox" hidden style="margin-bottom:8px"><b id="qNm"></b><div><button id="qSkip">⏭ Bỏ qua mô hình này</button> <button id="qStop">✕ Huỷ hàng chờ</button></div></div>
 <h3 id="h1t">1 · Cơ thể T-pose (không đầu, chưa có xương)</h3>
 <input type="file" id="fb" accept=".glb,.gltf,.fbx,.obj,.dae">
 <h3>2 · Mô hình đầu</h3>
@@ -58,6 +59,7 @@ import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import * as K from './js/character-kit.js?v=st1';
 import * as P from './js/character-pack.js';
+import * as RQ from './js/rig-queue.js';
 import {boneOrder, PAR, analyze, computeWeights} from './js/auto-rig.js';
 const $ = id => document.getElementById(id), tick = () => new Promise(r => setTimeout(r, 30));
 const say = (t, k = '') => { $('st').textContent = t; $('st').className = k; };
@@ -305,6 +307,7 @@ $('up').onclick = async () => {
       done.push(name + ' (đồ danh mục Đầu)');
     });
     say('✓ Đã lưu lên GitHub: ' + done.join(' + ') + '. Mở ở Custom / Studio / Motion Lab là thấy trong danh sách nhân vật.', 'ok');
+    qSaved();
     if (BACK && RETURN_AFTER) { say('✓ Đã lưu — đang quay lại trang clip…', 'ok'); const u = new URL(BACK, location.href); u.searchParams.set('v', Date.now()); u.searchParams.set('rigsaved', S.firstM || ''); setTimeout(() => { location.href = u.href; }, 600); return; }
   } catch (err) { console.error(err); say('Lỗi lưu: ' + err.message, 'bad'); } finally { $('up').disabled = false; RETURN_AFTER = false; S.firstM = null; }
 };
@@ -408,5 +411,26 @@ async function loadExisting(name) {
     say('✓ Đã nạp ' + name + ': ' + body.length + ' mesh thân' + (keep.length ? ' + ' + keep.length + ' mesh đầu' : '') + ', ' + nj + ' xương' + (nj < 15 ? ' (không nhận ra bộ xương Mixamo → dùng xương tự đoán)' : ' (lấy vị trí xương hiện tại)') + '.\nKéo chấm xương để chỉnh, bật “Hiện skin weight” để kiểm tra.\n⚠ Skin weight cũ được thay bằng weight tự tính từ vị trí xương. Lưu với CÙNG tên sẽ ghi đè nhân vật này (mọi nhân vật Custom dùng nó sẽ đổi theo); đổi tên ở mục 4 nếu muốn lưu bản mới.', 'ok');
   } catch (err) { console.error(err); say('Không mở được nhân vật: ' + err.message, 'bad'); }
 }
-{ const qm = new URLSearchParams(location.search).get('model'); if (qm) loadExisting(qm); }
+/* ---------- hàng chờ từ trang Tách: mở lần lượt từng mô hình ---------- */
+let qCur = null, qBusy = false;
+async function qNext() {
+  if (qBusy) return; qBusy = true;
+  try {
+    const it = await RQ.first();
+    if (!it) { qCur = null; $('qBox').hidden = true; $('up').disabled = true; say('✓ Đã xử lý hết hàng chờ.', 'ok'); return; }
+    if (S.rig) restPose();
+    S.body = S.head = S.keep = S.rig = null; stage.clear(); mk.visible = false; $('dl').disabled = $('up').disabled = true; $('fb').value = $('fh').value = '';
+    qCur = it; $('qBox').hidden = false; $('qNm').textContent = 'Mô hình ' + it.no + '/' + it.total + ': ' + it.name;
+    await $('fb').onchange({target: {files: [new File([it.bytes], it.name + '.glb')]}});
+  } catch (e) { say('Lỗi hàng chờ: ' + e.message, 'bad'); } finally { qBusy = false; }
+}
+function qSaved() {
+  if (!qCur) return; const key = qCur.key; qCur = null;
+  setTimeout(async () => { await RQ.remove(key); await qNext(); }, 800);
+}
+$('qSkip').onclick = async () => { if (!qCur || qBusy) return; await RQ.remove(qCur.key); await qNext(); };
+$('qStop').onclick = async () => { if (!confirm('Huỷ hàng chờ? Các mô hình chưa lưu sẽ bị bỏ.')) return; await RQ.clear(); qCur = null; $('qBox').hidden = true; };
+
+{ const q = new URLSearchParams(location.search), qm = q.get('model');
+  if (qm) loadExisting(qm); else RQ.count().then(n => { if (n) qNext(); }).catch(e => say('Lỗi hàng chờ: ' + e.message, 'bad')); }
 </script></body></html>

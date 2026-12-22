@@ -42,7 +42,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 380px}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head><body>
-<header><div class="brand"><span>3DiS</span> / TÁCH CƠ THỂ GỐC</div>
+<header><div class="brand"><span>3DiS</span> / TÁCH CƠ THỂ &amp; MẢNH</div>
  <div class="hact"><span id="gitState" class="pill off">GitHub chưa kết nối</span><a href="./rig.html">🦴 Rig</a><a href="./custom.html">✦ Custom</a><a href="./library.html">← Kho</a></div></header>
 <main>
  <section id="view">
@@ -80,7 +80,13 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 380px}
    <label class="chk"><input type="checkbox" id="cCenter" checked> Đặt lại pivot: đưa mỗi nhân vật về gốc (chân chạm đất, giữa tâm)</label>
    <label style="margin-top:6px">Texture tối đa mỗi file</label>
    <select id="tex"><option value="1024">1024 px (nhẹ)</option><option value="2048" selected>2048 px</option><option value="4096">4096 px (nét)</option></select>
-   <div class="row" style="margin-top:8px"><button id="bZip" class="primary">⬇ Tải tất cả (.zip)</button><button id="bChars" title="Chỉ dùng được khi mô hình có xương">☁ Lưu vào Nhân vật gốc (GitHub)</button></div>
+   <label style="margin-top:8px">Lưu vào danh mục của Thư viện</label>
+    <select id="cat"></select>
+    <input type="text" id="selName" placeholder="Tên món (khi đang chọn mảnh)" style="margin-top:6px">
+    <div class="row" style="margin-top:6px"><button id="bLib" class="primary">☁ Lưu vào danh mục đã chọn</button></div>
+    <div class="muted" style="font-size:12px">Đang chọn mảnh (màu đỏ): lưu các mảnh đó thành 1 món, vd. tóc hoặc đầu. Không chọn mảnh: mỗi nhân vật đã tick là 1 món.</div>
+    <div class="row"><button id="bRig" class="primary hide">🦴 Tạo xương lần lượt rồi lưu</button></div>
+    <div class="row" style="margin-top:8px"><button id="bZip" class="primary">⬇ Tải tất cả (.zip)</button></div>
    <div class="st" id="stOut">Mỗi nhân vật là 1 file .glb riêng (giữ xương nếu có). Texture dùng chung sẽ được nhúng vào từng file.</div></div>
  </aside>
 </main>
@@ -95,6 +101,7 @@ import * as M from './js/model-loader.js';
 import * as P from './js/character-pack.js';
 import {connectedComponents} from './js/pair-split.js';
 import * as BS from './js/body-split.js';
+import * as RQ from './js/rig-queue.js';
 
 const $ = id => document.getElementById(id);
 const say = (id, msg, type = '') => { const e = $(id); e.textContent = msg; e.className = 'st ' + type; };
@@ -175,6 +182,7 @@ async function analyze() {
   }
   say('stModel', '✓ ' + S.file + ' · ' + metas.length + ' mesh · ' + tris.toLocaleString() + ' tam giác · ' + S.items.length + ' mảnh rời' + (S.hasBones ? ' · có xương' : ' · không có xương'), 'good');
   regroup();
+  $('bRig').classList.toggle('hide', S.hasBones);
 }
 
 /* ---------------- Nhóm thành nhân vật ---------------- */
@@ -369,9 +377,9 @@ async function exportGroup(g) {
   } finally { disposeWrap(w); }
 }
 async function withBusy(fn) {
-  if (S.busy) return; S.busy = true; ['bZip', 'bChars'].forEach(id => $(id).disabled = true);
+  if (S.busy) return; S.busy = true; ['bZip', 'bLib', 'bRig'].forEach(id => $(id).disabled = true);
   try { await fn(); } catch (e) { console.error(e); say('stOut', '✗ ' + (e.message || e), 'bad'); }
-  S.busy = false; ['bZip', 'bChars'].forEach(id => $(id).disabled = false);
+  S.busy = false; ['bZip', 'bLib', 'bRig'].forEach(id => $(id).disabled = false);
 }
 const picked = () => { const l = S.groups.filter(g => g.on); if (!l.length) throw Error('Chưa có nhân vật nào được tick.'); return l; };
 $('bZip').onclick = () => withBusy(async () => {
@@ -387,17 +395,29 @@ $('bZip').onclick = () => withBusy(async () => {
 
 /* ---------------- Lưu thành Nhân vật gốc (cần xương) ---------------- */
 function thumbOf(w) {
-  const hid = [S.root, S.iso, S.boxes].map(o => o && o.visible); S.root.visible = false; if (S.iso) S.iso.visible = false; S.boxes.visible = false;
+  const hid = [S.root, S.iso, S.boxes].map(o => o && o.visible); S.root.visible = false; if (S.iso) S.iso.visible = false; S.boxes.visible = false; S.selGroup.visible = false;
   scene.add(w); w.updateMatrixWorld(true);
   const saved = {p: camera.position.clone(), t: orbit.target.clone()};
   frame(new THREE.Box3().setFromObject(w)); renderer.render(scene, camera);
   const src = renderer.domElement, c = document.createElement('canvas'); c.width = 320; c.height = 240; const g = c.getContext('2d'), k = Math.max(320 / src.width, 240 / src.height);
   g.fillStyle = '#222531'; g.fillRect(0, 0, 320, 240); g.drawImage(src, (320 - src.width * k) / 2, (240 - src.height * k) / 2, src.width * k, src.height * k);
   scene.remove(w); camera.position.copy(saved.p); orbit.target.copy(saved.t); orbit.update();
-  S.root.visible = hid[0]; if (S.iso) S.iso.visible = hid[1]; S.boxes.visible = hid[2];
+  S.root.visible = hid[0]; if (S.iso) S.iso.visible = hid[1]; S.boxes.visible = hid[2]; S.selGroup.visible = true;
   return c.toDataURL('image/jpeg', 0.82);
 }
-$('bChars').onclick = () => withBusy(async () => {
+async function queueRig() {
+  const list = picked(), items = [], used = new Set();
+  const left = await RQ.count();
+  if (left && !confirm('Hàng chờ tạo xương còn ' + left + ' mô hình chưa lưu. Thay bằng danh sách mới?')) { location.href = './rig.html?queue=1'; return; }
+  for (let i = 0; i < list.length; i++) {
+    const g = list[i]; say('stOut', 'Đang chuẩn bị ' + (i + 1) + '/' + list.length + ': ' + g.name + '…'); await tick();
+    let name = fileName(g), k = 2; while (used.has(P.packSlug(name))) name = fileName(g) + '_' + k++; used.add(P.packSlug(name));
+    items.push({name, bytes: await exportGroup(g)});
+  }
+  await RQ.fill(items); location.href = './rig.html?queue=1';
+}
+$('bRig').onclick = () => withBusy(queueRig);
+async function saveCharacters() {
   if (!K.auth().token) throw Error('Chưa có GitHub token — nhập ở Thư viện → ⚙ Cài đặt (index.html) trước.');
   if (!S.hasBones) throw Error('Mô hình này không có xương nên chưa thể lưu thành nhân vật gốc. Hãy “Tải tất cả (.zip)”, rồi dựng xương cho từng file ở trang Rig.');
   const list = picked(), done = [];
@@ -416,6 +436,45 @@ $('bChars').onclick = () => withBusy(async () => {
     } finally { disposeWrap(w); }
   }
   say('stOut', '✓ Đã lưu ' + done.length + ' nhân vật vào characters/: ' + done.join(', '), 'good');
+}
+
+/* ---------------- Lưu vào danh mục Thư viện ---------------- */
+const INDEX = 'library/assets.json', CHAR = 'character';
+const ENV = [['env-ground', 'Đất & mặt nền'], ['env-table', 'Bàn'], ['env-chair', 'Ghế'], ['env-tree', 'Cây'], ['env-room', 'Phòng học & nội thất'], ['env-cloud', 'Mây'], ['env-mountain', 'Núi'], ['env-rock', 'Đá'], ['env-building', 'Nhà & công trình'], ['env-prop', 'Đồ vật khác']];
+const opt = (id, label) => '<option value="' + esc(id) + '">' + esc(label) + '</option>';
+$('cat').innerHTML = '<optgroup label="Đồ mặc">' + K.SLOTS.map(s => opt(s.id, s.icon + ' ' + s.label)).join('') + '</optgroup><optgroup label="Môi trường">' + ENV.map(a => opt(...a)).join('') + '</optgroup>' + opt(CHAR, '🧍 Nhân vật gốc (cần xương)');
+const asked = new URLSearchParams(location.search).get('cat'); if ([...$('cat').options].some(o => o.value === asked)) $('cat').value = asked;
+
+/** Các mảnh đang chọn → 1 “nhóm” để dựng và xuất như một nhân vật. */
+function selection() {
+  const ids = [...S.sel].filter(id => !S.items[id].del); if (!ids.length) return null;
+  const bound = (key, fn) => [0, 1, 2].map(k => fn(...ids.map(id => S.items[id][key][k])));
+  return {ids, min: bound('min', Math.min), max: bound('max', Math.max), name: $('selName').value.trim() || S.base + '_' + $('cat').value};
+}
+$('bLib').onclick = () => withBusy(async () => {
+  const cat = $('cat').value, one = selection();
+  if (cat === CHAR) { if (one) throw Error('Nhân vật gốc lưu theo cả nhân vật: hãy “Bỏ chọn” mảnh trước.'); return S.hasBones ? saveCharacters() : queueRig(); }
+  if (!K.auth().token) throw Error('Chưa có GitHub token — nhập ở Thư viện → ⚙ Cài đặt (index.html) trước.');
+  const list = one ? [one] : picked(), added = [];
+  try {
+    for (const g of list) {
+      say('stOut', 'Đang xuất và tải lên “' + g.name + '”…'); await tick();
+      const bytes = await exportGroup(g);
+      if (bytes.length > 90 * 1048576) throw Error('“' + g.name + '” lớn hơn 90 MB — hạ Texture tối đa rồi thử lại.');
+      const id = K.slug(g.name) + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+      const path = 'library/assets/' + cat + '/' + id + '.glb', tp = 'library/thumbnails/assets/' + id + '.jpg';
+      await K.ghPutBytes(path, bytes, 'Add library item ' + g.name);
+      const w = buildGroup(g, $('cCenter').checked);
+      try { await K.ghPutDataUrl(tp, thumbOf(w), 'Add library thumbnail ' + g.name); } finally { disposeWrap(w); }
+      added.push({id, name: g.name, category: cat, kind: 'model', ext: 'glb', size: bytes.length, path, thumbPath: tp, thumbnail: './' + tp, createdAt: new Date().toISOString()});
+    }
+  } finally {
+    if (added.length) {   // món nào đã tải lên được thì vẫn ghi vào danh mục
+      const latest = (await K.readJSON(INDEX, {version: 1, items: []})) || {};
+      await K.ghPutText(INDEX, JSON.stringify({...latest, version: latest.version || 1, items: [...added, ...(latest.items || [])]}, null, 2), 'Update library index (' + added.length + ' item)');
+    }
+  }
+  say('stOut', '✓ Đã lưu ' + added.length + ' món vào “' + $('cat').selectedOptions[0].text + '”: ' + added.map(x => x.name).join(', '), 'good');
 });
 
 /* ---------------- Vào / ra file ---------------- */
