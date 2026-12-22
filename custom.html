@@ -156,7 +156,7 @@ details.pc[open]>summary{border-bottom:1px solid var(--line)}
 <div id="headEd" class="hide" style="position:fixed;inset:0;z-index:1000;background:#101116;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)">
  <button id="headClose" style="align-self:flex-end;margin:6px">✕ Đóng, không áp dụng</button><iframe id="headFrame" title="Chỉnh đầu" style="flex:1;border:0;width:100%"></iframe></div>
 <div id="skinPanel" class="hide">
-<div class="note hide" id="headSkinNote" style="margin:0 0 8px;color:var(--gold,#e8c36a)">🗣️ Đang chọn đồ “Đầu”: skin + biểu cảm bên dưới được ghép lên đồ này như mặt thân gốc (mesh của đồ cần có UV). Skin và biểu cảm dùng chung cho cả nhân vật. Nếu skin đang tô lên cả thân, đặt “Áp lên material” = “Không phủ lên thân (chỉ đồ Đầu)”.</div>
+<div class="note hide" id="headSkinNote" style="margin:0 0 8px;color:var(--gold,#e8c36a)">🗣️ Skin và biểu cảm bên dưới chỉ áp lên đồ “Đầu” này, không đụng tới cơ thể gốc.</div>
  <h2>Skin <small id="skinCount"></small> <button id="skinReload" class="quiet" style="float:right;padding:3px 8px;font-size:11px;text-transform:none" title="Tải lại danh sách skin từ kho">↻ Tải lại</button></h2>
  <div class="field"><label>Skin (ảnh trong Kho › Skin &amp; biểu cảm)</label><select id="skinSel"></select></div>
  <div class="field" id="skinMatRow"><label>Áp lên material</label><select id="skinMat"></select></div>
@@ -552,7 +552,7 @@ function fillEditor() {
   const {g, p} = curSel(), bodySel = isBodySel();
   $('bodyEditor').classList.toggle('hide', !bodySel); $('bodyEditor2').classList.toggle('hide', !bodySel); $('itemEditor').classList.toggle('hide', bodySel);
   const headSel = !bodySel && !!g && g.slot === 'head';   // đồ “Đầu” nhận skin + biểu cảm như mặt thân gốc → hiện luôn mục Skin
-  $('skinPanel').classList.toggle('hide', !bodySel); $('headSkinNote').classList.add('hide'); headFxUI(headSel ? g : null);
+  $('skinPanel').classList.toggle('hide', !headSel && !(bodySel && S.skin.id && !hasHead()));   // thân gốc chỉ còn mục Skin với nhân vật cũ chưa có đồ Đầu $('headSkinNote').classList.toggle('hide', !headSel); headFxUI(headSel ? g : null);
   if (bodySel) { disposeOwn(); fillBodyEditor(); return; }
   $('editor').classList.toggle('off', !p);
   if (!p) { $('edLabel').value = ''; disposeOwn(); return; }
@@ -1023,7 +1023,9 @@ function runApply() {
   rt.apply(act, () => { if (S.skinRt === rt) { rt.apply(act); uvDraw(); } });   // ảnh chưa tải xong: tải rồi vẽ lại
   uvDraw();
 }
+const hasHead = () => S.groups.some(g => g.slot === 'head');
 function applySkin() {
+  if (hasHead()) { S.skin.mat = SK.NO_BASE; delete S.skin.meshes; delete S.skin.exprUv; }   // skin của đầu không liên quan cơ thể gốc
   if (S.skinRt) { S.skinRt.dispose(); S.skinRt = null; }
   if (S.model && S.skin.id) {
     const sk = S.skins.find(x => x.id === S.skin.id);
@@ -1033,6 +1035,7 @@ function applySkin() {
     }
   }
   uvUI();
+  if (hasHead()) { $('uvBox').classList.add('hide'); $('skinMatRow').classList.add('hide'); }
 }
 $('skinSel').onchange = e => {
   S.skin.id = e.target.value; S.skinPrev = ''; delete S.skin.finish; delete S.skin.exprUv;   // thông số riêng thuộc về skin cũ → skin mới bắt đầu từ mặc định
@@ -1342,7 +1345,7 @@ function linkHeadSkin(force) {
     const sk = img && S.skins.find(x => x.base === img || x.expressions.some(e => e.file === img));
     if (!sk) continue;
     if (S.skin.id !== sk.id) { S.skin.id = sk.id; S.skinPrev = ''; delete S.skin.finish; delete S.skin.exprUv; }
-    S.skin.mat = SK.NO_BASE; return sk.name;
+    S.skin.mat = SK.NO_BASE; S.skinPrev = sk.expressions.find(e => e.file === img)?.id || S.skinPrev; return sk.name;
   }
   return '';
 }
