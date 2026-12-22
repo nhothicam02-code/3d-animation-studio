@@ -161,7 +161,7 @@ details.pc[open]>summary{border-bottom:1px solid var(--line)}
  <div class="field"><label>Skin (ảnh trong Kho › Skin &amp; biểu cảm)</label><select id="skinSel"></select></div>
  <div class="field" id="skinMatRow"><label>Áp lên material</label><select id="skinMat"></select></div>
  <details class="field hide" id="skinFinRow"><summary style="cursor:pointer;font-weight:700;font-size:13px">✨ Độ bóng · kim loại · IOR · độ đục của skin <small id="skinFinTag" style="color:var(--muted,#9aa0b4);font-weight:400"></small></summary><div id="skinFinHost" style="margin-top:8px"></div><div class="note">Chỉ áp lên material mà skin gắn vào, ghi đè phần chỉnh chung của thân. Mặc định = dùng thông số thân.</div></details>
- <div class="field" id="skinPrevRow"><label>Xem thử biểu cảm (chỉ để xem, không lưu)</label><select id="skinPrev"></select></div>
+ <div class="field" id="skinPrevRow"><label>Biểu cảm mặc định (lưu theo nhân vật)</label><select id="skinPrev"></select></div>
  <div class="note" id="skinNote">Chọn “Mặc định” để dùng texture gốc của model. Biểu cảm của skin được gắn lên timeline ở Studio.</div>
 <details class="field hide" id="uvBox" open><summary style="cursor:pointer;font-weight:700;font-size:13px;margin:6px 0 4px">🎭 Biểu cảm theo mesh · chỉnh UV <small id="uvTag" style="color:var(--muted,#9aa0b4);font-weight:400"></small></summary>
  <div class="note">Tick mesh muốn phủ biểu cảm (không tick mesh nào = phủ cả material như cũ). Bấm tên mesh hoặc bấm thẳng lên mô hình để chọn rồi chỉnh UV; kết quả hiện trực tiếp trên mô hình.</div>
@@ -492,6 +492,7 @@ function syncHeadRt() {
     if (S.skin.id && S.skin.mat !== SK.NO_BASE) { S.skin.mat = SK.NO_BASE; skinUI(); applySkin(); applyToneNow(); dirty(); }
   }
   headFxTick();
+  if (S.skinRt) S.skinRt.setHeads(K.headMeshes(S.groups));   // đầu vừa thêm / thay / xoá
 }
 /** Báo lý do khi đồ “Đầu” không nhận được skin / biểu cảm (mỗi lý do báo một lần cho tới khi đổi). */
 let headDiagSig = '';
@@ -947,7 +948,7 @@ async function loadSaved(id) {
   if (!doc || !Array.isArray(doc.items)) throw Error('Không đọc được dữ liệu nhân vật.');
   // dọn đồ cũ
   S.groups.forEach(g => g.pieces.forEach(K.unmountPiece));
-  S.groups = doc.items; S.sel = {g: BODY}; S.charId = doc.id || id; S.idle = doc.idle && doc.idle.clip ? {clip: String(doc.idle.clip), time: +doc.idle.time || 0, loop: !!doc.idle.loop} : null; idleShow(); S.skin = {id: (doc.skin && doc.skin.id) || '', mat: (doc.skin && doc.skin.mat) || '', finish: (doc.skin && doc.skin.finish) || null, meshes: SK.cleanMeshes(doc.skin && doc.skin.meshes) || {}, exprUv: SK.cleanExprUv(doc.skin && doc.skin.exprUv) || {}}; S.skinPrev = ''; S.hiddenMeshes = new Set(Array.isArray(doc.hiddenMeshes) ? doc.hiddenMeshes : []);
+  S.groups = doc.items; S.sel = {g: BODY}; S.charId = doc.id || id; S.idle = doc.idle && doc.idle.clip ? {clip: String(doc.idle.clip), time: +doc.idle.time || 0, loop: !!doc.idle.loop} : null; idleShow(); S.skin = {id: (doc.skin && doc.skin.id) || '', mat: (doc.skin && doc.skin.mat) || '', finish: (doc.skin && doc.skin.finish) || null, meshes: SK.cleanMeshes(doc.skin && doc.skin.meshes) || {}, exprUv: SK.cleanExprUv(doc.skin && doc.skin.exprUv) || {}}; if (doc.skin?.expr) S.skin.expr = doc.skin.expr; S.skinPrev = S.skin.expr || ''; S.hiddenMeshes = new Set(Array.isArray(doc.hiddenMeshes) ? doc.hiddenMeshes : []);
   S.headFx = doc.headFx || {}; headSig = '';
   S.body = JSON.parse(JSON.stringify(BS.cleanShape(doc.body || {})));   // tỉ lệ cơ thể đã lưu
   S.finish = {...SK.defaultFinish(), ...(SK.cleanFinish(doc.finish) || {})};
@@ -1019,6 +1020,7 @@ function skinUI() {
 }
 function runApply() {
   const rt = S.skinRt; if (!rt) return;
+  rt.setHeads(K.headMeshes(S.groups));   // đồ “Đầu” nhận biểu cảm
   const act = S.skinPrev ? [{id: S.skinPrev}] : [];
   rt.apply(act, () => { if (S.skinRt === rt) { rt.apply(act); uvDraw(); } });   // ảnh chưa tải xong: tải rồi vẽ lại
   uvDraw();
@@ -1038,12 +1040,12 @@ function applySkin() {
   if (hasHead()) { $('uvBox').classList.add('hide'); $('skinMatRow').classList.add('hide'); }
 }
 $('skinSel').onchange = e => {
-  S.skin.id = e.target.value; S.skinPrev = ''; delete S.skin.finish; delete S.skin.exprUv;   // thông số riêng thuộc về skin cũ → skin mới bắt đầu từ mặc định
+  S.skin.id = e.target.value; S.skinPrev = ''; delete S.skin.finish; delete S.skin.exprUv; delete S.skin.expr;   // thông số riêng thuộc về skin cũ → skin mới bắt đầu từ mặc định
   if (S.skin.id && !S.skin.mat) S.skin.mat = S.groups.some(g => g.slot === 'head') ? SK.NO_BASE : SK.guessMaterial(S.mats);   // có đồ “Đầu”: skin chỉ chạy trên đầu, không phủ lên thân
   skinUI(); applySkin(); applyToneNow(); dirty();
 };
 $('skinMat').onchange = e => { S.skin.mat = e.target.value; applySkin(); applyToneNow(); dirty(); };
-$('skinPrev').onchange = e => { S.skinPrev = e.target.value; $('uvRef').value = S.skinPrev; if (S.skinRt) { runApply(); uvSync(); } else applySkin(); };
+$('skinPrev').onchange = e => { S.skinPrev = e.target.value; if (S.skinPrev) S.skin.expr = S.skinPrev; else delete S.skin.expr; dirty(); $('uvRef').value = S.skinPrev; if (S.skinRt) { runApply(); uvSync(); } else applySkin(); };
 $('skinReload').onclick = async () => {
   try { S.skins = await SK.loadSkins(); } catch (e) { S.skins = []; }
   skinUI(); applySkin(); tag('Đã tải lại ' + S.skins.length + ' skin.');
@@ -1345,7 +1347,7 @@ function linkHeadSkin(force) {
     const sk = img && S.skins.find(x => x.base === img || x.expressions.some(e => e.file === img));
     if (!sk) continue;
     if (S.skin.id !== sk.id) { S.skin.id = sk.id; S.skinPrev = ''; delete S.skin.finish; delete S.skin.exprUv; }
-    S.skin.mat = SK.NO_BASE; S.skinPrev = sk.expressions.find(e => e.file === img)?.id || S.skinPrev; return sk.name;
+    S.skin.mat = SK.NO_BASE; S.skinPrev = sk.expressions.find(e => e.file === img)?.id || ''; if (S.skinPrev) S.skin.expr = S.skinPrev; else delete S.skin.expr; return sk.name;
   }
   return '';
 }

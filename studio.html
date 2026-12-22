@@ -259,7 +259,7 @@ async function dressCustom(o,ch,mats,my){
  try{SK.applyTone(o,doc.tone)}catch(e){warn.push('Màu da: '+e.message)}   // màu da đã lưu ở Custom: áp trước skin và trước khi gắn đồ (chỉ thấy material thân gốc)
  try{SK.applyFinish(o,doc.finish,doc.skin)}catch(e){warn.push('Độ bóng / tương phản: '+e.message)}   // độ bóng + tương phản đã lưu ở Custom (cũng chỉ thấy material thân gốc)
  res.skinId=(doc.skin&&doc.skin.id)||'';
- if(doc.skin&&doc.skin.id){try{res.skin=SK.createSkinRuntime(o,doc.skin,await ldTimed('danh sách skin',getSkins))}catch(e){warn.push('Skin: '+e.message)}}   // trước khi gắn đồ: chỉ thấy material model gốc
+ if(doc.skin&&doc.skin.id){try{res.skin=SK.createSkinRuntime(o,doc.skin,await ldTimed('danh sách skin',getSkins));if(res.skin)res.skin.defExpr=doc.skin.expr||''}catch(e){warn.push('Skin: '+e.message)}}   // trước khi gắn đồ: chỉ thấy material model gốc
  if(Array.isArray(doc.hiddenMeshes)&&doc.hiddenMeshes.length){const hs=new Set(doc.hiddenMeshes);o.traverse(n=>{if(n.isMesh&&n.name&&hs.has(n.name)&&!n.userData.pieceUid)n.visible=false})}   // phần thân gốc đã ẩn ở Custom (vd đầu gốc khi có đồ “Đầu”) — trước khi gắn đồ nên chỉ chạm mesh thân
  for(const g of groups)for(const p of g.pieces||[]){
   p.pos=p.pos||[0,0,0];p.rot=p.rot||[0,0,0];p.scale=p.scale||1;
@@ -298,13 +298,13 @@ async function swapChar(ch,cc,f){const old=ch.custom?ch.custom.name:M.stripExt(c
  try{await addRt(ch,tok);say('✓ Đã đổi sang “'+nm+'” — vị trí, clip và keyframe được giữ nguyên.');setTimeout(()=>{if($('say').textContent.startsWith('✓ Đã đổi'))say('')},2600);apply()}
  catch(e){ch.file=oldFile;if(oldCustom)ch.custom=oldCustom;else delete ch.custom;ch.name=ch.name===nm?old:ch.name;touch();say('Lỗi đổi nhân vật: '+e.message+' — đang khôi phục nhân vật cũ.');try{await addRt(ch,tok);apply()}catch(_){}renderPanel()}}
 async function addRt(ch,my){if(ch.custom)prefetchCustom(ch);const o=skClone(await ldTimed('model '+ch.file,()=>getF(ch.file)));if(my!==tok)return;const mats=[];o.traverse(n=>{if(n.material){n.material=Array.isArray(n.material)?n.material.map(m=>m.clone()):n.material.clone();mats.push(...[].concat(n.material))}});
- let w=null,ver='',sk=null,idl=null;
- if(ch.custom){try{const d=await dressCustom(o,ch,mats,my);w=d.wrap;ver=d.ver;sk=d.skin||null;idl=d.idle||null;if(d.warn.length)say('⚠ '+ch.name+': '+d.warn.join(' · '))}catch(e){say('Lỗi nhân vật Custom “'+ch.name+'”: '+e.message+' — đang dùng nhân vật gốc.')}}
+ let w=null,ver='',sk=null,idl=null,skid='';
+ if(ch.custom){try{const d=await dressCustom(o,ch,mats,my);w=d.wrap;ver=d.ver;sk=d.skin||null;skid=d.skinId||'';idl=d.idle||null;if(d.warn.length)say('⚠ '+ch.name+': '+d.warn.join(' · '))}catch(e){say('Lỗi nhân vật Custom “'+ch.name+'”: '+e.message+' — đang dùng nhân vật gốc.')}}
  if(my!==tok)return;
  const g=new THREE.Group();let fit;
  if(w){g.add(w);fit=1.7/1.8}
  else{o.position.set(0,0,0);const bx=bodyBox(o),sz=bx.getSize(new THREE.Vector3()),c=bx.getCenter(new THREE.Vector3());o.position.set(-c.x,-bx.min.y,-c.z);g.add(o);fit=1.7/Math.max(sz.y,.001);bodyBox(g)}
- tscene.add(g);R[ch.id]={g,o,w,ver,mats,fit,skin:sk,mx:new THREE.AnimationMixer(o),cur:'~',clips:{},idle:idl};smoothObj(g);place(ch);AT.snapshot(R[ch.id]);K.snapPhysics();headInit(R[ch.id])}
+ tscene.add(g);R[ch.id]={g,o,w,ver,mats,fit,skin:sk,skinId:skid,mx:new THREE.AnimationMixer(o),cur:'~',clips:{},idle:idl};smoothObj(g);place(ch);AT.snapshot(R[ch.id]);K.snapPhysics();headInit(R[ch.id])}
 /* Thanh tiến độ khi tải cảnh / mở dự án: mỗi nhân vật + mô hình xong là nhích một bước, giữa các bước chạy chậm dần để không đứng yên */
 let LDL='';const LD={tm:0,n:1,d:0,v:0,id:0,lab:''};
 function ldDraw(){$('ldrb').style.width=(LD.v*100)+'%';$('ldrt').textContent=LD.lab+'… '+Math.round(LD.v*100)+'%'+(LD.n>0?' ('+LD.d+'/'+LD.n+')':'')+(LD.sub?' · '+LD.sub:'')}
@@ -2122,7 +2122,7 @@ sbG.addEventListener('dragend',()=>{SBD=-1;sbClr()});
 
 /* ---------- Biểu cảm = clip ảnh của skin ghép vào material nhân vật. Clip chồng nhau: track dưới vẽ trước, track trên vẽ sau ---------- */
 /* Đang có clip → vẽ các clip đó. Hết clip → GIỮ biểu cảm hiển thị sau cùng tới khi có clip mới. Chưa có clip nào → biểu cảm "Bình thường" của skin (nếu có). */
-const exprNormal=id=>exprList(id).find(e=>/^(bình thường|binh thuong|normal)$/.test(String(e.name||'').normalize('NFC').trim().toLowerCase()));
+const exprNormal=id=>exprList(id).find(e=>e.id===R[id]?.skin?.defExpr)||exprList(id).find(e=>/^(bình thường|binh thuong|normal)$/.test(String(e.name||'').normalize('NFC').trim().toLowerCase()));
 const exprActive=(s,tt,id)=>{const all=[];for(const tr of s.tracks)for(const x of tr.items)if(x.type==='expr'&&x.ch===id&&x.expr)all.push(x);
  let on=all.filter(x=>tt>=x.start&&tt<x.start+x.dur);
  if(!on.length){let end=-Infinity;for(const x of all){const e=x.start+x.dur;if(e<=tt&&e>end)end=e}
