@@ -1,0 +1,128 @@
+{
+  "format": "3DiS-Character-1.0",
+  "id": "nam-sinh-2-mxyz2l19",
+  "name": "Nam sinh 2",
+  "base": "20261219092518_57162845_2.character.json",
+  "updatedAt": "2026-12-22T17:23:04.385Z",
+  "items": [
+    {
+      "id": "gzq0eyq7",
+      "slot": "head",
+      "preset": "import",
+      "name": "Đầu chuẩn có cổ 1",
+      "color": "#ffffff",
+      "color2": "#ffffff",
+      "blend": 0,
+      "blendMode": "mix",
+      "visible": true,
+      "pieces": [
+        {
+          "uid": "p69l18p9",
+          "part": "file",
+          "label": "Đầu chuẩn có cổ 1",
+          "bone": "head",
+          "pos": [
+            0.0031,
+            0.1256,
+            0.0201
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.38341,
+          "visible": true,
+          "file": {
+            "name": "Đầu chuẩn có cổ 1.fbx",
+            "ext": "fbx",
+            "path": "library/assets/head/20261222101654-065adce7-mxy2vmntj28.fbx"
+          },
+          "head": {
+            "facing": "+z",
+            "fsize": 1.39,
+            "fpos": -0.3500000000000001,
+            "on": [
+              0
+            ],
+            "p": {
+              "jaw": 0,
+              "cheek": 0,
+              "fore": 0,
+              "sharp": 0,
+              "chin": 0,
+              "face": 0
+            },
+            "style": {
+              "shape": "Gốc",
+              "sex": "Nữ"
+            },
+            "amt": 0.8,
+            "neckCut": 0.085,
+            "neckR": 0.55,
+            "neckExt": 0.09,
+            "headPct": 84,
+            "neckZ": -0.3578459918498993,
+            "drag": [
+              []
+            ],
+            "image": "library/skins/skin-mx1db8uqcen/ex-mxyvhkc1ud5-mxyvhkc1.png"
+          }
+        }
+      ],
+      "headHideDone": true
+    },
+    {
+      "id": "glz4e233",
+      "slot": "hair",
+      "preset": "import",
+      "name": "Untitled 1",
+      "color": "#000000",
+      "color2": "#ffffff",
+      "blend": 0.92,
+      "blendMode": "mix",
+      "visible": true,
+      "pieces": [
+        {
+          "uid": "p6vy71w0",
+          "part": "file",
+          "label": "Untitled 1",
+          "bone": "head",
+          "pos": [
+            -0.0107,
+            0.1862,
+            0.0232
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "scale": 1.92343,
+          "visible": true,
+          "file": {
+            "name": "Untitled 1.glb",
+            "ext": "glb",
+            "path": "library/assets/hair/untitled-1-mxupvlqucms.glb",
+            "lib": "untitled-1-mxupvlqucms"
+          },
+          "sk": [
+            1.15206,
+            1.14447,
+            1.44707
+          ]
+        }
+      ]
+    }
+  ],
+  "body": {},
+  "headFx": {},
+  "tone": null,
+  "finish": null,
+  "skin": {
+    "id": "skin-mx1db8uqcen",
+    "mat": "-",
+    "expr": "ex-mxyvhkc1ud5"
+  },
+  "hiddenMeshes": []
+}
