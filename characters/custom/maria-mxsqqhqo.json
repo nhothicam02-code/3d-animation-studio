@@ -3,48 +3,78 @@
   "id": "maria-mxsqqhqo",
   "name": "Maria",
   "base": "Nu_sinh_Nhat.character.json",
-  "updatedAt": "2026-12-18T08:43:29.200Z",
+  "updatedAt": "2026-12-22T16:55:50.232Z",
   "items": [
     {
-      "id": "gnm5yzco",
+      "id": "gals7a0l",
       "slot": "head",
       "preset": "import",
-      "name": "Đầu mắt lốc xoáy",
-      "color": "#ffffff",
+      "name": "Đầu chuẩn 1",
+      "color": "#ffdbdb",
       "color2": "#ffffff",
-      "blend": 0,
+      "blend": 0.6,
       "blendMode": "mix",
       "visible": true,
       "pieces": [
         {
-          "uid": "pqqhy9nc",
+          "uid": "p9g2qlhz",
           "part": "file",
-          "label": "Đầu mắt lốc xoáy",
+          "label": "Đầu chuẩn 1",
           "bone": "head",
           "pos": [
-            -0.0003,
-            0.1738,
-            0.0035
+            -0.0004,
+            0.1305,
+            -0.0091
           ],
           "rot": [
             0,
             0,
             0
           ],
-          "scale": 0.36794,
+          "scale": 0.30022,
           "visible": true,
           "file": {
-            "name": "Đầu mắt lốc xoáy.glb",
-            "ext": "glb",
-            "path": "library/assets/head/dau-mat-loc-xoay-mxsom7jt8so.glb",
-            "lib": "dau-mat-loc-xoay-mxsom7jt8so"
+            "name": "Đầu chuẩn 1.fbx",
+            "ext": "fbx",
+            "path": "library/assets/head/20261222100359-78bf1e1a-mxy2i7plv7y.fbx"
+          },
+          "head": {
+            "facing": "+z",
+            "fsize": 1.19,
+            "fpos": -0.41000000000000014,
+            "on": [
+              0
+            ],
+            "p": {
+              "jaw": 0,
+              "cheek": 0,
+              "fore": 0,
+              "sharp": 0,
+              "chin": 0,
+              "face": 0
+            },
+            "style": {
+              "shape": "Gốc",
+              "sex": "Gốc"
+            },
+            "amt": 0.78,
+            "neckCut": 0,
+            "neckR": 0.53,
+            "neckExt": 0,
+            "headPct": 100,
+            "neckZ": -0.47016799449920654,
+            "drag": [
+              []
+            ],
+            "image": "library/skins/skin-mx1db8uqcen/ex-mxyvhkc1ud5-mxyvhkc1.png"
           }
         }
       ],
-      "headHideDone": true
+      "headHideDone": true,
+      "smooth": "on"
     },
     {
-      "id": "g3t7y8tt",
+      "id": "gnss4dhv",
       "slot": "hair",
       "preset": "import",
       "name": "toc ngan",
@@ -55,21 +85,21 @@
       "visible": true,
       "pieces": [
         {
-          "uid": "ppwf2v3y",
+          "uid": "ptvhb1l7",
           "part": "file",
           "label": "toc ngan",
           "bone": "head",
           "pos": [
-            0.0062,
-            0.1411,
-            -0.0807
+            0.0028,
+            0.0992,
+            -0.0346
           ],
           "rot": [
-            0,
-            0,
-            0
+            -0.01,
+            1.41,
+            -0.18
           ],
-          "scale": 2.57062,
+          "scale": 1.99233,
           "visible": true,
           "file": {
             "name": "toc ngan.glb",
@@ -82,23 +112,35 @@
       "phys": {
         "on": true,
         "stiff": 0.3,
-        "weight": 0.4,
-        "drag": 0.44,
-        "reach": 0.5,
+        "weight": 1,
+        "drag": 0.4,
+        "reach": 0.43,
         "collide": false,
-        "sway": 0.06,
+        "sway": 0.03,
         "flip": true,
-        "rootFree": 0.45,
+        "rootFree": 0.47,
         "bounce": 0
       }
     }
   ],
   "body": {},
+  "headFx": {
+    "gnm5yzco": {
+      "face": "",
+      "scale": 1,
+      "oy": 0,
+      "sex": "Gốc",
+      "shape": "Gốc",
+      "amt": 0.8,
+      "p": {}
+    }
+  },
   "tone": null,
   "finish": null,
   "skin": {
-    "id": "skin-mxe4cujz4ia",
-    "mat": "-"
+    "id": "skin-mx1dca4akos",
+    "mat": "-",
+    "expr": "ex-mxywr2sbsre"
   },
   "hiddenMeshes": []
 }
