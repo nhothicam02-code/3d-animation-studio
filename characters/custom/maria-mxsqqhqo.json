@@ -3,7 +3,7 @@
   "id": "maria-mxsqqhqo",
   "name": "Maria",
   "base": "Nu_sinh_Nhat.character.json",
-  "updatedAt": "2026-12-22T16:55:50.232Z",
+  "updatedAt": "2026-12-22T17:07:14.735Z",
   "items": [
     {
       "id": "gals7a0l",
@@ -22,8 +22,8 @@
           "label": "Đầu chuẩn 1",
           "bone": "head",
           "pos": [
-            -0.0004,
-            0.1305,
+            -0.0014,
+            0.1335,
             -0.0091
           ],
           "rot": [
@@ -31,7 +31,7 @@
             0,
             0
           ],
-          "scale": 0.30022,
+          "scale": 0.27084,
           "visible": true,
           "file": {
             "name": "Đầu chuẩn 1.fbx",
@@ -40,8 +40,8 @@
           },
           "head": {
             "facing": "+z",
-            "fsize": 1.19,
-            "fpos": -0.41000000000000014,
+            "fsize": 1.25,
+            "fpos": -0.4450000000000002,
             "on": [
               0
             ],
@@ -66,7 +66,7 @@
             "drag": [
               []
             ],
-            "image": "library/skins/skin-mx1db8uqcen/ex-mxyvhkc1ud5-mxyvhkc1.png"
+            "image": "library/skins/skin-mx1dca4akos/ex-mxywr2sbsre-mxywr2sb.png"
           }
         }
       ],
@@ -90,16 +90,16 @@
           "label": "toc ngan",
           "bone": "head",
           "pos": [
-            0.0028,
+            -0.0001,
             0.0992,
-            -0.0346
+            -0.0385
           ],
           "rot": [
             -0.01,
             1.41,
             -0.18
           ],
-          "scale": 1.99233,
+          "scale": 1.94106,
           "visible": true,
           "file": {
             "name": "toc ngan.glb",
