@@ -282,8 +282,12 @@ function apply(){
    const dy=f*h.y*(P.face*.14*v-P.chin*.18*sm(-.4,-.9,v)+Math.max(0,-P.sharp)*.06*g(v,-1,.14)*g(x/h.y,0,.22));
    d.set(dx+m.drag[j],dy+m.drag[j+1],m.drag[j+2]).applyMatrix3(m.inv);
    p.setXYZ(i,m.orig[j]+d.x,m.orig[j+1]+d.y,m.orig[j+2]+d.z)}
-  HR.cutNeck(p,m,nk);p.needsUpdate=true;m.it.orig.computeBoundingSphere();if(m.it.geo){m.it.geo.attributes.position.array.set(p.array);m.it.geo.attributes.position.needsUpdate=true;m.it.geo.computeBoundingSphere()}}
+  const pre=neckZ===null?null:Array.from({length:p.count},(_,i)=>[p.getX(i),p.getY(i),p.getZ(i)]);HR.cutNeck(p,m,nk);if(pre)keepChin(p,pre,m,c,h);p.needsUpdate=true;m.it.orig.computeBoundingSphere();if(m.it.geo){m.it.geo.attributes.position.array.set(p.array);m.it.geo.attributes.position.needsUpdate=true;m.it.geo.computeBoundingSphere()}}
 }
+// giữ cằm: đỉnh nằm trước mặt cổ thì trả về vị trí trước khi kéo dài cổ
+function keepChin(p,pre,m,c,h){for(let i=0;i<p.count;i++){const j=i*3,v=(m.world[j+1]-c.y)/h.y;
+ const k=sm(-.05,.2,(m.world[j+2]-neckZ)/h.z)*sm(-1.35,-1.15,v)*(1-sm(-.5,-.3,v));if(!k)continue;const o=pre[i];
+ p.setXYZ(i,p.getX(i)+(o[0]-p.getX(i))*k,p.getY(i)+(o[1]-p.getY(i))*k,p.getZ(i)+(o[2]-p.getZ(i))*k)}}
 let pending=false;
 function later(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;apply()})}
 // tìm cằm: nơi mặt trước ở giữa tụt sâu về sau (xuống cổ)
