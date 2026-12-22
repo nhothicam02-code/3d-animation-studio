@@ -55,8 +55,10 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 380px}
    <div class="row"><button id="bImage">🖼 Thêm ảnh</button><button id="noface">Bỏ ảnh</button></div>
    <div class="row" id="faces"></div>
    <label>Khoảng cách mắt - miệng</label><input type="range" id="fgap" min="0" max="0.4" step="0.02" value="0">
-   <label style="margin-top:8px">…hoặc dùng ảnh của skin có sẵn (nền hoặc một biểu cảm)</label>
+   <label style="margin-top:8px">…hoặc dùng ảnh của skin có sẵn: chọn skin nền</label>
    <select id="libSkin"><option value="">— đang tải danh sách skin —</option></select>
+   <label>Biểu cảm của skin đó</label>
+   <select id="libExpr" disabled><option value="">— chọn skin trước —</option></select>
    <label style="margin-top:10px">Cỡ ảnh</label><input type="range" id="fsize" min="0.5" max="1.6" step="0.01" value="1">
    <label>Ảnh lên / xuống</label><input type="range" id="fy" min="-0.5" max="0.5" step="0.005" value="0">
    <div class="row" style="margin-top:6px"><button id="turn">Xoay hướng mặt 90°</button></div>
@@ -371,22 +373,32 @@ for (const ev of ['dragleave', 'drop']) view.addEventListener(ev, e => { e.preve
 view.addEventListener('drop', async e => {
   for (const f of [...e.dataTransfer.files]) { if (/^image\//.test(f.type) || /\.(png|jpe?g|webp|gif|bmp)$/i.test(f.name)) await loadImageFile(f); else if (M.isItemFile(f.name)) await loadModelFile(f); }
 });
-(async () => {   // skin có sẵn: nền + từng biểu cảm
+let libSkins = [];
+(async () => {   // skin có sẵn: chọn skin nền, rồi chọn biểu cảm của skin đó
   const sel = $('libSkin');
   try {
-    const skins = await SK.loadSkins(), opts = [];
-    for (const sk of skins) {
-      if (sk.base) opts.push('<option value="' + esc(sk.base) + '" data-n="' + esc(sk.name + ' — nền') + '">' + esc(sk.name) + ' — nền</option>');
-      for (const ex of sk.expressions || []) if (ex.file) opts.push('<option value="' + esc(ex.file) + '" data-n="' + esc(sk.name + ' › ' + ex.name) + '">' + esc(sk.name) + ' › ' + esc(ex.name) + '</option>');
-    }
-    sel.innerHTML = '<option value="">' + (opts.length ? '— chọn ảnh từ skin —' : '— chưa có skin nào —') + '</option>' + opts.join('');
+    libSkins = await SK.loadSkins();
+    const opts = libSkins.map((sk, i) => sk.base || (sk.expressions || []).some(x => x.file) ? '<option value="' + i + '">' + esc(sk.name) + '</option>' : '').join('');
+    sel.innerHTML = '<option value="">' + (opts ? '— chọn skin —' : '— chưa có skin nào —') + '</option>' + opts;
   } catch (e) { sel.innerHTML = '<option value="">— không đọc được skin —</option>'; }
 })();
-$('libSkin').onchange = async e => {
-  const o = e.target.selectedOptions[0]; if (!o || !o.value) return;
-  say('stImage', 'Đang tải ' + o.dataset.n + '…');
-  try { addFace(await SK.loadImage(o.value), o.dataset.n, o.dataset.n.replace(/\s*[—›].*$/, ''), o.value); }
+async function useSkinImage(path, label, name) {
+  say('stImage', 'Đang tải ' + label + '…');
+  try { addFace(await SK.loadImage(path), label, name, path); }
   catch (er) { say('stImage', '✗ ' + (er.message || er), 'bad'); }
+}
+$('libSkin').onchange = async e => {
+  const sk = e.target.value === '' ? null : libSkins[+e.target.value], ex = $('libExpr');
+  const list = (sk?.expressions || []).filter(x => x.file);
+  ex.disabled = !list.length;
+  ex.innerHTML = '<option value="">' + (!sk ? '— chọn skin trước —' : !list.length ? '— skin này chưa có biểu cảm —' : sk.base ? '— ảnh nền —' : '— chọn biểu cảm —') + '</option>' +
+    list.map(x => '<option value="' + esc(x.file) + '" data-n="' + esc(x.name) + '">' + esc(x.name) + '</option>').join('');
+  if (sk?.base) await useSkinImage(sk.base, sk.name + ' — nền', sk.name);
+};
+$('libExpr').onchange = async e => {
+  const sk = libSkins[+$('libSkin').value], o = e.target.selectedOptions[0]; if (!sk || !o) return;
+  if (o.value) await useSkinImage(o.value, sk.name + ' › ' + o.dataset.n, sk.name);
+  else if (sk.base) await useSkinImage(sk.base, sk.name + ' — nền', sk.name);
 };
 async function listHeads() {
   const sel = $('libHead');
