@@ -3,7 +3,7 @@
   "id": "maria-mxsqqhqo",
   "name": "Maria",
   "base": "Nu_sinh_Nhat.character.json",
-  "updatedAt": "2026-12-22T17:08:57.123Z",
+  "updatedAt": "2026-12-22T17:54:55.052Z",
   "items": [
     {
       "id": "gals7a0l",
@@ -74,10 +74,10 @@
       "smooth": "on"
     },
     {
-      "id": "gnss4dhv",
+      "id": "gbnnx5v7",
       "slot": "hair",
       "preset": "import",
-      "name": "toc ngan",
+      "name": "20261221182700 d54f4f02 2",
       "color": "#ffffff",
       "color2": "#ffffff",
       "blend": 0,
@@ -85,42 +85,77 @@
       "visible": true,
       "pieces": [
         {
-          "uid": "ptvhb1l7",
+          "uid": "pj0ltktu",
           "part": "file",
-          "label": "toc ngan",
+          "label": "20261221182700 d54f4f02 2",
           "bone": "head",
           "pos": [
-            -0.0001,
-            0.1124,
-            -0.0351
+            0,
+            -0.0142,
+            -0.0371
           ],
           "rot": [
-            -0.01,
-            1.41,
-            -0.18
+            3.21,
+            0.17,
+            -0.04
           ],
-          "scale": 1.79524,
+          "scale": 1.32348,
           "visible": true,
           "file": {
-            "name": "toc ngan.glb",
+            "name": "20261221182700 d54f4f02 2.glb",
             "ext": "glb",
-            "path": "library/assets/hair/nhanvat1toc-mwxq68voj48.glb",
-            "lib": "nhanvat1toc-mwxq68voj48"
-          }
+            "path": "library/assets/hair/20261221182700-d54f4f02-2-mxx6amaqgw5.glb",
+            "lib": "20261221182700-d54f4f02-2-mxx6amaqgw5"
+          },
+          "sk": [
+            1.23674,
+            1,
+            1.90058
+          ]
         }
-      ],
-      "phys": {
-        "on": true,
-        "stiff": 0.3,
-        "weight": 1,
-        "drag": 0.4,
-        "reach": 0.43,
-        "collide": false,
-        "sway": 0.03,
-        "flip": true,
-        "rootFree": 0.47,
-        "bounce": 0
-      }
+      ]
+    },
+    {
+      "id": "g8zcbyda",
+      "slot": "hair",
+      "preset": "import",
+      "name": "Untitled 6",
+      "color": "#000000",
+      "color2": "#ffffff",
+      "blend": 0.93,
+      "blendMode": "mix",
+      "visible": true,
+      "pieces": [
+        {
+          "uid": "p8pzy9ba",
+          "part": "file",
+          "label": "Untitled 6",
+          "bone": "head",
+          "pos": [
+            0,
+            0.2055,
+            0.0266
+          ],
+          "rot": [
+            12.81,
+            50.9,
+            -0.27
+          ],
+          "scale": 1.00898,
+          "visible": true,
+          "file": {
+            "name": "Untitled 6.glb",
+            "ext": "glb",
+            "path": "library/assets/hair/untitled-6-mxuptujybcs.glb",
+            "lib": "untitled-6-mxuptujybcs"
+          },
+          "sk": [
+            1.27453,
+            1,
+            1.59199
+          ]
+        }
+      ]
     }
   ],
   "body": {},
@@ -140,6 +175,7 @@
   "skin": {
     "id": "skin-mx1dca4akos",
     "mat": "-",
+    "finish": null,
     "expr": "ex-mxywr2sbsre"
   },
   "hiddenMeshes": []
