@@ -74,6 +74,36 @@ details.pc[open]>summary{border-bottom:1px solid var(--line)}
 .uvbtn{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.uvbtn button{padding:6px 4px;font-size:12px}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<style>
+/* Khung xem nhân vật to hơn */
+@media(min-width:1001px){
+main{grid-template-columns:clamp(220px,19vw,310px) minmax(0,1fr) clamp(240px,21vw,340px);min-height:0}
+body.big main{grid-template-columns:minmax(0,1fr)}
+body.big .left,body.big .right{display:none}
+}
+body.big header{display:none}
+body.big main{height:100vh;height:100dvh;min-height:0}
+body.big .left,body.big .right,body.big .center>:not(#stage){display:none}
+body.big .center{grid-template-rows:minmax(0,1fr)}
+body.big #stage{height:100%}
+#stage .gz{gap:4px}
+#stage .gz button,#stage .gz label.gf,#stage .gzv button{padding:3px 7px;min-height:26px;font-size:10px}
+#stage .gzv{top:48px;gap:3px}
+#stage .spinbar{padding:4px 8px;bottom:6px}
+#stage.bare .gz,#stage.bare .gzv,#stage.bare .tag{display:none}
+.vbtns{position:absolute;right:8px;bottom:58px;z-index:4;display:flex;gap:5px}
+.vbtns button{padding:5px 9px;font-size:11px}
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{const st=document.getElementById('stage');if(!st)return;
+const box=document.createElement('div');box.className='vbtns';st.appendChild(box);
+const add=(t,f)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>f(b);box.appendChild(b);return b};
+add('Ẩn nút',b=>{b.textContent=st.classList.toggle('bare')?'Hiện nút':'Ẩn nút'});
+const big=add('⛶ Phóng to khung',()=>set(!document.body.classList.contains('big')));
+function set(on){document.body.classList.toggle('big',on);big.textContent=on?'✕ Thu nhỏ (Esc)':'⛶ Phóng to khung';requestAnimationFrame(()=>dispatchEvent(new Event('resize')))}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('big'))set(false)});
+});
+</script>
 </head><body>
 <header><div class="brand"><span>3DiS</span> / CUSTOM NHÂN VẬT</div>
  <div class="head-actions"><span id="gitState" class="pill off">GitHub chưa kết nối</span><a href="./library.html">Kho tài nguyên</a><a href="./index.html">← Thư viện</a></div></header>
