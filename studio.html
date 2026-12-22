@@ -258,6 +258,7 @@ async function dressCustom(o,ch,mats,my){
  BS.bindBodyFrame(o,rig);{const sh=doc.body;if(sh&&!BS.isShapeEmpty(sh)){try{BS.applyBodyShape(o,rig,sh)}catch(e){warn.push('Tỉ lệ cơ thể: '+e.message)}}}   // chỉnh tỉ lệ thân TRƯỚC khi gắn đồ: chỉ thân gốc bị biến dạng, đồ mặc giữ nguyên
  try{SK.applyTone(o,doc.tone)}catch(e){warn.push('Màu da: '+e.message)}   // màu da đã lưu ở Custom: áp trước skin và trước khi gắn đồ (chỉ thấy material thân gốc)
  try{SK.applyFinish(o,doc.finish,doc.skin)}catch(e){warn.push('Độ bóng / tương phản: '+e.message)}   // độ bóng + tương phản đã lưu ở Custom (cũng chỉ thấy material thân gốc)
+ res.skinId=(doc.skin&&doc.skin.id)||'';
  if(doc.skin&&doc.skin.id){try{res.skin=SK.createSkinRuntime(o,doc.skin,await ldTimed('danh sách skin',getSkins))}catch(e){warn.push('Skin: '+e.message)}}   // trước khi gắn đồ: chỉ thấy material model gốc
  if(Array.isArray(doc.hiddenMeshes)&&doc.hiddenMeshes.length){const hs=new Set(doc.hiddenMeshes);o.traverse(n=>{if(n.isMesh&&n.name&&hs.has(n.name)&&!n.userData.pieceUid)n.visible=false})}   // phần thân gốc đã ẩn ở Custom (vd đầu gốc khi có đồ “Đầu”) — trước khi gắn đồ nên chỉ chạm mesh thân
  for(const g of groups)for(const p of g.pieces||[]){
@@ -711,7 +712,7 @@ let exPick=null,exKey='';   // biểu cảm đang được chọn trong lưới 
 function exprPanel(){const{it,ch}=exprCtx();
  if(!ch)return '<div class="hint">Bấm nhân vật trong khung video (hoặc tên nhân vật trên timeline) rồi vào tab này để thêm biểu cảm mới, hoặc bấm một clip biểu cảm trên timeline để thay / thêm.</div>';
  const k=R[ch.id]&&R[ch.id].skin,L=(k&&k.list)||[];
- if(!L.length)return '<b>😀 '+esc(ch.name)+'</b><div class="hint">Nhân vật này chưa có skin / biểu cảm (chọn skin ở trang Custom rồi lưu).</div>';
+ if(!L.length)return '<b>😀 '+esc(ch.name)+'</b><div class="hint">'+(k?'Đã nhận skin “'+esc(k.skin.name)+'” nhưng skin này chưa có ảnh biểu cảm nào. Thêm ở trang Skin &amp; biểu cảm rồi bấm “Làm mới thư viện”.':R[ch.id]&&R[ch.id].skinId?'File nhân vật có chọn skin (mã '+esc(R[ch.id].skinId)+') nhưng Studio không dựng được: skin không còn trong kho hoặc không có mặt nào để phủ.':'Bản đã lưu của nhân vật này không có skin. Mở Custom, chọn lại skin rồi bấm Lưu nhân vật.')+'</div>';
  const key=it?it.id:ch.id;if(exKey!==key){exKey=key;exPick=it&&L.some(e=>e.id===it.expr)?it.expr:null}
  const nm=id=>{const e=L.find(x=>x.id===id);return e?e.name:'—'},base=k.skin&&k.skin.base,on=!!exPick;
  let h=it?'<b>✏️ Clip biểu cảm · '+esc(ch.name)+'</b><div class="hint">Đang dùng: <b>'+esc(nm(it.expr))+'</b>. Chọn biểu cảm trong lưới rồi bấm “Thay” hoặc “Thêm mới”.</div>'+field('amt','Độ đậm','r',it.amt??1)+field('sync','Nhép miệng theo thoại (khi nhân vật đang nói)','b',it.sync!==false)+field('rest','Miệng khi không nói (0 = khép, 1 = như ảnh)','r',it.rest??0)+field('mamp','Biên độ nhép — % độ mở miệng khép lại ở nhịp nhỏ nhất (mặc định 0,5 · 1 = khép hẳn)','r',it.mamp??.5)+field('blink','Tự nháy mắt trong clip này (tắt cho biểu cảm đã nhắm mắt / cười híp)','b',it.blink!==false)+field('tblink','Nháy mắt một cái khi chuyển sang biểu cảm này','b',it.tblink!==false)+field('start','Bắt đầu (s)','n',it.start)+field('dur','Độ dài (s)','n',it.dur)

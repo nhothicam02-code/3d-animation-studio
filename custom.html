@@ -967,11 +967,13 @@ async function loadSaved(id) {
       } catch (err) { console.warn('Không tải được mô hình đồ', p.file.path, err); }
     }
   }
+  const linked = linkHeadSkin(false);
   $('charName').value = doc.name || entry.name;
   if (doc.base !== S.base) await loadBase(doc.base);
   else { applyBody(); mountBody(); for (const g of S.groups) for (const p of g.pieces) K.mountPiece(g, p, S.rig); skinUI(); applySkin(); applyToneNow(); renderParts(); setBodyVisible($('showBody').checked); renderOutfit(); fillEditor(); updateSelBox(); }
   S.dirty = false;
-  say($('saveStatus'), 'Đã tải “' + (doc.name || entry.name) + '”.', 'good');
+  if (linked) { skinUI(); applySkin(); dirty(); }
+  say($('saveStatus'), 'Đã tải “' + (doc.name || entry.name) + '”.' + (linked ? ' Đã chọn skin “' + linked + '” theo ảnh mặt của đầu, bấm Lưu nhân vật để Studio nhận.' : ''), 'good');
 }
 $('loadSaved').onclick = () => { const id = $('savedSel').value; if (id) loadSaved(id).catch(e => say($('saveStatus'), e.message, 'bad')); };
 $('delSaved').onclick = async () => {
@@ -1332,6 +1334,18 @@ function headFxUI(g) {
 }
 /* ---------------- Trình chỉnh đầu (texture-dau.html nhúng tại chỗ) ---------------- */
 let headTarget = null;
+/** Ảnh mặt của đầu lấy từ một skin → chọn luôn skin đó cho nhân vật để có biểu cảm. force: ghi đè skin đang chọn. */
+function linkHeadSkin(force) {
+  if (S.skin.id && !force) return '';
+  for (const g of S.groups) if (g.slot === 'head') for (const p of g.pieces) {
+    const img = p.head?.image || S.headFx?.[g.id]?.face;
+    const sk = img && S.skins.find(x => x.base === img || x.expressions.some(e => e.file === img));
+    if (!sk) continue;
+    if (S.skin.id !== sk.id) { S.skin.id = sk.id; S.skinPrev = ''; delete S.skin.finish; delete S.skin.exprUv; }
+    S.skin.mat = SK.NO_BASE; return sk.name;
+  }
+  return '';
+}
 function openHead(g) {
   headTarget = g || null; $('headEd').classList.remove('hide'); $('headFrame').src = './texture-dau.html?embed=1';
 }
@@ -1358,7 +1372,10 @@ addEventListener('message', async e => {
     let grp = g;
     if (grp) { grp.name = d.name; delete S.headFx?.[grp.id]; }
     else { grp = {id: 'g' + Math.random().toString(36).slice(2, 9), slot: 'head', preset: 'import', name: d.name, color: '#ffffff', color2: '#ffffff', blend: 0, blendMode: 'mix', visible: true, pieces: [p]}; S.groups.push(grp); }
-    K.mountPiece(grp, p, S.rig); headSig = ''; dirty(); select(grp.id, p.uid); closeHead();
+    K.mountPiece(grp, p, S.rig); headSig = '';
+    S.skins = await SK.loadSkins().catch(() => S.skins);
+    const linked = linkHeadSkin(true); skinUI(); applySkin(); applyToneNow(); dirty(); select(grp.id, p.uid); closeHead();
+    if (linked) say($('importStatus'), 'Đã gắn đầu và chọn skin “' + linked + '”. Chọn biểu cảm ở mục Skin, rồi bấm Lưu nhân vật.', 'good');
   } catch (err) { closeHead(); say($('importStatus'), '✗ Không gắn được đầu: ' + err.message, 'bad'); }
 });
 async function init() {
