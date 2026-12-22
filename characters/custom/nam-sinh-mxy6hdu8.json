@@ -1,0 +1,121 @@
+{
+  "format": "3DiS-Character-1.0",
+  "id": "nam-sinh-mxy6hdu8",
+  "name": "Nam sinh",
+  "base": "20261219092518_57162845_1.character.json",
+  "updatedAt": "2026-12-22T04:02:46.187Z",
+  "items": [
+    {
+      "id": "gddxydcr",
+      "slot": "head",
+      "preset": "import",
+      "name": "Đầu chuẩn có cổ 1",
+      "color": "#ffffff",
+      "color2": "#ffffff",
+      "blend": 0,
+      "blendMode": "mix",
+      "visible": true,
+      "pieces": [
+        {
+          "uid": "p8ufd6kb",
+          "part": "file",
+          "label": "Đầu chuẩn có cổ 1",
+          "bone": "head",
+          "pos": [
+            0.024,
+            0.1386,
+            0.032
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.41943,
+          "visible": true,
+          "file": {
+            "name": "Đầu chuẩn có cổ 1.fbx",
+            "ext": "fbx",
+            "path": "library/assets/head/20261222101654-065adce7-mxy2vmntj28.fbx"
+          },
+          "head": {
+            "facing": "+z",
+            "fsize": 1.21,
+            "fpos": -0.10000000000000006,
+            "on": [
+              0
+            ],
+            "p": {
+              "jaw": 0,
+              "cheek": 0,
+              "fore": 0,
+              "sharp": 0,
+              "chin": 0,
+              "face": 0
+            },
+            "style": {
+              "shape": "Gốc",
+              "sex": "Gốc"
+            },
+            "amt": 0.8,
+            "headPct": 86,
+            "neckZ": -0.05595144811205034,
+            "drag": [
+              []
+            ],
+            "image": "library/skins/skin-mxe4cujz4ia/ex-mxe4tsyrgpq-mxe4tsyr.png"
+          }
+        }
+      ],
+      "headHideDone": true
+    },
+    {
+      "id": "gj3ygf2g",
+      "slot": "hair",
+      "preset": "import",
+      "name": "Untitled 5",
+      "color": "#37c4b9",
+      "color2": "#ffffff",
+      "blend": 0.6,
+      "blendMode": "mix",
+      "visible": true,
+      "pieces": [
+        {
+          "uid": "pnz6hpv2",
+          "part": "file",
+          "label": "Untitled 5",
+          "bone": "head",
+          "pos": [
+            0.0287,
+            0.2118,
+            0.034
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "scale": 2.99806,
+          "visible": true,
+          "file": {
+            "name": "Untitled 5.glb",
+            "ext": "glb",
+            "path": "library/assets/hair/untitled-5-mxupto9tiwg.glb",
+            "lib": "untitled-5-mxupto9tiwg"
+          },
+          "sk": [
+            0.85812,
+            0.78242,
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "body": {},
+  "headFx": {},
+  "tone": null,
+  "finish": null,
+  "skin": null,
+  "hiddenMeshes": []
+}
