@@ -266,10 +266,10 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {TransformControls} from 'three/addons/controls/TransformControls.js';
 import {mapClip} from './js/retarget.js';
 import * as K from './js/character-kit.js?v=st3';
-import * as SK from './js/skin-kit.js?v=head1';
+import * as SK from './js/skin-kit.js?v=head2';
 import * as BS from './js/body-shape.js?v=shape4';
 import * as HU from './js/head-uv.js?v=hu2';
-import * as HR from './js/head-recipe.js?v=4';
+import * as HR from './js/head-recipe.js?v=6';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -1274,7 +1274,8 @@ function apply(){
    const core=Math.sign(x)*Math.min(Math.abs(x),widthAt(v)||Math.abs(x)); // tai chỉ dịch, không bị kéo giãn
    const dx=f*core*(scaleAt(v)-1+P.jaw*.15*g(v,-.62,.26)+P.cheek*.13*g(v,-.3,.28)+P.fore*.15*g(v,.5,.35)-P.sharp*(P.sharp<0?.38:.22)*g(v,-.87,.25));
    const dy=f*h.y*(P.face*.14*v-P.chin*.18*sm(-.4,-.9,v)+Math.max(0,-P.sharp)*.06*g(v,-1,.14)*g(x/h.y,0,.22));
-   d.set(dx+m.drag[j],dy+m.drag[j+1],m.drag[j+2]).applyMatrix3(m.inv);
+   const u=Math.max(0,v-.15),lift=P.high*.3*h.y*u*u/(u+.2),t=Math.max(0,v-.1),tt=P.top*sm(0,.6,t); // trán cao / thấp, đỉnh đầu
+   d.set(dx-tt*.18*x+m.drag[j],dy+lift-P.top*.4*h.y*t*t/(t+.2)+m.drag[j+1],m.drag[j+2]-tt*.18*z*h.z).applyMatrix3(m.inv);
    p.setXYZ(i,m.orig[j]+d.x,m.orig[j+1]+d.y,m.orig[j+2]+d.z)}
   p.needsUpdate=true;m.mesh.geometry.computeBoundingSphere();m.mesh.geometry.computeBoundingBox();if(m.smooth)m.mesh.geometry.computeVertexNormals()}
 }
@@ -1295,7 +1296,7 @@ function findHead(){const cut=box.max.y-(box.max.y-box.min.y)*$('head').value/10
  }
 
 return (list, cfg) => {
-  fx = cfg; meshes = list; P = {jaw: 0, cheek: 0, fore: 0, sharp: 0, chin: 0, face: 0, ...cfg.p}; style = {shape: cfg.shape, sex: cfg.sex}; neckZ = null;
+  fx = cfg; meshes = list; P = {jaw: 0, cheek: 0, fore: 0, sharp: 0, chin: 0, face: 0, top: 0, high: 0, ...cfg.p}; style = {shape: cfg.shape, sex: cfg.sex}; neckZ = null;
   box = new THREE.Box3(); const v = new THREE.Vector3();
   for (const m of meshes) for (let j = 0; j < m.world.length; j += 3) box.expandByPoint(v.fromArray(m.world, j));
   const s = box.getSize(new THREE.Vector3()), chin = findChin(); neckZ = chin ? chin.z : null;
@@ -1361,7 +1362,7 @@ function headFxUI(g) {
   const same = a => a.map(x => [x, x]);
   box.innerHTML = '<h2>Đầu: ảnh mặt riêng · nặn mặt</h2>' + edit + sel('face', 'Ảnh mặt (chỉ của đầu này)', faces) + rng('scale', 'Phóng ảnh', c.scale, 0.3, 3) + rng('oy', 'Ảnh lên / xuống', c.oy, -0.5, 0.5) +
     sel('sex', 'Giới tính', same(['Gốc', 'Nam', 'Nữ'])) + sel('shape', 'Dáng mặt', same(['Gốc', 'Vuông', 'Tròn', 'Thon V-line', 'Dài', 'Trái tim', 'Kim cương'])) + rng('amt', 'Độ đậm dáng', c.amt, 0, 1) +
-    [['jaw', 'Xương hàm'], ['cheek', 'Gò má'], ['fore', 'Trán'], ['sharp', 'Cằm tròn ↔ nhọn'], ['chin', 'Độ dài cằm'], ['face', 'Độ dài mặt']].map(([k, t]) => rng('p.' + k, t, c.p[k] || 0, -1, 1)).join('') +
+    [['jaw', 'Xương hàm'], ['cheek', 'Gò má'], ['fore', 'Trán'], ['sharp', 'Cằm tròn ↔ nhọn'], ['chin', 'Độ dài cằm'], ['face', 'Độ dài mặt'], ['high', 'Trán thấp ↔ cao'], ['top', 'Đỉnh đầu (phải = nhỏ)']].map(([k, t]) => rng('p.' + k, t, c.p[k] || 0, -1, k === 'top' ? 1.5 : 1)).join('') +
     '<div class="row"><button data-reset style="flex:1">↺ Đặt lại mặt</button></div>';
   const run = () => { dirty(); applyHeadFx(g).catch(e => say($('importStatus'), '✗ ' + e.message, 'bad')); };
   box.oninput = e => { const k = e.target.dataset.k; if (!k) return; const val = e.target.type === 'range' ? +e.target.value : e.target.value; if (k.startsWith('p.')) c.p[k.slice(2)] = val; else c[k] = val; run(); };
@@ -1373,7 +1374,7 @@ let headTarget = null;
 function linkHeadSkin(force) {
   if (S.skin.id && !force) return '';
   for (const g of S.groups) if (g.slot === 'head') for (const p of g.pieces) {
-    const img = p.head?.image || S.headFx?.[g.id]?.face;
+    const img = p.head?.src || p.head?.image || S.headFx?.[g.id]?.face;
     const sk = img && S.skins.find(x => x.base === img || x.expressions.some(e => e.file === img));
     if (!sk) continue;
     if (S.skin.id !== sk.id) { S.skin.id = sk.id; S.skinPrev = ''; delete S.skin.finish; delete S.skin.exprUv; }
@@ -1409,7 +1410,8 @@ addEventListener('message', async e => {
     else { grp = {id: 'g' + Math.random().toString(36).slice(2, 9), slot: 'head', preset: 'import', name: d.name, color: '#ffffff', color2: '#ffffff', blend: 0, blendMode: 'mix', visible: true, pieces: [p]}; S.groups.push(grp); }
     K.mountPiece(grp, p, S.rig); headSig = '';
     S.skins = await SK.loadSkins().catch(() => S.skins);
-    const linked = linkHeadSkin(true); skinUI(); applySkin(); applyToneNow(); dirty(); select(grp.id, p.uid); closeHead();
+    const linked = linkHeadSkin(true); if (!linked) { S.skin.id = ''; S.skinPrev = ''; delete S.skin.expr; delete S.skin.exprUv; }   // ảnh đầu không thuộc skin nào → không để skin cũ đè lên
+    skinUI(); applySkin(); applyToneNow(); dirty(); select(grp.id, p.uid); closeHead();
     if (linked) say($('importStatus'), 'Đã gắn đầu và chọn skin “' + linked + '”. Chọn biểu cảm ở mục Skin, rồi bấm Lưu nhân vật.', 'good');
   } catch (err) { closeHead(); say($('importStatus'), '✗ Không gắn được đầu: ' + err.message, 'bad'); }
 });

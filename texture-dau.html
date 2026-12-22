@@ -54,6 +54,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 380px}
   <div class="card"><h2><i>2</i> Khuôn mặt (ảnh)</h2>
    <div class="row"><button id="bImage">🖼 Thêm ảnh</button><button id="noface">Bỏ ảnh</button></div>
    <div class="row" id="faces"></div>
+   <label>Khoảng cách mắt - miệng</label><input type="range" id="fgap" min="0" max="0.4" step="0.02" value="0">
    <label style="margin-top:8px">…hoặc dùng ảnh của skin có sẵn (nền hoặc một biểu cảm)</label>
    <select id="libSkin"><option value="">— đang tải danh sách skin —</option></select>
    <label style="margin-top:10px">Cỡ ảnh</label><input type="range" id="fsize" min="0.5" max="1.6" step="0.01" value="1">
@@ -77,9 +78,9 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 import * as K from './js/character-kit.js?v=st1';
 import * as M from './js/model-loader.js';
-import * as SK from './js/skin-kit.js?v=head1';
+import * as SK from './js/skin-kit.js?v=head2';
 import * as HU from './js/head-uv.js?v=hu2';
-import * as HR from './js/head-recipe.js?v=4';
+import * as HR from './js/head-recipe.js?v=6';
 
 const $ = id => document.getElementById(id);
 const say = (id, msg, type = '') => { const e = $(id); e.textContent = msg; e.className = 'st ' + type; };
@@ -193,8 +194,19 @@ function addFace(bmp, label, baseName, path) {
   th.src = tc.toDataURL(); th.alt = label; b.title = label; b.append(th); face.btn = b; b.onclick = () => useFace(face); $('faces').append(b);
   useFace(face);
 }
+// giãn khoảng mắt - miệng (spreadFace dùng chung với custom)
+const gapInfo = f => f?.gap ? {gap: f.gap, gapAt: f.gapAt, src: f.orig.path} : {};
+function applyGap() {
+  const f = S.face, g = +$('fgap').value; if (!f) return;
+  f.orig = f.orig || {raw: f.raw, path: f.path};
+  f.gapAt = f.gapAt || HR.findGapRow(f.orig.raw);
+  f.raw = HR.spreadFace(f.orig.raw, g, f.gapAt);
+  f.path = g ? null : f.orig.path;
+  f.gap = g; f.canvas = HR.composeFace(f.raw); f.ratio = f.raw.height / f.raw.width;
+  useFace(f);
+}
 function useFace(face) {
-  S.face = face;
+  S.face = face; $('fgap').value = face?.gap || 0;
   if (S.tex) S.tex.dispose();
   S.tex = null;
   if (face) {
@@ -244,6 +256,7 @@ function doRecompute() {
 $('cArrow').onchange = () => { arrow.visible = $('cArrow').checked && S.items.some(i => i.on); };
 $('noface').onclick = () => useFace(null);
 $('fsize').oninput = recompute;
+$('fgap').onchange = applyGap;
 // thanh lên / xuống kiểu tương đối: cộng dồn vị trí, thả tay thì nút về giữa
 $('fy').oninput = () => { const v = +$('fy').value; fpos += v - flast; flast = v; recompute(); };
 $('fy').onchange = $('fy').onpointerup = $('fy').onpointercancel = () => { $('fy').value = 0; flast = 0; };
@@ -252,8 +265,8 @@ $('turn').onclick = () => { const a = ['+z', '+x', '-z', '-x']; S.facing = a[(a.
 /* ---------------- Nặn mặt ---------------- */
 (()=>{
 const V=THREE.Vector3;let meshes=[],box,head,undo=[],dots=[],grab=null,marking=false,R=new V(1,0,0),F=new V(0,0,1);
-const keys={jaw:'Xương hàm',cheek:'Gò má',fore:'Trán',sharp:'Cằm tròn ↔ nhọn',chin:'Độ dài cằm',face:'Độ dài mặt'},P={};
-for(const k in keys){P[k]=0;const l=document.createElement('label');l.className='s';l.textContent=keys[k];const i=document.createElement('input');Object.assign(i,{type:'range',min:-1,max:1,step:.02,value:0,id:'p_'+k});i.onpointerdown=i.onkeydown=push;i.oninput=()=>{P[k]=+i.value;later()};l.append(i);$('msliders').append(l)}
+const keys={jaw:'Xương hàm',cheek:'Gò má',fore:'Trán',sharp:'Cằm tròn ↔ nhọn',chin:'Độ dài cằm',face:'Độ dài mặt',high:'Trán thấp ↔ cao',top:'Đỉnh đầu (kéo phải = nhỏ lại)'},P={};
+for(const k in keys){P[k]=0;const l=document.createElement('label');l.className='s';l.textContent=keys[k];const i=document.createElement('input');Object.assign(i,{type:'range',min:-1,max:k==='top'?1.5:1,step:.02,value:0,id:'p_'+k});i.onpointerdown=i.onkeydown=push;i.oninput=()=>{P[k]=+i.value;later()};l.append(i);$('msliders').append(l)}
 const presets={'Gốc':{},'Vuông':{chin:-.2},'Tròn':{chin:-.4,face:-.3},'Thon V-line':{chin:.15},'Dài':{face:.6},'Trái tim':{fore:.5},'Kim cương':{fore:-.4}};
 function btn(id,n,fn){const b=document.createElement('button');b.textContent=n;b.onclick=()=>{push();fn();mark();apply()};$(id).append(b)}
 for(const n in presets)btn('presets',n,()=>{style.shape=n;setP(presets[n])});
@@ -280,7 +293,9 @@ function apply(){
    const core=Math.sign(x)*Math.min(Math.abs(x),widthAt(v)||Math.abs(x)); // tai chỉ dịch, không bị kéo giãn
    const dx=f*core*(scaleAt(v)-1+P.jaw*.15*g(v,-.62,.26)+P.cheek*.13*g(v,-.3,.28)+P.fore*.15*g(v,.5,.35)-P.sharp*(P.sharp<0?.38:.22)*g(v,-.87,.25));
    const dy=f*h.y*(P.face*.14*v-P.chin*.18*sm(-.4,-.9,v)+Math.max(0,-P.sharp)*.06*g(v,-1,.14)*g(x/h.y,0,.22));
-   d.set(dx+m.drag[j],dy+m.drag[j+1],m.drag[j+2]).applyMatrix3(m.inv);
+   const u=Math.max(0,v-.15),lift=(P.high||0)*.3*h.y*u*u/(u+.2); // trán cao / thấp
+   const t=Math.max(0,v-.1),tt=(P.top||0)*sm(0,.6,t);
+   d.set(dx-tt*.18*x+m.drag[j],dy+lift-(P.top||0)*.4*h.y*t*t/(t+.2)+m.drag[j+1],m.drag[j+2]-tt*.18*z*h.z).applyMatrix3(m.inv);
    p.setXYZ(i,m.orig[j]+d.x,m.orig[j+1]+d.y,m.orig[j+2]+d.z)}
   const pre=neckZ===null?null:Array.from({length:p.count},(_,i)=>[p.getX(i),p.getY(i),p.getZ(i)]);HR.cutNeck(p,m,nk);if(pre)keepChin(p,pre,m,c,h);p.needsUpdate=true;m.it.orig.computeBoundingSphere();if(m.it.geo){m.it.geo.attributes.position.array.set(p.array);m.it.geo.attributes.position.needsUpdate=true;m.it.geo.computeBoundingSphere()}}
 }
@@ -396,6 +411,10 @@ async function openData(rc, name) {
   loadObject(obj, name);
   S.facing = rc.facing; S.items.forEach((it, i) => it.on = rc.on.includes(i)); buildMeshList(); frameCamera('front'); window.sculptLoad(); window.sculptRestore(rc);
   addFace(bmp, name, name, rc.image);
+  if (rc.gap && rc.src) {   // mở lại: lấy ảnh gốc rồi giãn đúng mức cũ, không giãn chồng
+    addFace(await SK.loadImage(rc.src), name, name, rc.src);
+    S.face.gapAt = rc.gapAt; $('fgap').value = rc.gap; applyGap();
+  }
   S.recipe = null; $('name').value = name;
 }
 $('libHead').onchange = async e => {
@@ -449,7 +468,7 @@ if (EMBED) {
       needReady();
       const name = ($('name').value.trim() || 'Đầu mới').slice(0, 80), stamp = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
       const face = S.face, base = S.base;
-      const head = {facing: S.facing, fsize: +$('fsize').value, fpos, on: S.items.map((it, i) => it.on ? i : -1).filter(i => i >= 0), ...window.sculptState()};
+      const head = {...gapInfo(face), facing: S.facing, fsize: +$('fsize').value, fpos, on: S.items.map((it, i) => it.on ? i : -1).filter(i => i >= 0), ...window.sculptState()};
       if (!base.path || !face.path) needToken();
       say('stOut', 'Đang áp dụng…');
       if (!base.path) { const p = 'library/heads/base-' + stamp + '.' + base.ext; await K.ghPutBytes(p, base.bytes, 'Add head base ' + name); base.path = p; }
@@ -488,7 +507,7 @@ $('bLib').onclick = async () => {
     say('stOut', 'Đang tải lên GitHub…');
     if (!base.path) { const p = 'library/heads/base-' + stamp + '.' + base.ext; await K.ghPutBytes(p, base.bytes, 'Add head base ' + name); base.path = p; }
     if (!face.path) { const p = 'library/heads/face-' + stamp + '.png'; await K.ghPutBytes(p, await pngBytes(face.raw), 'Add head face ' + name); face.path = p; }
-    const json = JSON.stringify({format: '3DiS-Head-1', base: {path: base.path, ext: base.ext}, image: face.path, facing, fsize, fpos: pos, on, ...state});
+    const json = JSON.stringify({format: '3DiS-Head-1', base: {path: base.path, ext: base.ext}, image: face.path, ...gapInfo(face), facing, fsize, fpos: pos, on, ...state});
     const path = 'library/heads/' + id + '.json', tp = 'library/thumbnails/assets/' + id + '.jpg';
     await K.ghPutText(path, json, 'Save head ' + name);
     await K.ghPutDataUrl(tp, th, 'Add library thumbnail ' + name);
