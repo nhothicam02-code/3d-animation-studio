@@ -64,6 +64,35 @@
 </div></div>
 <div class="modal" id="detailModal"><div class="dialog"><div class="dialoghead"><h2 id="detailTitle">Chi tiết</h2><button class="quiet" data-close="detailModal">✕</button></div><div id="detailBody"></div></div></div>
 <div id="cmOv"><div id="cmStage"><div id="cmStageTag"></div></div><div id="cmP" hidden></div><div id="cmT" hidden></div></div>
+<style>
+/* Khung xem nhân vật to hơn trong trình tạo clip */
+@media(min-width:851px){
+#cmOv{--tlh:clamp(150px,30vh,260px);grid-template-rows:minmax(0,1fr) var(--tlh)!important}
+#cmOv.cm-big{grid-template-columns:minmax(0,1fr)!important;--tlh:110px!important}
+#cmOv.cm-big #cmP{display:none!important}
+#cmGrip{position:absolute;left:0;right:0;bottom:calc(var(--tlh) - 4px);height:9px;z-index:20;cursor:row-resize;touch-action:none}
+#cmGrip:hover{background:var(--accent)}
+}
+@media(max-width:850px){#cmOv{grid-template-rows:55vh auto 260px!important;overflow:auto}#cmGrip{display:none}}
+#cmOv #cmT{min-height:0;overflow:auto}
+#cmOv #cmT button,#cmOv #cmT select{padding:4px 7px;font-size:11px}
+#cmOv #lvBar{top:auto;bottom:8px;padding:4px 6px;gap:4px;font-size:11px}
+#cmOv #lvBar button{padding:3px 7px;font-size:11px}
+#cmOv #lvHint{display:none}
+#cmBigBtn{position:absolute;right:8px;bottom:56px;z-index:4;padding:5px 9px;font-size:12px}
+</style>
+<script>
+(()=>{const ov=document.getElementById('cmOv'),st=document.getElementById('cmStage');if(!ov||!st)return;
+const b=document.createElement('button');b.id='cmBigBtn';b.type='button';b.textContent='⛶ Phóng to khung';
+b.onclick=()=>{b.textContent=ov.classList.toggle('cm-big')?'✕ Thu nhỏ khung':'⛶ Phóng to khung'};st.appendChild(b);
+const g=document.createElement('div');g.id='cmGrip';g.title='Kéo lên/xuống để đổi chiều cao timeline';ov.appendChild(g);
+const set=h=>ov.style.setProperty('--tlh',Math.max(100,Math.min(innerHeight*.7,h))+'px');
+try{const h=+localStorage.getItem('cmTlh');if(h)set(h)}catch(e){}
+g.onpointerdown=e=>{e.preventDefault();ov.classList.remove('cm-big');b.textContent='⛶ Phóng to khung';g.setPointerCapture(e.pointerId)};
+g.onpointermove=e=>{if(g.hasPointerCapture(e.pointerId))set(innerHeight-e.clientY)};
+g.onpointerup=()=>{try{localStorage.setItem('cmTlh',parseInt(ov.style.getPropertyValue('--tlh')))}catch(e){}};
+})();
+</script>
 <script type="module">
 import * as THREE from 'three';
 import * as M from './js/model-loader.js';
