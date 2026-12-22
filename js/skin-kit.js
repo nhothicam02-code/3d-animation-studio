@@ -4,6 +4,7 @@
    Dùng chung cho trang Kho skin (skins.html), Custom (chọn skin + material) và Studio (clip biểu cảm trên timeline). */
 import * as THREE from 'three';
 import * as K from './character-kit.js';
+import {composeFace, spreadFace} from './head-recipe.js?v=6';
 import {IOR0, defaultFinish, cleanFinish, defaultItemFinish, cleanItemFinish, applyItemFinish, applyFinishMat} from './finish-kit.js?v=fin6';
 
 export const SKINS_PATH = 'library/skins.json';
@@ -259,6 +260,12 @@ export function createSkinRuntime(model, cfg, skins) {
   // ---- đồ "Đầu" (thay đầu thân gốc): mesh của đồ nhận cùng texture ghép như khuôn mặt thân gốc, UV giữ nguyên (cùng khung UV với ảnh skin) ----
   let headObjs = [], headSig = '';
   const headRestore = [], headTex = [];
+  const paint = t => {   // đầu dựng từ thông số: giãn + nền da + mờ mép như trang Texture đầu
+    const f = t.userData.face; if (!f || cv.width <= 8) return;
+    const out = composeFace(spreadFace(cv, f.gap, f.at)), c = t.image;
+    if (c.width !== out.width || c.height !== out.height) { c.width = out.width; c.height = out.height; }
+    c.getContext('2d').drawImage(out, 0, 0);
+  };
   const dropHeads = () => { while (headRestore.length) headRestore.pop()(); for (const t of headTex) t.dispose(); headTex.length = 0; };
   const syncHeads = () => {
     dropHeads();
@@ -267,7 +274,8 @@ export function createSkinRuntime(model, cfg, skins) {
       const orig = o.material, arr = [].concat(orig);
       const made = arr.map(m => {
         if (!m) return m;
-        const t = new THREE.CanvasTexture(cv);
+        const face = o.userData.face, t = new THREE.CanvasTexture(face ? document.createElement('canvas') : cv);
+        if (face) { t.userData.face = face; paint(t); }
         t.colorSpace = THREE.SRGBColorSpace; t.flipY = m.map ? m.map.flipY : tex.flipY; t.anisotropy = 4;
         if (m.map) { t.wrapS = m.map.wrapS; t.wrapT = m.map.wrapT; }
         headTex.push(t);
@@ -277,7 +285,7 @@ export function createSkinRuntime(model, cfg, skins) {
       if (made.some((m, i) => m !== arr[i])) { o.material = Array.isArray(orig) ? made : made[0]; headRestore.push(() => { o.material = orig; }); }
     }
   };
-  const touch = () => { tex.needsUpdate = true; for (const v of ov.values()) v.tex.needsUpdate = true; for (const t of headTex) t.needsUpdate = true; };   // canvas vừa vẽ lại → mọi texture dùng chung canvas phải nạp lại
+  const touch = () => { tex.needsUpdate = true; for (const v of ov.values()) v.tex.needsUpdate = true; for (const t of headTex) { paint(t); t.needsUpdate = true; } };   // canvas vừa vẽ lại → mọi texture dùng chung canvas phải nạp lại
   const wrapOf = c => c.wrap === 'repeat' ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping;
   const dropOv = v => {
     for (const {o, orig} of v.objs) { for (const m of [].concat(o.material)) if (m && !([].concat(orig)).includes(m)) m.dispose(); o.material = orig; }

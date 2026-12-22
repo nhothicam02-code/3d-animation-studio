@@ -23,6 +23,28 @@ export function composeFace(src, W = src.width, H = src.height) {
   return out;
 }
 
+/** Hàng ít chi tiết nhất giữa mắt và miệng (tỉ lệ theo chiều cao ảnh). */
+export function findGapRow(img) {
+  const W = img.width, H = img.height, a = document.createElement('canvas'); a.width = W; a.height = H;
+  const ax = a.getContext('2d', {willReadFrequently: true}); ax.drawImage(img, 0, 0);
+  const d = ax.getImageData(0, 0, W, H).data, y0 = Math.floor(H * .35), cost = [];
+  for (let y = y0; y < H * .75; y++) { let c = 0; for (let x = 1; x < W; x++) { const i = (y * W + x) * 4; for (let k = 0; k < 4; k++) c += Math.abs(d[i + k] - d[i - 4 + k]); } cost.push(c); }
+  const lim = Math.min(...cost) * 1.1 + W; let best = 0, len = 0, run = 0;
+  cost.forEach((c, i) => { run = c <= lim ? run + 1 : 0; if (run > len) { len = run; best = i - (run >> 1); } });
+  return (y0 + best) / H;
+}
+
+/** Nối dài hàng "at" thêm gap × bề rộng ảnh: mắt và miệng xa nhau mà không bị méo. */
+export function spreadFace(img, gap, at) {
+  if (!gap) return img;
+  const W = img.width, H = img.height, y = Math.round(H * at), add = Math.round(W * gap), o = document.createElement('canvas'); o.width = W; o.height = H + add;
+  const x = o.getContext('2d');
+  x.drawImage(img, 0, 0, W, y, 0, 0, W, y);
+  x.drawImage(img, 0, y, W, 1, 0, y, W, add);
+  x.drawImage(img, 0, y, W, H - y, 0, y + add, W, H - y);
+  return o;
+}
+
 /** UV chiếu từ phía trước (hình học đã tách đỉnh theo tam giác). c, h = tâm và nửa kích thước đầu; w, ht = cỡ ảnh. */
 export function faceUV(world, c, h, w, ht, fpos) {
   const n = world.length / 3, uv = new Float32Array(n * 2), cl = v => Math.min(1, Math.max(0, v));
@@ -112,7 +134,7 @@ export function applyRecipe(obj, rc, image) {
   });
   if (!meshes.length) return obj;
   const neckZ = rc.neckZ ?? null, {c, h, widthAt} = measure(meshes, box, rc.headPct ?? 100, neckZ);
-  const P = {jaw: 0, cheek: 0, fore: 0, sharp: 0, chin: 0, face: 0, ...rc.p}, style = {shape: 'Gốc', sex: 'Gốc', ...rc.style};
+  const P = {jaw: 0, cheek: 0, fore: 0, sharp: 0, chin: 0, face: 0, top: 0, high: 0, ...rc.p}, style = {shape: 'Gốc', sex: 'Gốc', ...rc.style};
   const scaleAt = y => {
     const w = widthAt(y); let s = 1;
     if (SHAPE[style.shape] && w > 0) { const t = widthAt(LV[0]) * at(SHAPE[style.shape], y); s = 1 + (Math.min(1.8, Math.max(.55, t / w)) - 1) * (rc.amt ?? .8); }
@@ -128,7 +150,9 @@ export function applyRecipe(obj, rc, image) {
       const core = Math.sign(x) * Math.min(Math.abs(x), widthAt(y) || Math.abs(x));
       const dx = k * core * (scaleAt(y) - 1 + P.jaw * .15 * g(y, -.62, .26) + P.cheek * .13 * g(y, -.3, .28) + P.fore * .15 * g(y, .5, .35) - P.sharp * (P.sharp < 0 ? .38 : .22) * g(y, -.87, .25));
       const dy = k * h.y * (P.face * .14 * y - P.chin * .18 * sm(-.4, -.9, y) + Math.max(0, -P.sharp) * .06 * g(y, -1, .14) * g(x / h.y, 0, .22));
-      d.set(dx + m.drag[j], dy + m.drag[j + 1], m.drag[j + 2]).applyMatrix3(m.inv);
+      const u = Math.max(0, y - .15), lift = P.high * .3 * h.y * u * u / (u + .2);   // trán cao / thấp
+      const t = Math.max(0, y - .1), tt = P.top * sm(0, .6, t);   // thu phần trên tai
+      d.set(dx - tt * .18 * x + m.drag[j], dy + lift - P.top * .4 * h.y * t * t / (t + .2) + m.drag[j + 1], m.drag[j + 2] - tt * .18 * z * h.z).applyMatrix3(m.inv);
       p.setXYZ(i, m.orig[j] + d.x, m.orig[j + 1] + d.y, m.orig[j + 2] + d.z);
     }
     p.needsUpdate = true; m.mesh.geometry.computeBoundingBox(); m.mesh.geometry.computeBoundingSphere();
@@ -143,6 +167,7 @@ export function applyRecipe(obj, rc, image) {
     const w = 1.9 * widthAt(-.2) / h.y * (rc.fsize ?? 1), ht = w * canvas.height / canvas.width;
     for (const n of rc.on || []) {
       const m = meshes[n]; if (!m) continue;
+      m.mesh.userData.face = {gap: rc.gap || 0, at: rc.gapAt || .6};   // skin-kit đọc để giãn ảnh biểu cảm giống hệt
       m.mesh.geometry.setAttribute('uv', new THREE.BufferAttribute(faceUV(m.world, c, h, w, ht, rc.fpos ?? -.15), 2));
       const made = [].concat(m.mesh.material).map(a => { const b = a.clone(); if ('map' in b) { b.map = tex; b.color?.set(0xffffff); b.vertexColors = false; } return b; });
       m.mesh.material = Array.isArray(m.mesh.material) ? made : made[0];
