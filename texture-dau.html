@@ -61,7 +61,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 380px}
    <div class="row" style="margin-top:6px"><button id="turn">Xoay hướng mặt 90°</button></div>
    <div class="st" id="stImage">Chưa có ảnh.</div></div>
 
-  <div class="card"><h2><i>3</i> Nặn mặt</h2><label>Giới tính</label><div class="row" id="sex"></div><label>Dáng mặt</label><div class="row" id="presets"></div><label>Độ đậm dáng</label><input type="range" id="amt" min="0" max="1" step="0.02" value="0.8"><div id="msliders"></div><label>Cỡ vùng kéo</label><input type="range" id="size" min="0.08" max="0.7" step="0.01" value="0.25"><label class="chk"><input type="checkbox" id="sym" checked> Đối xứng hai bên</label><label class="chk"><input type="checkbox" id="cDots" checked> Hiện điểm kéo</label><label class="chk"><input type="checkbox" id="neck"> Mô hình có cổ</label><label>Vùng đầu (% từ đỉnh)</label><input type="range" id="head" min="8" max="100" value="100"><div class="row"><button id="mark">Đánh dấu cằm</button><button id="undo">Hoàn tác</button><button id="reset">Đặt lại mặt</button></div><div class="st" id="msg">Kéo các chấm để nặn.</div></div>
+  <div class="card"><h2><i>3</i> Nặn mặt</h2><label>Giới tính</label><div class="row" id="sex"></div><label>Dáng mặt</label><div class="row" id="presets"></div><label>Độ đậm dáng</label><input type="range" id="amt" min="0" max="1" step="0.02" value="0.8"><label>Cắt vai: mức cắt dưới cổ (0 = không cắt)</label><input type="range" id="ncut" min="0" max="0.6" step="0.005" value="0"><label>Độ rộng cổ giữ lại</label><input type="range" id="nr" min="0.2" max="1.2" step="0.01" value="0.55"><label>Kéo dài cổ xuống (cần mức cắt lớn hơn 0)</label><input type="range" id="next" min="0" max="0.25" step="0.005" value="0"><div id="msliders"></div><label>Cỡ vùng kéo</label><input type="range" id="size" min="0.08" max="0.7" step="0.01" value="0.25"><label class="chk"><input type="checkbox" id="sym" checked> Đối xứng hai bên</label><label class="chk"><input type="checkbox" id="cDots" checked> Hiện điểm kéo</label><label class="chk"><input type="checkbox" id="neck"> Mô hình có cổ</label><label>Vùng đầu (% từ đỉnh)</label><input type="range" id="head" min="8" max="100" value="100"><div class="row"><button id="mark">Đánh dấu cằm</button><button id="undo">Hoàn tác</button><button id="reset">Đặt lại mặt</button></div><div class="st" id="msg">Kéo các chấm để nặn.</div></div>
 
   <div class="card"><h2><i>4</i> Xuất / lưu</h2>
    <label>Tên</label><input type="text" id="name" value="Đầu mới">
@@ -79,7 +79,7 @@ import * as K from './js/character-kit.js?v=st1';
 import * as M from './js/model-loader.js';
 import * as SK from './js/skin-kit.js?v=head1';
 import * as HU from './js/head-uv.js?v=hu2';
-import * as HR from './js/head-recipe.js?v=2';
+import * as HR from './js/head-recipe.js?v=4';
 
 const $ = id => document.getElementById(id);
 const say = (id, msg, type = '') => { const e = $(id); e.textContent = msg; e.className = 'st ' + type; };
@@ -258,7 +258,7 @@ const presets={'Gốc':{},'Vuông':{chin:-.2},'Tròn':{chin:-.4,face:-.3},'Thon 
 function btn(id,n,fn){const b=document.createElement('button');b.textContent=n;b.onclick=()=>{push();fn();mark();apply()};$(id).append(b)}
 for(const n in presets)btn('presets',n,()=>{style.shape=n;setP(presets[n])});
 for(const n of['Gốc','Nam','Nữ'])btn('sex',n,()=>style.sex=n);
-$('amt').oninput=()=>later();
+$('amt').oninput=$('ncut').oninput=$('nr').oninput=$('next').oninput=()=>later();
 function setP(o){for(const k in P){P[k]=o[k]||0;$('p_'+k).value=P[k]}}
 let style={shape:'Gốc',sex:'Gốc'},W=[];
 function mark(){for(const[id,k]of[['presets','shape'],['sex','sex']])for(const b of $(id).children)b.setAttribute('aria-pressed',b.textContent===style[k])}
@@ -273,6 +273,7 @@ function push(){undo.push({s:{...style},p:{...P},d:meshes.map(m=>m.drag.slice())
 const g=(v,c,s)=>Math.exp(-(((v-c)/s)**2)),sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 function apply(){
  const c=head.getCenter(new V()),h=head.getSize(new V()).multiplyScalar(.5);
+ const nk=HR.neckInfo(meshes,box,c,h,+$('ncut').value,+$('nr').value,+$('next').value);
  for(const m of meshes){const p=m.it.orig.attributes.position,d=new V();
   for(let i=0;i<p.count;i++){const j=i*3,x=m.world[j]-c.x,v=(m.world[j+1]-c.y)/h.y,z=(m.world[j+2]-c.z)/h.z;
    const f=(.4+.6*sm(-.4,.5,z))*sm(-1.25,-1,v)*(neckZ===null?1:1-(1-sm(-.05,.3,(m.world[j+2]-neckZ)/h.z))*sm(-.35,-.7,v));
@@ -281,7 +282,7 @@ function apply(){
    const dy=f*h.y*(P.face*.14*v-P.chin*.18*sm(-.4,-.9,v)+Math.max(0,-P.sharp)*.06*g(v,-1,.14)*g(x/h.y,0,.22));
    d.set(dx+m.drag[j],dy+m.drag[j+1],m.drag[j+2]).applyMatrix3(m.inv);
    p.setXYZ(i,m.orig[j]+d.x,m.orig[j+1]+d.y,m.orig[j+2]+d.z)}
-  p.needsUpdate=true;m.it.orig.computeBoundingSphere();if(m.it.geo){m.it.geo.attributes.position.array.set(p.array);m.it.geo.attributes.position.needsUpdate=true;m.it.geo.computeBoundingSphere()}}
+  HR.cutNeck(p,m,nk);p.needsUpdate=true;m.it.orig.computeBoundingSphere();if(m.it.geo){m.it.geo.attributes.position.array.set(p.array);m.it.geo.attributes.position.needsUpdate=true;m.it.geo.computeBoundingSphere()}}
 }
 let pending=false;
 function later(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;apply()})}
@@ -319,13 +320,13 @@ function move(e){if(!grab)return;const dx=(e.clientX-grab.x)*grab.wpp,dy=(e.clie
 window.sculptTick=()=>{const p=new V(),front=camera.position.clone().sub(orbit.target).normalize().dot(F)>.2;for(const d of dots){const it=d.m.it;d.pos.fromBufferAttribute(it.mesh.geometry.attributes.position,d.i).applyMatrix4(it.mesh.matrixWorld);p.copy(d.pos).project(camera);d.el.style.display=front&&$('cDots').checked?'block':'none';d.el.style.left=(p.x+1)/2*view.clientWidth+'px';d.el.style.top=(1-p.y)/2*view.clientHeight+'px'}};
 const pct=y=>Math.round((box.max.y-y)/(box.max.y-box.min.y)*100);
 function region(v){$('head').value=v;findHead();apply();recompute()}
-window.sculptState=()=>({p:{...P},style:{...style},amt:+$('amt').value,headPct:+$('head').value,neckZ,drag:meshes.map(m=>{const out=[],seen=new Set();for(let i=0;i<m.drag.length/3;i++){const k=m.it.index?m.it.index[i]:i,d=m.drag.subarray(3*i,3*i+3);if(seen.has(k)||!(d[0]||d[1]||d[2]))continue;seen.add(k);out.push(k,+d[0].toPrecision(6),+d[1].toPrecision(6),+d[2].toPrecision(6))}return out})});
-window.sculptRestore=rc=>{setP(rc.p||{});setStyle(rc.style);$('amt').value=rc.amt??.8;$('head').value=rc.headPct??100;neckZ=rc.neckZ??null;$('neck').checked=neckZ!==null;
+window.sculptState=()=>({p:{...P},style:{...style},amt:+$('amt').value,neckCut:+$('ncut').value,neckR:+$('nr').value,neckExt:+$('next').value,headPct:+$('head').value,neckZ,drag:meshes.map(m=>{const out=[],seen=new Set();for(let i=0;i<m.drag.length/3;i++){const k=m.it.index?m.it.index[i]:i,d=m.drag.subarray(3*i,3*i+3);if(seen.has(k)||!(d[0]||d[1]||d[2]))continue;seen.add(k);out.push(k,+d[0].toPrecision(6),+d[1].toPrecision(6),+d[2].toPrecision(6))}return out})});
+window.sculptRestore=rc=>{setP(rc.p||{});setStyle(rc.style);$('amt').value=rc.amt??.8;$('ncut').value=rc.neckCut||0;$('nr').value=rc.neckR??.55;$('next').value=rc.neckExt||0;$('head').value=rc.headPct??100;neckZ=rc.neckZ??null;$('neck').checked=neckZ!==null;
  meshes.forEach((m,n)=>{const d=(rc.drag&&rc.drag[n])||[],map=new Map();for(let i=0;i<d.length;i+=4)map.set(d[i],[d[i+1],d[i+2],d[i+3]]);m.drag.fill(0);for(let i=0;i<m.drag.length/3;i++){const s=map.get(m.it.index?m.it.index[i]:i);if(s)m.drag.set(s,3*i)}});
  findHead();apply();recompute()};
 window.faceRest=()=>meshes.length&&head?{c:head.getCenter(new V()),h:head.getSize(new V()).multiplyScalar(.5),width:widthAt(-.2),world:new Map(meshes.map(m=>[m.it,m.world]))}:null;
 window.sculptLoad=()=>{F=new V(...HU.FACINGS[S.facing]);R=new V(0,1,0).cross(F);const basis=new THREE.Matrix3().set(R.x,R.y,R.z,0,1,0,F.x,F.y,F.z);
- box=new THREE.Box3();undo=[];setP({});setStyle();marking=false;
+ box=new THREE.Box3();undo=[];setP({});setStyle();marking=false;$('ncut').value=0;$('nr').value=.55;$('next').value=0;
  meshes=S.items.map(it=>{const p=it.orig.attributes.position;
   if(!it.base){it.orig=it.orig.clone();it.base=new Float32Array(p.count*3);for(let i=0;i<p.count;i++)it.base.set([p.getX(i),p.getY(i),p.getZ(i)],i*3);restoreItem(it);it.orig.setAttribute('position',new THREE.BufferAttribute(it.base.slice(),3));it.mesh.geometry=it.orig}
   const world=new Float32Array(it.pos.length),v=new V();for(let j=0;j<world.length;j+=3){v.fromArray(it.pos,j).applyMatrix3(basis).toArray(world,j);box.expandByPoint(v)}
