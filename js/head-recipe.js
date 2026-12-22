@@ -59,6 +59,36 @@ function measure(meshes, box, headPct, neckZ) {
   return {c, h, widthAt};
 }
 
+/** Cắt vai, chừa trụ cổ. cut = độ cao cắt (0–1 chiều cao mô hình, 0 = không cắt), r = bán kính cổ (theo nửa bề rộng đầu). */
+export function neckInfo(meshes, box, c, h, cut, r = .55, ext = 0) {
+  if (!cut) return null;
+  const H = box.max.y - box.min.y, y = box.min.y + H * cut, rad = h.x * r;
+  let z0 = Infinity, z1 = -Infinity;
+  for (const {world: w} of meshes) for (let j = 0; j < w.length; j += 3)
+    if (w[j + 1] >= y && w[j + 1] < y + H * .04 && Math.abs(w[j] - c.x) < rad) { z0 = Math.min(z0, w[j + 2]); z1 = Math.max(z1, w[j + 2]); }
+  return {x: c.x, y, z: z1 >= z0 ? (z0 + z1) / 2 : c.z, r: rad, ext: H * ext, band: H * .08};
+}
+/** Tam giác bị cắt được gom về 1 điểm (không đổi số đỉnh nên UV và điểm kéo giữ nguyên). */
+export function cutNeck(pos, m, n) {
+  if (!n) return;
+  const w = m.world, d = new THREE.Vector3();
+  if (n.ext) for (let i = 0; i < pos.count; i++) {   // kéo vành cổ xuống, vùng phía trên chuyển tiếp dần
+    if (Math.hypot(w[3 * i] - n.x, w[3 * i + 2] - n.z) > n.r * 1.15) continue;
+    const k = Math.min(1, Math.max(0, (n.y + n.band - w[3 * i + 1]) / n.band));
+    if (!k) continue;
+    d.set(0, -n.ext * k * k * (3 - 2 * k), 0).applyMatrix3(m.inv);
+    pos.setXYZ(i, pos.getX(i) + d.x, pos.getY(i) + d.y, pos.getZ(i) + d.z);
+  }
+  for (let t = 0; t + 2 < pos.count; t += 3) {
+    const avg = k => (w[3 * t + k] + w[3 * t + 3 + k] + w[3 * t + 6 + k]) / 3;
+    if (avg(1) >= n.y || Math.hypot(avg(0) - n.x, avg(2) - n.z) <= n.r) continue;
+    for (let i = t; i < t + 3; i++) {
+      d.set(n.x - w[3 * i], n.y - w[3 * i + 1], n.z - w[3 * i + 2]).applyMatrix3(m.inv);
+      pos.setXYZ(i, m.orig[3 * i] + d.x, m.orig[3 * i + 1] + d.y, m.orig[3 * i + 2] + d.z);
+    }
+  }
+}
+
 /** Áp công thức lên object vừa parse (chưa qua fitImported). image = ImageBitmap / canvas của ảnh mặt. */
 export function applyRecipe(obj, rc, image) {
   obj.updateMatrixWorld(true);
@@ -89,6 +119,7 @@ export function applyRecipe(obj, rc, image) {
     if (SEX[style.sex]) s *= at(SEX[style.sex], y);
     return 1 + (s - 1) * (1 - sm(-.1, .45, y));
   };
+  const neck = neckInfo(meshes, box, c, h, rc.neckCut, rc.neckR, rc.neckExt);
   for (const m of meshes) {
     const p = m.mesh.geometry.attributes.position, d = new THREE.Vector3();
     for (let i = 0; i < p.count; i++) {
@@ -101,6 +132,10 @@ export function applyRecipe(obj, rc, image) {
       p.setXYZ(i, m.orig[j] + d.x, m.orig[j + 1] + d.y, m.orig[j + 2] + d.z);
     }
     p.needsUpdate = true; m.mesh.geometry.computeBoundingBox(); m.mesh.geometry.computeBoundingSphere();
+  }
+  if (neck) {
+    obj.userData.fitBox = new THREE.Box3().setFromObject(obj);
+    for (const m of meshes) { const g = m.mesh.geometry; cutNeck(g.attributes.position, m, neck); g.computeBoundingBox(); g.computeBoundingSphere(); }
   }
   if (image) {
     const canvas = composeFace(image), tex = new THREE.CanvasTexture(canvas);

@@ -800,7 +800,7 @@ export function groupFromPreset(preset) {
 
 /** Chuyển một object đã nạp (GLB/FBX/OBJ) về đơn vị mét hợp lý. */
 export function fitImported(obj) {
-  const box = new THREE.Box3().setFromObject(obj), size = box.getSize(new THREE.Vector3());
+  const box = obj.userData.fitBox || new THREE.Box3().setFromObject(obj), size = box.getSize(new THREE.Vector3());   // fitBox: khung trước khi cắt / kéo dài cổ để đầu không xê dịch
   const m = Math.max(size.x, size.y, size.z);
   const c = box.getCenter(new THREE.Vector3());
   const wrap = new THREE.Group();
