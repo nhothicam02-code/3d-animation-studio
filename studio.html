@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>3DiS — Film Studio</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;800&family=Roboto:ital,wght@0,400;0,800;1,400&family=Montserrat:wght@400;800&family=Playfair+Display:wght@400;800&family=Pacifico&family=Lobster&family=Dancing+Script:wght@400;700&family=Oswald:wght@400;700&display=swap">
 <style>
@@ -234,7 +234,7 @@ addEventListener('hashchange',route);$('back').onclick=e=>{e.preventDefault();lo
 /* ---------- Khung + 3D ---------- */
 let DFOV=null,SB,renderer,tscene,camera,controls,GRID,SG,FLM,FXE,ENVE,CINE,EXPV=null,FXI=[],FXT=0;const R={},AU={},OV={},clock=new THREE.Clock(),fbx={},jc={};let tok=0;
 function initThree(){if(renderer)return;renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;$('vp').appendChild(renderer.domElement);tscene=new THREE.Scene();camera=new THREE.PerspectiveCamera(35,16/9,.01,500);const hl=new THREE.HemisphereLight(0xffffff,0x666070,2),l=new THREE.DirectionalLight(0xffffff,2.2);l.position.set(3,6,5);BL.push(hl,l);tscene.add(hl,l);SG=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.ShadowMaterial({opacity:.45}));SG.rotation.x=-Math.PI/2;SG.position.y=.002;SG.receiveShadow=true;SG.visible=false;tscene.add(SG);FLM=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({side:THREE.DoubleSide,transparent:true,depthWrite:false}));FLM.name='floor_img';FLM.position.y=-.01;FLM.renderOrder=-1;FLM.visible=false;tscene.add(FLM);tscene.add(GRID=new THREE.GridHelper(20,20,0x444a60,0x2a2e3e));SB=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1,1,1)),new THREE.LineBasicMaterial({color:0x9a83ff,depthTest:false,transparent:true}));SB.renderOrder=997;SB.visible=false;tscene.add(SB);controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.addEventListener('end',camAutoKey);FXE=FX.createFxEngine(tscene,camera);ENVE=ENVK.createEnvEngine(tscene,camera,renderer);ENVE.setLights(hl,l);CINE=CINEK.createCineEngine(tscene,camera,renderer);ENVE.setGrade(CINE);buildGiz();new ResizeObserver(layout).observe($('stage'));tick()}
-function layout(){if(!P||!renderer||EXP)return;const st=$('stage'),W=st.clientWidth-28,H=st.clientHeight-28,f=P.fmt,ar=f.w/f.h;if(W<60||H<60)return;let w=W,h=w/ar;if(h>H){h=H;w=h*ar}const fr=$('frame');fr.style.width=w+'px';fr.style.height=h+'px';fr.style.setProperty('--k',h/f.h);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(w,h,false);camera.aspect=ar;camera.updateProjectionMatrix();$('flab').textContent=flabTxt()}
+function layout(){if(!P||!renderer||EXP)return;const st=$('stage'),W=st.clientWidth-28,H=st.clientHeight-28,f=P.fmt,ar=f.w/f.h;if(W<60||H<60)return;let w=W,h=w/ar;if(h>H){h=H;w=h*ar}const fr=$('frame');fr.style.width=w+'px';fr.style.height=h+'px';fr.style.setProperty('--k',h/f.h);renderer.setPixelRatio(ECO?1:Math.min(devicePixelRatio,2));renderer.setSize(w,h,false);camera.aspect=ar;camera.updateProjectionMatrix();$('flab').textContent=flabTxt()}
 const flabTxt=()=>P?P.fmt.w+'×'+P.fmt.h+' · '+P.fmt.aspect+' · '+P.fmt.fps+'fps'+(CAMON?' · 🎥 Camera clip':''):''
 function autoCam(){const s=sc(),xs=s.chars.map(c=>c.x),a=Math.min(...xs,0),b=Math.max(...xs,0),cx=(a+b)/2,th=Math.tan(camera.fov*Math.PI/360),d=Math.max(1/th,((b-a)/2+.9)/(th*camera.aspect))*1.2;camera.position.set(cx,1.3,d);controls.target.set(cx,.9,0);controls.update()}
 const getF=f=>fbx[f]||(fbx[f]=M.loadModelUrl('./characters/'+encodeURIComponent(f),f).catch(()=>M.loadModelUrl('./'+encodeURIComponent(f),f)));
@@ -451,7 +451,13 @@ function trSceneUI(s){if(si<1)return '';const o=s.trans||{},ty=o.type||'inherit'
  +(ty==='dip'?'<div class="r"><div><label>Mờ mỗi bên (giây)</label><input type="number" min="0" max="3" step="0.05" data-trs="dur" value="'+(o.dur??(P.trans&&P.trans.dur)??.35)+'"></div><div><label>Màu</label><input type="color" data-trs="color" value="'+(o.color||(P.trans&&P.trans.color)||'#000000')+'"></div></div>':'')}
 async function nextScene(){TRH=true;playing=false;si++;renderAll();await loadScene(true)}
 function seek(v){PEEK=null;t=Math.min(Math.max(0,v),sc().duration);for(const k in AU)AU[k].pause();for(const k in spoken)delete spoken[k];window.speechSynthesis&&speechSynthesis.cancel();apply();renderOv();syncTp()}
-function tick(){requestAnimationFrame(tick);const dt=Math.min(clock.getDelta(),.06);syncPlayBtn();
+/* Tiết kiệm pin: giới hạn 30 khung/giây khi phát hoặc đang chạm, 10 khung/giây khi đứng yên */
+var ECO=false,ecoDrawn=0,ecoInput=0;
+try{const v=localStorage.getItem('3dis.ui.eco');ECO=v?v==='1':matchMedia('(pointer:coarse)').matches}catch{}
+for(const e of ['pointerdown','pointermove','pointerup','wheel','keydown','input'])addEventListener(e,()=>{ecoInput=performance.now()},{capture:true,passive:true});
+function tick(){requestAnimationFrame(tick);
+ if(ECO&&!EXP){const now=performance.now(),a=document.activeElement,typing=!playing&&a&&(a.tagName==='TEXTAREA'||a.tagName==='INPUT'&&a.type==='text'),gap=typing?500:playing||now-ecoInput<1500?1000/30:100;if(now-ecoDrawn<gap-4)return;ecoDrawn=now}
+ const dt=Math.min(clock.getDelta(),.06);syncPlayBtn();
  if(P&&camera&&controls){if(LTAB==='cam'&&tab!=='cam'&&LASTP&&!peekOn()){camera.position.copy(LASTP.p);controls.target.copy(LASTP.a);if(Math.abs(camera.fov-LASTP.fov)>1e-4){camera.fov=LASTP.fov;camera.updateProjectionMatrix()}controls.update();LASTP=null}if(LTAB==='cam'&&tab!=='cam')VHOLD=FXT;if(tab==='cam'){VHOLD=null;const fc=camCur();FREEID=fc?fc.id:'__d'}if(tab==='cam')LASTP=null;LTAB=tab;if(PEEK!==null&&Math.abs(FXT-PEEK)>=1e-6)PEEK=null}
  let stepN=0;   /* số KHUNG VIDEO vừa trôi qua trong lần vẽ này: tư thế + vật lý chỉ đổi đúng lúc sang khung mới, mỗi khung mô phỏng đúng 1/fps giây (y hệt lúc xuất video) */
  if(P&&playing&&!busy){const fps=P.fmt.fps,f0=Math.floor(t*fps+1e-6);t+=dt;const s=sc();if(t>=s.duration){t=s.duration;if(allMode&&si<P.scenes.length-1){nextScene();return}pause()}
@@ -1247,7 +1253,7 @@ function envClick(el,s){
 const TABS=[['src','Nguồn'],['ai','🪄 Kịch bản AI'],['audio','Âm thanh'],['chars','Nhân vật'],['env','Bối cảnh'],['light','Ánh sáng'],['fx','✨ Hiệu ứng'],['cam','🎥 Camera'],['clip','Clip'],['expr','😀 Biểu cảm'],['props','Thuộc tính'],['scene','Cảnh'],['film','Phim']];
 
 /* ---------- 🪄 Kịch bản AI: ý tưởng → JSON → cảnh (logic thuần ở js/script-kit.js) ---------- */
-const AI=(()=>{let key='',model='';try{key=localStorage.getItem('3dis.ai.key')||'';model=localStorage.getItem('3dis.ai.model')||''}catch{}let noLow=false;try{noLow=localStorage.getItem('3dis.ai.noLow')==='1'}catch{}return{noLow,creative:'off',lockMode:'auto',kind:'tale',subs:true,tsfx:true,tamb:true,tprop:true,sty:'story',sfx:true,music:true,amb:'birds',musicSrc:'',sfxSrc:{},sfxOpen:false,learnLang:'ja',ilang:'vi',level:'N5',tplId:'mau1',host:'',partner:'',parts:'0',rom:true,tr:true,split:false,full:true,doc:'',tplTitle:'',dlg:'auto',dlgjson:'',mode:'scenes',genre:'',humor:'0',theme:'',brief:'',animQ:'',n:'0',total:'0',json:'',briefAppend:true,replace:false,auto:true,xshot:'close',key,model:model||'claude-sonnet-5-5',msg:'',busy:false}})();
+const AI=(()=>{let key='',model='';try{key=localStorage.getItem('3dis.ai.key')||'';model=localStorage.getItem('3dis.ai.model')||''}catch{}let noLow=false;return{noLow,creative:'off',lockMode:'auto',kind:'tale',subs:true,tsfx:true,tamb:true,tprop:true,sty:'story',sfx:true,music:true,amb:'birds',musicSrc:'',sfxSrc:{},sfxOpen:false,learnLang:'ja',ilang:'vi',level:'N5',tplId:'mau1',host:'',partner:'',parts:'0',rom:true,tr:true,split:false,full:true,doc:'',tplTitle:'',dlg:'auto',dlgjson:'',mode:'scenes',genre:'',humor:'0',theme:'',brief:'',animQ:'',n:'0',total:'0',json:'',briefAppend:true,replace:false,auto:true,xshot:'close',key,model:model||'claude-sonnet-5-5',msg:'',busy:false}})();
 /* 😀 Biểu cảm cho kịch bản AI: nhân vật Custom → dữ liệu Custom (doc.skin.id) → skin → danh sách biểu cảm. Nhân vật gốc / chưa gắn skin = không có. */
 const AIX={};let AIXL=false;
 async function aiExprLoad(only){try{const skins=await getSkins(),list=only||custom.map(c=>({id:'custom:'+c.id,custom:c}));
@@ -1291,7 +1297,20 @@ const aiTaleSize=()=>'🧸 AI tự chia cảnh theo số nhịp truyện (mỗi 
    for(const it of all){delete it.tag;delete it.climax}
   }
  }
- const aiOpts=()=>({...aiOpts0(),sfx:AI.ssfx!==false,shots:aiKitShots()});
+ const ANGLES=[['front','Chính diện',0,0],['top','Từ trên xuống',0,35],['below','Từ dưới lên',0,-20],['left','Chếch bên trái',-35,0],['right','Chếch bên phải',35,0]];
+const angPick=()=>{try{return JSON.parse(localStorage.getItem('3dis.ai.ang'))||[]}catch{return[]}};
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.aiang;if(!k)return;const a=angPick().filter(x=>x!==k);if(e.target.checked)a.push(k);try{localStorage.setItem('3dis.ai.ang',JSON.stringify(a))}catch{}});
+/* Chia lần lượt các hướng đã tick cho mọi khối camera của kịch bản */
+function aiApplyAngles(scenes){
+  const use=ANGLES.filter(a=>angPick().includes(a[0]));if(!use.length)return;let n=0;
+  for(const sc of scenes)for(const tr of sc.tracks||[])for(const it of tr.items||[]){
+    if(it.type!=='cam'||it.fxk==='pulse')continue;
+    const [,,yaw,pit]=use[n++%use.length];
+    if(it.shot==='free'){it.shot='medium';it.fov=35}
+    Object.assign(it,{yaw,pit,hgt:0,rol:0});
+  }
+}
+const aiOpts=()=>({...aiOpts0(),sfx:AI.ssfx!==false,shots:aiKitShots()});
 const aiCreative=()=>AI.kind!=='lang'&&AI.creative!=='off';
 const aiPromptText=()=>aiBasePrompt()+(aiCreative()?'\n\n'+AK.actionGuide(AI.creative)+'\n- Thêm mảng "customActions" ở cấp ngoài cùng của JSON kịch bản; nơi nào có trường "clip" thì ghi id hành động tự tạo. Nhảy / di chuyển thật phải khai root.lift / root.x / root.z, nếu không nhân vật chỉ đứng tại chỗ.':'');
 /* Đọc customActions: chỉ lưu thông số (sau khi xác nhận), đổi mọi "clip" trong kịch bản sang id mới */
@@ -1371,7 +1390,7 @@ function aiPanel(){if(AI.kind==='lang')return aiLangPanel();const F=aiFilm(),T=A
  +(F?'<div class="hint" style="margin-top:4px">Phim hoàn chỉnh bắt buộc có: <b>🎣 hook</b> ở 5 giây đầu · <b>⚔️ mâu thuẫn + xung đột</b> leo thang · <b>😂 tình huống hài</b> · <b>🌀 cú ngoặt kết bất ngờ</b> (có gài từ trước) · <b>🌅 thông điệp / giá trị</b>. Cảnh tạo ra có biểu tượng vai trò ở đầu tên; Studio sẽ báo nếu AI viết thiếu mục nào.</div><div class="r"><div><label>Thể loại</label><select data-ai="genre">'+SKIT.FILM_GENRES.map(g=>'<option value="'+esc(g[0])+'"'+(g[0]===AI.genre?' selected':'')+'>'+esc(g[1])+'</option>').join('')+'</select></div><div><label>Số tình huống hài tối thiểu (0 = tự động)</label><input type="text" inputmode="numeric" data-ai="humor" value="'+esc(AI.humor)+'"></div></div><label>Thông điệp muốn gửi gắm <span style="color:var(--muted);font-weight:400">· để trống = AI tự chọn</span></label><input type="text" data-ai="theme" autocomplete="off" placeholder="VD: đừng chờ mất đi mới biết trân trọng · trung thực quan trọng hơn chiến thắng" value="'+esc(AI.theme)+'">':'')
  +'<label>'+(aiLearn()?'Chủ đề / tình huống muốn học':'Ý tưởng / cốt truyện')+' <span style="color:var(--muted);font-weight:400">· gõ <b>@</b> để gắn nhân vật · hoặc kéo thả file .txt/.docx vào ô</span></label><div class="mn"><textarea data-ai="brief" rows="5" style="width:100%" placeholder="'+(aiLearn()?'VD: gọi món ở quán cà phê · hỏi đường đến ga · giới thiệu bản thân khi gặp người mới…':F?'VD: @Cô Mai là đầu bếp hậu đậu, chỉ có một đêm để nấu bữa tiệc cho @Hero — người phê bình ẩm thực khó tính nhất thành phố…':T?'VD: Truyện Tấm Cám: @Chuột là Tấm hiền lành, @Cừu là Cám hay khoe, @Sói là dì ghẻ…':'VD: @Cô Mai đi dưới mưa, gặp @Hero, hai người chào nhau rồi cùng bước đi…')+'">'+esc(AI.brief)+'</textarea><div id="aiMn"></div></div><div class="r" style="margin-top:6px"><button type="button" data-mnins="1" class="pri" title="Chèn @ tại con trỏ rồi chọn nhân vật (hữu ích trên điện thoại)">@ Gắn nhân vật</button><button type="button" data-act="aibriefpick" class="pri" title="Chọn một hoặc nhiều file nội dung: .txt .md .docx .rtf .html .srt .vtt .csv (cũng có thể kéo thả file vào ô ý tưởng)">📂 Nhập ý tưởng từ file…</button></div><input type="file" id="aiBriefFile" accept=".txt,.md,.markdown,.docx,.rtf,.html,.htm,.srt,.vtt,.csv,text/plain" multiple hidden><label class="chk" style="margin-top:6px"><input type="checkbox" data-ai="briefAppend"'+(AI.briefAppend?' checked':'')+'> Thêm vào cuối ý tưởng đang có (bỏ chọn = thay thế)</label><div class="aic" id="aiChips">'+aiChips()+'</div>'
  +'<label>Lọc clip theo từ khóa <span style="color:var(--muted);font-weight:400">· giúp prompt nhẹ hơn</span></label><input type="text" data-ai="animQ" autocomplete="off" placeholder="VD: đi, chạy, vẫy tay, ngồi (cách nhau bằng dấu phẩy; để trống = gửi hết)" value="'+esc(AI.animQ)+'"><div class="hint" id="aiClipInfo" style="margin-top:4px">'+aiClipInfo()+'</div>'
- +(AI.kind!=='lang'?'<label>🎥 Khoảnh khắc cao trào quay bằng</label><select data-ai="xshot">'+[['close','Cận cảnh (vai trở lên)'],['medium','Trung cảnh (thắt lưng trở lên)'],['xclose','Đặc tả (khuôn mặt)'],['wide','Toàn cảnh (cả người và bối cảnh)']].map(([k,v])=>'<option value="'+k+'"'+(k===AI.xshot?' selected':'')+'>'+v+'</option>').join('')+'</select>':'')+(T?'':'<label class="chk"><input type="checkbox" data-ai="ssfx"'+(AI.ssfx!==false?' checked':'')+'> 🔊 AI tự chèn tiếng hiệu ứng và tiếng môi trường</label>')+('<label class="chk"><input type="checkbox" data-ai="noLow"'+(AI.noLow?' checked':'')+'> 🚫 Hạn chế góc quay từ dưới lên</label><label>🎬 Góc quay muốn xuất hiện (không chọn = AI tự quyết)</label>'+[['wide','Toàn cảnh'],['medium','Trung cảnh'],['close','Cận cảnh'],['xclose','Đặc tả'],['free','Tự do (góc nghiêng ngẫu hứng)']].map(([k,v])=>'<label class="chk"><input type="checkbox" data-aishot="'+k+'"'+((AI.shots||[]).includes(k)?' checked':'')+'> '+v+'</label>').join(''))+'<div class="hint" id="aiExprInfo" style="margin-top:8px">'+aiExprInfo()+'</div>'+(T?'<label class="chk" style="margin-top:6px"><input type="checkbox" data-ai="subs"'+(AI.subs?' checked':'')+'> 💬 Tạo phụ đề (tên người nói + lời thoại, caption mốc cảnh)</label><label>🎨 Mẫu phụ đề</label><select data-ai="sty">'+Object.entries(STK.SUBSTY).map(([k,v])=>'<option value="'+k+'"'+(k===AI.sty?' selected':'')+'>'+esc(v.name)+'</option>').join('')+'</select><div class="hint" style="margin-top:4px">Mẫu gồm kiểu chữ, viền, nền, hiệu ứng vào và tô màu theo từng chữ đang đọc. Đổi lại bất kỳ lúc nào ở tab Nguồn → “Mẫu phụ đề”.</div>':'')+(T?'<label class="chk" style="margin-top:6px"><input type="checkbox" data-ai="tsfx"'+(AI.tsfx?' checked':'')+'> 🔔 Tự chèn tiếng hiệu ứng (chuyển cảnh, chú thích, cảm xúc, cử chỉ, câu nhấn)</label><label class="chk"><input type="checkbox" data-ai="tamb"'+(AI.tamb?' checked':'')+'> 🌧 Âm thanh môi trường theo tên nền (mưa, biển, đêm, vườn, gió)</label><label class="chk"><input type="checkbox" data-ai="tprop"'+(AI.tprop?' checked':'')+'> 📦 Tự thêm vật liệu tương tác vào cảnh (ly, sách, điện thoại…)</label><div class="hint" style="margin-top:4px">Bỏ tick: nhân vật vẫn làm động tác cầm / đưa / uống / giơ… nhưng không có vật nào được thêm vào cảnh (hợp khi bạn tự đặt mô hình thật).</div><div class="hint" style="margin-top:4px">Tiếng được <b>tạo bằng code</b>, không cần tải file; xuất video vẫn có tiếng. Muốn sửa: tab Âm thanh / bấm khối 🎵 trên timeline (âm lượng, vị trí, xóa).</div>':'')
+ +(AI.kind!=='lang'?'<label>🎥 Khoảnh khắc cao trào quay bằng</label><select data-ai="xshot">'+[['close','Cận cảnh (vai trở lên)'],['medium','Trung cảnh (thắt lưng trở lên)'],['xclose','Đặc tả (khuôn mặt)'],['wide','Toàn cảnh (cả người và bối cảnh)']].map(([k,v])=>'<option value="'+k+'"'+(k===AI.xshot?' selected':'')+'>'+v+'</option>').join('')+'</select>':'')+(T?'':'<label class="chk"><input type="checkbox" data-ai="ssfx"'+(AI.ssfx!==false?' checked':'')+'> 🔊 AI tự chèn tiếng hiệu ứng và tiếng môi trường</label>')+('<label>🎬 Góc quay muốn xuất hiện (không chọn = AI tự quyết)</label>'+[['wide','Toàn cảnh'],['medium','Trung cảnh'],['close','Cận cảnh'],['xclose','Đặc tả'],['free','Tự do (góc nghiêng ngẫu hứng)']].map(([k,v])=>'<label class="chk"><input type="checkbox" data-aishot="'+k+'"'+((AI.shots||[]).includes(k)?' checked':'')+'> '+v+'</label>').join(''))+'<label>📐 Hướng máy (không chọn = AI tự quyết)</label>'+ANGLES.map(([k,v])=>'<label class="chk"><input type="checkbox" data-aiang="'+k+'"'+(angPick().includes(k)?' checked':'')+'> '+v+'</label>').join('')+'<div class="hint" id="aiExprInfo" style="margin-top:8px">'+aiExprInfo()+'</div>'+(T?'<label class="chk" style="margin-top:6px"><input type="checkbox" data-ai="subs"'+(AI.subs?' checked':'')+'> 💬 Tạo phụ đề (tên người nói + lời thoại, caption mốc cảnh)</label><label>🎨 Mẫu phụ đề</label><select data-ai="sty">'+Object.entries(STK.SUBSTY).map(([k,v])=>'<option value="'+k+'"'+(k===AI.sty?' selected':'')+'>'+esc(v.name)+'</option>').join('')+'</select><div class="hint" style="margin-top:4px">Mẫu gồm kiểu chữ, viền, nền, hiệu ứng vào và tô màu theo từng chữ đang đọc. Đổi lại bất kỳ lúc nào ở tab Nguồn → “Mẫu phụ đề”.</div>':'')+(T?'<label class="chk" style="margin-top:6px"><input type="checkbox" data-ai="tsfx"'+(AI.tsfx?' checked':'')+'> 🔔 Tự chèn tiếng hiệu ứng (chuyển cảnh, chú thích, cảm xúc, cử chỉ, câu nhấn)</label><label class="chk"><input type="checkbox" data-ai="tamb"'+(AI.tamb?' checked':'')+'> 🌧 Âm thanh môi trường theo tên nền (mưa, biển, đêm, vườn, gió)</label><label class="chk"><input type="checkbox" data-ai="tprop"'+(AI.tprop?' checked':'')+'> 📦 Tự thêm vật liệu tương tác vào cảnh (ly, sách, điện thoại…)</label><div class="hint" style="margin-top:4px">Bỏ tick: nhân vật vẫn làm động tác cầm / đưa / uống / giơ… nhưng không có vật nào được thêm vào cảnh (hợp khi bạn tự đặt mô hình thật).</div><div class="hint" style="margin-top:4px">Tiếng được <b>tạo bằng code</b>, không cần tải file; xuất video vẫn có tiếng. Muốn sửa: tab Âm thanh / bấm khối 🎵 trên timeline (âm lượng, vị trí, xóa).</div>':'')
  +'<div class="r"><div><label>Số cảnh (0 = tự động)</label><input type="text" inputmode="numeric" data-ai="n" value="'+esc(AI.n)+'"></div><div><label>Tổng giây (0 = tự động)</label><input type="text" inputmode="numeric" data-ai="total" value="'+esc(AI.total)+'"></div></div><div class="hint" id="aiSizeInfo" style="margin-top:4px">'+aiSizeInfo()+'</div>'
  +aiTail()}
 async function aiBuild(text){
@@ -1385,7 +1404,8 @@ async function aiBuild(text){
  const res=AI.kind==='tale'?STK.normalize(raw,gcat(),{xshot:AI.xshot==='wide'?'xclose':AI.xshot,autoBg:true,sfx:AI.tsfx!==false,amb:AI.tamb!==false,props:AI.tprop!==false,subs:AI.subs!==false,subStyle:(STK.SUBSTY[AI.sty]||STK.SUBSTY.story).f,pool:SKIT.findMentions(AI.brief,aiCat()),uid,CAMD,estDur:aiEst(),lang:'vi',subOpts:subO,dlgDefaults:()=>DEFS.dlg()}):AI.kind==='lang'?LKIT.normalize(raw,aiCat(),{uid,CAMD,dlgDefaults:()=>DEFS.dlg(),learn:aiLearn()}):SKIT.normalize(raw,gcat(),{shots:aiKitShots(),xshot:AI.xshot==='wide'?'xclose':AI.xshot,autoBg:true,uid,CAMD,fxDefaults:FX.fxDefaults,fxDur:FX.defaultDur,estDur:aiEst(),lang:aiLearn()?aiLearn().lang:'vi',learn:aiLearn(),subOpts:subO,dlgDefaults:()=>DEFS.dlg(),film:aiFilm(),humor:aiSize().humor});
  if(AI.xshot==='wide'&&AI.kind!=='lang')for(const sc of res.scenes)for(const tr of sc.tracks||[])for(const it of tr.items||[])if(it.type==='cam'&&it.shot==='xclose')Object.assign(it,{shot:'wide',fov:40,hide:[],climax:1});   // cao trào quay toàn cảnh: hiện đủ mọi người
   if(AI.kind!=='lang')aiApplyShots(res.scenes,AI.shots||[]);
-  if(AI.noLow)for(const sc of res.scenes)for(const tr of sc.tracks||[])for(const it of tr.items||[])if(it.type==='cam'){if(it.pit<0)it.pit=0;if(it.hgt<0)it.hgt=0}   // không quay hất từ dưới lên
+  
+  if(AI.kind!=='lang')aiApplyAngles(res.scenes);
   if(AI.replace&&!confirm('Thay toàn bộ '+P.scenes.length+' cảnh hiện có bằng '+res.scenes.length+' cảnh mới? (Có thể hoàn tác bằng Ctrl+Z)'))return aiMsg('Đã huỷ.');
  pause();const first=AI.replace?0:P.scenes.length;if(AI.replace)P.scenes=[];P.scenes.push(...res.scenes);Object.assign(P.genClips||(P.genClips={}),gen.defs);
  if(AI.replace){const used=new Set(P.scenes.flatMap(x=>(x.chars||[]).flatMap(c=>(c.clips||[]).map(k=>k.clip))));for(const id in P.genClips)if(id.startsWith('gen-')&&!used.has(id))delete P.genClips[id]}
@@ -1638,7 +1658,7 @@ $('panel').oninput=e=>{if(e.target.dataset.fm!==undefined)return;const el=e.targ
  if(el.id==='aiBriefFile'){const fs=[...el.files];el.value='';aiBriefFiles(fs);return}
  if(d.aishot!==undefined){const s=new Set(AI.shots||[]);el.checked?s.add(d.aishot):s.delete(d.aishot);AI.shots=[...s];return}
  if(d.aipool!==undefined){const s=new Set(AI.pool||[]);el.checked?s.add(d.aipool):s.delete(d.aipool);AI.pool=[...s];return}
- if(d.ai!==undefined){AI[d.ai]=el.type==='checkbox'?el.checked:el.value;if(d.ai==='noLow'){try{localStorage.setItem('3dis.ai.noLow',el.checked?'1':'0')}catch{}}if(d.ai==='brief'){aiMnUpdate(el);aiChipsRefresh()}if(d.ai==='kind'||d.ai==='learnLang'||d.ai==='ilang'||d.ai==='tplId'){if(d.ai==='learnLang'){const C=LKIT.LANGS[AI.learnLang];if(C&&!C.levels.some(l=>l[0]===AI.level))AI.level=C.levels[0][0]}renderPanel();return}
+ if(d.ai!==undefined){AI[d.ai]=el.type==='checkbox'?el.checked:el.value;if(d.ai==='noLow'){try{localStorage.setItem('3dis.ai.noLow',el.checked?'1':'0')}catch{}}if(d.ai==='brief'){/* chỉ tính lại khi ngừng gõ, để không khựng chữ */clearTimeout(AI.tyT);AI.tyT=setTimeout(()=>{if(el.isConnected){aiMnUpdate(el);aiChipsRefresh();aiClipRefresh()}},600);return}if(d.ai==='kind'||d.ai==='learnLang'||d.ai==='ilang'||d.ai==='tplId'){if(d.ai==='learnLang'){const C=LKIT.LANGS[AI.learnLang];if(C&&!C.levels.some(l=>l[0]===AI.level))AI.level=C.levels[0][0]}renderPanel();return}
   if(d.ai==='mode'){if(AI.mode==='film'&&parseInt(AI.n)>0&&parseInt(AI.n)<SKIT.FILM_MIN)AI.n=String(SKIT.FILM_MIN);renderPanel();return}
   if(d.ai==='brief'||d.ai==='animQ'||d.ai==='n'||d.ai==='total'||d.ai==='genre'||d.ai==='humor'||d.ai==='theme'||d.ai==='level'||d.ai==='parts'||d.ai==='host'||d.ai==='partner'||['rom','tr','split','full','sfx','music','amb'].includes(d.ai))aiClipRefresh();return}
  if(el.id==='fi'){importFiles([...el.files]);el.value='';return}
@@ -2276,4 +2296,94 @@ $('bRefresh').onclick=refreshLib;
 (async()=>{try{if(!sessionStorage.getItem('3dis.sess')){sessionStorage.setItem('3dis.sess','1');await idb('readwrite',st=>st.clear())}}catch{}const allRec=(await idb('readonly',s=>s.getAll()))||[];lmodels=allRec.filter(m=>m.type==='mdl');media=allRec.filter(m=>m.type!=='mdl');media.forEach(m=>murl[m.id]=URL.createObjectURL(m.blob));regSynth();
  if(!K.GH()){try{const mj=await K.readJSON('library/manifest.json',null);if(mj){manifest=mj;manifest.animations=manifest.animations||[];manifest.characters=manifest.characters||{}}}catch{}}
  for(const u of K.GH()?['./library/manifest.json','https://raw.githubusercontent.com/nhothicam02-code/3d-animation-studio/main/library/manifest.json']:[]){try{const r=await fetch(u+'?v='+Date.now());if(r.ok){manifest=await r.json();manifest.animations=manifest.animations||[];manifest.characters=manifest.characters||{};break}}catch{}}try{const sr=await fetch('./library/sample-animations.json?v='+Date.now());if(sr.ok){const sa=await sr.json();for(const e of sa)if(!manifest.animations.some(x=>x.id===e.id))manifest.animations.push(e)}}catch{}try{const ci=await K.readJSON('characters/custom/index.json',null);if(ci&&Array.isArray(ci.characters))custom=sortCustom(ci.characters)}catch{}await loadLib();route();loadFromGit(true)})();
+
+/* ===== Giao diện mobile tối giản: chỉ thay lớp hiển thị, chức năng là của Studio ===== */
+{
+const mk=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const list=mk('div',{id:'mList'}),bar=mk('nav',{id:'mBar'}),play=mk('button',{id:'mPlay',textContent:'▶',ariaLabel:'Phát'}),
+  msg=mk('div',{id:'mMsg',hidden:true});
+document.body.append(list,bar,play,msg);
+const tool=t=>{
+  document.body.dataset.tool=document.body.dataset.tool===t?'':t;
+  [...bar.children].forEach(b=>b.classList.toggle('on',b.dataset.t===document.body.dataset.tool));
+  if(t&&P){renderAll();if(!document.body.dataset.tool)draw()}
+};
+for(const [t,n] of [['edit','Sửa cảnh'],['time','Timeline'],['proj','Dự án']]){const b=mk('button',{textContent:n,onclick:()=>tool(t)});b.dataset.t=t;bar.append(b)}
+play.onclick=()=>$('bPlay').click();
+const go=i=>{si=i;sel=null;renderAll();loadScene()};
+let timer;
+const undoBox=(text,fn)=>{
+  msg.replaceChildren(text,mk('button',{textContent:'Hoàn tác',onclick:()=>{msg.hidden=true;fn()}}));
+  msg.hidden=false;clearTimeout(timer);timer=setTimeout(()=>msg.hidden=true,5000);
+};
+const lines=s=>(s.tracks||[]).flatMap(r=>r.items||[]).filter(x=>x.type==='dlg'||x.type==='txt').sort((a,b)=>a.start-b.start);
+function draw(){
+  if(!P||list.contains(document.activeElement))return;
+  const top=list.scrollTop;
+  list.replaceChildren(...P.scenes.map((s,i)=>{
+    const name=mk('input',{value:s.name,ariaLabel:'Tên cảnh',onchange:()=>{s.name=name.value;touch();renderStrip()}});
+    const del=mk('button',{textContent:'×',ariaLabel:'Xoá cảnh',disabled:P.scenes.length<2,onclick:e=>{
+      e.stopPropagation();const p=P;
+      P.scenes.splice(i,1);touch();go(Math.min(si>i?si-1:si,P.scenes.length-1));
+      undoBox('Đã xoá '+s.name,()=>{if(P!==p)return;P.scenes.splice(i,0,s);touch();go(i)});
+    }});
+    const row=mk('div',{className:'mRow'+(i===si?' on':''),onclick:e=>{if(e.target!==del&&i!==si)go(i)}},mk('b',{textContent:i+1}),name,del);
+    if(i===si){
+      for(const x of lines(s)){
+        const t=mk('input',{value:x.text||'',ariaLabel:x.who||'Chữ',onchange:()=>{x.text=t.value;touch();renderAll();renderOv()}});
+        row.append(mk('label',{},x.who?x.who+':':'',t));
+      }
+      if(i>0)row.append(mk('button',{className:'mBg',textContent:'Dùng nền của cảnh trước',onclick:()=>{
+        const from=P.scenes[i-1],keys=['bgt','bgm','bg','env'],old=keys.map(k=>s[k]);
+        keys.forEach(k=>s[k]=from[k]===undefined?undefined:structuredClone(from[k]));touch();go(i);
+        undoBox('Đã đổi nền',()=>{keys.forEach((k,j)=>s[k]=old[j]);touch();go(i)});
+      }}));
+    }
+    return row;
+  }),mk('button',{id:'mAdd',textContent:'+ Thêm cảnh',onclick:()=>$('sc').querySelector('[data-i="new"]').click()}));
+  list.scrollTop=top;
+}
+const strip=renderStrip;renderStrip=function(){strip();draw()};
+const narrow=matchMedia('(max-width:850px)');
+let mode='';try{mode=localStorage.getItem('3dis.ui.mode')||''}catch{}
+const isMobile=()=>mode?mode==='m':narrow.matches;
+const modeBtn=mk('button',{type:'button',onclick:()=>{mode=isMobile()?'d':'m';try{localStorage.setItem('3dis.ui.mode',mode)}catch{}tool('');sync();if(P)renderAll()}});
+(document.querySelector('header nav')||document.querySelector('header')).prepend(modeBtn);
+const ecoText=()=>ECO?'🔋 Tiết kiệm pin: Bật':'🔋 Tiết kiệm pin: Tắt';
+const ecoBtn=mk('button',{type:'button',textContent:ecoText(),onclick:()=>{ECO=!ECO;try{localStorage.setItem('3dis.ui.eco',ECO?'1':'0')}catch{}ecoBtn.textContent=ecoText();if(P)layout()}});
+modeBtn.after(ecoBtn);
+const sync=()=>{const on=isMobile()&&!$('vEd').hidden;document.body.classList.toggle('m',on);modeBtn.textContent=isMobile()?'🖥 Chế độ máy tính':'📱 Chế độ mobile';if(!on)document.body.dataset.tool='';else draw()};
+new MutationObserver(sync).observe($('vEd'),{attributes:true,attributeFilter:['hidden']});
+setInterval(()=>play.textContent=playing?'❚❚':'▶',250);
+narrow.addEventListener('change',sync);
+sync();
+/* Đang phát: timeline trượt theo đường đỏ, giữ đường đỏ ở giữa vùng track */
+const tp=syncTp;syncTp=function(){tp();if(!playing||!P)return;
+  for(const id of ['tl','kf']){const b=$(id);if(b&&!b.hidden)b.scrollLeft=Math.max(0,t*pps-(b.clientWidth-LW)/2)}};
+}
 </script></body></html>
+<style>
+#mList,#mBar,#mPlay,#mMsg{display:none}
+@media(max-width:850px){header{height:auto;flex-wrap:wrap;gap:8px;padding:8px}header nav{display:flex;flex-wrap:wrap;gap:6px}}
+body.m header,body.m #ed>aside,body.m #tlw{display:none}
+body.m #ed{display:block;height:auto;min-height:0}
+body.m #stage{position:fixed;inset:0 0 auto;height:45dvh}
+body.m:not([data-tool=edit]) :is(#gt,#vg,#bSaveView){display:none!important}
+body.m #mList{display:block;position:fixed;inset:45dvh 0 52px;overflow-y:auto}
+body.m[data-tool=edit] #ed>aside,body.m[data-tool=time] #tlw,body.m[data-tool=proj] header{display:flex;flex-direction:column;align-items:stretch;position:fixed;inset:45dvh 0 52px;height:auto;width:auto;z-index:20;overflow:auto;background:var(--bg);border:0}
+body.m[data-tool=proj] header nav>*{min-height:44px}
+body.m #mBar{display:flex;position:fixed;inset:auto 0 0;height:52px;border-top:1px solid var(--line);background:var(--bg);z-index:21}
+#mBar button{flex:1;border:0;background:none;color:inherit}#mBar .on{color:var(--ac);font-weight:700}
+body.m #mPlay{display:block;position:fixed;left:8px;top:calc(45dvh - 52px);width:44px;height:44px;padding:0;border-radius:22px;z-index:19}
+.mRow{display:grid;grid-template-columns:36px 1fr 48px;align-items:center;border-bottom:1px solid var(--line);border-left:4px solid transparent}
+.mRow.on{border-left-color:var(--ac)}.mRow b{text-align:center;opacity:.6}
+#mList input{font:16px system-ui;background:none;border:0;color:inherit;min-height:44px;width:100%;min-width:0;padding:0}
+#mList button{border:0;background:none;color:inherit;min-height:44px}
+.mRow label{grid-column:2/4;display:flex;align-items:center;gap:6px}.mRow .mBg{grid-column:2/4;text-align:left;color:var(--ac)}
+#mList #mAdd{width:100%;color:var(--ac);font-weight:700}
+#mMsg:not([hidden]){display:flex;position:fixed;left:8px;right:8px;bottom:60px;z-index:30;justify-content:space-between;align-items:center;padding:4px 12px;background:var(--text);color:var(--bg);border-radius:8px}
+#mMsg button{min-height:44px;border:0;background:none;color:inherit;font-weight:700}
+body.m[data-tool=edit] #panel .r:has(>[data-clipgo],>[data-exprgo]){position:fixed;left:0;right:0;bottom:52px;z-index:25;display:flex;gap:8px;margin:0;padding:8px;background:var(--bg);border-top:1px solid var(--line)}
+body.m #panel .r:has(>[data-clipgo],>[data-exprgo])>button{flex:1;min-height:48px;font-size:16px}
+body.m[data-tool=edit] #ed>aside:has([data-clipgo],[data-exprgo]){padding-bottom:72px}
+</style>
