@@ -609,7 +609,7 @@ function contentEnd(s){let m=0;for(const c of s.chars)for(const x of c.clips||[]
 function trimTail(s){const e=contentEnd(s);if(!(e>0))return false;const d=Math.max(1,r2(e));if(d>=s.duration-1e-6)return false;s.duration=d;if(typeof seek==='function'&&t>d+1e-6)seek(d);return true}
 let drag=null;
 $('tl').addEventListener('pointerdown',e=>{const b=e.target.closest('.blk');
- if(b){sel={id:b.dataset.id};document.querySelectorAll('#tl .on').forEach(x=>x.classList.remove('on'));b.classList.add('on');const it=cur();drag={b,it,mode:e.target.classList.contains('rs')?'rs':'mv',x:e.clientX,s:it.start,d:it.dur};tab=stype()==='clip'?'clip':stype()==='cam'?'cam':stype()==='expr'?'expr':'props';renderTabs();renderPanel();renderOv();e.preventDefault();return}
+ if(b){sel={id:b.dataset.id};document.querySelectorAll('#tl .on').forEach(x=>x.classList.remove('on'));b.classList.add('on');markMan();const it=cur();drag={b,it,mode:e.target.classList.contains('rs')?'rs':'mv',x:e.clientX,s:it.start,d:it.dur};tab=stype()==='clip'?'clip':stype()==='cam'?'cam':stype()==='expr'?'expr':'props';renderTabs();renderPanel();renderOv();e.preventDefault();return}
  const l=e.target.closest('[data-seek]');if(l){drag={seek:l};seekAt(e)}});
 const seekAt=e=>seek((e.clientX-drag.seek.getBoundingClientRect().left)/pps);
 addEventListener('pointermove',e=>{if(!drag)return;if(drag.seek)return seekAt(e);const dx=(e.clientX-drag.x)/pps,{it,b}=drag;if(drag.mode==='mv')it.start=snap(drag.s+dx);else it.dur=Math.max(1/P.fmt.fps,r2(snap(drag.d+dx)));b.style.left=it.start*pps+'px';b.style.width=Math.max(it.dur*pps,14)+'px'});
@@ -617,7 +617,7 @@ addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;if(d.see
  if(d.mode==='mv'&&l&&l.tr){const ln=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.matches&&x.matches('.lane[data-track],.lane[data-newtrack]'));if(ln){let to=ln.dataset.newtrack?(s.tracks.push({id:uid(),items:[]}),s.tracks[s.tracks.length-1]):s.tracks.find(x=>x.id===ln.dataset.track);if(to&&to!==l.tr){l.list.splice(l.list.indexOf(l.it),1);to.items.push(l.it)}}}
  const end=d.it.start+d.it.dur;if(end>s.duration)s.duration=Math.ceil(end);else if(P.autoTrim)trimTail(s);touch();renderTL();if(l&&l.ch&&R[l.ch.id])R[l.ch.id].cur='~';apply();renderOv();renderPanel()});
 $('tl').onclick=e=>{const c=e.target.closest('[data-char]'),rm=e.target.closest('[data-rmtr]'),s=sc();
- if(c){sel={id:c.dataset.char};tab='clip';renderTL();renderTabs();renderPanel();renderOv()}
+ if(c){sel={id:c.dataset.char};markMan();tab='clip';renderTL();renderTabs();renderPanel();renderOv()}
  if(rm){const tr=s.tracks.find(x=>x.id===rm.dataset.rmtr);if(tr.items.length&&!confirm('Xóa track và '+tr.items.length+' mục trong đó?'))return;s.tracks.splice(s.tracks.indexOf(tr),1);if(loc()===null)sel=null;touch();renderTL();renderPanel();renderOv();apply()}
  if(e.target.closest('[data-addtr]')){s.tracks.push({id:uid(),items:[]});touch();renderTL()}};
 $('zoom').oninput=e=>{pps=+e.target.value;renderTL()};
@@ -721,13 +721,19 @@ function exprCtx(){const it=cur();if(it&&stype()==='expr')return{it,ch:sc().char
 let exPick=null,exKey='';   // biểu cảm đang được chọn trong lưới (chưa áp dụng); reset khi đổi đối tượng đang chọn
 /* Tab Biểu cảm và Clip: tự chọn nhân vật đang nói tại đường đỏ. Nhân vật vừa click tay được giữ nguyên cho tới khi đường đỏ di chuyển. */
 let manSel=null,selDown=null;
-function markMan(){const c=sel&&exprCtx().ch;manSel=c?{ch:c.id,t,si}:null}
+function markMan(){const c=sel&&exprCtx().ch;manSel=c?{ch:c.id,t,si,sp:(speakerAt()||{}).id}:null}
 addEventListener('pointerdown',()=>{selDown=sel&&sel.id},true);
 for(const ev of ['pointerup','click'])addEventListener(ev,e=>{const el=e.target.closest?e.target:null;if(!P||!el||el.closest('[data-exprgo],[data-expr],[data-clipgo],[data-clip],#tabs'))return;const hit=!!el.closest('[data-char],[data-id],[data-sel]');setTimeout(()=>{if(hit||(sel&&sel.id)!==selDown){selDown=sel&&sel.id;markMan()}},0)},true);
 function speakerAt(){const s=sc();let best=null,bs=-1;for(const tr of s.tracks)for(const x of tr.items){if((x.type!=='tts'&&x.type!=='dlg')||t<x.start-1e-6||t>=x.start+x.dur-1e-6||x.start<bs)continue;const c=s.chars.find(c=>x.ch?c.id===x.ch:x.who&&c.name===x.who);if(c){best=c;bs=x.start}}return best}
-function autoSpeaker(){const{it,ch}=tab==='clip'?clipCtx():exprCtx();if(manSel&&ch&&manSel.ch===ch.id&&manSel.si===si&&Math.abs(manSel.t-t)<1e-3)return;const sp=speakerAt();if(!sp)return;
- if(ch&&ch.id===sp.id&&(!it||(t>=it.start-1e-6&&t<it.start+it.dur)))return;
- sel={id:sp.id};renderPanel();renderTL();renderOv()}
+function autoSpeaker(){const{it,ch}=tab==='clip'?clipCtx():exprCtx();const sp=speakerAt();if(manSel&&ch&&manSel.ch===ch.id&&manSel.si===si&&(Math.abs(manSel.t-t)<1e-3||playing&&manSel.sp===(sp||{}).id)){manSel.t=t;return}
+ const cov=x=>t>=x.start-1e-6&&t<x.start+x.dur-1e-6;let id;
+ if(sp){const L=tab==='clip'?sp.clips:sc().tracks.flatMap(r=>r.items).filter(x=>x.type==='expr'&&x.ch===sp.id);id=(L.filter(cov).sort((a,b)=>b.start-a.start)[0]||sp).id}
+ else if(it&&ch&&!cov(it))id=ch.id;
+ if(!id||sel&&sel.id===id)return;sel={id};renderPanel();renderTL();renderOv()}
+/* Đang phát mà chọn trong lưới → tạm dừng để người nói và đường đỏ đứng yên; bấm Thêm / Thay xong thì chạy tiếp. */
+let resumeAt=null;
+function holdPlay(){if(!playing)return;resumeAt={t,si,all:allMode};pause()}
+function resumePlay(){const r=resumeAt;resumeAt=null;if(r&&!playing&&r.si===si&&Math.abs(r.t-t)<1e-3)play(r.all)}
 function exprPanel(){const{it,ch}=exprCtx();
  if(!ch)return '<div class="hint">Bấm nhân vật trong khung video (hoặc tên nhân vật trên timeline) rồi vào tab này để thêm biểu cảm mới, hoặc bấm một clip biểu cảm trên timeline để thay / thêm.</div>';
  const k=R[ch.id]&&R[ch.id].skin,L=(k&&k.list)||[];
@@ -1690,8 +1696,8 @@ $('panel').onclick=async e=>{if(FMUS.handle(P,e,media,()=>{touch();renderPanel()
  const ar=el.closest('[data-arr]');if(ar)return arrDo(ar.dataset.arr);
  if(el.id==='fib')return $('fi').click();
  if(el.id==='fmb')return $('fm').click();
- const eb=el.closest('[data-expr]');if(eb){exPick=eb.dataset.expr;renderPanel();return}   // chỉ chọn (chưa thêm / thay): bấm nút bên trên để thực hiện
- const eg=el.closest('[data-exprgo]');if(eg&&!eg.disabled)return void exprGo(eg.dataset.exprgo);
+ const eb=el.closest('[data-expr]');if(eb){holdPlay();exPick=eb.dataset.expr;renderPanel();return}   // chỉ chọn (chưa thêm / thay): bấm nút bên trên để thực hiện
+ const eg=el.closest('[data-exprgo]');if(eg&&!eg.disabled)return void(exprGo(eg.dataset.exprgo),resumePlay());
  if(lyClick(el,s))return;
  if(envClick(el,s))return;
  if(el.id==='bgimp')return $('fbg').click();
@@ -1716,8 +1722,8 @@ $('panel').onclick=async e=>{if(FMUS.handle(P,e,media,()=>{touch();renderPanel()
  if(b&&(b.dataset.add||b.dataset.addc)){const cc=b.dataset.addc?custom.find(x=>x.id===b.dataset.addc):null;if(b.dataset.addc&&!cc)return;const f=cc?cc.base:b.dataset.add;
   const tgt=swapId&&s.chars.find(c=>c.id===swapId);if(tgt){swapId=null;sel={id:tgt.id};await swapChar(tgt,cc,f);return}
   const n=s.chars.length,ch={id:uid(),file:f,name:cc?cc.name:M.stripExt(f),...(cc?{custom:{id:cc.id,dataPath:cc.dataPath,name:cc.name}}:{}),x:n?(n%2?1:-1)*Math.ceil(n/2)*1.2:0,z:0,rot:0,scale:1,opacity:1,y:0,rx:0,rz:0,sx:1,sy:1,sz:1,lock:true,fixed:true,clips:[]};s.chars.push(ch);sel={id:ch.id};touch();renderPanel();renderTL();addRt(ch,tok).then(()=>{if(!s.cam)autoCam();apply()}).catch(x=>say('Lỗi '+f+': '+x.message))}
- if(b&&b.dataset.clip){clPick=b.dataset.clip;renderPanel();return}   // chỉ chọn (chưa thêm / thay): bấm nút bên trên để thực hiện
- const cg=el.closest('[data-clipgo]');if(cg){if(!cg.disabled)clipGo(cg.dataset.clipgo);return}   // b ở trên chỉ khớp data-add / data-addc / data-clip nên không bắt được data-clipgo
+ if(b&&b.dataset.clip){holdPlay();clPick=b.dataset.clip;renderPanel();return}   // chỉ chọn (chưa thêm / thay): bấm nút bên trên để thực hiện
+ const cg=el.closest('[data-clipgo]');if(cg){if(!cg.disabled){clipGo(cg.dataset.clipgo);resumePlay()}return}   // b ở trên chỉ khớp data-add / data-addc / data-clip nên không bắt được data-clipgo
  if(d.act==='del')remove();
  if(d.act&&d.act.startsWith('ai')){aiAct(d.act);return}
  if(d.act==='autosub')return void autoSubs();if(d.act==='subsall')return void applySubAll();if(d.act==='msync')openMouthSync();if(d.act==='test')speak(cur());if(d.act==='vgen'){const it=cur();VOLD.clear();genVoice(it).then(()=>alignAfterVoice(it)).catch(()=>VOLD.clear())}if(d.act==='vup')$('fVoice').click();
