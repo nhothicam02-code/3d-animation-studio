@@ -1552,6 +1552,30 @@ function diversify(scenes, c, K, learn) {
 
 /* ---------- MẪU 6 — Câu chuyện trải nghiệm: một nhân vật đi qua nhiều địa điểm ---------- */
 const MOOD = { happy: /vui|cuoi|happy|smile/, surprised: /ngac nhien|bat ngo|surprise|wow/, sad: /buon|lo lang|sad|worr/, nod: /gat|dong y|nod/ };
+/* Giọng cho người đối thoại: [giọng nền (0 = nữ, 1 = nam), cao độ, tốc độ]. Nhân vật chính giữ giọng nữ gốc (1, 1).
+   Edge đổi cao độ theo Hz: (cao độ − 1) × 100, nên các mức cách nhau đủ xa để nghe ra. */
+const NPC_VOICES = { f: [[0, .8, .94], [0, 1.25, 1.05], [0, .9, 1.06]], m: [[1, 1, 1], [1, 1.22, 1.05], [1, .8, .93]] };
+/* Diễn xuất mẫu 6: đi vào / đi ra bằng keyframe vị trí. Nếu clip “đi bộ” của bạn TỰ dịch chuyển (nhân vật đi quá xa) → đặt WALK_DIST = 0. */
+const WALK_DIST = 1.7, WALK_SEC = 1.8;
+function walkKf(K, ch, keys) {   // keys: [[giây, x, góc quay]]
+  const kf = f => keys.map(([t, x, rot]) => ({ id: K.uid(), t: r2(t), v: f(x, rot), e: 'lin' }));
+  ch.kf = { pos: kf(x => [r2(x), ch.y, ch.z]), rot: kf((x, rot) => [0, rot, 0]) };
+}
+/* Lấp idle / nói chuyện vào những chỗ KHÔNG có động tác cố định (đi, chào, vẫy). */
+function fillAround(K, T, b, ch, talk, windows, acts) {
+  const base = { clips: [] };
+  K.loopClips(b, base, T.idle, talk, windows);
+  b.later(() => {
+    base.clips.forEach(c => {
+      let from = c.start;
+      const end = c.start + c.dur, add = to => { if (to - from > .05) ch.clips.push({ ...c, id: K.uid(), start: r2(from), dur: r2(to - from) }); };
+      acts.forEach(a => { if (a.start < end && a.start + a.dur > from) { add(a.start); from = Math.max(from, a.start + a.dur); } });
+      add(end);
+    });
+    ch.clips.push(...acts.map(a => ({ id: K.uid(), ...a })));
+    ch.clips.sort((x, y) => x.start - y.start);
+  });
+}
 TEMPLATES.mau6 = {
   id: 'mau6', story: true, full: false, name: 'Mẫu 6 — Câu chuyện trải nghiệm (nhiều địa điểm)',
   desc: 'Chỉ cần nhập chủ đề. Một câu chuyện liền mạch 8–12 cảnh, mỗi cảnh một địa điểm và một người đối thoại, kết bằng lời tự sự của nhân vật chính.',
@@ -1563,16 +1587,16 @@ TEMPLATES.mau6 = {
 - Mỗi cảnh còn lại: MỘT địa điểm cụ thể, MỘT người đối thoại (B), 10–16 câu: mở lời tự nhiên → hỏi / làm việc cần làm → một trở ngại hoặc bất ngờ nhỏ → giải quyết → cảm ơn và nói rõ sẽ đi đâu tiếp.
 - Chi tiết cụ thể, đúng văn hoá nơi đó (giá tiền, giờ, số sân ga, tên món, cách làm). Gài 3 chi tiết ở cảnh trước rồi nhắc lại ở cảnh sau (lời dặn, món đồ, lời hẹn).
 - "s": "A" = nhân vật chính, "B" = người đối thoại. Câu ngắn, đúng trình độ, lặp lại mẫu câu hữu ích một cách tự nhiên.
-- "who" = vai của B bằng ${I.name}; người quay lại lần sau phải ghi y hệt. "place" = tên địa điểm bằng ${I.name}. "bg" = 2–3 từ khoá tìm ảnh nền (tiếng Việt và tiếng Anh, vd ["nhà ga","station"]). "mood" (tuỳ chọn): happy | surprised | sad | nod.`;
+- "who" = vai của B bằng ${I.name}; người quay lại lần sau phải ghi y hệt. "sex" = giới tính của B: "f" (nữ) | "m" (nam). "place" = tên địa điểm bằng ${I.name}. "bg" = 2–3 từ khoá tìm ảnh nền (tiếng Việt và tiếng Anh, vd ["nhà ga","station"]). "mood" (tuỳ chọn): happy | surprised | sad | nod.`;
   },
   check: L => `(1) các cảnh nối nhau hợp lý theo thời gian? (2) mỗi cảnh 10–16 câu (trừ cảnh cuối) và không cảnh nào lặp khuôn? (3) mọi "t" 100% ${L.name}, đúng trình độ?`,
   schema(learn, L, I) {
     const x = L_SPEC(L, I).replace('{', '{ "s": "A", "mood": "",');
-    return `{ "title": "<tên bài, bằng ${I.name}>", "scenes": [ { "place": "…", "bg": ["…"], "who": "…", "lines": [ ${x} ] } ], "meta": { "titles": ["…"], "description": "…", "tags": ["…"] } }`;
+    return `{ "title": "<tên bài, bằng ${I.name}>", "scenes": [ { "place": "…", "bg": ["…"], "who": "…", "sex": "f", "lines": [ ${x} ] } ], "meta": { "titles": ["…"], "description": "…", "tags": ["…"] } }`;
   },
   clean(raw, K) {
     const { c, req, done } = cleanBase(raw, K);
-    c.scenes = arrOf(raw.scenes).map(sc => ({ place: S(sc && sc.place), who: S(sc && sc.who), bg: arrOf(sc && sc.bg).map(S).filter(Boolean),
+    c.scenes = arrOf(raw.scenes).map(sc => ({ place: S(sc && sc.place), who: S(sc && sc.who), sex: sc && (sc.sex === 'f' || sc.sex === 'm') ? sc.sex : '', bg: arrOf(sc && sc.bg).map(S).filter(Boolean),
       lines: arrOf(sc && sc.lines).map(l => ({ ...req(l), s: l && l.s === 'B' ? 'B' : 'A', mood: S(l && l.mood) })).filter(l => l.t) })).filter(sc => sc.lines.length);
     if (!c.scenes.length) throw new Error('Kịch bản cần có "scenes", mỗi cảnh có "lines".');
     return done();
@@ -1581,19 +1605,31 @@ TEMPLATES.mau6 = {
     const T = stageTools(c, K), { L, I, learn, cast } = K, H = cast.host, cat = K.cat;
     const picked = (learn.pool || []).map(id => cat.chars.find(x => x.id === id)).filter(Boolean);
     const others = [cast.partner, ...(picked.length ? picked : cat.chars)].filter((x, i, a) => x && x !== H && a.indexOf(x) === i);
-    const roles = new Map(), missing = [];
+    const roles = new Map(), voices = new Map(), used = { f: 0, m: 0 }, missing = [];
     c.scenes.forEach((s, n) => {
       const two = s.lines.some(l => l.s === 'B'), key = fold(s.who || s.place);
       if (two && !roles.has(key)) roles.set(key, others[roles.size % (others.length || 1)] || H);
       const npc = two ? roles.get(key) : null;
+      if (two && !voices.has(key)) {   // mỗi vai một giọng riêng; vai quay lại giữ nguyên giọng
+        const g = s.sex || (used.m <= used.f ? 'm' : 'f');
+        voices.set(key, NPC_VOICES[g][used[g]++ % NPC_VOICES[g].length]);
+      }
       const bg = (cat.bgs || []).find(b => s.bg.some(k => fold(b.name).includes(fold(k))));
       if (!bg) missing.push(s.bg[0] || s.place);
       const st = bg ? { ...T.X.dialog, bgt: 'img', bgm: bg.id, env: null, props: [] } : T.X.dialog;
       const A = K.char(H, st.A), B = npc && K.char(npc, st.B), b = K.scene('Hội thoại ' + (n + 1) + ' · ' + s.place, st, B ? [A, B] : [A]);
-      const win = { A: [], B: [] }; let cur = .6;
+      const wave = K.clip(['vay-tay', 'vẫy tay', 'vay tay', 'wave']), walk = T.clips.walk, bow = T.clips.bow;
+      const act = (list, m, start, dur, loop = false) => { if (m && dur > .05) list.push({ clip: m.id, start: r2(start), dur: r2(dur), loop }); };
+      const acts = { A: [], B: [] }, last = n === c.scenes.length - 1;
+      // Cứ 3 cảnh thì 1 cảnh người đối thoại bước tới, còn lại nhân vật chính bước vào.
+      const comer = walk ? (B && n % 3 === 1 ? 'B' : 'A') : '';
+      if (comer) act(acts[comer], walk, 0, WALK_SEC, true);
+      const win = { A: [], B: [] }; let cur = comer ? WALK_SEC + .3 : .6;
+      if (wave) { const w = comer === 'B' ? 'B' : 'A'; act(acts[w], wave, cur, Math.min(wave.dur, 2)); }
       s.lines.forEach(l => {
         const who = l.s === 'B' && B ? 'B' : 'A', ch = who === 'A' ? A : B, ent = who === 'A' ? H : npc, tx = l.r || l.t, d = K.est(tx, L);
-        b.tts(ch, tx, L.code, L.voices[who === 'A' ? 0 : 1] || L.voices[0], cur, d, null);
+        const [vi, pitch, rate] = who === 'A' ? [0, 1, 1] : voices.get(key);
+        b.tts(ch, tx, L.code, L.voices[vi] || L.voices[0], cur, d, { pitch, rate });
         b.stack(l, cur, d, who, { x: 50, ys: BOT, sizes: [66, 46, 46], maxW: 1700 });
         const re = Object.hasOwn(MOOD, l.mood) && MOOD[l.mood];
         if (re && ((ent && ent.exprs) || []).some(e => re.test(fold(e.name)))) b.exprBy(ch, ent, re, cur, d);
@@ -1603,8 +1639,22 @@ TEMPLATES.mau6 = {
       b.sfx('whoosh', 0, .25);
       b.dlg('lbl', s.place, I.code, K.ui.host, { size: 40, color: COL.head, x: 50, y: 8 }, 0, 3);
       b.cam(A, st.cam, { mva: .4 });
-      K.loopClips(b, A, T.idle, [T.clips.soft || T.talk, T.talk, T.clips.nod], win.A);
-      if (B) K.loopClips(b, B, T.idle, [T.talk, T.clips.soft || T.talk, T.clips.nod], win.B);
+      // Kết cảnh: người đối thoại cúi chào, nhân vật chính đi sang địa điểm tiếp theo.
+      const bowDur = bow ? Math.min(bow.dur, 1.8) : 0, leave = walk && !last ? cur + bowDur : null;
+      if (B && !last) act(acts.B, bow, cur, bowDur);
+      if (leave !== null) { act(acts.A, walk, leave, WALK_SEC, true); b.bump(leave + WALK_SEC); }
+      else b.bump(cur + bowDur);
+      // Đường đi: vào từ mép khung (A từ trái, B từ phải), ra về phía bên phải.
+      const move = (ch, side, at, comes, goes) => {
+        const off = at.x + side * WALK_DIST, keys = [];
+        if (comes) keys.push([0, off, -side * 90], [WALK_SEC - .25, at.x, -side * 90], [WALK_SEC, at.x, at.rot]);
+        if (goes !== null) keys.push([goes, at.x, at.rot], [goes + .25, at.x, 90], [goes + WALK_SEC, at.x + 4, 90]);
+        if (keys.length) walkKf(K, ch, keys);
+      };
+      move(A, -1, st.A, comer === 'A', leave);
+      if (B) move(B, 1, st.B, comer === 'B', null);
+      fillAround(K, T, b, A, [T.clips.soft || T.talk, T.talk, T.clips.nod], win.A, acts.A);
+      if (B) fillAround(K, T, b, B, [T.talk, T.clips.soft || T.talk, T.clips.nod], win.B, acts.B);
       T.scenes.push(b.finish(.8));
     });
     if (missing.length) K.W.push('Chưa có ảnh nền cho: ' + [...new Set(missing)].join(', ') + ' — thêm nền vào thư viện, đặt tên có từ khoá này rồi tạo lại.');
