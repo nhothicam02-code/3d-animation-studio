@@ -1989,7 +1989,7 @@ function bVoice(key,voice,rate,pitch){let n=0;
 const BBG=['bg','bg2','bga','bgt','bgm','bgfit','bgz','bgx','bgy','floor'];
 const BPANO=['rot','exp','ibl','plock','pzoom','pbd','pgh','poff'];   /* thông số nền 360° (khớp envFields('pano') trong env-kit.js) */
 /* Các mục có thể chép sang cảnh khác (id ô tích, nhãn, mặc định). Luôn GIỮ NGUYÊN ở cảnh đích: nhân vật, chữ / tiêu đề, phụ đề, camera, giọng đọc, biểu cảm, hiệu ứng camera & màn hình. */
-const BSET=[['bBg','Nền (ảnh / video / 360° kèm xoay, độ sáng, gắn sàn, thu phóng / màu / sàn)',1],['bEnv','Môi trường (địa điểm, cây cối, cỏ, đá… đã rải)',1],['bPr','Mô hình 3D và vật thể',1],['bLt','Ánh sáng',1],['bMd','Ảnh / video 2D đặt trong khung hình',1],['bFx','Hiệu ứng cảnh (không gồm hiệu ứng camera / màn hình)',1],['bAu','Âm thanh trên timeline (nhạc nền, môi trường, hiệu ứng)',0]];
+const BSET=[['bBg','Nền (ảnh / video / 360° kèm xoay, độ sáng, gắn sàn, thu phóng / màu / sàn)',1],['bEnv','Môi trường (địa điểm, cây cối, cỏ, đá… đã rải)',1],['bPr','Mô hình 3D và vật thể',1],['bLt','Ánh sáng (kể cả ánh sáng điện ảnh: hoàng hôn, ban ngày…)',1],['bMd','Ảnh / video 2D đặt trong khung hình',1],['bFx','Hiệu ứng cảnh (không gồm hiệu ứng camera / màn hình)',1],['bAu','Âm thanh trên timeline (nhạc nền, môi trường, hiệu ứng)',0]];
 /* khối trên timeline thuộc mục nào: bg = nền màu · md = ảnh / video 2D · fx = hiệu ứng cảnh · aud = âm thanh; '' = không bao giờ chép (chữ, phụ đề, camera, giọng, biểu cảm, khối gắn nhân vật…) */
 const bTl=it=>{if(!it||it.ch||it.isCam)return'';const t=it.type;if(t==='bg')return'bg';if(t==='img'||t==='vid')return'md';if(t==='aud')return'aud';if(t==='fx'){const f=FX.FX[it.fx];return f&&!f.cam&&!f.screen?'fx':''}return''};
 function bScene(src,groups,o){let n=0;const clone=v=>v===undefined?undefined:JSON.parse(JSON.stringify(v)),srcD=+src.duration||0;
@@ -2002,7 +2002,8 @@ function bScene(src,groups,o){let n=0;const clone=v=>v===undefined?undefined:JSO
   const pm={};
   if(o.props)s.props=(clone(src.props)||[]).map(x=>{const c={...x,id:uid()};pm[x.id]=c.id;kfReid(c);return c});
   if(o.props)for(const c of s.props){const a=c.stick;if(!a)continue;const from=src.chars.find(x=>x.id===a.host),to=pm[a.host]||(from&&(s.chars.find(x=>x.name===from.name)||{}).id);if(to)a.host=to;else delete c.stick}
-  if(o.lights)s.lights=(clone(src.lights)||[]).map(x=>{const c={...x,id:uid()};kfReid(c);return c});
+  if(o.lights){s.lights=(clone(src.lights)||[]).map(x=>{const c={...x,id:uid()};kfReid(c);return c});
+   if(src.cine)s.cine=clone(src.cine);else delete s.cine}
   if(o.bg||o.md||o.fx||o.aud){
    /* thay hẳn như đạo cụ / ánh sáng: bỏ khối cùng loại ở cảnh đích rồi chép khối của cảnh nguồn */
    for(const tr of s.tracks)tr.items=tr.items.filter(it=>!want(it));
@@ -2027,8 +2028,8 @@ function bRender(msg){const d=$('dBulk'),S=bScan(),cat=aiCat().chars,op=(v,x,s)=
  +'<h4>🎙 Giọng đọc</h4>'+S.voices.map((v,i)=>'<div data-bv="'+i+'" style="margin-bottom:8px"><label>'+esc(v.name)+' · '+esc(lname(v.lang))+' ('+v.n+' câu)</label><select data-f="voice">'+vsel(v)+'</select><div class="r"><div><label>Tốc độ (1 = thường)</label><input type="number" data-f="rate" step="0.05" min="0.5" max="2" value="'+v.rate+'"></div><div><label>Cao độ (1 = thường)</label><input type="number" data-f="pitch" step="0.05" min="0.5" max="2" value="'+v.pitch+'"></div></div></div>').join('')
  +(S.voices.length?'<button class="pri" data-b="voice">Áp dụng giọng</button>':'<div class="hint">Chưa có khối Giọng đọc.</div>')
  +'<h4>🏞 Bối cảnh</h4><div class="hint">Lấy từ cảnh đang mở: <b>'+esc(sc().name)+'</b>. Hãy chỉnh cảnh này cho ưng trước, rồi chép sang các nhóm cảnh:</div>'
- +S.groups.map(([g,n])=>'<label class="chk"><input type="checkbox" data-bg="'+esc(g)+'"> '+esc(g)+' ('+n+' cảnh)</label>').join('')
- +'<div class="hint" style="margin-top:8px">Chọn mục cần chép. Nhân vật, chữ / tiêu đề, phụ đề, camera, giọng đọc và biểu cảm ở cảnh đích luôn được giữ nguyên.</div>'+BSET.map(([id,tx,on])=>'<label class="chk"><input type="checkbox" id="'+id+'"'+(on?' checked':'')+'> '+tx+'</label>').join('')
+ +(S.groups.length>1?'<label class="chk"><input type="checkbox" data-ball="[data-bg]"> <b>Chọn tất cả cảnh</b></label>':'')+S.groups.map(([g,n])=>'<label class="chk"><input type="checkbox" data-bg="'+esc(g)+'"> '+esc(g)+' ('+n+' cảnh)</label>').join('')
+ +'<div class="hint" style="margin-top:8px">Chọn mục cần chép. Nhân vật, chữ / tiêu đề, phụ đề, camera, giọng đọc và biểu cảm ở cảnh đích luôn được giữ nguyên.</div>'+'<label class="chk"><input type="checkbox" data-ball="[data-bi]"> <b>Chọn tất cả mục</b></label>'+BSET.map(([id,tx,on])=>'<label class="chk"><input type="checkbox" data-bi id="'+id+'"'+(on?' checked':'')+'> '+tx+'</label>').join('')
  +'<button class="pri" data-b="scene">Chép bối cảnh</button>'
  +'<div class="r" style="margin-top:14px"><button data-b="close">Đóng</button></div>';
  d._s=S}
@@ -2056,6 +2057,10 @@ async function bClick(e){const b=e.target.closest('[data-b]');if(!b||bBusy)retur
  finally{bBusy=false}}
 $('bBulk').onclick=()=>{if(!P||AUTO||EXP||xRun)return;pause();bRender();$('dBulk').showModal();if(!AIXL)aiExprLoad()};
 $('dBulk').addEventListener('click',bClick);
+/* Ô “Chọn tất cả”: tích / bỏ cả nhóm; tự cập nhật khi tích từng ô. */
+$('dBulk').addEventListener('change',e=>{const d=$('dBulk');
+ if(e.target.dataset.ball)d.querySelectorAll(e.target.dataset.ball).forEach(x=>x.checked=e.target.checked);
+ d.querySelectorAll('[data-ball]').forEach(a=>{const l=[...d.querySelectorAll(a.dataset.ball)],n=l.filter(x=>x.checked).length;a.checked=n>0&&n===l.length;a.indeterminate=n>0&&n<l.length})});
 /* ---------- Hiệu ứng chữ (phụ đề / văn bản) + tên người nói ---------- */
 function subFxList(){return[['none','Không có'],['fade','Mờ dần vào / ra'],['up','Trượt lên + mờ'],['pop','Bật nảy'],['zoom','Phóng vào'],['drop','Rơi xuống nảy'],['float','Lơ lửng nhẹ'],['type','Gõ chữ']]}
 /* Tô màu / phóng to / nhảy theo CHỮ ĐANG ĐỌC (karaoke): hlm = none|color|flash|pop|jump, hlc = màu. Thời điểm từng chữ ước theo số ký tự trong ~88% độ dài khối (sau “Tạo giọng & căn lại” độ dài khối = giọng thật). */
