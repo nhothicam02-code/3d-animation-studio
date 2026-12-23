@@ -2328,6 +2328,9 @@ const sync=()=>{document.body.classList.toggle('m',!$('vEd').hidden);if($('vEd')
 new MutationObserver(sync).observe($('vEd'),{attributes:true,attributeFilter:['hidden']});
 setInterval(()=>play.textContent=playing?'❚❚':'▶',250);
 sync();
+/* Đang phát: timeline trượt theo đường đỏ, giữ đường đỏ ở giữa vùng track */
+const tp=syncTp;syncTp=function(){tp();if(!playing||!P)return;
+  for(const id of ['tl','kf']){const b=$(id);if(b&&!b.hidden)b.scrollLeft=Math.max(0,t*pps-(b.clientWidth-LW)/2)}};
 }
 </script></body></html>
 <style>
@@ -2351,4 +2354,7 @@ body.m #mPlay{display:block;position:fixed;left:8px;top:calc(45dvh - 52px);width
 #mList #mAdd{width:100%;color:var(--ac);font-weight:700}
 #mMsg:not([hidden]){display:flex;position:fixed;left:8px;right:8px;bottom:60px;z-index:30;justify-content:space-between;align-items:center;padding:4px 12px;background:var(--text);color:var(--bg);border-radius:8px}
 #mMsg button{min-height:44px;border:0;background:none;color:inherit;font-weight:700}
+body.m[data-tool=edit] #panel .r:has(>[data-clipgo],>[data-exprgo]){position:fixed;left:0;right:0;bottom:52px;z-index:25;display:flex;gap:8px;margin:0;padding:8px;background:var(--bg);border-top:1px solid var(--line)}
+body.m #panel .r:has(>[data-clipgo],>[data-exprgo])>button{flex:1;min-height:48px;font-size:16px}
+body.m[data-tool=edit] #ed>aside:has([data-clipgo],[data-exprgo]){padding-bottom:72px}
 </style>
