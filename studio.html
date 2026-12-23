@@ -1397,6 +1397,7 @@ function aiPanel(){if(AI.kind==='lang')return aiLangPanel();if(AI.kind==='auto')
  +'<div class="r"><div><label>Số cảnh (0 = tự động)</label><input type="text" inputmode="numeric" data-ai="n" value="'+esc(AI.n)+'"></div><div><label>Tổng giây (0 = tự động)</label><input type="text" inputmode="numeric" data-ai="total" value="'+esc(AI.total)+'"></div></div><div class="hint" id="aiSizeInfo" style="margin-top:4px">'+aiSizeInfo()+'</div>'
  +aiTail()}
 /* 🎬 AI tự làm phim: biên kịch → đạo diễn → tự kiểm lỗi và sửa → dựng cảnh */
+const AIDIR_RULES='\n\n=== QUY TẮC KỂ CHUYỆN ===\n1. Xung đột phải xuất phát từ tính cách và mong muốn của nhân vật.\n2. Cảnh sau là hệ quả của cảnh trước, không ghép các cảnh rời.\n3. Chốt hồ sơ nhân vật (tính cách, mong muốn, trang phục) và đạo cụ trước khi viết cảnh, rồi giữ nguyên.\n4. Giữa các cảnh phải liền mạch: vị trí, trang phục, đồ cầm trên tay, cảm xúc; có thay đổi thì phải cho thấy lý do.\n5. Yêu cầu của người dùng luôn được ưu tiên hơn ý sáng tạo của bạn.';
 async function aiAsk(prompt){
   const key=AI.key.trim(),claude=key.startsWith('sk-ant'),m=(AI.model||'').trim();
   const url=claude?'https://api.anthropic.com/v1/messages':'https://generativelanguage.googleapis.com/v1beta/models/'+(m.startsWith('gemini')?m:'gemini-flash-latest')+':generateContent';
@@ -1418,7 +1419,7 @@ async function aiAuto(){
     if(AI.kind!=='tale'&&AI.kind!=='lang'){AI.mode='film';AI.shots=[]}
     if(!AI.brief.trim())AI.brief='(Người dùng không đưa ý tưởng: tự nghĩ một câu chuyện mới, hấp dẫn, hợp nhất với tài nguyên đang có.)';
     if(AI.kind!=='lang'){const tg=SKIT.findMentions(AI.brief,aiCat());await aiExprLoad(tg.length?tg:null)}
-    const base=aiPromptText();
+    const base=aiPromptText()+AIDIR_RULES;
     aiMsg('✍️ 1/3 Biên kịch đang dựng câu chuyện…');
     const plan=await aiAsk(base+'\n\n=== BƯỚC 1: CHƯA VIẾT JSON ===\nBạn là nhà sản xuất kiêm biên kịch. Từ ý tưởng và đúng tài nguyên ở trên, viết đề cương ngắn: logline, vai, mâu thuẫn, hook, cú ngoặt có gài trước, thông điệp, rồi từng cảnh (địa điểm, mục đích, nhịp cảm xúc, lời thoại chính).');
     aiMsg('🎥 2/3 Đạo diễn đang quyết định máy quay, diễn xuất, thông số…');
@@ -1447,7 +1448,7 @@ async function aiDirPrompt(act){
     if(AI.kind!=='tale'&&AI.kind!=='lang'){AI.mode='film';AI.shots=[]}
     if(!AI.brief.trim())AI.brief='(Người dùng không đưa ý tưởng: tự nghĩ một câu chuyện mới, hấp dẫn, hợp nhất với tài nguyên đang có.)';
     if(AI.kind!=='lang'){const tg=SKIT.findMentions(AI.brief,aiCat());await aiExprLoad(tg.length?tg:null)}
-    const p=aiPromptText()+'\n\n=== CHẾ ĐỘ TỰ LÀM PHIM ===\nBạn là nhà sản xuất, biên kịch, đạo diễn và đạo diễn hình ảnh, toàn quyền sáng tạo. Tự làm lần lượt trong đầu: (1) dựng đề cương: hook, mâu thuẫn, cú ngoặt có gài trước, thông điệp; (2) với từng cảnh, chọn góc và cỡ máy, chuyển động máy, hành động, cử chỉ, biểu cảm, hiệu ứng, âm thanh, nền, thời lượng và mọi thông số; (3) tự kiểm: id/tên phải có trong tài nguyên, đủ giây đọc thoại, mốc thời gian không chồng nhau, truyện dễ hiểu, rồi sửa hết lỗi. Tuân thủ đúng luật và cấu trúc ở trên. Chỉ trả về JSON hoàn chỉnh.';
+    const p=aiPromptText()+AIDIR_RULES+'\n\n=== CHẾ ĐỘ TỰ LÀM PHIM ===\nBạn là nhà sản xuất, biên kịch, đạo diễn và đạo diễn hình ảnh, toàn quyền sáng tạo. Tự làm lần lượt trong đầu: (1) dựng đề cương: hook, mâu thuẫn, cú ngoặt có gài trước, thông điệp; (2) với từng cảnh, chọn góc và cỡ máy, chuyển động máy, hành động, cử chỉ, biểu cảm, hiệu ứng, âm thanh, nền, thời lượng và mọi thông số; (3) tự kiểm: id/tên phải có trong tài nguyên, đủ giây đọc thoại, mốc thời gian không chồng nhau, truyện dễ hiểu, rồi sửa hết lỗi. Tuân thủ đúng luật và cấu trúc ở trên. Chỉ trả về JSON hoàn chỉnh.';
     if(act==='aidircopy'){await navigator.clipboard.writeText(p);return aiMsg('✓ Đã sao chép prompt đạo diễn ('+p.length+' ký tự).')}
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([p],{type:'text/plain;charset=utf-8'}));a.download='prompt-dao-dien.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
   }catch(e){aiMsg('Lỗi: '+e.message)}finally{Object.assign(AI,old)}
