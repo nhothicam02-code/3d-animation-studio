@@ -1378,12 +1378,12 @@ function aiLangPanel(){const Lc=LKIT.LANGS[AI.learnLang]||LKIT.LANGS.ja,T=LKIT.T
   +aiTail()}
 
 function aiTail(){const sel=(k,o)=>'<select data-ai="'+k+'">'+Object.entries(o).map(([v,t])=>'<option value="'+v+'"'+(AI[k]===v?' selected':'')+'>'+t+'</option>').join('')+'</select>';
- return (AI.kind==='lang'?'':'<label>Hành động nhân vật</label>'+sel('creative',AK.CREATIVE_LABELS)+'<label>Khóa chân (clip AI tự tạo)</label>'+sel('lockMode',{auto:'Tự động: mở ở đoạn xoay, nằm, ngã, lộn',on:'Luôn khóa',off:'Không khóa'}))
+ return '<button data-act="aiauto" class="pri" style="width:100%;margin-top:8px">🎬 AI tự làm phim (ý tưởng có thể để trống)</button><div class="r" style="margin-top:6px"><button data-act="aidircopy" class="pri">📋 Chép prompt đạo diễn</button><button data-act="aidirtxt" class="pri">⬇ Tải prompt đạo diễn</button></div>'+(AI.kind==='lang'?'':'<label>Hành động nhân vật</label>'+sel('creative',AK.CREATIVE_LABELS)+'<label>Khóa chân (clip AI tự tạo)</label>'+sel('lockMode',{auto:'Tự động: mở ở đoạn xoay, nằm, ngã, lộn',on:'Luôn khóa',off:'Không khóa'}))
  +'<label class="chk" style="margin-top:6px"><input type="checkbox" data-ai="replace"'+(AI.replace?' checked':'')+'> Thay toàn bộ cảnh hiện có (bỏ chọn = thêm vào cuối)</label>'
  +'<label>Dùng chatbot bất kỳ (Claude, ChatGPT, Gemini… — không cần API key)</label><div class="r"><button data-act="aicopy" class="pri">📋 Sao chép prompt</button><button data-act="aitxt" class="pri" title="Tải prompt thành file .txt khi sao chép bị cắt vì quá dài">⬇ Tải prompt (.txt)</button></div>'
  +'<textarea data-ai="json" rows="6" style="width:100%;margin-top:6px" placeholder="Dán JSON AI trả về vào đây… (hoặc kéo thả file .json / .txt vào ô này)">'+esc(AI.json)+'</textarea><input type="file" id="aiFile" accept=".json,.txt,.md,text/plain,application/json" multiple hidden><div class="r" style="margin-top:6px"><button data-act="aiapply">✚ Tạo cảnh từ JSON</button><button data-act="aifile" class="pri" title="Chọn một hoặc nhiều file kịch bản .json / .txt (cũng có thể kéo thả file vào ô dán)">📂 Nhập kịch bản từ file…</button></div><label class="chk" style="margin-top:6px"><input type="checkbox" data-ai="auto"'+(AI.auto?' checked':'')+'> Tạo cảnh ngay sau khi chọn file (bỏ chọn = chỉ nạp vào ô dán để xem / sửa)</label>'
- +'<details style="margin-top:10px"><summary style="cursor:pointer">Nâng cao · Gọi Claude API trực tiếp (cần API key, có thể bỏ qua)</summary><input type="password" data-ai="key" autocomplete="off" placeholder="API key (sk-ant-…)" value="'+esc(AI.key)+'"><input type="text" data-ai="model" value="'+esc(AI.model)+'" style="margin-top:6px"><button data-act="aigen" class="pri" style="width:100%;margin-top:6px">🪄 Tạo bằng Claude</button>'
- +'<div class="hint">Key chỉ lưu trong localStorage của trình duyệt này (như token GitHub) và gửi thẳng tới api.anthropic.com. Có chi phí theo lượt gọi; đừng dùng trên máy dùng chung.</div></details>'
+ +'<details style="margin-top:10px"><summary style="cursor:pointer">Nâng cao · API key Claude hoặc Gemini (cần cho AI tự làm phim)</summary><input type="password" data-ai="key" autocomplete="off" placeholder="API key Claude (sk-ant-…) hoặc Gemini" value="'+esc(AI.key)+'"><input type="text" data-ai="model" value="'+esc(AI.model)+'" style="margin-top:6px"><button data-act="aigen" class="pri" style="width:100%;margin-top:6px">🪄 Tạo bằng Claude</button>'
+ +'<div class="hint">Key chỉ lưu trong localStorage của trình duyệt này (như token GitHub) và gửi thẳng tới Anthropic hoặc Google. Có chi phí theo lượt gọi; đừng dùng trên máy dùng chung.</div></details>'
  +'<div class="hint" id="aiMsg" style="white-space:pre-wrap;margin-top:8px">'+esc(AI.msg)+'</div>'}
 function aiPanel(){if(AI.kind==='lang')return aiLangPanel();const F=aiFilm(),T=AI.kind==='tale';aiExprLoad().then(aiExprRefresh);return (T?'<div class="hint">Gõ cốt truyện → AI chỉ viết <b>dàn ý, vai, lời thoại, cảm xúc</b> → Studio tự dựng theo mẫu video: mỗi cảnh một nơi, máy luôn ở người đang nói (cận mặt), cắt qua lại khi đối đáp, siêu cận ở câu cảm xúc mạnh nhất, kết cảnh bằng cú phản ứng im lặng. Gắn <b>@</b> các nhân vật có skin / biểu cảm để mặt diễn được.</div>':'<div class="hint">Gõ ý tưởng → AI viết kịch bản JSON (dùng đúng nhân vật, clip, hiệu ứng, nền ảnh/video, âm thanh có trong thư viện của bạn) → Studio tự dựng thành cảnh: nhân vật, hành động, camera, FX, thoại, nhạc.</div>')
  +aiKindSel()+(T?'':'<label>Kiểu kịch bản</label><select data-ai="mode"><option value="scenes"'+(F?'':' selected')+'>🎞 Cảnh rời (như cũ)</option><option value="film"'+(F?' selected':'')+'>🎬 Phim hoàn chỉnh (mở đầu · diễn biến · kết thúc)</option></select>')
@@ -1393,7 +1393,63 @@ function aiPanel(){if(AI.kind==='lang')return aiLangPanel();const F=aiFilm(),T=A
  +(AI.kind!=='lang'?'<label>🎥 Khoảnh khắc cao trào quay bằng</label><select data-ai="xshot">'+[['close','Cận cảnh (vai trở lên)'],['medium','Trung cảnh (thắt lưng trở lên)'],['xclose','Đặc tả (khuôn mặt)'],['wide','Toàn cảnh (cả người và bối cảnh)']].map(([k,v])=>'<option value="'+k+'"'+(k===AI.xshot?' selected':'')+'>'+v+'</option>').join('')+'</select>':'')+(T?'':'<label class="chk"><input type="checkbox" data-ai="ssfx"'+(AI.ssfx!==false?' checked':'')+'> 🔊 AI tự chèn tiếng hiệu ứng và tiếng môi trường</label>')+('<label>🎬 Góc quay muốn xuất hiện (không chọn = AI tự quyết)</label>'+[['wide','Toàn cảnh'],['medium','Trung cảnh'],['close','Cận cảnh'],['xclose','Đặc tả'],['free','Tự do (góc nghiêng ngẫu hứng)']].map(([k,v])=>'<label class="chk"><input type="checkbox" data-aishot="'+k+'"'+((AI.shots||[]).includes(k)?' checked':'')+'> '+v+'</label>').join(''))+'<label>📐 Hướng máy (không chọn = AI tự quyết)</label>'+ANGLES.map(([k,v])=>'<label class="chk"><input type="checkbox" data-aiang="'+k+'"'+(angPick().includes(k)?' checked':'')+'> '+v+'</label>').join('')+'<div class="hint" id="aiExprInfo" style="margin-top:8px">'+aiExprInfo()+'</div>'+(T?'<label class="chk" style="margin-top:6px"><input type="checkbox" data-ai="subs"'+(AI.subs?' checked':'')+'> 💬 Tạo phụ đề (tên người nói + lời thoại, caption mốc cảnh)</label><label>🎨 Mẫu phụ đề</label><select data-ai="sty">'+Object.entries(STK.SUBSTY).map(([k,v])=>'<option value="'+k+'"'+(k===AI.sty?' selected':'')+'>'+esc(v.name)+'</option>').join('')+'</select><div class="hint" style="margin-top:4px">Mẫu gồm kiểu chữ, viền, nền, hiệu ứng vào và tô màu theo từng chữ đang đọc. Đổi lại bất kỳ lúc nào ở tab Nguồn → “Mẫu phụ đề”.</div>':'')+(T?'<label class="chk" style="margin-top:6px"><input type="checkbox" data-ai="tsfx"'+(AI.tsfx?' checked':'')+'> 🔔 Tự chèn tiếng hiệu ứng (chuyển cảnh, chú thích, cảm xúc, cử chỉ, câu nhấn)</label><label class="chk"><input type="checkbox" data-ai="tamb"'+(AI.tamb?' checked':'')+'> 🌧 Âm thanh môi trường theo tên nền (mưa, biển, đêm, vườn, gió)</label><label class="chk"><input type="checkbox" data-ai="tprop"'+(AI.tprop?' checked':'')+'> 📦 Tự thêm vật liệu tương tác vào cảnh (ly, sách, điện thoại…)</label><div class="hint" style="margin-top:4px">Bỏ tick: nhân vật vẫn làm động tác cầm / đưa / uống / giơ… nhưng không có vật nào được thêm vào cảnh (hợp khi bạn tự đặt mô hình thật).</div><div class="hint" style="margin-top:4px">Tiếng được <b>tạo bằng code</b>, không cần tải file; xuất video vẫn có tiếng. Muốn sửa: tab Âm thanh / bấm khối 🎵 trên timeline (âm lượng, vị trí, xóa).</div>':'')
  +'<div class="r"><div><label>Số cảnh (0 = tự động)</label><input type="text" inputmode="numeric" data-ai="n" value="'+esc(AI.n)+'"></div><div><label>Tổng giây (0 = tự động)</label><input type="text" inputmode="numeric" data-ai="total" value="'+esc(AI.total)+'"></div></div><div class="hint" id="aiSizeInfo" style="margin-top:4px">'+aiSizeInfo()+'</div>'
  +aiTail()}
-async function aiBuild(text){
+/* 🎬 AI tự làm phim: biên kịch → đạo diễn → tự kiểm lỗi và sửa → dựng cảnh */
+async function aiAsk(prompt){
+  const key=AI.key.trim(),claude=key.startsWith('sk-ant'),m=(AI.model||'').trim();
+  const url=claude?'https://api.anthropic.com/v1/messages':'https://generativelanguage.googleapis.com/v1beta/models/'+(m.startsWith('gemini')?m:'gemini-flash-latest')+':generateContent';
+  const headers=claude?{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'}:{'content-type':'application/json','x-goog-api-key':key};
+  const body=claude?{model:m,max_tokens:16000,messages:[{role:'user',content:prompt}]}:{contents:[{parts:[{text:prompt}]}],generationConfig:{maxOutputTokens:65536}};
+  const r=await fetch(url,{method:'POST',headers,body:JSON.stringify(body)}),j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));
+  const c=!claude&&j.candidates&&j.candidates[0];
+  if(j.stop_reason==='max_tokens'||(c&&c.finishReason==='MAX_TOKENS'))throw new Error('AI trả lời bị cắt vì quá dài, hãy giảm số cảnh hoặc tổng giây.');
+  const t=(claude?j.content||[]:(c&&c.content&&c.content.parts)||[]).filter(x=>x.text&&!x.thought).map(x=>x.text).join('\n');
+  if(!t)throw new Error('AI không trả về nội dung.');
+  return t}
+async function aiAuto(){
+  if(!AI.key.trim())return aiMsg('Nhập API key (Claude hoặc Gemini) trong mục "Nâng cao" bên dưới.');
+  const old={brief:AI.brief,mode:AI.mode,shots:AI.shots};
+  try{
+    AI.busy=true;
+    try{localStorage.setItem('3dis.ai.key',AI.key.trim());localStorage.setItem('3dis.ai.model',AI.model.trim())}catch{}
+    if(AI.kind!=='tale'&&AI.kind!=='lang'){AI.mode='film';AI.shots=[]}
+    if(!AI.brief.trim())AI.brief='(Người dùng không đưa ý tưởng: tự nghĩ một câu chuyện mới, hấp dẫn, hợp nhất với tài nguyên đang có.)';
+    if(AI.kind!=='lang'){const tg=SKIT.findMentions(AI.brief,aiCat());await aiExprLoad(tg.length?tg:null)}
+    const base=aiPromptText();
+    aiMsg('✍️ 1/3 Biên kịch đang dựng câu chuyện…');
+    const plan=await aiAsk(base+'\n\n=== BƯỚC 1: CHƯA VIẾT JSON ===\nBạn là nhà sản xuất kiêm biên kịch. Từ ý tưởng và đúng tài nguyên ở trên, viết đề cương ngắn: logline, vai, mâu thuẫn, hook, cú ngoặt có gài trước, thông điệp, rồi từng cảnh (địa điểm, mục đích, nhịp cảm xúc, lời thoại chính).');
+    aiMsg('🎥 2/3 Đạo diễn đang quyết định máy quay, diễn xuất, thông số…');
+    let json=await aiAsk(base+'\n\n=== ĐỀ CƯƠNG ĐÃ DUYỆT ===\n'+plan+'\n\n=== BƯỚC 2 ===\nBạn là đạo diễn phim kiêm đạo diễn hình ảnh, toàn quyền sáng tạo. Với từng cảnh, tự chọn góc và cỡ máy, chuyển động máy, hành động, cử chỉ, biểu cảm, hiệu ứng, âm thanh, nền, thời lượng và mọi thông số có trong cấu trúc, mỗi lựa chọn phục vụ cảm xúc của lời thoại. Tuân thủ đúng luật và cấu trúc ở trên, chỉ dùng tài nguyên có thật. Chỉ trả về JSON.');
+    let best=null,bestN=1e9;
+    for(let i=0;i<3;i++){
+      let probs,ok=false;
+      try{const d=await aiBuild(json,true);if(!d.res.scenes.length)throw new Error('Không có cảnh nào');probs=[...d.res.warnings,...d.notes];ok=true}
+      catch(e){probs=['LỖI: '+e.message]}
+      if(ok&&probs.length<=bestN){best=json;bestN=probs.length}
+      if(i===2||(i&&ok&&!probs.length))break;
+      aiMsg('🔍 3/3 Đang tự kiểm lỗi, lượt '+(i+1)+(probs.length?' ('+probs.length+' vấn đề)':'')+'…');
+      try{json=await aiAsk(base+'\n\n=== BẢN JSON HIỆN TẠI ===\n'+json+'\n\n=== KIỂM DUYỆT ===\nLỗi máy phát hiện:\n'+(probs.join('\n')||'(không có)')+'\nSửa hết lỗi. Rà thêm: id/tên không có trong tài nguyên, thời lượng không đủ đọc thoại, mốc thời gian chồng nhau, nhân vật đứng im vô cớ, máy không hướng người đang nói, truyện khó hiểu. Trả về TOÀN BỘ JSON đã sửa, không giải thích.')}
+      catch(e){if(best)break;throw e}
+    }
+    if(!best)throw new Error('AI chưa tạo được JSON chạy được sau 3 lượt, hãy thử lại.');
+    AI.brief=old.brief;AI.json=best;
+    const ta=document.querySelector('[data-ai="json"]');if(ta)ta.value=best;
+    await aiBuild(best)
+  }finally{Object.assign(AI,old)}
+}
+/* Prompt đạo diễn cho chatbot bất kỳ (không cần API key, ý tưởng có thể để trống) */
+async function aiDirPrompt(act){
+  const old={brief:AI.brief,mode:AI.mode,shots:AI.shots};
+  try{
+    if(AI.kind!=='tale'&&AI.kind!=='lang'){AI.mode='film';AI.shots=[]}
+    if(!AI.brief.trim())AI.brief='(Người dùng không đưa ý tưởng: tự nghĩ một câu chuyện mới, hấp dẫn, hợp nhất với tài nguyên đang có.)';
+    if(AI.kind!=='lang'){const tg=SKIT.findMentions(AI.brief,aiCat());await aiExprLoad(tg.length?tg:null)}
+    const p=aiPromptText()+'\n\n=== CHẾ ĐỘ TỰ LÀM PHIM ===\nBạn là nhà sản xuất, biên kịch, đạo diễn và đạo diễn hình ảnh, toàn quyền sáng tạo. Tự làm lần lượt trong đầu: (1) dựng đề cương: hook, mâu thuẫn, cú ngoặt có gài trước, thông điệp; (2) với từng cảnh, chọn góc và cỡ máy, chuyển động máy, hành động, cử chỉ, biểu cảm, hiệu ứng, âm thanh, nền, thời lượng và mọi thông số; (3) tự kiểm: id/tên phải có trong tài nguyên, đủ giây đọc thoại, mốc thời gian không chồng nhau, truyện dễ hiểu, rồi sửa hết lỗi. Tuân thủ đúng luật và cấu trúc ở trên. Chỉ trả về JSON hoàn chỉnh.';
+    if(act==='aidircopy'){await navigator.clipboard.writeText(p);return aiMsg('✓ Đã sao chép prompt đạo diễn ('+p.length+' ký tự).')}
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([p],{type:'text/plain;charset=utf-8'}));a.download='prompt-dao-dien.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+  }catch(e){aiMsg('Lỗi: '+e.message)}finally{Object.assign(AI,old)}
+}
+async function aiBuild(text,dry){
  const raw=SKIT.extractJSON(text);
  if(AI.kind==='lang')for(const id of Object.values(aiSfxIds())){const m=media.find(x=>x.id===id);if(m&&!m.dur&&murl[m.id])m.dur=await probe('aud',murl[m.id])}   /* biết độ dài tiếng hiệu ứng thư viện trước khi xếp lên timeline */
  if(AI.kind==='lang'){const cs=LKIT.pickCast(aiCat(),aiLearn());await aiExprLoad([cs.host,cs.partner].filter(Boolean))}
@@ -1406,6 +1462,7 @@ async function aiBuild(text){
   if(AI.kind!=='lang')aiApplyShots(res.scenes,AI.shots||[]);
   
   if(AI.kind!=='lang')aiApplyAngles(res.scenes);
+  if(dry)return {res,notes:gen.notes};
   if(AI.replace&&!confirm('Thay toàn bộ '+P.scenes.length+' cảnh hiện có bằng '+res.scenes.length+' cảnh mới? (Có thể hoàn tác bằng Ctrl+Z)'))return aiMsg('Đã huỷ.');
  pause();const first=AI.replace?0:P.scenes.length;if(AI.replace)P.scenes=[];P.scenes.push(...res.scenes);Object.assign(P.genClips||(P.genClips={}),gen.defs);
  if(AI.replace){const used=new Set(P.scenes.flatMap(x=>(x.chars||[]).flatMap(c=>(c.clips||[]).map(k=>k.clip))));for(const id in P.genClips)if(id.startsWith('gen-')&&!used.has(id))delete P.genClips[id]}
@@ -1485,7 +1542,9 @@ async function aiLoadFiles(files){
 async function aiAct(act){
  if(AI.busy)return;
  try{
-  if(act==='aiapply')return await aiBuild(AI.json);
+  if(act==='aiauto')return await aiAuto();
+   if(act==='aidircopy'||act==='aidirtxt')return await aiDirPrompt(act);
+   if(act==='aiapply')return await aiBuild(AI.json);
    
    if(act==='aifile'){$('aiFile').click();return}
  if(act==='aibriefpick'){$('aiBriefFile').click();return}
