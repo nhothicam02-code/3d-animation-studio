@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-23T11:10:33.286Z",
+ "updatedAt": "2026-12-23T11:13:20.056Z",
  "skins": [
   {
    "id": "skin-mx1cstzikjr",
@@ -1511,244 +1511,604 @@
      "id": "ex-mxyur9e5enq",
      "name": "Tinh nghịch 2",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxyur9e5enq-mxyur9e5.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyur9e5enq-mxyur9e5.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyur9e5enq-mxyur9e5.thumb.webp",
+     "mouth": {
+      "x": 0.46,
+      "y": 0.6454,
+      "w": 0.1569,
+      "h": 0.1093,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxyure4fk2r",
      "name": "Tự mãn 2",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxyure4fk2r-mxyure4f.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyure4fk2r-mxyure4f.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyure4fk2r-mxyure4f.thumb.webp",
+     "mouth": {
+      "x": 0.4461,
+      "y": 0.6231,
+      "w": 0.1753,
+      "h": 0.0742,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxyuriyatvm",
      "name": "Xấu hổ 2",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxyuriyatvm-mxyuriya.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuriyatvm-mxyuriya.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuriyatvm-mxyuriya.thumb.webp",
+     "mouth": {
+      "x": 0.426,
+      "y": 0.653,
+      "w": 0.1699,
+      "h": 0.0577,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxyurntokns",
      "name": "Cười gian 2",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxyurntokns-mxyurnto.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyurntokns-mxyurnto.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyurntokns-mxyurnto.thumb.webp",
+     "mouth": {
+      "x": 0.3985,
+      "y": 0.6084,
+      "w": 0.2375,
+      "h": 0.1188,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxyuuclwn4q",
      "name": "Buồn bã",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxyuuclwn4q-mxyuuclw.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuuclwn4q-mxyuuclw.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuuclwn4q-mxyuuclw.thumb.webp",
+     "mouth": {
+      "x": 0.4411,
+      "y": 0.6451,
+      "w": 0.1136,
+      "h": 0.0715,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxyuuh86yv9",
      "name": "Tủi thân 2",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxyuuh86yv9-mxyuuh86.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuuh86yv9-mxyuuh86.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuuh86yv9-mxyuuh86.thumb.webp",
+     "mouth": {
+      "x": 0.4321,
+      "y": 0.6343,
+      "w": 0.1428,
+      "h": 0.0816,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxyuumc082o",
      "name": "Thất vọng",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxyuumc082o-mxyuumc0.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuumc082o-mxyuumc0.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuumc082o-mxyuumc0.thumb.webp",
+     "mouth": {
+      "x": 0.4281,
+      "y": 0.6505,
+      "w": 0.1591,
+      "h": 0.0672,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxyuuqpq6yw",
      "name": "Khóc",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxyuuqpq6yw-mxyuuqpq.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuuqpq6yw-mxyuuqpq.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuuqpq6yw-mxyuuqpq.thumb.webp",
+     "mouth": {
+      "x": 0.4278,
+      "y": 0.6393,
+      "w": 0.1626,
+      "h": 0.0885,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxyuuvpoqx5",
      "name": "Khóc nức nở",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxyuuvpoqx5-mxyuuvpo.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuuvpoqx5-mxyuuvpo.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuuvpoqx5-mxyuuvpo.thumb.webp",
+     "mouth": {
+      "x": 0.393,
+      "y": 0.5788,
+      "w": 0.2176,
+      "h": 0.1603,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxyuv0njdne",
      "name": "Lo lắng",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxyuv0njdne-mxyuv0nj.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuv0njdne-mxyuv0nj.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuv0njdne-mxyuv0nj.thumb.webp",
+     "mouth": {
+      "x": 0.4238,
+      "y": 0.6549,
+      "w": 0.18,
+      "h": 0.0706,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxyuv5yrefu",
      "name": "Sợ hãi",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxyuv5yrefu-mxyuv5yr.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuv5yrefu-mxyuv5yr.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuv5yrefu-mxyuv5yr.thumb.webp",
+     "mouth": {
+      "x": 0.4187,
+      "y": 0.6322,
+      "w": 0.1731,
+      "h": 0.0666,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxyuvaq744h",
      "name": "Hoảng loạn",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxyuvaq744h-mxyuvaq7.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuvaq744h-mxyuvaq7.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuvaq744h-mxyuvaq7.thumb.webp",
+     "mouth": {
+      "x": 0.3711,
+      "y": 0.5973,
+      "w": 0.2591,
+      "h": 0.1764,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxyuvflheqj",
      "name": "Tuyệt vọng",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxyuvflheqj-mxyuvflh.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuvflheqj-mxyuvflh.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuvflheqj-mxyuvflh.thumb.webp",
+     "mouth": {
+      "x": 0.4441,
+      "y": 0.624,
+      "w": 0.1328,
+      "h": 0.0882,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxyuxp4d0by",
      "name": "Giận dữ",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxyuxp4d0by-mxyuxp4d.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuxp4d0by-mxyuxp4d.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuxp4d0by-mxyuxp4d.thumb.webp",
+     "mouth": {
+      "x": 0.4539,
+      "y": 0.6522,
+      "w": 0.1055,
+      "h": 0.0672,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxyuxtvn044",
      "name": "Nổi điên",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxyuxtvn044-mxyuxtvn.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuxtvn044-mxyuxtvn.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuxtvn044-mxyuxtvn.thumb.webp",
+     "mouth": {
+      "x": 0.3863,
+      "y": 0.602,
+      "w": 0.2306,
+      "h": 0.1655,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxyuxylncmm",
      "name": "Cau có",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxyuxylncmm-mxyuxyln.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuxylncmm-mxyuxyln.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuxylncmm-mxyuxyln.thumb.webp",
+     "mouth": {
+      "x": 0.4615,
+      "y": 0.6161,
+      "w": 0.1101,
+      "h": 0.0675,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxyuy3dokfk",
      "name": "Khó chịu",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxyuy3dokfk-mxyuy3do.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuy3dokfk-mxyuy3do.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuy3dokfk-mxyuy3do.thumb.webp",
+     "mouth": {
+      "x": 0.4682,
+      "y": 0.6346,
+      "w": 0.1224,
+      "h": 0.0586,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxyuy88q9kb",
      "name": "Chán ghét",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxyuy88q9kb-mxyuy88q.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuy88q9kb-mxyuy88q.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuy88q9kb-mxyuy88q.thumb.webp",
+     "mouth": {
+      "x": 0.4129,
+      "y": 0.6162,
+      "w": 0.2174,
+      "h": 0.104,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxyuyddzr6v",
      "name": "Khinh thường",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxyuyddzr6v-mxyuyddz.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuyddzr6v-mxyuyddz.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuyddzr6v-mxyuyddz.thumb.webp",
+     "mouth": {
+      "x": 0.4495,
+      "y": 0.6451,
+      "w": 0.1818,
+      "h": 0.0816,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxyuyhuu4ef",
      "name": "Nghi ngờ",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxyuyhuu4ef-mxyuyhuu.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuyhuu4ef-mxyuyhuu.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuyhuu4ef-mxyuyhuu.thumb.webp",
+     "mouth": {
+      "x": 0.4558,
+      "y": 0.6234,
+      "w": 0.1548,
+      "h": 0.0772,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxyuymt26jn",
      "name": "Ghen tị",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxyuymt26jn-mxyuymt2.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuymt26jn-mxyuymt2.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuymt26jn-mxyuymt2.thumb.webp",
+     "mouth": {
+      "x": 0.4576,
+      "y": 0.6297,
+      "w": 0.1402,
+      "h": 0.0644,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxyuys01qa7",
      "name": "Nham hiểm",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxyuys01qa7-mxyuys01.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuys01qa7-mxyuys01.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuys01qa7-mxyuys01.thumb.webp",
+     "mouth": {
+      "x": 0.3793,
+      "y": 0.592,
+      "w": 0.292,
+      "h": 0.1211,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxyuzh2ng3z",
      "name": "Ngạc nhiên",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxyuzh2ng3z-mxyuzh2n.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuzh2ng3z-mxyuzh2n.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuzh2ng3z-mxyuzh2n.thumb.webp",
+     "mouth": {
+      "x": 0.4607,
+      "y": 0.651,
+      "w": 0.1162,
+      "h": 0.0635,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxyuzlpfk9q",
      "name": "Bối rối",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxyuzlpfk9q-mxyuzlpf.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuzlpfk9q-mxyuzlpf.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuzlpfk9q-mxyuzlpf.thumb.webp",
+     "mouth": {
+      "x": 0.4269,
+      "y": 0.6529,
+      "w": 0.1746,
+      "h": 0.068,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxyuzq8p3fb",
      "name": "Ngơ ngác",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxyuzq8p3fb-mxyuzq8p.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuzq8p3fb-mxyuzq8p.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuzq8p3fb-mxyuzq8p.thumb.webp",
+     "mouth": {
+      "x": 0.4646,
+      "y": 0.6471,
+      "w": 0.099,
+      "h": 0.0566,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxyuzuxhvrh",
      "name": "Suy nghĩ",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxyuzuxhvrh-mxyuzuxh.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuzuxhvrh-mxyuzuxh.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuzuxhvrh-mxyuzuxh.thumb.webp",
+     "mouth": {
+      "x": 0.4742,
+      "y": 0.6458,
+      "w": 0.123,
+      "h": 0.0569,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxyuzzj1ajz",
      "name": "Nghi hoặc",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxyuzzj1ajz-mxyuzzj1.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuzzj1ajz-mxyuzzj1.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyuzzj1ajz-mxyuzzj1.thumb.webp",
+     "mouth": {
+      "x": 0.4661,
+      "y": 0.6562,
+      "w": 0.1511,
+      "h": 0.052,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxyv044k732",
      "name": "Buồn ngủ",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxyv044k732-mxyv044k.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyv044k732-mxyv044k.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyv044k732-mxyv044k.thumb.webp",
+     "mouth": {
+      "x": 0.4479,
+      "y": 0.6381,
+      "w": 0.1598,
+      "h": 0.1315,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxyv08ertc5",
      "name": "Mệt mỏi",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxyv08ertc5-mxyv08er.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyv08ertc5-mxyv08er.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyv08ertc5-mxyv08er.thumb.webp",
+     "mouth": {
+      "x": 0.4321,
+      "y": 0.6466,
+      "w": 0.16,
+      "h": 0.0954,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxyv0dacc6p",
      "name": "Nhắm mắt thư giãn",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxyv0dacc6p-mxyv0dac.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyv0dacc6p-mxyv0dac.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyv0dacc6p-mxyv0dac.thumb.webp",
+     "mouth": {
+      "x": 0.4372,
+      "y": 0.6461,
+      "w": 0.1677,
+      "h": 0.059,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxyv0icq9hp",
      "name": "Lạnh lùng",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxyv0icq9hp-mxyv0icq.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyv0icq9hp-mxyv0icq.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxyv0icq9hp-mxyv0icq.thumb.webp",
+     "mouth": {
+      "x": 0.4364,
+      "y": 0.6725,
+      "w": 0.1369,
+      "h": 0.0626,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxywc3d6ygi",
      "name": "Bình thường",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxywc3d6ygi-mxywc3d6.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxywc3d6ygi-mxywc3d6.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxywc3d6ygi-mxywc3d6.thumb.webp",
+     "mouth": {
+      "x": 0.4468,
+      "y": 0.6688,
+      "w": 0.1243,
+      "h": 0.0438,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxywc8ea3xc",
      "name": "Mỉm cười",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxywc8ea3xc-mxywc8ea.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxywc8ea3xc-mxywc8ea.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxywc8ea3xc-mxywc8ea.thumb.webp",
+     "mouth": {
+      "x": 0.4336,
+      "y": 0.6491,
+      "w": 0.1836,
+      "h": 0.0623,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxywcctwaou",
      "name": "Cười lớn",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxywcctwaou-mxywcctw.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxywcctwaou-mxywcctw.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxywcctwaou-mxywcctw.thumb.webp",
+     "mouth": {
+      "x": 0.4157,
+      "y": 0.6089,
+      "w": 0.19,
+      "h": 0.1421,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxywchdls1m",
      "name": "Cười nhắm mắt",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxywchdls1m-mxywchdl.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxywchdls1m-mxywchdl.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxywchdls1m-mxywchdl.thumb.webp",
+     "mouth": {
+      "x": 0.4043,
+      "y": 0.6093,
+      "w": 0.2109,
+      "h": 0.1431,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxywclzulvi",
      "name": "Vui phấn khích",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxywclzulvi-mxywclzu.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxywclzulvi-mxywclzu.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxywclzulvi-mxywclzu.thumb.webp",
+     "mouth": {
+      "x": 0.4148,
+      "y": 0.6207,
+      "w": 0.1879,
+      "h": 0.1378,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxywcqtfq0v",
      "name": "Tinh nghịch",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxywcqtfq0v-mxywcqtf.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxywcqtfq0v-mxywcqtf.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxywcqtfq0v-mxywcqtf.thumb.webp",
+     "mouth": {
+      "x": 0.4582,
+      "y": 0.6408,
+      "w": 0.1658,
+      "h": 0.0985,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxywcv4veac",
      "name": "Tự mãn",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxywcv4veac-mxywcv4v.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxywcv4veac-mxywcv4v.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxywcv4veac-mxywcv4v.thumb.webp",
+     "mouth": {
+      "x": 0.4357,
+      "y": 0.6136,
+      "w": 0.176,
+      "h": 0.0841,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxywd07bolw",
      "name": "Xấu hổ",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxywd07bolw-mxywd07b.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxywd07bolw-mxywd07b.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxywd07bolw-mxywd07b.thumb.webp",
+     "mouth": {
+      "x": 0.431,
+      "y": 0.6272,
+      "w": 0.144,
+      "h": 0.089,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     },
     {
      "id": "ex-mxywd5b4ca6",
      "name": "Cười gian",
      "file": "library/skins/skin-mxe4cujz4ia/ex-mxywd5b4ca6-mxywd5b4.png",
-     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxywd5b4ca6-mxywd5b4.thumb.webp"
+     "thumb": "library/skins/skin-mxe4cujz4ia/ex-mxywd5b4ca6-mxywd5b4.thumb.webp",
+     "mouth": {
+      "x": 0.3978,
+      "y": 0.5995,
+      "w": 0.2299,
+      "h": 0.1342,
+      "a": 0.4,
+      "min": 0.06,
+      "f": 0.18
+     }
     }
    ],
-   "updatedAt": "2026-12-22T16:16:22.113Z",
+   "updatedAt": "2026-12-23T11:13:20.056Z",
    "baseThumb": "library/skins/skin-mxe4cujz4ia/base-mxy86h2g.thumb.webp"
   },
   {
