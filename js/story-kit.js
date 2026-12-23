@@ -54,11 +54,11 @@ export function storyAngleParams(angle, x = 0) {
     side:      { ...far(52), pit: 0, hgt: 0, rol: 0 },
     high:      { yaw: 0, pit: 26, hgt: .1, rol: 0 },
     highSide:  { ...near(32), pit: 22, hgt: .1, rol: 0 },
-    highDutch: { ...far(18), pit: 20, hgt: .1, rol: sgnL * -7 },
+    highDutch: { ...far(18), pit: 20, hgt: .1, rol: 0 },
     low:       { yaw: 0, pit: -14, hgt: -.25, rol: 0 },
     lowSide:   { ...far(30), pit: -12, hgt: -.2, rol: 0 },
-    dutchL:    { ...near(16), pit: 0, hgt: 0, rol: -10 },
-    dutchR:    { ...near(16), pit: 0, hgt: 0, rol: 10 },
+    dutchL:    { ...near(16), pit: 0, hgt: 0, rol: 0 },
+    dutchR:    { ...near(16), pit: 0, hgt: 0, rol: 0 },
   };
   return T[angle] || camAngle({ angle });   // tên cũ (frontL / frontR / ...) vẫn chạy qua camAngle
 }
@@ -654,9 +654,9 @@ export function stageActs(s, evs, uid, walk = null, kids = new Set(), still = ne
       /* lần đầu vật xuất hiện trong cảnh mà AI chỉ ghi "cầm" → giơ lên cho người xem thấy rõ */
       if (!shown.has(it) && it.holder === c && (vb === 'cầm' || vb === 'đưa') && !o) { shown.add(it); t += showOff(c, it, t, 1.5, POSE.gio, -7); }
     }
-    const act = ACTS.includes(ev.act) ? ev.act : (ev.prop || ev.clip ? '' : autoAct(ev.emo, ev.peak));
+    const act = ACTS.includes(ev.act) && !['nhảy', 'giật mình', 'giậm chân', 'lắc người', 'cúi'].includes(ev.act) ? ev.act : '';   // không nhún / nhảy / nghiêng, không tự thêm hành động
     if (act) t += Math.max(1.5, DO[act](c, t, o) || 0);
-    else if (!ev.prop) body(c, ev, t);
+    
     free.set(c, t);
   }
   const end = Math.max(s.duration, ...[...free.values()]);
@@ -831,7 +831,7 @@ export function normalize(raw, cat, ctx = {}) {
         const ex = pickExpr(l.c.m.exprs, l.emo, l.expr);
         if (ex) exprEv.push({ ch, expr: ex.id, start: t, dur: dur + TIMING.gap * .6 });
         else if ((l.emo || l.expr) && !(l.c.m.exprs || []).length) noEx.add(l.c.m.name);
-        if (!l.clip && !still.has(ch)) {   // AI không chọn → tự lấy tư thế theo cảm xúc, không lặp liền
+        if (ctx.autoGesture && !l.clip && !still.has(ch)) {   // tắt: không tự thêm clip cử chỉ khi nói   // AI không chọn → tự lấy tư thế theo cảm xúc, không lặp liền
           const opts = talkClips(cat.anims, l.emo), n = used.get(ch) || 0;
           if (opts.length) { const an = opts[n % opts.length]; used.set(ch, n + 1); (gest.get(ch.id) || gest.set(ch.id, []).get(ch.id)).push({ an, start: t, dur: Math.max(.5, Math.min(num(an.dur ?? an.duration, dur), dur)), auto: true }); }
         }
