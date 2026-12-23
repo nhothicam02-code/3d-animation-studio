@@ -300,10 +300,15 @@ const PEAK_RULE = `7) CAO TRÀO & CÚ NGOẶT — khoảnh khắc mạnh nhất 
   • DƯ CHẤN: cận phản ứng của người nghe (biểu cảm khác hẳn lúc trước), 1 câu nhắc lại chi tiết đã gài để nối nghĩa, rồi "pull" chậm, góc "high".
   Góc và hiệu ứng mạnh chỉ để dành cho đoạn này thì mới có sức nặng.`;
 
+/* Chế độ đạo diễn toàn quyền: thay các luật bó máy quay / động tác / nền */
+const FREE_CAMERA = `4) CAMERA — bạn là đạo diễn hình ảnh, toàn quyền chọn "shot", "angle" (hoặc yaw / pitch / height / tilt), "move", "amount", "shake", "fov" và nhịp cắt. Mỗi lựa chọn phải phục vụ cảm xúc và giúp người xem hiểu chuyện: biết ai đang nói, đang ở đâu; không rung lắc hay cắt liên tục gây chóng mặt. Camera nhắm vào "target" nên không cần tọa độ.
+`;
+const freeStage = t => t.replace(/ +• CHỌN CLIP:.*[\r\n]+/, '   • ĐỘNG TÁC: dùng clip có sẵn khi khớp; thiếu thì tự thiết kế trong "customActions" (xem hướng dẫn xương ở cuối).\n').replace(/ +• THIẾU CLIP (TƯ THẾ|CẢM XÚC).*[\r\n]+/g, '');
+
 /** Prompt gửi cho AI (dán vào Claude / ChatGPT, hoặc gửi qua API).
  *  mode 'film' → kịch bản PHIM HOÀN CHỈNH (hook, mâu thuẫn, xung đột, hài, kết bất ngờ, thông điệp); mặc định 'scenes'.
  *  Tài nguyên (nhân vật, biểu cảm, clip, hiệu ứng, nền, âm thanh) chỉ lấy từ thư viện trong `cat`. */
-export function buildPrompt(brief, cat, { scenes = 3, total = 0, lang = 'vi', maxAnims = 250, maxAudio = 60, maxBgs = 120, animFilter = '', mode = 'scenes', genre = '', humor = 3, theme = '', sfx = true, shots = [] } = {}) {
+export function buildPrompt(brief, cat, { scenes = 3, total = 0, lang = 'vi', maxAnims = 250, maxAudio = 60, maxBgs = 120, animFilter = '', mode = 'scenes', genre = '', humor = 3, theme = '', sfx = true, shots = [], free = false } = {}) {
   const L = (arr, f) => arr.length ? arr.map(f).join('\n') : '(trống)';
   const filtered = filterClips(cat.anims, animFilter), anims = filtered.slice(0, maxAnims), audio = [...cat.audio].sort((p, q) => String(q.id).startsWith('stk-') - String(p.id).startsWith('stk-')).slice(0, maxAudio), bgs = [...(cat.bgs || [])].sort((p, q) => (q.kind === 'pano') - (p.kind === 'pano')).slice(0, maxBgs);
   /* Có thẻ @nhân vật → chỉ đưa những nhân vật đó cho AI (prompt ngắn hơn, AI không chọn lung tung). Không có thẻ → đưa cả thư viện. */
@@ -325,15 +330,15 @@ ${String(brief).trim()}
 
 LUẬT CHUNG:
 ${first}
-- CHỈ DÙNG TÀI NGUYÊN CÓ TRONG CÁC DANH SÁCH Ở CUỐI (nhân vật, biểu cảm, clip, hiệu ứng, nền, âm thanh), đúng id hoặc đúng tên. Không bịa, không tự tạo hành động / clip / biểu cảm mới. Không có mục phù hợp thì bỏ mục đó, đừng đặt tên khác.${tagged.length ? '\n- Chỉ dùng nhân vật được gắn thẻ @ trong ý tưởng, không thêm nhân vật khác.' : ''}
+${free ? '- Nhân vật, biểu cảm, hiệu ứng, âm thanh lấy đúng id / tên trong DANH SÁCH Ở CUỐI. Được tự tạo hành động mới trong "customActions". ' : '- CHỈ DÙNG TÀI NGUYÊN CÓ TRONG CÁC DANH SÁCH Ở CUỐI (nhân vật, biểu cảm, clip, hiệu ứng, nền, âm thanh), đúng id hoặc đúng tên. Không bịa, không tự tạo hành động / clip / biểu cảm mới. '}Không có mục phù hợp thì bỏ mục đó, đừng đặt tên khác.${tagged.length ? '\n- Chỉ dùng nhân vật được gắn thẻ @ trong ý tưởng, không thêm nhân vật khác.' : ''}
 - TÊN LÀ MANH MỐI DUY NHẤT: bạn không nhìn thấy nhân vật, nền, clip hay hiệu ứng, nên hãy SUY LUẬN nội dung từng mục từ chính TÊN của nó. Tên có thể viết dính liền hoặc không dấu (vd "lophocbanngayngapnanganime" = lớp học ban ngày ngập nắng, anime; "phongngumauhong" = phòng ngủ màu hồng) — tách từ để hiểu, rồi chọn mục khớp nhất với bối cảnh, thời điểm, không khí.
 - "ref" là nhãn ngắn do bạn đặt (A, B, C…) nối nhân vật với hành động, camera, thoại, biểu cảm trong CÙNG một cảnh.
 - Thời gian (start, dur) tính bằng giây, bắt đầu từ 0 trong từng cảnh.
 
-${ADAPT_RULE + DIALOGUE_STYLE + (film ? STORY_LOGIC : '') + CAST_RULE}${STAGE_RULE}${CAMERA_RULE}${hasEx ? EXPR_RULE + '\n' : ''}${WORLD_RULE(lang)}${sfx ? SOUND_RULE : ''}${shots.length && shots.length < 3 ? '\n   • CỠ CẢNH NGƯỜI DÙNG CHỌN (ưu tiên hơn mọi luật trên): "shot" CHỈ được là ' + shots.join(' hoặc ') + '.' : ''}
+${ADAPT_RULE + DIALOGUE_STYLE + (film ? STORY_LOGIC : '') + CAST_RULE}${free ? freeStage(STAGE_RULE) : STAGE_RULE}${free ? FREE_CAMERA : CAMERA_RULE}${hasEx ? EXPR_RULE + '\n' : ''}${free ? WORLD_RULE(lang).replace(/ +• NỀN:.*[\r\n]+/, '') : WORLD_RULE(lang)}${sfx ? SOUND_RULE : ''}${shots.length && shots.length < 3 ? '\n   • CỠ CẢNH NGƯỜI DÙNG CHỌN (ưu tiên hơn mọi luật trên): "shot" CHỈ được là ' + shots.join(' hoặc ') + '.' : ''}
 ${PEAK_RULE}
 
-TỰ KIỂM TRA TRƯỚC KHI TRẢ LỜI: (1) mọi sự kiện của Ý TƯỞNG đều đã có trong phim? (2) mỗi cảnh có thoại / lời kể, không có cảnh câm lia máy? (3) camera đúng người nói, đầu cảnh / đổi địa điểm có khối wide, đoạn thoại dài có cắt close và khung phản ứng? (4) cao trào đủ 4 nhịp? (5) mọi id đều lấy đúng từ DANH SÁCH? Thiếu mục nào thì sửa rồi mới trả.
+TỰ KIỂM TRA TRƯỚC KHI TRẢ LỜI: (1) mọi sự kiện của Ý TƯỞNG đều đã có trong phim? (2) mỗi cảnh có thoại / lời kể, không có cảnh câm lia máy? ${free ? '(3) mỗi cú máy có lý do kể chuyện?' : '(3) camera đúng người nói, đầu cảnh / đổi địa điểm có khối wide, đoạn thoại dài có cắt close và khung phản ứng?'} (4) cao trào đủ 4 nhịp? (5) mọi id đều lấy đúng từ DANH SÁCH? Thiếu mục nào thì sửa rồi mới trả.
 Chỉ trả về MỘT khối JSON hợp lệ theo mẫu, không giải thích thêm.
 
 MẪU JSON:
