@@ -602,6 +602,7 @@ function stageTools(c, K) {
     };
     const left = { x: 38, maxW: 1400 };
   const hookScene = () => {
+    if (K.noFrame) return;   // đang dựng một khối của mẫu 7
     /* 0 · Hook ~30 giây đầu: câu gây tò mò (gõ chữ, ở phía trên) → vài câu hay nhất (nảy / mờ / bay lên) → mời xem tiếp */
     if (c.hook && c.hook.picks.length) {
       const { b, ch, st } = hostStage('Hook', X.open), HK = 30, n = c.hook.picks.length;
@@ -630,6 +631,7 @@ function stageTools(c, K) {
     }
   };
   const introScenes = () => {
+    if (K.noFrame) return;   // đang dựng một khối của mẫu 7
     /* 1 · Mở đầu */
     {
       const { b, ch, st } = hostStage('Mở đầu', X.open), g = c.intro.greet;
@@ -694,6 +696,7 @@ function stageTools(c, K) {
     };
     const headScene = (big, small) => { const { b, ch, st } = hostStage(big, X.host); heading(b, big, small); b.cam(ch, st.cam); b.expr(ch, H, MAU1_EXPR.hostTitle, 0, b.end + .6); K.loopClips(b, ch, clips.nod || idle, null); scenes.push(b.finish(.7)); };
   const outroScene = () => {
+    if (K.noFrame) return;   // đang dựng một khối của mẫu 7
     /* 6 · Kết thúc */
     {
       const { b, ch, st } = hostStage('Kết thúc', X.host), t = b.say(ch, ui.thanks + ' ' + ui.see, 'I', .5), by = c.outro.bye; let e = t.end;
@@ -984,7 +987,7 @@ QUY TẮC NỘI DUNG:
     if (M2) { const g0 = c.parts.map(p => ({ lines: p.dialogue })).filter(g => g.lines.length); if (g0.length) { headScene(U2.listen[0], U2.listen[1]); scenes.push(dialogScene(U2.listen[0], g0, true)); } }
     /* 3 · Từng phần */
     c.parts.forEach((p, pi) => {
-      const n = pi + 1;
+      const n = pi + 1 + (K.partBase || 0);
       { // tiêu đề phần
         const { b, ch, st } = hostStage(ui.part(n) + ': ' + (p.title || '…'), X.host);
         if (p.tl && p.tl.t) {   // tiêu đề bằng ngôn ngữ học: hiện chữ gốc (+ phiên âm) + nghĩa bên dưới, và đọc luôn
@@ -1067,7 +1070,7 @@ QUY TẮC NỘI DUNG:
     }
     if (ord === 1) extraScene();
     /* 4 · Ôn tập */
-    { // tiêu đề
+    if (c.review.vocab.length || c.review.phrases.length) { // tiêu đề
       const { b, ch, st } = hostStage(ui.review, X.host);
       heading(b, ui.review, ui.reviewSub); b.cam(ch, st.cam); b.expr(ch, H, MAU1_EXPR.hostTitle, 0, b.end + .6); K.loopClips(b, ch, clips.nod || idle, null);
       scenes.push(b.finish(.7));
@@ -1609,6 +1612,117 @@ TEMPLATES.mau6 = {
   },
 };
 
+/* ---------- MẪU 7 — Hoà trộn: mỗi lần bốc ngẫu nhiên các khối của mẫu 1–6 rồi xáo thứ tự ---------- */
+const rand = n => Math.floor(Math.random() * n);
+const shuffle = a => { const x = [...a]; for (let i = x.length - 1; i > 0; i--) { const j = rand(i + 1); [x[i], x[j]] = [x[j], x[i]]; } return x; };
+const MIX_CORE = ['parts', 'errors', 'situations', 'scenes'];                  // khối dạy chính
+const MIX_SIDE = ['cards', 'listen', 'speak', 'extra', 'review'];             // khối luyện / điểm nhấn
+/* count = 0 → 3–5 khối (1–2 khối chính); có số → đúng số khối đó (2–9) */
+function mixPick(count) {
+  const n = count > 0 ? Math.max(2, Math.min(9, Math.round(count))) : 3 + rand(3);
+  const core = shuffle(MIX_CORE), side = shuffle(MIX_SIDE), nCore = Math.min(core.length, Math.max(n - side.length, 1 + rand(2)));
+  return shuffle([...core.slice(0, nCore), ...side.slice(0, n - nCore)]);
+}
+const MIX_SPEC = (L, I) => {
+  const l = L_SPEC(L, I), way = `{ "say": ${l}, "reply": ${l}, "use": "<dùng khi nào, ${I.name}>" }`, line = l.replace('{', '{ "s": "A", "mood": "",');
+  return {
+    parts: [`"parts": 2 PHẦN hội thoại cùng một câu chuyện. Mỗi phần: "title" (đối tượng L), "dialogue" 4 hoặc 6 câu luân phiên A rồi B, "notes" ĐÚNG 2 ghi chú. Mỗi ghi chú: "phrase" lấy từ hội thoại; "words" tách phrase thành 2–7 từ đúng thứ tự, ghép lại đủ cả câu; "blocks" 2–3 khối lời giảng, "say" gồm { "i": lời ${I.name} } và { "t": chữ ${L.name}, "rom" }, không viết chữ ${L.name} trong "i"; "point" ≤ 60 ký tự hoặc "".`,
+      `"parts": [ { "title": ${l}, "dialogue": [ ${l} ], "notes": [ { "phrase": ${l}, "words": [ ${l} ], "blocks": [ { "say": [ { "i": "…" }, { "t": "…", "rom": "" } ], "point": "" } ] } ] } ]`],
+    errors: [`"errors": 3 lỗi người nói ${I.name} hay mắc. "cue" = câu người dạy nói; "wrong" = câu đáp SAI đúng một chỗ ("tr" = ý muốn nói); "right" = câu đã sửa; "key" = chỗ sai → chỗ đúng (≤ 30 ký tự); "why" = lý do bằng ${I.name}, không chứa chữ ${L.name}.`,
+      `"errors": [ { "cue": ${l}, "wrong": ${l}, "right": ${l}, "key": "…", "why": "…" } ]`],
+    situations: [`"situations": 2 tình huống, mỗi tình huống có hai cách đáp "polite" và "casual" cùng ý khác sắc thái; "setup" ≤ 90 ký tự ${I.name}; "diff" = khác nhau chỗ nào; "best" = "polite" hoặc "casual"; "reason" = vì sao.`,
+      `"situations": [ { "setup": "…", "cue": ${l}, "polite": ${way}, "casual": ${way}, "diff": "…", "best": "polite", "reason": "…" } ]`],
+    scenes: [`"scenes": 3 cảnh truyện ngắn theo trình tự thời gian, mỗi cảnh một địa điểm. "s": "A" = nhân vật chính, "B" = người đối thoại; 6–10 câu mỗi cảnh, có một trở ngại nhỏ; "place", "who" bằng ${I.name}; "bg" = 2–3 từ khoá ảnh nền (Việt và Anh); "mood" = happy | surprised | sad | nod | "".`,
+      `"scenes": [ { "place": "…", "bg": ["…"], "who": "…", "lines": [ ${line} ] } ]`],
+    cards: [`"cards": 5–6 flashcard (từ / cụm ngắn, có "tr").`, `"cards": [ ${l} ]`],
+    listen: [`"listen": 3 câu nghe và chọn; "a" = câu được đọc, "wrong" = ĐÚNG 2 nghĩa sai gần giống bằng ${I.name}.`, `"listen": [ { "a": ${l}, "wrong": ["…", "…"] } ]`],
+    speak: [`"speak": 3 thử thách nói trong 5 giây; "q" = yêu cầu bằng ${I.name}, "a" = câu mẫu.`, `"speak": [ { "q": "…", "a": ${l} } ]`],
+    extra: [`"extra": MỘT điểm nhấn: "kind" = "pitfall" (a = hay nói sai, b = đúng) hoặc "nuance" (a = thân mật, b = lịch sự); "intro", "why" bằng ${I.name}.`,
+      `"extra": { "kind": "pitfall", "intro": "…", "a": ${l}, "b": ${l}, "why": "…" }`],
+    review: [`"review": "vocab" 6–9 từ, "phrases" 3–5 câu, "quiz" 3 câu ("q" bằng ${I.name}, "a" đối tượng L), chỉ dùng nội dung đã có trong bài.`,
+      `"review": { "vocab": [ ${l} ], "phrases": [ ${l} ], "quiz": [ { "q": "…", "a": ${l} } ] }`],
+  };
+};
+
+TEMPLATES.mau7 = {
+  ...X_BASE, id: 'mau7', mix: true, name: 'Mẫu 7 — Hoà trộn ngẫu nhiên (tổng hợp mẫu 1–6)',
+  desc: 'Mỗi lần tạo: bốc ngẫu nhiên vài khối (hội thoại + ghi chú · nghe thử / nói theo · sửa lỗi · phân nhánh · truyện · flashcard · nghe chọn · nói 5 giây · điểm nhấn · ôn tập) và xáo thứ tự. Muốn đổi khối thì tạo prompt mới; cùng JSON mà dựng lại thì thứ tự và kiểu hội thoại đổi.',
+  partsLabel: 'Số khối (0 = ngẫu nhiên 3–5)',
+  rules(learn, L, I) {
+    const V = learn.V || pickVariety(learn, ''), spec = MIX_SPEC(L, I);
+    learn.mixMods = mixPick(+learn.parts || 0);
+    return `CẤU TRÚC VIDEO (Studio tự dựng và tự xáo thứ tự — bạn CHỈ viết nội dung): hook → mở đầu → chủ đề → các khối dưới đây → kết.
+Video hôm nay CHỈ gồm các khối sau (viết đủ, không thêm khối khác). Mỗi khối phải hiểu được dù đứng trước hay sau khối khác, và cùng xoay quanh một chủ đề:
+${learn.mixMods.map(m => '- ' + spec[m][0]).join('\n')}
+- Không nói "như ở phần trước", "cuối bài" trong lời giảng vì thứ tự sẽ bị xáo. Không lặp lại cùng một câu ví dụ giữa các khối (trừ khối ôn tập).
+${baseRules(learn, L, I, V)}`;
+  },
+  check: L => `(1) đủ đúng các khối được yêu cầu? (2) mọi câu ${L.name} đúng và đúng trình độ? (3) các khối không lặp nội dung của nhau?`,
+  schema(learn, L, I) {
+    const spec = MIX_SPEC(L, I), mods = learn.mixMods || mixPick(+learn.parts || 0);
+    return baseSchema(L, I, mods.map(m => '  ' + spec[m][1]).join(',\n'));
+  },
+  clean(raw, K) {
+    const { c, line, done } = cleanBase(raw, K), r = { ...raw, must: [] }, has = k => arrOf(raw[k]).length > 0;
+    const run = (id, keys) => { const x = TEMPLATES[id].clean(r, K); keys.forEach(k => { c[k] = x[k]; }); };
+    c.parts = []; c.errors = []; c.situations = []; c.scenes = []; c.cards = []; c.listen = []; c.speak = []; c.extra = null;
+    if (has('errors')) run('mau3', ['errors']);
+    if (has('situations')) run('mau4', ['situations']);
+    if (has('scenes')) run('mau6', ['scenes']);
+    if (has('cards') || has('listen') || has('speak')) run('mau5', ['cards', 'listen', 'speak']);
+    const rv = raw.review || {}, lines = v => arrOf(v).map(line).filter(l => l.t);
+    c.review = { vocab: lines(rv.vocab), phrases: lines(rv.phrases), quiz: arrOf(rv.quiz).map(q => ({ q: S(q && q.q), a: line(q && q.a) })).filter(q => q.q && q.a.t) };
+    if (has('parts')) {
+      const n = K.W.length, x = TEMPLATES.mau1.clean(r, K);
+      c.parts = x.parts;
+      K.W.splice(n, K.W.length - n, ...K.W.slice(n).filter(w => !w.includes('“extra”')));
+    }
+    const ex = raw.extra;
+    if (ex) { const e = { kind: /nuance/.test(fold(ex.kind)) ? 'nuance' : 'pitfall', intro: S(ex.intro), a: line(ex.a), b: line(ex.b), why: S(ex.why) }; if (e.a.t && e.b.t) c.extra = e; }
+    if (![c.parts, c.errors, c.situations, c.scenes, c.cards, c.listen, c.speak, c.review.vocab, c.review.quiz].some(a => a.length) && !c.extra)
+      throw new Error('Nội dung mẫu 7 chưa có khối nào (parts / errors / situations / scenes / cards / listen / speak / extra / review).');
+    const said = [];
+    const walk = o => { if (!o || typeof o !== 'object') return; if (o.wrong && o.right) { walk(o.cue); walk(o.right); return; } if (typeof o.t === 'string') said.push(o); Object.values(o).forEach(walk); };
+    walk([c.parts.map(p => p.dialogue), c.errors, c.situations, c.scenes, c.cards, c.listen, c.speak]);
+    checkMust(raw, K, said);
+    done();
+    K.W.splice(0, K.W.length, ...new Set(K.W));
+    return c;
+  },
+  build(c, K) {
+    const T = stageTools(c, K), base = K.learn, seed = K.seed;
+    const none = { parts: [], errors: [], situations: [], scenes: [], cards: [], listen: [], speak: [], extra: null, review: { vocab: [], phrases: [], quiz: [] } };
+    const unit = (id, data, extra = {}) => ({ id, data: { ...c, ...none, ...data }, ...extra });
+    const core = [
+      ...c.parts.map(p => unit(Math.random() < .5 ? 'mau1' : 'mau2', { parts: [p] }, { part: true })),
+      ...(c.errors.length ? [unit('mau3', { errors: c.errors })] : []),
+      ...(c.situations.length ? [unit('mau4', { situations: c.situations })] : []),
+      ...(c.scenes.length ? [unit('mau6', { scenes: c.scenes })] : []),
+    ];
+    const side = [
+      ...['cards', 'listen', 'speak'].filter(k => c[k].length).map(k => unit('mau5', { [k]: c[k] })),
+      ...(c.extra ? [unit('mau1', { extra: c.extra })] : []),
+    ];
+    let list = shuffle([...core, ...side]);
+    const first = list.findIndex(u => core.includes(u));                 // luôn mở bằng một khối dạy chính
+    if (first > 0) list.unshift(...list.splice(first, 1));
+    const parts = core.filter(u => u.part); let pi = 0;                  // các phần hội thoại giữ đúng thứ tự câu chuyện
+    list = list.map(u => (u.part ? parts[pi++] : u));
+    if (c.review.vocab.length || c.review.phrases.length || c.review.quiz.length) list.push(unit('mau1', { review: c.review }));   // ôn tập để cuối
+    T.hookScene(); T.introScenes();
+    let partNo = 0;
+    for (const u of list) {
+      K.noFrame = true; K.partBase = u.part ? partNo++ : 0;
+      K.learn = { ...base, tpl: u.id, full: false };
+      K.seed = seed + rand(1000);
+      T.scenes.push(...TEMPLATES[u.id].build(u.data, K));
+    }
+    K.noFrame = false; K.partBase = 0; K.learn = base; K.seed = seed;
+    T.outroScene();
+    return T.scenes;
+  },
+};
+
 /* ================= 4 · PROMPT + CHUẨN HÓA ================= */
 /** learn = { lang, ilang, level, tpl, parts, host, partner, rom, tr, split } */
 export function buildPrompt(brief, learn = {}) {
@@ -1653,11 +1767,11 @@ export function normalize(raw, cat, ctx) {
   const T = TEMPLATES[learn.tpl] || TEMPLATES[DEFAULT_TEMPLATE], K = makeKit(ctx, cat, learn);
   if (learn.lang === learn.ilang) K.W.push('Ngôn ngữ học và ngôn ngữ hướng dẫn trùng nhau — phần “nghĩa” sẽ là diễn giải cùng ngôn ngữ.');
   const c = T.clean(raw, K);
-  K.seed = seedOf(learn, c.title);
+  K.seed = T.mix ? rand(1e6) : seedOf(learn, c.title);   // mẫu 7: mỗi lần dựng một kiểu
   K.ui = { ...K.ui, ...Object.fromEntries(['thanks', 'see', 'reviewSub', 'think'].map(k => [k, vary(K, k, K.ui[k])])) };
   K.theme = pickTheme(cat, learn, c, K.seed);   // bối cảnh xoay vòng theo chủ đề / số tập
   if (K.theme) { if (learn.amb === undefined) learn.amb = 'none'; }   // trong nhà: bỏ tiếng chim hót
   else if (!T.story) K.W.push('Thư viện chưa có NỀN nào tên chứa: lớp học / quán cà phê / văn phòng / cửa hàng / nhà bếp — video vẫn dùng sân nhà cũ (dễ bị coi là lặp). Hãy thêm nền ảnh và đặt tên theo bối cảnh.');
   const scenes = diversify(T.build(c, K), c, K, learn);
-  return { title: c.title.slice(0, 80), scenes, warnings: K.W, film: null, exprCount: K.stats.expr, subCount: K.stats.sub, vocabCount: c.review.vocab.length, learn: true, meta: c.meta, theme: K.theme ? K.theme.id : null, seed: K.seed };
+  return { title: c.title.slice(0, 80), scenes, warnings: [...new Set(K.W)], film: null, exprCount: K.stats.expr, subCount: K.stats.sub, vocabCount: c.review.vocab.length, learn: true, meta: c.meta, theme: K.theme ? K.theme.id : null, seed: K.seed };
 }
