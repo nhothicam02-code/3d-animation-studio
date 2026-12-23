@@ -1594,9 +1594,12 @@ function m6Face(K, b, ch, ent, wants, i, start, dur, sync) {
   const list = (ent && ent.exprs) || [];
   for (const w of wants) {
     const hit = list.filter(e => M6_EX[w] && M6_EX[w].test(fold(e.name)));
-    if (hit.length) { b.put('ex' + ch.id, { id: K.uid(), type: 'expr', ch: ch.id, expr: hit[i % hit.length].id, amt: 1, sync, rest: 0, mamp: .5, blink: true, start: r2(start), dur: r2(dur) }, false); return true; }
+    if (hit.length) { b.put('ex' + ch.id, { id: K.uid(), type: 'expr', ch: ch.id, expr: hit[i % hit.length].id, amt: 1, sync, rest: 0, mamp: .5, blink: true, start: r2(start), dur: r2(dur) }, false); K.stats.expr++; return true; }
   }
-  return false;
+  // Tên biểu cảm không khớp từ khóa nào → vẫn gắn, xoay vòng và tránh mặt buồn / giận / lo.
+  const calm = list.filter(e => ![M6_EX.sad, M6_EX.angry, M6_EX.worried].some(re => re.test(fold(e.name))));
+  const any = calm.length ? calm : list;
+  return m6Set(K, b, ch, any[i % (any.length || 1)], start, dur, sync);
 }
 /* Mẫu 6: cắt máy theo từng câu. Cỡ cảnh tự động (Studio tính khung theo chiều cao nhân vật nên không cắt đầu); cảnh hai người được lùi máy đủ rộng theo tỉ lệ khung. */
 const M6_ANGLES = [['medium', 0, 0], ['close', 22, 0], ['medium', -28, 4], ['close', 0, -6], ['medium', 34, 8], ['close', -20, 0]];
@@ -1617,7 +1620,7 @@ function m6Cam(c) {
 }
 function m6Set(K, b, ch, m, start, dur, sync) {
   if (!m) return false;
-  b.put('ex' + ch.id, { id: K.uid(), type: 'expr', ch: ch.id, expr: m.id, amt: 1, sync, rest: 0, mamp: .5, blink: true, start: r2(start), dur: r2(dur) }, false); return true;
+  b.put('ex' + ch.id, { id: K.uid(), type: 'expr', ch: ch.id, expr: m.id, amt: 1, sync, rest: 0, mamp: .5, blink: true, start: r2(start), dur: r2(dur) }, false); K.stats.expr++; return true;
 }
 function m6Camera(K, b, shots, A, st) {
   b.later(total => {
@@ -1698,10 +1701,11 @@ TEMPLATES.mau6 = {
         if (lis && d > .8 && !m6Set(K, b, lis, m6Named(lent && lent.exprs, l.react), cur + .35, d - .35, false)) m6Face(K, b, lis, lent, [{ surprised: 'surprised', sad: 'worried', worried: 'worried', laugh: 'happy', happy: 'happy' }[mood] || ['nod', 'think', 'happy'][(i + n) % 3], 'calm'], i, cur + .35, d - .35, false);
         const [shot, yaw, pit] = M6_ANGLES[(i + n * 2) % M6_ANGLES.length], at = Math.max(0, cur - .15);
         const q = B && i % 5 === 4 ? { ...pair(), start: at } : { start: at, ch, shot, pit, yaw: who === 'A' ? yaw : -yaw };
-        const dc = m6Cam(l.cam), lastQ = shots[shots.length - 1];
+        const dc = m6Cam(l.cam);
         const want = !dc ? q : dc.shot === 'two' ? (B ? { ...pair(), start: at } : q) : { start: at, ch, shot: dc.shot, yaw: dc.yaw, pit: dc.pit, mv: dc.mv };
-        if (at > lastQ.start + .5) shots.push(want);
-        else if (dc && !comer && shots.length === 1) shots[0] = { ...want, start: 0 };
+        // Mỗi câu thoại một clip camera. Cảnh không có người bước vào: clip của câu đầu thay luôn khung mở cảnh.
+        if (i === 0 && !comer) shots[0] = { ...want, start: 0 };
+        else shots.push(want);
         const gest = m6Named(cat.anims, l.act);
         if (gest) { const dur = Math.min(gest.dur || 2, d + .4); if (!acts[who].some(a => a.start < cur + dur && a.start + a.dur > cur)) act(acts[who], gest, cur, dur); }
                 win[who].push([cur, cur + d]); cur += d + .5;
