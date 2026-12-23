@@ -70,7 +70,7 @@ import * as K from './js/character-kit.js?v=st2';
 window.__K=K;
 import * as FX from './js/fx-kit.js?v=toon1';
 import * as SKIT from './js/script-kit.js?v=ai20';
-import * as LKIT from './js/lang-kit.js?v=9';
+import * as LKIT from './js/lang-kit.js?v=10';
 import * as STK from './js/story-kit.js?v=act11'; import * as FMUS from './js/film-music.js?v=1';
 import * as AT from './js/attach-kit.js?v=7';
 import * as AK from './js/action-kit.js?v=ak8';
@@ -1472,7 +1472,7 @@ async function aiDirPrompt(act){
 async function aiBuild(text,dry){
  const raw=SKIT.extractJSON(text);
  if(AI.kind==='lang')for(const id of Object.values(aiSfxIds())){const m=media.find(x=>x.id===id);if(m&&!m.dur&&murl[m.id])m.dur=await probe('aud',murl[m.id])}   /* biết độ dài tiếng hiệu ứng thư viện trước khi xếp lên timeline */
- if(AI.kind==='lang'){const cs=LKIT.pickCast(aiCat(),aiLearn());await aiExprLoad([cs.host,cs.partner].filter(Boolean))}
+ if(AI.kind==='lang'){const c0=aiCat(),cs=LKIT.pickCast(c0,aiLearn());await aiExprLoad([...new Set([cs.host,cs.partner,...((LKIT.TEMPLATES[AI.tplId]||{}).story?c0.chars.filter(c=>c.custom):[])].filter(Boolean))])}
  if(AI.kind==='tale'){const c0=aiCat(),used=[];for(const rc of(raw&&raw.cast)||[]){const m=SKIT.findBy(c0.chars,rc&&(rc.character||rc.name||rc.id));if(m&&m.custom&&!used.includes(m))used.push(m)}if(used.length)await aiExprLoad(used)}
  {const c0=aiCat(),used=[];for(const rs of(Array.isArray(raw)?raw:raw&&raw.scenes)||[])for(const rc of(rs&&rs.chars)||[]){const m=SKIT.findBy(c0.chars,rc&&(rc.character||rc.name||rc.id));if(m&&m.custom&&!used.includes(m))used.push(m)}if(used.length)await aiExprLoad(used)}
  if(AI.kind==='tale')regSynth();
