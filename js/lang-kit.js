@@ -295,7 +295,7 @@ function makeKit(ctx, cat, learn) {
   const warn = (k, m) => { if (!warned.has(k)) { warned.add(k); W.push(m); } };
   const showRom = learn.rom !== false && !!L.rom, showTr = learn.tr !== false;
   const K = {
-    W, L, I, ui, cast, learn, stats, showRom, showTr, uid,
+    W, L, I, ui, cast, cat, learn, stats, showRom, showTr, uid,
     voice: { hostT: L.voices[0], hostI: I.voices[0], A: learn.split ? L.voices[1] : L.voices[0], B: L.voices[0] },
     est: (text, cfg, rate = 1) => Math.max(.8, r2(S(text).length * cfg.spc / rate + .5)),
     clip(cands) { for (const c of cands) { const m = findBy(cat.anims || [], c); if (m) return m; } return null; },
@@ -1547,6 +1547,68 @@ function diversify(scenes, c, K, learn) {
   return scenes;
 }
 
+/* ---------- MẪU 6 — Câu chuyện trải nghiệm: một nhân vật đi qua nhiều địa điểm ---------- */
+const MOOD = { happy: /vui|cuoi|happy|smile/, surprised: /ngac nhien|bat ngo|surprise|wow/, sad: /buon|lo lang|sad|worr/, nod: /gat|dong y|nod/ };
+TEMPLATES.mau6 = {
+  id: 'mau6', story: true, full: false, name: 'Mẫu 6 — Câu chuyện trải nghiệm (nhiều địa điểm)',
+  desc: 'Chỉ cần nhập chủ đề. Một câu chuyện liền mạch 8–12 cảnh, mỗi cảnh một địa điểm và một người đối thoại, kết bằng lời tự sự của nhân vật chính.',
+  roles: { host: 'Nhân vật chính', partner: 'Người đối thoại đầu tiên' }, cast: { host: [], partner: [] },
+  partsLabel: 'Số cảnh (0 = AI tự chia, 8–12)',
+  rules(learn, L, I) {
+    return `CẤU TRÚC VIDEO: một câu chuyện liền mạch như video luyện nghe “Ngày đầu tiên ở Tokyo”. MỘT nhân vật chính đi qua nhiều địa điểm theo trình tự thời gian, vào bài là hội thoại ngay (không giảng bài, không câu đố).
+- ${countRule(learn, 8, 12, 'CẢNH', 14)} trong "scenes". Cảnh cuối: nhân vật chính một mình nghỉ ngơi, tự nói cảm nghĩ, nhắc lại vài việc trong ngày ("who": "", chỉ có s = "A").
+- Mỗi cảnh còn lại: MỘT địa điểm cụ thể, MỘT người đối thoại (B), 10–16 câu: mở lời tự nhiên → hỏi / làm việc cần làm → một trở ngại hoặc bất ngờ nhỏ → giải quyết → cảm ơn và nói rõ sẽ đi đâu tiếp.
+- Chi tiết cụ thể, đúng văn hoá nơi đó (giá tiền, giờ, số sân ga, tên món, cách làm). Gài 3 chi tiết ở cảnh trước rồi nhắc lại ở cảnh sau (lời dặn, món đồ, lời hẹn).
+- "s": "A" = nhân vật chính, "B" = người đối thoại. Câu ngắn, đúng trình độ, lặp lại mẫu câu hữu ích một cách tự nhiên.
+- "who" = vai của B bằng ${I.name}; người quay lại lần sau phải ghi y hệt. "place" = tên địa điểm bằng ${I.name}. "bg" = 2–3 từ khoá tìm ảnh nền (tiếng Việt và tiếng Anh, vd ["nhà ga","station"]). "mood" (tuỳ chọn): happy | surprised | sad | nod.`;
+  },
+  check: L => `(1) các cảnh nối nhau hợp lý theo thời gian? (2) mỗi cảnh 10–16 câu (trừ cảnh cuối) và không cảnh nào lặp khuôn? (3) mọi "t" 100% ${L.name}, đúng trình độ?`,
+  schema(learn, L, I) {
+    const x = L_SPEC(L, I).replace('{', '{ "s": "A", "mood": "",');
+    return `{ "title": "<tên bài, bằng ${I.name}>", "scenes": [ { "place": "…", "bg": ["…"], "who": "…", "lines": [ ${x} ] } ], "meta": { "titles": ["…"], "description": "…", "tags": ["…"] } }`;
+  },
+  clean(raw, K) {
+    const { c, req, done } = cleanBase(raw, K);
+    c.scenes = arrOf(raw.scenes).map(sc => ({ place: S(sc && sc.place), who: S(sc && sc.who), bg: arrOf(sc && sc.bg).map(S).filter(Boolean),
+      lines: arrOf(sc && sc.lines).map(l => ({ ...req(l), s: l && l.s === 'B' ? 'B' : 'A', mood: S(l && l.mood) })).filter(l => l.t) })).filter(sc => sc.lines.length);
+    if (!c.scenes.length) throw new Error('Kịch bản cần có "scenes", mỗi cảnh có "lines".');
+    return done();
+  },
+  build(c, K) {
+    const T = stageTools(c, K), { L, I, learn, cast } = K, H = cast.host, cat = K.cat;
+    const picked = (learn.pool || []).map(id => cat.chars.find(x => x.id === id)).filter(Boolean);
+    const others = [cast.partner, ...(picked.length ? picked : cat.chars)].filter((x, i, a) => x && x !== H && a.indexOf(x) === i);
+    const roles = new Map(), missing = [];
+    c.scenes.forEach((s, n) => {
+      const two = s.lines.some(l => l.s === 'B'), key = fold(s.who || s.place);
+      if (two && !roles.has(key)) roles.set(key, others[roles.size % (others.length || 1)] || H);
+      const npc = two ? roles.get(key) : null;
+      const bg = (cat.bgs || []).find(b => s.bg.some(k => fold(b.name).includes(fold(k))));
+      if (!bg) missing.push(s.bg[0] || s.place);
+      const st = bg ? { ...T.X.dialog, bgt: 'img', bgm: bg.id, env: null, props: [] } : T.X.dialog;
+      const A = K.char(H, st.A), B = npc && K.char(npc, st.B), b = K.scene('Hội thoại ' + (n + 1) + ' · ' + s.place, st, B ? [A, B] : [A]);
+      const win = { A: [], B: [] }; let cur = .6;
+      s.lines.forEach(l => {
+        const who = l.s === 'B' && B ? 'B' : 'A', ch = who === 'A' ? A : B, ent = who === 'A' ? H : npc, tx = l.r || l.t, d = K.est(tx, L);
+        b.tts(ch, tx, L.code, L.voices[who === 'A' ? 0 : 1] || L.voices[0], cur, d, null);
+        b.stack(l, cur, d, who, { x: 50, ys: BOT, sizes: [66, 46, 46], maxW: 1700 });
+        const re = Object.hasOwn(MOOD, l.mood) && MOOD[l.mood];
+        if (re && ((ent && ent.exprs) || []).some(e => re.test(fold(e.name)))) b.exprBy(ch, ent, re, cur, d);
+        else K.expr(ch, ent, MAU1_EXPR[who][win[who].length ? 'rest' : 'first'], cur, Math.min(d + .2, 2));
+        win[who].push([cur, cur + d]); cur += d + .5;
+      });
+      b.sfx('whoosh', 0, .25);
+      b.dlg('lbl', s.place, I.code, K.ui.host, { size: 40, color: COL.head, x: 50, y: 8 }, 0, 3);
+      b.cam(A, st.cam, { mva: .4 });
+      K.loopClips(b, A, T.idle, [T.clips.soft || T.talk, T.talk, T.clips.nod], win.A);
+      if (B) K.loopClips(b, B, T.idle, [T.talk, T.clips.soft || T.talk, T.clips.nod], win.B);
+      T.scenes.push(b.finish(.8));
+    });
+    if (missing.length) K.W.push('Chưa có ảnh nền cho: ' + [...new Set(missing)].join(', ') + ' — thêm nền vào thư viện, đặt tên có từ khoá này rồi tạo lại.');
+    return T.scenes;
+  },
+};
+
 /* ================= 4 · PROMPT + CHUẨN HÓA ================= */
 /** learn = { lang, ilang, level, tpl, parts, host, partner, rom, tr, split } */
 export function buildPrompt(brief, learn = {}) {
@@ -1571,10 +1633,10 @@ MỖI ĐỐI TƯỢNG L (một câu / cụm / từ) gồm:
 
 ${T.rules(learn, L, I)}
 
-CHỐNG NỘI DUNG CHUNG CHUNG (bắt buộc):
+${T.story ? '' : `CHỐNG NỘI DUNG CHUNG CHUNG (bắt buộc):
 - Xoay quanh MỘT tình huống cụ thể có trở ngại thật và cách giải quyết (chi tiết rõ: món gì, giá bao nhiêu, hiểu nhầm gì). Lời giảng nêu VÌ SAO nói như vậy, khi nào KHÔNG dùng, lỗi người nói ${I.name} hay mắc. Không viết câu sáo rỗng áp vào bài nào cũng được.
 - Không bịa trải nghiệm cá nhân, số liệu.
-${learn.mine ? '- GÓC NHÌN CỦA TÁC GIẢ (đây là phần riêng của kênh): "' + learn.mine + '". Đưa ý này vào phần mở đầu và ít nhất một ghi chú giải thích, giữ đúng ý, không thêm chi tiết.\n' : ''}${(learn.history || []).length ? '- CÁC BÀI ĐÃ LÀM, không lặp tình huống, tiêu đề, cách mở đầu: ' + learn.history.map(h => h.title + (h.hook ? ' / ' + h.hook : '')).join(' | ') + '\n' : ''}
+`}${learn.mine ? '- GÓC NHÌN CỦA TÁC GIẢ (đây là phần riêng của kênh): "' + learn.mine + '". Đưa ý này vào phần mở đầu và ít nhất một ghi chú giải thích, giữ đúng ý, không thêm chi tiết.\n' : ''}${(learn.history || []).length ? '- CÁC BÀI ĐÃ LÀM, không lặp tình huống, tiêu đề, cách mở đầu: ' + learn.history.map(h => h.title + (h.hook ? ' / ' + h.hook : '')).join(' | ') + '\n' : ''}
 TỰ KIỂM TRA TRƯỚC KHI TRẢ LỜI: ${T.check ? T.check(L) + ' Thiếu mục nào thì sửa rồi mới trả.' : `(1) mọi mục trong Ý TƯỞNG đã được dạy, và nếu có danh sách từ vựng thì từng mục đều nằm trong hội thoại? (2) mọi "t" đều 100% ${L.name} và đúng trình độ ${lvl}? (3) ${L.rom ? 'mọi "t" đều có "rom" đúng hệ ' + L.rom + '? (4) ' : ''}mọi câu đều có "tr"? (${L.rom ? 5 : 4}) mỗi ghi chú có "blocks" và khối 1 không chép lại "phrase"? Thiếu mục nào thì sửa rồi mới trả.`}
 Chỉ trả về MỘT khối JSON hợp lệ theo mẫu, không giải thích thêm.
 
@@ -1595,7 +1657,7 @@ export function normalize(raw, cat, ctx) {
   K.ui = { ...K.ui, ...Object.fromEntries(['thanks', 'see', 'reviewSub', 'think'].map(k => [k, vary(K, k, K.ui[k])])) };
   K.theme = pickTheme(cat, learn, c, K.seed);   // bối cảnh xoay vòng theo chủ đề / số tập
   if (K.theme) { if (learn.amb === undefined) learn.amb = 'none'; }   // trong nhà: bỏ tiếng chim hót
-  else K.W.push('Thư viện chưa có NỀN nào tên chứa: lớp học / quán cà phê / văn phòng / cửa hàng / nhà bếp — video vẫn dùng sân nhà cũ (dễ bị coi là lặp). Hãy thêm nền ảnh và đặt tên theo bối cảnh.');
+  else if (!T.story) K.W.push('Thư viện chưa có NỀN nào tên chứa: lớp học / quán cà phê / văn phòng / cửa hàng / nhà bếp — video vẫn dùng sân nhà cũ (dễ bị coi là lặp). Hãy thêm nền ảnh và đặt tên theo bối cảnh.');
   const scenes = diversify(T.build(c, K), c, K, learn);
   return { title: c.title.slice(0, 80), scenes, warnings: K.W, film: null, exprCount: K.stats.expr, subCount: K.stats.sub, vocabCount: c.review.vocab.length, learn: true, meta: c.meta, theme: K.theme ? K.theme.id : null, seed: K.seed };
 }
