@@ -295,6 +295,7 @@ function makeKit(ctx, cat, learn) {
   const warn = (k, m) => { if (!warned.has(k)) { warned.add(k); W.push(m); } };
   const showRom = learn.rom !== false && !!L.rom, showTr = learn.tr !== false;
   const K = {
+    CAMD: ctx.CAMD, asp: ctx.asp,
     W, L, I, ui, cast, cat, learn, stats, showRom, showTr, uid,
     voice: { hostT: L.voices[0], hostI: I.voices[0], A: learn.split ? L.voices[1] : L.voices[0], B: L.voices[0] },
     est: (text, cfg, rate = 1) => Math.max(.8, r2(S(text).length * cfg.spc / rate + .5)),
@@ -1576,6 +1577,64 @@ function fillAround(K, T, b, ch, talk, windows, acts) {
     ch.clips.sort((x, y) => x.start - y.start);
   });
 }
+/* Mẫu 6: biểu cảm theo tên. Câu không có "mood" thì đoán qua dấu câu / lời dịch, rồi mới xoay vòng. */
+const M6_EX = { happy: /vui|cuoi|happy|smile|joy|hanh phuc/, laugh: /cuoi lon|cuoi to|haha|laugh|phan khich/, surprised: /ngac nhien|bat ngo|sung sot|surprise|wow/,
+  sad: /buon|khoc|sad/, worried: /lo lang|lo au|boi roi|hoang|worr/, think: /suy nghi|thac mac|phan van|to mo|think/, shy: /ngai|xau ho|do mat|shy/,
+  angry: /tuc gian|gian du|kho chiu|angry/, nod: /gat|dong y|nod/, wink: /nhay mat|wink/, calm: /binh thuong|tu nhien|neutral/ };
+function m6Guess(l) {
+  const t = fold(l.tr || ''), x = String(l.t || '');
+  if (/xin loi|sorry/.test(t)) return 'shy';
+  if (/cam on|thank|tuyet|ngon|great|delicious/.test(t)) return 'happy';
+  if (/khong (co|duoc|thay)|het roi|quen|mat roi|lost|forgot/.test(t)) return 'worried';
+  if (/[?？]\s*$/.test(x)) return 'think';
+  if (/[!！]\s*$/.test(x)) return 'surprised';
+  return '';
+}
+function m6Face(K, b, ch, ent, wants, i, start, dur, sync) {
+  const list = (ent && ent.exprs) || [];
+  for (const w of wants) {
+    const hit = list.filter(e => M6_EX[w] && M6_EX[w].test(fold(e.name)));
+    if (hit.length) { b.put('ex' + ch.id, { id: K.uid(), type: 'expr', ch: ch.id, expr: hit[i % hit.length].id, amt: 1, sync, rest: 0, mamp: .5, blink: true, start: r2(start), dur: r2(dur) }, false); return true; }
+  }
+  return false;
+}
+/* Mẫu 6: cắt máy theo từng câu. Cỡ cảnh tự động (Studio tính khung theo chiều cao nhân vật nên không cắt đầu); cảnh hai người được lùi máy đủ rộng theo tỉ lệ khung. */
+const M6_ANGLES = [['medium', 0, 0], ['close', 22, 0], ['medium', -28, 4], ['close', 0, -6], ['medium', 34, 8], ['close', -20, 0]];
+function m6DirRules(learn) {
+  const D = learn.dir; if (!D) return '';
+  const list = a => (a && a.length ? a.map(x => JSON.stringify(x)).join(', ') : '(không có — bỏ trống)');
+  return `\n\nĐẠO DIỄN: bạn chỉ đạo thêm ở NHỮNG CÂU QUAN TRỌNG (khoảng 1/3 số câu: mở cảnh, trở ngại, bất ngờ, giải quyết, chia tay); câu khác không ghi, Studio tự lo. Mỗi trường đều tuỳ chọn, thêm vào đối tượng câu trong "lines":
+- "cam": { "shot": "wide" | "medium" | "close" | "xclose" | "two" (cả hai người), "yaw": -60..60 (góc ngang, 0 = chính diện), "pitch": -15..25 (dương = nhìn từ trên), "move": "none" | "push" | "pull" | "truckL" | "truckR" | "orbL" | "orbR" }. Máy quay người đang nói. Đổi cỡ cảnh theo cảm xúc; "xclose" tối đa một lần mỗi cảnh.
+- "face" (nét mặt người nói) và "react" (nét mặt người nghe): CHỈ chọn đúng tên trong: ${list(D.exprs)}.
+- "act" (cử chỉ người nói): CHỈ chọn đúng tên trong: ${list(D.clips)}.`;
+}
+/* Chỉ đạo của AI cho một câu; thiếu / sai thì trả null để dùng cách chọn tự động. */
+const m6Named = (list, name) => (name && (list || []).find(x => fold(x.name) === fold(name))) || null;
+const m6Num = (v, lo, hi) => Math.min(hi, Math.max(lo, Number(v) || 0));
+function m6Cam(c) {
+  if (!c || !['wide', 'medium', 'close', 'xclose', 'two'].includes(c.shot)) return null;
+  return { shot: c.shot, yaw: m6Num(c.yaw, -60, 60), pit: m6Num(c.pitch, -15, 25), mv: ['none', 'push', 'pull', 'truckL', 'truckR', 'orbL', 'orbR'].includes(c.move) ? c.move : undefined };
+}
+function m6Set(K, b, ch, m, start, dur, sync) {
+  if (!m) return false;
+  b.put('ex' + ch.id, { id: K.uid(), type: 'expr', ch: ch.id, expr: m.id, amt: 1, sync, rest: 0, mamp: .5, blink: true, start: r2(start), dur: r2(dur) }, false); return true;
+}
+function m6Camera(K, b, shots, A, st) {
+  b.later(total => {
+    shots.forEach((q, i) => {
+      const end = i + 1 < shots.length ? shots[i + 1].start : total;
+      if (end - q.start < .1) return;
+      const c = { ...(K.CAMD || {}), id: K.uid(), type: 'cam', target: (q.ch || A).id, shot: q.shot, fov: 35, yaw: q.yaw || 0, pit: q.pit || 0, hgt: 0, pin: 0, follow: q.two ? 0 : 1,
+        mv: q.mv || (q.shot === 'wide' ? 'none' : 'push'), mva: .15, fxk: 'handheld', fxi: .25, tin: 0, tout: 0, start: r2(q.start), dur: r2(end - q.start) };
+      if (q.two) {
+        const mid = (st.A.x + st.B.x) / 2, z = (A.z + q.two.z) / 2, th = Math.tan(35 * Math.PI / 360);
+        const d = Math.max(3.8, (Math.abs(st.A.x - st.B.x) / 2 + .9) / (th * (K.asp || 16 / 9)));
+        Object.assign(c, { shot: 'free', fp: [r2(mid), 1.3, r2(z + d)], fa: [r2(mid), .9, r2(z)], ffov: 35, mv: 'none' });
+      }
+      b.put('cam', c, false);
+    });
+  });
+}
 TEMPLATES.mau6 = {
   id: 'mau6', story: true, full: false, name: 'Mẫu 6 — Câu chuyện trải nghiệm (nhiều địa điểm)',
   desc: 'Chỉ cần nhập chủ đề. Một câu chuyện liền mạch 8–12 cảnh, mỗi cảnh một địa điểm và một người đối thoại, kết bằng lời tự sự của nhân vật chính.',
@@ -1587,7 +1646,7 @@ TEMPLATES.mau6 = {
 - Mỗi cảnh còn lại: MỘT địa điểm cụ thể, MỘT người đối thoại (B), 10–16 câu: mở lời tự nhiên → hỏi / làm việc cần làm → một trở ngại hoặc bất ngờ nhỏ → giải quyết → cảm ơn và nói rõ sẽ đi đâu tiếp.
 - Chi tiết cụ thể, đúng văn hoá nơi đó (giá tiền, giờ, số sân ga, tên món, cách làm). Gài 3 chi tiết ở cảnh trước rồi nhắc lại ở cảnh sau (lời dặn, món đồ, lời hẹn).
 - "s": "A" = nhân vật chính, "B" = người đối thoại. Câu ngắn, đúng trình độ, lặp lại mẫu câu hữu ích một cách tự nhiên.
-- "who" = vai của B bằng ${I.name}; người quay lại lần sau phải ghi y hệt. "sex" = giới tính của B: "f" (nữ) | "m" (nam). "place" = tên địa điểm bằng ${I.name}. "bg" = 2–3 từ khoá tìm ảnh nền (tiếng Việt và tiếng Anh, vd ["nhà ga","station"]). "mood" (tuỳ chọn): happy | surprised | sad | nod.`;
+- "who" = vai của B bằng ${I.name}; người quay lại lần sau phải ghi y hệt. "sex" = giới tính của B: "f" (nữ) | "m" (nam). "place" = tên địa điểm bằng ${I.name}. "bg" = 2–3 từ khoá tìm ảnh nền (tiếng Việt và tiếng Anh, vd ["nhà ga","station"]). "mood" (ghi cho hầu hết các câu, đổi theo diễn biến): happy | laugh | surprised | sad | worried | think | shy | angry | nod.` + m6DirRules(learn);
   },
   check: L => `(1) các cảnh nối nhau hợp lý theo thời gian? (2) mỗi cảnh 10–16 câu (trừ cảnh cuối) và không cảnh nào lặp khuôn? (3) mọi "t" 100% ${L.name}, đúng trình độ?`,
   schema(learn, L, I) {
@@ -1597,7 +1656,7 @@ TEMPLATES.mau6 = {
   clean(raw, K) {
     const { c, req, done } = cleanBase(raw, K);
     c.scenes = arrOf(raw.scenes).map(sc => ({ place: S(sc && sc.place), who: S(sc && sc.who), sex: sc && (sc.sex === 'f' || sc.sex === 'm') ? sc.sex : '', bg: arrOf(sc && sc.bg).map(S).filter(Boolean),
-      lines: arrOf(sc && sc.lines).map(l => ({ ...req(l), s: l && l.s === 'B' ? 'B' : 'A', mood: S(l && l.mood) })).filter(l => l.t) })).filter(sc => sc.lines.length);
+      lines: arrOf(sc && sc.lines).map(l => ({ ...req(l), s: l && l.s === 'B' ? 'B' : 'A', mood: S(l && l.mood), face: S(l && l.face), react: S(l && l.react), act: S(l && l.act), cam: (l && l.cam) || null })).filter(l => l.t) })).filter(sc => sc.lines.length);
     if (!c.scenes.length) throw new Error('Kịch bản cần có "scenes", mỗi cảnh có "lines".');
     return done();
   },
@@ -1625,25 +1684,38 @@ TEMPLATES.mau6 = {
       const comer = walk ? (B && n % 3 === 1 ? 'B' : 'A') : '';
       if (comer) act(acts[comer], walk, 0, WALK_SEC, true);
       const win = { A: [], B: [] }; let cur = comer ? WALK_SEC + .3 : .6;
+      const pair = () => ({ start: 0, shot: 'wide', two: B });
+      const shots = [comer ? { start: 0, ch: comer === 'B' ? B : A, shot: 'wide' } : B ? pair() : { start: 0, ch: A, shot: 'wide' }];
       if (wave) { const w = comer === 'B' ? 'B' : 'A'; act(acts[w], wave, cur, Math.min(wave.dur, 2)); }
-      s.lines.forEach(l => {
+      s.lines.forEach((l, i) => {
         const who = l.s === 'B' && B ? 'B' : 'A', ch = who === 'A' ? A : B, ent = who === 'A' ? H : npc, tx = l.r || l.t, d = K.est(tx, L);
         const [vi, pitch, rate] = who === 'A' ? [0, 1, 1] : voices.get(key);
         b.tts(ch, tx, L.code, L.voices[vi] || L.voices[0], cur, d, { pitch, rate });
         b.stack(l, cur, d, who, { x: 50, ys: BOT, sizes: [66, 46, 46], maxW: 1700 });
-        const re = Object.hasOwn(MOOD, l.mood) && MOOD[l.mood];
-        if (re && ((ent && ent.exprs) || []).some(e => re.test(fold(e.name)))) b.exprBy(ch, ent, re, cur, d);
-        else K.expr(ch, ent, MAU1_EXPR[who][win[who].length ? 'rest' : 'first'], cur, Math.min(d + .2, 2));
-        win[who].push([cur, cur + d]); cur += d + .5;
+        const mood = M6_EX[l.mood] ? l.mood : m6Guess(l);
+        if (!m6Set(K, b, ch, m6Named(ent && ent.exprs, l.face), cur, d + .2, true) && !m6Face(K, b, ch, ent, [mood, ['happy', 'calm', 'think'][(i + n) % 3], 'calm'], i, cur, d + .2, true)) K.expr(ch, ent, MAU1_EXPR[who][win[who].length ? 'rest' : 'first'], cur, d + .2);
+        const lis = who === 'A' ? B : A, lent = who === 'A' ? npc : H;
+        if (lis && d > .8 && !m6Set(K, b, lis, m6Named(lent && lent.exprs, l.react), cur + .35, d - .35, false)) m6Face(K, b, lis, lent, [{ surprised: 'surprised', sad: 'worried', worried: 'worried', laugh: 'happy', happy: 'happy' }[mood] || ['nod', 'think', 'happy'][(i + n) % 3], 'calm'], i, cur + .35, d - .35, false);
+        const [shot, yaw, pit] = M6_ANGLES[(i + n * 2) % M6_ANGLES.length], at = Math.max(0, cur - .15);
+        const q = B && i % 5 === 4 ? { ...pair(), start: at } : { start: at, ch, shot, pit, yaw: who === 'A' ? yaw : -yaw };
+        const dc = m6Cam(l.cam), lastQ = shots[shots.length - 1];
+        const want = !dc ? q : dc.shot === 'two' ? (B ? { ...pair(), start: at } : q) : { start: at, ch, shot: dc.shot, yaw: dc.yaw, pit: dc.pit, mv: dc.mv };
+        if (at > lastQ.start + .5) shots.push(want);
+        else if (dc && !comer && shots.length === 1) shots[0] = { ...want, start: 0 };
+        const gest = m6Named(cat.anims, l.act);
+        if (gest) { const dur = Math.min(gest.dur || 2, d + .4); if (!acts[who].some(a => a.start < cur + dur && a.start + a.dur > cur)) act(acts[who], gest, cur, dur); }
+                win[who].push([cur, cur + d]); cur += d + .5;
       });
       b.sfx('whoosh', 0, .25);
       b.dlg('lbl', s.place, I.code, K.ui.host, { size: 40, color: COL.head, x: 50, y: 8 }, 0, 3);
-      b.cam(A, st.cam, { mva: .4 });
       // Kết cảnh: người đối thoại cúi chào, nhân vật chính đi sang địa điểm tiếp theo.
       const bowDur = bow ? Math.min(bow.dur, 1.8) : 0, leave = walk && !last ? cur + bowDur : null;
       if (B && !last) act(acts.B, bow, cur, bowDur);
       if (leave !== null) { act(acts.A, walk, leave, WALK_SEC, true); b.bump(leave + WALK_SEC); }
       else b.bump(cur + bowDur);
+      if (leave !== null) shots.push({ start: cur, ch: A, shot: 'wide' });
+      else if (B) shots.push({ ...pair(), start: cur });
+      m6Camera(K, b, shots, A, st);
       // Đường đi: vào từ mép khung (A từ trái, B từ phải), ra về phía bên phải.
       const move = (ch, side, at, comes, goes) => {
         const off = at.x + side * WALK_DIST, keys = [];
@@ -1657,6 +1729,7 @@ TEMPLATES.mau6 = {
       if (B) fillAround(K, T, b, B, [T.talk, T.clips.soft || T.talk, T.clips.nod], win.B, acts.B);
       T.scenes.push(b.finish(.8));
     });
+    [H, ...new Set(roles.values())].forEach(x => { if (x && ((x.exprs) || []).length < 3) K.W.push('Nhân vật “' + x.name + '” có dưới 3 biểu cảm nên nét mặt ít thay đổi — thêm biểu cảm trong skin (vui, buồn, ngạc nhiên, suy nghĩ, ngại, lo lắng).'); });
     if (missing.length) K.W.push('Chưa có ảnh nền cho: ' + [...new Set(missing)].join(', ') + ' — thêm nền vào thư viện, đặt tên có từ khoá này rồi tạo lại.');
     return T.scenes;
   },
