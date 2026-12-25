@@ -135,6 +135,14 @@ export const CINE_MODES = [
     rig: {key: {type: 'spot', c: '#ff8a3c', lx: 1.4, az: -88, el: 12, dist: 4.5, angle: 34, pen: .5}, fill: Z, rim: {c: '#2a7aff', lx: 1.5, az: 92, el: 12}, rim2: Z, hemi: {c: '#10141c', g: '#040406', i: .05}, pt: Z, sun: {az: 92, el: 12}},
     g: {exp: 0, con: 1.3, sat: 1.15, bloom: .4, hal: .2, vig: .5, shc: '#203a70', hic: '#ff9050', grain: .05}}
 ];
+/* Làm dịu mọi preset: bỏ hạt nhiễu / nhấp nháy / lệch màu, bớt viền tối và tương phản, thêm sáng phụ để mặt không bị đen. */
+for (const m of CINE_MODES) {
+  const g = m.g, rig = m.rig; if (!g || !rig) continue;
+  g.grain = 0; g.flick = 0; g.ab = 0; g.vig = Math.min(.22, (g.vig ?? .25) * .5);
+  g.con = 1 + ((g.con ?? 1.08) - 1) * .4; if ((g.sat ?? 1) > .5) g.sat = 1 + ((g.sat ?? 1) - 1) * .5;
+  g.temp = (g.temp || 0) * .6; g.tint = (g.tint || 0) * .5; g.hal = (g.hal || 0) * .4; g.bloom = Math.min(.35, g.bloom ?? .25);
+  g.exp = Math.max(.1, g.exp || 0); rig.soft = Math.max(.55, rig.soft || 0);
+}
 
 export const cineModeOf = id => CINE_MODES.find(m => m.id === id) || CINE_MODES[0];
 

@@ -647,6 +647,36 @@ export function createEnvEngine(scene, camera, renderer) {
   };
   const readyTex = url => { if (!url) return null; load(url); const o = cache.get(url); return o && o.tex || null; };
   let grade = null;
+  /* Ảnh 360°: lấy màu trời / màu đất và hướng vùng sáng nhất của ảnh làm đèn mặc định, để nhân vật khớp nền và bóng đổ đúng hướng. */
+  const panoCache = new WeakMap();
+  const readPano = tex => {
+    if (panoCache.has(tex)) return panoCache.get(tex);
+    let out = null;
+    try {
+      const W = 64, H = 32, c = document.createElement('canvas'); c.width = W; c.height = H;
+      const x = c.getContext('2d', {willReadFrequently: true}); x.drawImage(tex.image, 0, 0, W, H);
+      const d = x.getImageData(0, 0, W, H).data, sky = [0, 0, 0], gnd = [0, 0, 0], sun = [0, 0, 0];
+      for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+        const k = (j * W + i) * 4, th = (j + .5) / H * Math.PI, ph = (i + .5) / W * Math.PI * 2, a = Math.sin(th);
+        const side = j < H / 2 ? sky : gnd; for (let n = 0; n < 3; n++) side[n] += d[k + n] * a;
+        if (j < H / 2) { const w = Math.pow((d[k] + d[k + 1] + d[k + 2]) / 765, 8) * a; sun[0] += Math.cos(ph) * a * w; sun[1] += Math.cos(th) * w; sun[2] += Math.sin(ph) * a * w; }
+      }
+      const tint = v => { const m = Math.max(1, ...v); return v.map(n => .5 + .5 * n / m); };
+      out = {sky: tint(sky), gnd: tint(gnd).map(n => n * .6), sun};
+    } catch (e) { /* ảnh chặn CORS: giữ đèn mặc định */ }
+    panoCache.set(tex, out); return out;
+  };
+  const panoLight = (tex, P) => {
+    const a = readPano(tex); if (!a) return;
+    L.h.color.setRGB(...a.sky, 'srgb'); L.h.groundColor.setRGB(...a.gnd, 'srgb');
+    L.d.color.setRGB(...a.sky.map(n => .5 + n / 2), 'srgb');
+    const r = -Math.PI / 2 + P.rot * Math.PI / 180, [x, y, z] = a.sun;
+    const sx = x * Math.cos(r) + z * Math.sin(r), sz = -x * Math.sin(r) + z * Math.cos(r), flat = Math.hypot(sx, sz);
+    if (flat < 1e-6 && y < 1e-6) return;
+    const el = Math.min(1.15, Math.max(.6, Math.atan2(y, flat))), k = flat > 1e-6 ? Math.cos(el) / flat : 0;
+    L.d.position.set(sx * k * 8, Math.sin(el) * 8, sz * k * 8);
+    if (P.ibl) L.h.intensity = L.hi * .5;
+  };
   const restoreLights = () => { if (!L.h) return; L.h.color.copy(L.hc); L.h.groundColor.copy(L.hg); L.h.intensity = L.hi; L.d.color.copy(L.dc); L.d.intensity = L.di; L.d.position.copy(L.dp); };
 
   const api = {
@@ -728,7 +758,7 @@ export function createEnvEngine(scene, camera, renderer) {
         if (isEnv && !ctx.custom) {
           L.h.color.set(P.hc); L.h.groundColor.set(P.hg); L.h.intensity = L.hi * P.light * P.hk; L.d.color.set(P.lc); L.d.intensity = L.di * P.light * P.lk;
           if (P.sl && !P.room) L.d.position.copy(U.uSunD.value).multiplyScalar(10); else L.d.position.copy(L.dp);
-        } else restoreLights();
+        } else { restoreLights(); if (pano) panoLight(panoTex, P); }
       }
       /* lớp rải (cỏ, hoa, bụi, đá, băng trôi, mô hình thư viện…) */
       scat.update(isEnv && !P.room ? P.layers : [], P, t, {visible: isEnv && !P.room, actors: ctx.actors, wind: ctx.wind, getModel: ctx.getModel, refresh: () => { dirty = true; }});
