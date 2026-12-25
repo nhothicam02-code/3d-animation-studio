@@ -1,0 +1,66 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cảnh mẫu</title>
+<style>:root{color-scheme:dark}body{margin:0;background:#111218;color:#eee;font:14px system-ui,sans-serif}#v{position:sticky;top:0;height:42vh;z-index:2;background:#000}#v canvas{display:block;touch-action:none}main{padding:10px;display:grid;gap:8px;max-width:720px;margin:auto}button,select,input[type=text]{font:inherit;color:inherit;background:#232433;border:1px solid #3a3b50;border-radius:8px;padding:9px}.pri{background:#9a83ff;color:#171322;font-weight:700}.r{display:flex;gap:8px;align-items:center}.r>:first-child{flex:1}input[type=range]{width:100%}details{border:1px solid #3a3b50;border-radius:8px;padding:8px}label{display:block;margin:6px 0 2px;color:#aab}a{color:#b9a8ff}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script></head><body>
+<div id="v"></div><main>
+<div class="r"><b>🏞 Tạo cảnh mẫu</b><a href="./studio.html">← Studio</a></div>
+<div class="r"><select id="list"></select><button id="new">＋ Mới</button><button id="del">Xóa</button></div>
+<input type="text" id="name" placeholder="Tên cảnh">
+<label>Địa điểm nền</label><select id="preset"></select>
+<details><summary>🎨 Màu trời, mặt đất, ánh sáng</summary><div id="env"></div></details>
+<label>🌱 Rải cây cối</label><select id="addLy"></select><div id="layers"></div>
+<label>📦 Mô hình từ kho</label><select id="addPr"></select><div id="props"></div>
+<button class="pri" id="save">Lưu cảnh</button><div id="msg" role="status"></div></main>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import * as K from './js/character-kit.js?v=st2';
+import * as HR from './js/head-recipe.js?v=4';
+import * as ENVK from './js/env-kit.js?v=s2cine1';
+const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),say=m=>$('msg').textContent=m;
+const PATH='library/scenes.json',SIZE={'env-ground':12,'env-mountain':8,'env-cloud':3,'env-tree':3,'env-building':5,'env-room':6,'env-table':1.2,'env-chair':.9,'env-rock':.8,'env-prop':1};
+const ren=new THREE.WebGLRenderer({antialias:true});ren.outputColorSpace=THREE.SRGBColorSpace;ren.shadowMap.enabled=true;$('v').append(ren.domElement);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.01,500);cam.position.set(0,2,8);
+const ctl=new OrbitControls(cam,ren.domElement);ctl.target.set(0,.8,0);ctl.update();
+const hl=new THREE.HemisphereLight(0xffffff,0x666070,1.5),dl=new THREE.DirectionalLight(0xffffff,2.4);dl.position.set(3,6,5);dl.castShadow=true;scene.add(hl,dl);
+const envE=ENVK.createEnvEngine(scene,cam,ren);envE.setLights(hl,dl);
+const group=new THREE.Group();scene.add(group);
+let all=[],lib=[],cur,dirty=true,gen=0;const cache={};
+const blank=()=>({id:uid(),name:'',env:{preset:'meadow',anchor:true,layers:[]},props:[]});
+const size=()=>{const w=$('v').clientWidth,h=$('v').clientHeight;ren.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();dirty=true};addEventListener('resize',size);
+const t0=performance.now();
+(function loop(){requestAnimationFrame(loop);if(!cur)return;const t=(performance.now()-t0)/1000;envE.update({bgt:'env',bg:'#171923',env:cur.env},t,{aspect:cam.aspect});ctl.update();envE.render(ren,scene,cam)})();
+async function props(){const my=++gen;group.clear();
+ for(const p of cur.props){try{const base=await(cache[p.path]||(cache[p.path]=K.fetchRepoBytes(p.path).then(b=>HR.parseItem((p.ext||p.path.split('.').pop()).toLowerCase(),b))));if(my!==gen)return;
+   const o=base.clone(true),box=new THREE.Box3().setFromObject(o),s=box.getSize(new THREE.Vector3()),c=box.getCenter(new THREE.Vector3());o.position.sub(new THREE.Vector3(c.x,box.min.y,c.z));
+   const g=new THREE.Group();g.add(o);g.userData={p,fit:(SIZE[p.cat]||1.5)/Math.max(s.x,s.y,s.z)};group.add(g);place(g)}catch(e){delete cache[p.path];say('Không tải được '+p.name+': '+e.message)}}}
+function place(g){const{p,fit}=g.userData;g.position.set(p.x,p.y,p.z);g.rotation.y=p.rot*Math.PI/180;g.scale.set(fit*p.sx,fit*p.sy,fit*p.sz)}
+const slider=(data,k,label,min,max,step,v)=>'<label>'+esc(label)+'</label><input type="range" '+data+' data-k="'+k+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'">';
+function field(f,o,data){const[k,l,ty,a,b,c]=f,v=o[k];return ty==='r'?slider(data,k,l,a,b,c,v):ty==='c'?'<label>'+esc(l)+'</label><input type="color" '+data+' data-k="'+k+'" value="'+v+'">':ty==='b'?'<label><input type="checkbox" '+data+' data-k="'+k+'"'+(v?' checked':'')+'> '+esc(l)+'</label>':''}
+function ui(){
+ $('list').innerHTML='<option value="">— cảnh đã lưu ('+all.length+') —</option>'+all.map(x=>'<option value="'+x.id+'"'+(x.id===cur.id?' selected':'')+'>'+esc(x.name)+'</option>').join('');
+ $('name').value=cur.name;$('preset').value=cur.env.preset;
+ const P=ENVK.envParams({env:cur.env});$('env').innerHTML=ENVK.envFields(P,'env').map(f=>field(f,P,'data-env')).join('');
+ $('layers').innerHTML=cur.env.layers.map((L,i)=>{const F={...ENVK.layerDefaults?.(L.kind),...L};return '<details><summary>'+esc(L.name||L.kind)+'</summary>'+(ENVK.layerFields?ENVK.layerFields(F).map(f=>field(f,F,'data-ly="'+i+'"')).join(''):'')+'<button data-rly="'+i+'">Xóa lớp</button></details>'}).join('');
+ $('props').innerHTML=cur.props.map((p,i)=>'<details><summary>'+esc(p.name)+'</summary>'+[['x','Trái / phải',-15,15],['z','Xa / gần',-30,8],['y','Cao / thấp',-3,6],['rot','Xoay',-180,180],['s','Kích thước',.1,6]].map(([k,l,a,b])=>slider('data-pr="'+i+'"',k,l,a,b,.05,k==='s'?p.sx:p[k])).join('')+'<button data-rpr="'+i+'">Xóa mô hình</button></details>').join('')}
+const open=x=>{cur=JSON.parse(JSON.stringify(x));cur.env.layers=cur.env.layers||[];ui();props()};
+$('list').onchange=e=>{const x=all.find(x=>x.id===e.target.value);if(x)open(x)};
+$('new').onclick=()=>open(blank());
+$('name').oninput=e=>cur.name=e.target.value;
+$('preset').onchange=e=>{cur.env={preset:e.target.value,anchor:true,layers:ENVK.presetLayers(e.target.value)};ui()};
+$('addLy').onchange=e=>{const k=e.target.value;e.target.value='';if(!k)return;cur.env.layers=[...cur.env.layers,ENVK.layerDefaults(k)];ui()};
+$('addPr').onchange=e=>{const m=lib.find(x=>x.id===e.target.value);e.target.value='';if(!m)return;cur.props.push({name:m.name.replace(/\.[^.]+$/,''),src:'lib',ref:m.id,cat:m.category,path:m.path,ext:m.ext,x:0,y:0,z:-2,rot:0,sx:1,sy:1,sz:1});ui();props()};
+document.querySelector('main').addEventListener('input',e=>{const el=e.target,d=el.dataset;if(!d.k)return;const v=el.type==='checkbox'?el.checked:el.type==='range'?+el.value:el.value;
+ if('env'in d)cur.env={...cur.env,[d.k]:v};
+ else if(d.ly!==undefined)cur.env.layers=cur.env.layers.map((L,i)=>i===+d.ly?{...L,[d.k]:v}:L);
+ else{const p=cur.props[+d.pr];if(d.k==='s')p.sx=p.sy=p.sz=v;else p[d.k]=v;const g=group.children.find(g=>g.userData.p===p);if(g)place(g)}});
+document.querySelector('main').addEventListener('click',e=>{const d=e.target.dataset;if(d.rly!==undefined){cur.env.layers=cur.env.layers.filter((_,i)=>i!==+d.rly);ui()}if(d.rpr!==undefined){cur.props.splice(+d.rpr,1);ui();props()}});
+const load=async()=>{const d=await K.readJSON(PATH,{version:1,scenes:[]});return Array.isArray(d?.scenes)?d.scenes:[]};
+async function write(change,msg){say('Đang lưu lên GitHub…');try{const list=change(await load());await K.ghPutText(PATH,JSON.stringify({version:1,scenes:list},null,1),msg);all=list;ui();say('✓ Đã xong.')}catch(e){say('Chưa lưu được: '+e.message)}}
+$('save').onclick=()=>{if(!cur.name.trim())return say('Đặt tên cảnh trước đã.');const x=JSON.parse(JSON.stringify(cur));write(l=>[...l.filter(y=>y.id!==x.id),x],'Lưu cảnh mẫu: '+x.name)};
+$('del').onclick=async()=>{if(!all.some(x=>x.id===cur.id)||!confirm('Xóa cảnh “'+cur.name+'”?'))return;const id=cur.id;await write(l=>l.filter(y=>y.id!==id),'Xóa cảnh mẫu');if(!all.some(x=>x.id===id))open(blank())};
+$('preset').innerHTML=ENVK.ENV_PRESETS.map(([k,n])=>'<option value="'+k+'">'+n+'</option>').join('');
+$('addLy').innerHTML='<option value="">＋ Thêm lớp…</option>'+Object.entries(ENVK.LAYER_KINDS).filter(([k])=>k!=='lib').map(([k,x])=>'<option value="'+k+'">'+x.ic+' '+x.name+'</option>').join('');
+open(blank());size();
+try{all=await load();ui()}catch(e){say('Không đọc được kho cảnh: '+e.message)}
+try{lib=((await K.readJSON('library/assets.json',{items:[]}))?.items||[]).filter(x=>x.kind==='model'&&x.path&&/^env-/.test(x.category||''));$('addPr').innerHTML='<option value="">'+(lib.length?'＋ Thêm mô hình…':'Kho chưa có mô hình bối cảnh')+'</option>'+lib.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('')}catch(e){say('Không đọc được kho mô hình: '+e.message)}
+</script></body></html>

@@ -1127,8 +1127,12 @@ function fxPanel(s){const its=fxItems(s);
  for(const[g,gn]of FX.FX_GROUPS)h+='<label>'+gn+'</label><div class="grid">'+FX.FX_IDS.filter(id=>FX.FX[id].g===g&&!FX.FX[id].hidden).map(id=>'<button class="cd" data-fxadd="'+id+'" title="'+esc(FX.FX[id].note||FX.FX[id].name)+'"><div class="ic">'+FX.FX[id].ic+'</div><b>'+esc(FX.FX[id].name)+'</b></button>').join('')+'</div>';
  h+='<label>Hiệu ứng trong cảnh ('+its.length+')</label>'+(its.map(it=>'<div style="display:flex;gap:6px;margin:3px 0"><button data-fxsel="'+it.id+'" style="flex:1;text-align:left;'+(sel&&sel.id===it.id?'outline:1px solid var(--accent);':'')+'">'+esc(it.name||FX.FX[it.fx].name)+(it.on===false?' (tắt)':'')+'</button>'+(FX.hasGizmo(it.fx)?'':'')+'<button class="del" data-fxdel="'+it.id+'" title="Xóa hiệu ứng">✕</button></div>').join('')||'<div class="hint">Chưa có hiệu ứng nào trong cảnh.</div>');
  return h}
+const lySig=l=>JSON.stringify(Object.keys(l).filter(k=>k!=='id'&&k!=='seed'&&k!=='auto').sort().map(k=>[k,l[k]]));
+let LYDEF=null;const lyIsAuto=l=>{const g=lySig(l);if(l.auto)return l.auto===g;LYDEF=LYDEF||new Set(ENVK.ENV_PRESETS.flatMap(([k])=>ENVK.presetLayers(k).map(lySig)));return LYDEF.has(g)};
 $('panel').addEventListener('click',e=>{const el=e.target.closest('[data-envp],[data-envbundle]');if(!el||!P)return;const s=sc();
- if(el.dataset.envp){const old=(s.env&&s.env.layers)||[];s.env={preset:el.dataset.envp};if(old.length){s.env.layers=old;s.env.anchor=true}else{const pl=ENVK.presetLayers(el.dataset.envp);if(pl.length){s.env.layers=pl;s.env.anchor=true;lysel=null;say('Đã rải sẵn cảnh vật cho địa điểm này (cỏ, hoa, đá, lá, cánh hoa…) — sửa / xoá ở khung “Rải cây cối”.');setTimeout(()=>say(''),3200)}}touch();renderPanel();apply();return}
+ if(el.dataset.envp){/* đổi địa điểm: bỏ lớp rải sẵn của địa điểm cũ (chưa chỉnh), giữ lớp bạn tự thêm / đã chỉnh */
+  const own=((s.env&&s.env.layers)||[]).filter(l=>!lyIsAuto(l)),pl=ENVK.presetLayers(el.dataset.envp).map(l=>({...l,auto:lySig(l)}));
+  s.env={preset:el.dataset.envp};if(own.length||pl.length){s.env.layers=[...pl,...own];s.env.anchor=true;lysel=null}touch();renderPanel();apply();return}
  const pk=ENVK.envParams(s).preset,its=fxItems(s);let n=0;
  for(const o of ENVK.envBundle(pk)){if(its.some(x=>x.fx===o.fx&&x.bundle===pk))continue;const{fx,...over}=o;addFx(fx,{...over,bundle:pk},0);n++}
  tab='fx';renderTabs();renderAll();say(n?'Đã thêm '+n+' hiệu ứng vào timeline — chỉnh ở tab Hiệu ứng / Thuộc tính.':'Các hiệu ứng đi kèm đã có trong cảnh.');setTimeout(()=>say(''),2800)});
@@ -1200,8 +1204,16 @@ function lyClick(el,s){const q=a=>el.closest('['+a+']');let b;
  if(b=q('data-lyreset')){const L=lyFind(s,b.dataset.lyreset);if(L){const D=ENVK.layerDefaults(L.kind),keep={id:L.id,kind:L.kind,name:L.name,src:L.src,ref:L.ref,path:L.path,ext:L.ext,cat:L.cat};for(const k of Object.keys(L))delete L[k];Object.assign(L,D,keep);touch();renderPanel();apply()}return true}
  if(b=q('data-lysel')){lysel=lysel===b.dataset.lysel?null:b.dataset.lysel;renderPanel();return true}
  return false}
+/* ---------- Cảnh của tôi: cảnh mẫu tạo ở scenes.html (library/scenes.json) ---------- */
+let MYSC=null;
+function myScenesUI(){if(!MYSC){MYSC=[];K.readJSON('library/scenes.json',{scenes:[]}).then(d=>{MYSC=(d&&d.scenes)||[];if(MYSC.length)renderPanel()}).catch(()=>{MYSC=null})}
+ return '<label>⭐ Cảnh của tôi</label><div class="grid">'+MYSC.map(x=>'<button class="cd" data-mysc="'+esc(x.id)+'"><b>'+esc(x.name)+'</b></button>').join('')+'</div><div class="hint"><a href="./scenes.html">＋ Tạo / sửa cảnh mẫu</a></div>'}
+$('panel').addEventListener('click',async e=>{const b=e.target.closest('[data-mysc]');if(!b||!P)return;const x=(MYSC||[]).find(y=>y.id===b.dataset.mysc);if(!x)return;const s=sc(),c=JSON.parse(JSON.stringify(x));
+ s.bgt='env';s.env=c.env;lysel=null;
+ s.props=[...(s.props||[]).filter(p=>!p.tpl),...(c.props||[]).map(p=>({...p,id:uid(),tpl:true,rx:0,rz:0,lock:true,fixed:false,opacity:1}))];
+ sel=null;touch();const t0=t;await loadScene();t=t0;apply();renderAll();say('✓ Đã áp dụng cảnh “'+x.name+'”.');setTimeout(()=>say(''),2500)});
 function envBgUI(s){const P=ENVK.envParams(s),cur=P.preset,bn=ENVK.envBundle(cur);
- let h='<label>Địa điểm</label><div class="grid">'+ENVK.ENV_PRESETS.map(([k,n])=>'<button class="cd" data-envp="'+k+'"'+(k===cur?' style="border-color:var(--ac);background:#2a2740"':'')+'><b>'+n+'</b></button>').join('')+'</div>';
+ let h=myScenesUI()+'<label>Địa điểm</label><div class="grid">'+ENVK.ENV_PRESETS.map(([k,n])=>'<button class="cd" data-envp="'+k+'"'+(k===cur?' style="border-color:var(--ac);background:#2a2740"':'')+'><b>'+n+'</b></button>').join('')+'</div>';
  h+=ENVK.envFields(P,'env').map(f=>envField(f,P)).join('');
  if(bn.length)h+='<button data-envbundle="1" style="width:100%;margin-top:10px">✨ Thêm hiệu ứng đi kèm: '+esc(bn.map(x=>FX.FX[x.fx].name).join(', '))+'</button>';
  return h+scatterUI(s)+'<div class="hint">Nền chỉ là <b>địa điểm</b>. Sương mù, mờ ảo, biến dạng không khí, mây, bụi… nằm ở tab ✨ Hiệu ứng và dùng được với <b>mọi loại nền</b> (kể cả ảnh, video, ảnh 360°). Nút trên thêm sẵn vài hiệu ứng hợp với địa điểm vào timeline để bạn sửa / xoá.</div>'}
@@ -1376,7 +1388,7 @@ function envPanel(s){
  let h='<div class="hint">Bấm một mô hình để đặt vào cảnh “'+esc(s.name)+'”, hoặc kéo thẻ thả thẳng vào khung (vật rơi đúng chỗ thả trên mặt đất). Bấm vào vật trong khung để chọn; kéo thân vật để dời; dùng tay cầm 3 trục để dời ✥ / xoay ⟳ / đổi cỡ ⤢ (phím G / R / S, giữ Shift để xoay theo bước 15°).</div>';
  if(isP)h+='<label>Đang chọn: '+esc(it.name)+'</label>'+SCH.prop.map(([k,l,y])=>field(k,l,y,it[k]??EXDEF[k])).join('')+'<div class="r" style="margin-top:8px"><button data-pre="rot">Đặt lại xoay</button><button data-pre="scl">Đặt lại cỡ</button><button data-pre="gnd">Đặt xuống đất</button></div>';
  h+=''+(s.props.some(p=>p.id===pswapId)?'<div class="hint" style="border:1px solid var(--accent,#7c8cff);padding:6px;border-radius:6px">⇄ Đang đổi vật thể: bấm một mô hình trong “Mô hình của bạn” hoặc “Thư viện GitHub” bên dưới. Bấm ⇄ lần nữa để huỷ.</div>':'')+'<label>Trong cảnh ('+s.props.length+')</label>'+(s.props.map(p=>'<div class="li'+onc(p.id)+'" data-psel="'+p.id+'"><span>📦 '+esc(p.name)+'</span><button data-pswap="'+p.id+'" title="Đổi sang mô hình khác, giữ nguyên vị trí / tỉ lệ / keyframe"'+(pswapId===p.id?' class="pri"':'')+'>⇄</button><button data-pdup="'+p.id+'" title="Nhân bản">⧉</button><button class="del" data-prm="'+p.id+'" title="Xóa">✕</button></div>').join('')||'<div class="hint">Chưa có mô hình nào.</div>');
- h+=floorUI(s);h+=scatterUI(s);
+ h+=floorUI(s);h+='<div class="hint">🌱 Rải cỏ, hoa, đá… và chỉnh các lớp đã rải: ở tab <b>Cảnh</b>.</div>';
  h+='<label>Mô hình của bạn</label><input type="file" id="fm" accept="'+M.acceptOf(M.ITEM_EXTS)+'" multiple hidden><button id="fmb" class="pri" style="width:100%">+ Nhập mô hình từ máy (.glb .gltf .fbx .obj .dae .stl .ply .vrm)…</button><div class="grid">'+lmodels.map(m=>'<div class="cd" draggable="true" data-addp="loc:'+m.id+'" title="'+esc(m.name)+'"><div class="ic">📦</div><b>'+esc(m.name)+'</b><button class="x" style="right:auto;left:8px" data-lyadd="loc:'+m.id+'" title="Rải thành lớp lên địa điểm">🌱</button><button class="del x" data-delmdl="'+m.id+'">✕</button></div>').join('')+'</div><div class="hint">Mô hình nhập từ máy chỉ lưu trong trình duyệt này; nếu muốn dùng lâu dài và trên máy khác, hãy tải lên Kho tài nguyên.</div>';
  return h+'<label>Thư viện GitHub</label>'+envHtml()}
 function envClick(el,s){
