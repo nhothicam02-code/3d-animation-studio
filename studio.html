@@ -64,6 +64,7 @@ body:not(.help) #panel .hint.long{display:none}#bHelp.on{border-color:var(--ac)}
 <div id="ldr" hidden><div class="bar"><i id="ldrb"></i></div><div class="tx" id="ldrt"></div></div>
 <dialog id="dBulk" style="width:min(520px,92vw);max-height:86vh;overflow:auto"></dialog>
 <dialog id="dDup"><h3 id="dupT">Nhân đôi cảnh</h3><button id="dupAll" class="pri" style="width:100%;margin-top:10px">⧉ Nhân đôi tất cả</button><div class="hint" style="margin-top:14px">Hoặc chỉ lấy những phần bạn tích:</div><div id="dupL" style="display:grid;gap:8px;margin-top:8px;max-height:45vh;overflow:auto"></div><div class="r" style="margin-top:12px"><button id="dupSel" class="pri">Nhân đôi mục đã chọn</button><button id="dupX">Đóng</button></div></dialog>
+<dialog id="dRg"><h3 id="rgT">Vùng mắt, miệng</h3><div id="rgK" class="r"><button data-k="mouth">👄 Miệng</button><button data-k="eyeL">👁 Mắt trái</button><button data-k="eyeR">👁 Mắt phải</button></div><canvas id="rgC" width="800" height="800" style="width:100%;max-height:48vh;aspect-ratio:1;object-fit:contain;touch-action:none;background:#f7f1ea;border-radius:8px;margin-top:8px"></canvas><div class="hint">Rê trong khung để dời, kéo ô vuông ở góc để đổi cỡ, rê bên ngoài để khoanh lại.</div><div class="r" style="margin-top:6px"><button id="rgZ">🔍 Gần / toàn ảnh</button><button id="rgP">👀 Xem thử nhắm / khép</button><button id="rgDel">Xóa vùng riêng</button></div><label class="chk" style="margin-top:8px"><input type="checkbox" id="rgAll"><span>Đặt làm mặc định cho các biểu cảm chưa khoanh riêng</span></label><div class="hint" id="rgMsg"></div><div class="r" style="margin-top:8px"><button id="rgSave" class="pri">Lưu</button><button id="rgX">Đóng</button></div></dialog>
 <dialog id="dMs"><h3 id="msT">Sao chép thuộc tính giọng</h3><div class="hint" id="msH"></div><div id="msOpt" style="margin-top:10px"></div><label class="chk" style="margin-top:10px"><input type="checkbox" id="msAll" checked> Chọn tất cả</label><div id="msL" style="max-height:260px;overflow:auto;margin-top:6px;display:grid;gap:6px"></div><div class="r" style="margin-top:12px"><button id="msGo" class="pri">Áp dụng</button><button id="msX">Đóng</button></div></dialog>
 <script type="module">
 import * as THREE from 'three';
@@ -755,6 +756,55 @@ function autoSpeaker(){const{it,ch}=tab==='clip'?clipCtx():exprCtx();const sp=sp
 let resumeAt=null;
 function holdPlay(){if(!playing)return;resumeAt={t,si,all:allMode};pause()}
 function resumePlay(){const r=resumeAt;resumeAt=null;if(r&&!playing&&r.si===si&&Math.abs(r.t-t)<1e-3)play(r.all)}
+/* ---------- Sửa vùng mắt / miệng của một biểu cảm ngay trong Studio (lưu vào library/skins.json) ---------- */
+const RGK={mouth:['👄 Miệng','#b79cff',{x:.4,y:.6,w:.2,h:.12,a:.4,min:.06,f:.18}],eyeL:['👁 Mắt trái','#4fd1ff',{x:.28,y:.3,w:.18,h:.1,a:.5,min:.05,f:.2}],eyeR:['👁 Mắt phải','#ffb454',{x:.54,y:.3,w:.18,h:.1,a:.5,min:.05,f:.2}]};
+let RG=null;
+function rgView(){const u=Object.values(RG.reg).filter(Boolean);if(!RG.zoom||!u.length)return{x:0,y:0,w:1,h:1};
+ const x0=Math.min(...u.map(r=>r.x)),y0=Math.min(...u.map(r=>r.y)),x1=Math.max(...u.map(r=>r.x+r.w)),y1=Math.max(...u.map(r=>r.y+r.h)),
+  n=Math.min(1,Math.max(x1-x0,y1-y0)*1.5),cl=v=>Math.min(1-n,Math.max(0,v));return{x:cl((x0+x1-n)/2),y:cl((y0+y1-n)/2),w:n,h:n}}
+function rgDraw(){const cv=$('rgC'),c=cv.getContext('2d'),v=RG.view,W=RG.comp.width,H=RG.comp.height;
+ let src=RG.comp;
+ if(RG.test){src=document.createElement('canvas');src.width=W;src.height=H;const q=src.getContext('2d');q.drawImage(RG.comp,0,0);const tmp=document.createElement('canvas');for(const r of Object.values(RG.reg))if(r)SK.squashMouth(q,RG.comp,RG.base,r,0,tmp,true)}
+ c.clearRect(0,0,cv.width,cv.height);c.drawImage(src,v.x*W,v.y*H,v.w*W,v.h*H,0,0,cv.width,cv.height);
+ if(!RG.test)for(const k in RGK){const r=RG.reg[k];if(!r)continue;const X=(r.x-v.x)/v.w*cv.width,Y=(r.y-v.y)/v.h*cv.height,w=r.w/v.w*cv.width,h=r.h/v.h*cv.height;
+  c.strokeStyle=RGK[k][1];c.lineWidth=k===RG.k?5:2;c.strokeRect(X,Y,w,h);if(k===RG.k){c.fillStyle=RGK[k][1];c.fillRect(X+w-16,Y+h-16,32,32)}}
+ $('rgK').querySelectorAll('button').forEach(b=>b.classList.toggle('pri',b.dataset.k===RG.k))}
+async function rgOpen(skinId,exId){
+ try{const list=await SK.loadSkins(),sk=list.find(x=>x.id===skinId),e=sk&&sk.expressions.find(x=>x.id===exId);if(!e)return say('Không tìm thấy biểu cảm này trong kho skin.');
+  const[base,img]=await Promise.all([SK.loadImage(sk.base),SK.loadImage(e.file)]),f=Math.min(1,1536/Math.max(base.width,base.height)),comp=document.createElement('canvas');
+  comp.width=Math.round(base.width*f);comp.height=Math.round(base.height*f);const c=comp.getContext('2d');c.drawImage(base,0,0,comp.width,comp.height);c.drawImage(img,0,0,comp.width,comp.height);
+  const reg={},was={};for(const k in RGK){const r=e[k]||sk[k]||(k!=='mouth'?null:undefined);reg[k]=r?{...r}:null;was[k]=JSON.stringify(reg[k])}
+  RG={skinId,exId,comp,base:comp,reg,was,k:'mouth',zoom:true,test:false,drag:null};
+  const b0=document.createElement('canvas');b0.width=comp.width;b0.height=comp.height;b0.getContext('2d').drawImage(base,0,0,comp.width,comp.height);RG.base=b0;
+  RG.view=rgView();$('rgT').textContent='Vùng của “'+e.name+'”';$('rgAll').checked=false;$('rgMsg').textContent='';rgDraw();$('dRg').showModal()}
+ catch(err){say('Không mở được ảnh biểu cảm: '+err.message)}}
+function rgInit(){const cv=$('rgC'),pt=e=>{const b=cv.getBoundingClientRect(),v=RG.view;return{x:v.x+(e.clientX-b.left)/b.width*v.w,y:v.y+(e.clientY-b.top)/b.height*v.h}},cl=v=>Math.min(1,Math.max(0,v));
+ cv.onpointerdown=e=>{if(!RG||RG.test)return;const p=pt(e),r=RG.reg[RG.k],near=RG.view.w*.07;cv.setPointerCapture(e.pointerId);
+  RG.drag=r&&Math.abs(p.x-r.x-r.w)<near&&Math.abs(p.y-r.y-r.h)<near?{m:'size',p,r:{...r}}:r&&p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<=r.y+r.h?{m:'move',p,r:{...r}}:{m:'new',p,r:{...(r||RGK[RG.k][2])},old:r}};
+ cv.onpointermove=e=>{const d=RG&&RG.drag;if(!d)return;const p=pt(e),r={...d.r};
+  if(d.m==='move'){r.x=Math.min(1-r.w,cl(r.x+p.x-d.p.x));r.y=Math.min(1-r.h,cl(r.y+p.y-d.p.y))}
+  else if(d.m==='size'){r.w=Math.max(.01,cl(p.x)-r.x);r.h=Math.max(.01,cl(p.y)-r.y)}
+  else{r.x=cl(Math.min(p.x,d.p.x));r.y=cl(Math.min(p.y,d.p.y));r.w=Math.abs(cl(p.x)-cl(d.p.x));r.h=Math.abs(cl(p.y)-cl(d.p.y));if(r.w<.01||r.h<.01)return}
+  RG.reg[RG.k]=r;rgDraw()};
+ cv.onpointerup=cv.onpointercancel=()=>{if(RG)RG.drag=null};
+ $('rgK').onclick=e=>{const k=e.target.dataset.k;if(k){RG.k=k;rgDraw()}};
+ $('rgZ').onclick=()=>{RG.zoom=!RG.zoom;RG.view=rgView();rgDraw()};
+ $('rgP').onclick=()=>{RG.test=!RG.test;$('rgP').textContent=RG.test?'✏️ Sửa tiếp':'👀 Xem thử nhắm / khép';rgDraw()};
+ $('rgDel').onclick=()=>{RG.reg[RG.k]=null;rgDraw()};
+ $('rgX').onclick=()=>$('dRg').close();
+ $('rgSave').onclick=async()=>{const all=$('rgAll').checked,btn=$('rgSave');btn.disabled=true;$('rgMsg').textContent='Đang lưu lên GitHub…';
+  try{const list=await SK.loadSkins(),sk=list.find(x=>x.id===RG.skinId),ex=sk&&sk.expressions.find(x=>x.id===RG.exId);if(!ex)throw Error('biểu cảm đã bị xóa');
+   let n=0;for(const k in RGK){const r=RG.reg[k];if(JSON.stringify(r)===RG.was[k])continue;n++;
+    if(!r)delete ex[k];else{for(const q of['x','y','w','h'])r[q]=Math.round(r[q]*1e4)/1e4;ex[k]=r;if(all)sk[k]={...r}}}
+   if(all)for(const k in RGK)if(RG.reg[k])sk[k]={...RG.reg[k]};
+   if(!n&&!all){$('dRg').close();return}
+   await SK.saveSkins(list,'Sửa vùng mắt, miệng: '+ex.name);
+   SKINS=Promise.resolve(list);SKT=Date.now();$('dRg').close();const t0=t;await loadScene();t=t0;syncTp();apply();renderPanel();say('✓ Đã lưu vùng mới.')}
+  catch(err){$('rgMsg').textContent='Chưa lưu được: '+err.message}
+  finally{btn.disabled=false}};
+}
+rgInit();
+$('panel').addEventListener('click',e=>{const b=e.target.closest('[data-reg]');if(!b)return;const{ch}=exprCtx(),k=ch&&R[ch.id]&&R[ch.id].skin;if(k)rgOpen(k.skin.id,b.dataset.reg)});
 function exprPanel(){const{it,ch}=exprCtx();
  if(!ch)return '<div class="hint">Bấm nhân vật trong khung video (hoặc tên nhân vật trên timeline) rồi vào tab này để thêm biểu cảm mới, hoặc bấm một clip biểu cảm trên timeline để thay / thêm.</div>';
  const k=R[ch.id]&&R[ch.id].skin,L=(k&&k.list)||[];
@@ -766,7 +816,8 @@ function exprPanel(){const{it,ch}=exprCtx();
  let h=it?'<b>✏️ Clip biểu cảm · '+esc(ch.name)+'</b><div class="hint">Đang dùng: <b>'+esc(nm(it.expr))+'</b>. Chọn biểu cảm trong lưới rồi bấm “Thay” hoặc “Thêm mới”.</div>'+field('amt','Độ đậm','r',it.amt??1)+field('sync','Nhép miệng theo thoại (khi nhân vật đang nói)','b',it.sync!==false)+field('rest','Miệng khi không nói (0 = khép, 1 = như ảnh)','r',it.rest??0)+field('mamp','Biên độ nhép — % độ mở miệng khép lại ở nhịp nhỏ nhất (mặc định 0,5 · 1 = khép hẳn)','r',it.mamp??.5)+field('blink','Tự nháy mắt trong clip này (tắt cho biểu cảm đã nhắm mắt / cười híp)','b',it.blink!==false)+field('tblink','Nháy mắt một cái khi chuyển sang biểu cảm này','b',it.tblink!==false)+field('start','Bắt đầu (s)','n',it.start)+field('dur','Độ dài (s)','n',it.dur)
    +'<button class="del" data-act="del" style="width:100%;margin-top:6px">Xóa clip</button>'
   :'<b>😀 Thêm biểu cảm · '+esc(ch.name)+'</b><div class="hint">Chọn một biểu cảm trong lưới rồi bấm nút để thêm clip vào timeline tại đường đỏ (dài 2 giây).</div>';
- return bar+sb+h+'<div class="grid">'+L.map(e=>'<button class="cd'+(exPick===e.id?' on':'')+'" data-expr="'+esc(e.id)+'" title="'+esc(e.name)+'"><span class="ex-th">'+(base?'<img data-skp="'+esc((R[ch.id].skin.skin.baseThumb)||base)+'" alt="">':'')+'<img data-skp="'+esc(e.thumb||e.file)+'" alt=""></span><b>'+esc(e.name)+'</b>'+(it&&it.expr===e.id?'<small>đang dùng</small>':'')+'</button>').join('')+'</div>'}
+ const rg=on?'<button data-reg="'+esc(exPick)+'" style="width:100%;margin:6px 0">🎯 Sửa vùng mắt, miệng của “'+esc(nm(exPick))+'”</button>':'';
+ return bar+sb+rg+h+'<div class="grid">'+L.map(e=>'<button class="cd'+(exPick===e.id?' on':'')+'" data-expr="'+esc(e.id)+'" title="'+esc(e.name)+'"><span class="ex-th">'+(base?'<img data-skp="'+esc((R[ch.id].skin.skin.baseThumb)||base)+'" alt="">':'')+'<img data-skp="'+esc(e.thumb||e.file)+'" alt=""></span><b>'+esc(e.name)+'</b>'+(it&&it.expr===e.id?'<small>đang dùng</small>':'')+'</button>').join('')+'</div>'}
 /** Nút bên trên lưới: add = tạo clip mới với biểu cảm đang chọn (đang sửa clip thì chọn luôn clip mới) · rep = đổi biểu cảm của clip đang sửa. */
 function exprGo(mode){const{it,ch}=exprCtx();if(!ch||!exPick)return;
  if(mode==='rep'&&it){it.expr=exPick;touch();renderTL();renderPanel();apply();return}
