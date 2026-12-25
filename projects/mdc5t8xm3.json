@@ -1,0 +1,452 @@
+{
+ "id": "mdc5t8xm3",
+ "name": "bạn tốt làm robot",
+ "created": 1798212282987,
+ "updated": 1798213732595,
+ "scenes": [
+  {
+   "id": "fizo7uxm3",
+   "name": "Cảnh 1",
+   "duration": 4.93,
+   "bg": "#171923",
+   "cam": null,
+   "chars": [
+    {
+     "id": "rqorkex2f",
+     "file": "Soi_xam.character.json",
+     "name": "Sói xám cute",
+     "custom": {
+      "id": "soi-xam-cute-mxf6k1cw",
+      "dataPath": "characters/custom/soi-xam-cute-mxf6k1cw.json",
+      "name": "Sói xám cute"
+     },
+     "x": 0.01,
+     "z": 0.09,
+     "rot": 0,
+     "scale": 1,
+     "opacity": 1,
+     "y": 0,
+     "rx": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "clips": [
+      {
+       "id": "rz9zdo8mp",
+       "clip": "noi-chuyen-nhe-nhang",
+       "start": 0,
+       "dur": 4.93333,
+       "loop": true
+      }
+     ],
+     "kf": {
+      "pos": [
+       {
+        "id": "ogbeitis9",
+        "t": 0.03333,
+        "v": [
+         0.01,
+         0,
+         0.09
+        ],
+        "e": "ease"
+       }
+      ],
+      "rot": [
+       {
+        "id": "dsz03sis9",
+        "t": 0.03333,
+        "v": [
+         0,
+         0,
+         0
+        ],
+        "e": "ease"
+       }
+      ],
+      "scl": [
+       {
+        "id": "9tap19is9",
+        "t": 0.03333,
+        "v": [
+         1,
+         1,
+         1
+        ],
+        "e": "ease"
+       }
+      ]
+     }
+    }
+   ],
+   "props": [],
+   "tracks": [
+    {
+     "id": "dcpefgk2k",
+     "items": []
+    },
+    {
+     "id": "0cv7j2muj",
+     "items": [
+      {
+       "id": "vip3a31rv",
+       "type": "tts",
+       "start": 0,
+       "text": "Xin chào các bạn",
+       "lang": "vi",
+       "voice": "",
+       "ch": "rqorkex2f",
+       "rate": 1,
+       "pitch": 1,
+       "vol": 1,
+       "dur": 4.666666666666667,
+       "talkfx": "tilt",
+       "media": "r9g0z7ox1",
+       "off": 1.0666666666666667
+      }
+     ]
+    },
+    {
+     "id": "u1nhczq50",
+     "items": [
+      {
+       "id": "0cyselq50",
+       "type": "expr",
+       "start": 1.0333333333333334,
+       "ch": "rqorkex2f",
+       "expr": "ex-mxf0fto9b1g",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": false,
+       "dur": 1.5
+      },
+      {
+       "id": "2jcdpdfg1",
+       "type": "expr",
+       "start": 3.2,
+       "ch": "rqorkex2f",
+       "expr": "ex-mxf0g40w8si",
+       "amt": 1,
+       "sync": false,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": false,
+       "dur": 1.5
+      }
+     ]
+    },
+    {
+     "id": "301kdvvuy",
+     "items": [
+      {
+       "id": "voj56lvuy",
+       "type": "expr",
+       "start": 0,
+       "ch": "rqorkex2f",
+       "expr": "ex-mxf0fp4jpya",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 2
+      },
+      {
+       "id": "rt4kchc6s",
+       "type": "expr",
+       "start": 2.2666666666666666,
+       "ch": "rqorkex2f",
+       "expr": "ex-mxf0fp4jpya",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": false,
+       "dur": 2,
+       "tblink": false
+      }
+     ]
+    },
+    {
+     "id": "dq0fh8usr",
+     "items": []
+    },
+    {
+     "id": "dykxaaed6",
+     "items": [
+      {
+       "id": "u3cuhwed6",
+       "type": "aud",
+       "start": 0,
+       "vol": 0.3,
+       "dur": 4.9,
+       "url": "",
+       "media": "stk-amb-birds",
+       "name": "🐦 Chim hót (môi trường)"
+      }
+     ]
+    },
+    {
+     "id": "32m0uqbsa",
+     "items": [
+      {
+       "id": "76pr9sbsa",
+       "type": "aud",
+       "start": 0,
+       "vol": 0.03,
+       "dur": 4.9,
+       "url": "",
+       "media": "lib:silent-partner-spring-in-my-step-mxqay1addap",
+       "name": "Silent Partner   Spring In My Step"
+      }
+     ]
+    }
+   ],
+   "lights": [
+    {
+     "id": "gt1ryvojf",
+     "name": "Môi trường 1",
+     "lt": "amb",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": -2.4,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 0.6,
+     "y": 3
+    }
+   ],
+   "bgt": "pano",
+   "bg2": "#5b3fa8",
+   "bga": 135,
+   "bgfit": "cover",
+   "bgz": 100,
+   "bgx": 0,
+   "bgy": 0,
+   "camk": {
+    "id": "v6amaoxoq",
+    "name": "Camera",
+    "isCam": true,
+    "cpx": -0.7276,
+    "cpy": 0.7051,
+    "cpz": 1.9362,
+    "ctx": -0.1321,
+    "cty": 1.0242,
+    "ctz": 0.1256,
+    "cfov": 35,
+    "kf": {
+     "pos": [
+      {
+       "id": "rs5hr8922",
+       "t": 0,
+       "v": [
+        -1.47723,
+        1.08784,
+        2.86942
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "81sc2ik45",
+       "t": 0.03333,
+       "v": [
+        -1.47706,
+        1.08739,
+        2.8695
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "9eei7davs",
+       "t": 0.06667,
+       "v": [
+        -0.87556,
+        1.21358,
+        2.7493
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "wo8wvpqg0",
+       "t": 1.6,
+       "v": [
+        -0.88733,
+        0.97311,
+        2.05895
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "qdoflfcdr",
+       "t": 2.9,
+       "v": [
+        -1.44449,
+        0.71308,
+        1.63054
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "5cjyifps2",
+       "t": 3.8,
+       "v": [
+        -0.72765,
+        0.70506,
+        1.93624
+       ],
+       "e": "ease"
+      }
+     ],
+     "rot": [
+      {
+       "id": "m72rpw922",
+       "t": 0,
+       "v": [
+        0,
+        0.9,
+        0
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "ujjtsqk45",
+       "t": 0.03333,
+       "v": [
+        0,
+        0.9,
+        0
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "l1mywwavs",
+       "t": 0.06667,
+       "v": [
+        -0.00226,
+        0.85726,
+        0.02497
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "y8bkr2qg0",
+       "t": 1.6,
+       "v": [
+        -0.0334,
+        1.1175,
+        0.2053
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "s21d78cdr",
+       "t": 2.9,
+       "v": [
+        -0.0334,
+        1.1175,
+        0.2053
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "3rs0yups2",
+       "t": 3.8,
+       "v": [
+        -0.1321,
+        1.02423,
+        0.12559
+       ],
+       "e": "ease"
+      }
+     ],
+     "scl": [
+      {
+       "id": "v8mygb922",
+       "t": 0,
+       "v": [
+        35
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "hpsvmgk45",
+       "t": 0.03333,
+       "v": [
+        35
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "2vqap8avs",
+       "t": 0.06667,
+       "v": [
+        35
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "f6m4yoqg0",
+       "t": 1.6,
+       "v": [
+        35
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "xeoyl5cdr",
+       "t": 2.9,
+       "v": [
+        35
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "7cpn2sps2",
+       "t": 3.8,
+       "v": [
+        35
+       ],
+       "e": "ease"
+      }
+     ]
+    }
+   },
+   "bgm": "idbccit40",
+   "cine": {
+    "mode": "day"
+   }
+  }
+ ],
+ "fmt": {
+  "aspect": "16:9",
+  "res": 1080,
+  "fps": 30,
+  "w": 1920,
+  "h": 1080
+ },
+ "trans": {
+  "type": "dip",
+  "dur": 0.35,
+  "color": "#000000",
+  "edge": false
+ },
+ "genClips": {},
+ "film": {
+  "vol": 35,
+  "duck": 40,
+  "fade": 2,
+  "tracks": []
+ },
+ "autoTrim": true
+}
