@@ -2558,9 +2558,22 @@ const undoBox=(text,fn)=>{
   msg.replaceChildren(text,mk('button',{textContent:'Hoàn tác',onclick:()=>{msg.hidden=true;fn()}}));
   msg.hidden=false;clearTimeout(timer);timer=setTimeout(()=>msg.hidden=true,5000);
 };
+/* bấm nút ×, + Thêm cảnh… khi ô tên còn đang chọn: bỏ chọn trước để danh sách vẽ lại ngay */
+list.addEventListener('click',e=>{if(e.target.tagName==='BUTTON')document.activeElement?.blur?.()},true);
 const lines=s=>(s.tracks||[]).flatMap(r=>r.items||[]).filter(x=>x.type==='dlg'||x.type==='txt').sort((a,b)=>a.start-b.start);
+/* số thứ tự kiêm tay cầm kéo thả: giữ rồi kéo lên / xuống để xếp lại cảnh */
+function handle(i){const h=mk('b',{textContent:'☰ '+(i+1),title:'Giữ và kéo để đổi thứ tự',onclick:e=>e.stopPropagation()});let d=null;
+  const clear=()=>list.querySelectorAll('.mRow').forEach(r=>r.classList.remove('drag','before','after'));
+  h.onpointerdown=e=>{e.preventDefault();document.activeElement?.blur?.();h.setPointerCapture(e.pointerId);d={y:e.clientY,top:list.scrollTop,to:i}};
+  h.onpointermove=e=>{if(!d)return;const box=list.getBoundingClientRect();if(e.clientY<box.top+50)list.scrollTop-=12;else if(e.clientY>box.bottom-50)list.scrollTop+=12;
+    const rows=[...list.querySelectorAll('.mRow')],row=rows[i],others=rows.filter(r=>r!==row);clear();row.classList.add('drag');
+    row.style.transform='translateY('+(e.clientY-d.y+list.scrollTop-d.top)+'px)';
+    d.to=others.filter(r=>{const b=r.getBoundingClientRect();return b.top+b.height/2<e.clientY}).length;
+    if(d.to!==i){if(d.to<others.length)others[d.to].classList.add('before');else others[others.length-1].classList.add('after')}};
+  h.onpointerup=h.onpointercancel=e=>{if(!d)return;const to=e.type==='pointerup'?d.to:i;d=null;clear();const row=h.parentElement;row.style.transform='';if(to!==i)moveScene(i,to)};
+  return h}
 function draw(){
-  if(!P||list.contains(document.activeElement))return;
+  const f=document.activeElement;if(!P||(f&&f.tagName==='INPUT'&&list.contains(f)))return;   // chỉ hoãn vẽ lại khi đang gõ, không phải khi vừa bấm nút
   const top=list.scrollTop;
   list.replaceChildren(...P.scenes.map((s,i)=>{
     const name=mk('input',{value:s.name,ariaLabel:'Tên cảnh',onchange:()=>{s.name=name.value;touch();renderStrip()}});
@@ -2569,7 +2582,7 @@ function draw(){
       P.scenes.splice(i,1);touch();go(Math.min(si>i?si-1:si,P.scenes.length-1));
       undoBox('Đã xoá '+s.name,()=>{if(P!==p)return;P.scenes.splice(i,0,s);touch();go(i)});
     }});
-    const row=mk('div',{className:'mRow'+(i===si?' on':''),onclick:e=>{if(e.target!==del&&i!==si)go(i)}},mk('b',{textContent:i+1}),name,del);
+    const row=mk('div',{className:'mRow'+(i===si?' on':''),onclick:e=>{if(e.target!==del&&i!==si)go(i)}},handle(i),name,mk('button',{textContent:'⧉',ariaLabel:'Nhân đôi cảnh',onclick:e=>{e.stopPropagation();si=i;sel=null;dupScene()}}),del);
     if(i===si){
       for(const x of lines(s)){
         const t=mk('input',{value:x.text||'',ariaLabel:x.who||'Chữ',onchange:()=>{syncSubVoice(x,t.value);x.text=t.value;touch();renderAll();renderOv()}});
@@ -2617,11 +2630,11 @@ body.m[data-tool=proj] header nav>*{min-height:44px}
 body.m #mBar{display:flex;position:fixed;inset:auto 0 0;height:52px;border-top:1px solid var(--line);background:var(--bg);z-index:21}
 #mBar button{flex:1;border:0;background:none;color:inherit}#mBar .on{color:var(--ac);font-weight:700}
 body.m #mPlay{display:block;position:fixed;left:8px;top:calc(45dvh - 52px);width:44px;height:44px;padding:0;border-radius:22px;z-index:19}
-.mRow{display:grid;grid-template-columns:36px 1fr 48px;align-items:center;border-bottom:1px solid var(--line);border-left:4px solid transparent}
-.mRow.on{border-left-color:var(--ac)}.mRow b{text-align:center;opacity:.6}
+.mRow{display:grid;grid-template-columns:52px 1fr 44px 44px;align-items:center;border-bottom:1px solid var(--line);border-left:4px solid transparent}
+.mRow.on{border-left-color:var(--ac);background:rgba(154,132,255,.18)}.mRow b{text-align:center;opacity:.6;align-self:stretch;min-height:44px;display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none;cursor:grab}.mRow.on>b{opacity:1;color:var(--ac)}.mRow.drag{position:relative;z-index:2;opacity:.85;background:#2a2740}.mRow.before{box-shadow:0 -3px 0 var(--ac)}.mRow.after{box-shadow:0 3px 0 var(--ac)}
 #mList input{font:16px system-ui;background:none;border:0;color:inherit;min-height:44px;width:100%;min-width:0;padding:0}
 #mList button{border:0;background:none;color:inherit;min-height:44px}
-.mRow label{grid-column:2/4;display:flex;align-items:center;gap:6px}.mRow .mBg{grid-column:2/4;text-align:left;color:var(--ac)}
+.mRow label{grid-column:2/-1;display:flex;align-items:center;gap:6px}.mRow .mBg{grid-column:2/-1;text-align:left;color:var(--ac)}
 #mList #mAdd{width:100%;color:var(--ac);font-weight:700}
 #mMsg:not([hidden]){display:flex;position:fixed;left:8px;right:8px;bottom:60px;z-index:30;justify-content:space-between;align-items:center;padding:4px 12px;background:var(--text);color:var(--bg);border-radius:8px}
 #mMsg button{min-height:44px;border:0;background:none;color:inherit;font-weight:700}
