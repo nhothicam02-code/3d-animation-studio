@@ -28,6 +28,7 @@ aside{grid-row:1;grid-column:2;background:var(--panel);border-left:1px solid var
 .cd small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.grid.g-sm{grid-template-columns:repeat(4,1fr);gap:5px}.grid.g-sm .cd{padding:3px}.grid.g-sm .cd b{font-size:9px;margin-top:3px}.grid.g-sm .cd .ic{font-size:16px}.grid.g-sm .cd .x{right:4px;top:4px;font-size:9px;padding:0 4px}.srl{display:flex;flex-direction:column;gap:4px;margin-top:8px}.sr{display:flex;align-items:center;gap:8px;padding:4px 6px;background:var(--p2);border:1px solid var(--line);border-radius:6px;cursor:pointer;min-width:0}.sr:hover{border-color:var(--ac)}.sr img,.sr video{width:44px;height:28px;flex:none;object-fit:cover;border-radius:4px;background:#303241;display:block}.sr .ic{width:44px;height:28px;flex:none;border-radius:4px;background:#303241;display:grid;place-items:center;font-size:14px}.sr b{flex:1;min-width:0;font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sr small{flex:none;color:var(--muted);font-size:10px}.sr .del{flex:none;padding:0 6px}.sr.lc{padding:3px 8px}.sr .ti{flex:none;width:18px;text-align:center}.svb{display:flex;gap:6px;margin-top:8px}.svb select{flex:1;min-width:0}.svv{display:flex;gap:4px;margin-top:6px}.svv button{flex:1;padding:4px 0;font-size:15px}.svv button.on{border-color:var(--ac);background:#2a2740}.cd .pv{right:auto;left:8px}.grid.g-sm .cd .pv{left:4px;right:auto}.sr .pv{flex:none;padding:0 6px}
 #tlw{grid-column:1/-1;grid-row:2;display:flex;flex-direction:column;background:var(--panel);border-top:1px solid var(--line);min-height:0}#tb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 10px;border-bottom:1px solid var(--line)}#sc{display:flex;gap:4px;overflow-x:auto;flex:1;min-width:140px}#sc button{flex:none;font-weight:500}#sc .on{border-color:var(--ac);background:#2a2740}#tm{font-size:12px;color:var(--muted);min-width:78px}
 #tl,#kf{flex:1;overflow:auto;user-select:none}
+#kf{-webkit-user-select:none;-webkit-touch-callout:none}#kf .kd,#kf [data-kseek]{touch-action:none}
 #tt{display:flex;gap:6px;align-items:center;padding:5px 10px 0;flex-wrap:wrap;background:var(--panel)}#tt>button{padding:4px 14px;font-weight:700}#tt>button.on{background:var(--ac);color:#171322}
 #kfc{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-left:8px}#kfc button,#kfc select{padding:3px 9px;font-size:12px}#kfc select{width:auto}#kfc .on{border-color:#ff5d73;color:#ff8585}
 .kl{background-image:linear-gradient(90deg,#343847 1px,transparent 1px)}.krul{position:sticky;top:0;z-index:5;background:var(--panel)}.krow{height:28px}
@@ -1210,12 +1211,22 @@ $('kf').addEventListener('pointerdown',e=>{if(e.button)return;const s=sc(),d=e.t
   const oid=d.dataset.kobj;if(!(s.camk&&oid===s.camk.id)&&(!sel||sel.id!==oid)){sel={id:oid};renderPanel();renderOv()}
   kd={x:e.clientX,moved:false,items:[...KF.sel].map(i=>kfFind(i)).filter(Boolean).map(f=>({f,t0:f.key.t}))};renderKF();e.preventDefault();return}
  if(e.target.closest('[data-kseek]')){ks=true;seekK(e);return}
- if(e.target.closest('.kl')){kb={x:e.clientX,y:e.clientY,shift:e.shiftKey,base:new Set(KF.sel),el:null};e.preventDefault()}});
+ if(e.target.closest('.kl')){const b={x:e.clientX,y:e.clientY,shift:e.shiftKey,base:new Set(KF.sel),el:null,id:e.pointerId};
+  if(e.pointerType!=='touch'){kb=b;e.preventDefault();return}
+  /* cảm ứng: vuốt = cuộn, giữ yên một lúc rồi rê = chọn vùng */
+  kbStop();KP={b,tm:setTimeout(()=>{KP=null;kb=b;navigator.vibrate&&navigator.vibrate(30);say('Đang chọn vùng: rê ngón tay rồi thả.');setTimeout(()=>say(''),1500)},350)}}});
+let KP=null;const kbStop=()=>{if(KP){clearTimeout(KP.tm);KP=null}if(kb){if(kb.el)kb.el.remove();kb=null}};
+$('kf').addEventListener('touchmove',e=>{if(kb&&e.cancelable)e.preventDefault()},{passive:false});
+$('kf').addEventListener('contextmenu',e=>e.preventDefault());
+$('kf').addEventListener('scroll',()=>{if(KP)kbStop()});
+addEventListener('pointercancel',e=>{ks=false;kbStop();if(kd){const d=kd;kd=null;if(d.moved){touch();renderTL()}}});
 addEventListener('pointermove',e=>{
+ if(KP&&Math.hypot(e.clientX-KP.b.x,e.clientY-KP.b.y)>8)kbStop();
  if(ks){seekK(e);return}
  if(kd){const fps=P.fmt.fps,df=Math.round((e.clientX-kd.x)/pps*fps);if(!kd.moved&&!df)return;kd.moved=true;const arrs=new Set();for(const{f,t0}of kd.items){f.key.t=Math.max(0,r5(t0+df/fps));arrs.add(f.a)}arrs.forEach(a=>a.sort((p,q)=>p.t-q.t));renderKF();apply();renderOv();return}
  if(kb){const x0=Math.min(kb.x,e.clientX),y0=Math.min(kb.y,e.clientY),w=Math.abs(e.clientX-kb.x),h=Math.abs(e.clientY-kb.y);if(!kb.el&&w+h<4)return;if(!kb.el){kb.el=document.createElement('div');kb.el.id='kbox';document.body.appendChild(kb.el)}Object.assign(kb.el.style,{left:x0+'px',top:y0+'px',width:w+'px',height:h+'px'})}});
 addEventListener('pointerup',e=>{
+ if(KP){const b=KP.b;kbStop();if(!b.shift&&KF.sel.size){KF.sel.clear();renderKF()}return}
  if(ks){ks=false;return}
  if(kd){const d=kd;kd=null;if(!d.moved)return;const s=sc(),mv=new Set(d.items.map(i=>i.f.key.id)),arrs=new Set(d.items.map(i=>i.f.a));let mx=0;
   arrs.forEach(a=>{const keep=[];for(const q of a){const j=keep.findIndex(x=>Math.abs(x.t-q.t)<1e-4);if(j<0)keep.push(q);else if(mv.has(q.id)){KF.sel.delete(keep[j].id);keep[j]=q}}a.length=0;a.push(...keep);for(const q of a)if(mv.has(q.id))mx=Math.max(mx,q.t)});
