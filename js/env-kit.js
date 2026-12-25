@@ -1,6 +1,7 @@
 import * as THREE from 'three';
-import {createScatter, layerDefaults} from './scatter-kit.js';
-export {LAYER_KINDS, layerDefaults, layerFields, layerOf, groundInfo} from './scatter-kit.js';
+import {createScatter, layerDefaults} from './scatter-kit.js?v=t1';
+import {createTerrain} from './terrain-kit.js';
+export {LAYER_KINDS, layerDefaults, layerFields, layerOf, groundInfo} from './scatter-kit.js?v=t1';
 
 /* ============================================================
    Nền cảnh cho Studio — MỘT đường ống hình ảnh duy nhất.
@@ -620,7 +621,7 @@ export function createEnvEngine(scene, camera, renderer) {
   const flatM = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({uniforms: FU, vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }', fragmentShader: FLAT_FS, depthTest: false, depthWrite: false, fog: false}));
   flatM.renderOrder = -1001; flatM.frustumCulled = false; flatM.visible = true; flatM.name = 'env_flat';
   scene.add(dome, panoM, flatM);
-  const scat = createScatter(scene);
+  const scat = createScatter(scene), terr = createTerrain(scene);
 
   /* --- hậu kỳ --- */
   const PU = {tMap: {value: null}, uT: {value: 0}, uAmp: {value: 0}, uType: {value: 0}, uGlow: {value: 0}, uAsp: {value: 1}, uRes: {value: new THREE.Vector2(1, 1)},
@@ -761,6 +762,7 @@ export function createEnvEngine(scene, camera, renderer) {
         } else { restoreLights(); if (pano) panoLight(panoTex, P); }
       }
       /* lớp rải (cỏ, hoa, bụi, đá, băng trôi, mô hình thư viện…) */
+      terr.update(P.terrain, P.c3, isEnv && !P.room);
       scat.update(isEnv && !P.room ? P.layers : [], P, t, {visible: isEnv && !P.room, actors: ctx.actors, wind: ctx.wind, getModel: ctx.getModel, refresh: () => { dirty = true; }});
     },
     /** Chờ các mô hình thư viện của lớp rải tải xong (xuất video). */
@@ -799,7 +801,7 @@ export function createEnvEngine(scene, camera, renderer) {
       if (fxe && fxe.overlay) fxe.overlay(r);
     },
     dispose() {
-      scat.dispose(); if (room) disposeGroup(room);
+      scat.dispose(); terr.dispose(); if (room) disposeGroup(room);
       pg.dispose(); for (const m of [dome, panoM, flatM]) { m.geometry.dispose(); m.material.dispose(); m.removeFromParent(); }
       if (rt) rt.dispose(); if (vtex.tex) vtex.tex.dispose(); if (ibl.rt) ibl.rt.dispose();
       for (const o of cache.values()) if (o.tex) o.tex.dispose();

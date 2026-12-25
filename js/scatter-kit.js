@@ -1,3 +1,4 @@
+import {heightAt} from './terrain-kit.js';
 import * as THREE from 'three';
 import {mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -337,7 +338,7 @@ function stdMat(kind) {
 }
 
 /* ---------------- Bộ máy ---------------- */
-export function createScatter(scene) {
+export function createScatter(scene) {   // shape 'paint': vị trí lấy từ L.pts (rải bằng cọ)
   const root = new THREE.Group(); root.name = 'env_scatter'; root.frustumCulled = false; scene.add(root);
   const recs = new Map(), pending = new Set(), dummy = new THREE.Object3D(), c1 = new THREE.Color(), c2 = new THREE.Color(), cc = new THREE.Color(), white = new THREE.Color(1, 1, 1);
 
@@ -355,7 +356,7 @@ export function createScatter(scene) {
     const R = mul32(hstr(L.id) + (L.seed | 0) * 7919), ring = L.shape !== 'strip';
     const near = Math.min(L.near, L.far - .1), far = Math.max(L.far, .2), area = ring ? Math.PI * (far * far - near * near) : L.sw * L.sl;
     const K0 = LAYER_KINDS[L.kind] || LAYER_KINDS.grass, noFilter = !!(K0.f.drift && L.drift > 0 && L.where === 'water'), floating = !!K0.f.drift;   // vật trôi: rải khắp vùng, shader tự ẩn khi lên bờ
-    const want = Math.max(0, Math.min(MAXN, Math.round(L.density * area / 100))); rec.capped = L.density * area / 100 > MAXN;
+    const paint = L.shape === 'paint', want = paint ? 0 : Math.max(0, Math.min(MAXN, Math.round(L.density * area / 100))); rec.capped = L.density * area / 100 > MAXN;
     let n = 0; const pts = [], tries = want * 24 + 300;
     const sample = () => ring ? (() => { const f = Math.pow(R(), 1 + L.falloff * 1.6), r = Math.sqrt(near * near + f * (far * far - near * near)), a = R() * 6.2832; return [L.cx + Math.cos(a) * r, L.cz + Math.sin(a) * r]; })() : [L.sx + (R() - .5) * L.sw, L.sz + (R() - .5) * L.sl];
     const nc = Math.max(1, Math.round(want / 25)), cl = Array.from({length: L.clump > 0 ? nc : 0}, sample), cr = (.8 + (L.size || 1) * .6);
@@ -363,12 +364,13 @@ export function createScatter(scene) {
       let p; if (cl.length && R() < L.clump) { const q = cl[(R() * cl.length) | 0], a = R() * 6.2832, r = Math.abs(R() + R() + R() - 1.5) * cr * 1.6; p = [q[0] + Math.cos(a) * r, q[1] + Math.sin(a) * r]; } else p = sample();
       if (!noFilter && !okAt(L.where, p[0], p[1], P)) continue; pts.push(p); n++;
     }
+    if (paint) { pts.push(...(L.pts || []).slice(0, MAXN)); n = pts.length; }
     ensure(rec, n);
     c1.set(L.color); c2.set(L.color2 || L.color);
     for (let i = 0; i < n; i++) {
       const [x, z] = pts[i], s = Math.max(.02, L.size * (1 + (R() - .5) * 2 * L.sizeVar * .6)), tilt = (L.kind === 'rock' || L.kind === 'cobble' || L.kind === 'pebble') ? (R() - .5) * .5 : (L.kind === 'grass' || L.kind === 'flower') ? (R() - .5) * .22 : 0;
       const inW = (L.kind === 'rock' || L.kind === 'cobble' || L.kind === 'pebble') && groundInfo(x, z, P).water;
-      dummy.position.set(x, floating ? .012 : inW ? -s * (L.kind === 'rock' ? .09 : .03) : 0, z); dummy.rotation.set(tilt, R() * 6.2832, tilt * (R() - .5) * 2); dummy.scale.set(s, s * (L.kind === 'grass' ? .8 + R() * .5 : 1), s); dummy.updateMatrix();
+      dummy.position.set(x, heightAt(P.terrain, x, z) + (floating ? .012 : inW ? -s * (L.kind === 'rock' ? .09 : .03) : 0), z); dummy.rotation.set(tilt, R() * 6.2832, tilt * (R() - .5) * 2); dummy.scale.set(s, s * (L.kind === 'grass' ? .8 + R() * .5 : 1), s); dummy.updateMatrix();
       const j = .92 + R() * .16;
       if (L.kind === 'lib') cc.copy(white).lerp(c1.set(L.color), L.tint).multiplyScalar(j); else cc.copy(c1).lerp(c2, R()).multiplyScalar(j);
       for (const m of rec.meshes) { m.setMatrixAt(i, dummy.matrix); m.setColorAt(i, cc); }
@@ -397,7 +399,7 @@ export function createScatter(scene) {
           } else { const g = geoFor(L.kind), m = stdMat(L.kind); patch(m, rec.U); rec.parts = [{geo: g, mat: m}]; }
         }
         if (!rec.parts) continue;
-        const gs = [P.gnd, P.pw, P.pcurve, P.wdist, P.water, P.wk, P.wfar, P.wcx].join(',');
+        const gs = [P.gnd, P.pw, P.pcurve, P.wdist, P.water, P.wk, P.wfar, P.wcx, P.terrain?.r, L.pts?.length].join(',');
         rec.nextSig = JSON.stringify([L.kind, L.color, L.color2, L.tint, L.density, L.near, L.far, L.size, L.sizeVar, L.where, L.shape, L.cx, L.cz, L.sx, L.sz, L.sw, L.sl, L.clump, L.falloff, L.seed, !!(K.f.drift && L.drift > 0), gs]);
         if (rec.sig !== rec.nextSig) layout(rec, L, P);
         /* thông số sống: đổi mỗi khung hình, không dựng lại */
