@@ -1289,7 +1289,7 @@ function envClick(el,s){
 const TABS=[['src','Nguồn'],['ai','🪄 Kịch bản AI'],['audio','Âm thanh'],['chars','Nhân vật'],['env','Bối cảnh'],['light','Ánh sáng'],['fx','✨ Hiệu ứng'],['cam','🎥 Camera'],['clip','Clip'],['expr','😀 Biểu cảm'],['props','Thuộc tính'],['scene','Cảnh'],['film','Phim']];
 
 /* ---------- 🪄 Kịch bản AI: ý tưởng → JSON → cảnh (logic thuần ở js/script-kit.js) ---------- */
-const AI=(()=>{let key='',model='';try{key=localStorage.getItem('3dis.ai.key')||'';model=localStorage.getItem('3dis.ai.model')||''}catch{}let noLow=false;return{noLow,creative:'off',lockMode:'auto',kind:'tale',subs:true,tsfx:true,tamb:true,tprop:true,sty:'story',sfx:true,music:true,amb:'birds',musicSrc:'',sfxSrc:{},sfxOpen:false,learnLang:'ja',ilang:'vi',level:'N5',tplId:'mau1',host:'',partner:'',parts:'0',rom:true,tr:true,split:false,full:true,doc:'',tplTitle:'',dlg:'auto',dlgjson:'',mode:'scenes',genre:'',humor:'0',theme:'',brief:'',animQ:'',n:'0',total:'0',json:'',briefAppend:true,replace:false,auto:true,xshot:'close',key,model:model||'claude-sonnet-5-5',msg:'',busy:false}})();
+const AI=(()=>{let key='',model='';try{key=localStorage.getItem('3dis.ai.key')||'';model=localStorage.getItem('3dis.ai.model')||''}catch{}let noLow=false;return{noLow,creative:'off',lockMode:'auto',kind:'tale',subs:true,tsfx:true,tamb:true,tprop:true,sty:'story',sfx:true,music:true,amb:'birds',musicSrc:'',sfxSrc:{},sfxOpen:false,learnLang:'ja',ilang:'vi',level:'N5',tplId:'mau1',host:'',partner:'',parts:'0',rom:true,tr:true,split:false,full:true,doc:'',tplTitle:'',dlg:'auto',dlgjson:'',mode:'scenes',genre:'',humor:'0',theme:'',brief:'',animQ:'',n:'0',total:'0',json:'',briefAppend:false,replace:false,auto:true,xshot:'close',key,model:model||'claude-sonnet-5-5',msg:'',busy:false}})();
 /* 😀 Biểu cảm cho kịch bản AI: nhân vật Custom → dữ liệu Custom (doc.skin.id) → skin → danh sách biểu cảm. Nhân vật gốc / chưa gắn skin = không có. */
 const AIX={};let AIXL=false;
 async function aiExprLoad(only){try{const skins=await getSkins(),list=only||custom.map(c=>({id:'custom:'+c.id,custom:c}));
@@ -1390,7 +1390,7 @@ function aiChipsRefresh(){const e=$('aiChips');if(e)e.innerHTML=aiChips()}
 function aiMnInsertAt(){const ta=document.querySelector('[data-ai="brief"]');if(!ta)return;ta.focus();
  const p=ta.selectionStart,pre=ta.value.slice(0,p),sp=p>0&&!/\s/.test(pre[pre.length-1])?' ':'';
  ta.value=pre+sp+'@'+ta.value.slice(ta.selectionEnd);const np=p+sp.length+1;ta.setSelectionRange(np,np);AI.brief=ta.value;aiMnUpdate(ta)}
-function aiKindSel(){return '<label>Thể loại kịch bản</label><select data-ai="kind">'+[['tale','🧸 Truyện kể theo mẫu video (hội thoại cắt qua lại)'],['story','🎬 Kịch bản / phim (cũ)'],['lang','📚 Học ngôn ngữ (theo mẫu video)'],['auto','🤖 AI đạo diễn toàn quyền']].map(k=>'<option value="'+k[0]+'"'+(k[0]===AI.kind?' selected':'')+'>'+esc(k[1])+'</option>').join('')+'</select>'}
+function aiKindSel(){return '<label>Thể loại kịch bản</label><select data-ai="kind">'+[['tale','🧸 Truyện kể theo mẫu video (hội thoại cắt qua lại)'],['story','🎬 Kịch bản / phim (cũ)'],['lang','📚 Học ngôn ngữ (theo mẫu video)'],['auto','🤖 AI đạo diễn toàn quyền']].map(k=>'<option value="'+k[0]+'"'+(k[0]===AI.kind?' selected':'')+'>'+esc(k[1])+'</option>').join('')+'</select><button type="button" data-act="aiclear" style="width:100%;margin-top:6px">🧹 Xóa ý tưởng cũ</button>'}
 function aiLangPanel(){if(AI.tplId==='mau6')aiExprLoad();const Lc=LKIT.LANGS[AI.learnLang]||LKIT.LANGS.ja,T=LKIT.TEMPLATES[AI.tplId]||LKIT.TEMPLATES[LKIT.DEFAULT_TEMPLATE],chs=aiCat().chars,
   ck=(k,x)=>'<label class="chk"><input type="checkbox" data-ai="'+k+'"'+(AI[k]?' checked':'')+'> '+x+'</label>',
   op=(v,x,s)=>'<option value="'+esc(v)+'"'+(s?' selected':'')+'>'+esc(x)+'</option>',
@@ -1494,6 +1494,10 @@ async function aiAuto(){
     await aiBuild(best)
   }finally{Object.assign(AI,old)}
 }
+const aiIdea=()=>{const t=String(AI.brief||'').trim().replace(/\s+/g,' ');return t?'\nÝ tưởng trong prompt: “'+t.slice(0,80)+(t.length>80?'…':'')+'”':''};
+async function aiCopy(text,ok){const idea=aiIdea();try{await navigator.clipboard.writeText(text)}catch{return aiMsg('⚠ CHƯA chép được: bộ nhớ tạm vẫn là nội dung CŨ. Bấm nút chép lần nữa.')}aiMsg(ok+idea)}
+/* Tên file tải về có giờ để không mở nhầm bản cũ */
+const aiFileName=n=>{const d=new Date(),z=x=>String(x).padStart(2,'0');return n+'-'+z(d.getDate())+z(d.getMonth()+1)+'-'+z(d.getHours())+z(d.getMinutes())+z(d.getSeconds())+'.txt'};
 /* Prompt đạo diễn cho chatbot bất kỳ (không cần API key, ý tưởng có thể để trống) */
 async function aiDirPrompt(act){
   const old={brief:AI.brief,mode:AI.mode,shots:AI.shots,creative:AI.creative};
@@ -1502,8 +1506,8 @@ async function aiDirPrompt(act){
     if(!AI.brief.trim())AI.brief='(Người dùng không đưa ý tưởng: tự nghĩ một câu chuyện mới, hấp dẫn, hợp nhất với tài nguyên đang có.)';
     if(AI.kind!=='lang'){const tg=SKIT.findMentions(AI.brief,aiCat());await aiExprLoad(tg.length?tg:null)}
     const p=aiPromptText()+AIDIR_RULES+'\n\n=== CHẾ ĐỘ TỰ LÀM PHIM ===\nBạn là nhà sản xuất, biên kịch, đạo diễn và đạo diễn hình ảnh, toàn quyền sáng tạo. Tự làm lần lượt trong đầu: (1) dựng đề cương: hook, mâu thuẫn, cú ngoặt có gài trước, thông điệp; (2) với từng cảnh, chọn góc và cỡ máy, chuyển động máy, hành động, cử chỉ, biểu cảm, hiệu ứng, âm thanh, nền, thời lượng và mọi thông số; (3) tự kiểm: id/tên phải có trong tài nguyên, đủ giây đọc thoại, mốc thời gian không chồng nhau, truyện dễ hiểu, rồi sửa hết lỗi. Tuân thủ đúng luật và cấu trúc ở trên. Chỉ trả về JSON hoàn chỉnh.';
-    if(act==='aidircopy'){await navigator.clipboard.writeText(p);return aiMsg('✓ Đã sao chép prompt đạo diễn ('+p.length+' ký tự).')}
-    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([p],{type:'text/plain;charset=utf-8'}));a.download='prompt-dao-dien.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+    if(act==='aidircopy')return await aiCopy(p,'✓ Đã sao chép prompt đạo diễn ('+p.length+' ký tự).');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([p],{type:'text/plain;charset=utf-8'}));a.download=aiFileName('prompt-dao-dien');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
   }catch(e){aiMsg('Lỗi: '+e.message)}finally{Object.assign(AI,old)}
 }
 async function aiBuild(text,dry){
@@ -1601,6 +1605,9 @@ async function aiLoadFiles(files){
 async function aiAct(act){
  if(AI.busy)return;
  try{
+   if(act==='aiclear'){if(!confirm('Xóa ý tưởng, JSON cũ'+(AI.kind==='lang'?' và lịch sử các bài đã làm':'')+'?'))return;
+   clearTimeout(AI.tyT);Object.assign(AI,{brief:'',theme:'',animQ:'',mine:'',json:'',msg:''});if(AI.kind==='lang')try{localStorage.removeItem('3dis.ai.hist');localStorage.removeItem('3dis.ai.ep')}catch{}
+   renderPanel();return aiMsg('✓ Đã xóa. Nhập ý tưởng mới rồi chép prompt.')}
   if(act==='aiauto')return await aiAuto();
    if(act==='aidircopy'||act==='aidirtxt')return await aiDirPrompt(act);
    if(act==='aiapply')return await aiBuild(AI.json);
@@ -1611,8 +1618,8 @@ async function aiAct(act){
   if(SKIT.parseClipFilter(AI.animQ).length&&!SKIT.filterClips(aiCat().anims,AI.animQ).length)return aiMsg('Không clip nào khớp từ khóa “'+AI.animQ.trim()+'”. Sửa từ khóa (hoặc xóa trống để gửi hết).');
   if(AI.kind!=='lang'){const c0=aiCat(),tg=SKIT.findMentions(AI.brief,c0);await aiExprLoad(tg.length?tg:null);aiExprRefresh()}
   const prompt=aiPromptText();
-  if(act==='aitxt'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([prompt],{type:'text/plain;charset=utf-8'}));a.download=AI.kind==='tale'?'prompt-truyen-ke.txt':AI.kind==='lang'?'prompt-bai-hoc.txt':aiFilm()?'prompt-phim-hoan-chinh.txt':'prompt-kich-ban.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return aiMsg('✓ Đã tải “prompt-kich-ban.txt” ('+prompt.length+' ký tự). Mở file, chép toàn bộ (hoặc tải file lên chatbot nếu nó cho phép) rồi dán/gửi cho AI.')}
-  if(act==='aicopy'){await navigator.clipboard.writeText(prompt);return aiMsg('✓ Đã sao chép prompt ('+prompt.length+' ký tự). Dán vào Claude / ChatGPT, rồi dán JSON trả về vào ô bên dưới và bấm “Tạo cảnh từ JSON”.')}
+  if(act==='aitxt'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([prompt],{type:'text/plain;charset=utf-8'}));const fn=aiFileName(AI.kind==='tale'?'prompt-truyen-ke':AI.kind==='lang'?'prompt-bai-hoc':aiFilm()?'prompt-phim-hoan-chinh':'prompt-kich-ban');a.download=fn;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return aiMsg('✓ Đã tải “'+fn+'” ('+prompt.length+' ký tự)'+aiIdea()+'\nMở file, chép toàn bộ (hoặc tải file lên chatbot nếu nó cho phép) rồi dán/gửi cho AI.')}
+  if(act==='aicopy'){return await aiCopy(prompt,'✓ Đã sao chép prompt ('+prompt.length+' ký tự). Dán vào Claude / ChatGPT, rồi dán JSON trả về vào ô bên dưới và bấm “Tạo cảnh từ JSON”.')}
   if(act==='aigen'){
    if(!AI.key.trim())return aiMsg('Nhập API key trước (hoặc dùng Cách 1).');
    try{localStorage.setItem('3dis.ai.key',AI.key.trim());localStorage.setItem('3dis.ai.model',AI.model.trim())}catch{}
@@ -1805,7 +1812,7 @@ $('panel').oninput=e=>{if(e.target.dataset.fm!==undefined)return;const el=e.targ
  if(d.trs!==undefined){const o=s.trans||(s.trans={type:'inherit'});o[d.trs]=el.type==='number'?(el.value===''?o[d.trs]:Math.min(3,Math.max(0,+el.value))):el.value;if(d.trs==='type'){if(o.type==='inherit')delete s.trans;renderPanel()}trShow();touchSoon();return}
  if(d.cine){const c=s.cine||(s.cine={mode:'off'});c[d.cine]=v;document.querySelectorAll('#panel [data-cine="'+d.cine+'"]').forEach(i=>{if(i!==el&&i.type!=='checkbox')i.value=i.type==='number'?r2(v):v});apply();touchSoon();return}
  if(d.env){const e=s.env||(s.env={preset:'sky'});e[d.env]=v;document.querySelectorAll('#panel [data-env="'+d.env+'"]').forEach(i=>{if(i!==el&&i.type!=='checkbox')i.value=i.type==='number'?r2(v):v});apply();touchSoon();return}
- if(d.k){const it=cur(),ty=stype();if(!it)return;if(['sx','sy','sz'].includes(d.k)&&it.lock&&it[d.k]>0&&v>0){const k=v/it[d.k];for(const a of['sx','sy','sz'])if(a!==d.k&&it[a]!==undefined)it[a]=Math.round(it[a]*k*1000)/1000}it[d.k]=v;if(d.k==='sty'){const sp=STK.SUBSTY[v];if(sp)Object.assign(it,sp.f);setTimeout(renderPanel,0)}if(d.k==='lt'){Object.assign(it,{distance:0,decay:2,angle:35,penumbra:.4},LDEF[v]);setTimeout(renderPanel,0)}if(d.k==='lang'){it.voice=DEFV[v]||DEFV.vi;setTimeout(renderPanel,0)}if(it.type==='att'&&d.k==='ch'){const r=R[v],ok=AT.partsOf(r).some(x=>x[0]===it.part);if(!ok)it.part=AT.hasBones(r)?'rhand':'top';setTimeout(renderPanel,0)}if(it.type==='att'&&d.k==='target')setTimeout(renderPanel,0);if(d.k==='ch'&&it.type==='expr'){it.expr='';setTimeout(renderPanel,0)}if(ty==='clip'&&d.k==='clip'){const a=allAnims().find(x=>x.id===v);if(a)it.dur=r2(a.duration);const l=loc();if(l.ch&&R[l.ch.id])R[l.ch.id].cur='~'}if(ty==='char'||ty==='prop')place(it);
+ if(d.k){const it=cur(),ty=stype();if(!it)return;if(d.k==='text')syncSubVoice(it,v);if(['sx','sy','sz'].includes(d.k)&&it.lock&&it[d.k]>0&&v>0){const k=v/it[d.k];for(const a of['sx','sy','sz'])if(a!==d.k&&it[a]!==undefined)it[a]=Math.round(it[a]*k*1000)/1000}it[d.k]=v;if(d.k==='sty'){const sp=STK.SUBSTY[v];if(sp)Object.assign(it,sp.f);setTimeout(renderPanel,0)}if(d.k==='lt'){Object.assign(it,{distance:0,decay:2,angle:35,penumbra:.4},LDEF[v]);setTimeout(renderPanel,0)}if(d.k==='lang'){it.voice=DEFV[v]||DEFV.vi;setTimeout(renderPanel,0)}if(it.type==='att'&&d.k==='ch'){const r=R[v],ok=AT.partsOf(r).some(x=>x[0]===it.part);if(!ok)it.part=AT.hasBones(r)?'rhand':'top';setTimeout(renderPanel,0)}if(it.type==='att'&&d.k==='target')setTimeout(renderPanel,0);if(d.k==='ch'&&it.type==='expr'){it.expr='';setTimeout(renderPanel,0)}if(ty==='clip'&&d.k==='clip'){const a=allAnims().find(x=>x.id===v);if(a)it.dur=r2(a.duration);const l=loc();if(l.ch&&R[l.ch.id])R[l.ch.id].cur='~'}if(ty==='char'||ty==='prop')place(it);
   if((it.start||0)+(it.dur||0)>s.duration)s.duration=Math.ceil((it.start||0)+it.dur);if(['start','dur','text','name','color','clip','who','expr','ch','target','part'].includes(d.k))renderTL();if(ty==='char'&&d.k==='name')renderTL();if(KALL.includes(d.k))autoKey(it);renderOv();apply();touchSoon();sync()}
  if(d.sc){s[d.sc]=v;if(d.sc==='name')renderStrip();if(['duration','bg','bg2','bga','bgt','bgfit','bgz','bgx','bgy'].includes(d.sc)){renderTL();apply()}if(d.sc==='bgt')renderPanel();touchSoon()}
  if(d.pj){P[d.pj]=v;if(d.pj==='name')$('pn').textContent=v;if(d.pj==='smooth'||d.pj==='smoothA')smoothAll();touchSoon()}
@@ -1936,6 +1943,8 @@ function splitScene(){
 
 /* ---------- Tạo giọng hàng loạt + căn lại timeline theo thoại ---------- */
 const AGAP=.25;let AUTO=false;
+/* Sửa chữ phụ đề → chữ của khối Giọng đọc gắn với nó đổi theo (chỉ khi trước đó hai bên giống hệt nhau) */
+function syncSubVoice(d,next){if(!P||!d||d.type!=='dlg'||!d.from)return;for(const s of P.scenes)for(const tr of s.tracks)for(const v of tr.items)if(v.id===d.from&&v.type==='tts'&&String(v.text||'').trim()===String(d.text||'').trim())v.text=next}
 function needsVoice(it){const tx=String(it.text||'').trim();if(!tx)return false;if(!srcOf(it))return true;const b=it.baked;if(!b)return false;
  if(b.text!==undefined&&b.text!==tx)return true;if(b.voice&&b.voice!==voiceOf(it))return true;
  if(b.eng==='edge'&&(b.rate!==(+it.rate||1)||b.pitch!==(+it.pitch||1)))return true;return false}
@@ -1974,10 +1983,12 @@ async function autoVoiceAlign(){
  if(!P||AUTO||EXP||xRun)return;AUTO=true;pause();const b=$('bAuto'),lb=b.textContent;b.disabled=true;
  VOLD.clear();try{const todo=[];let total=0;P.scenes.forEach((s,k)=>{for(const tr of s.tracks)for(const it of tr.items)if(it.type==='tts'){total++;if(needsVoice(it))todo.push({it,k})}});
   if(!total){say('Chưa có khối Giọng đọc nào — thêm “+ Giọng đọc” ở tab Nguồn, hoặc bấm “Chuyển thành audio” ở khối chữ / phụ đề.');return}
+  if(!todo.length){const all=[];P.scenes.forEach((s,k)=>{for(const tr of s.tracks)for(const it of tr.items)if(it.type==='tts'&&it.baked&&String(it.text||'').trim())all.push({it,k})});
+   if(all.length&&confirm('Không giọng nào thay đổi. Tạo lại TẤT CẢ '+all.length+' giọng?\n(Huỷ = chỉ căn lại timeline)'))todo.push(...all)}
   let ok=0,bad=0;
   for(let i=0;i<todo.length;i++){const{it,k}=todo[i],old=it.media;b.textContent='🎙 Giọng '+(i+1)+'/'+todo.length+'…';say('Đang tạo giọng '+(i+1)+' / '+todo.length+' (cảnh '+(k+1)+')…');
    try{await genVoice(it)}catch(e){}
-   if(srcOf(it)&&!needsVoice(it)){ok++;if(old&&old!==it.media){const o=media.find(m=>m.id===old);if(o&&/^giong-/.test(o.name)){await idb('readwrite',st=>st.delete(old));media=media.filter(m=>m.id!==old);try{URL.revokeObjectURL(murl[old])}catch{}delete murl[old]}}}else bad++}
+   if(srcOf(it)&&!needsVoice(it)&&(!old||it.media!==old)){ok++;if(old){const o=media.find(m=>m.id===old);if(o&&/^giong-/.test(o.name)){await idb('readwrite',st=>st.delete(old));media=media.filter(m=>m.id!==old);try{URL.revokeObjectURL(murl[old])}catch{}delete murl[old]}}}else bad++}
   b.textContent='🎙 Đang căn timeline…';let moved=0,scn=0;
   P.scenes.forEach(s=>{const n=realignScene(s);if(n){moved+=n;scn++}});VOLD.clear();
   touch();renderAll();apply();renderOv();seek(t);
@@ -2486,7 +2497,7 @@ function draw(){
     const row=mk('div',{className:'mRow'+(i===si?' on':''),onclick:e=>{if(e.target!==del&&i!==si)go(i)}},mk('b',{textContent:i+1}),name,del);
     if(i===si){
       for(const x of lines(s)){
-        const t=mk('input',{value:x.text||'',ariaLabel:x.who||'Chữ',onchange:()=>{x.text=t.value;touch();renderAll();renderOv()}});
+        const t=mk('input',{value:x.text||'',ariaLabel:x.who||'Chữ',onchange:()=>{syncSubVoice(x,t.value);x.text=t.value;touch();renderAll();renderOv()}});
         row.append(mk('label',{},x.who?x.who+':':'',t));
       }
       if(i>0)row.append(mk('button',{className:'mBg',textContent:'Dùng nền của cảnh trước',onclick:()=>{
