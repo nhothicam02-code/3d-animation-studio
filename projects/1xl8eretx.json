@@ -1,0 +1,773 @@
+{
+ "id": "1xl8eretx",
+ "name": "g",
+ "created": 1798179412821,
+ "updated": 1798197090899,
+ "scenes": [
+  {
+   "id": "7mq6shetx",
+   "name": "Cảnh 1",
+   "duration": 7.3,
+   "bg": "#171923",
+   "cam": null,
+   "chars": [
+    {
+     "id": "kxynrk6dy",
+     "file": "Gau_truc.character.json",
+     "name": "Gấu trúc cute",
+     "custom": {
+      "id": "gau-truc-cute-mxpsiyuv",
+      "dataPath": "characters/custom/gau-truc-cute-mxpsiyuv.json",
+      "name": "Gấu trúc cute"
+     },
+     "x": 1.21,
+     "z": -3.2,
+     "rot": 34.6,
+     "scale": 1,
+     "opacity": 1,
+     "y": -0.09,
+     "rx": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "clips": [
+      {
+       "id": "ie6gcgz1i",
+       "clip": "i-bo-mwrip8n1",
+       "start": 0,
+       "dur": 7.3,
+       "loop": true
+      }
+     ],
+     "kf": {
+      "pos": [
+       {
+        "id": "pjhjr4epj",
+        "t": 0,
+        "v": [
+         1.21,
+         -0.09,
+         -3.2
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "sjba3e4y1",
+        "t": 3.588,
+        "v": [
+         0.7625,
+         -0.09,
+         -1.2173
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "bn55xrnwy",
+        "t": 6.64346,
+        "v": [
+         0.42,
+         -0.09,
+         0.3
+        ],
+        "e": "ease"
+       }
+      ],
+      "rot": [
+       {
+        "id": "0p1shxepj",
+        "t": 0,
+        "v": [
+         0,
+         34.6,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "olrtmc4y1",
+        "t": 3.588,
+        "v": [
+         0,
+         10.2,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "ua3stunwy",
+        "t": 6.64346,
+        "v": [
+         0,
+         34.6,
+         0
+        ],
+        "e": "ease"
+       }
+      ],
+      "scl": [
+       {
+        "id": "qv8kowepj",
+        "t": 0,
+        "v": [
+         1,
+         1,
+         1
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "263km44y1",
+        "t": 3.588,
+        "v": [
+         1,
+         1,
+         1
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "u3sd3cnwy",
+        "t": 6.64346,
+        "v": [
+         1,
+         1,
+         1
+        ],
+        "e": "ease"
+       }
+      ]
+     }
+    }
+   ],
+   "props": [
+    {
+     "id": "c19l7qfxn",
+     "name": "bụi cây",
+     "src": "lib",
+     "ref": "buicay-mxj7k20nrf8",
+     "cat": "env-tree",
+     "path": "library/assets/env-tree/buicay-mxj7k20nrf8.glb",
+     "ext": "glb",
+     "x": -5.21,
+     "y": 0,
+     "z": 0.01,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": false,
+     "opacity": 1
+    }
+   ],
+   "tracks": [
+    {
+     "id": "yydpfvrrm",
+     "items": [
+      {
+       "id": "esq63cnur",
+       "type": "tts",
+       "start": 0,
+       "text": "Xin chào các bạn",
+       "lang": "vi",
+       "voice": "",
+       "ch": "kxynrk6dy",
+       "rate": 1,
+       "pitch": 1,
+       "vol": 1,
+       "dur": 7.2,
+       "talkfx": "bounce",
+       "media": "ftwwdksse",
+       "off": 0
+      }
+     ]
+    },
+    {
+     "id": "g9yr6bk3h",
+     "items": [
+      {
+       "id": "5eoqcpk3h",
+       "type": "expr",
+       "start": 0,
+       "ch": "kxynrk6dy",
+       "expr": "ex-mxf181p1uzf",
+       "amt": 1,
+       "sync": true,
+       "rest": 0,
+       "mamp": 0.5,
+       "blink": true,
+       "dur": 1.8
+      }
+     ]
+    },
+    {
+     "id": "5l7t22xir",
+     "items": [
+      {
+       "id": "swbe0ashu",
+       "type": "aud",
+       "start": 0,
+       "vol": 0.8,
+       "dur": 4.633333333333334,
+       "url": "",
+       "media": "joo9zbp7o",
+       "name": "Ghi âm 18:04:02.wav",
+       "off": 1.3666666666666667
+      },
+      {
+       "id": "8s2qmrdyz",
+       "type": "aud",
+       "start": 4.633333333333334,
+       "vol": 0.8,
+       "dur": 2.633333333333333,
+       "url": "",
+       "media": "joo9zbp7o",
+       "name": "Ghi âm 18:04:02.wav",
+       "off": 1.3666666666666667
+      }
+     ]
+    },
+    {
+     "id": "is8ky48ll",
+     "items": [
+      {
+       "id": "pyoe5q8ll",
+       "type": "aud",
+       "start": 0,
+       "vol": 0.8,
+       "dur": 7.27,
+       "url": "",
+       "media": "stk-amb-birds",
+       "name": "🐦 Chim hót (môi trường)"
+      }
+     ]
+    },
+    {
+     "id": "dkswrw43t",
+     "items": [
+      {
+       "id": "8woc8v43t",
+       "type": "aud",
+       "start": 0,
+       "vol": 0.03,
+       "dur": 7.3,
+       "url": "",
+       "media": "lib:silent-partner-spring-in-my-step-mxqay1addap",
+       "name": "Silent Partner   Spring In My Step"
+      }
+     ]
+    }
+   ],
+   "lights": [
+    {
+     "id": "bleaybmcx",
+     "name": "Môi trường 1",
+     "lt": "amb",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": -2.4,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 1.35,
+     "y": 3
+    }
+   ],
+   "bgt": "pano",
+   "bg2": "#5b3fa8",
+   "bga": 135,
+   "bgfit": "cover",
+   "bgz": 100,
+   "bgx": 0,
+   "bgy": 0,
+   "camk": {
+    "id": "h1diklewh",
+    "name": "Camera",
+    "isCam": true,
+    "cpx": 1.7308,
+    "cpy": 1.7873,
+    "cpz": 3.5027,
+    "ctx": 1.4272,
+    "cty": 0.8887,
+    "ctz": -0.2048,
+    "cfov": 35,
+    "kf": {
+     "pos": [
+      {
+       "id": "7423km55w",
+       "t": 0,
+       "v": [
+        1.73076,
+        1.78728,
+        3.50267
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "i8109hemc",
+       "t": 2.69244,
+       "v": [
+        1.13584,
+        1.71938,
+        2.76263
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "q8ihhnp8z",
+       "t": 5.14286,
+       "v": [
+        -1.76456,
+        1.13302,
+        1.2088
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "zfkk1v46l",
+       "t": 5.6874,
+       "v": [
+        0.54744,
+        1.24348,
+        1.61775
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "yook7yk6a",
+       "t": 7.2,
+       "v": [
+        0.71786,
+        1.72185,
+        2.28155
+       ],
+       "e": "ease"
+      }
+     ],
+     "rot": [
+      {
+       "id": "yheefu55w",
+       "t": 0,
+       "v": [
+        1.42725,
+        0.88867,
+        -0.2048
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "emj3k5emc",
+       "t": 2.69244,
+       "v": [
+        0.89413,
+        1.00396,
+        -0.18908
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "6hi79pp8z",
+       "t": 5.14286,
+       "v": [
+        0.40909,
+        0.71495,
+        -0.36946
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "zq0dx446l",
+       "t": 5.6874,
+       "v": [
+        0.48238,
+        0.96255,
+        -0.40631
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "e8nsomk6a",
+       "t": 7.2,
+       "v": [
+        0.23585,
+        0.68579,
+        -0.35997
+       ],
+       "e": "ease"
+      }
+     ],
+     "scl": [
+      {
+       "id": "7sczdu55w",
+       "t": 0,
+       "v": [
+        35
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "kimmvnemc",
+       "t": 2.69244,
+       "v": [
+        35
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "eo5zr3p8z",
+       "t": 5.14286,
+       "v": [
+        35
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "fvpjpi46l",
+       "t": 5.6874,
+       "v": [
+        35
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "mzx3qpk6a",
+       "t": 7.2,
+       "v": [
+        35
+       ],
+       "e": "ease"
+      }
+     ]
+    }
+   },
+   "bgm": "lib:con-duong-lang-yen-binh-va-doan-ho-gia-mxov59mxvsj",
+   "env": {
+    "preset": "stream",
+    "anchor": true,
+    "layers": [
+     {
+      "id": "lymy2ri0353",
+      "kind": "grass",
+      "name": "Cỏ",
+      "on": true,
+      "shape": "ring",
+      "cx": 0,
+      "cz": 0,
+      "sx": 0,
+      "sz": -6,
+      "sw": 6,
+      "sl": 16,
+      "seed": 3,
+      "falloff": 0,
+      "drop": false,
+      "dropH": 6,
+      "bounce": 0.45,
+      "bob": 0,
+      "wind": 1,
+      "stiff": 0.3,
+      "push": 1,
+      "pushr": 0.7,
+      "sizeVar": 0.4,
+      "clump": 0.35,
+      "tint": 1,
+      "drift": 0,
+      "ddir": 90,
+      "color": "#3f8f2e",
+      "color2": "#a6d65a",
+      "density": 520,
+      "near": 0.3,
+      "far": 11,
+      "size": 1,
+      "where": "off"
+     },
+     {
+      "id": "lymy2ri0354",
+      "kind": "flower",
+      "name": "Hoa",
+      "on": true,
+      "shape": "ring",
+      "cx": 0,
+      "cz": 0,
+      "sx": 0,
+      "sz": -6,
+      "sw": 6,
+      "sl": 16,
+      "seed": 5,
+      "falloff": 0,
+      "drop": false,
+      "dropH": 6,
+      "bounce": 0.45,
+      "bob": 0,
+      "wind": 1,
+      "stiff": 0.4,
+      "push": 1,
+      "pushr": 0.6,
+      "sizeVar": 0.35,
+      "clump": 0.6,
+      "tint": 1,
+      "drift": 0,
+      "ddir": 90,
+      "color": "#c9a6ff",
+      "color2": "#fff4a0",
+      "density": 80,
+      "near": 0.5,
+      "far": 9,
+      "size": 1,
+      "where": "off"
+     },
+     {
+      "id": "lymy2ri0355",
+      "kind": "bush",
+      "name": "Bụi cây",
+      "on": true,
+      "shape": "ring",
+      "cx": 0,
+      "cz": 0,
+      "sx": 0,
+      "sz": -6,
+      "sw": 6,
+      "sl": 16,
+      "seed": 4,
+      "falloff": 0,
+      "drop": false,
+      "dropH": 6,
+      "bounce": 0.45,
+      "bob": 0,
+      "wind": 0.4,
+      "stiff": 0.75,
+      "push": 0.5,
+      "pushr": 0.9,
+      "sizeVar": 0.5,
+      "clump": 0.4,
+      "tint": 1,
+      "drift": 0,
+      "ddir": 90,
+      "color": "#2c6a3a",
+      "color2": "#6aa840",
+      "density": 4,
+      "near": 2.5,
+      "far": 18,
+      "size": 1.3,
+      "where": "off"
+     },
+     {
+      "id": "lymy2ri0356",
+      "kind": "rock",
+      "name": "Đá tảng",
+      "on": true,
+      "shape": "ring",
+      "cx": 0,
+      "cz": 0,
+      "sx": 0,
+      "sz": -6,
+      "sw": 6,
+      "sl": 16,
+      "seed": 9,
+      "falloff": 0,
+      "drop": false,
+      "dropH": 6,
+      "bounce": 0.45,
+      "bob": 0,
+      "wind": 0,
+      "stiff": 0.5,
+      "push": 0,
+      "pushr": 0.7,
+      "sizeVar": 0.7,
+      "clump": 0.3,
+      "tint": 1,
+      "drift": 0,
+      "ddir": 90,
+      "color": "#8d8a84",
+      "color2": "#b9b3a8",
+      "density": 4.7,
+      "near": 1.2,
+      "far": 22,
+      "size": 0.8,
+      "where": "any"
+     },
+     {
+      "id": "lymy2ri0357",
+      "kind": "cobble",
+      "name": "Đá cuội",
+      "on": true,
+      "shape": "ring",
+      "cx": 0,
+      "cz": 0,
+      "sx": 0,
+      "sz": -6,
+      "sw": 6,
+      "sl": 16,
+      "seed": 2,
+      "falloff": 0,
+      "drop": false,
+      "dropH": 6,
+      "bounce": 0.45,
+      "bob": 0,
+      "wind": 0,
+      "stiff": 0.5,
+      "push": 0,
+      "pushr": 0.7,
+      "sizeVar": 0.5,
+      "clump": 0.2,
+      "tint": 1,
+      "drift": 0,
+      "ddir": 90,
+      "color": "#9b958b",
+      "color2": "#6f6a62",
+      "density": 11,
+      "near": 0.3,
+      "far": 10,
+      "size": 1,
+      "where": "any"
+     },
+     {
+      "id": "lymy2ri0358",
+      "kind": "pebble",
+      "name": "Sỏi",
+      "on": true,
+      "shape": "ring",
+      "cx": 0,
+      "cz": 0,
+      "sx": 0,
+      "sz": -6,
+      "sw": 6,
+      "sl": 16,
+      "seed": 6,
+      "falloff": 0,
+      "drop": false,
+      "dropH": 6,
+      "bounce": 0.45,
+      "bob": 0,
+      "wind": 0,
+      "stiff": 0.5,
+      "push": 0,
+      "pushr": 0.7,
+      "sizeVar": 0.37,
+      "clump": 0,
+      "tint": 1,
+      "drift": 0,
+      "ddir": 90,
+      "color": "#b7ab98",
+      "color2": "#7d7364",
+      "density": 0,
+      "near": 0.3,
+      "far": 9,
+      "size": 3.05,
+      "where": "shore"
+     },
+     {
+      "id": "lymy2ri0359",
+      "kind": "leaf",
+      "name": "Lá xanh trôi",
+      "on": true,
+      "shape": "ring",
+      "cx": 0,
+      "cz": 0,
+      "sx": 0,
+      "sz": -6,
+      "sw": 6,
+      "sl": 16,
+      "seed": 13,
+      "falloff": 0.2,
+      "drop": false,
+      "dropH": 6,
+      "bounce": 0.45,
+      "bob": 0.6,
+      "wind": 0,
+      "stiff": 0.5,
+      "push": 0,
+      "pushr": 0.7,
+      "sizeVar": 0.45,
+      "clump": 0.45,
+      "tint": 1,
+      "drift": 1,
+      "ddir": 90,
+      "color": "#3f9a3a",
+      "color2": "#a6d252",
+      "density": 14,
+      "near": 1,
+      "far": 22,
+      "size": 0.9,
+      "where": "water"
+     },
+     {
+      "id": "lymy2ri03510",
+      "kind": "petal",
+      "name": "Cánh hoa trôi",
+      "on": true,
+      "shape": "ring",
+      "cx": 0,
+      "cz": 0,
+      "sx": 0,
+      "sz": -6,
+      "sw": 6,
+      "sl": 16,
+      "seed": 14,
+      "falloff": 0.25,
+      "drop": false,
+      "dropH": 6,
+      "bounce": 0.45,
+      "bob": 0.5,
+      "wind": 0,
+      "stiff": 0.5,
+      "push": 0,
+      "pushr": 0.7,
+      "sizeVar": 0.4,
+      "clump": 0.75,
+      "tint": 1,
+      "drift": 1.1,
+      "ddir": 90,
+      "color": "#ffb0cb",
+      "color2": "#ffffff",
+      "density": 40,
+      "near": 1,
+      "far": 20,
+      "size": 1,
+      "where": "water"
+     }
+    ],
+    "wamp": 0.57,
+    "wflow": 0.82,
+    "wclear": 0.68,
+    "pcurve": 0.4,
+    "stars": 0.18,
+    "c1": "#ffffff"
+   },
+   "cine": {
+    "mode": "day"
+   }
+  }
+ ],
+ "fmt": {
+  "aspect": "16:9",
+  "res": 1080,
+  "fps": 60,
+  "w": 1920,
+  "h": 1080
+ },
+ "trans": {
+  "type": "dip",
+  "dur": 0,
+  "color": "#000000",
+  "edge": true
+ },
+ "genClips": {},
+ "film": {
+  "vol": 35,
+  "duck": 40,
+  "fade": 2,
+  "tracks": []
+ },
+ "autoTrim": true,
+ "smooth": true
+}
