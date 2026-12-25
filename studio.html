@@ -62,6 +62,7 @@ body:not(.help) #panel .hint.long{display:none}#bHelp.on{border-color:var(--ac)}
 <dialog id="dExp"><h3>Xuất video</h3><div class="hint">Dựng từng khung hình ngoài thời gian thực → không lag, khựng hay rớt/nhảy frame (có thể lâu hơn thời lượng phim). Lưới, gizmo và viền chọn tự tắt khi xuất.</div><label>Định dạng</label><select id="xf"><option value="mp4">MP4 (H.264 + AAC)</option><option value="webm">WebM (VP9 + Opus)</option></select><progress id="xp" max="1" value="0" style="width:100%;margin-top:12px"></progress><div class="hint" id="xs"></div><div class="r" style="margin-top:10px"><button id="xGo" class="pri">Bắt đầu xuất</button><button id="xX">Đóng / Huỷ</button></div></dialog>
 <div id="ldr" hidden><div class="bar"><i id="ldrb"></i></div><div class="tx" id="ldrt"></div></div>
 <dialog id="dBulk" style="width:min(520px,92vw);max-height:86vh;overflow:auto"></dialog>
+<dialog id="dDup"><h3 id="dupT">Nhân đôi cảnh</h3><button id="dupAll" class="pri" style="width:100%;margin-top:10px">⧉ Nhân đôi tất cả</button><div class="hint" style="margin-top:14px">Hoặc chỉ lấy những phần bạn tích:</div><div id="dupL" style="display:grid;gap:8px;margin-top:8px;max-height:45vh;overflow:auto"></div><div class="r" style="margin-top:12px"><button id="dupSel" class="pri">Nhân đôi mục đã chọn</button><button id="dupX">Đóng</button></div></dialog>
 <dialog id="dMs"><h3 id="msT">Sao chép thuộc tính giọng</h3><div class="hint" id="msH"></div><div id="msOpt" style="margin-top:10px"></div><label class="chk" style="margin-top:10px"><input type="checkbox" id="msAll" checked> Chọn tất cả</label><div id="msL" style="max-height:260px;overflow:auto;margin-top:6px;display:grid;gap:6px"></div><div class="r" style="margin-top:12px"><button id="msGo" class="pri">Áp dụng</button><button id="msX">Đóng</button></div></dialog>
 <script type="module">
 import * as THREE from 'three';
@@ -1642,13 +1643,44 @@ var SCSEEN='';
 function followScene(){const box=$('sc'),on=box.querySelector('.on'),id=P.scenes[si]&&P.scenes[si].id;if(!on||!box.clientWidth||id===SCSEEN)return;SCSEEN=id;
  const b=on.getBoundingClientRect(),r=box.getBoundingClientRect();box.scrollTo({left:box.scrollLeft+(b.left-r.left)-(r.width-b.width)/2,behavior:'smooth'})}
 function renderStrip(){const sl=$('sc').scrollLeft;$('sc').innerHTML=P.scenes.map((s,i)=>'<button data-i="'+i+'" draggable="true" title="Kéo thả để đổi vị trí cảnh" class="'+(i===si?'on':'')+'">'+esc(s.name)+'</button>').join('')+'<button data-i="new">+ Cảnh</button><button data-i="dup" title="Nhân đôi cảnh đang chọn (kèm nhân vật, mô hình, ánh sáng, track, keyframe)">⧉ Nhân đôi</button><button data-i="del" class="del" title="Xóa cảnh đang chọn">🗑 Xóa cảnh</button>';$('sc').scrollLeft=sl;followScene()}
-/* Nhân đôi cảnh hiện tại: id mới cho mọi thứ, và trỏ lại khối Giọng đọc sang nhân vật bản sao */
-function dupScene(){const s=sc(),q=JSON.parse(JSON.stringify(s)),cm={};q.id=uid();q.name+=' (bản sao)';
+/* Nhân đôi cảnh: tất cả, hoặc chỉ những phần được chọn. id mới cho mọi thứ, trỏ lại khối timeline sang đối tượng bản sao */
+const DUPG=[['chars','🧍 Nhân vật (ngoại hình, vị trí đứng)'],['anim','🎞 Clip hành động, keyframe di chuyển của nhân vật'],['act','😀 Biểu cảm, chuyển động, phụ kiện trên timeline'],['bg','🖼 Bối cảnh (nền, sàn, môi trường)'],['props','📦 Mô hình / đạo cụ'],['light','💡 Ánh sáng và bóng'],['cam','🎥 Camera'],['text','💬 Thoại, chữ, giọng đọc'],['aud','🎵 Âm thanh / nhạc'],['fx','✨ Hiệu ứng'],['other','🧩 Ảnh, video, hình chèn khác']];
+function dupBuild(s,keep){
+ const q=JSON.parse(JSON.stringify(s)),cm={};
+ if(keep){const no=k=>!keep.has(k);
+  q.chars=q.chars.filter(c=>keep.has(c.type==='fx'?'fx':'chars'));
+  if(no('anim'))for(const c of q.chars){if(c.type==='fx')continue;
+   for(const g in c.kf||{}){const k=c.kf[g]&&c.kf[g][0],f=KGF['3d'][g];if(k&&f)f.forEach((n,j)=>{if(k.v[j]!==undefined)c[n]=k.v[j]})}
+   delete c.kf;c.clips=[]}
+  if(no('props'))q.props=[];
+  if(no('light')){q.lights=[];delete q.shadowK;delete q.shadowSoft}
+  if(no('cam')){q.cam=null;delete q.camk;delete q.cine}
+  if(no('bg')){q.bg=mkScene(1).bg;for(const k of['bg2','bga','bgfit','bgm','bgt','bgx','bgy','bgz','set3d','floor','env'])delete q[k]}
+  const have=new Set([...q.chars,...(q.props||[])].map(c=>c.id)),all=new Set([...s.chars,...(s.props||[])].map(c=>c.id)),lost=id=>all.has(id)&&!have.has(id),
+   grp={cam:'cam',bg:'bg',dlg:'text',txt:'text',tts:'text',aud:'aud',fx:'fx',mdl:'props',mot:'act',expr:'act',att:'act'};
+  for(const tr of q.tracks){const n=tr.items.length;
+   tr.items=tr.items.filter(x=>{const g=grp[x.type]??'other';
+    if(no(g))return false;
+    if(g==='act')return !(lost(x.ch)||lost(x.target))&&(!!(x.ch||x.target)||keep.has('chars'));
+    if(lost(x.ch))delete x.ch;if(lost(x.target))delete x.target;return true});
+   tr._drop=n&&!tr.items.length}
+  q.tracks=q.tracks.filter(tr=>!tr._drop);q.tracks.forEach(tr=>delete tr._drop)}
+ q.id=uid();q.name+=' (bản sao)';
  q.chars.forEach(c=>{const n=uid();cm[c.id]=n;c.id=n;(c.clips||[]).forEach(x=>x.id=uid())});
  (q.props||[]).forEach(c=>{const n=uid();cm[c.id]=n;c.id=n});(q.lights||[]).forEach(c=>c.id=uid());
- [...q.chars,...(q.props||[])].forEach(c=>{if(c.stick&&cm[c.stick.host])c.stick.host=cm[c.stick.host]});
+ [...q.chars,...(q.props||[])].forEach(c=>{if(c.stick){if(cm[c.stick.host])c.stick.host=cm[c.stick.host];else if(keep)delete c.stick}});
  q.tracks.forEach(tr=>{tr.id=uid();tr.items.forEach(x=>{x.id=uid();if(x.ch&&cm[x.ch])x.ch=cm[x.ch];if(x.target&&cm[x.target])x.target=cm[x.target]})});
- kfReidAll(q);P.scenes.splice(si+1,0,q);si++;touch();sel=null;renderAll();loadScene()}
+ kfReidAll(q);return q}
+function dupScene(i=si){
+ const s=P.scenes[i],d=$('dDup');if(!s||d.open)return;
+ let saved=null;try{saved=JSON.parse(localStorage.getItem('3dis.dup2'))}catch{}
+ $('dupT').textContent='Nhân đôi “'+s.name+'”';
+ $('dupL').innerHTML=DUPG.map(([k,n])=>'<label class="chk"><input type="checkbox" value="'+k+'"'+(!Array.isArray(saved)||saved.includes(k)?' checked':'')+'><span>'+n+'</span></label>').join('');
+ const go=keep=>{d.close();const at=P.scenes.indexOf(s);if(at<0)return;P.scenes.splice(at+1,0,dupBuild(s,keep));si=at+1;touch();sel=null;renderAll();loadScene()};
+ $('dupAll').onclick=()=>go(null);
+ $('dupSel').onclick=()=>{const k=[...$('dupL').querySelectorAll('input:checked')].map(x=>x.value);try{localStorage.setItem('3dis.dup2',JSON.stringify(k))}catch{}go(new Set(k))};
+ $('dupX').onclick=()=>d.close();
+ d.showModal()}
 function delScene(){if(P.scenes.length<2)return alert('Cần ít nhất 1 cảnh.');if(!confirm('Xóa cảnh “'+sc().name+'”?'))return;P.scenes.splice(si,1);si=Math.max(0,Math.min(si,P.scenes.length-1));touch();sel=null;renderAll();loadScene()}
 function moveScene(from,to){if(from===to||from<0||to<0||from>=P.scenes.length||to>=P.scenes.length)return;const keep=sc(),[x]=P.scenes.splice(from,1);P.scenes.splice(to,0,x);si=P.scenes.indexOf(keep);touch();renderStrip()}
 let SCD=-1;const scClr=()=>document.querySelectorAll('#sc button').forEach(b=>b.classList.remove('dl','dr','dg'));
@@ -2582,7 +2614,7 @@ function draw(){
       P.scenes.splice(i,1);touch();go(Math.min(si>i?si-1:si,P.scenes.length-1));
       undoBox('Đã xoá '+s.name,()=>{if(P!==p)return;P.scenes.splice(i,0,s);touch();go(i)});
     }});
-    const row=mk('div',{className:'mRow'+(i===si?' on':''),onclick:e=>{if(e.target!==del&&i!==si)go(i)}},handle(i),name,mk('button',{textContent:'⧉',ariaLabel:'Nhân đôi cảnh',onclick:e=>{e.stopPropagation();si=i;sel=null;dupScene()}}),del);
+    const row=mk('div',{className:'mRow'+(i===si?' on':''),onclick:e=>{if(e.target!==del&&i!==si)go(i)}},handle(i),name,mk('button',{textContent:'⧉',ariaLabel:'Nhân đôi cảnh',onclick:e=>{e.stopPropagation();dupScene(i)}}),del);
     if(i===si){
       for(const x of lines(s)){
         const t=mk('input',{value:x.text||'',ariaLabel:x.who||'Chữ',onchange:()=>{syncSubVoice(x,t.value);x.text=t.value;touch();renderAll();renderOv()}});
