@@ -84,6 +84,8 @@ import * as HR from './js/head-recipe.js?v=4';
 import * as BS from './js/body-shape.js?v=shape3';
 import * as ENVK from './js/env-kit.js?v=s2cine1';
 import * as CINEK from './js/cine-kit.js?v=s2cine1';
+/* Dịu chế độ "Nắng ban ngày" để nền đất sáng màu không bị cháy trắng */
+{const d=CINEK.CINE_MODES.find(m=>m.id==='day');if(d){d.rig.key.lx=.8;d.rig.fill.lx=.2;d.rig.rim.lx=.4;d.rig.hemi.i=.28;Object.assign(d.g,{exp:-.1,bloom:.1,bthr:1.15,hal:0,shafts:.05})}}
 const $=id=>document.getElementById(id),KEY='3dis.projects',LW=130,esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-3),fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'),r2=v=>Math.round(v*100)/100;
 const FONTS=['Be Vietnam Pro','Roboto','Montserrat','Playfair Display','Pacifico','Lobster','Dancing Script','Oswald','Arial','Georgia','Courier New','Impact'],V2=['txt','dlg','img','vid'],ICON={att:'📎',mot:'✨',clip:'🎞',txt:'T',dlg:'💬',img:'🖼',vid:'🎬',aud:'🎵',tts:'🗣',expr:'😀',bg:'■',fx:'',cam:'🎥'};
@@ -2395,7 +2397,9 @@ function lightsSync(s){if(!SG)return;const ls=LT(s),cn=!!(CINE&&CINE.active());B
  for(const li of ls){const r=lightRt(li),L=r.L;L.color.set(li.color||'#ffffff');L.intensity=li.on===false?0:+li.intensity||0;if(L.groundColor)L.groundColor.set(li.color2||'#666070');
   if(li.lt==='point'||li.lt==='spot'){L.distance=+li.distance||0;L.decay=li.decay??2}if(li.lt==='spot'){L.angle=Math.min(85,Math.max(1,+li.angle||35))*Math.PI/180;L.penumbra=li.penumbra??.4}
   const cs=!!li.shadow&&!!L.shadow&&li.on!==false;L.castShadow=cs;sh=sh||cs;r.sp.material.color.set(li.color||'#ffffff');r.hp.visible=!EXP&&li.helper!==false;place(li)}
- const cs2=!!(CINE&&CINE.shadowOn());const def=!ls.length&&!cn;SG.visible=sh||cs2||def;SG.material.opacity=cs2?CINE.shadowOpacity():def?.38:.45;if(sh||cs2||def)for(const k in R){const r=R[k];if(r.o&&!r.shc){r.shc=1;r.o.traverse(n=>{if(n.isMesh)n.castShadow=true})}}}
+ const cs2=!!(CINE&&CINE.shadowOn());const def=!ls.length&&!cn;SG.visible=sh||cs2||def;SG.material.opacity=cs2?Math.max(.4,CINE.shadowOpacity()):def?.38:.45;if(sh||cs2||def)for(const k in R){const r=R[k];if(r.o&&!r.shc){r.shc=1;r.o.traverse(n=>{if(n.isMesh)n.castShadow=true})}}
+ /* mô hình đặt trong cảnh (vd. mô hình đất) cũng phải nhận bóng, nếu không nó che mất tấm hứng bóng ở y=0 */
+ if(sh||cs2||def)for(const p of s.props||[]){const r=R[p.id];if(r&&r.o&&r.shr!==r.o){r.shr=r.o;r.o.traverse(n=>{if(n.isMesh)n.receiveShadow=true})}}}
 function addLight(t){const s=sc(),ls=LT(s),n=ls.filter(x=>x.lt===t).length+1,li={id:uid(),name:LTY.find(x=>x[0]===t)[1].split(' (')[0]+' '+n,lt:t,on:true,color:'#ffffff',helper:true,shadow:t==='spot'||t==='dir',x:(ls.length%5-2)*1.2,z:2,rx:0,rot:0,rz:0,distance:0,decay:2,...LDEF[t]};ls.push(li);touch();setSel(li.id,'light');apply()}
 function lightPanel(s){const ls=LT(s);return cinePanel(s)+'<label style="margin-top:14px">💡 Đèn riêng (tự đặt từng bóng)</label><div class="hint">'+(ls.length?'Cảnh có '+ls.length+' đèn riêng — đèn mặc định đã tắt, ánh sáng do bạn điều khiển.':'Chưa có đèn riêng: đang dùng ánh sáng mặc định. Thêm đèn để tự điều khiển.')+' Bấm biểu tượng đèn trong khung để chọn, kéo để dời, dùng gizmo xoay để chỉnh hướng chiếu (đèn rọi / hướng chiếu về phía trục xanh dương −Z).</div><label>Thêm đèn</label><div class="r" style="flex-wrap:wrap">'+LTY.map(([k,n])=>'<button data-ladd="'+k+'">'+LIC[k]+' '+n.split(' (')[0]+'</button>').join('')+'</div><label>Danh sách đèn ('+ls.length+')</label>'+ls.map(l=>'<div style="display:flex;gap:6px;margin:3px 0"><button data-lsel="'+l.id+'" style="flex:1;text-align:left;'+(sel&&sel.id===l.id?'outline:1px solid var(--accent);':'')+'">'+LIC[l.lt]+' '+esc(l.name)+(l.on===false?' (tắt)':'')+'</button><button class="del" data-ldel="'+l.id+'" title="Xóa đèn">✕</button></div>').join('')+(cur()&&stype()==='light'?lightFields(cur()).map(([k,l,y])=>field(k,l,y,cur()[k])).join(''):'')}
 /* ---------- 🎬 Ánh sáng điện ảnh: bộ đèn theo góc máy + hậu kỳ phim (js/cine-kit.js) ---------- */
@@ -2449,7 +2453,7 @@ const jogStep=(inp,lab)=>{const k=inp.dataset.k||'';if(k==='zi'||inp.getAttribut
  if(/\(%/.test(lab))return[.2,1];if(/độ\)|\(độ/.test(lab))return[.5,0];if(/\(s\)|\(giây|giây\)/.test(lab))return[.02,2];
  if(/^s[xyz]$/.test(k)||/Scale|×/.test(lab))return[.005,3];if(/Cỡ chữ|px|Bo góc|viền/.test(lab))return[.2,0];return[.01,2]};
 const addJog=()=>{for(const inp of panel.querySelectorAll('input[type=number]:not([data-jogged])')){inp.dataset.jogged=1;
- if(inp.parentElement.querySelector(':scope>input[type=range]'))continue;   // ô đã có sẵn thanh trượt
+ if(inp.previousElementSibling?.type==='range'||inp.dataset.sc==='duration')continue;   // ô đã có sẵn thanh trượt, hoặc ô Thời lượng cảnh (không cần)
  const j=document.createElement('div');j.className='jog';j.innerHTML='<i></i>';inp.after(j);
  let d=null;
  j.onpointerdown=e=>{if(inp.disabled||(e.pointerType==='mouse'&&e.button))return;d={x:e.clientX,v:+inp.value||0,on:false};j.setPointerCapture(e.pointerId)};
