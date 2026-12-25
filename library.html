@@ -92,6 +92,7 @@ canvas.aiprev{width:100%;height:auto;border-radius:10px;border:1px solid var(--l
 <div class="modal" id="detail"><div class="dialog"><div class="dh"><h2 id="dTitle"></h2><button class="quiet" id="dClose">✕</button></div><div id="dBody"></div></div></div>
 
 <script type="module">
+import {bulkPicker,askDelete,deleteCharacter} from './js/bulk-delete.js?v=1';
 import * as THREE from 'three';
 import * as M from './js/model-loader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -142,7 +143,7 @@ const thumbPath = x => x.thumbPath || String(x.thumbnail || '').replace(/^\.\//,
 const fmtSize = b => b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
 function card(x) {
   const c = catOf(x.category) || {icon: '📦', label: x.category};
-  return '<article class="card" data-id="' + esc(x.id) + '"><div class="thumb"><div class="ph">' + c.icon + '</div><img alt="" loading="lazy" data-th="' + esc(thumbPath(x)) + '" data-id="' + esc(x.id) + '"><span class="badge">' + esc(x.ext) + '</span></div>' +
+  return '<article class="card" data-id="' + esc(x.id) + '" data-sel="' + esc(x.id) + '"><div class="thumb"><div class="ph">' + c.icon + '</div><img alt="" loading="lazy" data-th="' + esc(thumbPath(x)) + '" data-id="' + esc(x.id) + '"><span class="badge">' + esc(x.ext) + '</span></div>' +
     '<div class="cb"><div class="ct" title="' + esc(x.name) + '">' + esc(x.name) + '</div><div class="meta">' + esc(c.label) + ' · ' + (x.kind === 'project' ? x.ref.scenes + ' cảnh' + (x.ref.legacy ? ' · thư mục cũ' : '') : x.kind === 'character' ? (x.ref.type === 'custom' ? 'Custom · ' + x.ref.items + ' món đồ' : 'Model gốc') : fmtSize(x.size || 0)) + (x.duration ? ' · ' + Number(x.duration).toFixed(1) + 's' : '') + '</div></div></article>';
 }
 function render() {
@@ -855,6 +856,42 @@ async function aiUpload(src, tag, extra) {
   btn.disabled = false;
 }
 if (new URLSearchParams(location.search).get('ai')) setTimeout(() => openAI(new URLSearchParams(location.search).get('ai')), 0);
+
+/* ---------------- Xóa hàng loạt ---------------- */
+bulkPicker({grid: $('grid'), toolbar: $('rtOpen').parentElement, all: () => view().map(x => x.id), remove: async (ids, st) => {
+  if (!K.auth().token) { alert('Cần GitHub token (trang Thư viện → ⚙ Cài đặt).'); return null; }
+  const order = x => x.kind === 'character' && x.ref.type === 'custom' ? 0 : 1;   // Custom xoá trước model gốc
+  const list = allItems().filter(x => ids.includes(x.id)).sort((a, b) => order(a) - order(b));
+  const bases = list.filter(x => x.kind === 'character' && x.ref.type === 'base').map(x => x.ref.file);
+  const deps = S.chars.filter(x => x.ref.type === 'custom' && bases.includes(x.ref.base) && !ids.includes(x.id)).length;
+  if (!list.length || !askDelete(list.map(x => x.name), deps ? '\n\n⚠ ' + deps + ' nhân vật Custom không được chọn đang dùng model gốc sẽ bị xoá, chúng sẽ không mở được nữa.' : '')) return null;
+  const failed = [], gone = new Set(); let n = 0;
+  for (const it of list) {
+    st('Đang xoá ' + (++n) + '/' + list.length + ': ' + it.name);
+    try {
+      if (it.kind === 'character') {
+        await deleteCharacter(K, M, {custom: it.ref.type === 'custom', id: it.ref.id, file: it.ref.file, name: it.name, thumb: thumbPath(it)});
+        S.chars = S.chars.filter(x => x.id !== it.id); S.newChars = S.newChars.filter(x => x.id !== it.id); S.pendingChars = S.pendingChars.filter(x => x.file !== it.ref.file);
+      } else if (it.kind === 'project') {
+        await K.ghDelete(it.ref.path, 'Delete project ' + it.name);
+        try { const a = JSON.parse(localStorage.getItem('3dis.projects') || '[]'); localStorage.setItem('3dis.projects', JSON.stringify(a.filter(p => p.id !== it.ref.id))); } catch (e) { /* bỏ qua */ }
+        S.projs = S.projs.filter(x => x.id !== it.id);
+      } else {
+        const tp = thumbPath(it);
+        await K.ghDelete(it.path, 'Delete library item ' + it.name);
+        if (tp && !/^data:/.test(tp)) await K.ghDelete(tp, 'Delete library thumbnail ' + it.name);
+        gone.add(it.id);
+      }
+      S.fresh.delete(it.id);
+    } catch (e) { failed.push(it.name + ' — ' + e.message); }
+  }
+  if (gone.size) {
+    const latest = (await K.readJSON(INDEX, {version: 1, items: []})) || {}, items = (latest.items || []).filter(x => !gone.has(x.id));
+    await K.ghPutText(INDEX, JSON.stringify({version: 1, items}, null, 2), 'Delete ' + gone.size + ' library items');
+    S.items = items; S.pending = S.pending.filter(x => !gone.has(x.id));
+  }
+  render(); return failed;
+}});
 
 /* ---------------- Khởi động ---------------- */
 (async function init() {
