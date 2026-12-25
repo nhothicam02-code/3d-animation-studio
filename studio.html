@@ -1207,7 +1207,7 @@ function lyClick(el,s){const q=a=>el.closest('['+a+']');let b;
 /* ---------- Cảnh của tôi: cảnh mẫu tạo ở scenes.html (library/scenes.json) ---------- */
 let MYSC=null;
 function myScenesUI(){if(!MYSC){MYSC=[];K.readJSON('library/scenes.json',{scenes:[]}).then(d=>{MYSC=(d&&d.scenes)||[];if(MYSC.length)renderPanel()}).catch(()=>{MYSC=null})}
- return '<label>⭐ Cảnh của tôi</label><div class="grid">'+MYSC.map(x=>'<button class="cd" data-mysc="'+esc(x.id)+'"><b>'+esc(x.name)+'</b></button>').join('')+'</div><div class="hint"><a href="./scenes.html">＋ Tạo / sửa cảnh mẫu</a></div>'}
+ return '<label>⭐ Cảnh của tôi</label><div class="grid">'+MYSC.map(x=>'<button class="cd" data-mysc="'+esc(x.id)+'">'+(String(x.thumb||'').startsWith('data:image/')?'<img alt="" src="'+esc(x.thumb)+'" style="width:100%;aspect-ratio:8/5;display:block;border-radius:5px;pointer-events:none">':'')+'<b>'+esc(x.name)+'</b></button>').join('')+'</div><div class="hint"><a href="./scenes.html">＋ Tạo / sửa cảnh mẫu</a></div>'}
 $('panel').addEventListener('click',async e=>{const b=e.target.closest('[data-mysc]');if(!b||!P)return;const x=(MYSC||[]).find(y=>y.id===b.dataset.mysc);if(!x)return;const s=sc(),c=JSON.parse(JSON.stringify(x));
  s.bgt='env';s.env=c.env;lysel=null;
  s.props=[...(s.props||[]).filter(p=>!p.tpl),...(c.props||[]).map(p=>({...p,id:uid(),tpl:true,rx:0,rz:0,lock:true,fixed:false,opacity:1}))];
@@ -1331,8 +1331,8 @@ addEventListener('pointerup',e=>{
   document.querySelectorAll('#kf .kd:not(.ks)').forEach(n=>{const q=n.getBoundingClientRect();if(q.right>=r.left&&q.left<=r.right&&q.bottom>=r.top&&q.top<=r.bottom)ids.add(n.dataset.kid)});KF.sel=ids;renderKF()}});
 
 /* ---------- Bối cảnh: mô hình 3D đặt vào cảnh (kéo / xoay / đổi cỡ bằng gizmo) ---------- */
-const ENVCAT=[['','Tất cả'],['env-ground','Đất & mặt nền'],['env-table','Bàn'],['env-chair','Ghế'],['env-tree','Cây'],['env-room','Phòng học & nội thất'],['env-cloud','Mây'],['env-mountain','Núi'],['env-rock','Đá'],['env-building','Nhà & công trình'],['env-prop','Đồ vật khác']];
-const ENVSIZE={'env-ground':12,'env-mountain':8,'env-cloud':3,'env-tree':3,'env-building':5,'env-room':6,'env-table':1.2,'env-chair':.9,'env-rock':.8,'env-prop':1},PM={};
+const ENVCAT=[['','Tất cả'],['env-ground','Đất & mặt nền'],['env-table','Bàn'],['env-chair','Ghế'],['env-tree','Cây'],['env-room','Phòng học & nội thất'],['env-cloud','Mây'],['env-mountain','Núi'],['env-rock','Đá'],['env-building','Nhà & công trình'],['env-prop','Đồ vật khác'],['env-scene','Cảnh 3D nhập ngoài']];
+const ENVSIZE={'env-ground':12,'env-mountain':8,'env-cloud':3,'env-tree':3,'env-building':5,'env-room':6,'env-table':1.2,'env-chair':.9,'env-rock':.8,'env-prop':1,'env-scene':12},PM={};
 const isModelFile=f=>M.isItemFile(f.name),isProp=id=>!!(P&&sc().props.some(p=>p.id===id));
 function getPropModel(p){
  if(p.src==='gen')return Promise.resolve(STK.genProp(THREE,p.ref,p.gen));

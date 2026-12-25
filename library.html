@@ -117,13 +117,15 @@ const ENV = [
   {id: 'env-ground', label: 'Đất & mặt nền', icon: '🟫'}, {id: 'env-table', label: 'Bàn', icon: '🪑'}, {id: 'env-chair', label: 'Ghế', icon: '💺'},
   {id: 'env-tree', label: 'Cây', icon: '🌳'}, {id: 'env-room', label: 'Phòng học & nội thất', icon: '🏫'}, {id: 'env-cloud', label: 'Mây', icon: '☁️'},
   {id: 'env-mountain', label: 'Núi', icon: '⛰️'}, {id: 'env-rock', label: 'Đá', icon: '🪨'}, {id: 'env-building', label: 'Nhà & công trình', icon: '🏠'},
-  {id: 'env-prop', label: 'Đồ vật khác', icon: '📦'}
+  {id: 'env-prop', label: 'Đồ vật khác', icon: '📦'},
+  {id: 'env-scene', label: 'Cảnh 3D nhập ngoài (Blender…)', icon: '🗺️'}
 ].map(c => ({...c, kind: 'model', accept: M.acceptOf(M.ITEM_EXTS), env: true}));
 const CHAR_CAT = {id: 'character', label: 'Nhân vật (characters/)', icon: '🧍', kind: 'character', accept: M.acceptOf(M.CHAR_EXTS)};
 const PROJ_CAT = {id: 'project', label: 'Dự án phim (projects/)', icon: '🎞️', kind: 'project'};
-const CATS = [...MEDIA, ...ENV, ...WEAR], catOf = id => id === CHAR_CAT.id ? CHAR_CAT : id === PROJ_CAT.id ? PROJ_CAT : CATS.find(c => c.id === id);
-const S = {broken: new Set(), items: [], chars: [], projs: [], cat: new URLSearchParams(location.search).get('cat') || '', q: '', sort: 'new', page: 1, fresh: new Map(), pending: [], pendingChars: [], newChars: []};
-const allItems = () => S.items.concat(S.chars, S.projs);
+const SCENE_CAT = {id: 'scene', label: 'Cảnh mẫu đã lưu', icon: '🏞️', kind: 'scene'}, SCENES = 'library/scenes.json';
+const CATS = [...MEDIA, ...ENV, ...WEAR], catOf = id => id === CHAR_CAT.id ? CHAR_CAT : id === PROJ_CAT.id ? PROJ_CAT : id === SCENE_CAT.id ? SCENE_CAT : CATS.find(c => c.id === id);
+const S = {broken: new Set(), items: [], chars: [], projs: [], scenes: [], cat: new URLSearchParams(location.search).get('cat') || '', q: '', sort: 'new', page: 1, fresh: new Map(), pending: [], pendingChars: [], newChars: []};
+const allItems = () => S.items.concat(S.chars, S.projs, S.scenes);
 if (S.cat && !catOf(S.cat)) S.cat = '';
 
 /* ---------------- Danh sách ---------------- */
@@ -131,7 +133,7 @@ function renderCats() {
   const n = id => allItems().filter(x => x.category === id).length;
   const btn = (id, label, icon, count) => '<button class="cat' + (S.cat === id ? ' active' : '') + '" data-cat="' + id + '"><span>' + icon + ' ' + esc(label) + '</span><b>' + count + '</b></button>';
   $('cats').innerHTML = btn('', 'Tất cả', '📚', allItems().length) + '<div class="cg">Tạo bằng AI</div><button class="cat aibtn" data-ai="1" title="Tạo prompt cho ảnh thường, ảnh 360°, ảnh biểu cảm"><span>🤖 Nhờ AI tạo ảnh</span><b>3 loại</b></button><div class="cg">Nhân vật</div>' + btn(CHAR_CAT.id, CHAR_CAT.label + ' (gốc + Custom)', CHAR_CAT.icon, n(CHAR_CAT.id)) + '<div class="cg">Skin nhân vật</div><a href="./skins.html" style="display:block;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text)">🎨 Skin &amp; biểu cảm →</a>' + '<div class="cg">Dự án</div>' + btn(PROJ_CAT.id, PROJ_CAT.label, PROJ_CAT.icon, n(PROJ_CAT.id)) + '<div class="cg">Nền &amp; âm thanh</div>' + MEDIA.map(c => btn(c.id, c.label, c.icon, n(c.id))).join('') +
-    '<div class="cg">Bối cảnh 3D</div>' + ENV.map(c => btn(c.id, c.label, c.icon, n(c.id))).join('') +
+    '<div class="cg">Bối cảnh 3D</div>' + btn(SCENE_CAT.id, SCENE_CAT.label, SCENE_CAT.icon, n(SCENE_CAT.id)) + ENV.map(c => btn(c.id, c.label, c.icon, n(c.id))).join('') +
     '<div class="cg">Trang phục &amp; phụ kiện</div>' + WEAR.map(c => btn(c.id, c.label, c.icon, n(c.id))).join('');
 }
 function view() {
@@ -144,7 +146,7 @@ const fmtSize = b => b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(
 function card(x) {
   const c = catOf(x.category) || {icon: '📦', label: x.category};
   return '<article class="card" data-id="' + esc(x.id) + '" data-sel="' + esc(x.id) + '"><div class="thumb"><div class="ph">' + c.icon + '</div><img alt="" loading="lazy" data-th="' + esc(thumbPath(x)) + '" data-id="' + esc(x.id) + '"><span class="badge">' + esc(x.ext) + '</span></div>' +
-    '<div class="cb"><div class="ct" title="' + esc(x.name) + '">' + esc(x.name) + '</div><div class="meta">' + esc(c.label) + ' · ' + (x.kind === 'project' ? x.ref.scenes + ' cảnh' + (x.ref.legacy ? ' · thư mục cũ' : '') : x.kind === 'character' ? (x.ref.type === 'custom' ? 'Custom · ' + x.ref.items + ' món đồ' : 'Model gốc') : fmtSize(x.size || 0)) + (x.duration ? ' · ' + Number(x.duration).toFixed(1) + 's' : '') + '</div></div></article>';
+    '<div class="cb"><div class="ct" title="' + esc(x.name) + '">' + esc(x.name) + '</div><div class="meta">' + esc(c.label) + ' · ' + (x.kind === 'scene' ? x.ref.props + ' mô hình' : x.kind === 'project' ? x.ref.scenes + ' cảnh' + (x.ref.legacy ? ' · thư mục cũ' : '') : x.kind === 'character' ? (x.ref.type === 'custom' ? 'Custom · ' + x.ref.items + ' món đồ' : 'Model gốc') : fmtSize(x.size || 0)) + (x.duration ? ' · ' + Number(x.duration).toFixed(1) + 's' : '') + '</div></div></article>';
 }
 function render() {
   renderCats();
@@ -211,6 +213,7 @@ async function openDetail(id) {
   const it = allItems().find(x => x.id === id); if (!it) return;
   if (it.kind === 'character') return openCharDetail(it);
   if (it.kind === 'project') return openProjDetail(it);
+  if (it.kind === 'scene') return openSceneDetail(it);
   const c = catOf(it.category) || {label: it.category, icon: '📦'}, fr = S.fresh.get(id), my = ++vtoken;
   if (viewer) { viewer.stop(); viewer = null; }
   $('dTitle').textContent = it.name;
@@ -401,6 +404,35 @@ async function purgeProject(it) {
   });
 }
 
+/* ---------------- Cảnh mẫu (library/scenes.json, tạo ở scenes.html) ---------------- */
+function setScenes(list) {
+  S.scenes = list.map(x => ({id: 'scene:' + x.id, name: x.name || 'Cảnh', category: SCENE_CAT.id, kind: 'scene', ext: 'cảnh', size: 0, createdAt: '', thumbPath: String(x.thumb || '').startsWith('data:image/') ? x.thumb : '', ref: {id: x.id, props: (x.props || []).length}}));
+  render();
+}
+async function readScenes() { const d = await K.readJSON(SCENES, {version: 1, scenes: []}); return Array.isArray(d?.scenes) ? d.scenes : []; }
+async function loadScenes() { try { setScenes(await readScenes()); } catch (e) { console.warn('Không nạp được cảnh mẫu:', e); } }
+async function writeScenes(change, msg) {
+  const list = change(await readScenes());
+  await K.ghPutText(SCENES, JSON.stringify({version: 1, scenes: list}, null, 1), msg);
+  setScenes(list);
+}
+function openSceneDetail(it) {
+  vtoken++; if (viewer) { viewer.stop(); viewer = null; }
+  $('dTitle').textContent = it.name;
+  $('dBody').innerHTML = (it.thumbPath ? '<img class="dmedia" alt="" src="' + esc(it.thumbPath) + '">' : '<div class="meta">Chưa có ảnh: mở cảnh rồi bấm Lưu lại.</div>') +
+    '<div class="meta">🏞️ Cảnh mẫu · ' + it.ref.props + ' mô hình</div>' +
+    '<div class="row"><a href="./scenes.html#' + encodeURIComponent(it.ref.id) + '"><button type="button" class="primary">Mở để chỉnh</button></a><button type="button" id="dName">✏️ Đổi tên</button><button class="danger" id="dPurge" style="margin-left:auto">🗑 Xóa vĩnh viễn</button></div><div class="status hide" id="dStatus"></div>';
+  $('detail').classList.add('open');
+  $('dName').onclick = async () => {
+    const name = (prompt('Tên mới', it.name) || '').trim(); if (!name) return;
+    try { await writeScenes(l => l.map(x => x.id === it.ref.id ? {...x, name} : x), 'Đổi tên cảnh mẫu: ' + name); closeDetail(); }
+    catch (e) { alert('Chưa đổi được tên: ' + e.message); }
+  };
+  $('dPurge').onclick = () => runDelete('Xóa VĨNH VIỄN cảnh “' + it.name + '”? Mô hình trong kho không bị ảnh hưởng.', async st => {
+    st('Đang xóa…'); await writeScenes(l => l.filter(x => x.id !== it.ref.id), 'Xóa cảnh mẫu: ' + it.name);
+  });
+}
+
 /* ---------------- Tạo thumbnail tự động ---------------- */
 const mkCanvas = () => { const c = document.createElement('canvas'); c.width = TW; c.height = TH; return c; };
 function cover(ctx, src, sw, sh) { const r = TW / TH; let w = sw, h = sw / r; if (h > sh) { h = sh; w = sh * r; } ctx.drawImage(src, (sw - w) / 2, (sh - h) / 2, w, h, 0, 0, TW, TH); }
@@ -564,7 +596,7 @@ const upHint = () => isCharCat() ? 'Nhân vật: chọn file ' + M.listText(M.CH
 $('upCat').onchange = () => { $('upFile').accept = catOf($('upCat').value).accept; $('upFile').value = ''; syncNameRow(); if (K.auth().token) say($('upStatus'), upHint()); };
 $('upFile').onchange = syncNameRow;
 $('addBtn').onclick = () => {
-  $('upCat').value = S.cat || 'bgimage'; $('upFile').accept = catOf($('upCat').value).accept; $('upFile').value = ''; $('upName').value = ''; $('upList').innerHTML = '';
+  $('upCat').value = (S.cat === SCENE_CAT.id ? 'env-scene' : S.cat) || 'bgimage'; $('upFile').accept = catOf($('upCat').value).accept; $('upFile').value = ''; $('upName').value = ''; $('upList').innerHTML = '';
   syncNameRow(); say($('upStatus'), K.auth().token ? upHint() : 'Chưa có GitHub token — nhập ở Thư viện → ⚙ Cài đặt (index.html) trước khi tải lên.', K.auth().token ? '' : 'bad');
   $('upModal').classList.add('open');
 };
@@ -872,6 +904,8 @@ bulkPicker({grid: $('grid'), toolbar: $('rtOpen').parentElement, all: () => view
       if (it.kind === 'character') {
         await deleteCharacter(K, M, {custom: it.ref.type === 'custom', id: it.ref.id, file: it.ref.file, name: it.name, thumb: thumbPath(it)});
         S.chars = S.chars.filter(x => x.id !== it.id); S.newChars = S.newChars.filter(x => x.id !== it.id); S.pendingChars = S.pendingChars.filter(x => x.file !== it.ref.file);
+      } else if (it.kind === 'scene') {
+        await writeScenes(l => l.filter(x => x.id !== it.ref.id), 'Delete scene ' + it.name);
       } else if (it.kind === 'project') {
         await K.ghDelete(it.ref.path, 'Delete project ' + it.name);
         try { const a = JSON.parse(localStorage.getItem('3dis.projects') || '[]'); localStorage.setItem('3dis.projects', JSON.stringify(a.filter(p => p.id !== it.ref.id))); } catch (e) { /* bỏ qua */ }
@@ -902,5 +936,6 @@ bulkPicker({grid: $('grid'), toolbar: $('rtOpen').parentElement, all: () => view
   render();
   loadChars();
   loadProjects();
+  loadScenes();
 })();
 </script></body></html>
