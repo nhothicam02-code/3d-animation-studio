@@ -39,8 +39,24 @@ new GLTFLoader().load(D.glb,g=>S.add(g.scene));
 const fit=()=>{R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()};onresize=fit;fit();
 R.setAnimationLoop(()=>R.render(S,C));
 </script></html>`;
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
-  a.download = name; a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 9000);
+  showSave(new File([html], name, { type: 'text/html' }));
+}
+
+/* Người dùng tự bấm nút → trình duyệt điện thoại mới chịu lưu/chia sẻ */
+function showSave(file) {
+  const url = URL.createObjectURL(file);
+  const box = document.createElement('dialog');
+  box.style.cssText = 'padding:16px;border:0;border-radius:12px;background:#222;color:#fff;width:min(280px,90vw)';
+  const css = 'display:block;box-sizing:border-box;width:100%;margin-top:10px;padding:12px;border:0;border-radius:8px;background:#444;color:#fff;font:16px sans-serif;text-align:center;text-decoration:none';
+  const add = (tag, text) => { const e = document.createElement(tag); e.textContent = text; e.style.cssText = css; box.appendChild(e); return e; };
+  box.append('File ' + file.name + ' đã sẵn sàng (' + (file.size / 1048576).toFixed(1) + ' MB)');
+  const a = add('a', '⬇ Tải về'); a.href = url; a.download = file.name;
+  if (navigator.canShare?.({ files: [file] })) {
+    add('button', '📤 Lưu / Chia sẻ').onclick = () => navigator.share({ files: [file] })
+      .catch(e => { if (e.name !== 'AbortError') alert('Không chia sẻ được, hãy bấm "Tải về".'); });
+  }
+  add('button', 'Đóng').onclick = () => box.close();
+  box.onclose = () => { box.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); };
+  document.body.appendChild(box);
+  box.showModal();
 }
