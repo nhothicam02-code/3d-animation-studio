@@ -79,6 +79,7 @@ Toạ độ mét: x ngang, y cao, z về phía trước; nhân vật rot 0 nhìn
 "moves": [{"who":"A","keys":[{"t":0,"pos":[-2,0,0],"rot":90},{"t":3,"pos":[-0.7,0,0],"rot":90}]}]  (t tính từ đầu cảnh; nhớ kèm clip đi/chạy)
 "lights": [{"type":"point|spot|dir|hemi|amb","color":"#ffd9a0","intensity":25,"pos":[2,3,2],"yaw":20,"pitch":-50,"angle":35}]  (intensity gợi ý: point 25, spot 60, dir 2.2, hemi 1.5, amb 0.6; đã thêm đèn thì phải đủ sáng)
 Đừng để máy xuyên người hay chui xuống sàn.
+Cảnh dùng nền 360° thì thêm "bg360": {"xoay":0,"zoom":1,"cao_may_chup":1.5,"nang":0}. xoay (-180..180 độ) chọn hướng nền; zoom (0.5..3) >1 làm đồ vật trong nền to lên; cao_may_chup (mét, 0 = tắt) gắn sàn ảnh vào sàn nhân vật; nang (-3..3 m) dời nền lên / xuống. Nhân vật lơ lửng, chìm sàn hoặc lệch cỡ so với bàn ghế thì chỉnh các số này.
 Bắt buộc dùng "shots", không dùng "camera". Mỗi shot có ít nhất 2 keys và máy phải di chuyển rõ (đẩy vào, vòng quanh, lia theo nhân vật); chỉ giữ tĩnh khi cần nhấn cảm xúc.`;
 
 const num = (v, d) => Number.isFinite(+v) && v !== null && v !== '' ? +v : d;
@@ -102,6 +103,10 @@ export function applyFree(raw, scenes) {
       return { id: nid(), name: 'Đèn AI ' + (n + 1), lt: ['point', 'spot', 'dir', 'hemi', 'amb'].includes(l.type) ? l.type : 'point', on: true,
         color: l.color || '#ffffff', color2: '#666070', intensity: num(l.intensity, 2), x, y, z, rot: num(l.yaw, 0), rx: num(l.pitch, -50), angle: num(l.angle, 35), penumbra: .4 };
     });
+    if (rs.bg360) {
+      const b = rs.bg360, lim = (v, d, lo, hi) => Math.max(lo, Math.min(hi, num(v, d)));
+      s.env = { preset: 'sky', ...s.env, rot: lim(b.xoay, 0, -180, 180), pzoom: lim(b.zoom, 1, .5, 3), pgh: lim(b.cao_may_chup, 0, 0, 5), poff: lim(b.nang, 0, -3, 3) };
+    }
     const shots = (rs.shots || []).filter(h => h.keys?.length);
     if (!shots.length) return;
     /* shots → keyframe thật của Camera (tab Keyframe); 'hold' ở mốc cuối = cắt cảnh */
