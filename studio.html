@@ -78,7 +78,7 @@ import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
 import * as K from './js/character-kit.js?v=st2';
 window.__K=K;
 import * as FX from './js/fx-kit.js?v=toon1';
-import { exportViewportHtml } from './js/html-export.js?v=3';
+import { exportViewportHtml } from './js/html-export.js?v=4';
 import * as SKIT from './js/script-kit.js?v=ai20';
 import { directorZip, applyFree, FREE_GUIDE, reviewZip } from './js/ai-eyes.js?v=6';
 import * as LKIT from './js/lang-kit.js?v=14';
@@ -2545,7 +2545,7 @@ $('bHtml').onclick=async()=>{if(!P||busy||EXP)return say('Đang bận, thử l�
   try{say('⏳ Đang xuất HTML 3D…');const s=sc(),url=s.bgt==='pano'&&mediaOk(s.bgm,'img')?murl[s.bgm]:'';
    const pano=url?await fetch(url).then(r=>r.blob()).then(b=>new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.readAsDataURL(b)})):'';
    const objects=Object.values(R).map(r=>r.g).filter(Boolean);if(SET3D)objects.push(SET3D);
-   await exportViewportHtml({objects,camera,target:controls.target,bg:s.bg||'#171923',pano,name:'canh-3d.html'});say('✓ Đã tải canh-3d.html')}
+   await exportViewportHtml({objects,camera,target:controls.target,bg:s.bg||'#171923',pano,name:'canh-3d.html'});say('✓ Đã tạo canh-3d.html')}
   catch(e){say('⚠ Không xuất được: '+e.message)}};
 $('bSb').onclick=()=>{if(!P)return;pause();$('dSb').showModal();sbRender();const m=sbStale();if(m.length)sbShoot(m)};
 $('sbX').onclick=()=>$('dSb').close();$('dSb').addEventListener('close',()=>{SBX=true});$('sbAll').onclick=()=>sbShoot(P.scenes.map((s,i)=>i));
