@@ -4,7 +4,8 @@ import { makeZip } from './body-split.js';
 
 const cv = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
 const txt = s => new TextEncoder().encode(s);
-const jpg = c => new Promise(r => c.toBlob(async b => r(new Uint8Array(await b.arrayBuffer())), 'image/jpeg', .82));
+const jpg = c => new Promise((ok, no) => c.toBlob(b => b ? b.arrayBuffer().then(a => ok(new Uint8Array(a)), no) : no(Error('trình duyệt không tạo được ảnh')), 'image/jpeg', .82));
+const limit = (p, s = 25) => new Promise((ok, no) => { const t = setTimeout(() => no(Error('quá ' + s + ' giây')), s * 1000); p.then(ok, no).finally(() => clearTimeout(t)); });
 const r2 = v => Math.round(v * 100) / 100;
 
 async function sheets(files, prefix, items, w, h, cols, rows, draw) {
@@ -35,7 +36,7 @@ export async function directorZip({ prompt, chars, anims, bgs, load, getClip, bg
   try {
     await sheets(files, 'nhan-vat', chars, 256, 320, 5, 4, async (c, g, x, y) => {
       progress('Chụp nhân vật ' + c.name);
-      const a = await load(c); scene.add(a.r.g); a.r.g.updateMatrixWorld(true);
+      const a = await limit(load(c), 60); scene.add(a.r.g); a.r.g.updateMatrixWorld(true);
       const s = new THREE.Box3().setFromObject(a.r.g).getSize(new THREE.Vector3());
       info.nhanVat[c.id] = { cao_m: r2(s.y), ngang_m: r2(s.x), day_m: r2(s.z) };
       g.drawImage(shot(256, 320), x, y);
@@ -48,7 +49,7 @@ export async function directorZip({ prompt, chars, anims, bgs, load, getClip, bg
       r.g.updateMatrixWorld(true); const hip0 = pos(B.hips).y || 1;
       await sheets(files, 'clip', anims, 384, 160, 4, 8, async (a, g, x, y) => {
         progress('Chụp clip ' + a.name);
-        const clip = await getClip(r, a.id); if (!clip) return;
+        const clip = await limit(getClip(r, a.id)); if (!clip) return;
         r.mx.stopAllAction(); r.mx.clipAction(clip).play();
         let first, move = 0, low = 9, up = false;
         for (let i = 0; i < 9; i++) {
@@ -62,7 +63,7 @@ export async function directorZip({ prompt, chars, anims, bgs, load, getClip, bg
     }
     await sheets(files, 'nen', bgs, 384, 192, 4, 6, async (b, g, x, y) => {
       progress('Thu nhỏ nền ' + b.name);
-      const img = new Image(); img.src = bgUrl(b); await img.decode(); g.drawImage(img, x, y, 384, 192);
+      const img = new Image(); img.crossOrigin = 'anonymous'; img.src = bgUrl(b); await limit(img.decode()); g.drawImage(img, x, y, 384, 192);
     });
   } finally { if (base) { scene.remove(base.r.g); base.free(); } ren.dispose(); ren.forceContextLoss(); }
   files.push({ name: 'prompt.txt', bytes: txt(prompt) }, { name: 'du-lieu.json', bytes: txt(JSON.stringify(info)) });
