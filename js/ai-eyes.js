@@ -78,7 +78,8 @@ Toạ độ mét: x ngang, y cao, z về phía trước; nhân vật rot 0 nhìn
 "shots": [{"start":0,"dur":4,"shake":"none|handheld|shake","keys":[{"t":0,"pos":[0,1.4,4],"look":[0,1.1,0],"fov":35},{"t":4,"pos":[2,1.6,2],"look":[0,1.3,0],"fov":28}]}]  (máy tự do, t tính từ đầu shot; phủ kín cảnh; thay cho "camera")
 "moves": [{"who":"A","keys":[{"t":0,"pos":[-2,0,0],"rot":90},{"t":3,"pos":[-0.7,0,0],"rot":90}]}]  (t tính từ đầu cảnh; nhớ kèm clip đi/chạy)
 "lights": [{"type":"point|spot|dir|hemi|amb","color":"#ffd9a0","intensity":25,"pos":[2,3,2],"yaw":20,"pitch":-50,"angle":35}]  (intensity gợi ý: point 25, spot 60, dir 2.2, hemi 1.5, amb 0.6; đã thêm đèn thì phải đủ sáng)
-Đừng để máy xuyên người hay chui xuống sàn.`;
+Đừng để máy xuyên người hay chui xuống sàn.
+Bắt buộc dùng "shots", không dùng "camera". Mỗi shot có ít nhất 2 keys và máy phải di chuyển rõ (đẩy vào, vòng quanh, lia theo nhân vật); chỉ giữ tĩnh khi cần nhấn cảm xúc.`;
 
 const num = (v, d) => Number.isFinite(+v) && v !== null && v !== '' ? +v : d;
 const v3 = (a, d) => d.map((x, i) => num(a?.[i], x));
@@ -103,15 +104,23 @@ export function applyFree(raw, scenes) {
     });
     const shots = (rs.shots || []).filter(h => h.keys?.length);
     if (!shots.length) return;
-    let base = {};
-    for (const tr of s.tracks) { base = tr.items.find(x => x.type === 'cam') || base; tr.items = tr.items.filter(x => x.type !== 'cam'); }
-    const items = shots.map(h => {
-      const path = [...h.keys].sort((a, b) => a.t - b.t).map(q => ({ t: num(q.t, 0), v: [...v3(q.pos, [0, 1.4, 4]), ...v3(q.look, [0, 1, 0]), num(q.fov, 35)] }));
-      const start = Math.max(0, num(h.start, 0)), dur = Math.max(.3, num(h.dur, 3)), v = path[0].v;
+    /* shots → keyframe thật của Camera (tab Keyframe); 'hold' ở mốc cuối = cắt cảnh */
+    for (const tr of s.tracks) tr.items = tr.items.filter(x => x.type !== 'cam');
+    const kf = { pos: [], rot: [], scl: [] };
+    const sorted = [...shots].sort((a, b) => num(a.start, 0) - num(b.start, 0));
+    sorted.forEach((h, n) => {
+      const start = Math.max(0, num(h.start, 0)), dur = Math.max(.3, num(h.dur, 3));
+      const next = sorted[n + 1] ? num(sorted[n + 1].start, start + dur) : Infinity;
+      const keys = [...h.keys].sort((a, b) => a.t - b.t);
+      if (keys.length === 1) keys.push({ ...keys[0], t: dur });
+      keys.forEach((q, j) => {
+        const t = Math.min(start + num(q.t, 0), next - 1 / 30), e = j === keys.length - 1 ? 'hold' : 'ease';
+        const put = (g, v) => kf[g].push({ id: nid(), t, v, e });
+        put('pos', v3(q.pos, [0, 1.4, 4])); put('rot', v3(q.look, [0, 1, 0])); put('scl', [num(q.fov, 35)]);
+      });
       s.duration = Math.max(s.duration, Math.ceil(start + dur));
-      return { ...base, id: nid(), type: 'cam', shot: 'free', follow: false, target: '', mv: 'none', fxk: ['handheld', 'shake'].includes(h.shake) ? h.shake : 'none', start, dur, path, fp: v.slice(0, 3), fa: v.slice(3, 6), ffov: v[6] };
     });
-    s.tracks.push({ id: nid(), items });
+    s.camk = { id: nid(), name: 'Camera', isCam: true, kf };
   });
 }
 
