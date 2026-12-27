@@ -78,6 +78,7 @@ import * as K from './js/character-kit.js?v=st2';
 window.__K=K;
 import * as FX from './js/fx-kit.js?v=toon1';
 import * as SKIT from './js/script-kit.js?v=ai20';
+import { directorZip, applyFree, FREE_GUIDE, reviewZip } from './js/ai-eyes.js?v=3';
 import * as LKIT from './js/lang-kit.js?v=14';
 import * as STK from './js/story-kit.js?v=act11'; import * as FMUS from './js/film-music.js?v=1';
 import * as AT from './js/attach-kit.js?v=7';
@@ -965,6 +966,7 @@ function camShift(c,tt,free){if(!c||!c.follow||!c.target)return[0,0];const l=cam
 /* Chụp góc đang thấy ở viewport thành góc tự do của clip: trừ phần dời do bám để không bị cộng đôi */
 function camVP(o){const d=o&&o.id&&o.follow?camShift(o,FXT,true):[0,0],p=camera.position,a=controls.target;return{fp:[r5(p.x-d[0]),r5(p.y),r5(p.z-d[1])],fa:[r5(a.x-d[0]),r5(a.y),r5(a.z-d[1])],ffov:r5(camera.fov)}}
 function camPose(c,tt,o){
+  if(c.path&&c.path.length){const v=kfEval(c.path,tt-c.start);c={...c,fp:v.slice(0,3),fa:v.slice(3,6),ffov:v[6]}}
  const free=c.shot==='free'&&Array.isArray(c.fp)&&Array.isArray(c.fa)&&c.fp.length>2&&c.fa.length>2,S=free?{prop:1,fx:0,fz:1,hx:+c.fa[0],hz:+c.fa[2],cy:+c.fa[1],m:1,w:1,h:1}:camSubject(c.target,c.follow?null:c.start);if(!S)return false;
  {const FS=camShift(c,tt,free);if(FS[0]||FS[1]){S.hx+=FS[0];S.cx+=FS[0];S.hz+=FS[1];S.cz+=FS[1];if(S.ex!==undefined){S.ex+=FS[0];S.ez+=FS[1]}}}   /* bám nhân vật */
  const fv=Math.min(120,Math.max(8,FX.nz(free?c.ffov:c.fov,35))),th=Math.tan(fv*Math.PI/360),asp=camera.aspect||16/9,sh=c.shot,
@@ -1538,7 +1540,7 @@ function aiLangPanel(){if(AI.tplId==='mau6')aiExprLoad();const Lc=LKIT.LANGS[AI.
   +aiTail()}
 
 function aiTail(){const sel=(k,o)=>'<select data-ai="'+k+'">'+Object.entries(o).map(([v,t])=>'<option value="'+v+'"'+(AI[k]===v?' selected':'')+'>'+t+'</option>').join('')+'</select>';
- return (AI.kind==='auto'?'<button data-act="aiauto" class="pri" style="width:100%;margin-top:8px">🎬 AI tự làm phim (ý tưởng có thể để trống)</button><div class="r" style="margin-top:6px"><button data-act="aidircopy" class="pri">📋 Chép prompt đạo diễn</button><button data-act="aidirtxt" class="pri">⬇ Tải prompt đạo diễn</button></div>':'')+(AI.kind==='lang'||AI.kind==='auto'?'':'<label>Hành động nhân vật</label>'+sel('creative',AK.CREATIVE_LABELS)+'<label>Khóa chân (clip AI tự tạo)</label>'+sel('lockMode',{auto:'Tự động: mở ở đoạn xoay, nằm, ngã, lộn',on:'Luôn khóa',off:'Không khóa'}))
+ return (AI.kind==='auto'?'<button data-act="aiauto" class="pri" style="width:100%;margin-top:8px">🎬 AI tự làm phim (ý tưởng có thể để trống)</button><div class="r" style="margin-top:6px"><button data-act="aidircopy" class="pri">📋 Chép prompt đạo diễn</button><button data-act="aidirtxt" class="pri">⬇ Tải prompt đạo diễn</button></div><button data-act="aidirzip" class="pri" style="width:100%;margin-top:6px">👁 Tải zip đạo diễn (có ảnh)</button><button data-act="aidirreview" style="width:100%;margin-top:6px">🔁 Zip xem lại (sau khi Tạo cảnh)</button>':'')+(AI.kind==='lang'||AI.kind==='auto'?'':'<label>Hành động nhân vật</label>'+sel('creative',AK.CREATIVE_LABELS)+'<label>Khóa chân (clip AI tự tạo)</label>'+sel('lockMode',{auto:'Tự động: mở ở đoạn xoay, nằm, ngã, lộn',on:'Luôn khóa',off:'Không khóa'}))
  +'<label class="chk" style="margin-top:6px"><input type="checkbox" data-ai="replace"'+(AI.replace?' checked':'')+'> Thay toàn bộ cảnh hiện có (bỏ chọn = thêm vào cuối)</label>'
  +(AI.kind==='auto'?'':'<label>Dùng chatbot bất kỳ (Claude, ChatGPT, Gemini… — không cần API key)</label><div class="r"><button data-act="aicopy" class="pri">📋 Sao chép prompt</button><button data-act="aitxt" class="pri" title="Tải prompt thành file .txt khi sao chép bị cắt vì quá dài">⬇ Tải prompt (.txt)</button></div>')
   +'<textarea data-ai="json" rows="6" style="width:100%;margin-top:6px" placeholder="Dán JSON AI trả về vào đây… (hoặc kéo thả file .json / .txt vào ô này)">'+esc(AI.json)+'</textarea><input type="file" id="aiFile" accept=".json,.txt,.md,text/plain,application/json" multiple hidden><div class="r" style="margin-top:6px"><button data-act="aiapply">✚ Tạo cảnh từ JSON</button><button data-act="aifile" class="pri" title="Chọn một hoặc nhiều file kịch bản .json / .txt (cũng có thể kéo thả file vào ô dán)">📂 Nhập kịch bản từ file…</button></div><label class="chk" style="margin-top:6px"><input type="checkbox" data-ai="auto"'+(AI.auto?' checked':'')+'> Tạo cảnh ngay sau khi chọn file (bỏ chọn = chỉ nạp vào ô dán để xem / sửa)</label>'
@@ -1622,6 +1624,17 @@ async function aiCopy(text,ok){const idea=aiIdea();try{await navigator.clipboard
 /* Tên file tải về có giờ để không mở nhầm bản cũ */
 const aiFileName=n=>{const d=new Date(),z=x=>String(x).padStart(2,'0');return n+'-'+z(d.getDate())+z(d.getMonth()+1)+'-'+z(d.getHours())+z(d.getMinutes())+z(d.getSeconds())+'.txt'};
 /* Prompt đạo diễn cho chatbot bất kỳ (không cần API key, ý tưởng có thể để trống) */
+async function aiDirZip(p){
+  const cat=aiCat(),tg=SKIT.findMentions(AI.brief,cat),
+   see='- BẠN NHÌN THẤY TÀI NGUYÊN: trước khi viết, mở du-lieu.json và XEM HẾT ảnh trong thư mục anh/ (mỗi ô ghi id | tên; ô clip là 3 khung theo thời gian; hong_thap_nhat nhỏ hơn 1 nhiều là ngồi / cúi / nằm). Chọn theo hình ảnh và số đo, không đoán theo tên.';
+  aiMsg('⏳ Đang chụp tài nguyên, giữ màn hình mở…');
+  const blob=await directorZip({prompt:p.replace(/^- TÊN LÀ MANH MỐI DUY NHẤT.*$/m,()=>see),
+   chars:tg.length?tg:cat.chars,anims:SKIT.filterClips(cat.anims,aiOpts().animFilter||'').slice(0,250),
+   bgs:(cat.bgs||[]).filter(b=>b.kind!=='video').slice(0,120),bgUrl:b=>murl[b.id],getClip,progress:m=>aiMsg('⏳ '+m),
+   load:async c=>{const id='__eye'+uid(),ch={id,file:c.custom?c.custom.base:c.file,name:c.name,...(c.custom?{custom:c.custom}:{}),x:0,y:0,z:0,rot:0,rx:0,rz:0,scale:1,sx:1,sy:1,sz:1,opacity:1,clips:[]};
+    await addRt(ch,tok);const r=R[id];if(!r)throw Error('không dựng được '+c.name);tscene.remove(r.g);delete R[id];return{r,free:()=>{r.skin&&r.skin.dispose()}}}});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=aiFileName('dao-dien').replace('.txt','.zip');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);
+  aiMsg('✓ Đã tải zip. Gửi cho chatbot kèm câu: “Giải nén, đọc prompt.txt và làm theo”.')}
 async function aiDirPrompt(act){
   const old={brief:AI.brief,mode:AI.mode,shots:AI.shots,creative:AI.creative};
   try{
@@ -1629,8 +1642,10 @@ async function aiDirPrompt(act){
     if(!AI.brief.trim())AI.brief='(Người dùng không đưa ý tưởng: tự nghĩ một câu chuyện mới, hấp dẫn, hợp nhất với tài nguyên đang có.)';
     if(AI.kind!=='lang'){const tg=SKIT.findMentions(AI.brief,aiCat());await aiExprLoad(tg.length?tg:null)}
     const p=aiPromptText()+AIDIR_RULES+'\n\n=== CHẾ ĐỘ TỰ LÀM PHIM ===\nBạn là nhà sản xuất, biên kịch, đạo diễn và đạo diễn hình ảnh, toàn quyền sáng tạo. Tự làm lần lượt trong đầu: (1) dựng đề cương: hook, mâu thuẫn, cú ngoặt có gài trước, thông điệp; (2) với từng cảnh, chọn góc và cỡ máy, chuyển động máy, hành động, cử chỉ, biểu cảm, hiệu ứng, âm thanh, nền, thời lượng và mọi thông số; (3) tự kiểm: id/tên phải có trong tài nguyên, đủ giây đọc thoại, mốc thời gian không chồng nhau, truyện dễ hiểu, rồi sửa hết lỗi. Tuân thủ đúng luật và cấu trúc ở trên. Chỉ trả về JSON hoàn chỉnh.';
-    if(act==='aidircopy')return await aiCopy(p,'✓ Đã sao chép prompt đạo diễn ('+p.length+' ký tự).');
-    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([p],{type:'text/plain;charset=utf-8'}));a.download=aiFileName('prompt-dao-dien');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+    const pf=p+FREE_GUIDE;
+    if(act==='aidirzip')return await aiDirZip(pf);
+    if(act==='aidircopy')return await aiCopy(pf,'✓ Đã sao chép prompt đạo diễn ('+p.length+' ký tự).');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([pf],{type:'text/plain;charset=utf-8'}));a.download=aiFileName('prompt-dao-dien');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
   }catch(e){aiMsg('Lỗi: '+e.message)}finally{Object.assign(AI,old)}
 }
 async function aiBuild(text,dry){
@@ -1644,6 +1659,7 @@ async function aiBuild(text,dry){
  const res=AI.kind==='tale'?STK.normalize(raw,gcat(),{xshot:AI.xshot==='wide'?'xclose':AI.xshot,autoBg:true,sfx:AI.tsfx!==false,amb:AI.tamb!==false,props:AI.tprop!==false,subs:AI.subs!==false,subStyle:(STK.SUBSTY[AI.sty]||STK.SUBSTY.story).f,pool:SKIT.findMentions(AI.brief,aiCat()),uid,CAMD,estDur:aiEst(),lang:'vi',subOpts:subO,dlgDefaults:()=>DEFS.dlg()}):AI.kind==='lang'?LKIT.normalize(raw,aiCat(),{uid,CAMD,asp:camera.aspect,dlgDefaults:()=>DEFS.dlg(),learn:aiLearn()}):SKIT.normalize(raw,gcat(),{shots:AI.kind==='auto'?[]:aiKitShots(),xshot:AI.kind==='auto'||AI.xshot==='wide'?'xclose':AI.xshot,autoBg:AI.kind!=='auto',autoCut:AI.kind!=='auto',uid,CAMD,fxDefaults:FX.fxDefaults,fxDur:FX.defaultDur,estDur:aiEst(),lang:aiLearn()?aiLearn().lang:'vi',learn:aiLearn(),subOpts:subO,dlgDefaults:()=>DEFS.dlg(),film:aiFilm(),humor:aiSize().humor});
  if(AI.xshot==='wide'&&AI.kind!=='lang'&&AI.kind!=='auto')for(const sc of res.scenes)for(const tr of sc.tracks||[])for(const it of tr.items||[])if(it.type==='cam'&&it.shot==='xclose')Object.assign(it,{shot:'wide',fov:40,hide:[],climax:1});   // cao trào quay toàn cảnh: hiện đủ mọi người
   if(AI.kind!=='lang')aiApplyShots(res.scenes,AI.kind==='auto'?[]:AI.shots||[]);
+  if(AI.kind==='auto')applyFree(raw,res.scenes);
   
   if(AI.kind!=='lang'&&AI.kind!=='auto')aiApplyAngles(res.scenes);
   {const rs=(Array.isArray(raw)?raw:raw&&raw.scenes)||[];let last=null;res.scenes.forEach((x,i)=>{const r=rs[Math.min(i,rs.length-1)];let d=r&&r.set3d;if(d==='same')d=last;if(!d||!Array.isArray(d.parts))return;last=d;x.set3d=d;delete x.bgm;x.bgt='color';if(/^#[0-9a-f]{6}$/i.test(d.sky))x.bg=d.sky;for(const tr of x.tracks||[])tr.items=(tr.items||[]).filter(it=>it.type!=='bg')})}
@@ -1731,8 +1747,9 @@ async function aiAct(act){
    if(act==='aiclear'){if(!confirm('Xóa ý tưởng, JSON cũ'+(AI.kind==='lang'?' và lịch sử các bài đã làm':'')+'?'))return;
    clearTimeout(AI.tyT);Object.assign(AI,{brief:'',theme:'',animQ:'',mine:'',json:'',msg:''});if(AI.kind==='lang')try{localStorage.removeItem('3dis.ai.hist');localStorage.removeItem('3dis.ai.ep')}catch{}
    renderPanel();return aiMsg('✓ Đã xóa. Nhập ý tưởng mới rồi chép prompt.')}
-  if(act==='aiauto')return await aiAuto();
-   if(act==='aidircopy'||act==='aidirtxt')return await aiDirPrompt(act);
+  if(act==='aidirreview')return await aiReview();
+   if(act==='aiauto')return await aiAuto();
+   if(act==='aidircopy'||act==='aidirtxt'||act==='aidirzip')return await aiDirPrompt(act);
    if(act==='aiapply')return await aiBuild(AI.json);
    
    if(act==='aifile'){$('aiFile').click();return}
@@ -2495,6 +2512,21 @@ g.innerHTML=P.scenes.map((s,i)=>{const h=SBT[s.id],ok=h&&h.s===sbSig(s),st=acc;a
 const tx=s.tracks.flatMap(tr=>tr.items).filter(x=>x.text&&['dlg','tts','txt'].includes(x.type)).sort((a,b)=>a.start-b.start)[0];
 return '<div class="sbc'+(i===si?' on':'')+'" data-i="'+i+'"><div class="sbi" draggable="true" data-go="'+i+'" title="Bấm để mở cảnh · kéo để đổi vị trí">'+(h?'<img draggable="false" src="'+h.u+'"'+(ok?'':' style="opacity:.45" title="Cảnh đã đổi — chụp lại"')+'>':'<span>Chưa có ảnh</span>')+'<b>'+(i+1)+'</b><em>'+fmt(st)+'</em></div><div class="sbh"><input data-nm="'+i+'" value="'+esc(s.name)+'"><label>⏱<input type="number" data-du="'+i+'" min="0.5" step="0.1" value="'+s.duration+'">s</label></div><div class="sbm">'+s.chars.length+' nhân vật · '+(s.props||[]).length+' mô hình'+(tx?' · “'+esc(String(tx.text).slice(0,40))+'”':'')+'</div><textarea data-nt="'+i+'" rows="2" placeholder="Ghi chú nhanh…">'+esc(s.note||'')+'</textarea><div class="sbb"><button data-mv="'+i+'" data-d="-1" title="Dời lên trước">◀</button><button data-sh="'+i+'" title="Chụp lại ảnh cảnh này">📷</button><button data-mv="'+i+'" data-d="1" title="Dời ra sau">▶</button></div></div>'}).join('');
 $('sbT').textContent=P.scenes.length+' cảnh · tổng '+fmt(acc)}
+async function aiReview(){
+  if(SBRUN||!P||EXP||busy||!renderer)return aiMsg('Đang bận, thử lại sau.');
+  SBRUN=true;const orig={si,t},f=P.fmt,W=360,H=Math.max(2,Math.round(W*f.h/f.w)),all=P.scenes.slice(0,24),shots=[];
+  EXP=true;pause();busy=true;renderer.setPixelRatio(1);renderer.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix();
+  try{for(let k=0;k<all.length;k++){const s=all[k];si=k;await loadScene();busy=true;{const eu=envUrl(s);if(eu)await ENVE.preload(eu).catch(()=>{})}
+    const row={label:'Cảnh '+(k+1)+' · '+(s.name||''),cells:[]};shots.push(row);
+    for(const q of[.05,.35,.65,.95,-1]){aiMsg('⏳ Chụp cảnh '+(k+1)+'/'+all.length);t=snap(s.duration*(q<0?.5:q));{const vu=bgVidUrl(s,t);EXPV=vu?await vFrame(vu,t,true):null}await apply();await ENVE.settle();K.snapPhysics();K.stepPhysics(0);if(GRID)GRID.visible=q<0;if(gzG)gzG.visible=false;
+      const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+      if(q<0){camera.position.set(0,11,.01);camera.lookAt(0,0,0);camera.fov=40;camera.updateProjectionMatrix();renderer.render(tscene,camera);g.drawImage(renderer.domElement,0,0,W,H)}
+      else{const co=fxCamOn();ENVE.render(renderer,tscene,camera,FXE);fxCamOff(co);await compose(g,s,t,W,H)}
+      row.cells.push({c,cap:q<0?'nhìn từ trên':t.toFixed(1)+'s'})}}
+    const blob=await reviewZip(shots,AI.json||'');const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=aiFileName('xem-lai').replace('.txt','.zip');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);
+    aiMsg('✓ Đã tải zip xem lại. Gửi vào cùng cuộc chat đã viết kịch bản.')}
+  catch(e){aiMsg('⚠ Lỗi chụp: '+e.message)}
+  finally{EXP=false;EXPV=null;if(GRID)GRID.visible=true;for(const k in VPL){VPL[k].removeAttribute('src');delete VPL[k]}busy=false;layout();si=orig.si;renderAll();await loadScene();seek(orig.t);SBRUN=false}}
 async function sbShoot(idx){if(SBRUN||!P||EXP||busy||!renderer)return;SBRUN=true;SBX=false;const orig={si,t},f=P.fmt,W=360,H=Math.max(2,Math.round(W*f.h/f.w)),cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
 EXP=true;pause();busy=true;renderer.setPixelRatio(1);renderer.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix();
 try{await Promise.all(FONTS.map(x=>document.fonts.load('40px "'+x+'"').catch(()=>{})));let n=0;
