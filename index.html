@@ -224,7 +224,7 @@ $('saveClip').onclick=async()=>{
    try{
     notify($('importStatus'),'Đang lưu '+(n+1)+'/'+idx.length+': '+name+'…');$('importProgress').style.width=Math.round(n/idx.length*100)+'%';
     const clipJSON=THREE.AnimationClip.toJSON((importer.rawClips&&importer.rawClips[i])||c);
-    const entry={id,name,category:$('clipCategory').value,duration:c.duration,loop:$('clipLoop').checked,speed:Number($('clipSpeed').value),tracks:c.tracks.length,keyframes:c.tracks.reduce((k,t)=>k+t.times.length,0),source:src,createdAt:new Date(stamp+n).toISOString(),dataPath:'library/animations/'+id+'.json',thumbnailPath:'library/thumbnails/animations/'+id+'.png',thumbnail:'./library/thumbnails/animations/'+id+'.png',rigSignature:(importer.jsonMeta&&importer.jsonMeta.rigSignature)||(importer.model?.skeleton?.bones||[]).map(b=>b.name)};
+    const entry={id,name,category:$('clipCategory').value,duration:c.duration,loop:$('clipLoop').checked,speed:Number($('clipSpeed').value),tracks:c.tracks.length,keyframes:c.tracks.reduce((k,t)=>k+t.times.length,0),source:src,createdAt:new Date(stamp+n).toISOString(),dataPath:'library/animations/'+id+'.json',thumbnailPath:'library/thumbnails/animations/'+id+'.png',thumbnail:'./library/thumbnails/animations/'+id+'.png',model:importer.jsonFile?$('jsonModel').value:'',rigSignature:(importer.jsonMeta&&importer.jsonMeta.rigSignature)||(importer.model?.skeleton?.bones||[]).map(b=>b.name)};
     await saveText(entry.dataPath,JSON.stringify({format:'3DiS-AnimationClip-1.0',metadata:entry,clip:clipJSON},null,2),'Add animation clip '+name);
     await verifyRepoJSON(entry.dataPath,v=>v?.format==='3DiS-AnimationClip-1.0'&&v?.metadata?.id===id&&v?.clip);
     await saveDataUrl(entry.thumbnailPath,thumbs[i],'Add animation thumbnail '+name);
@@ -295,6 +295,7 @@ async function cmLoadChar(sel){
  try{const d=await cmDressCustom(o,sel.c);return{o,root:d.root,warn:d.warn}}
  catch(e){console.warn('[clip-maker] không dựng được đồ Custom, dùng model gốc:',e);o=await M.loadModelUrl(url,base);return{o,root:o,warn:['không dựng được đồ ('+e.message+') — đang hiện model gốc']}}}
 async function cmMountStage(sel){
+ CMV.model=sel.kind==='custom'?sel.c.base:sel.m.name;
  const stage=$('cmStage'),L=await cmLoadChar(sel),obj=L.o,root=L.root;CMV.warn=L.warn;
  const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;stage.appendChild(renderer.domElement);
  const scene=new THREE.Scene();scene.background=new THREE.Color(0x242633);scene.add(new THREE.HemisphereLight(0xffffff,0x777080,2));const dl=new THREE.DirectionalLight(0xffffff,2);dl.position.set(3,5,5);scene.add(dl);
@@ -443,7 +444,7 @@ async function cmSave(def,o){
  const src=CMV.renderer.domElement,c=document.createElement('canvas');c.width=320;c.height=220;const x=c.getContext('2d');x.fillStyle='#242633';x.fillRect(0,0,320,220);
  const sw=src.width,sh=src.height,k=Math.max(320/sw,220/sh),dw=sw*k,dh=sh*k;x.drawImage(src,(320-dw)/2,(220-dh)/2,dw,dh);const th=c.toDataURL('image/png');
  await readRepoJSON('library/manifest.json');
- const entry={id,name:o.name,category:o.cat,duration:clip.duration,loop:!!def.loop,speed:1,tracks:clip.tracks.length,keyframes:clip.tracks.reduce((n,t)=>n+t.times.length,0),source:'Tạo thủ công (chỉnh từng xương) — '+CMV.charName,createdAt:new Date(stamp).toISOString(),dataPath:'library/animations/'+id+'.json',thumbnailPath:'library/thumbnails/animations/'+id+'.png',thumbnail:'./library/thumbnails/animations/'+id+'.png',rigSignature:AK.BONES.map(AK.mixamoName)};
+ const entry={id,name:o.name,category:o.cat,duration:clip.duration,loop:!!def.loop,speed:1,tracks:clip.tracks.length,keyframes:clip.tracks.reduce((n,t)=>n+t.times.length,0),source:'Tạo thủ công (chỉnh từng xương) — '+CMV.charName,model:CMV.model||'',createdAt:new Date(stamp).toISOString(),dataPath:'library/animations/'+id+'.json',thumbnailPath:'library/thumbnails/animations/'+id+'.png',thumbnail:'./library/thumbnails/animations/'+id+'.png',rigSignature:AK.BONES.map(AK.mixamoName)};
  await saveText(entry.dataPath,JSON.stringify({format:'3DiS-AnimationClip-1.0',metadata:entry,clip,action:d2},null,2),'Add animation clip '+o.name);
  await verifyRepoJSON(entry.dataPath,v=>v?.format==='3DiS-AnimationClip-1.0'&&v?.metadata?.id===id&&v?.clip);
  await saveDataUrl(entry.thumbnailPath,th,'Add animation thumbnail '+o.name);

@@ -741,7 +741,16 @@ function clipPanel(){const{it,ch}=clipCtx();
  const head=it?'<b>🎞 Clip · '+esc(ch.name)+'</b><div class="hint">Đang dùng: <b>'+esc(nm(it.clip))+'</b>. Chọn animation trong lưới rồi bấm “Thay thế” hoặc “Thêm mới”.</div>'+field('start','Bắt đầu (s)','n',it.start)+field('dur','Độ dài (s)','n',it.dur)+field('loop','Lặp trong khoảng này','b',it.loop)
    +'<button class="del" data-act="del" style="width:100%;margin-top:6px">Xóa clip</button>'
   :'<b>🎞 Thêm clip · '+esc(ch.name)+'</b><div class="hint">Chọn một animation trong lưới rồi bấm nút để thêm clip vào timeline tại đường đỏ.</div>';
- return bar+sb+head+cmBtn()+'<input id="cq" type="text" placeholder="Tìm clip…" value="'+esc(cq)+'" style="margin-top:6px"><div class="grid">'+allAnims().filter(a=>!k||a.name.toLowerCase().includes(k)).map(a=>'<button class="cd'+(clPick===a.id?' on':'')+'" data-clip="'+esc(a.id)+'"><img alt="" src="'+esc(a.thumbnail||'')+'" onerror="this.style.visibility=\'hidden\'"><b>'+esc(a.name)+' · '+(+a.duration).toFixed(1)+'s</b>'+(it&&it.clip===a.id?'<small>đang dùng</small>':'')+'</button>').join('')+'</div>'}
+ return bar+sb+head+cmBtn()+'<input id="cq" type="text" placeholder="Tìm clip…" value="'+esc(cq)+'" style="margin-top:6px">'+clipBar(ch)+(CLF==='model'&&!allAnims().some(a=>clipOwn(a,ch))?'<div class="hint">Chưa có clip nào gắn với mô hình này. Chuyển sang “Tất cả”, chọn clip rồi bấm “Gán”.</div>':'')+'<div class="grid">'+allAnims().filter(a=>(!k||a.name.toLowerCase().includes(k))&&(CLF!=='model'||clipOwn(a,ch))).map(a=>'<button class="cd'+(clPick===a.id?' on':'')+'" data-clip="'+esc(a.id)+'"><img alt="" src="'+esc(a.thumbnail||'')+'" onerror="this.style.visibility=\'hidden\'"><b>'+esc(a.name)+' · '+(+a.duration).toFixed(1)+'s</b>'+(it&&it.clip===a.id?'<small>đang dùng</small>':'')+'</button>').join('')+'</div>'}
+/* ---------- Lọc danh sách clip: theo mô hình / tất cả ---------- */
+let CLF='all',CLM={};try{CLF=localStorage.getItem('st.clipFilter')||'all';CLM=JSON.parse(localStorage.getItem('st.clipModel')||'{}')||{}}catch{}
+/* clip a có thuộc mô hình của nhân vật ch không: gán tay → model lưu lúc tải lên → tên nhân vật trong nguồn (clip tạo thủ công cũ) */
+function clipOwn(a,ch){if(a.id in CLM)return CLM[a.id]===ch.file;if(a.model)return a.model===ch.file;
+ const src=String(a.source||'');return src.startsWith('Tạo thủ công')&&[ch.file,M.stripExt(ch.file),ch.custom&&ch.custom.name,ch.name].some(n=>n&&src.endsWith('— '+n))}
+function clipBar(ch){const b=(v,l)=>'<button data-clipf="'+v+'" style="flex:1"'+(CLF===v?' class="pri"':'')+'>'+l+'</button>';
+ const a=clPick&&allAnims().find(x=>x.id===clPick);
+ return '<div class="r" style="margin-top:6px">'+b('model','Theo mô hình')+b('all','Tất cả')+'</div>'+(a?'<button data-clippin="1" style="width:100%;margin-top:6px">'+(clipOwn(a,ch)?'Bỏ gán clip này khỏi mô hình':'📌 Gán clip này cho mô hình đang chọn')+'</button>':'')}
+function clipPin(){const{ch}=clipCtx(),a=clPick&&allAnims().find(x=>x.id===clPick);if(!ch||!a)return;CLM[a.id]=clipOwn(a,ch)?'':ch.file;try{localStorage.setItem('st.clipModel',JSON.stringify(CLM))}catch{}renderPanel()}
 /** add = tạo clip mới với animation đang chọn tại đường đỏ (đang sửa clip thì chọn luôn clip mới; không thì giữ nhân vật đang chọn để thêm tiếp) · rep = đổi animation của clip đang sửa. */
 function clipGo(mode){const{it,ch}=clipCtx();if(!ch||!clPick)return;const s=sc(),a=allAnims().find(x=>x.id===clPick);if(!a)return;
  if(mode==='rep'&&it){it.clip=a.id;it.dur=r2(a.duration||2);if((it.start||0)+it.dur>s.duration)s.duration=Math.ceil(it.start+it.dur);if(R[ch.id])R[ch.id].cur='~';touch();renderTL();renderPanel();apply();return}
@@ -1933,6 +1942,8 @@ $('panel').onclick=async e=>{if(FMUS.handle(P,e,media,()=>{touch();renderPanel()
   const tgt=swapId&&s.chars.find(c=>c.id===swapId);if(tgt){swapId=null;sel={id:tgt.id};await swapChar(tgt,cc,f);return}
   const n=s.chars.length,ch={id:uid(),file:f,name:cc?cc.name:M.stripExt(f),...(cc?{custom:{id:cc.id,dataPath:cc.dataPath,name:cc.name}}:{}),x:n?(n%2?1:-1)*Math.ceil(n/2)*1.2:0,z:0,rot:0,scale:1,opacity:1,y:0,rx:0,rz:0,sx:1,sy:1,sz:1,lock:true,fixed:true,clips:[]};s.chars.push(ch);sel={id:ch.id};touch();renderPanel();renderTL();addRt(ch,tok).then(()=>{if(!s.cam)autoCam();apply()}).catch(x=>say('Lỗi '+f+': '+x.message))}
  if(b&&b.dataset.clip){holdPlay();clPick=b.dataset.clip;renderPanel();return}   // chỉ chọn (chưa thêm / thay): bấm nút bên trên để thực hiện
+ const cf=el.closest('[data-clipf]');if(cf){CLF=cf.dataset.clipf;try{localStorage.setItem('st.clipFilter',CLF)}catch{}renderPanel();return}
+ if(el.closest('[data-clippin]')){clipPin();return}
  const cg=el.closest('[data-clipgo]');if(cg){if(!cg.disabled){clipGo(cg.dataset.clipgo);resumePlay()}return}   // b ở trên chỉ khớp data-add / data-addc / data-clip nên không bắt được data-clipgo
  if(d.act==='del')remove();
  if(d.act&&d.act.startsWith('ai')){aiAct(d.act);return}
