@@ -1,0 +1,432 @@
+{
+ "id": "dw2fjjssr",
+ "name": "bánh",
+ "created": 1798571014731,
+ "updated": 1798572156079,
+ "scenes": [
+  {
+   "id": "reopphssr",
+   "name": "Cảnh 1",
+   "duration": 10,
+   "bg": "#171923",
+   "cam": null,
+   "chars": [
+    {
+     "id": "oykfvlgwi",
+     "file": "Zombie.character.json",
+     "name": "Zombie cute",
+     "custom": {
+      "id": "zombie-cute-my91saft",
+      "dataPath": "characters/custom/zombie-cute-my91saft.json",
+      "name": "Zombie cute"
+     },
+     "x": 0,
+     "z": 3.21,
+     "rot": 0,
+     "scale": 1,
+     "opacity": 1,
+     "y": 0,
+     "rx": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "clips": [
+      {
+       "id": "mcpwg1tth",
+       "clip": "02-di-bo-my90kqvi",
+       "start": 0,
+       "dur": 6.07,
+       "loop": true
+      },
+      {
+       "id": "961dzsvet",
+       "clip": "09-te-nga-my90kqvp",
+       "start": 6.066666666666666,
+       "dur": 3.33,
+       "loop": true
+      }
+     ],
+     "kf": {
+      "rot": [
+       {
+        "id": "s7hevkpos",
+        "t": 0,
+        "v": [
+         0,
+         0,
+         0
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "yw9ybksc4",
+        "t": 5.86666,
+        "v": [
+         0,
+         0,
+         0
+        ],
+        "e": "ease"
+       }
+      ],
+      "scl": [
+       {
+        "id": "c0hehipos",
+        "t": 0,
+        "v": [
+         1,
+         1,
+         1
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "i20xuzsc4",
+        "t": 5.86666,
+        "v": [
+         1,
+         1,
+         1
+        ],
+        "e": "ease"
+       }
+      ],
+      "pos": [
+       {
+        "id": "svdpyino8",
+        "t": 0,
+        "v": [
+         0,
+         0,
+         0.61
+        ],
+        "e": "ease"
+       },
+       {
+        "id": "kh31spsc4",
+        "t": 5.86666,
+        "v": [
+         0,
+         0,
+         3.21
+        ],
+        "e": "ease"
+       }
+      ]
+     }
+    }
+   ],
+   "props": [
+    {
+     "id": "omchk98yg",
+     "name": "Con duong lang que",
+     "src": "lib",
+     "ref": "con-duong-lang-que-my92nlwg6u5",
+     "cat": "env-scene",
+     "path": "library/assets/env-scene/con-duong-lang-que-my92nlwg6u5.glb",
+     "ext": "glb",
+     "x": -0.77,
+     "y": 0,
+     "z": 0.4,
+     "rx": 0,
+     "rot": -77.5,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "opacity": 1
+    }
+   ],
+   "tracks": [
+    {
+     "id": "awn3w4yno",
+     "items": []
+    }
+   ],
+   "lights": [
+    {
+     "id": "7r0h6p482",
+     "name": "Bán cầu 1",
+     "lt": "hemi",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": -2.4,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 1.5,
+     "color2": "#666070",
+     "y": 3
+    },
+    {
+     "id": "9nr4fs664",
+     "name": "Môi trường 1",
+     "lt": "amb",
+     "on": true,
+     "color": "#ffffff",
+     "helper": true,
+     "shadow": false,
+     "x": -1.2,
+     "z": 2,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "distance": 0,
+     "decay": 2,
+     "intensity": 0.6,
+     "y": 3
+    }
+   ],
+   "bgt": "env",
+   "bg2": "#5b3fa8",
+   "bga": 135,
+   "bgfit": "cover",
+   "bgz": 100,
+   "bgx": 0,
+   "bgy": 0,
+   "camk": {
+    "id": "iv10fbt2y",
+    "name": "Camera",
+    "isCam": true,
+    "cpx": 0.0217,
+    "cpy": 1.7157,
+    "cpz": 3.4793,
+    "ctx": -0.0485,
+    "cty": -0.8852,
+    "ctz": 1.6921,
+    "cfov": 35,
+    "kf": {
+     "pos": [
+      {
+       "id": "9sw7r76f9",
+       "t": 0,
+       "v": [
+        -0.60416,
+        6.94945,
+        4.04764
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "ndha0pgk5",
+       "t": 2.06667,
+       "v": [
+        -0.57689,
+        2.10824,
+        8.035
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "q7bn47ojx",
+       "t": 3.66667,
+       "v": [
+        -0.5769,
+        2.1082,
+        8.035
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "sohl7hw4d",
+       "t": 6,
+       "v": [
+        0.23211,
+        1.17758,
+        6.57908
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "vb32vhwvh",
+       "t": 6.13333,
+       "v": [
+        -0.0601,
+        1.50434,
+        4.70865
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "ctw3bg4b4",
+       "t": 7.36667,
+       "v": [
+        -0.21873,
+        2.09898,
+        4.98915
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "2c7vgeaw2",
+       "t": 8.16667,
+       "v": [
+        0.02169,
+        1.7157,
+        3.47932
+       ],
+       "e": "ease"
+      }
+     ],
+     "rot": [
+      {
+       "id": "5xsw9n6f9",
+       "t": 0,
+       "v": [
+        0.13528,
+        -0.05488,
+        0.471
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "j0jxrwgk5",
+       "t": 2.06667,
+       "v": [
+        0.1353,
+        -0.0549,
+        0.471
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "nncrb2ojx",
+       "t": 3.66667,
+       "v": [
+        0.1353,
+        -0.0549,
+        0.471
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "grvhg7w4d",
+       "t": 6,
+       "v": [
+        0.50964,
+        0.24966,
+        0.41915
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "wzf62fwvh",
+       "t": 6.13333,
+       "v": [
+        0.13791,
+        0.84223,
+        0.3132
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "6vl3df4b4",
+       "t": 7.36667,
+       "v": [
+        0.20249,
+        -0.40414,
+        1.12392
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "ztqswzaw2",
+       "t": 8.16667,
+       "v": [
+        -0.04849,
+        -0.88524,
+        1.69205
+       ],
+       "e": "ease"
+      }
+     ],
+     "scl": [
+      {
+       "id": "znx2u16f9",
+       "t": 0,
+       "v": [
+        35
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "wzdllcgk5",
+       "t": 2.06667,
+       "v": [
+        35
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "98ywp0ojx",
+       "t": 3.66667,
+       "v": [
+        35
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "ns9h3qw4d",
+       "t": 6,
+       "v": [
+        35
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "9l10czwvh",
+       "t": 6.13333,
+       "v": [
+        35
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "04w8l14b4",
+       "t": 7.36667,
+       "v": [
+        35
+       ],
+       "e": "ease"
+      },
+      {
+       "id": "6mft2zaw2",
+       "t": 8.16667,
+       "v": [
+        35
+       ],
+       "e": "ease"
+      }
+     ]
+    }
+   },
+   "cine": {
+    "mode": "day"
+   }
+  }
+ ],
+ "fmt": {
+  "aspect": "16:9",
+  "res": 1080,
+  "fps": 30,
+  "w": 1920,
+  "h": 1080
+ },
+ "trans": {
+  "type": "dip",
+  "dur": 0.35,
+  "color": "#000000",
+  "edge": false
+ },
+ "genClips": {}
+}
