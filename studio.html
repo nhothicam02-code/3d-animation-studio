@@ -1225,7 +1225,11 @@ function lyClick(el,s){const q=a=>el.closest('['+a+']');let b;
 /* ---------- Cảnh của tôi: cảnh mẫu tạo ở scenes.html (library/scenes.json) ---------- */
 let MYSC=null;
 function myScenesUI(){if(!MYSC){MYSC=[];K.readJSON('library/scenes.json',{scenes:[]}).then(d=>{MYSC=(d&&d.scenes)||[];if(MYSC.length)renderPanel()}).catch(()=>{MYSC=null})}
- return '<label>⭐ Cảnh của tôi</label><div class="grid">'+MYSC.map(x=>'<button class="cd" data-mysc="'+esc(x.id)+'">'+(String(x.thumb||'').startsWith('data:image/')?'<img alt="" src="'+esc(x.thumb)+'" style="width:100%;aspect-ratio:8/5;display:block;border-radius:5px;pointer-events:none">':'')+'<b>'+esc(x.name)+'</b></button>').join('')+'</div><div class="hint"><a href="./scenes.html">＋ Tạo / sửa cảnh mẫu</a></div>'}
+ return '<label>⭐ Cảnh của tôi</label><div class="grid">'+MYSC.map(x=>'<button class="cd" data-mysc="'+esc(x.id)+'">'+(String(x.thumb||'').startsWith('data:image/')?'<img alt="" src="'+esc(x.thumb)+'" style="width:100%;aspect-ratio:8/5;display:block;border-radius:5px;pointer-events:none">':'')+'<b>'+esc(x.name)+'</b></button>').join('')+envLib.filter(m=>m.cat==='env-scene').map(m=>'<button class="cd" data-mybg="'+esc(m.id)+'" title="'+esc(m.name)+'">'+(m.thumb?'<img alt="" loading="lazy" src="'+esc(m.thumb)+'" style="width:100%;aspect-ratio:8/5;display:block;border-radius:5px;pointer-events:none">':'')+'<b>'+esc(m.name)+'</b></button>').join('')+'</div><div class="hint"><a href="./scenes.html">＋ Tạo / sửa cảnh mẫu</a> · <a href="./library.html" target="_blank">⬆ Tải bối cảnh 3D lên</a></div>'}
+/* Bối cảnh 3D trong kho: bấm là đặt vào cảnh, thay cho bối cảnh 3D đang dùng */
+$('panel').addEventListener('click',e=>{const b=e.target.closest('[data-mybg]');if(!b||!P)return;const s=sc(),m=envLib.find(x=>x.id===b.dataset.mybg);if(!m)return;
+ for(let i=s.props.length-1;i>=0;i--){const p=s.props[i];if(p.cat==='env-scene'){if(R[p.id]){tscene.remove(R[p.id].g);delete R[p.id]}s.props.splice(i,1)}}
+ addPropDef('lib:'+m.id)});
 $('panel').addEventListener('click',async e=>{const b=e.target.closest('[data-mysc]');if(!b||!P)return;const x=(MYSC||[]).find(y=>y.id===b.dataset.mysc);if(!x)return;const s=sc(),c=JSON.parse(JSON.stringify(x));
  s.bgt='env';s.env=c.env;lysel=null;
  s.props=[...(s.props||[]).filter(p=>!p.tpl),...(c.props||[]).map(p=>({...p,id:uid(),tpl:true,rx:0,rz:0,lock:true,fixed:false,opacity:1}))];
@@ -1366,9 +1370,11 @@ async function addProp(p,my){
  rm.forEach(n=>n.parent&&n.parent.remove(n));
  const bx=new THREE.Box3().setFromObject(o),sz=bx.getSize(new THREE.Vector3()),c=bx.getCenter(new THREE.Vector3()),mx=Math.max(sz.x,sz.y,sz.z);
  if(!isFinite(mx)||mx<=0)throw Error('mô hình trống hoặc không đọc được hình khối');
- o.position.set(-c.x,-bx.min.y,-c.z);                        // đáy chạm y=0, tâm ở giữa
+ const big=/^gl(b|tf)$/i.test(p.ext||'')&&mx>20;   // cả ngôi làng / cảnh lớn: giữ đúng tỉ lệ mét và gốc tọa độ của file
+  if(!big)o.position.set(-c.x,-bx.min.y,-c.z);   // đáy chạm y=0, tâm ở giữa
  const g=new THREE.Group();g.add(o);tscene.add(g);
- R[p.id]={g,o,mats,fit:(ENVSIZE[p.cat]||1.5)/mx,prop:1};smoothObj(g);place(p);AT.snapshot(R[p.id])}
+ R[p.id]={g,o,mats,fit:big?1:(ENVSIZE[p.cat]||1.5)/mx,prop:1};
+  if(p.auto){delete p.auto;if(big){p.x=p.y=p.z=0;p.fixed=true}touch()}smoothObj(g);place(p);AT.snapshot(R[p.id])}
 /* Đổi model của vật thể: giữ id, tên tự đặt, vị trí, xoay, tỉ lệ, keyframe, khối gắn vào tay; chỉ thay mô hình. */
 function swapProp(p,ref){const k=ref.slice(0,3),id=ref.slice(4),m=k==='lib'?envLib.find(x=>x.id===id):lmodels.find(x=>x.id===id);pswapId=null;if(!m){renderPanel();return}
  const oldM=p.src==='gen'?null:(p.src==='lib'?envLib:lmodels).find(x=>x.id===p.ref),old=oldM?M.stripExt(oldM.name):p.ref,nm=M.stripExt(m.name);if(!p.name||p.name===old)p.name=nm;
@@ -1379,7 +1385,7 @@ function addPropDef(ref,pos){
  const n=s.props.length,cat=m.cat||'',gr=cat==='env-ground',
   p={id:uid(),name:M.stripExt(m.name),src:k,ref:id,cat,path:m.path||'',ext:m.ext,
    x:pos?pos.x:gr?0:((n%5)-2)*1.2,y:gr?-.02:0,z:pos?pos.z:gr?0:-1.5-Math.floor(n/5)*1.2,
-   rx:0,rot:0,rz:0,sx:1,sy:1,sz:1,lock:true,fixed:false,opacity:1};
+   rx:0,rot:0,rz:0,sx:1,sy:1,sz:1,lock:true,fixed:false,opacity:1,auto:1};
  s.props.push(p);sel={id:p.id};tab='env';touch();renderTabs();renderPanel();renderTL();renderOv();
  addProp(p,tok).catch(x=>say('Lỗi mô hình “'+p.name+'”: '+x.message))}
 async function importModels(fs){const out=[];
