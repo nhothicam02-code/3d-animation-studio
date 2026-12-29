@@ -23,7 +23,9 @@ const alignQ=new Map();
   if(dv.angleTo(want)>0.12)alignQ.set(b,new THREE.Quaternion().setFromUnitVectors(dv,want))}
 }
 const qaOf=b=>{for(let o=b;o;o=o.parent)if(alignQ.has(o))return alignQ.get(o);return null};
-const native=String(source.uuid||'').startsWith('blender-');/* clip xuất từ addon Blender: cùng bộ xương, chỉ ghép tên, không retarget Mixamo */
+/* Clip cùng bộ xương (addon Blender, hoặc GLB rig kiểu Blender: thigh.L, shin.L, upper_arm.L…): chỉ ghép tên, không retarget Mixamo.
+   Các tên hips/spine/neck/head trùng với Mixamo, nếu retarget thì hông bị xoay thêm 90° → cả người đổ/lật. */
+const native=String(source.uuid||'').startsWith('blender-')||source.tracks.some(tr=>/^(thigh|shin|upper_?arm)[._]?[lr]\./i.test(tr.name));
 const tracks=[];let mapped=0,retargeted=0;
 for(const tr of source.tracks){let p;try{p=THREE.PropertyBinding.parseTrackName(tr.name)}catch{continue}const dest=exact.get(norm(p.nodeName||''))||canon.get(keyOf(p.nodeName||''));if(!dest)continue;
  /* FIX: track .position của xương không phải Hips là độ dài xương gốc của rig Mixamo; retarget như Hips sẽ đẩy mỗi xương lên ~1m → nhân vật bị kéo dài. Bỏ qua để giữ độ dài xương của model. */
