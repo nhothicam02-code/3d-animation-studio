@@ -34,6 +34,8 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 380px}
 .hide{display:none!important}
 @media(max-width:860px){body{height:auto;min-height:100%}main{grid-template-columns:1fr;grid-template-rows:56vh auto;flex:none}#panel{border-left:0;border-top:1px solid var(--line);overflow:visible}}
 
+#plist{max-height:30vh;overflow:auto;margin-top:6px;border:1px solid var(--line);border-radius:10px;padding:4px 8px}
+#plist label{display:flex;gap:8px;align-items:center;margin:0;padding:3px 0;font-size:12px}#plist input{width:auto;margin:0}
 #glist{display:flex;flex-direction:column;gap:6px;margin-top:8px;max-height:44vh;overflow:auto}
 .gi{display:grid;grid-template-columns:14px auto 1fr auto auto;gap:6px;align-items:center;background:#151720;border:1px solid var(--line);border-radius:10px;padding:6px 8px}
 .gi .sw{width:12px;height:12px;border-radius:4px}.gi input[type=checkbox]{width:auto;margin:0}.gi input.nm{padding:6px 8px}.gi button{padding:5px 8px;font-size:12px}
@@ -56,14 +58,25 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 380px}
    <div class="st" id="stModel">Chưa có mô hình.</div></div>
 
   <div class="card"><h2><i>2</i> Cách tách</h2>
-   <label>Các cơ thể được xếp trên mặt phẳng</label>
+   <label>Cách tạo nhân vật</label>
+   <select id="mode"><option value="auto">Tự tách + mảnh mình tick</option><option value="man">Chỉ theo mảnh mình tick (file tách không tốt)</option></select>
+   <label style="margin-top:8px">Các cơ thể được xếp trên mặt phẳng</label>
    <select id="plane"><option value="xy">Đứng (ngang X · dọc Y) — nhìn từ phía trước</option><option value="xz">Nằm (X · Z) — nhìn từ trên xuống</option><option value="zy">Đứng, xếp theo Z · Y — nhìn từ cạnh</option></select>
    <div class="two" style="margin-top:8px"><div><label>Số hàng (0 = tự nhận)</label><input type="text" id="rows" inputmode="numeric" value="0"></div><div><label>Số cột (0 = tự nhận)</label><input type="text" id="cols" inputmode="numeric" value="0"></div></div>
    <label style="margin-top:8px">Cắt theo</label>
    <select id="order"><option value="rows">Hàng trước, rồi cột trong từng hàng</option><option value="cols">Cột trước, rồi hàng trong từng cột</option></select>
    <div class="sl" style="margin-top:8px"><label style="margin:0">Cho phép hở nhỏ trong cùng 1 nhân vật</label><b id="tolV">0.5%</b><input type="range" id="tol" min="0" max="6" step="0.1" value="0.5" style="grid-column:1/-1"></div>
    <label class="chk"><input type="checkbox" id="cBg" checked> Bỏ mảnh nền / sàn khổng lồ trải khắp khung</label>
-   <div class="st" id="stGroup">—</div></div>
+   <div class="st" id="stGroup">—</div>
+   <label style="margin-top:10px">Tick mảnh (trong danh sách hoặc bấm “✋ Tick trên mô hình” rồi chạm)</label>
+   <div class="row"><button id="bPick2">✋ Tick trên mô hình</button></div>
+   <select id="pFilter" style="margin-top:6px"></select>
+   <div id="plist"></div>
+   <div class="row" style="margin-top:6px"><button id="bTickAll">☑ Tick hết đang hiện</button><button id="bUntick">Bỏ tick</button></div>
+   <label style="margin-top:8px">Đưa mảnh đã tick vào</label>
+   <select id="target"></select>
+   <div class="row" style="margin-top:6px"><button id="bAssign" class="primary">✔ Gộp mảnh đã tick</button><button id="bResetMan">↺ Bỏ hết phần gộp tay</button></div>
+   <div class="st" id="stMan">Chưa tick mảnh nào.</div></div>
 
   <div class="card"><h2><i>3</i> Nhân vật tìm được <span id="gCount" class="muted" style="font-weight:400"></span></h2>
    <div class="muted" style="font-size:12px">Bỏ tick để không xuất cái đó · bấm 👁 để xem riêng · đổi tên ngay tại ô.</div>
@@ -129,7 +142,7 @@ function frame(box, dir = new THREE.Vector3(0, 0.15, 1)) {
 }
 
 /* ---------------- Trạng thái ---------------- */
-const S = {sel: new Set(), selGroup: new THREE.Group(), stack: [], pick: false, root: null, base: 'co-the', file: '', meshes: [], items: [], ext: [1, 1, 1], groups: [], iso: null, boxes: new THREE.Group(), skinned: false, hasBones: false, busy: false};
+const S = {sel: new Set(), selGroup: new THREE.Group(), stack: [], pick: false, root: null, base: 'co-the', file: '', meshes: [], items: [], ext: [1, 1, 1], groups: [], manual: [], seq: 0, iso: null, boxes: new THREE.Group(), skinned: false, hasBones: false, busy: false};
 scene.add(S.boxes); scene.add(S.selGroup);
 const PALETTE = i => new THREE.Color().setHSL((i * 0.137) % 1, 0.75, 0.6);
 
@@ -138,7 +151,7 @@ function clearScene() {
   if (S.iso) { disposeWrap(S.iso); scene.remove(S.iso); S.iso = null; }
   if (S.root) { scene.remove(S.root); S.root.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
   for (const m of S.meshes) if (m.orig) m.orig.dispose();
-  S.root = null; S.meshes = []; S.items = []; S.groups = []; S.stack = []; S.sel.clear(); clearSel(); clearBoxes();
+  S.root = null; S.meshes = []; S.items = []; S.groups = []; S.stack = []; S.manual = []; S.seq = 0; S.sel.clear(); updateSel(); clearBoxes();
 }
 async function loadFile(file) {
   if (!file) return;
@@ -192,33 +205,87 @@ function regroup() {
   const tol = (+$('tol').value / 100) * maxE; $('tolV').textContent = (+$('tol').value).toFixed(1) + '%';
   const many = S.items.length > 1;
   const isBg = it => many && (it.max[u] - it.min[u]) > 0.85 * ext[u] && (it.max[v] - it.min[v]) > 0.85 * ext[v];
-  const live = S.items.filter(it => !it.del), active = live.filter(it => !($('cBg').checked && isBg(it)));
-  const res = BS.clusterGrid(active, {axes: ax, rows: parseInt($('rows').value) || 0, cols: parseInt($('cols').value) || 0, tol, order: $('order').value});
-  const old = S.groups;
-  S.groups = res.groups.map((g, i) => ({
-    ...g, i, on: old[i] ? old[i].on : true, edited: !!(old[i] && old[i].edited),
-    name: old[i] && old[i].edited ? old[i].name : S.base + '_' + (i + 1),
-    nt: g.ids.reduce((a, id) => a + S.items[id].nt, 0), color: '#' + PALETTE(i).getHexString()
-  }));
-  const skipped = live.length - active.length, removed = S.items.length - live.length;
-  say('stGroup', 'Tìm được ' + S.groups.length + ' nhân vật' + (skipped ? ' · bỏ ' + skipped + ' mảnh nền' : '') + (removed ? ' · đã xoá ' + removed + ' mảnh' : '') + (res.warn.length ? ' · ⚠ ' + res.warn.join(' ') : '') + '.', res.warn.length || S.groups.length < 2 ? 'bad' : 'good');
-  renderList(); rebuildBoxes(); showAll();
+  const manOnly = $('mode').value === 'man';
+  const live = S.items.filter(it => !it.del), taken = new Set(S.manual.flatMap(m => m.ids)), free = live.filter(it => !taken.has(it.id));
+  const active = manOnly ? [] : free.filter(it => !($('cBg').checked && isBg(it)));
+  const res = active.length ? BS.clusterGrid(active, {axes: ax, rows: parseInt($('rows').value) || 0, cols: parseInt($('cols').value) || 0, tol, order: $('order').value}) : {groups: [], warn: []};
+  // giữ tên / tick của nhóm tự động theo mảnh lớn nhất của nhóm
+  const old = new Map(S.groups.filter(g => !g.man).map(g => [g.key, g]));
+  const used = new Set([...S.manual, ...[...old.values()].filter(g => g.edited)].map(m => m.name)); let n = 0;
+  const autos = res.groups.map(g => {
+    const key = g.ids.reduce((a, b) => S.items[b].nt > S.items[a].nt ? b : a), o = old.get(key);
+    let name = o && o.edited ? o.name : '';
+    if (!name) do name = S.base + '_' + (++n); while (used.has(name));
+    return {...g, key, on: o ? o.on : true, edited: !!(o && o.edited), name};
+  });
+  const manuals = S.manual.map(m => {
+    const ids = m.ids.filter(id => !S.items[id].del); if (!ids.length) return null;
+    const bound = (k, fn) => [0, 1, 2].map(a => ids.reduce((r, id) => fn(r, S.items[id][k][a]), S.items[ids[0]][k][a]));
+    return {man: m, ids, min: bound('min', Math.min), max: bound('max', Math.max), name: m.name, on: m.on, edited: true};
+  }).filter(Boolean);
+  S.groups = [...autos, ...manuals].map((g, i) => ({...g, i, nt: g.ids.reduce((a, id) => a + S.items[id].nt, 0), color: '#' + PALETTE(i).getHexString()}));
+  const skipped = manOnly ? 0 : free.length - active.length, removed = S.items.length - live.length;
+  say('stGroup', 'Có ' + S.groups.length + ' nhân vật' + (manuals.length ? ' (' + manuals.length + ' gộp tay)' : '') + (manOnly ? ' · còn ' + free.length + ' mảnh chưa gộp' : '') + (skipped ? ' · bỏ ' + skipped + ' mảnh nền' : '') + (removed ? ' · đã xoá ' + removed + ' mảnh' : '') + (res.warn.length ? ' · ⚠ ' + res.warn.join(' ') : '') + '.', res.warn.length || !S.groups.length ? 'bad' : 'good');
+  renderList(); renderPieces(); rebuildBoxes(); showAll();
 }
+/* ---------------- Tick mảnh & gộp tay ---------------- */
+const MAXP = 400;
+const owners = () => { const m = new Map(); for (const g of S.groups) for (const id of g.ids) m.set(id, g.i); return m; };
+function fill(id, html) { const el = $(id), v = el.value; el.innerHTML = html; if ([...el.options].some(o => o.value === v)) el.value = v; }
+function renderPieces(rebuildSelects = true) {
+  const gopts = S.groups.map(g => '<option value="' + g.i + '">#' + (g.i + 1) + ' ' + esc(g.name) + '</option>').join('');
+  if (rebuildSelects) {
+    fill('pFilter', '<option value="all">Hiện: tất cả mảnh</option><option value="free">Hiện: mảnh chưa thuộc nhân vật nào</option>' + gopts);
+    fill('target', '<option value="new">＋ Nhân vật mới</option>' + gopts);
+  }
+  const own = owners(), f = $('pFilter').value;
+  const list = S.items.filter(it => !it.del && (f === 'all' || (f === 'free' ? !own.has(it.id) : own.get(it.id) === +f)))
+    .sort((a, b) => (S.sel.has(b.id) - S.sel.has(a.id)) || b.nt - a.nt);
+  $('plist').innerHTML = list.slice(0, MAXP).map(it => '<label><input type="checkbox" value="' + it.id + '"' + (S.sel.has(it.id) ? ' checked' : '') + '>Mảnh ' + (it.id + 1) + ' · ' + it.nt.toLocaleString() + ' tam giác · ' + (own.has(it.id) ? '#' + (own.get(it.id) + 1) : 'chưa gộp') + '</label>').join('')
+    + (list.length > MAXP ? '<div class="muted" style="font-size:11px">Còn ' + (list.length - MAXP) + ' mảnh nhỏ chưa hiện — lọc theo nhân vật hoặc chạm trên mô hình.</div>' : '');
+}
+$('plist').addEventListener('change', e => { const id = +e.target.value; e.target.checked ? S.sel.add(id) : S.sel.delete(id); updateSel(); });
+$('pFilter').onchange = () => renderPieces(false);
+$('bTickAll').onclick = () => { $('plist').querySelectorAll('input').forEach(c => S.sel.add(+c.value)); updateSel(); };
+$('bUntick').onclick = () => { S.sel.clear(); updateSel(); };
+$('bPick2').onclick = () => $('bPick').click();
+function toManual(g) {   // cố định 1 nhóm tự động thành nhóm gộp tay
+  if (g.man) return g.man;
+  const m = {uid: ++S.seq, ids: [...g.ids], name: g.name, on: g.on}; S.manual.push(m); return m;
+}
+$('bAssign').onclick = () => {
+  const ids = [...S.sel].filter(id => !S.items[id].del);
+  if (!ids.length) return say('stMan', 'Hãy tick ít nhất 1 mảnh trước.', 'bad');
+  let m;
+  if ($('target').value === 'new') {
+    const names = new Set(S.groups.map(g => g.name)); let k = 1; while (names.has(S.base + '_tay' + k)) k++;
+    m = {uid: ++S.seq, ids: [], name: S.base + '_tay' + k, on: true}; S.manual.push(m);
+  } else m = toManual(S.groups[+$('target').value]);
+  const moved = new Set(ids);
+  S.manual.forEach(x => { if (x !== m) x.ids = x.ids.filter(id => !moved.has(id)); });
+  m.ids = [...new Set([...m.ids, ...ids])];
+  S.manual = S.manual.filter(x => x.ids.length);
+  S.sel.clear(); updateSel(); regroup();
+  say('stMan', '✓ Đã gộp ' + ids.length + ' mảnh vào “' + m.name + '”.', 'good');
+};
+$('bResetMan').onclick = () => { S.manual = []; regroup(); say('stMan', '↺ Đã bỏ toàn bộ phần gộp tay.', 'good'); };
+
 function renderList() {
   $('gCount').textContent = S.groups.length ? '· ' + S.groups.length : '';
-  $('glist').innerHTML = S.groups.map(g => '<div class="gi' + (g.on ? '' : ' off') + '" data-i="' + g.i + '"><span class="sw" style="background:' + g.color + '"></span><input type="checkbox" class="on"' + (g.on ? ' checked' : '') + '><input type="text" class="nm" value="' + esc(g.name) + '"><button class="iso" title="Xem riêng">👁</button><button class="dl" title="Tải file .glb này">⬇</button><small>Hàng ' + (g.row + 1) + ' · cột ' + (g.col + 1) + ' · ' + g.nt.toLocaleString() + ' tam giác</small></div>').join('');
+  $('glist').innerHTML = S.groups.map(g => '<div class="gi' + (g.on ? '' : ' off') + '" data-i="' + g.i + '"><span class="sw" style="background:' + g.color + '"></span><input type="checkbox" class="on"' + (g.on ? ' checked' : '') + '><input type="text" class="nm" value="' + esc(g.name) + '"><button class="iso" title="Xem riêng">👁</button><button class="dl" title="Tải file .glb này">⬇</button><small>' + (g.man ? '✔ Gộp tay · ' + g.ids.length + ' mảnh <button class="ungroup" title="Bỏ nhóm gộp tay này">✕ Bỏ gộp</button>' : 'Hàng ' + (g.row + 1) + ' · cột ' + (g.col + 1)) + ' · ' + g.nt.toLocaleString() + ' tam giác</small></div>').join('');
 }
 $('glist').addEventListener('input', e => {
   const row = e.target.closest('.gi'); if (!row) return; const g = S.groups[+row.dataset.i];
-  if (e.target.classList.contains('nm')) { g.name = e.target.value; g.edited = true; }
-  if (e.target.classList.contains('on')) { g.on = e.target.checked; row.classList.toggle('off', !g.on); }
+  if (e.target.classList.contains('nm')) { g.name = e.target.value; g.edited = true; if (g.man) g.man.name = g.name; renderPieces(); }
+  if (e.target.classList.contains('on')) { g.on = e.target.checked; if (g.man) g.man.on = g.on; row.classList.toggle('off', !g.on); }
 });
 $('glist').addEventListener('click', async e => {
   const row = e.target.closest('.gi'); if (!row) return; const g = S.groups[+row.dataset.i];
   if (e.target.closest('.iso')) isolate(g);
+  if (e.target.closest('.ungroup')) { S.manual = S.manual.filter(x => x !== g.man); return regroup(); }
   if (e.target.closest('.dl')) await withBusy(async () => { say('stOut', 'Đang xuất ' + g.name + '…'); const b = await exportGroup(g); download(new Blob([b], {type: 'model/gltf-binary'}), fileName(g) + '.glb'); say('stOut', '✓ Đã tải ' + fileName(g) + '.glb (' + (b.length / 1048576).toFixed(2) + ' MB).', 'good'); });
 });
-['plane', 'rows', 'cols', 'order', 'tol', 'cBg'].forEach(id => $(id).addEventListener('input', () => { clearTimeout(regroup.t); regroup.t = setTimeout(regroup, 120); }));
+['mode', 'plane', 'rows', 'cols', 'order', 'tol', 'cBg'].forEach(id => $(id).addEventListener('input', () => { clearTimeout(regroup.t); regroup.t = setTimeout(regroup, 120); }));
 
 /* ---------------- Khung & số trong viewport ---------------- */
 function clearBoxes() { while (S.boxes.children.length) { const c = S.boxes.children.pop(); if (c.material) { if (c.material.map) c.material.map.dispose(); c.material.dispose(); } if (c.geometry) c.geometry.dispose(); } }
@@ -302,11 +369,16 @@ function disposeWrap(w) { w.traverse(o => { if (o.geometry && o.geometry.userDat
 const selMat = new THREE.MeshBasicMaterial({color: 0xff3b5c, transparent: true, opacity: 0.6, depthTest: false, side: THREE.DoubleSide});
 function clearSel() { while (S.selGroup.children.length) { const c = S.selGroup.children.pop(); c.geometry && c.geometry.dispose(); } }
 function updateSel() {
-  clearSel(); let nt = 0;
+  clearSel(); let nt = 0; const by = new Map();
   for (const id of S.sel) {
-    const it = S.items[id], m = S.meshes[it.mi]; if (!it || it.del) continue;
-    const o = new THREE.Mesh(subsetGeometry(m.orig, it.tris), selMat); o.matrixAutoUpdate = false; o.matrix.copy(m.mesh.matrixWorld); o.renderOrder = 5; S.selGroup.add(o); nt += it.nt;
+    const it = S.items[id]; if (!it || it.del) continue;
+    let t = by.get(it.mi); if (!t) by.set(it.mi, t = []); for (const x of it.tris) t.push(x); nt += it.nt;
   }
+  for (const [mi, t] of by) {
+    const m = S.meshes[mi], o = new THREE.Mesh(subsetGeometry(m.orig, t), selMat); o.matrixAutoUpdate = false; o.matrix.copy(m.mesh.matrixWorld); o.renderOrder = 5; S.selGroup.add(o);
+  }
+  document.querySelectorAll('#plist input').forEach(c => { c.checked = S.sel.has(+c.value); });
+  say('stMan', S.sel.size ? 'Đã tick ' + S.sel.size + ' mảnh (' + nt.toLocaleString() + ' tam giác).' : 'Chưa tick mảnh nào.', S.sel.size ? 'good' : '');
   say('stDel', S.sel.size ? 'Đã chọn ' + S.sel.size + ' mảnh (' + nt.toLocaleString() + ' tam giác) — bấm “Xoá mảnh đã chọn”.' : 'Chưa chọn mảnh nào.', S.sel.size ? 'good' : '');
 }
 /** Hình hiển thị của 1 mesh = hình gốc trừ các mảnh đã xoá (hình gốc luôn được giữ để hoàn tác / xuất). */
@@ -331,7 +403,7 @@ renderer.domElement.addEventListener('pointerup', e => {
   const ids = $('cWhole').checked ? m.items.filter(x => !S.items[x].del) : [id], all = ids.every(x => S.sel.has(x));
   ids.forEach(x => all ? S.sel.delete(x) : S.sel.add(x)); updateSel();
 });
-$('bPick').onclick = () => { S.pick = !S.pick; $('bPick').classList.toggle('on', S.pick); $('bPick').style.borderColor = S.pick ? 'var(--accent)' : ''; $('bPick').style.background = S.pick ? '#2a2740' : ''; };
+$('bPick').onclick = () => { S.pick = !S.pick; $('bPick').classList.toggle('on', S.pick); $('bPick2').textContent = S.pick ? '✋ Đang tick trên mô hình (bấm để tắt)' : '✋ Tick trên mô hình'; $('bPick').style.borderColor = S.pick ? 'var(--accent)' : ''; $('bPick').style.background = S.pick ? '#2a2740' : ''; };
 $('bClear').onclick = () => { S.sel.clear(); updateSel(); };
 $('bDel').onclick = () => {
   if (!S.sel.size) return say('stDel', 'Chưa chọn mảnh nào — bật “✋ Chọn mảnh” rồi chạm vào mô hình.', 'bad');
