@@ -91,8 +91,18 @@ body.big #stage{height:100%}
 #stage .gzv{top:48px;gap:3px}
 #stage .spinbar{padding:4px 8px;bottom:6px}
 #stage.bare .gz,#stage.bare .gzv,#stage.bare .tag{display:none}
+/* Cảm ứng: khung chứa nút không được chặn ngón tay, chỉ nút mới nhận chạm */
+#stage .gz,#stage .gz .gr,#stage .gzv,#stage .vbtns{pointer-events:none}
+#stage .gz button,#stage .gz label,#stage .gzv button,#stage .vbtns button{pointer-events:auto}
+#viewport canvas{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media(max-width:1000px){#stage .gzv{top:auto;bottom:92px;left:8px;right:8px;flex-direction:row;flex-wrap:wrap}#stage .gzv b{display:none}}
 .vbtns{position:absolute;right:8px;bottom:58px;z-index:4;display:flex;gap:5px}
 .vbtns button{padding:5px 9px;font-size:11px}
+/* Nút gọn hơn (điện thoại + máy tính) */
+button{padding:4px 8px!important;border-radius:7px}
+#stage .gz button,#stage .gz label.gf,#stage .gzv button,#stage .vbtns button{padding:2px 6px!important;min-height:24px}
+.animbar{padding:6px 10px;gap:6px}
+.spinbar button,.pgr button,.chip{padding:3px 7px!important}
 </style>
 <script>
 addEventListener('DOMContentLoaded',()=>{const st=document.getElementById('stage');if(!st)return;
@@ -343,7 +353,7 @@ const G = {mode: 'translate', focus: false, lock: false, sLock: true, drag: null
 let tc, gz;
 function setupGizmo() {
   tc = new TransformControls(camera, renderer.domElement);
-  tc.setSpace('local'); tc.setSize(1.1);
+  tc.setSpace('local'); tc.setSize(matchMedia('(pointer: coarse)').matches ? 1.6 : 1.1);   // ngón tay cần tay cầm to hơn
   gz = new THREE.Object3D(); spinG.add(gz);   // vật thay thế: nằm trong khung toạ độ pose gốc của nhân vật (cùng hệ với piece.pos / rot)
   tc.attach(gz); tc.visible = false; tc.enabled = false; scene.add(tc);
   tc.addEventListener('dragging-changed', e => { controls.enabled = !e.value; if (e.value) gizmoStart(); else gizmoEnd(); });
