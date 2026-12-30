@@ -19,8 +19,8 @@ export const CLOTH_N = 16, CLOTH_M = 6;
 export const PHYS_DEFAULT = {on: false, stiff: 0.4, weight: 1, drag: 0.12, reach: 0.3, collide: true, body: 1, sway: 0};   // sway = vẫy / bay nhẹ tự nhiên (0 = tắt, 1 = tối đa); body = hệ số nhân độ dày lớp đệm giữa vải và mesh thân (1 = 1,5 cm)
 /** Mặc định cho tóc / đuôi / dải: mềm hơn, cản ít hơn, biên độ lớn hơn; sway = vẫy / bay nhẹ tự nhiên (0 = tắt); flip = đảo đầu gốc. */
 export const PHYS_STRAND_DEFAULT = {on: false, stiff: 0.3, weight: 1, drag: 0.06, reach: 0.5, collide: true, sway: 0, flip: false, rootFree: 0.45, bounce: 0.1};   // bounce = độ dội khi tóc chạm áo / thân (0 = chạm là dính êm và trượt dọc mặt, 1 = dội tối đa nhưng vẫn nhẹ: hệ số phản xạ thực tế ≤ 0,25); rootFree = độ thoáng vùng gốc (0 = gốc cứng như cũ; ~0,45 cho tóc mái nhúc nhích nhẹ; 1 = thoáng nhất, dễ lộ da đầu)
-export const STRAND_SLOTS = new Set(['hair', 'tail']);
-const SWAY_HZ = {tail: 1.3, hair: 0.7};
+export const STRAND_SLOTS = new Set(['hair', 'hairFront', 'hairBack', 'hairSide', 'tail']);
+const SWAY_HZ = {tail: 1.3, hair: 0.7, hairFront: 0.7, hairBack: 0.7, hairSide: 0.7};
 /** Kiểu mô phỏng của một bộ: 'strand' (tóc, đuôi, dải) hoặc 'cloth' (váy, áo choàng). group.phys.mode = 'auto' | 'cloth' | 'strand'. */
 export function resolveMode(group) {
   const m = group && group.phys && group.phys.mode;

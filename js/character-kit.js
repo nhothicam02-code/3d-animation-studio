@@ -293,7 +293,7 @@ export function boneOptions(rig) {
    (X = ngang, Y = lên, Z = phía trước). Hình khối tự co theo độ dài xương.
    ============================================================ */
 export const SLOTS = [
-  {id: 'head', label: 'Đầu', icon: '🗣️'}, {id: 'hat', label: 'Mũ', icon: '🎩'}, {id: 'hair', label: 'Tóc', icon: '💇'}, {id: 'mask', label: 'Mặt nạ', icon: '🎭'}, {id: 'scarf', label: 'Khăn choàng', icon: '🧣'}, {id: 'jacket', label: 'Áo khoác', icon: '🧥'},
+  {id: 'head', label: 'Đầu', icon: '🗣️'}, {id: 'hat', label: 'Mũ', icon: '🎩'}, {id: 'hair', label: 'Tóc', icon: '💇'}, {id: 'hairFront', label: 'Tóc trước', icon: '💇'}, {id: 'hairBack', label: 'Tóc sau', icon: '💇'}, {id: 'hairSide', label: 'Tóc hai bên', icon: '💇'}, {id: 'mask', label: 'Mặt nạ', icon: '🎭'}, {id: 'scarf', label: 'Khăn choàng', icon: '🧣'}, {id: 'jacket', label: 'Áo khoác', icon: '🧥'},
   {id: 'sleeves', label: 'Tay áo', icon: '💪'}, {id: 'gloves', label: 'Bao tay (đôi)', icon: '🧤'}, {id: 'gloveL', label: 'Bao tay trái', icon: '🧤'}, {id: 'gloveR', label: 'Bao tay phải', icon: '🧤'}, {id: 'outer', label: 'Áo ngoài', icon: '👕'},
   {id: 'under', label: 'Áo lót', icon: '🎽'}, {id: 'brief', label: 'Quần lót', icon: '🩲'}, {id: 'shorts', label: 'Quần ngắn', icon: '🩳'},
   {id: 'pants', label: 'Quần dài', icon: '👖'}, {id: 'skirt', label: 'Váy', icon: '👗'}, {id: 'socks', label: 'Vớ', icon: '🧦'},
@@ -301,7 +301,7 @@ export const SLOTS = [
   {id: 'acc', label: 'Phụ kiện', icon: '👓'}, {id: 'ear', label: 'Hoa tai', icon: '💎'}
 ];
 /** Xương gắn mặc định cho từng danh mục (dùng chung cho Custom, Studio…). */
-export const DEFAULT_BONE = {head: 'head', hat: 'head', scarf: 'neck', jacket: 'spine2', outer: 'spine2', under: 'spine2', sleeves: 'lArm', gloves: 'lHand', gloveL: 'lHand', gloveR: 'rHand', hair: 'head', mask: 'head', brief: 'hips', shorts: 'hips', pants: 'hips', skirt: 'hips', socks: 'lFoot', shoes: 'lFoot', belt: 'hips', tail: 'hips', acc: 'head', ear: 'head'};
+export const DEFAULT_BONE = {head: 'head', hat: 'head', scarf: 'neck', jacket: 'spine2', outer: 'spine2', under: 'spine2', sleeves: 'lArm', gloves: 'lHand', gloveL: 'lHand', gloveR: 'rHand', hair: 'head', hairFront: 'head', hairBack: 'head', hairSide: 'head', mask: 'head', brief: 'hips', shorts: 'hips', pants: 'hips', skirt: 'hips', socks: 'lFoot', shoes: 'lFoot', belt: 'hips', tail: 'hips', acc: 'head', ear: 'head'};
 
 const P = (part, label, bone, prims, side) => ({part, label, bone, prims, side});
 const LR = fn => [fn('l', 'trái'), fn('r', 'phải')];
