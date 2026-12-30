@@ -96,7 +96,8 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 380px}
    <label style="margin-top:8px">Lưu vào danh mục của Thư viện</label>
     <select id="cat"></select>
     <input type="text" id="selName" placeholder="Tên món (khi đang chọn mảnh)" style="margin-top:6px">
-    <div class="row" style="margin-top:6px"><button id="bLib" class="primary">☁ Lưu vào danh mục đã chọn</button></div>
+    <label class="chk"><input type="checkbox" id="cEach"> Mỗi mảnh là 1 món riêng (mảnh đã tick; chưa tick thì lấy mọi mảnh của nhân vật đang chọn xuất)</label>
+   <div class="row" style="margin-top:6px"><button id="bLib" class="primary">☁ Lưu vào danh mục đã chọn</button></div>
     <div class="muted" style="font-size:12px">Đang chọn mảnh (màu đỏ): lưu các mảnh đó thành 1 món, vd. tóc hoặc đầu. Không chọn mảnh: mỗi nhân vật đã tick là 1 món.</div>
     <div class="row"><button id="bRig" class="primary hide">🦴 Tạo xương lần lượt rồi lưu</button></div>
     <div class="row" style="margin-top:8px"><button id="bZip" class="primary">⬇ Tải tất cả (.zip)</button></div>
@@ -273,11 +274,12 @@ $('bResetMan').onclick = () => { S.manual = []; regroup(); say('stMan', '↺ Đ�
 function renderList() {
   $('gCount').textContent = S.groups.length ? '· ' + S.groups.length : '';
   $('glist').innerHTML = S.groups.map(g => '<div class="gi' + (g.on ? '' : ' off') + '" data-i="' + g.i + '"><span class="sw" style="background:' + g.color + '"></span><input type="checkbox" class="on"' + (g.on ? ' checked' : '') + '><input type="text" class="nm" value="' + esc(g.name) + '"><button class="iso" title="Xem riêng">👁</button><button class="dl" title="Tải file .glb này">⬇</button><small>' + (g.man ? '✔ Gộp tay · ' + g.ids.length + ' mảnh <button class="ungroup" title="Bỏ nhóm gộp tay này">✕ Bỏ gộp</button>' : 'Hàng ' + (g.row + 1) + ' · cột ' + (g.col + 1)) + ' · ' + g.nt.toLocaleString() + ' tam giác</small></div>').join('');
+  libLabel();
 }
 $('glist').addEventListener('input', e => {
   const row = e.target.closest('.gi'); if (!row) return; const g = S.groups[+row.dataset.i];
   if (e.target.classList.contains('nm')) { g.name = e.target.value; g.edited = true; if (g.man) g.man.name = g.name; renderPieces(); }
-  if (e.target.classList.contains('on')) { g.on = e.target.checked; if (g.man) g.man.on = g.on; row.classList.toggle('off', !g.on); }
+  if (e.target.classList.contains('on')) { g.on = e.target.checked; if (g.man) g.man.on = g.on; libLabel(); row.classList.toggle('off', !g.on); }
 });
 $('glist').addEventListener('click', async e => {
   const row = e.target.closest('.gi'); if (!row) return; const g = S.groups[+row.dataset.i];
@@ -378,6 +380,7 @@ function updateSel() {
     const m = S.meshes[mi], o = new THREE.Mesh(subsetGeometry(m.orig, t), selMat); o.matrixAutoUpdate = false; o.matrix.copy(m.mesh.matrixWorld); o.renderOrder = 5; S.selGroup.add(o);
   }
   document.querySelectorAll('#plist input').forEach(c => { c.checked = S.sel.has(+c.value); });
+  libLabel();
   say('stMan', S.sel.size ? 'Đã tick ' + S.sel.size + ' mảnh (' + nt.toLocaleString() + ' tam giác).' : 'Chưa tick mảnh nào.', S.sel.size ? 'good' : '');
   say('stDel', S.sel.size ? 'Đã chọn ' + S.sel.size + ' mảnh (' + nt.toLocaleString() + ' tam giác) — bấm “Xoá mảnh đã chọn”.' : 'Chưa chọn mảnh nào.', S.sel.size ? 'good' : '');
 }
@@ -455,7 +458,8 @@ async function withBusy(fn) {
 }
 const picked = () => { const l = S.groups.filter(g => g.on); if (!l.length) throw Error('Chưa có nhân vật nào được tick.'); return l; };
 $('bZip').onclick = () => withBusy(async () => {
-  const list = picked(), files = [], used = new Set();
+  const list = $('cEach').checked ? singles($('selName').value.trim() || S.base) : picked(), files = [], used = new Set();
+  if (!list.length) throw Error('Chưa có mảnh nào để xuất.');
   for (let i = 0; i < list.length; i++) {
     const g = list[i]; say('stOut', 'Đang xuất ' + (i + 1) + '/' + list.length + ': ' + g.name + '…'); await tick();
     let n = fileName(g), k = 2; while (used.has(n.toLowerCase())) n = fileName(g) + '_' + k++; used.add(n.toLowerCase());
@@ -523,14 +527,33 @@ function selection() {
   const bound = (key, fn) => [0, 1, 2].map(k => fn(...ids.map(id => S.items[id][key][k])));
   return {ids, min: bound('min', Math.min), max: bound('max', Math.max), name: $('selName').value.trim() || S.base + '_' + $('cat').value};
 }
+/** Mỗi mảnh → 1 “món”, đánh số theo hàng trên xuống, trái sang phải. */
+function singleIds() {
+  const src = S.sel.size ? [...S.sel] : S.groups.filter(g => g.on).flatMap(g => g.ids);
+  return src.filter(id => S.items[id] && !S.items[id].del);
+}
+function singles(prefix) {
+  const [u, v] = PLANES[$('plane').value], mid = (it, a) => (it.min[a] + it.max[a]) / 2, dir = $('plane').value === 'xz' ? 1 : -1;
+  const its = singleIds().map(id => S.items[id]).sort((a, b) => dir * (mid(a, v) - mid(b, v)));
+  const rows = [];
+  for (const it of its) {
+    const r = rows[rows.length - 1];
+    if (r && Math.abs(mid(it, v) - mid(r[0], v)) < (r[0].max[v] - r[0].min[v]) / 2) r.push(it); else rows.push([it]);
+  }
+  const all = rows.flatMap(r => r.sort((a, b) => mid(a, u) - mid(b, u))), pad = Math.max(2, String(all.length).length);
+  return all.map((it, i) => ({ids: [it.id], min: it.min, max: it.max, name: prefix + '_' + String(i + 1).padStart(pad, '0')}));
+}
+function libLabel() { $('bLib').textContent = $('cEach').checked ? '☁ Lưu ' + singleIds().length + ' món vào danh mục đã chọn' : '☁ Lưu vào danh mục đã chọn'; }
+$('cEach').onchange = libLabel;
 $('bLib').onclick = () => withBusy(async () => {
-  const cat = $('cat').value, one = selection();
-  if (cat === CHAR) { if (one) throw Error('Nhân vật gốc lưu theo cả nhân vật: hãy “Bỏ chọn” mảnh trước.'); return S.hasBones ? saveCharacters() : queueRig(); }
+  const cat = $('cat').value, each = $('cEach').checked, one = each ? null : selection();
+  if (cat === CHAR) { if (each) throw Error('Nhân vật gốc không lưu theo từng mảnh: hãy bỏ tick “Mỗi mảnh là 1 món”.'); if (one) throw Error('Nhân vật gốc lưu theo cả nhân vật: hãy “Bỏ chọn” mảnh trước.'); return S.hasBones ? saveCharacters() : queueRig(); }
   if (!K.auth().token) throw Error('Chưa có GitHub token — nhập ở Thư viện → ⚙ Cài đặt (index.html) trước.');
-  const list = one ? [one] : picked(), added = [];
+  const list = each ? singles($('selName').value.trim() || S.base + '_' + cat) : one ? [one] : picked(), added = [];
+  if (!list.length) throw Error('Chưa có mảnh nào để lưu.');
   try {
     for (const g of list) {
-      say('stOut', 'Đang xuất và tải lên “' + g.name + '”…'); await tick();
+      say('stOut', 'Đang xuất và tải lên ' + (added.length + 1) + '/' + list.length + ': “' + g.name + '”…'); await tick();
       const bytes = await exportGroup(g);
       if (bytes.length > 90 * 1048576) throw Error('“' + g.name + '” lớn hơn 90 MB — hạ Texture tối đa rồi thử lại.');
       const id = K.slug(g.name) + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
