@@ -750,7 +750,24 @@ function clipOwn(a,ch){if(a.id in CLM)return CLM[a.id]===ch.file;if(a.model)retu
 function clipBar(ch){const b=(v,l)=>'<button data-clipf="'+v+'" style="flex:1"'+(CLF===v?' class="pri"':'')+'>'+l+'</button>';
  const a=clPick&&allAnims().find(x=>x.id===clPick);
  return '<div class="r" style="margin-top:6px">'+b('model','Theo mô hình')+b('all','Tất cả')+'</div>'+(a?'<button data-clippin="1" style="width:100%;margin-top:6px">'+(clipOwn(a,ch)?'Bỏ gán clip này khỏi mô hình':'📌 Gán clip này cho mô hình đang chọn')+'</button>':'')}
-function clipPin(){const{ch}=clipCtx(),a=clPick&&allAnims().find(x=>x.id===clPick);if(!ch||!a)return;CLM[a.id]=clipOwn(a,ch)?'':ch.file;try{localStorage.setItem('st.clipModel',JSON.stringify(CLM))}catch{}renderPanel()}
+function clipPin(){const{ch}=clipCtx(),a=clPick&&allAnims().find(x=>x.id===clPick);if(!ch||!a)return;CLM[a.id]=CLP[a.id]=clipOwn(a,ch)?'':ch.file;clipStore();renderPanel();clipModelsSync()}
+/* Gán clip ↔ mô hình được lưu chung ở library/clip-models.json. CLP = các thay đổi chưa đẩy lên được (giữ lại để thử lại) */
+const CLIPF='library/clip-models.json';
+let CLP={},CLQ=Promise.resolve();try{CLP=JSON.parse(localStorage.getItem('st.clipPending'))||{...CLM}}catch{}   /* lần đầu: đẩy luôn các gán cũ đang nằm trong trình duyệt */
+function clipStore(){try{localStorage.setItem('st.clipModel',JSON.stringify(CLM));localStorage.setItem('st.clipPending',JSON.stringify(CLP))}catch{}}
+function clipModelsSync(){return CLQ=CLQ.then(async()=>{const send={...CLP},dirty=Object.keys(send).length>0;
+  try{let cur=null,old=null;
+   if(K.GH()){if(!gcfg().token){if(dirty)gmsg('Chưa có GitHub token — gán clip mới chỉ lưu trên máy này.',1);return}
+    old=await ghApi(CLIPF,{ok404:true});if(old)cur=JSON.parse(await ghApi(CLIPF,{raw:true}))}
+   else cur=await K.readJSON(CLIPF,null);
+   const next={...(cur||{}),...send};
+   if(dirty){const text=JSON.stringify(next,null,1),msg='Gán clip cho mô hình';
+    if(K.GH())await ghApi(CLIPF,{method:'PUT',body:{message:msg,content:b64(text),branch:'main',...(old?{sha:old.sha}:{})}});
+    else await K.ghPutText(CLIPF,text,msg);
+    for(const id in send)if(CLP[id]===send[id])delete CLP[id]}
+   CLM={...next,...CLP};clipStore();if(P&&tab==='clip')renderPanel();
+   if(dirty)gmsg('✓ Đã lưu gán clip lên '+WH()+'.')
+  }catch(e){if(dirty)gmsg('Chưa lưu được gán clip: '+e.message+' (sẽ thử lại lần sau)',1)}})}
 /** add = tạo clip mới với animation đang chọn tại đường đỏ (đang sửa clip thì chọn luôn clip mới; không thì giữ nhân vật đang chọn để thêm tiếp) · rep = đổi animation của clip đang sửa. */
 function clipGo(mode){const{it,ch}=clipCtx();if(!ch||!clPick)return;const s=sc(),a=allAnims().find(x=>x.id===clPick);if(!a)return;
  if(mode==='rep'&&it){it.clip=a.id;it.dur=r2(a.duration||2);if((it.start||0)+it.dur>s.duration)s.duration=Math.ceil(it.start+it.dur);if(R[ch.id])R[ch.id].cur='~';touch();renderTL();renderPanel();apply();return}
@@ -2724,7 +2741,7 @@ for(const ev of['click','input','change'])$('panel').addEventListener(ev,e=>{con
 $('panel').addEventListener('click',e=>{const el=e.target.closest('[data-ladd],[data-lsel],[data-ldel],[data-llock]');if(!el||!P)return;const d=el.dataset;if(d.ladd)addLight(d.ladd);else if(d.lsel)setSel(d.lsel,'light');else if(d.llock){const li=LT(sc()).find(x=>x.id===d.llock);if(li){li.fixed=!li.fixed;touch();renderPanel()}}else if(d.ldel){sel={id:d.ldel};remove()}});
 const sortCustom=a=>a.slice().sort((x,y)=>(y.updatedAt||'').localeCompare(x.updatedAt||''));
 /* ---------- ↻ Làm mới thư viện: tải lại danh sách mà không cần mở lại trang ---------- */
-async function refreshLib(){
+async function refreshLib(){clipModelsSync();
  const b=$('bRefresh');if(b.disabled)return;b.disabled=true;b.textContent='↻ Đang tải…';
  try{
   const[m,ci,models]=await Promise.all([K.readJSON('library/manifest.json',null),K.readJSON('characters/custom/index.json',null),K.listModels().catch(()=>[])]);
@@ -2744,6 +2761,7 @@ async function refreshLib(){
  finally{b.disabled=false;b.textContent='↻ Làm mới thư viện'}}
 $('bRefresh').onclick=refreshLib;
 (async()=>{try{if(!sessionStorage.getItem('3dis.sess')){sessionStorage.setItem('3dis.sess','1');await purge()}}catch{}const allRec=(await idb('readonly',s=>s.getAll()))||[];lmodels=allRec.filter(m=>m.type==='mdl');media=allRec.filter(m=>m.type!=='mdl');media.forEach(m=>murl[m.id]=URL.createObjectURL(m.blob));regSynth();
+ clipModelsSync();
  if(!K.GH()){try{const mj=await K.readJSON('library/manifest.json',null);if(mj){manifest=mj;manifest.animations=manifest.animations||[];manifest.characters=manifest.characters||{}}}catch{}}
  for(const u of K.GH()?['./library/manifest.json','https://raw.githubusercontent.com/nhothicam02-code/3d-animation-studio/main/library/manifest.json']:[]){try{const r=await fetch(u+'?v='+Date.now());if(r.ok){manifest=await r.json();manifest.animations=manifest.animations||[];manifest.characters=manifest.characters||{};break}}catch{}}try{const sr=await fetch('./library/sample-animations.json?v='+Date.now());if(sr.ok){const sa=await sr.json();for(const e of sa)if(!manifest.animations.some(x=>x.id===e.id))manifest.animations.push(e)}}catch{}try{const ci=await K.readJSON('characters/custom/index.json',null);if(ci&&Array.isArray(ci.characters))custom=sortCustom(ci.characters)}catch{}await loadLib();route();loadFromGit(true)})();
 
