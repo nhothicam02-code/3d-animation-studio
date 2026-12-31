@@ -27,7 +27,10 @@ const qaOf=b=>{for(let o=b;o;o=o.parent)if(alignQ.has(o))return alignQ.get(o);re
    Các tên hips/spine/neck/head trùng với Mixamo, nếu retarget thì hông bị xoay thêm 90° → cả người đổ/lật. */
 const native=String(source.uuid||'').startsWith('blender-')||source.tracks.some(tr=>/^(thigh|shin|upper_?arm)[._]?[lr]\./i.test(tr.name));
 const tracks=[];let mapped=0,retargeted=0;
-for(const tr of source.tracks){let p;try{p=THREE.PropertyBinding.parseTrackName(tr.name)}catch{continue}const dest=exact.get(norm(p.nodeName||''))||canon.get(keyOf(p.nodeName||''));if(!dest)continue;
+for(const tr of source.tracks){let p;try{p=THREE.PropertyBinding.parseTrackName(tr.name)}catch{continue}
+ /* Biểu cảm (shape key): giữ lại khi nhân vật có mesh cùng tên và cùng số key. */
+ if(p.propertyName==='morphTargetInfluences'){const m=target.getObjectByName(p.nodeName);if(m?.morphTargetInfluences&&tr.values.length===tr.times.length*m.morphTargetInfluences.length){tracks.push(tr.clone());mapped++}continue}
+ const dest=exact.get(norm(p.nodeName||''))||canon.get(keyOf(p.nodeName||''));if(!dest)continue;
  /* FIX: track .position của xương không phải Hips là độ dài xương gốc của rig Mixamo; retarget như Hips sẽ đẩy mỗi xương lên ~1m → nhân vật bị kéo dài. Bỏ qua để giữ độ dài xương của model. */
  if(p.propertyName==='position'&&keyOf(p.nodeName||'')!=='hips')continue;
  const t=tr.clone();t.name=dest.name+'.'+p.propertyName+(p.propertyIndex!==undefined?'['+p.propertyIndex+']':'');

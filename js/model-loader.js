@@ -38,6 +38,9 @@ const solid = geo => {
   return new THREE.Mesh(geo, new THREE.MeshStandardMaterial({color: vc ? 0xffffff : 0xcfd2dc, vertexColors: vc, roughness: .6, metalness: .1, side: THREE.DoubleSide}));
 };
 
+/* Đèn đi kèm file (Blender hay xuất Sun/Point cường độ rất lớn) làm cảnh cháy trắng: bỏ đi, mỗi trang đã có đèn riêng. */
+const noLights = o => { const l = []; o.traverse(n => { if (n.isLight) l.push(n); }); l.forEach(n => n.parent && n.parent.remove(n)); return o; };
+
 /** Parse buffer → Object3D (kèm `.animations` nếu file có clip). `base` = thư mục chứa file (để tìm texture ngoài). */
 export async function parseModel(ext, buf, base = '') {
   ext = String(ext || '').toLowerCase().replace(/^\./, '');
@@ -53,16 +56,16 @@ export async function parseModel(ext, buf, base = '') {
       const o = g.scene || (g.scenes && g.scenes[0]);
       if (!o) throw Error('File glTF/GLB không có scene nào.');
       o.animations = g.animations || [];
-      return fixMetalMaterials(o);
+      return fixMetalMaterials(noLights(o));
     }
     case 'json': return loadPackFromBuffer(buf, base);   // gói nhân vật: json xương + các mesh .glb
-    case 'fbx': { const F = await LOADERS.fbx(); return fixMetalMaterials(new F().parse(buf, base)); }
+    case 'fbx': { const F = await LOADERS.fbx(); return fixMetalMaterials(noLights(new F().parse(buf, base))); }
     case 'obj': { const O = await LOADERS.obj(); return new O().parse(dec(buf)); }
     case 'dae': {
       const C = await LOADERS.dae(), c = new C().parse(dec(buf), base), o = c.scene;
       if (!o) throw Error('File Collada (.dae) không có scene.');
       o.animations = c.animations || [];
-      return o;
+      return noLights(o);
     }
     case 'stl': { const S = await LOADERS.stl(); const o = new THREE.Group(); o.add(solid(new S().parse(buf))); return o; }
     case 'ply': { const P = await LOADERS.ply(); const o = new THREE.Group(); o.add(solid(new P().parse(buf))); return o; }
