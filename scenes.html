@@ -155,5 +155,8 @@ $('bkind').innerHTML=Object.entries(ENVK.LAYER_KINDS).filter(([k])=>k!=='lib').m
 open(blank());size();
 try{all=await load();ui();const h=all.find(x=>x.id===decodeURIComponent(location.hash.slice(1)));if(h)open(h)}catch(e){say('Không đọc được kho cảnh: '+e.message)}
 try{lib=((await K.readJSON('library/assets.json',{items:[]}))?.items||[]).filter(x=>x.kind==='model'&&x.path&&/^env-/.test(x.category||''));$('addPr').innerHTML=lib.map(x=>'<button data-add="'+esc(x.id)+'" title="'+esc(x.name)+'"><img alt=""><span>'+esc(x.name)+'</span></button>').join('')||'Kho chưa có mô hình bối cảnh';
- $('addPr').querySelectorAll('img').forEach((img,i)=>{const t=lib[i].thumbPath||String(lib[i].thumbnail||'').replace(/^\.\//,'');if(!t)return;if(t.startsWith('data:'))img.src=t;else K.setSrc(img,t,()=>img.removeAttribute('src'))})}catch(e){say('Không đọc được kho mô hình: '+e.message)}
+ $('addPr').querySelectorAll('img').forEach((img,i)=>{const t=lib[i].thumbPath||String(lib[i].thumbnail||'').replace(/^\.\//,'');if(!t)return;if(t.startsWith('data:'))img.src=t;else K.setSrc(img,t,()=>img.removeAttribute('src'))})
+ if(location.hash.startsWith('#add=')){const id=decodeURIComponent(location.hash.slice(5)),b=[...$('addPr').querySelectorAll('[data-add]')].find(x=>x.dataset.add===id);
+  if(b){b.click();cur.name=cur.props[cur.props.length-1].name;$('name').value=cur.name;say('✓ Đã thêm vào cảnh mới, bấm “Lưu cảnh” để lưu.')}else say('Không thấy mô hình này trong kho, thử tải lại trang.')}
+}catch(e){say('Không đọc được kho mô hình: '+e.message)}
 </script></body></html>
