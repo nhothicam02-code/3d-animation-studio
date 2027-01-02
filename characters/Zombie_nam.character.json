@@ -1,0 +1,614 @@
+{
+ "format": "3DiS-CharacterPack-1.0",
+ "name": "Zombie_nam",
+ "source": "zombie_actions.glb",
+ "folder": "Zombie_nam",
+ "createdAt": "2026-12-31T17:36:49.404Z",
+ "armatureMatrix": [
+  1,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0,
+  0,
+  0,
+  0,
+  1
+ ],
+ "bones": [
+  {
+   "name": "root",
+   "parent": -1,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    -0.707107,
+    0,
+    0,
+    0.707107
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "hips",
+   "parent": 0,
+   "pos": [
+    0,
+    0,
+    0.25
+   ],
+   "quat": [
+    0.707107,
+    0,
+    0,
+    0.707107
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "spine",
+   "parent": 1,
+   "pos": [
+    0,
+    0.06,
+    0
+   ],
+   "quat": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "chest",
+   "parent": 2,
+   "pos": [
+    0,
+    0.1,
+    0
+   ],
+   "quat": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "neck",
+   "parent": 3,
+   "pos": [
+    0,
+    0.135,
+    0
+   ],
+   "quat": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "head",
+   "parent": 4,
+   "pos": [
+    0,
+    0.035,
+    0
+   ],
+   "quat": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "shoulderL",
+   "parent": 3,
+   "pos": [
+    0.035,
+    0.09,
+    0
+   ],
+   "quat": [
+    0,
+    0,
+    -0.721099,
+    0.692832
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "upper_armL",
+   "parent": 6,
+   "pos": [
+    0,
+    0.07506,
+    0
+   ],
+   "quat": [
+    -0.028516,
+    -0.000027,
+    0.00095,
+    0.999593
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "forearmL",
+   "parent": 7,
+   "pos": [
+    0,
+    0.105247,
+    0
+   ],
+   "quat": [
+    0.061757,
+    0.000064,
+    0.013483,
+    0.998
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "handL",
+   "parent": 8,
+   "pos": [
+    0,
+    0.090205,
+    0
+   ],
+   "quat": [
+    -0.033275,
+    -0.00029,
+    -0.008722,
+    0.999408
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "shoulderR",
+   "parent": 3,
+   "pos": [
+    -0.035,
+    0.09,
+    0
+   ],
+   "quat": [
+    0,
+    0,
+    0.721099,
+    0.692832
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "upper_armR",
+   "parent": 10,
+   "pos": [
+    0,
+    0.07506,
+    0
+   ],
+   "quat": [
+    -0.028516,
+    0.000027,
+    -0.00095,
+    0.999593
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "forearmR",
+   "parent": 11,
+   "pos": [
+    0,
+    0.105247,
+    0
+   ],
+   "quat": [
+    0.061757,
+    -0.000064,
+    -0.013483,
+    0.998
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "handR",
+   "parent": 12,
+   "pos": [
+    0,
+    0.090205,
+    0
+   ],
+   "quat": [
+    -0.033275,
+    0.00029,
+    0.008722,
+    0.999408
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "thighL",
+   "parent": 1,
+   "pos": [
+    0.065,
+    -0.01,
+    0
+   ],
+   "quat": [
+    0.001103,
+    -0.02713,
+    -0.998799,
+    0.040791
+   ],
+   "scale": [
+    1.000016,
+    1,
+    1.000007
+   ]
+  },
+  {
+   "name": "shinL",
+   "parent": 14,
+   "pos": [
+    0,
+    0.110531,
+    0
+   ],
+   "quat": [
+    -0.099546,
+    0.000747,
+    -0.016429,
+    0.994897
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "footL",
+   "parent": 15,
+   "pos": [
+    0,
+    0.08297,
+    0
+   ],
+   "quat": [
+    0.556018,
+    0.018034,
+    0.037812,
+    0.830114
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "toeL",
+   "parent": 16,
+   "pos": [
+    0,
+    0.059304,
+    0
+   ],
+   "quat": [
+    0.231854,
+    -0.063249,
+    -0.01964,
+    0.970493
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "thighR",
+   "parent": 1,
+   "pos": [
+    -0.065,
+    -0.01,
+    0
+   ],
+   "quat": [
+    0.001103,
+    0.02713,
+    0.998799,
+    0.040791
+   ],
+   "scale": [
+    1.000016,
+    1,
+    1.000007
+   ]
+  },
+  {
+   "name": "shinR",
+   "parent": 18,
+   "pos": [
+    0,
+    0.110531,
+    0
+   ],
+   "quat": [
+    -0.099546,
+    -0.000747,
+    0.016429,
+    0.994897
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "footR",
+   "parent": 19,
+   "pos": [
+    0,
+    0.08297,
+    0
+   ],
+   "quat": [
+    0.556018,
+    -0.018034,
+    -0.037812,
+    0.830114
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "toeR",
+   "parent": 20,
+   "pos": [
+    0,
+    0.059304,
+    0
+   ],
+   "quat": [
+    0.231854,
+    0.063248,
+    0.019639,
+    0.970493
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  }
+ ],
+ "meshes": [
+  {
+   "name": "Zombie_1",
+   "label": "Zombie_1",
+   "file": "Zombie_1.glb",
+   "skinned": true,
+   "matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "morphTargets": [
+    "Mouth_Close",
+    "Mouth_Open",
+    "Smile",
+    "Frown",
+    "Mouth_O",
+    "Blink",
+    "Blink_L",
+    "Blink_R",
+    "Eyes_Sleepy",
+    "Expr_Angry",
+    "Expr_Sad",
+    "Expr_Happy",
+    "Expr_Surprised",
+    "Blink_mid",
+    "Blink_L_mid",
+    "Blink_R_mid"
+   ],
+   "materials": [
+    "Material_0"
+   ],
+   "triangles": 49964,
+   "size": 13553560,
+   "visible": true
+  },
+  {
+   "name": "Zombie_2",
+   "label": "Zombie_2",
+   "file": "Zombie_2.glb",
+   "skinned": true,
+   "matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "morphTargets": [
+    "Mouth_Close",
+    "Mouth_Open",
+    "Smile",
+    "Frown",
+    "Mouth_O",
+    "Blink",
+    "Blink_L",
+    "Blink_R",
+    "Eyes_Sleepy",
+    "Expr_Angry",
+    "Expr_Sad",
+    "Expr_Happy",
+    "Expr_Surprised",
+    "Blink_mid",
+    "Blink_L_mid",
+    "Blink_R_mid"
+   ],
+   "materials": [
+    "EyelidSkin"
+   ],
+   "triangles": 1920,
+   "size": 1704280,
+   "visible": true
+  },
+  {
+   "name": "Zombie_3",
+   "label": "Zombie_3",
+   "file": "Zombie_3.glb",
+   "skinned": true,
+   "matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "morphTargets": [
+    "Mouth_Close",
+    "Mouth_Open",
+    "Smile",
+    "Frown",
+    "Mouth_O",
+    "Blink",
+    "Blink_L",
+    "Blink_R",
+    "Eyes_Sleepy",
+    "Expr_Angry",
+    "Expr_Sad",
+    "Expr_Happy",
+    "Expr_Surprised",
+    "Blink_mid",
+    "Blink_L_mid",
+    "Blink_R_mid"
+   ],
+   "materials": [
+    "EyelidLine"
+   ],
+   "triangles": 128,
+   "size": 130920,
+   "visible": true
+  }
+ ],
+ "animations": "animations.json"
+}
