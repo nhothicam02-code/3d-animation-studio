@@ -52,7 +52,7 @@ body:not(.help) #panel .hint.long{display:none}#bHelp.on{border-color:var(--ac)}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script></head><body>
 <header><div class="brand"><span>3DiS</span> / FILM STUDIO</div><nav><a href="./index.html">Thư viện</a><a href="./library.html">Kho tài nguyên</a><button id="bGh" class="pri" title="Lưu dự án (JSON) vào thư mục projects/ của kho dữ liệu (thư mục / trình duyệt / GitHub — chọn ở Thư viện → ⚙ Kho dữ liệu)">☁ Lưu dự án</button><button id="bHelp" title="Hiện / ẩn hướng dẫn">? Hướng dẫn</button><details class="more"><summary title="Thêm">⋯</summary><div><button id="bRefresh" title="Tải lại danh sách nhân vật, nhân vật Custom, clip và nguồn media từ GitHub mà không cần mở lại trang">↻ Làm mới thư viện</button><button id="bRest" title="Bỏ chỉnh sửa chưa lưu, quay về bản đã lưu trong kho">↩ Bản đã lưu</button></div></details></nav></header>
-<section id="vList"><div class="bar"><h1>Dự án phim 3D</h1><div class="r"><button id="bLoad" title="Tải lại danh sách dự án từ kho dữ liệu">↻ Tải từ kho</button><button id="bNew">+ Dự án mới</button><button id="bImp">Nhập JSON</button><input type="file" id="fImp" accept=".json" hidden></div></div><div class="meta" id="syncSt" style="margin:-6px 0 12px;white-space:pre-wrap"></div><div class="cards" id="list"></div></section>
+<section id="vList"><div class="bar"><h1>Dự án phim 3D</h1><div class="r"><button id="bLoad" title="Tải lại danh sách dự án từ kho dữ liệu">↻ Tải từ kho</button><button id="bClean" title="Xóa ghi âm, giọng đọc, ảnh… đã lưu mà không còn dự án nào dùng">🧹 Dọn file thừa</button><button id="bNew">+ Dự án mới</button><button id="bImp">Nhập JSON</button><input type="file" id="fImp" accept=".json" hidden></div></div><div class="meta" id="syncSt" style="margin:-6px 0 12px;white-space:pre-wrap"></div><div class="cards" id="list"></div></section>
 <section id="vEd" hidden><div id="ed">
 <div id="stage"><div id="gt"><button data-g="sel" title="Chọn (W)">↖</button><button data-g="move" title="Di chuyển (G)">✥</button><button data-g="rot" title="Xoay (R)">⟳</button><button data-g="scl" title="Scale (S)">⤢</button></div><div id="vg"><canvas id="vgc" width="220" height="220" title="Bấm vào trục để nhìn từ hướng đó"></canvas><div id="vgb"><button data-vv="+z" title="Nhìn từ phía trước (Numpad 1)">Front</button><button data-vv="+x" title="Nhìn từ bên phải (Numpad 3)">Side</button><button data-vv="+y" title="Nhìn từ trên xuống (Numpad 7)">Top</button><button data-vv="reset" title="Về góc camera của cảnh (đã lưu hoặc tự động)">↺ Reset</button></div></div><div id="frame"><div id="bgl"></div><div id="vp"></div><div id="ovl"></div><div id="trov" style="position:absolute;inset:0;pointer-events:none;opacity:0;z-index:6;background:#000"></div><div id="cbox" hidden><i class="rh"></i></div><div id="flab"></div></div><button id="bSaveView" class="pri" hidden style="position:absolute;right:8px;bottom:8px;z-index:20">💾 Lưu góc vào clip</button><div id="say"></div></div>
 <aside><div class="r" style="margin-bottom:8px"><a href="#" id="back" style="flex:none">← Dự án</a><b id="pn" style="overflow:hidden;white-space:nowrap;text-overflow:ellipsis"></b></div><div class="tabs" id="tabs"></div><div id="panel"></div></aside>
@@ -75,7 +75,7 @@ import {mapClip, markRest, norm} from './js/retarget.js?v=3';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {clone as skClone} from 'three/addons/utils/SkeletonUtils.js';
 import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
-import * as K from './js/character-kit.js?v=st2';
+import * as K from './js/character-kit.js?v=st2';import {pushAssets,pullAssets,findOrphans} from './js/asset-sync.js';import {createMorphRuntime} from './js/morph-face.js';
 window.__K=K;
 import * as FX from './js/fx-kit.js?v=toon1';
 import { exportViewportHtml } from './js/html-export.js?v=4';
@@ -88,7 +88,7 @@ import * as AK from './js/action-kit.js?v=ak8';
 import * as SK from './js/skin-kit.js?v=head1';
 import * as HR from './js/head-recipe.js?v=4';
 import * as BS from './js/body-shape.js?v=shape3';
-import * as ENVK from './js/env-kit.js?v=t1';
+import * as ENVK from './js/env-kit.js?v=t2';
 import * as CINEK from './js/cine-kit.js?v=s2cine1';
 /* Dịu chế độ "Nắng ban ngày" để nền đất sáng màu không bị cháy trắng */
 {const d=CINEK.CINE_MODES.find(m=>m.id==='day');if(d){d.rig.key.lx=.8;d.rig.fill.lx=.2;d.rig.rim.lx=.4;d.rig.hemi.i=.28;Object.assign(d.g,{exp:-.1,bloom:.1,bthr:1.15,hal:0,shafts:.05})}}
@@ -197,13 +197,37 @@ async function pWrite(p){const path=PDIR+'/'+p.id+'.json';
 async function pDel(id){const path=PDIR+'/'+id+'.json';
  if(!K.GH()){await K.ghDelete(path);return}
  const cur=await ghApi(path,{ok404:true});if(cur&&cur.sha)await ghApi(path,{method:'DELETE',body:{message:'Xóa dự án '+id,sha:cur.sha,branch:'main'}})}
+/* Tài nguyên tại máy đi theo dự án (xem js/asset-sync.js) */
+async function loadAssets(p){
+ const r=await pullAssets(p,id=>media.some(m=>m.id===id)||lmodels.some(m=>m.id===id),K,async rec=>{
+   await idb('readwrite',st=>st.put(rec));
+   if(media.some(m=>m.id===rec.id)||lmodels.some(m=>m.id===rec.id))return;
+   if(rec.type==='mdl')lmodels.push(rec);else{murl[rec.id]=URL.createObjectURL(rec.blob);media.push(rec)}},m=>say(m));
+ if(r.failed.length)say('Chưa tải được '+r.failed.length+' file: '+r.failed.slice(0,3).join(', ')+' — mở lại dự án sau ít phút.');else if(r.loaded)say('');
+}
+/* Xóa file trong projects/media/ không còn dự án nào dùng. Đọc lỗi dù chỉ 1 dự án → không xóa gì. */
+async function cleanAssets(manual){
+ try{if(!gcfg().token){if(manual)gmsg('Chưa có GitHub token — nhập ở trang Thư viện → ⚙ Kho dữ liệu.',1);return}
+  if(manual)gmsg('Đang kiểm tra file thừa trong '+WH()+'…');
+  const docs=await Promise.all((await pList()).filter(f=>f.type==='file'&&/\.json$/.test(f.name)).map(f=>pRead(f.name)));
+  for(const f of await K.listDir('film-projects'))if(/\.json$/.test(f.name))docs.push(await K.readJSON('film-projects/'+f.name,null));
+  const l=await findOrphans(docs.concat(projects),K);
+  if(!l.length){if(manual)gmsg('Không có file thừa.');return}
+  const mb=(l.reduce((a,f)=>a+f.size,0)/1048576).toFixed(1);
+  if(!confirm('Có '+l.length+' file ('+mb+' MB) trong projects/media/ không còn dự án nào dùng (giọng cũ, file của dự án đã xóa).\nXóa khỏi '+WH()+'?'))return gmsg('Đã giữ lại '+l.length+' file.');
+  let n=0;for(const f of l){gmsg('Đang xóa file '+(++n)+'/'+l.length+'…');await K.ghDelete(f.path,'Dọn tài nguyên không dùng: '+f.name)}
+  gmsg('✓ Đã xóa '+l.length+' file thừa ('+mb+' MB).')}
+ catch(e){gmsg('Chưa dọn xong: '+e.message,1)}}
 async function saveToGit(list){
- const b=$('bGh');b.disabled=true;let n=0;
+ const b=$('bGh');b.disabled=true;let n=0,files=0,lost=0;const big=[];
  try{for(const p of list){
    gmsg('Đang lưu “'+p.name+'” vào '+WH()+'…');
    const up=p.updated||0;
+   const r=await pushAssets(p,media.filter(m=>!m.lib).concat(lmodels),K,gmsg);files+=r.uploaded;lost+=r.lost;big.push(...r.tooBig);
+   try{localStorage.setItem(KEY,JSON.stringify(projects))}catch{}
    SHA[p.id]=await pWrite(p);UPD[p.id]=up;n++}
-  shaSave();updSave();if(!P)renderList();gmsg('✓ Đã lưu '+n+' dự án vào thư mục '+PDIR+'/ ('+WH()+', '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})+').')}
+  shaSave();updSave();if(!P)renderList();gmsg('✓ Đã lưu '+n+' dự án vào thư mục '+PDIR+'/ ('+WH()+', '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})+')'+(files?', kèm '+files+' file mới':'')+'.'
+   +(big.length?' ⚠ Chưa lưu vì quá 45 MB: '+big.join(', ')+'.':'')+(lost?' ⚠ '+lost+' file trên timeline không còn trong máy này nên không lưu được.':''),big.length||lost)}
  catch(e){gmsg('Lưu chưa xong ('+n+'/'+list.length+'): '+e.message,1)}
  finally{b.disabled=false}}
 /* Mở trang danh sách: đọc projects/*.json trong kho và hiện lên danh sách (bản mới hơn thắng) */
@@ -224,7 +248,7 @@ async function loadFromGit(quiet){
   gmsg('Danh sách '+WH()+': '+files.length+' dự án'+(n?' · đã tải '+n+' mới/cập nhật':'')+'.')}
  catch(e){gmsg('Không tải được từ '+WH()+': '+e.message,1)}
  finally{if(b)b.disabled=false}}
-async function delFromGit(id){try{if(!gcfg().token)return;await pDel(id);delete SHA[id];delete UPD[id];shaSave();updSave();gmsg('Đã xóa dự án cả trong '+WH()+'.')}catch(e){gmsg('Đã xóa ở máy này, nhưng chưa xóa được trong '+WH()+': '+e.message,1)}}
+async function delFromGit(id){try{if(!gcfg().token)return;await pDel(id);delete SHA[id];delete UPD[id];shaSave();updSave();gmsg('Đã xóa dự án cả trong '+WH()+'.');await cleanAssets()}catch(e){gmsg('Đã xóa ở máy này, nhưng chưa xóa được trong '+WH()+': '+e.message,1)}}
 /* Khôi phục: thay bản đang mở bằng bản đã lưu trong kho (bỏ mọi chỉnh sửa chưa lưu) */
 async function restoreFromGit(id){
  const p=projects.find(x=>x.id===id);if(!p)return;
@@ -235,7 +259,7 @@ async function restoreFromGit(id){
   if(!confirm('Khôi phục “'+p.name+'” về bản đã lưu trong '+WH()+'?\nMọi chỉnh sửa chưa lưu sẽ bị thay bằng bản đã lưu.'+(P&&P.id===id?' (đang mở nên vẫn Ctrl+Z để quay lại được)':'')))return gmsg('');
   const rp=await pRead(id+'.json');
   if(!rp||!Array.isArray(rp.scenes))throw Error('File đã lưu không đúng định dạng');
-  rp.id=id;ensure(rp);SHA[id]=fsha(f);UPD[id]=rp.updated||0;shaSave();updSave();
+  rp.id=id;ensure(rp);SHA[id]=fsha(f);UPD[id]=rp.updated||0;shaSave();updSave();await loadAssets(rp);
   if(P&&P.id===id){pause();const s0=si;for(const k in P)delete P[k];Object.assign(P,rp);si=Math.min(s0,P.scenes.length-1);sel=null;persist();commit();layout();renderAll();await loadScene()}
   else{projects[projects.indexOf(p)]=rp;persist();if(!P)renderList()}
   gmsg('✓ Đã khôi phục “'+rp.name+'” về bản đã lưu.')}
@@ -243,7 +267,8 @@ async function restoreFromGit(id){
 $('bGh').onclick=()=>saveToGit(P?[P]:projects.slice());
 $('bRest').onclick=()=>{if(P)restoreFromGit(P.id)};
 $('bLoad').onclick=()=>loadFromGit(false);
-function route(){const m=location.hash.match(/#p=(\w+)/),p=m&&projects.find(x=>x.id===m[1]);if(!p){pause();P=null;$('vEd').hidden=true;$('vList').hidden=false;renderList();return}P=ensure(p);H=[hj()];hi=0;si=0;sel=null;tab='src';$('vList').hidden=true;$('vEd').hidden=false;initThree();layout();renderAll();LDL='Đang tải dự án “'+P.name+'”';loadScene().then(cmReturnApply)}
+$('bClean').onclick=async()=>{const b=$('bClean');b.disabled=true;await cleanAssets(true);b.disabled=false};
+function route(){const m=location.hash.match(/#p=(\w+)/),p=m&&projects.find(x=>x.id===m[1]);if(!p){pause();P=null;$('vEd').hidden=true;$('vList').hidden=false;renderList();return}P=ensure(p);H=[hj()];hi=0;si=0;sel=null;tab='src';$('vList').hidden=true;$('vEd').hidden=false;initThree();layout();renderAll();LDL='Đang tải dự án “'+P.name+'”';const q=P;loadAssets(q).catch(e=>say('Chưa tải được tài nguyên: '+e.message)).then(()=>{if(P!==q)return;renderAll();return loadScene().then(cmReturnApply)})}
 addEventListener('hashchange',route);$('back').onclick=e=>{e.preventDefault();location.hash=''};
 
 /* ---------- Khung + 3D ---------- */
@@ -324,6 +349,8 @@ async function addRt(ch,my){if(ch.custom)prefetchCustom(ch);const o=skClone(awai
  const g=new THREE.Group();let fit;
  if(w){g.add(w);fit=1.7/1.8}
  else{o.position.set(0,0,0);const bx=bodyBox(o),sz=bx.getSize(new THREE.Vector3()),c=bx.getCenter(new THREE.Vector3());o.position.set(-c.x,-bx.min.y,-c.z);g.add(o);fit=1.7/Math.max(sz.y,.001);bodyBox(g)}
+ /* Không có skin ảnh (hoặc skin chưa có biểu cảm) → dùng shape key có sẵn của model để biểu cảm / nhép miệng / nháy mắt */
+ if(!sk||!sk.list.length){const mr=createMorphRuntime(o);if(mr){if(sk)sk.dispose();sk=mr}}
  tscene.add(g);R[ch.id]={g,o,w,ver,mats,fit,skin:sk,skinId:skid,mx:new THREE.AnimationMixer(o),cur:'~',clips:{},idle:idl};smoothObj(g);place(ch);markRest(o);AT.snapshot(R[ch.id]);K.snapPhysics();headInit(R[ch.id])}
 /* Thanh tiến độ khi tải cảnh / mở dự án: mỗi nhân vật + mô hình xong là nhích một bước, giữa các bước chạy chậm dần để không đứng yên */
 let LDL='';const LD={tm:0,n:1,d:0,v:0,id:0,lab:''};
@@ -887,8 +914,8 @@ function exprPanel(){const{it,ch}=exprCtx();
  let h=it?'<b>✏️ Clip biểu cảm · '+esc(ch.name)+'</b><div class="hint">Đang dùng: <b>'+esc(nm(it.expr))+'</b>. Chọn biểu cảm trong lưới rồi bấm “Thay” hoặc “Thêm mới”.</div>'+field('amt','Độ đậm','r',it.amt??1)+field('sync','Nhép miệng theo thoại (khi nhân vật đang nói)','b',it.sync!==false)+field('rest','Miệng khi không nói (0 = khép, 1 = như ảnh)','r',it.rest??0)+field('mamp','Biên độ nhép — % độ mở miệng khép lại ở nhịp nhỏ nhất (mặc định 0,5 · 1 = khép hẳn)','r',it.mamp??.5)+field('blink','Tự nháy mắt trong clip này (tắt cho biểu cảm đã nhắm mắt / cười híp)','b',it.blink!==false)+field('tblink','Nháy mắt một cái khi chuyển sang biểu cảm này','b',it.tblink!==false)+field('start','Bắt đầu (s)','n',it.start)+field('dur','Độ dài (s)','n',it.dur)
    +'<button class="del" data-act="del" style="width:100%;margin-top:6px">Xóa clip</button>'
   :'<b>😀 Thêm biểu cảm · '+esc(ch.name)+'</b><div class="hint">Chọn một biểu cảm trong lưới rồi bấm nút để thêm clip vào timeline tại đường đỏ (dài 2 giây).</div>';
- const rg=on?'<button data-reg="'+esc(exPick)+'" style="width:100%;margin:6px 0">🎯 Sửa vùng mắt, miệng của “'+esc(nm(exPick))+'”</button>':'';
- return bar+sb+rg+h+'<div class="grid">'+L.map(e=>'<button class="cd'+(exPick===e.id?' on':'')+'" data-expr="'+esc(e.id)+'" title="'+esc(e.name)+'"><span class="ex-th">'+(base?'<img data-skp="'+esc((R[ch.id].skin.skin.baseThumb)||base)+'" alt="">':'')+'<img data-skp="'+esc(e.thumb||e.file)+'" alt=""></span><b>'+esc(e.name)+'</b>'+(it&&it.expr===e.id?'<small>đang dùng</small>':'')+'</button>').join('')+'</div>'}
+ const rg=on&&!k.morph?'<button data-reg="'+esc(exPick)+'" style="width:100%;margin:6px 0">🎯 Sửa vùng mắt, miệng của “'+esc(nm(exPick))+'”</button>':'';
+ return bar+sb+rg+h+'<div class="grid">'+L.map(e=>'<button class="cd'+(exPick===e.id?' on':'')+'" data-expr="'+esc(e.id)+'" title="'+esc(e.name)+'"><span class="ex-th">'+(k.morph?'😀':'')+(base?'<img data-skp="'+esc((R[ch.id].skin.skin.baseThumb)||base)+'" alt="">':'')+(k.morph?'':'<img data-skp="'+esc(e.thumb||e.file)+'" alt="">')+'</span><b>'+esc(e.name)+'</b>'+(it&&it.expr===e.id?'<small>đang dùng</small>':'')+'</button>').join('')+'</div>'}
 /** Nút bên trên lưới: add = tạo clip mới với biểu cảm đang chọn (đang sửa clip thì chọn luôn clip mới) · rep = đổi biểu cảm của clip đang sửa. */
 function exprGo(mode){const{it,ch}=exprCtx();if(!ch||!exPick)return;
  if(mode==='rep'&&it){it.expr=exPick;touch();renderTL();renderPanel();apply();return}
@@ -2870,6 +2897,40 @@ sync();
 const tp=syncTp;syncTp=function(){tp();if(!playing||!P)return;
   for(const id of ['tl','kf']){const b=$(id);if(b&&!b.hidden)b.scrollLeft=Math.max(0,t*pps-(b.clientWidth-LW)/2)}};
 }
+
+/* ---------- Xem trước động: mọi ô trong lưới clip tự phát lặp lại (chỉ vẽ ô đang nhìn thấy, ~15 khung/giây) ---------- */
+{const seen=new Set(),PV={key:'',rt:null,busy:false,ren:null,scene:null,cam:null,loading:0,last:0,next:0};
+ const io=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?seen.add(e.target):seen.delete(e.target)},{rootMargin:'40px'});
+ const scan=()=>{for(const el of seen)if(!el.isConnected){io.unobserve(el);seen.delete(el)}$('panel').querySelectorAll('.cd[data-clip]').forEach(el=>io.observe(el))};
+ new MutationObserver(scan).observe($('panel'),{childList:true,subtree:true});scan();
+ function init(){if(PV.ren)return;const r=PV.ren=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setSize(192,192,false);
+  const s=PV.scene=new THREE.Scene(),d=new THREE.DirectionalLight(0xffffff,1.6);d.position.set(1,2,3);s.add(new THREE.HemisphereLight(0xffffff,0x556070,1.6),d);
+  PV.cam=new THREE.PerspectiveCamera(30,1,.05,50)}
+ /* một bản sao model riêng cho phần xem trước, không đụng tới nhân vật trong cảnh */
+ async function load(file){PV.busy=true;try{init();const o=skClone(await getF(file)),g=new THREE.Group();o.position.set(0,0,0);
+   const bx=bodyBox(o),sz=bx.getSize(new THREE.Vector3()),c=bx.getCenter(new THREE.Vector3());o.position.set(-c.x,-bx.min.y,-c.z);g.add(o);markRest(o);
+   const fit=1.7/Math.max(sz.y,.001);g.scale.setScalar(fit);o.traverse(n=>{if(n.isMesh)n.frustumCulled=false});
+   let hips=null;o.traverse(n=>{if(!hips&&n.isBone&&/hips|pelvis/i.test(n.name))hips=n});
+   if(PV.rt)PV.scene.remove(PV.rt.g);PV.scene.add(g);PV.rt={g,o,hips,clips:{},mx:new THREE.AnimationMixer(o)};PV.key=file}
+  catch(e){console.warn('[studio] không tải được model xem trước:',e.message);PV.key=file;PV.rt=null}PV.busy=false}
+ const v=new THREE.Vector3();
+ function draw(el,clip,now){const rt=PV.rt,img=el.querySelector('img');let cv=el.querySelector('canvas');
+  if(!cv){if(!img)return;const w=img.clientWidth||96,h=img.clientHeight||96,k=Math.min(devicePixelRatio||1,2);cv=document.createElement('canvas');cv.width=Math.round(w*k);cv.height=Math.round(h*k);
+   cv.style.cssText='display:block;margin:0 auto;width:'+w+'px;height:'+h+'px';img.after(cv);img.style.display='none'}
+  rt.mx.stopAllAction();rt.mx.clipAction(clip).play();rt.mx.setTime(now/1000%(clip.duration||1));rt.g.updateMatrixWorld(true);
+  let x=0,z=0;if(rt.hips){rt.hips.getWorldPosition(v);x=v.x;z=v.z}
+  const asp=cv.width/cv.height;PV.cam.aspect=asp;PV.cam.position.set(x,1.1,z+4.3/Math.min(asp,1));PV.cam.lookAt(x,.9,z);PV.cam.updateProjectionMatrix();
+  PV.ren.setSize(cv.width,cv.height,false);PV.ren.render(PV.scene,PV.cam);
+  const c2=cv.getContext('2d');c2.clearRect(0,0,cv.width,cv.height);c2.drawImage(PV.ren.domElement,0,0)}
+ function tick(now){requestAnimationFrame(tick);
+  if(now-PV.last<66||tab!=='clip'||!P||EXP||SBRUN||document.hidden||!seen.size)return;PV.last=now;
+  const ch=chOf();if(!ch||PV.busy)return;if(PV.key!==ch.file){load(ch.file);return}if(!PV.rt)return;
+  const L=[...seen].filter(el=>el.isConnected&&el.offsetParent),n=Math.min(L.length,8),rt=PV.rt;   // tối đa 8 ô mỗi nhịp, xoay vòng
+  for(let i=0;i<n;i++){const el=L[(PV.next+i)%L.length],id=el.dataset.clip;
+   if(id in rt.clips){if(rt.clips[id])draw(el,rt.clips[id],now)}
+   else if(PV.loading<2){PV.loading++;const tmp={...rt,clips:{}};getClip(tmp,id).then(c=>{rt.clips[id]=c}).finally(()=>PV.loading--)}}
+  PV.next=L.length?(PV.next+n)%L.length:0}
+ requestAnimationFrame(tick)}
 </script></body></html>
 <style>
 #mList,#mBar,#mPlay,#mMsg{display:none}

@@ -50,7 +50,7 @@ export const ENV_PRESETS = [
   ['lake', '🏞 Mặt hồ sương sớm'], ['river', '🛶 Dòng sông'], ['stream', '💦 Con suối'], ['sea', '🏖 Biển gợn sóng']
 ];
 const BASE = {c1: '#2f7fe0', c2: '#cfe6ff', c3: '#7d8f6a', sc: '#fff4e0', light: 1, hk: 1, lk: 1, hc: '#ffffff', hg: '#666070', lc: '#ffffff', speed: 1,
-  sun: 0, az: 120, el: 24, sl: false, stars: 0, clouds: 0, rays: 0, rc: '#bff5ff', canopy: 0, dunes: 0, sea: 0, rot: 0, exp: 1, ibl: false, plock: true, pzoom: 1, pbd: 2, pgh: 0, poff: 0, room: '', gnd: 0, gc2: '#c9a86a', hills: 0, bld: 0, gdens: 1, gsize: 1, fdens: .035, pw: 1.15, pcurve: 1, gfar: 90, gh: 1.3, bdens: 22, wdist: 24, water: 1, bergs: 0, aurora: 0, anchor: false,
+  sun: 0, az: 120, el: 24, sl: false, stars: 0, clouds: 0, rays: 0, rc: '#bff5ff', canopy: 0, dunes: 0, sea: 0, rot: 0, exp: 1, ibl: false, plock: true, pzoom: 1, pbd: 2, pgh: 1, poff: 0, room: '', gnd: 0, gc2: '#c9a86a', hills: 0, bld: 0, gdens: 1, gsize: 1, fdens: .035, pw: 1.15, pcurve: 1, gfar: 90, gh: 1.3, bdens: 22, wdist: 24, water: 1, bergs: 0, aurora: 0, anchor: false,
   wk: 0, wfar: 70, wcx: 6, wamp: 1, wflow: 1, wclear: .6, mist: 0, beam: 0};
 const PRE = {
   sky: {c1: '#2f7fe0', c2: '#cfe6ff', c3: '#7d8f6a', sun: .7, clouds: .5, lc: '#fff4e0', lk: 1.05, hc: '#bcd8ff', hg: '#6a6a58'},
@@ -606,7 +606,7 @@ export function createEnvEngine(scene, camera, renderer) {
   /* Ảnh 360° "gắn sàn" (kiểu GroundedSkybox): nửa dưới ảnh được chiếu xuống mặt phẳng y=0 → sàn trong ảnh trùng sàn nhân vật, tỉ lệ + thị sai đúng khi camera đứng xa / dịch chuyển. */
   let panoH = 0;
   const groundedPano = h => {
-    const g = new THREE.SphereGeometry(100, 64, 40), pos = g.getAttribute('position'), y1 = -h * 1.5;
+    const g = new THREE.SphereGeometry(100, 128, 96), pos = g.getAttribute('position'), y1 = -h * 1.5;
     for (let i = 0; i < pos.count; i++) {
       const y = pos.getY(i);
       if (y < 0) { const f = y < y1 ? -h / y : 1 - y * y / (3 * y1 * y1); pos.setXYZ(i, pos.getX(i) * f, y * f, pos.getZ(i) * f); }
@@ -718,7 +718,7 @@ export function createEnvEngine(scene, camera, renderer) {
       if (pano) {
         PA.tMap.value = panoTex; S.pz = Math.min(4, Math.max(.2, +P.pzoom || 1)); S.bd = Math.max(0, +P.pbd || 0); PA.uExp.value = P.exp; PA.uFogK.value = K; PA.uFogC.value.copy(fogC);
         panoM.rotation.y = -Math.PI / 2 + P.rot * DEG;
-        const gh = Math.max(0, +P.pgh || 0); S.pLock = P.plock !== false; S.po = Math.max(-3, Math.min(3, +P.poff || 0));
+        const gh = Math.max(0, +P.pgh || 0); S.pLock = gh > 0 ? false : P.plock !== false; if (gh > 0) { S.pz = 1; S.bd = 0; } /* gắn sàn: nền đứng yên trong cảnh, không co giãn theo camera */ S.po = Math.max(-3, Math.min(3, +P.poff || 0));
         if (gh !== panoH) { if (panoH > 0) panoM.geometry.dispose(); panoM.geometry = gh > 0 ? groundedPano(gh) : pg; panoH = gh; }
         if (P.ibl) {
           if (ibl.url !== ctx.url) { if (!ibl.pm) ibl.pm = new THREE.PMREMGenerator(renderer); if (ibl.rt) ibl.rt.dispose(); ibl.rt = ibl.pm.fromEquirectangular(panoTex); ibl.url = ctx.url; }

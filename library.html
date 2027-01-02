@@ -99,6 +99,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import * as K from './js/character-kit.js?v=st1';
 import * as P from './js/character-pack.js';
 import * as AI from './js/ai-image-kit.js';
+import * as DL from './js/model-download.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -220,8 +221,9 @@ async function openDetail(id) {
   const media = {image: '<img id="dMedia" class="dmedia" alt="">', video: '<video id="dMedia" class="dmedia" controls playsinline loop></video>',
     audio: '<img id="dThumb" class="dmedia" style="max-height:200px" alt=""><audio id="dMedia" controls style="width:100%"></audio>', model: '<div class="stage3d" id="dStage"></div>'}[it.kind] || '';
   $('dBody').innerHTML = media + '<div class="meta">' + esc(c.icon + ' ' + c.label) + ' · ' + esc(it.ext.toUpperCase()) + ' · ' + fmtSize(it.size || 0) + (it.duration ? ' · ' + Number(it.duration).toFixed(1) + 's' : '') + ' · ' + new Date(it.createdAt || Date.now()).toLocaleDateString('vi-VN') + '</div><div class="meta">' + esc(it.path) + '</div>' +
-    '<div class="row"><a href="' + esc(K.repoRaw(it.path)) + '" target="_blank" rel="noopener"><button type="button">Mở file gốc ↗</button></a>' + (it.category === 'env-scene' ? '<a href="./scenes.html#add=' + encodeURIComponent(it.id) + '"><button type="button" class="primary">🏞 Tạo cảnh mẫu từ file này</button></a>' : '') + (it.kind === 'model' && !c.env ? '<a href="./custom.html"><button type="button">✦ Dùng trong Custom</button></a>' : '') + (it.kind === 'model' ? '<button type="button" id="dSnap" title="Xoay mô hình tới góc đẹp rồi bấm để lưu làm thumbnail">📸 Chụp góc đang xem</button><button type="button" id="dRe" title="Dựng lại thumbnail theo góc mặc định">🔄 Tạo lại tự động</button>' : '') + '<button class="danger quiet" id="dDel" style="margin-left:auto" title="Chỉ ẩn khỏi danh sách, file trên GitHub vẫn còn">Gỡ khỏi thư viện</button><button class="danger" id="dPurge">🗑 Xóa vĩnh viễn</button></div><div class="status hide" id="dStatus"></div>';
+    '<div class="row"><button type="button" class="primary" id="dDown">⬇ Tải về</button><a href="' + esc(K.repoRaw(it.path)) + '" target="_blank" rel="noopener"><button type="button">Mở file gốc ↗</button></a>' + (it.category === 'env-scene' ? '<a href="./scenes.html#add=' + encodeURIComponent(it.id) + '"><button type="button" class="primary">🏞 Tạo cảnh mẫu từ file này</button></a>' : '') + (it.kind === 'model' && !c.env ? '<a href="./custom.html"><button type="button">✦ Dùng trong Custom</button></a>' : '') + (it.kind === 'model' ? '<button type="button" id="dSnap" title="Xoay mô hình tới góc đẹp rồi bấm để lưu làm thumbnail">📸 Chụp góc đang xem</button><button type="button" id="dRe" title="Dựng lại thumbnail theo góc mặc định">🔄 Tạo lại tự động</button>' : '') + '<button class="danger quiet" id="dDel" style="margin-left:auto" title="Chỉ ẩn khỏi danh sách, file trên GitHub vẫn còn">Gỡ khỏi thư viện</button><button class="danger" id="dPurge">🗑 Xóa vĩnh viễn</button></div><div class="status hide" id="dStatus"></div>';
   $('detail').classList.add('open');
+  $('dDown').onclick = () => download($('dDown'), async () => DL.saveBytes(await getBytes(it), it.name.replace(new RegExp('\\.' + it.ext + '$', 'i'), '') + '.' + it.ext));
   $('dDel').onclick = () => removeItem(id);
   $('dPurge').onclick = () => purgeItem(id);
   if ($('dRe')) { $('dRe').onclick = () => detailRethumb(it, false); $('dSnap').onclick = () => detailRethumb(it, true); }
@@ -236,18 +238,35 @@ function openCharDetail(it) {
   vtoken++; if (viewer) { viewer.stop(); viewer = null; }
   const r = it.ref, q = encodeURIComponent, custom = r.type === 'custom', base = custom ? r.base : r.file;
   $('dTitle').textContent = it.name;
+  const pack = M.isPackFile(base), note = custom ? ' (model gốc)' : '';
+  const dl = pack ? '<button type="button" class="primary" id="dGlb" title="Ghép các mảnh thành 1 file, mở được bằng Blender…">⬇ Tải .glb' + note + '</button><button type="button" id="dZip" title="Giữ nguyên các mảnh, dùng “Nhập ZIP” để đưa lại vào kho">⬇ Tải ZIP các mảnh' + note + '</button>'
+    : '<button type="button" class="primary" id="dDown">⬇ Tải ' + esc(M.badgeOf(base)) + note + '</button>';
   $('dBody').innerHTML = '<img id="dThumb" class="dmedia" style="max-height:340px" alt="">' +
     '<div class="meta">🧍 Nhân vật · ' + (custom ? 'Custom · ' + r.items + ' món đồ (tóc, mũ, trang phục…)' : 'Model gốc') + (it.createdAt ? ' · ' + new Date(it.createdAt).toLocaleDateString('vi-VN') : '') + '</div>' +
     '<div class="meta">Nhân vật gốc: ' + esc(base) + '</div>' +
+    '<div class="row">' + dl + '</div>' + (custom ? '<div class="meta">File tải về là model gốc, chưa gồm tóc / trang phục đã gắn trong Custom.</div>' : '') +
     '<div class="row"><a href="./custom.html?' + (custom ? 'char=' + q(r.id) : 'model=' + q(r.file)) + '"><button type="button" class="primary">✦ ' + (custom ? 'Mở để chỉnh trong Custom' : 'Custom nhân vật này') + '</button></a>' +
     '<a href="./apply.html?model=' + q(base) + '"><button type="button">▶ Xem animation</button></a>' + (custom ? '' : '<a href="./rig.html?model=' + q(r.file) + '"><button type="button">🦴 Chỉnh xương</button></a>') + '<a href="./studio.html"><button type="button">🎬 Dùng trong Studio</button></a><button type="button" id="dEdit" style="margin-left:auto" title="Đổi tên, đổi ảnh đại diện">✏️ Chỉnh sửa</button>' + (custom ? '' : '<button type="button" id="dRe" title="Dựng lại thumbnail từ model">🔄 Tạo lại thumbnail</button>') + '<button class="danger" id="dPurge">🗑 Xóa vĩnh viễn</button></div><div id="dEditBox"></div><div class="status hide" id="dStatus"></div>';
   $('detail').classList.add('open');
+  const baseName = M.stripExt(base), prog = t => say($('dStatus'), t);
+  if (pack) {
+    $('dGlb').onclick = () => download($('dGlb'), async () => DL.saveBytes(await DL.packToGLB(base, prog), baseName + '.glb', 'model/gltf-binary'));
+    $('dZip').onclick = () => download($('dZip'), async () => DL.saveBytes(await DL.packToZip(base, prog), baseName + '.zip', 'application/zip'));
+  } else $('dDown').onclick = () => download($('dDown'), async () => DL.saveBytes(await K.fetchRepoBytes('characters/' + base), base));
   $('dPurge').onclick = () => purgeChar(it);
   $('dEdit').onclick = () => editChar(it);
   if ($('dRe')) $('dRe').onclick = () => detailRethumb(it, false);
   const t = $('dThumb'), tp = thumbPath(it), fr = S.fresh.get(it.id);
   if (fr && fr.thumb) t.src = fr.thumb; else if (!tp) t.remove(); else if (/^data:/.test(tp)) t.src = tp; else K.setSrc(t, tp, () => t.remove());
 }
+/** Chạy 1 lượt tải về: khóa nút, báo tiến độ / lỗi ở #dStatus. */
+async function download(btn, task) {
+  const st = $('dStatus'); btn.disabled = true; st.classList.remove('hide'); say(st, 'Đang chuẩn bị file…');
+  try { await task(); say(st, '✓ Đã tải về (xem thư mục Tải xuống).', 'good'); }
+  catch (e) { say(st, 'Chưa tải được: ' + e.message, 'bad'); }
+  btn.disabled = false;
+}
+
 /* ---------------- Chỉnh sửa nhân vật: đổi tên + đổi ảnh đại diện ---------------- */
 const imgToThumb = (file, type) => new Promise((res, rej) => {
   const u = URL.createObjectURL(file), im = new Image();

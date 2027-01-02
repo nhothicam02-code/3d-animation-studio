@@ -166,12 +166,14 @@ async function readPart(buf, part) {
  * (có .animations, có xương, SkinnedMesh bind sẵn).
  * `bases`: danh sách thư mục characters/ để thử (tương đối trước, GitHub raw sau).
  */
-export async function loadPack(manifest, bases = []) {
+export async function loadPack(manifest, bases = [], read = null) {
   if (!manifest || manifest.format !== PACK_FORMAT) throw Error('File json không phải gói nhân vật (' + PACK_FORMAT + ').');
   const list = [...new Set([...bases.filter(Boolean), './characters/', repoRawBase()])];
   const sk = buildSkeleton(manifest);
   const dir = manifest.folder + '/';
-  const bufs = await Promise.all(manifest.meshes.map(p => fetchFirst(dir + p.file, list, 'buf')));
+  // read(rel, as): cách đọc riêng (vd. có token GitHub); không truyền thì tự dò theo `list`
+  const get = async (rel, as) => { if (!read) return fetchFirst(rel, list, as); const b = await read(rel); return as === 'json' ? JSON.parse(new TextDecoder().decode(b)) : b; };
+  const bufs = await Promise.all(manifest.meshes.map(p => get(dir + p.file, 'buf')));
   for (let i = 0; i < manifest.meshes.length; i++) {
     const part = manifest.meshes[i], found = await readPart(bufs[i], part);
     for (let k = 0; k < found.length; k++) {
@@ -198,7 +200,7 @@ export async function loadPack(manifest, bases = []) {
   }
   sk.root.animations = [];
   if (manifest.animations) {
-    try { sk.root.animations = (await fetchFirst(dir + manifest.animations, list, 'json')).map(j => THREE.AnimationClip.parse(j)); }
+    try { sk.root.animations = (await get(dir + manifest.animations, 'json')).map(j => THREE.AnimationClip.parse(j)); }
     catch (e) { console.warn('Không đọc được animations của gói nhân vật:', e); }
   }
   sk.root.updateMatrixWorld(true);
