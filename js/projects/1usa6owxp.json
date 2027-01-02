@@ -1,0 +1,181 @@
+{
+ "id": "1usa6owxp",
+ "name": "zom",
+ "created": 1798810738621,
+ "updated": 1798871314048,
+ "scenes": [
+  {
+   "id": "uz05mtwxp",
+   "name": "Cảnh 1",
+   "duration": 8,
+   "bg": "#171923",
+   "cam": null,
+   "chars": [
+    {
+     "id": "xgt4kucxd",
+     "file": "Zombie_nam.character.json",
+     "name": "Zombie nam cute",
+     "custom": {
+      "id": "zombie-nam-cute-mybvmm57",
+      "dataPath": "characters/custom/zombie-nam-cute-mybvmm57.json",
+      "name": "Zombie nam cute"
+     },
+     "x": 0,
+     "z": 0,
+     "rot": 0,
+     "scale": 1,
+     "opacity": 1,
+     "y": 0,
+     "rx": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "clips": [
+      {
+       "id": "reec7azpx",
+       "clip": "talk-excited-mybukztc",
+       "start": 0,
+       "dur": 4.04,
+       "loop": true
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "k4l4kpoq3",
+     "name": "lang_dem_trang",
+     "src": "loc",
+     "ref": "n59frbdhc",
+     "cat": "",
+     "path": "",
+     "ext": "glb",
+     "x": -0.17,
+     "y": 0.03,
+     "z": 10.95,
+     "rx": 0,
+     "rot": 0,
+     "rz": 0,
+     "sx": 1,
+     "sy": 1,
+     "sz": 1,
+     "lock": true,
+     "fixed": true,
+     "opacity": 1
+    }
+   ],
+   "tracks": [
+    {
+     "id": "prkxyd26p",
+     "items": [
+      {
+       "id": "z6d0fi26p",
+       "type": "aud",
+       "start": 0,
+       "vol": 0.8,
+       "dur": 2.97,
+       "url": "",
+       "media": "jgkdslm5q",
+       "name": "Ghi âm 20:41:51.wav"
+      }
+     ]
+    },
+    {
+     "id": "ibq0m317j",
+     "items": [
+      {
+       "id": "1d7bxe17j",
+       "type": "cam",
+       "start": 0,
+       "follow": 0,
+       "fsm": 0.4,
+       "target": "xgt4kucxd",
+       "shot": "wide",
+       "fp": [
+        0.00114,
+        0.89443,
+        1.50288
+       ],
+       "fa": [
+        0.00114,
+        0.89443,
+        0.05016
+       ],
+       "ffov": 35,
+       "yaw": 0,
+       "hgt": 0,
+       "pit": 0,
+       "rol": 0,
+       "pin": 0,
+       "fov": 35,
+       "mv": "none",
+       "mva": 1,
+       "fxk": "none",
+       "fxi": 1,
+       "tin": 0,
+       "tout": 0,
+       "dur": 3
+      }
+     ]
+    }
+   ],
+   "lights": [],
+   "bgt": "color",
+   "bg2": "#5b3fa8",
+   "bga": 135,
+   "bgfit": "cover",
+   "bgz": 100,
+   "bgx": 0,
+   "bgy": 0,
+   "camk": {
+    "id": "b2ned8x9l",
+    "name": "Camera",
+    "isCam": true,
+    "cpx": -0.4715,
+    "cpy": 1.8406,
+    "cpz": 5.7533,
+    "ctx": 0.2732,
+    "cty": 0.6993,
+    "ctz": -3.5638,
+    "cfov": 35
+   }
+  }
+ ],
+ "fmt": {
+  "aspect": "16:9",
+  "res": 1080,
+  "fps": 30,
+  "w": 1920,
+  "h": 1080
+ },
+ "trans": {
+  "type": "dip",
+  "dur": 0.35,
+  "color": "#000000",
+  "edge": false
+ },
+ "genClips": {},
+ "film": {
+  "vol": 35,
+  "duck": 40,
+  "fade": 2,
+  "tracks": []
+ },
+ "assets": [
+  {
+   "id": "jgkdslm5q",
+   "name": "Ghi âm 20:41:51.wav",
+   "type": "aud",
+   "dur": 2.97,
+   "mod": 1798810911278,
+   "keep": 1,
+   "sfx": 1,
+   "path": "projects/media/jgkdslm5q.wav",
+   "size": 285040,
+   "mime": "audio/wav"
+  }
+ ]
+}
